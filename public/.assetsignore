@@ -10,3 +10,9 @@ data/grup_perusahaan.json
 data/progresi/arsip/
 udara/data/stasiun_asing.json
 
+
+# Pantau Kabar: prototipe data contoh ditahan sampai rute dan hak Worker siap (data/kajian-bnpb/pantau-kabar KEPUTUSAN D13, tiket KB-05)
+bnpb/pantau_kabar.html
+bnpb/pantau_kabar.css
+bnpb/pantau_kabar.js
+bnpb/pantau_kabar_contoh.js

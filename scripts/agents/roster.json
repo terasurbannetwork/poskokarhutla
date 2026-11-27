@@ -49,7 +49,8 @@
         "public/data/tanah_gambut_bulanan.json",
         "tests/insar-gambut/**",
         "public/data/desa_waspada.json",
-        "public/data/alun/**"
+        "public/data/alun/**",
+        "scripts/pantau_kabar/**"
       ]
     },
     {
@@ -400,6 +401,7 @@
         "tests/e2e/**",
         "tests/desa-waspada/**",
         "tests/alun-kabar/**",
+        "tests/pantau-kabar/**",
         "tests/dampak-peringatan/**"
       ]
     },

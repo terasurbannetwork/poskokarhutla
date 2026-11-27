@@ -75,6 +75,7 @@ Berkas milikmu (glob paling spesifik menang):
 - `tests/insar-gambut/**`
 - `public/data/desa_waspada.json`
 - `public/data/alun/**`
+- `scripts/pantau_kabar/**`
 
 Berkas di luar wilayah: jangan sunting. Laporkan siapa pemiliknya
 (`node scripts/agents/ilmu.mjs pemilik <berkas>`) dan apa yang dibutuhkan.

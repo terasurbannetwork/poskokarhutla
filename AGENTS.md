@@ -732,6 +732,17 @@ Sebelum menyentuh status prakiraan per kab per bahaya, keterpaparan per desa dar
 
 Aturan berhentinya sama dengan §2.1. Pakai cara kita, bukan angka InaRISK (K8); satu mesin paparan (`paparan.py`); status berpil hipotesis sampai uji balik lulus, hijau Normal hanya bila semua sumber masuk dan segar, selain itu abu "belum terukur"; tidak pernah menulis "aman" atau "terdampak" sebagai fakta; angka dibulatkan di keluaran; angka antarsumber tidak dijumlah; rincian per desa hanya untuk staf (R2); tinjau tiap layar di `http://localhost:8800`.
 
+### 2.54 Pantau Kabar (`/bnpb/pantau-kabar`: kabar kebencanaan dari portal berita, Instagram, Threads, TikTok, halaman Facebook menjadi sinyal kejadian untuk piket Pusdalops): baca dulu, baru bangun
+
+Sebelum menyentuh penarik kabar media sosial dan portal berita di Mac mini, penggolongan oleh model bahasa murah lewat OpenRouter, sinyal kejadian, tabel `pmk_*`, rute `/api/pmk/*`, notifikasi kandidat kejadian baru, atau dashboard Pantau Kabar, baca dokumen di
+`data/kajian-bnpb/pantau-kabar/` dengan urutan otoritas ini (penarik dan pengolah `scripts/pantau_kabar/**` milik `pipa-data`; `src/pantau_kabar.js` dan migrasi `pmk_*` milik `warga-api`; `public/bnpb/pantau_kabar*` milik `ruang-bnpb`; jenis pesan notifikasi di `scripts/wa/**` milik `wa-bot`; `tests/pantau-kabar/**` milik `penulis-gerbang`; bahan kajian di `data/kajian-bnpb/pemantauan-medsos/`):
+
+1. `KEPUTUSAN-PANTAU-KABAR.md`: keputusan pemilik K1-K10, rancangan D1-D16, pertanyaan terbuka Q1-Q8 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md` (saringan, penggolongan, sinyal, ambang hipotesis, notifikasi), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`KB-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Semua berjalan di Mac mini kantor tanpa server sewaan atau Cloudflare berbayar; kabar per butir tidak pernah masuk D1 atau repositori publik (hanya Mac mini dan salinan kabar bersih per jam di R2 privat); nama akun tidak keluar dari Mac mini; X ditunda; grup Facebook dan apa pun yang memerlukan login tidak dipantau, halaman BPBD dan pemda tidak dipantau; dashboard berdiri sendiri seperti `/bnpb/data-bencana`, tanpa menu Pusdalops dan belum masuk `/bnpb/dalops` (K10); modul ini tidak pernah membuat, mengubah fase, atau menutup kejadian, pencocok tetap `scripts/siklus/pasang.py`; tidak pernah menulis "aman"; sumber putus tidak pernah 0; prototipe data contoh ditahan lewat `public/.assetsignore` sampai rute dan hak Worker siap (KB-05); tinjau di `http://localhost:8800/bnpb/pantau_kabar.html`.
+
 ### 2.55 Cakupan Wilayah BPBD (akun BPBD hanya melihat daerahnya: Dalops `/instansi/dalops` tersaring, halaman peta dibuka untuk BPBD seperti akun pemirsa dan terbang ke daerah, kejadian dan lapor warga disaring, tab tak relevan seperti Saham disembunyikan, Data Bencana terkunci wilayah): baca dulu, baru bangun
 
 Sebelum menyentuh cakupan wilayah akun BPBD di layar mana pun (Path kuki `sesi_profil`, `akunDariProfil`, `HALAMAN_BPBD` di gerbang halaman, atribut `data-bpbd-wilayah` dan `data-bpbd-tab`, Dalops untuk BPBD, rute `/api/instansi/dalops/*`, `wilayah_bpbd` di `GET /api/instansi/saya`, pil wilayah, terbang ke daerah), baca dokumen di
