@@ -2,14 +2,35 @@
    Skrip klasik, dimuat SESUDAH skrip utama index.html; memakai global peta utama: peta, Peta, S, $, esc, fmt, km, daopsDekat, kiriPad, terapkanUrut, renderDaftar, renderLegenda, nanti.
    Tidak menyunting index.html selain satu tag <script>: tab panel "Operasi" disisipkan ke #panelMode, renderDaftar/renderLegenda dibungkus,
    lapisan base/temuan/aksi dipasang ulang tiap style.load, rincian base memakai #laci yang sama dengan laci cluster.
-   Data: /api/operasi/peta (akun centurisk97, staf berperan, moderator; selain itu 403 = tab tidak muncul), /api/operasi/monitor (aksi + hasil padam + KPI),
+   Data: /api/operasi/peta (akun centurisk97, staf berperan, moderator, dan akun BPBD bersesi profil yang disaring ke daerahnya; selain itu 403 = tab tidak muncul), /api/operasi/monitor (aksi + hasil padam + KPI),
    /data/operasi/rekap_udara.json (rekap kontrak 2026, tanpa nama dan nomor kru), /api/jarak-pandang dan data/metar.json (kelayakan terbang).
    Buka langsung: /operasi (menu Operasi di navbar) atau /?operasi. */
 (() => {
   "use strict";
   const OP = {data: null, mon: null, rekap: null, vis: null, metar: null, siap: false, pilih: null};
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-10, D21): /api/operasi/peta, monitor, dan nilai sudah disaring Worker ke base provinsinya dan temuan kab/kotanya;
+     layar hanya terbang ke daerah itu saat tab Operasi dibuka. Ini tampilan, bukan penjaga hak. */
+  const BPBD = !!document.documentElement.dataset.bpbdWilayah;
+  let terbangSudah = false;
+  async function terbangDaerah() {
+    if (!BPBD || terbangSudah || !OP.data) return; terbangSudah = true;
+    try {
+      /* terbang ke batas daerah akun (CW-10, temuan #14), bukan ke kotak titik base; batas tidak ketemu = tidak menebak */
+      const WB = window.WilayahBpbd || await import("/inti/wilayah_bpbd.js"), w = WB.baca(); if (!w) return;
+      const batas = await WB.muatBatas(w);
+      WB.terbang(peta, w, batas, w.tingkat === "kab" ? {padding: 60, prov: () => w.prov} : {padding: 60});
+    } catch (e) { terbangSudah = false; }
+  }
   const hariWIB = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
-  const ambil = u => fetch(u, {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null);
+  const ambil0 = u => fetch(u, {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null);
+  /* akun BPBD (cakupan-wilayah D23): op_temuan belum berkode kab/kota, jadi Worker mengirim temuan armada base provinsi ini; titik di luar poligon
+     kab/kota atau provinsi akun dibuang di sini, dan titik yang tidak bisa diperiksa (batas gagal dimuat) tidak ditampilkan. Tampilan, bukan penjaga hak. */
+  const ambil = async u => {
+    const d = await ambil0(u);
+    if (!d || !Array.isArray(d.temuan) || !/^\/api\/operasi\/peta/.test(u) || typeof document === "undefined" || !document.documentElement?.dataset?.bpbdWilayah) return d;
+    try { return await (window.WilayahBpbd || await import("/inti/wilayah_bpbd.js")).saringTemuan(d); }   /* satu penyaring di inti; batas gagal = batasGagal */
+    catch (e) { return {...d, temuan: [], batasGagal: true}; }
+  };
   const PROV_PDK = {14: "Riau", 15: "Jambi", 16: "Sumsel", 61: "Kalbar", 62: "Kalteng", 63: "Kalsel", 64: "Kaltim", 93: "Papsel"};
   const GUNA = [["wb", "WB", "Water bombing"], ["patroli", "PTR", "Patroli"], ["omc", "OMC", "Modifikasi cuaca"]];
   const IK_GUNA = {wb: '<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z"/>',
@@ -112,7 +133,7 @@
   async function cadang(k) {
     if (!OP.data || (k !== "opstemuan" && k !== "opsaksi")) return;
     const t = hariWIB();
-    if (k === "opstemuan" && OP.cadT === undefined && !adaTitik(OP.data.temuan)) { OP.cadT = null;
+    if (k === "opstemuan" && OP.cadT === undefined && !OP.data.batasGagal && !adaTitik(OP.data.temuan)) { OP.cadT = null;
       for (let i = 1; i <= 7 && !OP.cadT; i++) { const d = await ambil(`/api/operasi/peta?tanggal=${geser(t, i)}`), rows = (d?.temuan || []).filter(x => x.lat != null); if (rows.length) OP.cadT = {tgl: geser(t, i), rows}; } }
     if (k === "opsaksi" && OP.cadA === undefined && !adaTitik(OP.mon?.aksi)) { OP.cadA = null;
       const m = await ambil(`/api/operasi/monitor?dari=${geser(t, 7)}&sampai=${geser(t, 1)}`), a = (m?.aksi || []).filter(x => x.lat != null), tgl = a.map(x => x.tanggal).sort().pop();
@@ -218,7 +239,8 @@
       if (e.target.checked) cadang(k); }, true);
     /* tab Operasi menyalakan lapisan Base & armada (pemilik 3 Nov 2026); centang lewat jalur change yang sama */
     pm?.addEventListener("click", e => { if (!e.target.closest('[data-m="ops"]')) return; const c = L?.querySelector('input[data-l="opsbase"]');
-      if (c && !c.checked) { c.checked = true; c.dispatchEvent(new Event("change", {bubbles: true})); } });
+      if (c && !c.checked) { c.checked = true; c.dispatchEvent(new Event("change", {bubbles: true})); }
+      if (BPBD) nanti(terbangDaerah); });
     /* panel Operasi: baris base membuka laci (fase tangkap supaya penangan baris wilayah peta utama tidak ikut) */
     $("#rows").addEventListener("click", e => { const r = e.target.closest("[data-ops]"); if (!r) return; e.stopImmediatePropagation(); bukaBase(r.dataset.ops); }, true);
     /* bungkus renderDaftar dan renderLegenda milik peta utama */
@@ -235,7 +257,7 @@
     if (!on("opsbase") && !on("opstemuan") && !on("opsaksi")) return;
     isi.insertAdjacentHTML("afterbegin", `<div class="lg-g ops-lg"><div class="lbl">Operasi udara</div><div class="leg">
       ${on("opsbase") ? `<span><i class="sw dot" style="background:#0b2545;border:2px solid #fff;box-shadow:0 0 0 1px #0b2545"></i>Base (angka = WB, PTR, OMC)</span>` : ""}
-      ${on("opstemuan") ? `<span><b style="color:#c9503a">▲</b> Temuan api pilot <b style="color:#5a9e74;margin-left:6px">▲</b> Clear</span>${catatKosong("temuan", OP.cadT, adaTitik(OP.data.temuan))}` : ""}
+      ${on("opstemuan") ? `<span><b style="color:#c9503a">▲</b> Temuan api pilot <b style="color:#5a9e74;margin-left:6px">▲</b> Clear</span>${OP.data.batasGagal ? `<span class="ops-kosong">${esc(OP.belumTermuat || "")}</span>` : catatKosong("temuan", OP.cadT, adaTitik(OP.data.temuan))}` : ""}
       ${on("opsaksi") ? `<span><i class="sw dot" style="background:#fff;border:3px solid #5a9e74"></i>Padam <i class="sw dot" style="background:#fff;border:3px solid #c9503a;margin-left:6px"></i>Masih api <i class="sw dot" style="background:#fff;border:3px solid #4f8fc4;margin-left:6px"></i>Menunggu</span>${catatKosong("aksi", OP.cadA, adaTitik(OP.mon?.aksi))}` : ""}</div></div>`);
   }
 
@@ -244,6 +266,7 @@
     const t = hariWIB(), d = await ambil(`/api/operasi/peta?tanggal=${t}`);
     if (!d) return false;   // tamu atau tanpa hak
     OP.data = d;
+    if (d.batasGagal) try { const WB = window.WilayahBpbd || await import("/inti/wilayah_bpbd.js"); OP.belumTermuat = WB.belumTermuat(WB.baca()); } catch (e) { OP.belumTermuat = ""; }   /* D23: belum bisa disaring, bukan kosong */
     /* menu Operasi di navbar: tersembunyi untuk tamu, muncul begitu /api/operasi/peta boleh dibaca */
     const nav = $('#tabs [data-t="operasi"]'); if (nav) nav.hidden = false;
     if (!document.querySelector('link[href^="/operasi_peta.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/operasi_peta.css?v=207"; document.head.append(l); }

@@ -165,17 +165,19 @@ const Rinci = {
 const kosong = t => `<p class="kosong">${t}</p>`;
 function barisPanel(q) {
   const cocok = (...a) => !q || a.join(" ").toLowerCase().includes(q), tg = S.hari;
+  /* akun BPBD (cakupan.js, CW-07): nama provinsi dan kab/kota butir (Cw.kab), titik ke batas daerah (Cw.titik), atau kode provinsi (Cw.prov); tanpa atribut Cw null dan daftar apa adanya */
+  const Cw = window.CwSaring, diTitik = (lon, lat) => !Cw || Cw.titik(lon, lat), diProv = k => !Cw || Cw.prov(k), diKab = (p, k) => !Cw || Cw.kab(p, k);
   if (S.mode === "abrasi") { if (!S.abr) return kosong("Data abrasi tidak terbaca.");
-    return Pesisir.perSitus(S.abr).filter(s => cocok(s.nama, s.kab, s.prov)).map(s => `<button class="rw" data-situs="${s.id}"><span class="rw-hd">${pilW((s.median == null ? "–" : m1(s.median)) + " m/th", s.median < 0 ? ABR.abrasi[1] : s.median > 0 ? ABR.akresi[1] : ABR["tidak nyata"][1])}<b translate="no">${esc(s.nama)}</b></span><span class="rw-wil">${esc(s.kab)}, ${esc(s.prov)}</span><span class="rw-jam">${fmt(s.abrasi)} abrasi nyata, ${fmt(s.akresi)} akresi nyata, ${fmt(s.tidak)} tidak nyata dari ${fmt(s.bersih)} transek bersih; ${fmt(s.tinjau + s.gangguan)} ditinjau atau bangunan</span></button>`).join("") || kosong("Tidak ada yang cocok."); }
+    return Pesisir.perSitus(S.abr).filter(s => cocok(s.nama, s.kab, s.prov) && diKab(s.prov, s.kab)).map(s => `<button class="rw" data-situs="${s.id}"><span class="rw-hd">${pilW((s.median == null ? "–" : m1(s.median)) + " m/th", s.median < 0 ? ABR.abrasi[1] : s.median > 0 ? ABR.akresi[1] : ABR["tidak nyata"][1])}<b translate="no">${esc(s.nama)}</b></span><span class="rw-wil">${esc(s.kab)}, ${esc(s.prov)}</span><span class="rw-jam">${fmt(s.abrasi)} abrasi nyata, ${fmt(s.akresi)} akresi nyata, ${fmt(s.tidak)} tidak nyata dari ${fmt(s.bersih)} transek bersih; ${fmt(s.tinjau + s.gangguan)} ditinjau atau bangunan</span></button>`).join("") || kosong("Tidak ada yang cocok."); }
   if (S.mode === "rob") { if (!S.rob) return kosong("Data rob tidak terbaca."); const r = Pesisir.robHari(S.rob, tg);
     if (!r) return kosong(`Data rob terakhir dibuat ${jamWIB(S.rob.dibuat)} dan tidak mencakup ${tglSgk(tg)}.`);
-    return [...r.L].sort((a, b) => b.lv - a.lv || (b.h - (b.t.p95 ?? b.h)) - (a.h - (a.t.p95 ?? a.h)) || b.h - a.h).filter(x => cocok(x.t.kec, x.t.kab, x.t.prov)).slice(0, 80).map(x => `<button class="rw" data-rob="${S.rob.titik.indexOf(x.t)}"><span class="rw-hd">${pilT(x.lv)}<b translate="no">${esc(x.t.kec)}</b></span><span class="rw-wil" translate="no">${esc(x.t.kab)}, ${esc(x.t.prov)}</span><span class="rw-jam">Muka laut maks ${m1(x.h)} m, ${x.t.p95 == null ? "belum ada ambang" : "ambang Waspada " + m1(x.t.p95) + " m"}</span></button>`).join("") || kosong("Tidak ada yang cocok."); }
+    return [...r.L].sort((a, b) => b.lv - a.lv || (b.h - (b.t.p95 ?? b.h)) - (a.h - (a.t.p95 ?? a.h)) || b.h - a.h).filter(x => cocok(x.t.kec, x.t.kab, x.t.prov) && diKab(x.t.prov, x.t.kab)).slice(0, 80).map(x => `<button class="rw" data-rob="${S.rob.titik.indexOf(x.t)}"><span class="rw-hd">${pilT(x.lv)}<b translate="no">${esc(x.t.kec)}</b></span><span class="rw-wil" translate="no">${esc(x.t.kab)}, ${esc(x.t.prov)}</span><span class="rw-jam">Muka laut maks ${m1(x.h)} m, ${x.t.p95 == null ? "belum ada ambang" : "ambang Waspada " + m1(x.t.p95) + " m"}</span></button>`).join("") || kosong("Tidak ada yang cocok."); }
   if (S.mode === "pasang") { if (!S.pas) return kosong("Data pasang surut tidak terbaca.");
-    const L = S.pas.stasiun.map((s, i) => ({s, i, h: s.hari?.find(h => h[0] === tg)})).filter(x => x.h && cocok(x.s.nama, x.s.prov)).sort((a, b) => b.h[1] - a.h[1]);
+    const L = S.pas.stasiun.map((s, i) => ({s, i, h: s.hari?.find(h => h[0] === tg)})).filter(x => x.h && cocok(x.s.nama, x.s.prov) && diTitik(x.s.lon, x.s.lat)).sort((a, b) => b.h[1] - a.h[1]);
     return L.slice(0, 80).map(x => `<button class="rw" data-pas="${x.i}"><span class="rw-hd">${pilW(fmt(x.h[1]) + " cm", PASUT[kelasPasut(x.s, x.h[1])][1])}<b translate="no">${esc(x.s.nama)}</b></span><span class="rw-wil" translate="no">${esc(x.s.prov)}</span><span class="rw-jam">Pukul ${jamT(x.h[2])} WIB, persentil 90 stasiun ${fmt(x.s.p90)} cm</span></button>`).join("") || kosong(`Tidak ada data pasang surut untuk ${tglSgk(tg)}.`); }
-  const B = S.glb.filter(o => cocok(namaProv(o.prov))).map(o => { const k = Pesisir.KELAS_GEL.find(c => c[1] === ["Tinggi", "Sangat tinggi", "Ekstrem"][o.lv - 1]);
+  const B = S.glb.filter(o => cocok(namaProv(o.prov)) && diProv(o.prov)).map(o => { const k = Pesisir.KELAS_GEL.find(c => c[1] === ["Tinggi", "Sangat tinggi", "Ekstrem"][o.lv - 1]);
     return `<button class="rw" data-glb="${o.prov}"><span class="rw-hd">${pilW(k[1], k[2])}<b translate="no">${esc(namaProv(o.prov))}</b></span><span class="rw-wil">Peringatan BMKG, ${fmt(o.total)} perairan</span></button>`; }).join("");
-  const M = S.gel ? Pesisir.gelHari(S.gel, tg).filter(x => cocok(x.nama, namaProv(x.prov))).slice(0, 60).map(x => `<button class="rw" data-gel="${S.gel.titik.indexOf(x.r)}"><span class="rw-hd">${pilGel(x.hs)}<b translate="no">${esc(x.nama || namaProv(x.prov))}</b></span><span class="rw-wil" translate="no">${esc(namaProv(x.prov))}</span><span class="rw-jam">Model: tertinggi ${m1(x.hs)} m</span></button>`).join("") : "";
+  const M = S.gel ? Pesisir.gelHari(S.gel, tg).filter(x => cocok(x.nama, namaProv(x.prov)) && diProv(x.prov)).slice(0, 60).map(x => `<button class="rw" data-gel="${S.gel.titik.indexOf(x.r)}"><span class="rw-hd">${pilGel(x.hs)}<b translate="no">${esc(x.nama || namaProv(x.prov))}</b></span><span class="rw-wil" translate="no">${esc(namaProv(x.prov))}</span><span class="rw-jam">Model: tertinggi ${m1(x.hs)} m</span></button>`).join("") : "";
   const tanpaGel = S.gel && !Pesisir.gelHari(S.gel, tg).length;   /* data model tak mencakup hari ini: tulis alasannya, bukan daftar kosong */
   const ket = tanpaGel ? kosong(`Data gelombang terakhir dibuat ${jamWIB(S.gel.dibuat)} dan tidak mencakup ${tglSgk(tg)}.`) : "";
   return (B ? `<div class="lbl gp-sub">Peringatan resmi BMKG Maritim</div>` + B : "") + (M ? `<div class="lbl gp-sub">Titik pesisir, gelombang model</div>` + M : "") + ket || kosong(S.per ? "Tidak ada peringatan gelombang BMKG yang berlaku pada data terbit " + jamWIB(S.per.dibuat) + "." : "Data gelombang tidak terbaca."); }
@@ -186,7 +188,10 @@ function renderPanel() {
   const unduh = window.UnduhTabel?.tombol() || "";   /* hanya bila registri menyalakan kemampuan.layar.unduh_tabel (PB-86, F-34) */
   /* tombol unduh di ujung kanan baris pilihan (pola karhutla dan gempa), bukan baris sendiri di atas daftar */
   const u = $("#gpUnduh"); if (u && u.innerHTML !== unduh) u.innerHTML = unduh;
-  $("#rows").innerHTML = barisPanel(q);
+  let isi = barisPanel(q);
+  /* akun BPBD: data ada tetapi tidak satu pun di daerahnya = "Belum ada ... tercatat untuk <nama>", bukan 0; pesan data tidak terbaca tetap apa adanya (cakupan.js) */
+  const Cw = window.CwSaring; if (Cw && !q && !/<button/.test(isi)) { window.CwSaring = null; const semua = barisPanel(q); window.CwSaring = Cw; if (/<button/.test(semua)) isi = Cw.kosong(S.mode); }
+  $("#rows").innerHTML = isi;
   window.PilihTanggal?.gambar(); }
 $("#panelMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; S.mode = b.dataset.m;
   $("#panelMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -217,5 +222,10 @@ $("#lapisBtn").addEventListener("click", () => $("#lapis").classList.toggle("buk
   renderHari(); renderPanel();
   await Peta.init().catch(e => { console.error(e); $("#muat").innerHTML = "<div>Peta tidak bisa dimuat. Muat ulang halaman.</div>"; });
   $("#muat").classList.add("hilang");
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-07): modul hanya dimuat bila Worker menulis data-bpbd-wilayah, dan dimuat sebelum tab pertama dibuka supaya
+     tab di luar daftar BPBD jatuh ke Peta; tanpa atribut tidak ada yang berubah */
+  const cw = document.documentElement.dataset.bpbdWilayah ? await import("/pesisir/cakupan.js").catch(e => { console.warn("wilayah BPBD:", e?.message || e); return null; }) : null;
+  cw?.saringTab();
   const awal = (location.pathname.match(/^\/pesisir\/([a-z]+)/) || [])[1]; bukaTab(TABS.some(t => t[0] === awal) ? awal : "peta", false);
+  cw?.pasang().catch(e => console.warn("wilayah BPBD:", e?.message || e));
 })();

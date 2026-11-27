@@ -152,3 +152,6 @@ main .ex>.ex-hd>.ctl>.seg>button{flex:1 1 0;min-width:0;text-align:center}
 #metode .mt-b{padding-left:14px;position:relative}
 #metode .mt-b::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--ink2)}
 #metode .ex-std+details.mt-sek{margin-top:20px}#metode details.mt-sek+.ex-std{margin-top:8px}
+
+/* pil wilayah akun BPBD di bawah kotak cari (cakupan-wilayah, cakupan.js) */
+.cari + .cw-wadah { margin-top: var(--jr-2); }

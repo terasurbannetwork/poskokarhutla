@@ -4,6 +4,7 @@
    Skrip klasik, dimuat SESUDAH peta.js dan mulai.js. Global: S, Peta, Analisa, bukaTab, esc, fmt, rb, namaProv, tepat, LEVEL, WARNA_LV. */
 (() => {
   Sapa.daftar("kekeringan", {
+    jalur: document.documentElement.dataset.bpbdWilayah ? [] : undefined,   /* akun BPBD (cakupan-wilayah CW-07, D16): ringkasan nasional tidak muncul sendiri */
     ikon: {hth: '<path d="M12 3v18M7 8c2 0 4 1 5 3M17 8c-2 0-4 1-5 3"/><path d="M5 20h14"/>', laporan: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>', kering: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', musim: '<path d="M12 3v18M5 8c3 0 5 2 7 5M19 8c-3 0-5 2-7 5"/>'},
     siap: () => !!(S.meta && S.wil),
     hitung() {

@@ -126,3 +126,6 @@ details.gn-cat>p{margin:8px 0 0;line-height:1.55;text-align:justify}
 /* laci gunung api dalam tampilan pop-up (Detail.pop): #laci dipindah ke #dlg, lepas dari posisi samping */
 #dlg.gn-pop-dlg{padding:0;width:min(640px,calc(100vw - 24px));max-height:min(88vh,960px);overflow:hidden}
 #dlg.gn-pop-dlg > #laci{position:static;inset:auto;width:auto;height:auto;max-height:min(88vh,960px);display:flex;border:0;border-radius:0;box-shadow:none}
+
+/* pil wilayah akun BPBD di bawah kotak cari (cakupan-wilayah, cakupan.js) */
+.cari + .cw-wadah { margin-top: var(--jr-2); }

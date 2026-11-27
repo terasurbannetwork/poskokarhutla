@@ -36,6 +36,7 @@
     },
     saatKlik(e, d) { const b = e.target.closest("[data-k]"); if (!b) return; d.close(); bukaTab("peta"); nanti(() => Peta.fokus("nc", +b.dataset.k)); return true; },
   };
+  if (document.documentElement.dataset.bpbdWilayah) O.jalur = [];   /* akun BPBD (cakupan-wilayah CW-07, D16): ringkasan nasional tidak muncul sendiri */
   Sapa.daftar("cuaca", O);
   /* tombol kepala: buka ulang pop-up kapan saja (sama dengan banjir) */
   let muat = 0;

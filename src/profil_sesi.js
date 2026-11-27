@@ -10,5 +10,8 @@ export async function sesiProfilDari(env, req, kini = Date.now()) {
   const t = tokenProfil(req); if (!t) return null;
   return pfSesiDari(env, await sha(t), kini);
 }
-/* satu Set-Cookie per Path: peramban hanya mengirim kuki ke Path-nya, jadi /api/lapor ikut menerima sesi profil tanpa membuka kuki akun ke sana */
-export const kukiProfil = (nilai, umurDetik) => K.KUKI_PATH.map(p => `${K.KUKI}=${nilai}; Path=${p}; HttpOnly; Secure; SameSite=Lax; Max-Age=${umurDetik}`);
+/* Kuki profil berjalur "/" (KEPUTUSAN-CAKUPAN K7, D1). Penghapus Path lama (/instansi, /api/instansi, /api/lapor) SELALU ikut, saat terbit maupun hapus:
+   peramban mengirim kuki berjalur lebih panjang lebih dulu dan tokenProfil mengambil kecocokan pertama, jadi kuki lama yang tertinggal akan terbaca sebelum kuki baru.
+   Penghapus ditaruh lebih dulu, kuki "/" terakhir (pembaca Set-Cookie yang mengambil nilai terakhir tetap mendapat token baru). Kuki akun sesi_instansi tidak berubah (profil-bpbd A7). */
+export const kukiProfil = (nilai, umurDetik) => [...K.KUKI_PATH_LAMA.map(p => `${K.KUKI}=; Path=${p}; HttpOnly; Secure; SameSite=Lax; Max-Age=0`),
+  ...K.KUKI_PATH.map(p => `${K.KUKI}=${nilai}; Path=${p}; HttpOnly; Secure; SameSite=Lax; Max-Age=${umurDetik}`)];

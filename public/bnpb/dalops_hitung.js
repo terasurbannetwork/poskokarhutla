@@ -46,10 +46,12 @@
   function kelompok(kejadian, h) {
     const m = new Map();
     for (const k of [...kejadian].sort((a, b) => (a.terakhir > b.terakhir) - (a.terakhir < b.terakhir))) {
-      const kode = (k.kab_kode || [])[0] || "", kunci = (kode || "?" + namaKab("", k.kab)) + "|" + (k.surut ? 1 : 0) + "|" + (selisih(h, k.terakhir) > SEPEKAN ? "senyap" : "pekan");
+      /* baris tingkat provinsi untuk akun BPBD kab (cakupan-wilayah Q2): dikelompokkan di kunci "PP|(provinsi)", bukan di kab pertama barisnya */
+      const kode = (k.tingkat_provinsi && (k.kab_kode || []).find(s => String(s).endsWith("|(provinsi)"))) || (k.kab_kode || [])[0] || "", kunci =(kode || "?" + namaKab("", k.kab)) + "|" + (k.surut ? 1 : 0) + "|" + (selisih(h, k.terakhir) > SEPEKAN ? "senyap" : "pekan");
       const x = m.get(kunci) || {kunci, kab_kode: kode, nama: namaKab(kode, k.kab), prov: k.prov, prov_kode: k.prov_kode, surut: k.surut, mulai: k.mulai, terakhir: k.terakhir,
         kk: null, jiwa: null, mengungsi: null, kk_u: null, rumah_terendam: null, tinggi_cm: null, kondisi: "", id: [], kec: [], desa: [], riwayat: [],
         upaya: [], terlibat: [], kebutuhan: [], kendala: [], upaya_tgl: null, md: null, hilang: null, status_darurat: null};
+      if (k.tingkat_provinsi) x.tingkat_provinsi = true;   // hanya ada di jawaban /api/instansi/dalops; berkas staf tidak berubah bentuknya
       if (k.mulai && k.mulai < x.mulai) x.mulai = k.mulai;
       if (k.terakhir > x.terakhir) x.terakhir = k.terakhir;
       for (const f of ["kk", "jiwa", "mengungsi", "kk_u", "rumah_terendam", "tinggi_cm", "md", "hilang", "status_darurat"]) if (k[f] != null && k[f] !== "") x[f] = k[f];   // md, hilang, status_darurat: gempa dst, kosong bila tidak dilaporkan
@@ -356,6 +358,20 @@
       ...lembar.map((L, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheet(L)])]);
   }
 
-  const X = {pesanKurang, xlsx, crc32, gabungLuar, ringkasLuar, WASPADA_LUAR, kunciKejadian, normLokasi, ringkasLaporan, tanggalPantau, tglLogbook, cocokLogbook, labelKejadian, kataJenis, pesanTagih, NAMA_JENIS, mitigasi, KATA, SEPEKAN, NAMA_LEVEL, selisih, kelompok, lama, sepekan, perProv, perKec, adaAngka, gabungRiwayat, perluDitanya, statusKab, siaga, pesanWA, pesanSiaga, pesanProv, tglPanjang, tglPendek, namaKab};
+  /* ---------- Dalops mode BPBD (/instansi/dalops; data/kajian-bnpb/cakupan-wilayah DESAIN-TEKNIS 6, gerbang GC-6) ----------
+     Pagar panggilan: di mode BPBD hanya GET/HEAD yang lolos, ke berkas publik (jalur bukan /api/), ke asal lain (ubin peta),
+     atau ke rute API kelompok "tetap diambil". Rute staf (logbook, meja, akademisi, dampak per desa, siklus, peta situs staf, /api/dalops/*)
+     dan semua tulisan ditolak sebelum keluar dari peramban. Ini tampilan, bukan pengaman: Worker tetap menolak rute staf untuk sesi BPBD. */
+  const API_BPBD = [/^\/api\/instansi\//, /^\/api\/lapor\/meja(\/rekon)?$/, /^\/api\/dampak-peringatan\/(ringkas|status)$/];
+  function bolehBpbd(url, metode = "GET", asal = "https://pantau.invalid") {
+    if (!/^(GET|HEAD)$/i.test(String(metode || "GET"))) return false;
+    let u; try { u = new URL(String(url), asal); } catch (e) { return false; }
+    if (u.origin !== new URL(asal).origin) return /^(https?|data|blob):$/.test(u.protocol);   // ubin dan gaya peta, berkas di memori peramban
+    return !u.pathname.startsWith("/api/") || API_BPBD.some(re => re.test(u.pathname));
+  }
+  /* status.json (publik, seluruh Indonesia) dipersempit ke kecamatan dalam wilayah akun; cocokKode("PP|Nama Kab") dari wilayah_bpbd.js */
+  const saringStatus = (st, cocokKode) => !st || !st.kec ? st : {...st, kec: Object.fromEntries(Object.entries(st.kec).filter(([k]) => { const [p, kb] = k.split("|"); return cocokKode(p + "|" + kb); }))};
+
+  const X = {bolehBpbd, saringStatus, pesanKurang, xlsx, crc32, gabungLuar, ringkasLuar, WASPADA_LUAR, kunciKejadian, normLokasi, ringkasLaporan, tanggalPantau, tglLogbook, cocokLogbook, labelKejadian, kataJenis, pesanTagih, NAMA_JENIS, mitigasi, KATA, SEPEKAN, NAMA_LEVEL, selisih, kelompok, lama, sepekan, perProv, perKec, adaAngka, gabungRiwayat, perluDitanya, statusKab, siaga, pesanWA, pesanSiaga, pesanProv, tglPanjang, tglPendek, namaKab};
   g.DalopsHitung = X;
 })(globalThis);

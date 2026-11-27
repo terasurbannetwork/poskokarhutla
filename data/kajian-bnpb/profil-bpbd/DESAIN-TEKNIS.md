@@ -150,9 +150,9 @@ Rute lama yang berubah perilaku untuk akun pemda: `POST /api/instansi/verifikasi
 | Kuki | Isi | Path | Alasan |
 | --- | --- | --- | --- |
 | `sesi_instansi` (ada) | token sesi akun | `/instansi`, `/api/instansi` | tidak diubah |
-| `sesi_profil` (baru) | token sesi profil | `/instansi`, `/api/instansi`, `/api/lapor` | Path ketiga menutup celah di `src/lapor_ai.js:132` tanpa membuka kuki akun ke `/api/lapor` |
+| `sesi_profil` (baru) | token sesi profil | `/` (diubah oleh KEPUTUSAN-CAKUPAN K7 (26 Nov 2026); semula `/instansi`, `/api/instansi`, `/api/lapor`) | halaman peta menerima sesi profil BPBD seperti `sesi_pemirsa`; kuki akun `sesi_instansi` tetap sempit (A7). Tiap terbit dan hapus ikut mengirim penghapus `Max-Age=0` untuk tiga Path lama |
 
-Atribut: `HttpOnly; Secure; SameSite=Lax; Max-Age=43200`. `sesi_profil` ditambahkan ke regex `tolakOrigin` (`src/worker.js:687`) supaya POST bersesi profil wajib Origin sama-situs, dan `/api/lapor` POST bersesi sudah wajib `x-pb` (`src/lapor_ai.js:139`). Keluar menghapus kuki di ketiga Path. Pembaca mengembalikan `pin_wajib_ganti`; bila 1, `akunAktif`, `hakMeja`, dan pembungkus rute menjawab 403 `pin_wajib_ganti` kecuali rute `gantipin`, `keluar`, dan `GET /profil` (`ALGORITMA` bagian 4). Fungsi pembaca `sesiProfilDari(env, req, kini)` hidup di berkas kecil tanpa SQL (`src/profil_sesi.js`, pola `src/masuk_sesi.js`) supaya `lapor_ai.js` tidak mengimpor `instansi.js` dan membentuk impor melingkar; SQL-nya `pfSesiDari` di `hak.js`.
+Atribut: `HttpOnly; Secure; SameSite=Lax; Max-Age=43200`. `sesi_profil` ditambahkan ke regex `tolakOrigin` (`src/worker.js:687`) supaya POST bersesi profil wajib Origin sama-situs, dan `/api/lapor` POST bersesi sudah wajib `x-pb` (`src/lapor_ai.js:139`). Keluar menghapus kuki di Path `/` dan di tiga Path lama (diubah oleh KEPUTUSAN-CAKUPAN K7 (26 Nov 2026)). Pembaca mengembalikan `pin_wajib_ganti`; bila 1, `akunAktif`, `hakMeja`, dan pembungkus rute menjawab 403 `pin_wajib_ganti` kecuali rute `gantipin`, `keluar`, dan `GET /profil` (`ALGORITMA` bagian 4). Fungsi pembaca `sesiProfilDari(env, req, kini)` hidup di berkas kecil tanpa SQL (`src/profil_sesi.js`, pola `src/masuk_sesi.js`) supaya `lapor_ai.js` tidak mengimpor `instansi.js` dan membentuk impor melingkar; SQL-nya `pfSesiDari` di `hak.js`.
 
 ## 5. Perubahan pada kode yang ada
 

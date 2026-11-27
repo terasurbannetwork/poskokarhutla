@@ -49,7 +49,10 @@
     const {bagian, hl, h, F, ikon, label, kosong, tdv, td, tbodyProv, tombolWA, pasangUrut, pasangTip, namaProv, bukaSemua} = U;
     const kab = await fetch("/data/peta_karhutla_kab.json").then(r => r.ok ? r.json() : null).catch(() => null);
     if (!kab) return p.replaceChildren(kosong("peringatan", "Data karhutla sistem gagal dimuat, coba muat ulang."));
-    const jendela = U.periode?.() || {}, {hari, dari, lebar, baris} = rakit(kab, d.kejadian || [], jendela);
+    /* mode BPBD (cakupan-wilayah CW-04): kab/kota sistem disaring ke wilayah akun; kabar BPBD sudah tersaring Worker */
+    const W = U.bpbd, jendela = U.periode?.() || {}, rk = rakit(kab, d.kejadian || [], jendela), {hari, dari, lebar} = rk;
+    const baris = W ? rk.baris.filter(x => W.cocok(x.prov_kode, x.nama)) : rk.baris;
+    if (W && !baris.length && !(d.kejadian || []).length) return p.replaceChildren(bagian("karhutla-kondisi", "karhutla", "Kondisi terkini", "", W.kosong()));
     const kataJendela = U.kataPeriode?.() || "sepekan";
     const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const tgl = s => s ? `${+s.slice(8, 10)} ${BLN[+s.slice(5, 7) - 1]}` : "–";
@@ -59,8 +62,11 @@
     const hariKe = n => new Date(Date.parse(hari) - n * 864e5).toISOString().slice(0, 10), tiga = [2, 1, 0].map(hariKe);
     const [nas, ...kl] = await Promise.all([fetch("/data/peta_karhutla.json").then(r => r.ok ? r.json() : null).catch(() => null),
       ...tiga.map(t => fetch(`/data/kluster_hari/${t}.json`).then(r => r.ok ? r.json() : null).catch(() => null))]);
-    const hot = tiga.map(t => { const i = nas?.hari?.indexOf(t) ?? -1; return i < 0 ? null : nas.nasional.hot[i]; });
-    const fs = kl.map(k => k?.w ? Object.entries(k.w).filter(([kk]) => !kk.includes("|")).reduce((s, [, v]) => s + (v[4] || 0), 0) : null);
+    /* mode BPBD: hotspot provinsi untuk akun provinsi, tidak ada untuk akun kab (hotspot tidak dipecah per kab, ubinnya tidak dirakit); firespot provinsi atau kab akun */
+    const hotSeri = !W ? nas?.nasional?.hot : W.w.tingkat === "prov" ? nas?.prov?.[W.w.prov]?.hot : null;
+    const hot = tiga.map(t => { const i = nas?.hari?.indexOf(t) ?? -1; return i < 0 || !hotSeri ? null : hotSeri[i] ?? null; });
+    const fs = kl.map(k => !k?.w ? null : !W ? Object.entries(k.w).filter(([kk]) => !kk.includes("|")).reduce((s, [, v]) => s + (v[4] || 0), 0)
+      : W.w.tingkat === "prov" ? k.w[W.w.prov]?.[4] ?? 0 : Object.entries(k.w).filter(([kk]) => kk.includes("|") && W.cocokKode(kk)).reduce((s, [, v]) => s + (v[4] || 0), 0));
     /* kolom hotspot dan firespot di tabel (pemilik 12 Nov 2026): provinsi = hotspot deck + firespot arsip; kab/kota = firespot saja (hotspot deck tidak dipecah per kab) */
     const iH = nas?.hari?.indexOf(hari) ?? -1, kH = kl[2]?.w;
     const hotProv = pk => iH < 0 || !nas?.prov?.[pk]?.hot ? null : nas.prov[pk].hot[iH];
@@ -112,12 +118,13 @@
       return h("b", {class: "dl-tren3"}, ...hot.map((v, i) => h("i", {style: `--t:${v == null ? 0 : Math.max(8, Math.round(v / m * 100))}%`, title: `${tgl(tiga[i])}: ${v == null ? "belum ada data" : F(v) + " hotspot"}`})),
         ubah == null ? null : h("small", {class: ubah > 0 ? "naik" : "turun", teks: (ubah > 0 ? "▲ " : "▼ ") + F(Math.abs(ubah)) + "%"})); })();
     const NA = v => v == null ? "NA" : F(v);
+    const tanpaHot = W && W.w.tingkat === "kab";
     const ubin = h("div", {class: "db-ubin-grid"},
-      ub("karhutla", "Hotspot " + tgl(hari), NA(hot[2]), hot[2] == null ? "dl-na" : "", "Titik panas hari itu, semua satelit dan tingkat keyakinan (sistem Centurisk97)"),
+      tanpaHot ? null : ub("karhutla", "Hotspot " + tgl(hari), NA(hot[2]), hot[2] == null ? "dl-na" : "", "Titik panas hari itu, semua satelit dan tingkat keyakinan (sistem Centurisk97)"),
       ub("peringatan", "Firespot " + tgl(hari), NA(fs[2]), fs[2] == null ? "dl-na" : fs[2] ? "merah" : "", "Titik firespot hari itu dari cluster firespot (sistem Centurisk97)"),
       ub("kalender", "Luas terbakar " + tgl(hari) + ", ha", ha(luasTot)),
       ub("karhutla", "Belum padam, ha", ha(totBelum), totBelum ? "merah" : ""),
-      ub("data", "Tren hotspot 3 hari", tren, "", tiga.map((t, i) => `${tgl(t)}: ${hot[i] == null ? "NA" : F(hot[i])}`).join(", ")),
+      tanpaHot ? null : ub("data", "Tren hotspot 3 hari", tren, "", tiga.map((t, i) => `${tgl(t)}: ${hot[i] == null ? "NA" : F(hot[i])}`).join(", ")),
       ub("pin", "Kab/kota belum padam", F(belum.length), belum.length ? "merah" : ""),
       ub("tunggu", "Tanpa kabar BPBD", F(tanpaKabar), tanpaKabar ? "oranye" : ""));
     requestAnimationFrame(() => peta(wadahPeta, baris, U, ubin, {nas, kl: kl[2], hari, tgl}));
@@ -170,7 +177,7 @@
     /* trackResize hidup: peta ikut ukuran wadah saat panel tampil (dulu mati dan peta terpotong separuh). */
     const m = petaKini = new g.maplibregl.Map({container: wadah, trackResize: true, style: "https://tiles.openfreemap.org/styles/positron", bounds: [[94.8, -11.2], [141.2, 6.2]], fitBoundsOptions: {padding: 16},
       minZoom: 3, maxZoom: 13, dragRotate: false, pitchWithRotate: false, attributionControl: {compact: true}});
-    m.addControl(new g.maplibregl.NavigationControl({showCompass: false}), "top-right"); g.DalopsKamera?.ikat(m);
+    m.addControl(new g.maplibregl.NavigationControl({showCompass: false}), "top-right"); g.DalopsKamera?.ikat(m); U.bpbd?.terbang(m);
     m.touchZoomRotate.disableRotation();
     /* saring status di puncak peta (bentuk sama dengan jenis lain): tak ada yang dipilih = semua */
     const saring = new Set(), terap = () => { if (!m.getLayer("kab-isi")) return; const f = !saring.size || saring.size === 2 ? null : saring.has("belum") ? [">", ["get", "belum"], 0] : ["==", ["get", "belum"], 0];

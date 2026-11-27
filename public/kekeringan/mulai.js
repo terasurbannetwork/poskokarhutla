@@ -10,6 +10,8 @@ PilihCantik.pasang(); /* semua <select> di <main> jadi pil (inti/pilih.js), sepe
   const j = location.pathname.replace(/^\/kekeringan\/?/, "").replace(/\/+$/, "").replace(/^index\.html$/, "");
   if (TABS.some(t => t[0] === j) && halamanAda(j)) bukaTab(j, false);
   else if (j) history.replaceState(null, "", "/kekeringan/peta");
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-07): modul hanya dimuat bila Worker menulis data-bpbd-wilayah; tanpa atribut tidak ada yang berubah */
+  if (document.documentElement.dataset.bpbdWilayah) import("/kekeringan/cakupan.js").then(m => m.pasang()).catch(e => console.warn("wilayah BPBD:", e?.message || e));
 })();
 /* panel kiri & kanan bisa ditarik untuk dilebarkan; lebar diingat per perangkat */
 (() => { const atur = (el, kunci, sisi, min, max) => { if (!el) return; const w0 = bacaLokal(kunci, null); if (w0 && innerWidth > 900) el.style.width = w0 + "px";

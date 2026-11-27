@@ -32,10 +32,15 @@ const BASI_TAMPIL = false; /* spanduk merah "Prakiraan terakhir diperbarui": dis
   const j = location.pathname.replace(/^\/banjir\/?/, "").replace(/\/+$/, "").replace(/^index\.html$/, ""), hs = location.hash.slice(1), h = ID_JADI(j || hs);
   const kj = KejAktif.dariUrl();   /* /banjir/k/B0007 atau /banjir/?k=B0007: peta + laci kejadian */
   const wil = new URLSearchParams(location.search).get("wil");   /* /banjir/peta?wil=11|Aceh Barat: langsung masuk kab itu (tautan dari /bnpb/dalops) */
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-07): modul hanya dimuat bila Worker menulis data-bpbd-wilayah, dan dimuat sebelum tab pertama dibuka supaya
+     tab di luar daftar BPBD jatuh ke Peta; tanpa atribut tidak ada yang berubah */
+  const cw = document.documentElement.dataset.bpbdWilayah ? await import("/banjir/cakupan.js").catch(e => { console.warn("wilayah BPBD:", e?.message || e); return null; }) : null;
+  cw?.saringTab();
   if (wil) { S.jalur = wil.split("|").slice(0, 2); bukaTab("peta", false); Peta.aturWilayah(); }
   else if (kj) nanti(() => KejAktif.buka(kj, false));
   else if (TABS.some(t => t[0] === h) && halamanAda(h)) bukaTab(h, !j || ID_JADI(j) !== j || !!hs);
   else if (j) history.replaceState(null, "", "/banjir/peta");
+  cw?.pasang({lewatiSaring: !!(wil || kj)}).catch(e => console.warn("wilayah BPBD:", e?.message || e));
 })();
 /* panel kiri & kanan bisa ditarik untuk dilebarkan; lebar diingat per perangkat */
 (() => { const atur = (el, kunci, sisi, min, max) => { if (!el) return; const w0 = bacaLokal(kunci, null); if (w0 && innerWidth > 900) el.style.width = w0 + "px";

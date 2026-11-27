@@ -1503,6 +1503,7 @@ html[data-situs=w] [data-t=tentang]{display:none} /* tab Tentang tidak tampil di
 </style><!-- /pantau-media-css -->
 <style>/* akun pemirsa (data-pemirsa-tab dari worker): hanya tab miliknya; tautan ke halaman lain disembunyikan (worker tetap mengalihkannya) */
 html[data-pemirsa-tab] .stat a[href="/laporan"],html[data-pemirsa-tab] header .bencana .menu{display:none}
+.cw-wadah{margin:0 0 8px}  /* pil wilayah BPBD di bawah kotak cari panel kiri (cakupan-wilayah CW-06) */
 .pemirsa-keluar{display:contents}</style>
 </head>
 <body>
@@ -1772,9 +1773,47 @@ function muatOperasiLaporan() {
 }
 /* akun pemirsa (src/pemirsa.js): worker menulis tab yang boleh dilihat di <html data-pemirsa-tab>; tab lain disembunyikan dan dialihkan ke tab pertamanya */
 const PEMIRSA = document.documentElement.dataset.pemirsaTab?.split(",").filter(Boolean) || null;
+/* akun BPBD bersesi profil (cakupan-wilayah CW-08, D13): worker menulis daftar izin tab di <html data-bpbd-tab>, terpisah dari data-pemirsa-tab
+   supaya CSS pemirsa tidak ikut berlaku. Tab tampil = daftar izin dikurangi TAB_SEMBUNYI (tab yang disembunyikan pemilik tetap tersembunyi).
+   Bila kedua atribut ada, dipakai irisannya. Jalur pemirsa tidak berubah. */
+const BPBD_TAB = document.documentElement.dataset.bpbdTab?.split(",").filter(Boolean) || null;
+const tabIzin = () => { const b = BPBD_TAB && BPBD_TAB.filter(t => !TAB_SEMBUNYI.has(t)); return PEMIRSA && b ? PEMIRSA.filter(t => b.includes(t)) : PEMIRSA || b; };
+/* cakupan wilayah BPBD di layar (CW-06, CW-08): data-bpbd-wilayah dibaca public/inti/wilayah_bpbd.js. Ini TAMPILAN, bukan penjaga hak
+   (hak dijaga Worker). CW.aktif() = saringan wilayah berlaku; "Seluruh Indonesia" di pil melepasnya sampai halaman dimuat ulang. */
+const CW = window.CW = {w: null, M: null, nasional: false, batas: [], pilEl: null,
+  aktif() { return !!this.w && !this.nasional; },
+  nama() { return this.M ? this.M.namaDaerah(this.w) : "daerah ini"; },   /* teks seragam dari inti (D16): nama daerah tanpa awalan BPBD */
+  /* butir berkode provinsi (dan nama kab untuk BPBD kab/kota); wilayah tidak lengkap = tidak cocok */
+  cocok(prov, kab) { return !!this.M && this.M.cocok(this.w, prov, kab); },
+  /* butir berkoordinat: provinsi cukup kode provinsinya; kab/kota diuji ke poligon batasnya (batas tidak ketemu = tidak cocok, tanpa tebakan) */
+  titik(prov, lon, lat) { if (!this.w || !this.M) return false; if (this.w.tingkat === "prov" && prov != null) return String(prov).slice(0, 2) === this.w.prov;
+    return this.batas.some(f => this.M.dalamPoligon(this.w, +lon, +lat, f)); },
+  /* batas sudah dicoba dimuat dan tidak ketemu: daftar berkoordinat belum bisa disaring, bukan kosong (D23) */
+  batasGagal() { return !!this.w && this._batas === 2 && !this.batas.length; },
+  belumTermuat() { return this.M ? this.M.belumTermuat(this.w) : ""; },
+  kosong(apa) { return `<div class="kosong">${esc(this.M ? this.M.kosong(this.w, apa) : "")}.</div>`; },
+  /* kosong untuk daftar yang disaring lewat titik(): batas gagal = belum termuat */
+  kosongTitik(apa) { return this.batasGagal() ? `<div class="kosong">${esc(this.belumTermuat())}.</div>` : this.kosong(apa); }};
+CW.siap = document.documentElement.dataset.bpbdWilayah ? import("/inti/wilayah_bpbd.js").then(m => { CW.M = m; CW.w = m.baca(); if (CW.w) m.pasangCss(); })
+  .catch(e => console.warn("wilayah BPBD:", e?.message || e)) : Promise.resolve();
+/* batas daerah dari berkas yang sudah dipakai peta (geo/provinsi, geo/kabupaten/<prov>); dimuat sekali */
+CW.muatBatas = async () => { const w = CW.w; if (!w || CW._batas) return; CW._batas = 1;
+  try { const fc = w.tingkat === "prov" ? S.geo.prov : S.geo.kab[w.prov] ||= await muatJSON(`geo/kabupaten/${w.prov}.json`);
+    CW.batas = CW.M.cariBatas(w, fc?.features || [], {prov: f => w.tingkat === "prov" ? String(f.properties?.kode ?? "") : w.prov, nama: f => f.properties?.kab ?? ""}); }
+  catch (e) { CW.batas = []; console.warn("batas BPBD:", e?.message || e); } finally { CW._batas = 2; } };
+CW.jalur = () => !CW.batas.length ? [] : CW.w.tingkat === "prov" ? [CW.w.prov] : [CW.w.prov, CW.batas[0].properties.kab];
+CW.bingkai = () => { if (CW.aktif() && peta) CW.M.terbang(peta, CW.w, CW.batas, {prov: () => CW.w.prov, nama: f => f.properties?.kab ?? "", padding: kiriPad()}); };
+/* pil di bawah kotak cari panel kiri: "Seluruh Indonesia" melepas saringan wilayah dan zoom; daftar tab tetap (UT-6) */
+CW.pasangPil = () => { if (!CW.w || CW.pilEl) return; const cari = $("#cari")?.closest(".cari"); if (!cari) return;
+  const wadah = document.createElement("div"); wadah.className = "cw-wadah"; cari.after(wadah);
+  CW.pilEl = CW.M.pil(wadah, CW.w, {
+    saatNasional: () => { CW.nasional = true; sudah.prioritas = 0; S.jalur = []; renderCrumb(); nanti(() => Peta.aturWilayah()); },
+    saatDaerah: () => { CW.nasional = false; sudah.prioritas = 0; S.jalur = CW.jalur(); renderCrumb(); nanti(() => Peta.aturWilayah()); }});
+  CW.pilEl?.batasHilang(!CW.batas.length); };
 function bukaTab(id, dorong = true) {
-  if (PEMIRSA && !PEMIRSA.includes(id === "kompleks" ? "insight" : ALIAS[id]?.[0] ?? id)) id = PEMIRSA[0];
-  if (id === "dalops") return location.assign("/bnpb/dalops");   /* tab Dalops = pintu ke Pantau Dalops staf (pemilik 13 Nov 2026) */
+  const IZ = tabIzin();
+  if (IZ && !IZ.includes(id === "kompleks" ? "insight" : ALIAS[id]?.[0] ?? id)) id = IZ[0];
+  if (id === "dalops") return location.assign(BPBD_TAB ? "/instansi/dalops" : "/bnpb/dalops");   /* tab Dalops = pintu ke Pantau Dalops staf (pemilik 13 Nov 2026); BPBD ke Dalops daerahnya (D15) */
   if (id !== "ringkasan") lengkapiKluster();
   const dl = document.querySelector("#dlgLaci"); if (dl?.open) dl.close();
   if (ALIAS[id]) { const [t, sub] = ALIAS[id]; if (sub) S.poskoSub = sub; id = t; }
@@ -1811,7 +1850,7 @@ const TAB_SEMBUNYI = new Set(["ringkasan", "posko", "informasi", "kompleks", "sa
 const IK_TAB = {dalops: '<path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4M8 12l2-3 2 2 4-4"/>', operasi: '<path d="M10 14 3 12l1-2 7 1 4-6h2l-2 7 5 1 1-2h2l-1 4 1 4h-2l-1-2-5 1 2 7h-2l-4-6-7 1-1-2z"/>', pelaporan: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', foto: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', peta: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>', insight: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', berita: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>',
   tren: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', satelit: '<path d="m13 7-3 3 4 4 3-3zM9 11 5 7l2-2 4 4M15 13l4 4-2 2-4-4"/><path d="M4 20a8 8 0 0 0 8-8"/>', kompleks: IKON.api, dampak: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>', metode: '<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/>', sim: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
   monitor: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', saham: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>', posko: IKON.posko, informasi: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', tentang: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', ringkasan: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>'};
-{ const tb = ([k, n]) => `<button data-t="${k}"${k === "operasi" ? " hidden" : ""} aria-current="${k === "peta" ? "page" : "false"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK_TAB[k] || ""}</svg>${n}</button>`, TB = TABS.filter(t => PEMIRSA ? PEMIRSA.includes(t[0]) : !TAB_SEMBUNYI.has(t[0]));
+{ const tb = ([k, n]) => `<button data-t="${k}"${k === "operasi" ? " hidden" : ""} aria-current="${k === "peta" ? "page" : "false"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK_TAB[k] || ""}</svg>${n}</button>`, IZ = tabIzin(), TB = TABS.filter(t => IZ ? IZ.includes(t[0]) : !TAB_SEMBUNYI.has(t[0]));
   $("#tabs").innerHTML = (TB.length <= 12 ? TB.map(tb).join("") : TB.slice(0, 10).map(tb).join("") + `<details class="lainnya"><summary>Lainnya</summary><div class="menu">${TB.slice(10).map(tb).join("")}</div></details>`)
     + (PEMIRSA ? `<form method="get" action="/api" class="pemirsa-keluar"><button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>API</button></form>`   /* dokumentasi API untuk akun mitra (pemilik 23 Okt 2026) */ : "");   /* keluar: ikon di kepala (#keluar), untuk admin dan pemirsa */
   /* menu Lainnya menempel tepat di bawah tombolnya (posisi fixed supaya tidak terpotong nav yang bisa digulir) */
@@ -3414,7 +3453,8 @@ const Tabel = {
   urut: "level", turun: true, q: "", hal: 0, per: 50, prov: null,
   baris() {
     const q = this.q.toLowerCase();
-    let r = S.kluster.features.map(f => f.properties).filter(p => (!this.prov || this.prov.split(",").includes(p.prov)) && (!q || `${p.id} ${p.kec} ${p.kab} ${namaProv(p.prov)}`.toLowerCase().includes(q)));
+    const cw = CW.aktif();   /* akun BPBD (CW-08): hanya cluster api di daerahnya */
+    let r = S.kluster.features.map(f => f.properties).filter(p => (!cw || CW.cocok(p.prov, p.kab)) && (!this.prov || this.prov.split(",").includes(p.prov)) && (!q || `${p.id} ${p.kec} ${p.kab} ${namaProv(p.prov)}`.toLowerCase().includes(q)));
     const k = this.urut, s = this.turun ? -1 : 1;
     const v = p => k === "rs" ? p.wt?.rs ?? -1 : p[k];   /* rs = deteksi 7 hari / rata-rata titik setahun di lokasi (watak_kluster.py) */
     r.sort((a, b) => (v(a) > v(b) ? 1 : v(a) < v(b) ? -1 : 0) * s || b.n - a.n);
@@ -3422,7 +3462,7 @@ const Tabel = {
   },
   render() {
     const el = $("#kompleks"); if (!S.kluster) return;
-    const r = this.baris(), hal = r.slice(this.hal * this.per, (this.hal + 1) * this.per), jml = Math.ceil(r.length / this.per);
+    const r = this.baris(), cw = CW.aktif(), hal = r.slice(this.hal * this.per, (this.hal + 1) * this.per), jml = Math.ceil(r.length / this.per);
     const kol = [["id", "Kode"], ["level", "Status"], ["prov", "Provinsi"], ["kab", "Kab/Kota"], ["kec", "Kecamatan"], ["px24", "Piksel 24 j", 0, 1], ["hari", "Durasi", 0, 1], ["n", "Deteksi", 0, 1], ["luas", "Luas (ha)", 0, 1], ["fwi", "FWI", 0, 1], ["dc", "DC", 0, 1], ["rs", "× biasa", 0, 1]];
     const KOL_TIP = {px24: "Jumlah piksel api VIIRS 375 m dalam 24 jam terakhir", fwi: "Fire Weather Index: potensi api menyala dan menjalar dari cuaca hari ini",
       dc: "Drought Code: kekeringan lapisan organik dalam/gambut. Makin tinggi makin kering; di atas 300 api cenderung membara lama dan susah padam",
@@ -3443,7 +3483,8 @@ const Tabel = {
     }
     /* pilihan provinsi bisa datang dari strip prioritas juga: pemilih ikut */
     const PV = this.prov ? this.prov.split(",") : [], sp = $("#tprov"); [...sp.options].forEach(o => o.selected = o.value ? PV.includes(o.value) : !PV.length); PilihCantik.label(sp);
-    $("#tjudul").innerHTML = this.prov ? `${Insight.hl(fmt(r.length) + " cluster")} aktif ${window.KonsesiF?.hanya || window.KonsesiF?.jenis ? "di dalam areal konsesi " : ""}di ${esc(PV.length > 3 ? PV.length + " provinsi" : PV.map(namaProv).join(", "))} <button class="br-lb br-lb-k" style="--w:#1d4e89;font-size:11px;vertical-align:3px" data-semua>Semua provinsi ✕</button>` : `${Insight.hl(fmt(r.length) + " cluster")} kebakaran aktif ${[window.KonsesiF?.hanya || window.KonsesiF?.jenis ? "di dalam areal konsesi" : "", window.KonsesiF?.gambut ? "di lahan gambut" : ""].filter(Boolean).join(" dan ") || "di seluruh Indonesia"}`;
+    (sp.closest(".pc") || sp).hidden = cw;   /* BPBD: pemilih provinsi tidak dipakai, daftar sudah daerahnya */
+    $("#tjudul").innerHTML = cw && !this.prov ? (r.length ? `${Insight.hl(fmt(r.length) + " cluster")} kebakaran aktif di ${esc(CW.nama())}` : esc(CW.M.kosong(CW.w, "cluster api"))) : this.prov ? `${Insight.hl(fmt(r.length) + " cluster")} aktif ${window.KonsesiF?.hanya || window.KonsesiF?.jenis ? "di dalam areal konsesi " : ""}di ${esc(PV.length > 3 ? PV.length + " provinsi" : PV.map(namaProv).join(", "))} <button class="br-lb br-lb-k" style="--w:#1d4e89;font-size:11px;vertical-align:3px" data-semua>Semua provinsi ✕</button>` : `${Insight.hl(fmt(r.length) + " cluster")} kebakaran aktif ${[window.KonsesiF?.hanya || window.KonsesiF?.jenis ? "di dalam areal konsesi" : "", window.KonsesiF?.gambut ? "di lahan gambut" : ""].filter(Boolean).join(" dan ") || "di seluruh Indonesia"}`;
     $("#tjudul").onclick = e => { if (e.target.closest("[data-semua]")) { Tabel.prov = null; Tabel.hal = 0; document.querySelectorAll("#prioritas details[data-pr][open]").forEach(x => x.open = false); nanti(() => Tabel.render()); } };
     $("#th").innerHTML = `<tr>${kol.map(([k, n, s, num]) => `<th class="${num ? "n" : ""}"${KOL_TIP[k] ? ` title="${KOL_TIP[k]}"` : ""} aria-sort="${this.urut === (s || k) ? (this.turun ? "descending" : "ascending") : "none"}"><button data-k="${s || k}">${n}<i>${this.urut === (s || k) ? (this.turun ? "↓" : "↑") : ""}</i></button></th>`).join("")}</tr>`;
     $("#tb").innerHTML = hal.length ? hal.map(p => `<tr><td><button class="link kp-id" data-id="${p.id}">${p.id}</button></td><td><span class="pill l${p.level}" title="${esc(S.meta.status[p.level])}">${["Pencegahan", "Patroli", "Awal", "Prioritas"][p.level]}</span></td>
@@ -3490,7 +3531,10 @@ async function renderPrioritas() {
   const b = new Map((S.bnpb?.rows || []).map(r => [r.Provinsi, r])), asap = Lapis.cache.asap, M = Tren.musim;
   const t = new Date(Date.now() + 7 * 36e5), das = t.getUTCMonth() * 3 + Math.min(2, Math.floor((t.getUTCDate() - 1) / 10));
   const G = S.fwi.grid, hari = G[0].hari.map(h => h.tgl), i0 = Math.max(0, hari.indexOf(S.fwi.hari_ini)), hr = hari.slice(i0, i0 + 4);
-  const kartu = S.meta.prioritas.map(k => {
+  /* akun BPBD (CW-08): BPBD provinsi hanya kartu provinsinya; BPBD kab/kota tidak (kartu ini agregat seluruh provinsi) */
+  const cw = CW.aktif(), daftarP = cw ? (CW.w.tingkat === "prov" ? S.meta.prioritas.filter(k => k === CW.w.prov) : []) : S.meta.prioritas;
+  $("#prioritas").hidden = cw && !daftarP.length; if (cw && !daftarP.length) return;
+  const kartu = daftarP.map(k => {
     const w = S.wilayah[k] || {}, kl = klusterDi(k), bn = S.meta.bnpb[k] ? b.get(S.meta.bnpb[k]) : null, lv = Math.max(0, ...kl.map(f => f.properties.level));
     const harian = Object.entries(w.harian || {}).sort().slice(-8), mh = Math.max(1, ...harian.map(h => h[1]));
     const kmrIso = new Date(new Date(S.meta.hari_wib + "T12:00:00+07:00") - 864e5).toISOString().slice(0, 10), kmr = (w.harian || {})[kmrIso] || 0;
@@ -3537,7 +3581,7 @@ async function renderPrioritas() {
   /* halaman Kompleks api: strip 9 provinsi prioritas di atas tabel; klik provinsi = saring tabel + kartu rinciannya */
   const pil = Tabel.prov, kp = kartu.find(x => x.k === pil);
   const totP = kartu.reduce((a, x) => a + x.np, 0), provP = kartu.filter(x => x.np).length;
-  $("#prioritas").innerHTML = `<div class="head"><div><h2>${Insight.hl(fmt(totP) + " cluster prioritas")} tersebar di ${Insight.hl(provP + " provinsi")}</h2></div></div>
+  $("#prioritas").innerHTML = `<div class="head"><div><h2>${cw ? `${Insight.hl(fmt(totP) + " cluster prioritas")} di ${esc(namaProv(CW.w.prov))}` : `${Insight.hl(fmt(totP) + " cluster prioritas")} tersebar di ${Insight.hl(provP + " provinsi")}`}</h2></div></div>
     <div class="pr-list">${kartu.sort((a, b) => b.lv - a.lv || b.np - a.np || b.nk - a.nk).map(x => `<details class="pr-row l${x.lv}" data-pr="${x.k}"${x.k === pil ? " open" : ""}>
       <summary>${lambang(x.k)}<span class="pr-n"><b>${esc(namaProv(x.k))}</b></span>
         ${[["api", x.np, "prioritas", "#c9503a", x.np > 0], ["titik", x.nk, "cluster", "#e58a45"], ["kal", x.kmr, "titik kemarin", "#5f6fb0"], ["fwi", x.fw, "FWI maks", "#a9402f", x.fw >= 14]].map(([ik, v, l, w, b]) => `<span class="pr-st${b ? " bahaya" : ""}" style="--w:${w}">${ikon(ik, w)}<span><b>${fmt(v)}</b><small>${l}</small></span></span>`).join("")}
@@ -3832,14 +3876,14 @@ const Tren = {
     const D = this.data, kel = {};
     for (const [k, v] of Object.entries(D.kec)) { const [pv, kb, kc] = k.split("|"), kk = this.rt === "kec" ? k : pv + "|" + kb;
       const r = kel[kk] ||= {kunci: kk, jenis: this.rt, prov: pv, kab: kb, nama: this.rt === "kec" ? kc : kb, v: D.tahun.map(() => 0)}; v.forEach((x, i) => r.v[i] += x); }
-    return skorRiwayat(Object.values(kel), D.tahun).filter(r => { const P = String(this.rprov || "").split(",").filter(Boolean); return P.length ? P.includes(r.prov) : PRIO.includes(r.prov); }); },
+    return skorRiwayat(Object.values(kel), D.tahun).filter(r => { const P = String(this.rprov || "").split(",").filter(Boolean); return (P.length ? P.includes(r.prov) : PRIO.includes(r.prov)) && (!CW.aktif() || CW.cocok(r.prov, r.kab)); }); },
   peringkatHTML() {
     const daf = this._daf = this.peringkat(), per = 50, hal = daf.slice(this.rh * per, (this.rh + 1) * per), jml = Math.ceil(daf.length / per), th = this.data.tahun;
     const lv = {"Sangat tinggi": 3, "Tinggi": 2, "Sedang": 1, "Rendah": 0};
     const sangat = daf.filter(r => r.kelas === "Sangat tinggi").length, jenis = this.rt === "kec" ? "kecamatan" : "kabupaten/kota";
     return `<div class="head" style="margin-top:22px"><div><h2>${Insight.hl(fmt(sangat) + " " + jenis)} berisiko sangat tinggi di ${this.rprov ? esc(String(this.rprov).split(",").map(namaProv).join(", ")) : "9 provinsi yang sering mengalami karhutla"}</h2></div>
       <div id="rkCtl" class="rk-ctl"><div class="seg"><button data-rt="kec" aria-pressed="${this.rt === "kec"}">Kecamatan</button><button data-rt="kab" aria-pressed="${this.rt === "kab"}">Kab/Kota</button></div>
-      ${(Insight.st.rkProv = this.rprov, Insight.selProvMulti("rkProv"))}
+      ${CW.aktif() ? "" : (Insight.st.rkProv = this.rprov, Insight.selProvMulti("rkProv"))}
       </div></div>
       <div class="tw"><table><thead><tr><th class="n">#</th><th>${this.rt === "kec" ? "Kecamatan" : "Kab/Kota"}</th>${this.rt === "kec" ? "<th>Kab/Kota</th>" : ""}<th>Provinsi</th><th class="n">Skor</th><th>Kelas</th><th class="n">Tahun terbakar</th><th class="n">Total titik</th><th class="n">Tahun puncak</th><th class="n">Tren</th><th>Pola ${th[0]}–${th[th.length - 1]}</th></tr></thead><tbody>
       ${hal.map((r, i) => { const m = Math.max(...r.v, 1); return `<tr class="klik" data-ri="${this.rh * per + i}" tabindex="0"><td class="n num">${this.rh * per + i + 1}</td><td><b>${esc(r.nama)}</b></td>${this.rt === "kec" ? `<td>${esc(r.kab)}</td>` : ""}<td>${esc(namaProv(r.prov))}</td>
@@ -3850,11 +3894,11 @@ const Tren = {
   /* kalender periode berbahaya: peluang tiap dasarian masuk 10% dasarian tersibuk provinsinya (scripts/data/musim.py) */
   siaga(p) { const i = p.map((v, j) => v >= .3 ? j : -1).filter(j => j >= 0); return i.length ? DAS(i[0]) + " – " + DAS(i[i.length - 1]) : "tidak ada"; },
   musimHTML() {
-    const M = this.musim; if (!M) return "";
+    const M = this.musim; if (!M || (CW.aktif() && !M.prov[CW.w.prov])) return "";
     const kunci = {semua: "p_semua", el_nino: "p_el_nino", biasa: "p_biasa"}[this.mMode];
     const t = new Date(Date.now() + 7 * 36e5), kini = t.getUTCMonth() * 3 + Math.min(2, Math.floor((t.getUTCDate() - 1) / 10));
     const warna = v => v < .05 ? "var(--surface)" : `color-mix(in oklch, #c9503a ${Math.round(25 + v * 75)}%, #e3b94e)`;
-    const baris = PRIO.filter(k => M.prov[k]).map(k => { const o = M.prov[k], pp = o[kunci];
+    const baris = (CW.aktif() ? [CW.w.prov] : PRIO).filter(k => M.prov[k]).map(k => { const o = M.prov[k], pp = o[kunci];
       return `<div class="nm" data-mp="${k}" aria-current="${k === this.prov}" title="Tampilkan ${esc(o.nama)}">${esc(namaProv(k))}</div>`
         + pp.map((v, j) => `<div class="c${j === kini ? " kini" : ""}" style="background:${warna(v)}" data-tip="<b>${esc(namaProv(k))}</b> · ${DAS(j)}<br>Peluang periode api besar: ${Math.round(v * 100)}%<br>Rata-rata titik: ${fmt(Math.round(o.rata[j]))}">${v < .05 ? "" : Math.round(v * 100)}</div>`).join("")
         + `<div class="sg num">${this.siaga(pp) === "tidak ada" ? `<em class="br-lb" style="--w:#8a96a8">tidak ada</em>` : `<em class="br-lb" style="--w:#c9503a">${this.siaga(pp).replace(" – ", " → ")}</em>`}</div>`; }).join("");
@@ -3952,6 +3996,8 @@ const Tren = {
     if (!this.cache[berkas]) { el.innerHTML = `<div class="kosong"><div class="spin"></div>Memuat arsip…</div>`;
       try { this.cache[berkas] = await muatJSON(berkas); } catch (e) { if (this.sumber === "modis") { this.sumber = "viirs"; return this.render(); } el.innerHTML = `<div class="kosong">Arsip belum tersedia.</div>`; return; } }
     this.data = this.cache[berkas];
+    /* akun BPBD (CW-08, Q12): Tren hanya provinsinya; pemilih provinsi tidak dirakit; BPBD kab/kota: peringkat dan kecamatan hanya kab/kotanya */
+    const cw = CW.aktif(); if (cw) { this.prov = CW.w.prov; this.rprov = CW.w.prov; }
     /* "semua" = gabungan 9 provinsi yang sering mengalami karhutla: deret bulanan dijumlahkan per tahun */
     const gab = this.prov === "semua", PV = gab ? PRIO : String(this.prov).split(","), D = this.data, th = D.tahun;   /* beberapa provinsi dipilih = deretnya dijumlahkan */
     const P = PV.length > 1 ? Object.fromEntries(th.map(t => [t, PV.reduce((acc, k) => { (D.prov[k]?.[t] || []).forEach((v, m) => acc[m] = (acc[m] || 0) + v); return acc; }, [])])) : D.prov[PV[0]] || {}, tot = t => (P[t] || []).reduce((a, b) => a + b, 0);
@@ -3967,12 +4013,12 @@ const Tren = {
     const rataBln = f => { const ts = thL.filter(t => EN.has(String(t)) === f); return BULAN.map((_, m) => ts.reduce((a, t) => a + ((P[t] || [])[m] || 0), 0) / Math.max(1, ts.length)); };
     const iklimEN = rataBln(true), iklimB = rataBln(false), rataTh = f => { const ts = thL.filter(t => EN.has(String(t)) === f); return ts.reduce((a, t) => a + tot(t), 0) / Math.max(1, ts.length); };
     const rEN = rataTh(true), rB = rataTh(false);
-    const kec = Object.entries(D.kec).filter(([k]) => PV.some(p => k.startsWith(p + "|"))).map(([k, v]) => { const [pk, kb, kc] = k.split("|");
+    const kec = Object.entries(D.kec).filter(([k]) => PV.some(p => k.startsWith(p + "|")) && (!cw || CW.cocok(...k.split("|")))).map(([k, v]) => { const [pk, kb, kc] = k.split("|");
       return {pk, kab: kb, kec: kc, tahun: v.filter(x => x >= 10).length, total: v.reduce((a, b) => a + b, 0), ini: v[v.length - 1]}; })
       .sort((a, b) => b[this.urutKec] - a[this.urutKec] || b.total - a.total).slice(0, 25);
     const perm = S.permanen.filter(x => PV.includes(x.prov));
     /* kartu bergaya Insight; pemilih sumber & provinsi masuk ke kepala kartu pertama; angka ringkasan di judul */
-    const kontrol = `<select id="tProv" multiple aria-label="Pilih provinsi"><option value="semua" ${gab ? "selected" : ""}>Semua provinsi (9)</option>${provs.map(k => `<option value="${k}" ${!gab && PV.includes(k) ? "selected" : ""}>${esc(namaProv(k))}</option>`).join("")}</select>`;
+    const kontrol = cw ? "" : `<select id="tProv" multiple aria-label="Pilih provinsi"><option value="semua" ${gab ? "selected" : ""}>Semua provinsi (9)</option>${provs.map(k => `<option value="${k}" ${!gab && PV.includes(k) ? "selected" : ""}>${esc(namaProv(k))}</option>`).join("")}</select>`;
     const segSumber = `<div class="seg" id="tSumber"><button data-s="modis" aria-pressed="${this.sumber === "modis"}">MODIS 2002–${ini}</button><button data-s="viirs" aria-pressed="${this.sumber === "viirs"}">VIIRS 2015–${ini}</button></div>`;
     /* pilihan sumber data memengaruhi semua kartu: di atas, di luar kartu */
     el.innerHTML = `<div class="tren-sumber">${segSumber}</div><div class="tren-ex">${(() => {
@@ -4017,13 +4063,14 @@ const Tren = {
       ${kec.map((k, i) => { const f = k.tahun / th.length, w = f >= .85 ? "#c9503a" : f >= .6 ? "#e58a45" : "#e3b94e";
         return `<tr class="klik" data-kl="${esc(k.pk + "|" + k.kab + "|" + k.kec)}" tabindex="0"><td class="n num"><span class="kl-no">${i + 1}</span></td><td><b>${esc(k.kec)}</b></td><td>${esc(k.kab)}</td><td>${esc(namaProv(k.pk))}</td>
           <td><em class="br-lb" style="--w:${w}">${k.tahun} / ${th.length} tahun</em></td><td class="n num">${fmt(k.total)}</td><td class="n num">${fmt(k.ini)}</td></tr>`;   /* angka polos, bukan label (pemilik, 15 Okt 2026) */ }).join("") || `<tr><td colspan="7" class="kosong">Tidak ada kecamatan dengan ≥ 10 titik setahun.</td></tr>`}</tbody></table></div>`;
-    $("#tProv").onchange = e => { this.prov = PilihCantik.nilai(e.target).join(",") || "semua"; nanti(() => this.render()); };
+    if ($("#tProv")) $("#tProv").onchange = e => { this.prov = PilihCantik.nilai(e.target).join(",") || "semua"; nanti(() => this.render()); };
     headKeKartu(el, "Tren", false);
     tipDariTitle(el);
     /* kartu riwayat panjang yang pindah dari Insight (pemilik, 17 Okt 2026): luas terbakar, El Niño, BNPB, dunia, penempatan regu */
     /* tidak bergantung pada pilihan Tren: dibangun sekali, simpulnya dipakai ulang tiap Tren.render (tanpa kedip, menu provinsi tetap) */
     const rw = el.querySelector("#trenRiwayat");
-    if (this._rw) rw.replaceWith(this._rw);
+    if (cw) rw.remove();   /* kartu riwayat panjang (luas, El Niño, BNPB, dunia, regu) = seri nasional: disembunyikan untuk BPBD */
+    else if (this._rw) rw.replaceWith(this._rw);
     else Insight.siap().then(async () => { if (!rw.isConnected) return;
       rw.innerHTML = Insight.kartu(Insight.TREN); Insight.pasang(rw);
       const regu = await window.Cerita?.reguKartu?.().catch(() => "");
@@ -4494,6 +4541,9 @@ const Insight = {
     const el = $("#insight");
     if (!this.data.mo) { el.innerHTML = `<div class="kosong"><div class="spin"></div>Menyiapkan insight…</div>`;
       try { await this.siap(); } catch (e) { el.innerHTML = `<div class="kosong">Data insight belum tersedia.</div>`; return; } }
+    /* akun BPBD (CW-08, Q12): tab Insight hanya cluster api di daerahnya (#prioritas, #kompleks); kartu Insight = agregat nasional dan lintas provinsi */
+    if (CW.aktif()) { el.innerHTML = ""; el.hidden = true; return; }
+    el.hidden = false;
     el.innerHTML = this.kartu(this.EX);
     this.pasang(el);
   },
@@ -4580,6 +4630,23 @@ function negaraMedia(d, nama = "") { d = (d || "").replace(/^www\./, "");
   return /\.(com|org|net|news|tv|us)$/.test(d) ? "Amerika Serikat" : ""; }
 const TOPIK_B = {kejadian: "Kejadian api", asap_kesehatan: "Asap & kesehatan", penanganan: "Penanganan", hukum: "Hukum", kebijakan_anggaran: "Kebijakan & anggaran", dampak: "Dampak", cuaca_iklim: "Cuaca & iklim", pencegahan_restorasi: "Pencegahan"};
 const WARNA_T = {kejadian: "#c9503a", asap_kesehatan: "#9a7448", penanganan: "#4f8fc4", hukum: "#5f6fb0", kebijakan_anggaran: "#2b8c86", dampak: "#e58a45", cuaca_iklim: "#e3b94e", pencegahan_restorasi: "#5a9e74"};
+/* berita satu daerah BPBD (CW-08): artikel dan cerita disaring dengan aturan cocok() yang sama dengan Worker; deret harian, topik, dan media
+   dihitung ulang dari artikel tersaring (hitungan tampilan, bukan angka pipeline baru). Tanggal sumbu tetap sama dengan data nasional. */
+function beritaWilayah(D) {
+  const w = CW.w, cc = (pv, kb) => w.tingkat === "prov" ? (pv || []).some(p => CW.cocok(p)) : (kb || []).some(k => { const [p, n] = String(k).split("|"); return CW.cocok(p, n); });
+  const artikel = D.artikel.filter(a => cc(a.prov, a.kab)), cerita = (D.cerita || []).filter(c => cc(c.prov, c.kab)), L3 = ["negatif", "netral", "positif"], harian = {}, crt = {};
+  for (const t of Object.keys(D.harian)) harian[t] = {n: 0, n_nas: 0, n_int: 0, cerita: 0, situasi_n: [0, 0, 0], respons_n: [0, 0, 0], emosi: {}, per_topik: {}, situasi_rata: 0, respons_rata: 0};
+  for (const a of artikel) { const t = a.tgl.slice(0, 10), x = harian[t]; if (!x) continue;
+    x.n++; a.asal === "internasional" ? x.n_int++ : x.n_nas++; x.situasi_rata += a.situasi || 0;
+    const i = L3.indexOf(a.label_situasi), j = L3.indexOf(a.label_respons); if (i >= 0) x.situasi_n[i]++; if (j >= 0) x.respons_n[j]++;
+    for (const e of Berita.emosi(a)) x.emosi[e] = (x.emosi[e] || 0) + 1; for (const k of a.topik || []) x.per_topik[k] = (x.per_topik[k] || 0) + 1;
+    if (a.cerita) (crt[t] ||= new Set()).add(a.cerita); }
+  for (const [t, x] of Object.entries(harian)) { if (x.n) x.situasi_rata /= x.n; x.cerita = crt[t]?.size || 0; }
+  const md = {}; for (const a of artikel) md[a.sumber] = (md[a.sumber] || 0) + 1;
+  const media = Object.entries(md).map(([sumber, n]) => ({sumber, n})).sort((a, b) => b.n - a.n).slice(0, 30);
+  return {...D, artikel, cerita, harian, prov_harian: undefined, media, media_nas: media, sorotan: [], sorotan_nas: [],
+    lonjakan: w.tingkat === "prov" ? (D.lonjakan || []).filter(x => x.prov === w.prov) : [], celah: (D.celah || []).filter(c => cc([c.prov], [c.kab]))};
+}
 const Berita = {
   d: null, f: {prov: "", topik: "", sent: "", q: "", hal: 0}, rentang: 30, peta: null,
   lbl: v => v <= -.15 ? ["memburuk", "#c9503a"] : v >= .15 ? ["membaik", "#5a9e74"] : ["netral", "#8a96a8"],
@@ -4593,7 +4660,7 @@ const Berita = {
     /* baris kotak angka dihapus (permintaan pemilik): angkanya masuk ke judul kartu masing-masing */
     this._n7 = [n7, n7lalu];
     el.innerHTML = `<div id="brEx"></div>`;
-    $("#brEx").innerHTML = [this.exHarian(), `<div id="brSent">${this.exSentimen()}</div>`, this.exPeta(), this.exSorotan(), /* Celah liputan disembunyikan dulu (pemilik, 13 Okt 2026): this.exCelah(lonj) */ this.exTopik(), this.exDaftar(), this.exVideo(), this.exSosmed()].join("");
+    $("#brEx").innerHTML = [this.exHarian(), `<div id="brSent">${this.exSentimen()}</div>`, this.exPeta(), this.exSorotan(), /* Celah liputan disembunyikan dulu (pemilik, 13 Okt 2026): this.exCelah(lonj) */ this.exTopik(), this.exDaftar(), ...(CW.aktif() ? [] : [this.exVideo(), this.exSosmed()])].join("");   /* video dan media sosial tanpa lokasi lengkap: disembunyikan untuk BPBD */
     this.pasangPeta(); this.ikat(); },
   /* 1. volume harian berwarna nada situasi + titik panas nasional 8 hari terakhir */
   exHarian() {
@@ -4604,7 +4671,7 @@ const Berita = {
     const sn = t => { const x = D.harian[t], v = x.situasi_n || [0, 0, 0], tot = v[0] + v[1] + v[2]; return tot ? v.map(c => c * x.n / tot) : [x.n, 0, 0]; };
     const jml = t => D.harian[t].n;
     const W = 940, L = 44, R = 50, T = 26, B = 228, gap = (W - L - R) / n, bw = gap * .7, mx = Math.max(1, ...hari.map(jml));
-    const titik = {}; for (const k of Object.keys(S.wilayah || {})) for (const [t, v] of Object.entries(S.wilayah[k].harian || {})) if (!k.includes("|")) titik[t] = (titik[t] || 0) + v;
+    const cw = CW.aktif(), titik = {}; for (const k of Object.keys(S.wilayah || {})) for (const [t, v] of Object.entries(S.wilayah[k].harian || {})) if (!k.includes("|") && (!cw || (CW.w.tingkat === "prov" && k === CW.w.prov))) titik[t] = (titik[t] || 0) + v;   /* BPBD provinsi: titik panas provinsinya; BPBD kab/kota: tanpa garis (tidak ada deret harian per kab di sini) */
     const mt = Math.max(1, ...hari.map(t => titik[t] || 0)), ada = hari.filter(t => titik[t] != null);
     const Y = v => B - v / mx * (B - T), YT = v => B - v / mt * (B - T), X = i => L + i * gap + gap / 2;
     const tglP = t => new Date(t + "T12:00:00+07:00").toLocaleDateString("id-ID", {weekday: "long", day: "numeric", month: "long", year: "numeric"});
@@ -4623,7 +4690,7 @@ const Berita = {
     /* judul: rentang terpilih vs rentang sama sebelumnya */
     const ini = hari.reduce((a, t) => a + jml(t), 0), lalu = semua.slice(-2 * n, -n).reduce((a, t) => a + jml(t), 0), d = lalu ? Math.round((ini / lalu - 1) * 100) : null;
     const judul = `${Insight.hl(fmt(ini) + " berita")} karhutla dalam ${n} hari terakhir${d != null && semua.length >= 2 * n ? `, ${Insight.hl((d >= 0 ? "naik " : "turun ") + Math.abs(d) + "%")} dari ${n} hari sebelumnya` : ""}. Perhatian media memuncak pada ${Insight.hl(new Date(puncak + "T12:00:00+07:00").toLocaleDateString("id-ID", {day: "numeric", month: "long"}))} dengan ${fmt(jml(puncak))} berita`;
-    const leg = [["#c9503a", "nada memburuk"], ["#8a96a8", "netral"], ["#5a9e74", "membaik"]].map(([w, t]) => `<span><i style="background:${w}"></i>${t}</span>`).join("") + (ada.length > 1 ? `<span><i style="background:none;border-top:2px dashed #0b2545;border-radius:0;height:0;width:14px"></i>titik panas nasional (sumbu kanan)</span>` : "");
+    const leg = [["#c9503a", "nada memburuk"], ["#8a96a8", "netral"], ["#5a9e74", "membaik"]].map(([w, t]) => `<span><i style="background:${w}"></i>${t}</span>`).join("") + (ada.length > 1 ? `<span><i style="background:none;border-top:2px dashed #0b2545;border-radius:0;height:0;width:14px"></i>titik panas ${cw ? esc(namaProv(CW.w.prov)) : "nasional"} (sumbu kanan)</span>` : "");
     return `<article class="ex"><header class="ex-hd"><span class="ex-ey">Volume berita</span><div class="ex-jd"><h3>${judul}</h3></div>
       <div class="ctl ctl-baris"><div class="seg">${[[14, "14 hari"], [30, "30 hari"], [120, "120 hari"]].map(([v, nm]) => `<button data-br="rentang" data-v="${v}" aria-pressed="${this.rentang === v}">${nm}</button>`).join("")}</div></div></header>
       <div class="ex-bd"><svg viewBox="0 0 ${W} ${B + 22}" role="img" aria-label="Berita per hari">${g}</svg></div>
@@ -4693,7 +4760,7 @@ const Berita = {
     const topK = Object.values(kb).sort((a, b) => b.n - a.n).slice(0, 12), nf = this.nadaPeta || 0;
     const side = `<aside class="bp-side"><h4>Kabupaten paling diberitakan</h4><div class="bp-seg">${[[0, "Semua"], [1, "Memburuk"], [2, "Netral"], [3, "Membaik"]].map(([v, n]) => `<button data-bpn="${v}" aria-pressed="${nf === v}">${n}</button>`).join("")}</div>
       <ol class="bp-ls">${topK.map((o, i) => { const [nl, nw] = this.lbl(o.s / o.n), kp = o.k.split("|"); return `<li><button data-bpk="${esc(o.k)}"><span class="bp-no">${i + 1}</span><span class="bp-nm"><b>${esc(kp[1])}</b><small>${esc(namaProv(kp[0]))}</small></span><i style="background:${nw}" title="nada ${nl}"></i><em>${fmt(o.n)}</em></button></li>`; }).join("")}</ol></aside>`;
-    return `<article class="ex"><h3>${pk ? `${Insight.hl(esc(namaProv(pk)))} paling banyak diberitakan 7 hari terakhir: ${Insight.hl(fmt(pn) + " berita")} dari ${fmt(tot)} berita yang menyebut lokasi di Indonesia` : "Sebaran berita 7 hari terakhir"}</h3>
+    return `<article class="ex"><h3>${CW.aktif() ? (tot ? `${Insight.hl(fmt(tot) + " berita")} 7 hari terakhir menyebut lokasi di ${esc(CW.nama())}` : "Sebaran berita 7 hari terakhir") : pk ? `${Insight.hl(esc(namaProv(pk)))} paling banyak diberitakan 7 hari terakhir: ${Insight.hl(fmt(pn) + " berita")} dari ${fmt(tot)} berita yang menyebut lokasi di Indonesia` : "Sebaran berita 7 hari terakhir"}</h3>
       <p class="unit">gelembung = jumlah berita 7 hari (warna = nada situasi); tanda merah bergaris = cluster prioritas tanpa berita. Klik gelembung untuk melihat daftar beritanya.</p>
       <div class="bp-wrap">${side}<div id="brPeta"></div><aside class="bp-side bp-news"></aside></div>
       <p class="fn">Lokasi diambil dari nama wilayah di judul; ${fmt(Math.round(this.d.ringkasan.berlokasi_kab * 100))}% berita bisa dipetakan sampai kabupaten.</p></article>`; },
@@ -5115,12 +5182,14 @@ const Berita = {
       this.d0 = this.d;
     }
     this.d = this.turunan();
+    /* akun BPBD (CW-08, D16): hanya berita yang menyebut daerahnya (prov, atau kab untuk BPBD kab/kota); berita tanpa lokasi lengkap tidak tampil */
+    if (CW.aktif()) { this.d = beritaWilayah(this.d); if (!this.d.artikel.length) { $("#berita").innerHTML = CW.kosong("berita karhutla"); return; } }
     await render0.call(this);
     this.tempel();
   };
 
   B.tempel = function () {
-    const el = $("#berita"), D0 = this.d0, I = D0.internasional; if (!el || !I) return;
+    const el = $("#berita"), D0 = this.d0, I = D0.internasional; if (!el || !I || CW.aktif()) return;   /* asal nasional/internasional dan sorotan dunia = agregat nasional: tidak dirakit untuk BPBD */
     const head = el.querySelector(".head");
     if (head && !head.querySelector(".br-asal")) head.insertAdjacentHTML("beforeend", `<div class="seg br-asal" role="group" aria-label="Asal berita">${[["nasional", "Nasional"], ["internasional", "Internasional"], ["semua", "Semua"]].map(([v, n]) => `<button data-asal="${v}" aria-pressed="${this.asal === v}">${n}</button>`).join("")}</div>`);
     /* KPI internasional 7 hari */
@@ -5370,7 +5439,7 @@ const Berita = {
   B.render = async function () {
     await render1.call(this);
     const D = D0(), ex = $("#brEx");
-    if (!ex || !D?.isu || $("#brPantau")) return;
+    if (!ex || !D?.isu || $("#brPantau") || CW.aktif()) return;   /* Pantauan media (isu, tokoh, lembaga, tuntutan) = agregat nasional: tidak dirakit untuk BPBD (CW-08) */
     /* kartu Volume berita tetap paling atas; Pantauan media tepat di bawahnya */
     ex.firstElementChild ? ex.firstElementChild.insertAdjacentHTML("afterend", this.exPantau()) : ex.insertAdjacentHTML("afterbegin", this.exPantau());
   };
@@ -6865,9 +6934,12 @@ const Sim = {
       this.peta.on("click", e => this.klikPeta(e));
       await new Promise(r => this.peta.once("load", r));
     } else this.peta.resize();
-    const id = S.pilihK || S.kluster.features[0]?.properties.id;
+    /* akun BPBD (CW-08, Q12): Simulasi hanya cluster api di daerahnya */
+    const daf = this.daftar(), id = !CW.aktif() ? S.pilihK || daf[0]?.properties.id : daf.some(f => f.properties.id === S.pilihK) ? S.pilihK : daf[0]?.properties.id;
+    if (!id && CW.aktif()) { this.k = null; this.f = null; $("#simPanel").innerHTML = CW.kosong("cluster api"); return; }
     if (id !== this.k) this.pilih(id); else this.panel();
   },
+  daftar() { return CW.aktif() ? S.kluster.features.filter(f => CW.cocok(f.properties.prov, f.properties.kab)) : S.kluster.features; },
   pilih(id) {
     const f = S.kluster.features.find(f => f.properties.id === id); if (!f) return;
     this.k = id; this.f = f; this.hasil = null; this.K = null; this.cuaca = null; this.op.sekatManual = null; this.lihat = "dasar"; S.pilihK = id;
@@ -7141,7 +7213,7 @@ const Sim = {
   tandaiBasi() { this.basi = !!this.hasil; const s = $("#simStatus"); if (s && this.basi) s.textContent = "Pengaturan berubah. Jalankan ulang untuk memperbarui hasil."; },
   panel() {
     const p = this.f?.properties; if (!p) { $("#simPanel").innerHTML = `<div class="kosong">Belum ada cluster aktif.</div>`; return; }
-    const o = this.op, opsi = S.kluster.features.slice(0, 1500).map(f => `<option value="${f.properties.id}" ${f.properties.id === this.k ? "selected" : ""}>${f.properties.id} · ${esc(f.properties.kec)} (${fmt(f.properties.n)} titik)</option>`).join("");
+    const o = this.op, opsi = this.daftar().slice(0, 1500).map(f => `<option value="${f.properties.id}" ${f.properties.id === this.k ? "selected" : ""}>${f.properties.id} · ${esc(f.properties.kec)} (${fmt(f.properties.n)} titik)</option>`).join("");
     const geser = (id, lbl, min, max, step, v, sat) => `<label class="simgeser"><span>${lbl}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"><b class="num" id="${id}V">${fmt(v)} ${sat}</b></label>`;
     const sr = this.sumberRegu || {};
     const atur = {
@@ -7238,6 +7310,8 @@ $("#simPlay").onclick = () => { const s = $("#simT"); if (Sim._putar) { clearInt
   try { await muatData(); } catch (e) {
     $("#muat").innerHTML = `<div><b>Data belum tersedia.</b><br>${esc(e.message)}</div>`; return; }
   hitung(); bangunIndeks();
+  await CW.siap; await CW.muatBatas();   /* akun BPBD: modul wilayah + batas daerah sebelum peta dibingkai (CW-06) */
+  cwLaporan();
   await Peta.init();
   renderLegenda(); renderFwiHari(); garisWaktu();
   $("#lapis").classList.remove("buka");
@@ -7252,9 +7326,21 @@ $("#simPlay").onclick = () => { const s = $("#simT"); if (Sim._putar) { clearInt
   /* tunggu peta selesai menggambar pertama kali (ukuran panel sudah final), baru bingkai Indonesia */
   /* tautan titik dari /monitor: /?lat=..&lon=..&z=.. membingkai titik itu, bukan Indonesia */
   const ptk = new URLSearchParams(location.search), tLat = +ptk.get("lat"), tLon = +ptk.get("lon");
+  CW.pasangPil();
   if (ptk.has("lat") && ptk.has("lon") && Math.abs(tLat) <= 90 && Math.abs(tLon) <= 180 && !h.startsWith("k/")) peta.jumpTo({center: [tLon, tLat], zoom: Math.min(15, Math.max(3, +ptk.get("z") || 12))});
+  /* akun BPBD: mulai di daerahnya, tanpa animasi (peta tidak melompat dua kali); bingkai diulang sekali sesudah ukuran panel final. Batas tidak ketemu = tetap Indonesia (pil menulis catatannya) */
+  else if (!h.startsWith("k/") && CW.aktif() && CW.batas.length) { S.jalur = CW.jalur(); renderCrumb(); await Peta.aturWilayah(false); CW.bingkai();
+    const j0 = S.jalur.join("|"); setTimeout(() => { if (S.jalur.join("|") === j0) CW.bingkai(); }, 600); }
   else if (!h.startsWith("k/") && !S.jalur?.length) { setTimeout(() => !S.jalur?.length && petaIndonesia(false), 600); }
 })();
+/* tab Laporan mode BPBD (CW-11, D20): hanya pembuat laporan yang bisa dikunci ke satu daerah. Laporan bencana harian BNPB (isian nasional staf)
+   tidak tampil; Paparan per daerah hanya untuk BPBD provinsi (Q15); Laporan karhutla harian tampil dan menguncinya sendiri ke wilayah akun. */
+function cwLaporan() {
+  if (!BPBD_TAB) return;
+  const g = $("#p-pelaporan .lp-grid"); if (!g) return;
+  g.querySelector('a[href="/laporan-bnpb"]')?.remove();
+  if (CW.w?.tingkat !== "prov") g.querySelector('a[href="/paparan"]')?.remove();
+}
 /* panel kiri & kanan bisa ditarik untuk dilebarkan; lebar diingat per perangkat */
 function lebarPanel() { const w = document.querySelector(".panel")?.getBoundingClientRect().width, t = document.querySelector(".tools")?.getBoundingClientRect().width;
   if (w) $("#p-peta").style.setProperty("--lp", w + "px"); if (t) $("#p-peta").style.setProperty("--tw", t + "px"); }

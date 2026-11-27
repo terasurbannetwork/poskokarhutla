@@ -105,10 +105,24 @@
     pegang.addEventListener("dblclick", e => { e.preventDefault(); k.style.left = k.style.top = k.style.right = ""; });
   }
 
+  async function bacaWilayahBpbd() {
+    if (!location.pathname.startsWith("/instansi/")) return null;
+    try {
+      const mod = await import("/inti/wilayah_bpbd.js");
+      const w = await mod.dariInstansi(); if (!w) return null;   // satu janji /api/instansi/saya bersama Dalops; gagal atau tanpa sesi profil = null
+      mod.pasangCss();
+      return {w, pil: mod.pil, baku: mod.bakuKab};
+    } catch { return null; }
+  }
+
   async function pasang(wadah, opsi = {}) {
     const TANAM = !!opsi.tanam;
     wadah.replaceChildren(h("p", {class: "lb-p bd-pesan", teks: "Memuat data bencana…"}));
     let D; try { D = await siapkan(); } catch (e) { wadah.replaceChildren(h("p", {class: "lb-p bd-pesan", teks: "Data bencana gagal dimuat. Muat ulang halaman ini."})); return; }
+    /* akun BPBD (cakupan-wilayah CW-05): di bawah /instansi/ wilayah diambil dari GET /api/instansi/saya (wilayah_bpbd), dikunci, ?prov= dan ?kab= diabaikan.
+       Tanpa wilayah_bpbd (staf, akun tanpa sesi profil) perilaku lama. /bnpb/data-bencana tidak pernah masuk jalur ini. Ini tampilan; hak sebenarnya di Worker. */
+    const WB = await bacaWilayahBpbd();
+    let nasionalWB = false;
     const jepit = t => t < D.d.dari ? D.d.dari : t > D.d.sampai ? D.d.sampai : t;
     const q = TANAM ? new URLSearchParams() : new URLSearchParams(location.search), awalTahun = D.d.sampai.slice(0, 4) + "-01-01";
     const BAKU = {dari: jepit(awalTahun), sampai: D.d.sampai, prov: "", kab: "", jenis: ""};
@@ -118,6 +132,12 @@
     const namaJ = () => { if (!st.jenis) return null; if (st.jenis === "-") return "Tidak ada jenis dipilih"; const j = st.jenis.split(","); if (j.length > 2) { const al = j.filter(k => ALAM.has(k)).length; if (al === j.length && al >= ALAM.size - 1) return "Bencana alam"; if (!al) return "Bencana lainnya"; }
       return j.length <= 2 ? j.map(namaKel).join(" dan ") : `${j.length} jenis bencana`; };
     const st = {...BAKU, ukur: "jumlah", lapis: new Set()};   // ukur: jumlah | per100; lapis: posko, rambu
+    /* kunci wilayah akun BPBD: provinsi, dan kab bila akun tingkat kab (kunci kab di data = norm(nama); tanpa padanan dipakai kunci yang tidak cocok apa pun, bukan seluruh provinsi) */
+    const kunciBpbd = () => { if (!WB || nasionalWB) return;
+      st.prov = WB.w.prov;
+      if (WB.w.tingkat === "kab") st.kab = [...(D.kabDaftar.get(st.prov) || [])].find(([, n]) => WB.baku(n) === WB.w.kab)?.[0] ?? norm(WB.w.kab); };
+    kunciBpbd();
+    if (WB) document.dispatchEvent(new CustomEvent("wilayah-bpbd", {detail: WB.w}));
     const css = getComputedStyle(document.documentElement), kuas = document.createElement("canvas").getContext("2d", {willReadFrequently: true});
     /* token tema berupa oklch, MapLibre hanya paham rgb: warnai satu piksel lalu baca kembali */
     const rgba = n => { kuas.clearRect(0, 0, 1, 1); kuas.fillStyle = css.getPropertyValue(n).trim(); kuas.fillRect(0, 0, 1, 1); return [...kuas.getImageData(0, 0, 1, 1).data]; };
@@ -189,6 +209,11 @@
     const panelF = h("div", {class: "bd-filter", id: "bdFilter", hidden: true, role: "group", "aria-label": "Filter data"},
       h("label", {for: "bdPeriode", teks: "Periode"}), bPeriode,
       h("label", {for: "bdProv", teks: "Provinsi"}), sProv, h("label", {for: "bdKab", teks: "Kabupaten/kota"}), sKab, pesanF, h("div", {class: "bd-filter-aksi"}, bTerap, bUlang, bTutup));
+    /* pemilih di luar cakupan disembunyikan; akun tingkat provinsi tetap bisa memilih kab di provinsinya (isiKab hanya memuat provinsinya sendiri) */
+    const kunciPemilih = () => { const k = !!WB && !nasionalWB;
+      for (const e of [sProv, panelF.querySelector('label[for="bdProv"]')]) e?.classList.toggle("cw-kunci", k);
+      for (const e of [sKab, panelF.querySelector('label[for="bdKab"]')]) e?.classList.toggle("cw-kunci", k && WB.w.tingkat === "kab"); };
+    kunciPemilih();
     const nFilter = h("b", {class: "bd-n", hidden: true});
     const bFilter = h("button", {type: "button", class: "bd-ikon-btn bd-utama-btn", "aria-expanded": "false", "aria-controls": "bdFilter"}, ikon("kalender"), h("span", {teks: "Filter"}), nFilter);
     const isiForm = () => { fT.dari = st.dari; fT.sampai = st.sampai; labelP(); sProv.value = st.prov; isiKab(); sKab.value = st.kab; pesanF.textContent = ""; };
@@ -225,7 +250,9 @@
     const kotakRinci = h("section", {class: "bd-rinci", hidden: true, "aria-live": "polite"});
     const kotakBelum = h("section", {class: "bd-kartu bd-k-belum", hidden: true});
     const judulCetak = h("h2", {class: "bd-cetak-judul"});
-    const peta = h("div", {class: "bd-peta"}, kanvas, h("div", {class: "bd-atas"}, jejak, alat), ...(TANAM ? [] : [panelF]), ringkas, kotakRinci, legenda, tip);
+    const wadahPil = h("div", {class: "cw-wadah"});
+    const pilBpbd = WB ? WB.pil(wadahPil, WB.w, {saatNasional: () => { nasionalWB = true; kunciPemilih(); requestAnimationFrame(() => setTimeout(() => terap(true), 0)); }, saatDaerah: () => { nasionalWB = false; kunciPemilih(); requestAnimationFrame(() => setTimeout(() => terap(true), 0)); }}) : null;
+    const peta = h("div", {class: "bd-peta"}, kanvas, h("div", {class: "bd-atas"}, jejak, ...(pilBpbd ? [wadahPil] : []), alat), ...(TANAM ? [] : [panelF]), ringkas, kotakRinci, legenda, tip);
     wadah.replaceChildren(h("div", {class: "bd-wadah" + (TANAM ? " bd-tanam" : "")}, judulCetak, peta, ...(TANAM ? [] : [h("div", {class: "bd-bawah"}, kotakDampak, kotakRusak), kotakBelum])));
     geserPanel(ringkas, ringkas.querySelector("summary"), peta);
 
@@ -504,6 +531,7 @@
       if (terakhir) terap(false); };
     addEventListener("pk-tema", () => { if (wadah.isConnected) ganti(); });
     function terap(simpanUrl) {
+      kunciBpbd();
       const kabNama = st.kab ? D.kabDaftar.get(st.prov)?.get(st.kab) || AKT.find(x => x.kabN === st.kab)?.namaKab || q.get("kab") || st.kab : null;
       const pilihWil = D.baris.filter(x => x.tanggal >= st.dari && x.tanggal <= st.sampai && diWil(x));
       const rows = st.jenis ? pilihWil.filter(x => cocokJ(x.kel)) : pilihWil;

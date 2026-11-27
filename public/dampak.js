@@ -45,6 +45,23 @@ const Dampak = (() => {
   let D = null, F = null, M = [], pap = null, gagal = "";
   const st = {hari: 0, rentF: 60, skn: 1, hal: {F: 0, S: 0, D: 0}};
   const PER = 10;
+  /* akun BPBD (cakupan-wilayah CW-08, Q12, D16): hanya bagian per provinsi (udara, kesehatan, pendidikan, permukiman, hutan dan gambut), baris provinsi
+     hanya provinsinya, daftar sekolah, desa, kota, dan cluster hanya yang ada di daerahnya (koordinat ke poligon batas, atau provinsi dan nama kab).
+     Bagian nasional (penerbangan, emisi, ekonomi lahan, lintas batas, total kerugian) tidak dirakit. Tampilan, bukan penjaga hak. */
+  const cw = () => window.CW?.aktif?.() ? window.CW : null;
+  const PV = () => cw() ? [cw().w.prov] : PRIO;
+  /* BPBD kab/kota: angka kepala kartu berasal dari baris provinsi (PV), jadi diberi label tingkat provinsi (D16, sejalan Insight) */
+  const kabCw = () => cw()?.w.tingkat === "kab";
+  const nmD = () => cw() ? namaProv(cw().w.prov) + (kabCw() ? " (tingkat provinsi)" : "") : "9 provinsi yang sering mengalami karhutla";
+  const okTitik = x => !cw() || cw().titik(x.prov, x.lon, x.lat);
+  const okKab = x => !cw() || cw().cocok(x.prov, x.kab);
+  const okBerita = x => !cw() || (cw().w.tingkat === "prov" && (x.prov || []).includes(cw().w.prov));   /* berita hanya berprovinsi: BPBD kab/kota tidak */
+  /* berita hanya berkode provinsi: untuk BPBD kab/kota belum bisa dicocokkan, bukan nol (D10) */
+  const beritaKab = `<p class="fnd">Berita hanya berlabel provinsi, jadi belum bisa dicocokkan ke kabupaten/kota ini.</p>`;
+  /* daftar berkoordinat: batas daerah gagal dimuat = belum bisa disaring, bukan kosong (D23) */
+  const tblTitik = (arr, isi) => cw()?.batasGagal?.() && !arr.length ? `<p class="fnd">${esc(cw().belumTermuat())}.</p>` : isi;
+  const BAG_BPBD = [1, 3, 4, 5, 6];
+  const kosongBag = (n, apa) => ex(n, esc(cw().M.kosong(cw().w, apa)), "", "", "", "");
 
   /* ---------- pembantu ---------- */
   const hl = t => `<span class="hl">${t}</span>`;
@@ -130,10 +147,11 @@ const Dampak = (() => {
   /* ================= 1. udara ================= */
   function b1() {
     const U = D.udara, i = Math.min(st.hari, U.hari.length - 1), hr = U.hari[i];
-    const rows = PRIO.map(k => ({k, j: jiwaProv(k, i)})).map(r => ({...r, ts: r.j[2] + r.j[3] + r.j[4], tot: r.j.reduce((a, b) => a + b, 0)})).sort((a, b) => b.ts - a.ts);
+    if (cw() && !D.udara.prov[cw().w.prov] && !pap?.[PRIO.indexOf(cw().w.prov)]) return kosongBag(1, "prakiraan kualitas udara");
+    const rows = PV().map(k => ({k, j: jiwaProv(k, i)})).map(r => ({...r, ts: r.j[2] + r.j[3] + r.j[4], tot: r.j.reduce((a, b) => a + b, 0)})).sort((a, b) => b.ts - a.ts);
     const ts = rows.reduce((a, r) => a + r.ts, 0), stb = rows.reduce((a, r) => a + r.j[3] + r.j[4], 0), mx = Math.max(1, ...rows.map(r => r.tot));
     /* hanya kota yang udaranya dipengaruhi asap kebakaran (kompleks api searah angin, lihat dampak.py asap_api) */
-    const kotaAll = [...U.kota].sort((a, b) => b.pm[i] - a.pm[i]), kota = kotaAll.filter(c => c.karhutla !== false), lain = kotaAll.filter(c => c.karhutla === false && c.pm[i] > 55.4), terburuk = U.hari.map((t, j) => [t, PRIO.reduce((a, k) => a + jiwaProv(k, j).slice(2).reduce((x, y) => x + y, 0), 0)]).sort((a, b) => b[1] - a[1])[0];
+    const kotaAll = U.kota.filter(okTitik).sort((a, b) => b.pm[i] - a.pm[i]), kota = kotaAll.filter(c => c.karhutla !== false), lain = kotaAll.filter(c => c.karhutla === false && c.pm[i] > 55.4), terburuk = U.hari.map((t, j) => [t, PV().reduce((a, k) => a + jiwaProv(k, j).slice(2).reduce((x, y) => x + y, 0), 0)]).sort((a, b) => b[1] - a[1])[0];
     const L = LL(150), Wd = lw(), rh = 26, X = v => v / mx * (Wd - L - 90);
     const svg = `<svg class="dk-svg" viewBox="0 0 ${Wd} ${rows.length * rh}" role="img" aria-label="Penduduk per kelas udara">${rows.map((r, n) => { let x = L; const y = n * rh;
       return `<g data-dk="prov|${r.k}" style="cursor:pointer"><rect class="hov" x="0" y="${y}" width="${Wd}" height="${rh}" fill="transparent"/><text x="${L - 8}" y="${y + 17}" text-anchor="end" font-size="11.5" font-weight="600">${esc(nmP(r.k))}</text>`
@@ -141,9 +159,9 @@ const Dampak = (() => {
         + `${pilV(x + 5, y + 3, rb(r.ts), NAVY)}</g>`; }).join("")}</svg>`;
     const kb = kota.slice(0, 12).map(c => ({n: c.nama, v: c.pm[i], w: W5[kelas(c.pm[i])], dk: "kota|" + c.nama, txt: fmt(c.pm[i]), cat: `AQI ${aqiT(c.pm[i])}, ${KELAS[kelas(c.pm[i])]}`,
       tip: `<b>${esc(c.nama)}</b><br>PM2.5 maks. ${fmt(c.pm[i])} µg/m³<br>AQI (ISPU): ${aqiT(c.pm[i])}<br>${KELAS[kelas(c.pm[i])]}<br>asap dari cluster terdekat ${c.api_km != null ? "± " + fmt(c.api_km) + " km" : ""}<br>klik untuk 4 hari`}));
-    return ex(1, `${hl(jt(ts) + " jiwa")} di 9 provinsi yang sering mengalami karhutla menghirup udara tidak sehat ${i ? "pada " + hariN(hr) : "hari ini"}`,
+    return ex(1, `${hl(jt(ts) + " jiwa")} di ${nmD()} menghirup udara tidak sehat ${i ? "pada " + hariN(hr) : "hari ini"}`,
       "Penduduk menurut kelas udara (ISPU PM2.5), prakiraan 4 hari", "Batang = jumlah jiwa per provinsi, diwarnai menurut kelas udara. Klik provinsi atau kota untuk rinciannya.",
-      svg + LG(KELAS.map((k, c) => [k, W5[c]])) + `<div class="lbl" style="margin:14px 0 4px">Kota yang terpapar asap karhutla, PM2.5 tertinggi <span style="text-transform:none">(µg/m³)</span></div>` + hbar(kb, {L: 120, garis: [[55.4, "tidak sehat"], [150.4, "sangat tidak sehat"], [250.4, "berbahaya"]]}),
+      svg + LG(KELAS.map((k, c) => [k, W5[c]])) + `<div class="lbl" style="margin:14px 0 4px">Kota yang terpapar asap karhutla, PM2.5 tertinggi <span style="text-transform:none">(µg/m³)</span></div>` + tblTitik(kota, hbar(kb, {L: 120, garis: [[55.4, "tidak sehat"], [150.4, "sangat tidak sehat"], [250.4, "berbahaya"]]})),
       `Sumber: prakiraan ${sm("cams", "CAMS (Copernicus) lewat Open-Meteo")}, dibuat ${jamWIB(U.dibuat)}; penduduk ${sm("wpop", "WorldPop")} 2026; hanya asap dari cluster searah angin dalam 300 km`,
       seg("hari", U.hari.map((t, j) => [j, j ? hariN(t) : "Hari ini"])));
   }
@@ -272,14 +290,15 @@ const Dampak = (() => {
   /* ================= 3. kesehatan ================= */
   function b3() {
     const U = D.udara, A = D.asumsi, i = Math.min(st.hari, U.hari.length - 1), is = k => U.prov[k]?.ispa?.[i] || [0, 0, 0];
-    const rows = PRIO.map(k => ({k, v: is(k)})).sort((a, b) => b.v[1] - a.v[1]), tot = [0, 1, 2].map(j => rows.reduce((a, r) => a + r.v[j], 0));
-    const empat = [0, 1, 2].map(j => PRIO.reduce((a, k) => a + (U.prov[k]?.ispa || []).reduce((x, d) => x + d[j], 0), 0));
-    const IB = D.ispa_berita, maks = IB.reduce((a, x) => x.jumlah > (a?.jumlah || 0) ? x : a, null);
-    return ex(3, `Asap diperkirakan menambah ${hl(fmt(tot[1]) + " kunjungan ISPA per hari")} di 9 provinsi yang sering mengalami karhutla (rentang ${fmt(tot[0])}–${fmt(tot[2])})`,
+    if (cw() && !U.prov[cw().w.prov]?.ispa) return kosongBag(3, "perkiraan tambahan kunjungan ISPA");
+    const rows = PV().map(k => ({k, v: is(k)})).sort((a, b) => b.v[1] - a.v[1]), tot = [0, 1, 2].map(j => rows.reduce((a, r) => a + r.v[j], 0));
+    const empat = [0, 1, 2].map(j => PV().reduce((a, k) => a + (U.prov[k]?.ispa || []).reduce((x, d) => x + d[j], 0), 0));
+    const IB = D.ispa_berita.filter(okBerita), maks = IB.reduce((a, x) => x.jumlah > (a?.jumlah || 0) ? x : a, null);
+    return ex(3, `Asap diperkirakan menambah ${hl(fmt(tot[1]) + " kunjungan ISPA per hari")} di ${nmD()} (rentang ${fmt(tot[0])}–${fmt(tot[2])})`,
       "Perkiraan tambahan kunjungan infeksi saluran pernapasan akut (ISPA) karena PM2.5", "Batang = perkiraan tengah; garis = rentang rendah–tinggi. Ini PERKIRAAN MODEL, bukan hitungan puskesmas. Klik provinsi untuk rincian.",
       hbar(rows.map(r => ({n: nmP(r.k), v: r.v[1], lo: r.v[0], hi: r.v[2], w: W.oranye, dk: "prov|" + r.k, txt: fmt(r.v[1]), tip: `<div class='tk'><div class='tk-h'><b>${esc(namaProv(r.k))}</b></div><div class='tk-n'><b>${fmt(r.v[1])}</b><span>kunjungan ISPA/hari</span></div><div class='tk-f'>Rentang ${fmt(r.v[0])} – ${fmt(r.v[2])} (skenario rendah–tinggi)</div></div>`})))
       + `<div class="lbl" style="margin:14px 0 4px">Kasus ISPA yang disebut berita</div>`
-      + tabel(["Tanggal", ">Kasus", "Judul", "Media"], IB.slice(0, 12).map((x, j) => baris("ispa|" + j, `<td>${tgl(x.tgl)}</td><td class="n"><b>${fmt(x.jumlah)}</b></td><td class="dk-wrap">${tautan(x.url, x.judul)}</td><td><span class="dk-s">${esc(x.media || "")}</span></td>`))),
+      + (kabCw() ? beritaKab : tabel(["Tanggal", ">Kasus", "Judul", "Media"], IB.slice(0, 12).map(x => baris("ispa|" + D.ispa_berita.indexOf(x), `<td>${tgl(x.tgl)}</td><td class="n"><b>${fmt(x.jumlah)}</b></td><td class="dk-wrap">${tautan(x.url, x.judul)}</td><td><span class="dk-s">${esc(x.media || "")}</span></td>`)))),
       `Sumber: ${sm("wpop", "WorldPop")}, Riskesdas 2018, meta-analisis ${sm("wang", "Wang dkk. 2025 (Environ Res 273:121221)")}, ${sm("who", "pedoman WHO")}; perkiraan model, bukan hitungan puskesmas`);
   }
   function popIspa(j) { const x = D.ispa_berita[j], p = (x.prov || [])[0], is = p && D.udara.prov[p]?.ispa?.[0];
@@ -288,17 +307,18 @@ const Dampak = (() => {
       <p class="fnd">Angka di judul biasanya kumulatif (sejak awal bulan/tahun) dan mencakup ISPA bukan karena asap, sedangkan model menghitung tambahan per hari karena PM2.5. Keduanya saling melengkapi, tidak untuk dijumlahkan.</p>`); }
 
   /* ================= 4. pendidikan ================= */
-  const sumP = (f, i) => PRIO.map(k => D.dekat.prov[k]).filter(Boolean).reduce((a, d) => a + (i == null ? d[f] : d[f][i]), 0);
+  const sumP = (f, i) => PV().map(k => D.dekat.prov[k]).filter(Boolean).reduce((a, d) => a + (i == null ? d[f] : d[f][i]), 0);
   function b4() {
-    const P = D.dekat.prov, R = D.dekat.radius_km, ks = PRIO.filter(k => P[k]).sort((a, b) => P[b].sekolah[1] - P[a].sekolah[1]);
-    const SB = D.sekolah_berita, ds = hal("S", D.dekat.sekolah);
+    if (cw() && !D.dekat.prov[cw().w.prov]) return kosongBag(4, "data sekolah dekat api");
+    const P = D.dekat.prov, R = D.dekat.radius_km, ks = PV().filter(k => P[k]).sort((a, b) => P[b].sekolah[1] - P[a].sekolah[1]);
+    const SB = D.sekolah_berita.filter(okBerita), sekL = D.dekat.sekolah.filter(okTitik), ds = hal("S", sekL);
     const rows = ks.map(k => ({n: nmP(k), v: P[k].sekolah[1], w: W.kuning, dk: "dekat|" + k, txt: `${fmt(P[k].sekolah[1])} (≤ 1 km: ${fmt(P[k].sekolah[0])})`,
       tip: `<b>${esc(namaProv(k))}</b><br>≤ 1 km: ${fmt(P[k].sekolah[0])}<br>≤ 5 km: ${fmt(P[k].sekolah[1])}<br>≤ 10 km: ${fmt(P[k].sekolah[2])}<br>di udara tidak sehat hari ini: ${fmt(P[k].sekolah_tidak_sehat)}`}));
-    return ex(4, `${hl(fmt(sumP("sekolah", 1)) + " sekolah")} di 9 provinsi yang sering mengalami karhutla berada dalam 5 km dari api yang perlu dipadamkan; ${hl(fmt(SB.length) + " berita")} melaporkan sekolah libur atau belajar dari rumah karena asap`,
+    return ex(4, `${hl(fmt(sumP("sekolah", 1)) + " sekolah")} di ${nmD()} berada dalam 5 km dari api yang perlu dipadamkan${kabCw() ? "" : `; ${hl(fmt(SB.length) + " berita")} melaporkan sekolah libur atau belajar dari rumah karena asap`}`,
       "Sekolah dekat api dan di udara tidak sehat", "Batang = sekolah ≤ 5 km dari tepi cluster berstatus siaga atau prioritas, per provinsi. Klik provinsi, sekolah, atau berita untuk rinciannya.",
       hbar(rows) + `<div class="lbl" style="margin:14px 0 4px">Sekolah terdekat ke api</div>`
-      + pg("S", tabel(["Sekolah", "Provinsi", ">Jarak", "Cluster", "Status"], ds.map((s, j) => baris("sek|" + D.dekat.sekolah.indexOf(s), `<td><b>${esc(s.nama)}</b></td><td>${esc(namaProv(s.prov))}</td><td class="n">${s.km ? satu(s.km) + " km" : "di dalam"}</td><td>${esc(s.kompleks)}</td><td><span class="pill l${s.level}">${esc(S.meta?.status?.[s.level] || "")}</span></td>`))), D.dekat.sekolah.length, "sekolah")
-      + `<div class="lbl" style="margin:14px 0 4px">Berita penutupan sekolah</div>` + tabel(["Tanggal", "Judul", "Media"], SB.slice(0, 10).map((x, j) => baris("sekb|" + j, `<td>${tgl(x.tgl)}</td><td class="dk-wrap">${tautan(x.url, x.judul)}</td><td><span class="dk-s">${esc(x.media || "")}</span></td>`))),
+      + tblTitik(sekL, pg("S", tabel(["Sekolah", "Provinsi", ">Jarak", "Cluster", "Status"], ds.map(s => baris("sek|" + D.dekat.sekolah.indexOf(s), `<td><b>${esc(s.nama)}</b></td><td>${esc(namaProv(s.prov))}</td><td class="n">${s.km ? satu(s.km) + " km" : "di dalam"}</td><td>${esc(s.kompleks)}</td><td><span class="pill l${s.level}">${esc(S.meta?.status?.[s.level] || "")}</span></td>`))), sekL.length, "sekolah"))
+      + `<div class="lbl" style="margin:14px 0 4px">Berita penutupan sekolah</div>` + (kabCw() ? beritaKab : tabel(["Tanggal", "Judul", "Media"], SB.slice(0, 10).map(x => baris("sekb|" + D.sekolah_berita.indexOf(x), `<td>${tgl(x.tgl)}</td><td class="dk-wrap">${tautan(x.url, x.judul)}</td><td><span class="dk-s">${esc(x.media || "")}</span></td>`)))),
       `Sumber: data sekolah nasional Kemendikbud (NPSN), prakiraan ${sm("cams", "CAMS")}, berita media; pembanding Oktober 2015: 24.773 sekolah (${sm("wb16", "World Bank 2016")})`);
   }
   function popSek(j) { const s = D.dekat.sekolah[j];
@@ -310,17 +330,18 @@ const Dampak = (() => {
 
   /* ================= 5. permukiman ================= */
   function b5() {
-    const P = D.dekat.prov, R = D.dekat.radius_km, ks = PRIO.filter(k => P[k] && (P[k].jiwa[2] || P[k].desa[2])).sort((a, b) => P[b].jiwa[1] - P[a].jiwa[1]).slice(0, 12);
-    const WB = [W.merah, W.oranye, W.kuning], dd = hal("D", D.dekat.desa), mx = Math.max(1, ...ks.map(k => P[k].jiwa[2]));
+    if (cw() && !D.dekat.prov[cw().w.prov]) return kosongBag(5, "data permukiman dekat api");
+    const P = D.dekat.prov, R = D.dekat.radius_km, ks = PV().filter(k => P[k] && (P[k].jiwa[2] || P[k].desa[2])).sort((a, b) => P[b].jiwa[1] - P[a].jiwa[1]).slice(0, 12);
+    const WB = [W.merah, W.oranye, W.kuning], desaL = D.dekat.desa.filter(okTitik), dd = hal("D", desaL), mx = Math.max(1, ...ks.map(k => P[k].jiwa[2]));
     const Wd = lw(), L = LL(150), rh = 26, X = v => v / mx * (Wd - L - 80);
     const svg = `<svg class="dk-svg" viewBox="0 0 ${Wd} ${ks.length * rh}" role="img">${ks.map((k, n) => { const y = n * rh, j = P[k].jiwa;
       return `<g data-dk="dekat|${k}" style="cursor:pointer"><rect class="hov" x="0" y="${y}" width="${Wd}" height="${rh}" fill="transparent"/><text x="${L - 8}" y="${y + 17}" text-anchor="end" font-size="11.5" font-weight="600">${esc(nmP(k))}</text>`
         + [2, 1, 0].map(c => `<rect class="gx" style="--i:${n}" x="${L}" y="${y + 5}" width="${Math.max(1, X(j[c]))}" height="${rh - 10}" fill="${WB[c]}" data-tip="<b>${esc(namaProv(k))}</b><br>≤ ${R[c]} km: ${rb(j[c])} jiwa, ${fmt(P[k].desa[c])} desa"/>`).join("")
         + `<text x="${L + X(j[2]) + 5}" y="${y + 17}" font-size="10.5">${rb(j[1])} ≤ 5 km</text></g>`; }).join("")}</svg>`;
-    return ex(5, `${hl(jt(sumP("jiwa", 1)) + " jiwa")} dan ${hl(fmt(sumP("desa", 1)) + " desa")} di 9 provinsi yang sering mengalami karhutla berada dalam 5 km dari api yang perlu dipadamkan`,
+    return ex(5, `${hl(jt(sumP("jiwa", 1)) + " jiwa")} dan ${hl(fmt(sumP("desa", 1)) + " desa")} di ${nmD()} berada dalam 5 km dari api yang perlu dipadamkan`,
       "Penduduk dan desa menurut jarak ke tepi cluster yang perlu dipadamkan", `Batang bertingkat: merah ≤ ${R[0]} km, oranye ≤ ${R[1]} km, kuning ≤ ${R[2]} km. Klik provinsi atau desa untuk rinciannya.`,
       svg + LG(R.map((r, i) => [`≤ ${r} km`, WB[i]])) + `<div class="lbl" style="margin:14px 0 4px">Desa terdekat ke api</div>`
-      + pg("D", tabel(["Desa", "Kode desa", "Provinsi", ">Jarak", "Cluster", "Status"], dd.map(x => baris("desa|" + D.dekat.desa.indexOf(x), `<td><b>${esc(x.nama)}</b></td><td><span class="dk-s">${esc(x.kode)}</span></td><td>${esc(namaProv(x.prov))}</td><td class="n">${x.km ? satu(x.km) + " km" : "di dalam"}</td><td>${esc(x.kompleks)}</td><td><span class="pill l${x.level}">${esc(S.meta?.status?.[x.level] || "")}</span></td>`))), D.dekat.desa.length, "desa"),
+      + tblTitik(desaL, pg("D", tabel(["Desa", "Kode desa", "Provinsi", ">Jarak", "Cluster", "Status"], dd.map(x => baris("desa|" + D.dekat.desa.indexOf(x), `<td><b>${esc(x.nama)}</b></td><td><span class="dk-s">${esc(x.kode)}</span></td><td>${esc(namaProv(x.prov))}</td><td class="n">${x.km ? satu(x.km) + " km" : "di dalam"}</td><td>${esc(x.kompleks)}</td><td><span class="pill l${x.level}">${esc(S.meta?.status?.[x.level] || "")}</span></td>`))), desaL.length, "desa")),
       `Sumber: ${sm("osm", "OpenStreetMap")}, ${sm("wpop", "WorldPop")} 2026, cluster siaga & prioritas dari peta ini`);
   }
   function popDekat(k) { const d = D.dekat.prov[k], R = D.dekat.radius_km;
@@ -335,27 +356,31 @@ const Dampak = (() => {
 
   /* ================= 6. hutan & gambut ================= */
   function b6() {
-    const Ms = D.musim, L6 = D.lahan, H = Ms.ha, kh = L6.kategori_ha, tot = Object.values(kh).reduce((a, b) => a + b, 0) || 1, gam = L6.gambut_ha.gambut || 0;
+    const c6 = cw(); if (c6 && !D.musim.prov[c6.w.prov]) return kosongBag(6, "perkiraan luas terbakar");
+    /* BPBD: luas provinsinya dan status lahan cluster aktif provinsinya (kategori_prov); porsi gambut hanya ada nasional, jadi tidak ditulis */
+    const Ms = D.musim, L6 = D.lahan, H = c6 ? [Ms.prov[c6.w.prov].lo, Ms.prov[c6.w.prov].ha, Ms.prov[c6.w.prov].hi] : Ms.ha, kh = c6 ? D.lahan.kategori_prov[c6.w.prov] || {} : L6.kategori_ha, tot = Object.values(kh).reduce((a, b) => a + b, 0) || 1, gam = L6.gambut_ha.gambut || 0;
     const nb = Object.fromEntries(Object.entries(S.meta?.bnpb || {}).map(([k, n]) => [n, k])), bn = Object.fromEntries(Object.entries(Ms.bnpb || {}).map(([n, v]) => [nb[n], v]).filter(([k]) => k));
-    const ps = Object.entries(Ms.prov).sort((a, b) => b[1].ha - a[1].ha).slice(0, 10);
+    const ps = Object.entries(Ms.prov).filter(([k]) => !c6 || k === c6.w.prov).sort((a, b) => b[1].ha - a[1].ha).slice(0, 10);
     const rows = ps.map(([k, v]) => ({n: nmP(k), v: v.ha, lo: v.lo, hi: v.hi, w: PRIO.includes(k) ? W.merah : W.oranye, dk: "musim|" + k, txt: rb(v.ha) + " ha",
       tip: `<b>${esc(namaProv(k))}</b><br>${fmt(v.titik)} titik MODIS × ${satu(v.rasio)} ha/titik<br>± ${rb(v.ha)} ha (${rb(v.lo)}–${rb(v.hi)})${bn[k] != null ? `<br>BNPB indikatif: ${rb(bn[k])} ha` : ""}`}));
     const lind = (kh.konservasi || 0) + (kh.lindung || 0); let x = 0;
     const kats = Object.entries(kh).sort((a, b) => b[1] - a[1]);
     const SW = lw(), strip = `<svg class="dk-svg" viewBox="0 0 ${SW} 46" role="img">${kats.map(([c, v]) => { const w = v / tot * SW, o = `<rect class="gx" x="${x}" y="0" width="${w}" height="28" fill="${KAT[c]?.[1] || "#8a96a8"}" data-dk="kat|${c}" style="cursor:pointer" data-tip="<b>${esc(KAT[c]?.[0] || c)}</b><br>${rb(v)} ha (${Math.round(v / tot * 100)}%) di cluster aktif<br>klik untuk per provinsi"/>${w > 40 ? `<text x="${x + w / 2}" y="42" text-anchor="middle" font-size="10">${Math.round(v / tot * 100)}%</text>` : ""}`; x += w; return o; }).join("")}</svg>`;
-    return ex(6, `Sejak ${tgl(Ms.mulai)}, satelit memperkirakan ${hl("± " + jt(H[1]) + " ha")} terbakar; ${hl(Math.round(gam / tot * 100) + "%")} luas cluster aktif berada di gambut dan ${hl(rb(lind) + " ha")} di kawasan lindung/konservasi`,
+    const lindL = L6.lindung.filter(okKab);
+    return ex(6, c6 ? `Sejak ${tgl(Ms.mulai)}, satelit memperkirakan ${hl("± " + jt(H[1]) + " ha")} terbakar di ${esc(nmD())}; ${hl(rb(lind) + " ha")} luas cluster aktif di kawasan lindung/konservasi`
+      : `Sejak ${tgl(Ms.mulai)}, satelit memperkirakan ${hl("± " + jt(H[1]) + " ha")} terbakar; ${hl(Math.round(gam / tot * 100) + "%")} luas cluster aktif berada di gambut dan ${hl(rb(lind) + " ha")} di kawasan lindung/konservasi`,
       "Luas terbakar musim berjalan per provinsi, dan status lahan cluster yang sedang aktif", "Batang = perkiraan tengah, garis = rentang. Pita warna = status lahan cluster aktif. Klik untuk rincian.",
       hbar(rows) + `<div class="lbl" style="margin:14px 0 4px">Status lahan cluster aktif</div>` + strip + LG(kats.map(([c]) => [KAT[c]?.[0] || c, KAT[c]?.[1] || "#8a96a8"]))
       + `<div class="lbl" style="margin:14px 0 4px">Cluster terluas di kawasan konservasi & hutan lindung</div>`
-      + tabel(["Cluster", "Status", "Kawasan", "Gambut", "Kabupaten", "Provinsi", ">Luas"], L6.lindung.slice(0, 10).map((r, j) => baris("lind|" + j, `<td><b>${esc(r.id)}</b></td><td><span class="pill l${r.level}">${esc(S.meta?.status?.[r.level] || "")}</span></td><td>${esc(r.nama)}</td><td>${r.gambut ? "ya" : "–"}</td><td>${esc(r.kab || "")}</td><td>${esc(namaProv(r.prov))}</td><td class="n">${rb(r.luas)} ha</td>`))),
+      + tabel(["Cluster", "Status", "Kawasan", "Gambut", "Kabupaten", "Provinsi", ">Luas"], lindL.slice(0, 10).map(r => baris("lind|" + L6.lindung.indexOf(r), `<td><b>${esc(r.id)}</b></td><td><span class="pill l${r.level}">${esc(S.meta?.status?.[r.level] || "")}</span></td><td>${esc(r.nama)}</td><td>${r.gambut ? "ya" : "–"}</td><td>${esc(r.kab || "")}</td><td>${esc(namaProv(r.prov))}</td><td class="n">${rb(r.luas)} ha</td>`))),
       `Sumber: ${sm("firms", "NASA FIRMS MODIS")}, kalibrasi ${sm("gwis", "GWIS MCD64A1")}, peta gambut, fungsi kawasan hutan dan konsesi${Ms.bnpb_waktu ? "; " + sm("bnpb", "BNPB") + " " + jamWIB(Ms.bnpb_waktu) : ""}`);
   }
   function popMusim(k) { const v = D.musim.prov[k], kp = D.lahan.kategori_prov[k] || {}, t = Object.values(kp).reduce((a, b) => a + b, 0) || 1;
     dlg(`${esc(namaProv(k))}: luas terbakar musim ini`, `sejak ${tgl(D.musim.mulai)}`,
       `<div class="dk-kvs">${kotak("Titik panas MODIS", fmt(v.titik))}${kotak("Rasio kalibrasi", satu(v.rasio) + " ha per titik")}${kotak("Perkiraan luas", `± ${rb(v.ha)} ha (${rb(v.lo)}–${rb(v.hi)})`)}</div>`
       + (Object.keys(kp).length ? tabel(["Status lahan cluster aktif", ">Luas", ">Porsi"], Object.entries(kp).sort((a, b) => b[1] - a[1]).map(([c, x]) => `<tr><td>${esc(KAT[c]?.[0] || c)}</td><td class="n">${rb(x)} ha</td><td class="n">${Math.round(x / t * 100)}%</td></tr>`)) : "")); }
-  function popKat(c) { const P = D.lahan.kategori_prov, rs = Object.keys(P).filter(k => P[k][c]).sort((a, b) => P[b][c] - P[a][c]);
-    dlg(esc(KAT[c]?.[0] || c), `${rb(D.lahan.kategori_ha[c])} ha di cluster aktif`, tabel(["Provinsi", ">Luas cluster aktif"], rs.map(k => `<tr><td>${esc(namaProv(k))}</td><td class="n">${rb(P[k][c])} ha</td></tr>`))
+  function popKat(c) { const P = D.lahan.kategori_prov, rs = Object.keys(P).filter(k => P[k][c] && (!cw() || k === cw().w.prov)).sort((a, b) => P[b][c] - P[a][c]);
+    dlg(esc(KAT[c]?.[0] || c), `${rb(cw() ? P[cw().w.prov]?.[c] || 0 : D.lahan.kategori_ha[c])} ha di cluster aktif${cw() ? " di " + esc(nmD()) : ""}`, tabel(["Provinsi", ">Luas cluster aktif"], rs.map(k => `<tr><td>${esc(namaProv(k))}</td><td class="n">${rb(P[k][c])} ha</td></tr>`))
       + `<p class="fnd">Penanggung jawab lahan menurut aturan: ${{konsesi_sawit: "perusahaan perkebunan", konsesi_hph: "pemegang PBPH", hutan_produksi: "KPH", konservasi: "BKSDA / Balai Taman Nasional", lindung: "KPH / dinas kehutanan", apl: "desa, camat, bupati"}[c] || "pemegang izin"}.</p>`); }
   function popLind(j) { const r = D.lahan.lindung[j];
     dlg(`Cluster ${esc(r.id)} di ${esc(r.nama)}`, `${esc(r.kab || "")}, ${esc(namaProv(r.prov))}`,
@@ -470,11 +495,12 @@ const Dampak = (() => {
     if (!D) { el.innerHTML = `<div class="kosong"><div class="spin"></div>Memuat dampak kebakaran…</div>`;
       try { await muat(); } catch (e) { gagal = e.message; el.innerHTML = `<div class="kosong">Data dampak belum tersedia (${esc(gagal)}).</div>`; return; } }
     /* judul halaman dihapus (pemilik); tiap pintasan bagian berikon dengan warna sendiri */
-    el.innerHTML = `<div class="dk-lay"><nav class="dk-nav" aria-label="Bagian dampak">${JUDUL.map((j, i) => `<button data-ke="${i + 1}" style="--w:${WK[i]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IKON[i]}"/></svg>${j}</button>`).join("")}</nav>
+    const BG = cw() ? BAG_BPBD : BAG.map((_, i) => i + 1);
+    el.innerHTML = `<div class="dk-lay"><nav class="dk-nav" aria-label="Bagian dampak">${JUDUL.map((j, i) => !BG.includes(i + 1) ? "" : `<button data-ke="${i + 1}" style="--w:${WK[i]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IKON[i]}"/></svg>${j}</button>`).join("")}</nav>
       <div id="dkIsi"></div></div>`;
     if (!el._sc) { el._sc = 1; let tk = 0; document.addEventListener("scroll", () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; let a = 1; el.querySelectorAll(".dk-bag").forEach(b => { if (b.getBoundingClientRect().top <= 140) a = +b.dataset.bag; }); el.querySelectorAll(".dk-nav button").forEach(b => b.classList.toggle("on", +b.dataset.ke === a)); }); }, true); }
-    const isi = $("#dkIsi"); isi.innerHTML = gambar(1) + gambar(2);
-    nanti(() => { isi.insertAdjacentHTML("beforeend", [3, 4, 5, 6, 7, 8, 9, 10].map(gambar).join("")); }); /* INP: dua bagian pertama dulu */
+    const isi = $("#dkIsi"); isi.innerHTML = BG.slice(0, 2).map(gambar).join("");
+    nanti(() => { isi.insertAdjacentHTML("beforeend", BG.slice(2).map(gambar).join("")); }); /* INP: dua bagian pertama dulu */
   }
   return {render, aksi};
 })();

@@ -105,11 +105,13 @@ uji("peta situs API alias instansi: akun BPBD dengan dan tanpa sesi profil = pin
   const alias = (host, cookie, method = "GET") => mf.dispatchFetch(`https://${host}/api/instansi/peta-situs`, {method, headers: cookie ? {cookie} : {}});
   for (const [host, terkunci] of [["centurisk97.id", true], ["t.lokal", false]]) {
     const harap = rute(menuUntuk({jenis: "instansi", peran: []}, bolehStaf, terkunci));
+    /* KEPUTUSAN-CAKUPAN K7, D19 (26 Nov 2026): sesi profil BPBD (kuki berjalur /) juga membuka halaman peta HALAMAN_BPBD, jadi menunya menuUntuk instansi berwilayah */
+    const harapProfil = rute(menuUntuk({jenis: "instansi", peran: [], bpbd: {tingkat: "kab"}}, bolehStaf, terkunci));
     for (const [nama, cookie] of [["tanpa profil", "sesi_instansi=" + tAkun], ["dengan profil", `sesi_instansi=${tAkun}; ${p.cookie}`], ["polda", "sesi_instansi=" + K.instansi]]) {
       const r = await alias(host, cookie), m = await r.json();
       assert.equal(r.status, 200); assert.equal(r.headers.get("cache-control"), "private, no-store");
       assert.deepEqual(m.map(x => x.pintu), ["publik", "instansi"], `${nama} di ${host}`);
-      assert.deepEqual(rute(m), harap, `${nama} di ${host}: butir = menuUntuk instansi`);
+      assert.deepEqual(rute(m), nama === "dengan profil" ? harapProfil : harap, `${nama} di ${host}: butir = menuUntuk instansi`);
     }
     assert.deepEqual((await (await alias(host, "sesi_instansi=" + tBelum)).json()).map(x => x.pintu), ["publik"], `akun belum aktif di ${host} = tamu`);
     assert.deepEqual((await (await alias(host, null)).json()).map(x => x.pintu), ["publik"], `tanpa kuki di ${host} = tamu`);

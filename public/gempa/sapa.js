@@ -6,6 +6,7 @@
   const H = 36e5;
   const rom = v => ROMAWI[Math.min(12, Math.max(1, Math.round(v)))];
   Sapa.daftar("gempa", {
+    jalur: document.documentElement.dataset.bpbdWilayah ? [] : undefined,   /* akun BPBD (cakupan-wilayah CW-07, D16): ringkasan nasional tidak muncul sendiri */
     ikon: {gempa: '<path d="M2 12h4l2-6 4 12 3-9 2 3h5"/>', dirasa: '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>'},
     siap: () => S.tersedia && S.gempa.length > 0,
     async hitung() {

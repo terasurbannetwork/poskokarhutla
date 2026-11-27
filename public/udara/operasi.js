@@ -19,7 +19,9 @@
   const muatCss = href => { if (!document.querySelector(`link[href^="${href.split("?")[0]}"]`)) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.append(l); } };
   const muatInti = () => ST.muat ||= (() => { muatCss("/inti/pb_titik.css?v=1"); muatCss("/inti/renlap.css?v=1");
     return Promise.all([g.PbTitik ? true : muatSkrip("/inti/pb_titik.js?v=1"), g.PbRenlap ? true : muatSkrip("/inti/renlap.js?v=1")]).then(() => { if (!g.PbTitik) ST.muat = null; }); })();
-  const provDaftar = () => (typeof NAMA_PROV !== "undefined" && NAMA_PROV) || {};   /* NAMA_PROV = kode Kemendagri -> nama provinsi (app.js), lexical global */
+  const provSemua = () => (typeof NAMA_PROV !== "undefined" && NAMA_PROV) || {};   /* NAMA_PROV = kode Kemendagri -> nama provinsi (app.js), lexical global */
+  /* akun BPBD (cakupan.js, CW-07): pilihan provinsi hanya provinsi akun (window.CwProv); Worker tetap penjaga hak. Tanpa atribut daftar apa adanya */
+  const provDaftar = () => { const p = provSemua(), c = g.CwProv; return c ? Object.fromEntries(Object.entries(p).filter(([k]) => c(k))) : p; };
 
   function render() {
     const host = ST.host; if (!host || host.dataset.siap) return; host.dataset.siap = "1";

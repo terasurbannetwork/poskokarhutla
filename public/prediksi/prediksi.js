@@ -78,7 +78,7 @@ Object.assign(KODE_NAMA, {GEL: "Gelombang", CEX: "Angin", GNA: "Gunung api", KEK
 
 const daftarKab = () => {
   const q = $("#cari").value.trim().toLowerCase(), p = $("#prov").value;
-  return PR.d.kab.filter(k => (!p || k.prov === p) && (!q || k.nama.toLowerCase().includes(q)));
+  return PR.d.kab.filter(k => (!p || k.prov === p) && (!q || k.nama.toLowerCase().includes(q)) && (!window.CwSaring || window.CwSaring(k)));   /* CwSaring: akun BPBD (cakupan.js, CW-07) */
 };
 
 /* isi satu sel: {lv, a (angka utama), b (satuan/keterangan kecil)}; null = tidak ada data */
@@ -171,7 +171,7 @@ function gambarTabel(dk, n) {
     return `<th data-kol="${id}" aria-sort="${as}"${id === "nama" || id === "jiwa" ? "" : ` class="pr-ck"`}><button type="button" data-kol="${id}" title="Urutkan menurut ${esc(nama.toLowerCase())}${PR.d.kode[id] ? `. ${esc(sumberTeks(id))}` : ""}">${esc(nama)}<i class="pr-ar" aria-hidden="true"></i></button>${id === "nama" || id === "jiwa" ? "" : ujiPil(id, n)}</th>`;
   }).join("");
   const isi = barisHtml(baris.slice(0, PR.n), n);
-  $("#tabelBesok").innerHTML = `<div class="tw ex-tabel"><table class="pr-tb"><thead><tr>${kepala}</tr></thead><tbody>${isi || `<tr><td colspan="10" class="pr-kosong">Tidak ada kab/kota yang cocok</td></tr>`}</tbody></table></div>`;
+  $("#tabelBesok").innerHTML = `<div class="tw ex-tabel"><table class="pr-tb"><thead><tr>${kepala}</tr></thead><tbody>${isi || `<tr><td colspan="10" class="pr-kosong">${window.CwSaring && !$("#cari").value.trim() ? window.CwSaring.kosong() : "Tidak ada kab/kota yang cocok"}</td></tr>`}</tbody></table></div>`;
   infoLagi();
   $("#jmlTabel").textContent = `${fmt(baris.length)} kab/kota`;
 }
@@ -594,6 +594,8 @@ async function mulai() {
   Object.assign($("#kTgl"), {max: kini, min: new Date(Date.now() + 7 * 36e5 - 7 * 864e5).toISOString().slice(0, 10), value: kini});
   try { $("#kRegu").value = localStorage.getItem("prediksi.regu") || ""; } catch {}
   gambarBesok();
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-07): modul hanya dimuat bila Worker menulis data-bpbd-wilayah; tanpa atribut tidak ada yang berubah */
+  if (document.documentElement.dataset.bpbdWilayah) import("/prediksi/cakupan.js").then(m => m.pasang()).catch(e => console.warn("wilayah BPBD:", e?.message || e));
   /* DP-12: dimuat sesudah tabel tercat; gagal atau belum terukur = rincian tanpa blok status */
   Promise.all(["ringkas", "status"].map(u => fetch("/api/dampak-peringatan/" + u).then(r => r.ok ? r.json() : null).catch(() => null))).then(([ringkas, status]) => { if (status?.kab && !status.belum_terukur) PR.dp = {ringkas, status}; });
   const tab = location.hash.slice(1).split("/")[0];

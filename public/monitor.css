@@ -205,3 +205,6 @@ th[aria-sort="descending"] .mn-urut::after{opacity:1}
 .mn-ia.ok{color:var(--ok);background:color-mix(in oklch,var(--ok) 14%,transparent)}
 @media(max-width:600px){.mn-ia{width:34px;height:34px}}
 .mn-aks{display:inline-flex;justify-content:flex-start;width:196px}
+
+/* pil wilayah akun BPBD di bawah judul (cakupan-wilayah CW-07) */
+#mnJudulDet + .cw-wadah { margin: var(--jr-1) 0; }

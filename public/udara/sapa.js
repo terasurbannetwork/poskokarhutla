@@ -11,6 +11,7 @@
     const besok = h + 1 < P.hari.length ? Murni.hitungStatus(P.kota, h + 1) : null, bk = besok ? Murni.terburuk(P.kota, h + 1) : null;
     return {k, st: Murni.statusHari(k, h), banding: Murni.banding(skr, lalu), besok, bk, lintas: (S.lin?.lintas_batas || []).slice(0, 3), model: !terkoreksi()}; };
   Sapa.daftar("udara", {
+    jalur: document.documentElement.dataset.bpbdWilayah ? [] : undefined,   /* akun BPBD (cakupan-wilayah CW-07, D16): ringkasan nasional tidak muncul sendiri */
     ikon: {udara: '<path d="M4 14h11a3 3 0 1 0-3-3M3 18h14a3 3 0 1 1-3 3M6 10h4"/>', kabut: '<path d="M4 9h16M6 13h12M4 17h16"/>'},
     siap: () => !!(S.uk && S.prak),
     hitung() {

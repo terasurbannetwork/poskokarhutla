@@ -11,6 +11,8 @@ PilihCantik.pasang();
   const j = location.pathname.replace(/^\/gunungapi\/?/, "").replace(/\/+$/, "").replace(/^index\.html$/, "");
   const kj = j.match(/^k\/(V\d+)$/);
   if (kj) Kejadian.buka(kj[1], false); else if (TABS.some(t => t[0] === j)) bukaTab(j, false); else if (j) history.replaceState(null, "", "/gunungapi/peta");
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-07): modul hanya dimuat bila Worker menulis data-bpbd-wilayah; tanpa atribut tidak ada yang berubah */
+  if (document.documentElement.dataset.bpbdWilayah) import("/gunungapi/cakupan.js").then(m => m.pasang({lewatiTerbang: !!kj})).catch(e => console.warn("wilayah BPBD:", e?.message || e));
 })();
 /* panel kiri dan kanan bisa ditarik; lebar diingat per perangkat */
 (() => { const atur = (el, kunci, sisi, min, max) => { if (!el) return; const w0 = bacaLokal(kunci, null); if (w0 && innerWidth > 900) el.style.width = w0 + "px";

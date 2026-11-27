@@ -22,7 +22,8 @@ export const K = {
   FOTO_CABUT_HARI: 30,
   LOG_HALAMAN: 50,
   KUKI: "sesi_profil",
-  KUKI_PATH: ["/instansi", "/api/instansi", "/api/lapor"],
+  KUKI_PATH: ["/"],   // KEPUTUSAN-CAKUPAN K7, D1 (26 Nov 2026): satu Path "/" seperti sesi_pemirsa dan sesi_masuk, supaya halaman peta menerima sesi profil BPBD
+  KUKI_PATH_LAMA: ["/instansi", "/api/instansi", "/api/lapor"],   // Path sebelum K7: tiap terbit dan hapus ikut mengirim penghapusnya (D1)
 };
 export const ACTION = {PIN_SALAH: "profil.pin_salah", PIN_AKUN: "profil.pin_akun", PIN_IP: "profil.pin_ip", BUAT: "profil.buat", UBAH: "profil.ubah", AJUKAN: "profil.ajukan"};
 export {MENIT, JAM, HARI};

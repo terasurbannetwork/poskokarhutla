@@ -156,10 +156,10 @@ function trenProv(k) {
 function renderDaftar() {
   const q = ($("#cari").value || "").trim().toLowerCase();
   const item = Object.entries(S.uk.prov).map(([k, h]) => { const p = h[S.hari]; return {k, nama: namaProv(k), rata: p[5], ts: p[2] + p[3] + p[4], c: kat(p[5]), t: trenProv(k)}; })
-    .filter(i => !q || i.nama.toLowerCase().includes(q)).sort((a, b) => b.rata - a.rata);
+    .filter(i => (!q || i.nama.toLowerCase().includes(q)) && (!window.CwSaring || window.CwSaring(i.k))).sort((a, b) => b.rata - a.rata);   /* CwSaring: akun BPBD (cakupan.js, CW-07) */
   $("#rows").innerHTML = `<div class="tb kepala"><span></span><span>Provinsi</span><span class="n" style="text-transform:none">µg/m³</span><span class="n">Jiwa</span><span class="n">Tren</span><span style="text-align:right">Kategori</span></div>`
     + (item.map((i, n) => `<button class="tb${i.k === S.pilih ? " dipilih" : ""}" data-k="${i.k}"><span class="rk">${n + 1}</span><span style="font-weight:600" translate="no">${esc(i.nama)}</span>
-      <span class="n" data-sort="${i.rata}">${fmt(Math.round(i.rata))}</span><span class="n" data-sort="${i.ts}">${i.ts ? kr(i.ts) : "–"}</span><span class="n" data-sort="${i.t ? i.t.d : -1e15}">${i.t ? i.t.html : "–"}</span><span style="text-align:right" data-sort="${i.c}">${pilKat(i.c)}</span></button>`).join("") || `<div class="kosong">Tidak ditemukan.</div>`);
+      <span class="n" data-sort="${i.rata}">${fmt(Math.round(i.rata))}</span><span class="n" data-sort="${i.ts}">${i.ts ? kr(i.ts) : "–"}</span><span class="n" data-sort="${i.t ? i.t.d : -1e15}">${i.t ? i.t.html : "–"}</span><span style="text-align:right" data-sort="${i.c}">${pilKat(i.c)}</span></button>`).join("") || (window.CwSaring && !q ? window.CwKosong("data kualitas udara") : `<div class="kosong">Tidak ditemukan.</div>`));
   terapkanUrut(); }
 /* kepala tabel panel bisa diurut (klik kolom; klik lagi = balik arah), seperti karhutla; bawaan = PM2,5 tertinggi di atas */
 S.urut = null;

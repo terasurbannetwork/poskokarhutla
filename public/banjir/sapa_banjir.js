@@ -6,7 +6,8 @@
    Skrip klasik, dimuat SETELAH peta.js. Global: S, muatJSON, esc, fmt, namaProv, LEVEL, WARNA_LV, Peta, Analisa, bukaTab, $. */
 (() => {
   const {ik, kartu, IK} = SapaInti, KUNCI = "pb_sapa_banjir", sudah = () => SapaInti.sudah(KUNCI);
-  const otomatis = !(sudah() || /[?&](wil|k)=/.test(location.search) || !["/banjir", "/banjir/peta"].includes(location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "")));
+  /* akun BPBD (cakupan-wilayah CW-07, D16): ringkasan nasional tidak muncul sendiri; tombol buka manual tetap */
+  const otomatis = !(document.documentElement.dataset.bpbdWilayah || sudah() || /[?&](wil|k)=/.test(location.search) || !["/banjir", "/banjir/peta"].includes(location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "")));
   Object.assign(IK, {
     hujan: '<path d="M7 14a4 4 0 0 1-.5-8A6 6 0 0 1 18 5a4 4 0 0 1-1 9"/><path d="M8 17v3M12 16v4M16 17v3"/>',
     sungai: '<path d="M3 8c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 14c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 20c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/>',

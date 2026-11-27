@@ -7,6 +7,16 @@ const PER = 20;
 const st = {prov: new URLSearchParams(location.search).get("prov") || "", hari: null, manual: false, rentang: "b", cari: "", pk: {}, cetak: false,
   p: {urut: "t", turun: true, hal: 0}, k: {urut: "t", turun: true, hal: 0}};
 let D = null;
+/* akun BPBD (cakupan-wilayah CW-11, ALGORITMA 8, D20): wilayah dari <html data-bpbd-wilayah> mengalahkan ?prov=; pemilih provinsi tidak dirakit.
+   BPBD kab/kota: baris kab/kota hanya kab/kotanya, deret ringkasan = deret kab/kota itu, kartu dan baris total provinsi tidak dirakit (D16).
+   Ini tampilan; halaman ini hanya membaca /data/laporan.json yang publik. */
+const CWL = {w: null, M: null};
+const cwSiap = document.documentElement.dataset.bpbdWilayah ? import("/inti/wilayah_bpbd.js").then(m => { CWL.M = m; CWL.w = m.baca(); if (CWL.w) m.pasangCss(); })
+  .catch(e => console.warn("wilayah BPBD:", e?.message || e)) : Promise.resolve();
+const cwKab = () => CWL.w?.tingkat === "kab";
+const KAB_SEMBUNYI = new Set(["luas", "peta", "provg", "prov"]);   /* kartu yang isinya total atau baris per provinsi */
+/* kosong untuk wilayah akun = kalimat, bukan 0 */
+const cwKosong = () => CWL.w && (!D.prov[CWL.w.prov] || (cwKab() && !kabProv().length));
 
 /* kerja berat ditunda: kontrol diperbarui dulu (urgent), render sesudah satu frame */
 /* klik beruntun pada kontrol yang sama digabung: fn yang sudah antre tidak diantre lagi (st sudah mutakhir saat fn jalan) */
@@ -37,9 +47,10 @@ const hariQ = new URLSearchParams(location.search).get("hari") || "";
    Beberapa provinsi = seri dijumlah per hari. Kartu yang hanya bermakna nasional disembunyikan (NAS); jumlah kab/kota dari baris D.kab. */
 const kodeSah = s => [...new Set(String(s || "").split(","))].filter(k => D.prov[k]);
 const provKepala = () => kodeSah(st.prov);
-const pilih = kunci => st.pk[kunci] != null ? kodeSah(st.pk[kunci]) : provKepala();
+const pilih = kunci => !CWL.w && st.pk[kunci] != null ? kodeSah(st.pk[kunci]) : provKepala();
 const sCache = new Map();
 function seri(P = provKepala()) {
+  if (cwKab()) { const o = kabProv(P)[0]; return o ? {...o, kab: D.hari.map((_, i) => o.titik[i] > 0 ? 1 : 0), level: o.level ?? 0} : null; }
   if (!P.length) return D.nasional;
   const kunci = P.join(); if (sCache.get(kunci)?.d === D) return sCache.get(kunci).s;
   const o = P.map(k => D.prov[k]), kb = kabProv(P), jml = f => D.hari.map((_, i) => o.reduce((a, x) => a + (x[f]?.[i] || 0), 0));
@@ -49,9 +60,9 @@ function seri(P = provKepala()) {
   sCache.set(kunci, {d: D, s}); return s;
 }
 const provAda = P => P.length ? P.map(k => D.prov[k]) : Object.values(D.prov);
-const kabProv = (P = provKepala()) => P.length ? D.kab.filter(o => P.includes(o.prov)) : D.kab;
+const kabProv = (P = provKepala()) => (P.length ? D.kab.filter(o => P.includes(o.prov)) : D.kab).filter(o => !cwKab() || CWL.M.bakuKab(o.nama) === CWL.w.kab);
 const NAS = new Set(["luas", "naikp", "riwayat", "tren", "musim", "cuaca", "konsesi"]);
-const namaWil = (P = provKepala()) => !P.length ? "Indonesia" : P.length <= 3 ? (n => n.length > 1 ? n.slice(0, -1).join(", ") + " dan " + n.at(-1) : n[0])(P.map(k => D.prov[k].nama)) : fmt(P.length) + " provinsi";
+const namaWil = (P = provKepala()) => cwKab() ? kabProv(P)[0]?.nama || CWL.M.namaDaerah(CWL.w) : CWL.w && !P.length ? CWL.M.namaDaerah(CWL.w) : !P.length ? "Indonesia" : P.length <= 3 ? (n => n.length > 1 ? n.slice(0, -1).join(", ") + " dan " + n.at(-1) : n[0])(P.map(k => D.prov[k].nama)) : fmt(P.length) + " provinsi";
 const tglP = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
 /* hari terbaru langsung jadi laporan utama dan dianggap final per cut-off data satelit terakhir (pemilik, 17 Okt 2026);
    tidak ada lagi label "sementara/belum final" atau panel hari berjalan terpisah */
@@ -67,6 +78,7 @@ function barisDari(o, i, w) {
 }
 const jendela = () => st.rentang === "b" ? hariGrafik().length : Math.min(st.rentang, 30);
 function barisProv(i = idx(), P = provKepala()) {
+  if (cwKab()) return [];
   const w = jendela();
   return Object.entries(D.prov).filter(([kode]) => !P.length || P.includes(kode)).map(([kode, o]) => ({kode, nama: o.nama, ...barisDari(o, i, w)}))
     .filter(r => r.ada > 0);
@@ -322,7 +334,7 @@ function tabelHarian(kol, ekor = "", tot = null, gt = null) {
 const awalBulan = () => D.hari.at(-1).slice(0, 8) + "01";
 /* pemilih provinsi (boleh beberapa): kepala = "prov", kartu = kunci di st.pk yang bawaannya ikut kepala */
 const kodeProv = () => Object.keys(D.prov).sort((a, b) => D.prov[a].nama.localeCompare(D.prov[b].nama, "id"));
-const selPilih = (kunci, daftar = kodeProv()) => Kartu.selProvMulti(kunci, daftar, k => D.prov[k].nama, {[kunci]: (kunci === "prov" ? provKepala() : pilih(kunci)).join(",")}, "Indonesia");
+const selPilih = (kunci, daftar = kodeProv()) => CWL.w ? "" : Kartu.selProvMulti(kunci, daftar, k => D.prov[k].nama, {[kunci]: (kunci === "prov" ? provKepala() : pilih(kunci)).join(",")}, "Indonesia");
 const segRentang = () => D.hari.length > 7 ? Kartu.seg("rentang", [[7, "7 hari"], [14, "14 hari"], ["b", "Sejak " + tgl(awalBulan())]], st) : "";
 const hariGrafik = () => st.rentang === "b" ? D.hari.filter(h => h >= awalBulan()) : D.hari.slice(-st.rentang);
 
@@ -422,7 +434,7 @@ function tabelKab() {
       + `<td class="n">${fmt(p?.kompleks)}</td><td class="n">${fmt(p?.luas_kompleks)}</td><td>${p ? pilLv(p.level) : ""}</td><td class="n">${fmt(g.n)} kab/kota</td></tr>`; };
   const td = r => `<tr><td class="lp-kab">${esc(r.nama)}</td>${tdB(r.tb)}<td class="n">${fmt(r.t)}</td><td class="n">${fmt(r.tp)}</td><td class="n">${ubah(r.t, r.tp)}</td>`
     + `<td class="n">${fmt(r.kompleks)}</td><td class="n">${fmt(r.lk)}</td><td>${r.level == null ? "–" : pilLv(r.level)}</td><td class="n">${fmt(r.fwi)}</td></tr>`;
-  const badan = vis.map((r, j) => (j === 0 || vis[j - 1].kode !== r.kode ? kepala(r.kode, j === 0 && hal > 0 && rows[hal * PER - 1]?.kode === r.kode) : "") + td(r)).join("");
+  const badan = vis.map((r, j) => (!cwKab() && (j === 0 || vis[j - 1].kode !== r.kode) ? kepala(r.kode, j === 0 && hal > 0 && rows[hal * PER - 1]?.kode === r.kode) : "") + td(r)).join("");
   const pg = st.cetak ? `<p class="lp-cetak-n">${fmt(rows.length)} kab/kota dengan titik panas pada ${h} atau ${kem}</p>` : paginasi(hal, rows.length, PER, "kab/kota");
   return `<div class="tw"><table class="lp-tb"><thead><tr>${kol}</tr></thead><tbody>${badan || '<tr><td colspan="9" class="kosong">Tidak ada kab/kota yang cocok</td></tr>'}</tbody></table></div>${pg}`;
 }
@@ -543,13 +555,15 @@ function kepala() {
   const fokus = document.activeElement?.closest?.("#lpKepala") ? document.activeElement : null, fk = fokus?.classList.contains("pc-btn") ? ".pc-btn" : "";   /* innerHTML membuang fokus: kembalikan di bawah */
   $("#lpKepala").innerHTML = `<div class="lp-jd"><h1>Laporan Harian Karhutla${provKepala().length ? ", " + esc(namaWil()) : ""}</h1>
     <div class="lp-pils"><span class="lp-pil">${tglPanjang(st.hari)}</span><span class="lp-pil ${sm ? "sm" : "ok"}">Cut-off ${cutoff(st.hari)}</span>${!sm && iB() > 0 ? `<span class="lp-pil sm">Cut-off ${cutoff(D.hari[iB()])}</span>` : ""}</div></div>
-    <div class="lp-aksi">${selPilih("prov")}<button class="lp-cetak" type="button" id="lpCetak" aria-label="Cetak atau unduh PDF" title="Cetak atau unduh PDF">${IK_CETAK}</button>${Kartu.seg("hari", opsi, st)}</div>`;
+    <div class="lp-aksi">${CWL.w ? '<span class="lp-cw"></span>' : selPilih("prov")}<button class="lp-cetak" type="button" id="lpCetak" aria-label="Cetak atau unduh PDF" title="Cetak atau unduh PDF">${IK_CETAK}</button>${Kartu.seg("hari", opsi, st)}</div>`;
   if (fk) $("#lpKepala").querySelector(fk)?.focus({preventScroll: true});
+  /* pil wilayah akun BPBD; tombol "Seluruh Indonesia" tidak dipakai di laporan daerah (wilayah terkunci) */
+  const pw = $("#lpKepala .lp-cw"); if (pw && CWL.w) CWL.M.pil(pw, CWL.w)?.el.querySelector(".cw-tombol")?.classList.add("cw-kunci");
 }
 
 /* ---------- render ---------- */
 /* h = teks HTML atau fungsi pembuatnya (tidak dipanggil untuk kartu nasional-saja di mode provinsi) */
-const isi = (k, h) => { $(`[data-ex="${k}"]`).innerHTML = provKepala().length && NAS.has(k) ? "" : typeof h === "function" ? h() : h; };
+const isi = (k, h) => { $(`[data-ex="${k}"]`).innerHTML = provKepala().length && NAS.has(k) || cwKab() && KAB_SEMBUNYI.has(k) ? "" : typeof h === "function" ? h() : h; };
 function renderProv() { const e = $("#lpProv"); if (e) { e.innerHTML = tabelProv(); tandai(e, st.p); pengurutKepala(st.p, e.querySelector("thead"), () => nanti(renderProv)); } }
 function renderKab() { const e = $("#lpKab"); if (e) { e.innerHTML = tabelKab(); tandai(e, st.k); pengurutKepala(st.k, e.querySelector("thead"), () => nanti(renderKab)); } }
 function tandai(e, s) { const b = e.querySelector(`thead [data-k="${s.urut}"] i`); if (b) b.textContent = s.turun ? "↓" : "↑"; }
@@ -563,6 +577,8 @@ function sampul() {
     + (pt ? `<div class="lp-sp-ey">Peta: ${petaKet || `data ${tglHari(h)}${bf ? ' <span class="lp-bf">Data belum final</span>' : ` <span class="lp-co">Cut-off ${cutoff(h)}</span>`}`}</div>${cl ? cl.outerHTML : ""}${pt.outerHTML}${petaCetak ? `<div class="lp-sp-cat">${petaCetak}</div>` : ""}` : "");
 }
 function semua() {
+  if (cwKosong()) { kepala(); document.querySelectorAll("[data-ex]").forEach(e => e.innerHTML = ""); $("#lpPokok").innerHTML = "";
+    $('[data-ex="ring"]').innerHTML = `<div class="kosong">${esc(CWL.M.kosong(CWL.w, "titik panas"))} di laporan ini.</div>`; $("#upd").textContent = "Data s.d. " + jamWIB(D.cutoff); return; }
   kepala(); isi("ring", kartuRingkasan); isi("luas", kartuLuas); isi("kurva", kartuKurva); isi("peta", kartuPeta); isi("provg", kartuProvGrafik); isi("prov", kartuProv); isi("kab", kartuKab); isi("naikp", () => kartuNaik("prov")); isi("naik", kartuNaik); isi("riwayat", kartuRiwayat); isi("tren", kartuTren); isi("musim", kartuMusim); isi("cuaca", kartuCuaca); isi("konsesi", kartuKonsesi); isi("sumber", kartuSumber);
   renderProv(); renderKab(); sampul();
   document.querySelectorAll(".lp-gr,.lp-kep .seg").forEach(e => { e.scrollLeft = e.scrollWidth; });   /* hari terpilih ada di ujung kanan */
@@ -773,6 +789,7 @@ async function muat(ulang) {
   const d = await r.json();
   if (ulang && D && d.dibuat === D.dibuat && d.cutoff === D.cutoff) return;
   D = d;
+  await cwSiap; if (CWL.w) st.prov = CWL.w.prov;   /* wilayah akun BPBD mengalahkan ?prov= */
   st.prov = kodeSah(st.prov).join(",");   /* ?prov= tak dikenal dibuang; tak tersisa = Indonesia */
   /* ?hari= dari arsip tab Laporan: hari itu dipakai bila datanya ada, dan dihitung sebagai pilihan
      manual supaya muat ulang berkala tidak menariknya kembali ke hari terbaru. */

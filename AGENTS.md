@@ -732,6 +732,17 @@ Sebelum menyentuh status prakiraan per kab per bahaya, keterpaparan per desa dar
 
 Aturan berhentinya sama dengan §2.1. Pakai cara kita, bukan angka InaRISK (K8); satu mesin paparan (`paparan.py`); status berpil hipotesis sampai uji balik lulus, hijau Normal hanya bila semua sumber masuk dan segar, selain itu abu "belum terukur"; tidak pernah menulis "aman" atau "terdampak" sebagai fakta; angka dibulatkan di keluaran; angka antarsumber tidak dijumlah; rincian per desa hanya untuk staf (R2); tinjau tiap layar di `http://localhost:8800`.
 
+### 2.55 Cakupan Wilayah BPBD (akun BPBD hanya melihat daerahnya: Dalops `/instansi/dalops` tersaring, halaman peta dibuka untuk BPBD seperti akun pemirsa dan terbang ke daerah, kejadian dan lapor warga disaring, tab tak relevan seperti Saham disembunyikan, Data Bencana terkunci wilayah): baca dulu, baru bangun
+
+Sebelum menyentuh cakupan wilayah akun BPBD di layar mana pun (Path kuki `sesi_profil`, `akunDariProfil`, `HALAMAN_BPBD` di gerbang halaman, atribut `data-bpbd-wilayah` dan `data-bpbd-tab`, Dalops untuk BPBD, rute `/api/instansi/dalops/*`, `wilayah_bpbd` di `GET /api/instansi/saya`, pil wilayah, terbang ke daerah), baca dokumen di
+`data/kajian-bnpb/cakupan-wilayah/` dengan urutan otoritas ini (kode di `src/profil_konst.js`, `src/profil_sesi.js`, `src/instansi.js`, `src/gerbang_halaman.js`, `src/worker.js`, `src/monitor.js`, `src/lapor_meja_hak.js`, `src/dalops.js`, `src/dalops_tindak.js`, `src/peta_situs.js`, `tests/warga/cakupan_*.test.mjs` milik `warga-api`; `public/bnpb/dalops*.js`, `public/bnpb/data_bencana.js`, `public/bnpb/data_bencana_halaman.js` milik `ruang-bnpb`; `public/inti/wilayah_bpbd.*` milik `inti-layar`; `public/index.html` dan `public/lapor/**` milik `layar-peta`; halaman peta bencana milik pengerja bencananya (cek `ilmu.mjs pemilik`); `tests/agen/gerbang-cakupan-wilayah.test.mjs` milik `penulis-gerbang`). Paket induk `data/kajian-bnpb/profil-bpbd/` tetap berlaku:
+
+1. `KEPUTUSAN-CAKUPAN.md`: keputusan pemilik K1-K11 (26 Nov 2026), rancangan D1-D24, pertanyaan terbuka Q1-Q15 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-15), 4. `ALUR.md`, 5. `ALGORITMA.md` (cakupan, saring baris Dalops, atribut wilayah, tab), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md` (matriks hak, daftar izin kolom),
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`CW-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Alur masuk profil-bpbd tidak diubah (sandi lembaga di `/masuk`, pilih profil, PIN, beranda `/instansi`); tanpa sesi profil tidak ada cakupan dan tidak ada halaman peta; tidak ada sesi, tabel, atau jenis akun baru, dan satu-satunya perubahan kuki adalah `sesi_profil` berjalur `/` (K7), `sesi_instansi` tetap sempit; halaman peta dibuka untuk BPBD lewat gerbang server seperti akun pemirsa, jalur pemirsa tidak berubah; tab yang disembunyikan pemilik (`TAB_SEMBUNYI`) tetap tersembunyi; aturan wilayah satu (`cakupanMeja` di `src/lapor_meja_hak.js`), tidak disalin; Dalops BPBD baca saja dan hanya kolom daftar izin; `/bnpb/dalops` staf tidak berubah; saringan peta adalah tampilan dan tidak pernah disebut pengaman; atribut halaman tanpa nama, id, atau token; butir tanpa wilayah lengkap tidak ditebak; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/instansi/dalops` dan `http://localhost:8800/`.
+
 ## 3. Bentuk kerja
 
 ### 3.2 Verifier wajib konteks bersih

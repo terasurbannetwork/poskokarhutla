@@ -5,6 +5,7 @@
 (() => {
   const H = 36e5;
   Sapa.daftar("gunungapi", {
+    jalur: document.documentElement.dataset.bpbdWilayah ? [] : undefined,   /* akun BPBD (cakupan-wilayah CW-07, D16): ringkasan nasional tidak muncul sendiri */
     ikon: {gunung: '<path d="M3 20 9 9h6l6 11z"/><path d="M12 9V6M9.5 5l-1-2M14.5 5l1-2"/>', erupsi: '<path d="M12 3v7M9 6l3-3 3 3M5 20h14l-3-7H8z"/>'},
     siap: () => !!(S.st?.gunung?.length && S.n),
     async hitung() {

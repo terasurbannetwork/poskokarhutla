@@ -30,7 +30,10 @@ const Berita = {
     if (!this.d) { el.innerHTML = `<div class="kosong"><div class="spin"></div>Memuat berita…</div>`;
       try { this.d = await muatJSON("../banjir/data/berita_udara.json"); } catch (e) { el.innerHTML = `<div class="kosong">Data berita belum tersedia.</div>`; return; } }
     this.SM = "Sumber: Google News RSS, per " + jamWIB(this.d.dibuat);
-    el.innerHTML = [this.exHarian(), this.exPeta(), this.exSorotan(), this.exTopik(), this.exDaftar()].join("");
+    /* akun BPBD (cakupan.js, CW-07): artikel daerahnya saja; Volume (seri harian 120 hari) dan Topik (media dan tren nasional) tidak dirakit. Tanpa atribut d0 = d. */
+    const Cw = window.CwBerita; this.d0 ||= this.d; this.d = Cw ? Cw.saring(this.d0) : this.d0;
+    if (Cw && !this.d.artikel.length) { el.innerHTML = `<div class="kosong">${esc(Cw.kosong)}.</div>`; return; }
+    el.innerHTML = (Cw ? [this.exPeta(), this.exSorotan(), this.exDaftar()] : [this.exHarian(), this.exPeta(), this.exSorotan(), this.exTopik(), this.exDaftar()]).join("");
     this.pasangPeta(); this.ikat();
     (window.KartuVideo ? Promise.resolve() : new Promise(r => { const s = document.createElement("script"); s.src = "../inti/video.js"; s.onload = r; s.onerror = r; document.head.append(s); })).then(() => window.KartuVideo?.pasang(el, "udara")); },
 

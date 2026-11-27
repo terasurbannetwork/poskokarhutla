@@ -1782,7 +1782,8 @@ function gambarAlun() {
     b.addEventListener("click", () => { alunJenis = id; for (const t of b.parentNode.children) t.setAttribute("aria-selected", String(t === b)); gambarAlun(); }); return b; }));   // chrome langsung, daftar ditunda
   if (alunKabar) return gambarKabar(ikut);
   $("sumberAlun").hidden = true;
-  const semuaJenis = alunJenis === "diikuti" ? alunData.filter(x => ikut[x.id]) : alunData;
+  const wargaDaerah = saringWarga(alunData, cwAktif());   // mode BPBD: hanya laporan warga berprovinsi di daerahnya (CW-09)
+  const semuaJenis = alunJenis === "diikuti" ? wargaDaerah.filter(x => ikut[x.id]) : wargaDaerah;
   tandaiJenisAda(semuaJenis.map(x => x.jenis));
   const daftar = alunJenisPilih.size ? semuaJenis.filter(x => alunJenisPilih.has(x.jenis)) : semuaJenis;
   if (alunJenis === "diikuti" && nUbah) { const m = ikutiBaca(); for (const x of daftar) m[x.id] = x.status; ikutiTulis(m); } // dilihat = penanda berubah hilang pada buka berikutnya
@@ -1790,7 +1791,7 @@ function gambarAlun() {
   if (!daftar.length) {
     const k = el("div", "lp-kosong-besar"), m = el("div", "lp-kosong-maskot"); m.innerHTML = maskot("berpikir");
     const tx = el("div", "lp-kosong-teks"), lb = el("button", "lp-utama"); lb.type = "button"; lb.append(ikon("i-kirim"), "Lapor kejadian"); lb.addEventListener("click", bukaChat);
-    tx.append(el("h2", null, alunJenis === "diikuti" ? "Belum ada kejadian yang Anda ikuti" : alunJenisPilih.size ? "Belum ada laporan jenis ini" : "Belum ada laporan yang ditindaklanjuti"),
+    tx.append(el("h2", null, alunJenis === "diikuti" ? "Belum ada kejadian yang Anda ikuti" : alunJenisPilih.size ? "Belum ada laporan jenis ini" : cwAktif() ? CWM.w.kosong(CW, "laporan warga") : "Belum ada laporan yang ditindaklanjuti"),
       el("p", null, alunJenis === "diikuti" ? "Ketuk Ikuti kejadian di kartu mana pun. Kartu ditandai saat statusnya berubah." : "Laporan warga muncul di sini sesudah diperiksa dan ditindaklanjuti petugas BNPB atau BPBD. Lihat kejadian di sekitar Anda? Laporkan sekarang."), lb);
     k.append(m, tx); return w.replaceChildren(k);
   }
@@ -1921,6 +1922,8 @@ const TEKS_JENIS = {};   // diisi saat peta dibuat: warna angka di dalam tanda (
 async function gambarPetaAlun(daftar) {
   const wp = $("petaAlun"), titik = daftar.filter(x => x.titik), W = {selesai: tok("--ok"), belum: tok("--info"), tanpa: tok("--ink2")}, warnaWarn = tok("--warn");   // peta selalu tampil penuh; tanpa titik = seluruh Indonesia. tok() membaca piksel kanvas: sekali per gambar, bukan per titik
   try { await muatMaplibre(); } catch { return; }
+  const cwKb = cwAktif() ? await cwBatas() : null;   // mode BPBD: peta terbang ke batas daerahnya; batas tidak ketemu = tidak menebak, tetap mengikuti titik
+  cwPilAlun?.batasHilang(!!cwAktif() && !cwKb && !titik.length);
   /* kejadian di kab/kota yang sama berbagi titik pusat: disatukan jadi satu titik bernomor, pop-up mendaftar semuanya; warna = status paling mendesak di titik itu */
   const URUT = {berjalan: 0, belum: 1, tanpa: 2, selesai: 3}, tempat = new Map();
   for (const x of titik) { const kunci = `${x.titik.lon.toFixed(4)},${x.titik.lat.toFixed(4)}`; const t = tempat.get(kunci) || {lon: x.titik.lon, lat: x.titik.lat, prov: x.prov || `t-${kunci}`, isi: []}; t.isi.push(x); tempat.set(kunci, t); }
@@ -1944,7 +1947,7 @@ async function gambarPetaAlun(daftar) {
   /* pindah ke provinsi atau kembali ke nasional dengan zoom halus seperti peta utama (pemilik 26 Nov 2026: "ketika di klik ga smooth zoom"); muat pertama dan
      kurangi-gerak tetap instan. Selama animasi program, zoomend tidak dianggap zoom pengguna (alunGerakProgram dilepas saat moveend). */
   const pas = () => { const b = new maplibregl.LngLatBounds(); for (const f of fc.features) b.extend(f.geometry.coordinates);
-    const cam = fc.features.length ? alunPeta.cameraForBounds(b, {padding: padPeta(), maxZoom: 11}) : {center: [118, -2], zoom: 4};
+    const cam = cwKb && cwAktif() ? alunPeta.cameraForBounds(cwKb, {padding: padPeta(), maxZoom: 10}) : fc.features.length ? alunPeta.cameraForBounds(b, {padding: padPeta(), maxZoom: 11}) : {center: [118, -2], zoom: 4};
     if (!cam) return;
     if (alunProv && cam.zoom < ZOOM_KAB + .01) cam.zoom = ZOOM_KAB + .01;   // satu provinsi terpilih: selalu tingkat kab/kota
     const halus = alunSudahPas && !matchMedia("(prefers-reduced-motion: reduce)").matches; alunSudahPas = true;
@@ -2107,6 +2110,26 @@ function kartuKejadian(x, ikut) {
 /* Alun-alun per provinsi (pemilik 26 Nov 2026: "harusnya dia ini dikelompokkan kaya gini"): tabel provinsi dulu, klik baris = kartu kejadian provinsi itu.
    Kolom menghitung kejadian per sumber terpisah (D3: angka antarsumber tidak dijumlah). Nama provinsi dari /instansi_wilayah.js (satu tabel nama wilayah). */
 let alunProv = "", alunPeriode = 0;   // alunPeriode: 0 = semua data, n = n hari terakhir (pemilik 26 Nov 2026: period picker)
+/* cakupan wilayah akun BPBD (cakupan-wilayah CW-09, D9, D16): atribut data-bpbd-wilayah ditulis Worker hanya untuk PIC BPBD bersesi profil.
+   Tanpa atribut CW = null, modul wilayah tidak dimuat sama sekali, dan Alun-alun tetap persis seperti untuk warga.
+   Dengan atribut: /inti/wilayah_bpbd.js (tanpa ?v=, satu instance dengan pemakai lain) dan /lapor/cakupan.js dimuat dinamis; gagal dimuat = tanpa saringan.
+   "Seluruh Indonesia" melepas saringan dan zoom sampai halaman dimuat ulang. */
+let CW = null, CWM = null, cwNasional = false, cwPilAlun = null;   // CWM = {w: /inti/wilayah_bpbd.js, c: /lapor/cakupan.js}
+const cwSiap = document.documentElement.dataset.bpbdWilayah
+  ? Promise.all([import("/inti/wilayah_bpbd.js"), import("/lapor/cakupan.js?v=2")]).then(([w, c]) => { CWM = {w, c}; CW = w.baca(); }).catch(e => console.warn("wilayah BPBD:", e?.message || e))
+  : null;
+const cwAktif = () => CW && !cwNasional ? CW : null;
+const saringKabar = (item, w) => w && CWM ? CWM.c.saringKabar(item, w, CWM.w.cocok) : item;
+const saringWarga = (baris, w) => w && CWM ? CWM.c.saringWarga(baris, w, CWM.w.cocok) : baris;
+/* batas daerah untuk terbang: muatBatas inti ([] bila gagal) -> kotak, atau null (tidak menebak) */
+const cwBatas = () => cwBatas.j ||= (CW ? CWM.w.muatBatas(CW).then(f => f.length ? CWM.w.kotak(f) : null).catch(() => null) : Promise.resolve(null));
+function pasangPilAlun() {
+  if (!CW || cwPilAlun) return;
+  const wd = el("div", "lp-alun-cw"); $("modeAlun").after(wd);
+  /* klik pil hanya mengubah keadaan seketika (chrome pil sudah diganti modul); daftar, peta, dan saringan Peringatan digambar sesudah lukisan berikutnya (INP) */
+  const ulang = nas => { cwNasional = nas; alunProv = ""; requestAnimationFrame(() => setTimeout(() => { if (alunMode === "peringatan") saringPeringatan(); else gambarAlun(); }, 0)); };
+  cwPilAlun = CWM.w.pil(wd, CW, {saatNasional: () => ulang(true), saatDaerah: () => ulang(false)});
+}
 const PERIODE_ALUN = [[1, "Hari ini"], [3, "3 hari"], [7, "7 hari"], [0, "Semua"]];
 /* tanggal kegiatan terakhir satu kejadian: laporan resmi terakhir, tanggal mulai, atau laporan warga terbaru */
 const akhirKejadian = x => [x.resmi?.lap_terakhir, x.resmi?.mulai, ...x.warga.map(g => String(g.waktu || "").slice(0, 10))].filter(Boolean).sort().pop() || "";
@@ -2232,7 +2255,7 @@ function gambarKabar(ikut) {
   const giliran = ++alunGiliran, w = $("daftarAlun");
   requestAnimationFrame(() => {   // kerja berat ditunda: chrome (tab, pil) sudah terpasang
     if (giliran !== alunGiliran) return;
-    let daftar = saring(gabung(alunKabar, alunData, Date.now()), {sumber: alunSumber, selesai: alunJenis === "selesai"});
+    let daftar = saringKabar(saring(gabung(alunKabar, alunData, Date.now()), {sumber: alunSumber, selesai: alunJenis === "selesai"}), cwAktif());   // mode BPBD: kabar resmi dan warga di daerahnya saja (CW-09)
     if (alunJenis === "diikuti") { daftar = daftar.filter(x => x.warga.some(g => ikut[g.id])); const m = ikutiBaca(); for (const x of daftar) for (const g of x.warga) if (m[g.id]) m[g.id] = g.status; ikutiTulis(m); }
     if (alunPeriode) { const ref = alunKabar?.hari || new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), batas = new Date(Date.parse(`${ref}T00:00:00Z`) - (alunPeriode - 1) * 864e5).toISOString().slice(0, 10);
       daftar = daftar.filter(x => akhirKejadian(x) >= batas); }   // aktif dalam periode: laporan resmi atau warga terakhir di dalam rentang
@@ -2245,7 +2268,7 @@ function gambarKabar(ikut) {
     if (!daftar.length && alunProv) { alunProv = ""; return gambarAlun(); }   // provinsi terpilih kosong setelah saringan diganti: kembali ke tabel
     if (!daftar.length) {
       const k = el("div", "lp-kosong-besar"), m = el("div", "lp-kosong-maskot"); m.innerHTML = maskot("berpikir");
-      const tx = el("div", "lp-kosong-teks"); tx.append(el("h2", null, alunJenis === "diikuti" ? "Belum ada kejadian yang Anda ikuti" : alunSumber === "medsos" ? "Media sosial belum tersambung" : "Belum ada kejadian untuk saringan ini"),
+      const tx = el("div", "lp-kosong-teks"); tx.append(el("h2", null, alunJenis === "diikuti" ? "Belum ada kejadian yang Anda ikuti" : alunSumber === "medsos" ? "Media sosial belum tersambung" : cwAktif() ? CWM.w.kosong(CW, "kejadian") : "Belum ada kejadian untuk saringan ini"),
         el("p", null, alunSumber === "medsos" ? "Belum ada unggahan media sosial yang ditampilkan." : alunPeriode ? "Coba periode yang lebih panjang, atau ganti saringan jenis atau sumber." : "Coba ganti saringan jenis atau sumber."));
       k.append(m, tx); return w.replaceChildren(...taruhPeriode(), k);
     }
@@ -2286,6 +2309,17 @@ async function nyalakanPeringatan() {
   if (alunMode !== "peringatan" || bahaya !== dpBahaya) return;
   catat.textContent = !ok ? "Status prakiraan belum terukur. Sebagian sumber belum masuk atau sudah basi."
     : `Prakiraan 3 hari ke depan. Ketuk kabupaten atau kota untuk rincian.${bahaya === "kht" ? " Karhutla tidak punya peringatan BMKG." : ""} Prakiraan Centurisk97 berstatus hipotesis sampai lolos uji balik; peringatan resmi hanya dari BMKG.`;
+  if (ok) saringPeringatan();
+}
+/* mode BPBD di tampilan Peringatan (D9, D16): lapisan status kab (dp-kab-<bahaya>, properti kab = kode 4 angka) disaring ke kab di wilayah akun lewat filter MapLibre,
+   jadi kab di luar wilayah tidak tergambar dan tidak bisa diketuk. Poligon peringatan BMKG tetap apa adanya. "Seluruh Indonesia" = filter dilepas. */
+function saringPeringatan() {
+  if (!CW || !alunPeta || !dpDok) return;
+  const kab = cwAktif() ? CWM.c.kabPeringatan(dpDok.status, CW, CWM.w.cocok, dpDok.ringkas) : null;
+  const f = kab ? ["in", ["get", "kab"], ["literal", kab]] : null;
+  for (const [kode] of BAHAYA_ALUN) for (const l of [`dp-kab-${kode}`, `dp-kab-${kode}-garis`]) if (alunPeta.getLayer(l)) alunPeta.setFilter(l, f);
+  /* akun kab yang kodenya tidak ketemu: tidak ada kab tergambar, dan teksnya berkata demikian, bukan diam (D16) */
+  if (kab && !kab.length && $("catatPeringatan")) $("catatPeringatan").textContent = CWM.w.kosong(CW, "status prakiraan");
 }
 function setModeAlun(mode, bahaya) {
   const per = mode === "peringatan"; alunMode = mode; if (bahaya) dpBahaya = bahaya;
@@ -2302,7 +2336,8 @@ function setModeAlun(mode, bahaya) {
 new MutationObserver(() => { const k = $("kartuPeringatan"); if (!k.hidden && k.firstChild) k.scrollIntoView({block: "nearest", behavior: "smooth"}); }).observe($("kartuPeringatan"), {childList: true});   // HP: kartu kab di bawah legenda, gulir ke situ
 $("modeAlun").addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b && b.dataset.mode !== alunMode) setModeAlun(b.dataset.mode); });
 async function tampilAlun() {
-  const w = $("daftarAlun");
+  if (cwSiap) await cwSiap;   // hanya akun BPBD: modul wilayah dimuat dulu supaya daftar pertama sudah tersaring
+  const w = $("daftarAlun"); pasangPilAlun();
   if (!alunData.length) w.replaceChildren(el("p", "lp-redup", "Memuat laporan..."));
   try {
     if (alunKabar === undefined) alunKabar = await fetch("/data/alun/kabar.json", {cache: "no-cache", signal: AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : null).then(j => Array.isArray(j?.kejadian) ? j : null).catch(() => null);   // 404 = belum ada pita resmi

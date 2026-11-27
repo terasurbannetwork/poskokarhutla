@@ -185,7 +185,8 @@ function renderLevelSeg() {
 const KOL = {nm: g => g.nama, pv: g => g.prov, rd: g => g.radius_km ?? -1, er: g => letusanDari(g.nama).length, tg: g => g.tinggi ?? -1, lv: g => g.level * 1e3 + (g.radius_km || 0)};
 const urutDaftar = L => { const {k, d} = S.urut, f = KOL[k]; return [...L].sort((a, b) => { const x = f(a), y = f(b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * d || a.nama.localeCompare(b.nama); }); };
 function renderDaftar() {
-  const L = urutDaftar(saring()), gr = "grid-template-columns:20px minmax(0,1fr) minmax(0,.8fr) 56px 92px", u = k => S.urut.k === k ? " urut" : "", uk = ukAktif();
+  const L = urutDaftar(saring().filter(g => !window.CwSaring || window.CwSaring(g))),   /* CwSaring: akun BPBD, gunung di dalam batas daerahnya (cakupan.js, CW-07) */
+    gr = "grid-template-columns:20px minmax(0,1fr) minmax(0,.8fr) 56px 92px", u = k => S.urut.k === k ? " urut" : "", uk = ukAktif();
   const kepala = `<div class="tb kepala" style="${gr}"><span></span><span data-s="nm" class="${u("nm")}">Gunung</span><span data-s="pv" class="${u("pv")}">Provinsi</span><span class="n ${u(uk.kunci)}" data-s="${uk.kunci}" title="${esc(uk.judul)}">${uk.label}</span><span data-s="lv" class="${u("lv")}" style="text-align:right">Status</span></div>`;
   const seg = typeof segmenUkuran === "function" ? segmenUkuran(S.ukuranIzin, uk.slug) : "";   /* hanya bila registri menyalakan kemampuan.layar.ukuran_provinsi */
   const unduh = window.UnduhTabel?.tombol() || "";   /* hanya bila registri menyalakan kemampuan.layar.unduh_tabel */
@@ -194,7 +195,7 @@ function renderDaftar() {
   const kosong = S.tanggal && !S.q.trim() && !S.level ? "Tidak ada erupsi tercatat pada tanggal itu." : "Tidak ada gunung yang cocok.";
   $("#rows").innerHTML = atas + ket + (L.length ? kepala + L.map((g, i) => `<button class="tb" role="listitem" data-n="${esc(g.nama)}" style="${gr}"><span class="rk">${i + 1}</span><span style="font-weight:600" translate="no">${esc(g.nama)}</span>
     <span style="justify-self:stretch;text-align:left!important;color:var(--ink2)" title="${esc(g.prov)}">${esc(g.prov)}</span><span class="n">${uk.sel(g)}</span><span style="text-align:right">${pilLv(g.level, true)}</span></button>`).join("")
-    : `<div class="kosong">${kosong}</div>`); }
+    : window.CwSaring && !S.q.trim() && !S.level && !S.tanggal ? window.CwKosong("gunung api") : `<div class="kosong">${kosong}</div>`); }
 /* pilih ukuran (segmen): urut ikut ukuran */
 function pilihUkuran(slug) { const u = KAT_UKURAN.find(x => x.slug === slug); if (!u || !(S.ukuranIzin || []).some(x => x.slug === slug)) return false;
   S.ukuran = slug; S.urut = {k: u.kunci, d: -1}; renderDaftar(); return true; }

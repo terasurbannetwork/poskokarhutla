@@ -463,6 +463,10 @@ export const opRiwayat = async (env, {tabel, kunci, tanggal}) => (tabel != null
    Dalops tindak lanjut Usulan langkah (migrasi 0128_dl_tindak; src/dalops_tindak.js; data/kajian-bnpb/tindak-langkah/DESAIN-TEKNIS.md).
    Hak dicek di rute (modAtauStaf untuk baca; modOK atau staf pusdalops/koordalops untuk tulis). dl_tindak_log append-only: tidak ada fungsi ubah/hapus. */
 export const dlTindakTerkini = async (env, sejak) => (await env.DB.prepare("SELECT kunci, status, catatan, oleh, waktu FROM dl_tindak WHERE waktu > ? AND (kunci < 'kaji|' OR kunci >= 'kaji}') ORDER BY waktu DESC LIMIT 2000").bind(sejak).all()).results;
+/* BPBD (KEPUTUSAN-CAKUPAN D16, CW-03): hanya kunci "banjir|PP|..." provinsi akun, disaring di SQL sebelum LIMIT (rentang kunci, bukan LIKE: '_' bukan wildcard),
+   tanpa catatan dan id pengisi; ketepatan kab tetap dicek pemanggil (kunciDalam). '}' = karakter sesudah '|'. */
+export const dlTindakTerkiniProv = async (env, sejak, prov) => (await env.DB.prepare("SELECT kunci, status, waktu FROM dl_tindak WHERE waktu > ?1 AND kunci >= ?2 AND kunci < ?3 ORDER BY waktu DESC LIMIT 2000")
+  .bind(sejak, `banjir|${prov}|`, `banjir|${prov}}`).all()).results;
 export const dlTindakRiwayat = async (env, kunci) => (await env.DB.prepare("SELECT waktu, status, catatan, langkah, oleh FROM dl_tindak_log WHERE kunci = ? ORDER BY id DESC LIMIT 100").bind(kunci).all()).results;
 export const dlTindakLaju = async (env, oleh, sejak) => (await env.DB.prepare("SELECT count(*) n FROM dl_tindak_log WHERE oleh = ? AND waktu > ?").bind(oleh, sejak).first())?.n ?? 0;
 export const dlStmtTindak = (env, kunci, status, catatan, oleh, kini) => env.DB.prepare("INSERT INTO dl_tindak (kunci, status, catatan, oleh, waktu) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (kunci) DO UPDATE SET status = ?2, catatan = ?3, oleh = ?4, waktu = ?5").bind(kunci, status, catatan, oleh, kini);
@@ -810,7 +814,14 @@ export const mkAnggotaAkun = async (env, akunId, maks) => (await env.DB.prepare(
 export const mkAnggotaById = (env, id) => env.DB.prepare("SELECT g.id, g.status, g.mk_id, g.akun_id, x.cakupan, x.wa akun_wa, x.status akun_status FROM mk_anggota g JOIN instansi_akun x ON x.id = g.akun_id WHERE g.id = ?").bind(id).first();
 export const mkAnggotaSetujui = async (env, id, oleh, kini) => (await env.DB.prepare("UPDATE mk_anggota SET status = 'aktif', jalur = 'tinjau', rujukan = ?2, oleh = ?2, diubah = ?3 WHERE id = ?1 AND status = 'menunggu'").bind(id, oleh, kini).run()).meta.changes === 1;
 export const mkAnggotaCabut = async (env, id, oleh, kini) => (await env.DB.prepare("UPDATE mk_anggota SET status = 'dicabut', rujukan = ?2, oleh = ?2, diubah = ?3 WHERE id = ?1 AND status IN ('aktif', 'menunggu')").bind(id, oleh, kini).run()).meta.changes === 1;
-export const mkCabutSesiAkun = (env, akunId) => env.DB.prepare("DELETE FROM instansi_sesi WHERE akun_id = ?").bind(akunId).run();   // semua sesi akun instansi itu, siapa pun pemegangnya (sesi modul tidak mencatat orang)
+/* semua sesi akun instansi itu, siapa pun pemegangnya (sesi modul tidak mencatat orang), BESERTA sesi profil BPBD-nya (KEPUTUSAN-CAKUPAN D18: kuki sesi_profil berjalur "/"
+   membuka halaman peta tanpa kuki akun, jadi sesi profil yang tertinggal = akses yang tidak ikut dicabut). Satu batch; tabel profil belum ada (migrasi 0166) = sesi akun saja. */
+export const mkCabutSesiAkun = (env, akunId) => batchProfil(env, [env.DB.prepare("DELETE FROM instansi_sesi WHERE akun_id = ?1").bind(akunId)], akunId);
+/* batch `st` ditambah DELETE instansi_sesi_profil akun itu; bila tabel profil belum ada, batch diulang tanpanya (batch D1 atomik: percobaan pertama tidak meninggalkan bekas) */
+const batchProfil = async (env, st, akunId) => {
+  try { return await env.DB.batch([...st, env.DB.prepare("DELETE FROM instansi_sesi_profil WHERE akun_id = ?1").bind(akunId)]); }
+  catch (e) { if (!/no such table: instansi_sesi_profil/i.test(String(e?.message || e))) throw e; return env.DB.batch(st); }
+};
 /* akun instansi yang boleh diundangkan seseorang: yang nomornya = nomor sesi (pemilik) dan yang ia anggota aktifnya */
 export const mkAkunSaya = async (env, mkId, nomor, maks) => {
   const [a, b] = (await env.DB.batch([
@@ -882,7 +893,7 @@ export const sandiPeranTulis = async (env, jenis, id, garam, hash, kini) => {
     kemitraan: [env.DB.prepare("UPDATE km_akun SET garam = ?2, sandi_sha = ?3, atur_sha = NULL, atur_sampai = NULL, gagal = 0, kunci_sampai = NULL, diubah = ?4 WHERE id = ?1 AND status = 'aktif' AND dummy = 0").bind(id, garam, hash, kini),
       env.DB.prepare("INSERT INTO km_jejak (tabel, baris, aksi, oleh, waktu) SELECT 'km_akun', ?1, 'atur_sandi', 'kode:' || ?1, ?2 WHERE changes() > 0").bind(id, kini),
       env.DB.prepare("DELETE FROM km_sesi WHERE akun_id = ?1").bind(id)]}[jenis];
-  const ok = (await env.DB.batch(st))[0].meta.changes === 1;
+  const ok = (await (jenis === "instansi" ? batchProfil(env, st, id) : env.DB.batch(st)))[0].meta.changes === 1;   // instansi: sesi profil BPBD ikut mati bersama sesi akun (D18)
   if (ok && jenis === "instansi") await env.DB.prepare("DELETE FROM push_langganan WHERE akun_id = ?").bind(id).run().catch(e => { if (!tanpaTabel(e)) throw e; });   // perangkat lain tidak boleh tetap menerima push
   return ok;
 };

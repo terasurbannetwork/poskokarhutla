@@ -9,15 +9,30 @@ const ikonJenis = j => { const t = j.toLowerCase();
   return k ? ikon("x", IKON_BENCANA[k]) : ikon("titik"); };
 const state = {baris: [], jenis: ""};
 let peta = null, petaSiap = null;
+/* mode BPBD (cakupan-wilayah CW-09, D9, D16): atribut data-bpbd-wilayah hanya ditulis Worker untuk PIC BPBD bersesi profil; tanpa atribut halaman tetap seperti untuk warga.
+   Provinsi disaring server (?prov=), kab/kota dicocokkan di klien. "Seluruh Indonesia" melepas saringan dan zoom sampai halaman dimuat ulang.
+   Modul wilayah dan saringan hanya dimuat bila atribut ada (INP: warga tidak mengunduhnya); /inti/wilayah_bpbd.js tanpa ?v= seperti pemakai lain, satu instance. */
+let CW = null, CWM = null, cwNasional = false, cwPilan = null;   // CWM = {w: /inti/wilayah_bpbd.js, c: /lapor/cakupan.js}
+const cwSiap = document.documentElement.dataset.bpbdWilayah
+  ? Promise.all([import("/inti/wilayah_bpbd.js"), import("/lapor/cakupan.js?v=2")]).then(([w, c]) => { CWM = {w, c}; CW = w.baca(); }).catch(e => console.warn("wilayah BPBD:", e?.message || e))
+  : Promise.resolve();
+const cwAktif = () => CW && !cwNasional ? CW : null;
+const urlHariIni = w => w && CWM ? CWM.c.urlHariIni(w) : "/api/lapor/hari-ini";
+const saringHariIni = (baris, w) => w && CWM ? CWM.c.saringHariIni(baris, w, CWM.w.cocok) : baris;
+/* batas daerah untuk terbang: muatBatas inti ([] bila gagal) -> kotak, atau null (tidak menebak) */
+const cwBatas = () => cwBatas.j ||= (CW ? CWM.w.muatBatas(CW).then(f => f.length ? CWM.w.kotak(f) : null).catch(() => null) : Promise.resolve(null));
+cwSiap.then(() => { if (!CW) return;
+  const wd = document.createElement("div"); wd.className = "hi-cw"; $("stempel").before(wd);
+  cwPilan = CWM.w.pil(wd, CW, {saatNasional: () => { cwNasional = true; muat(); }, saatDaerah: () => { cwNasional = false; muat(); }}); });
 
 async function muat() {
   $("daftar").setAttribute("aria-busy", "true"); rangka();
   try {
-    const r = await fetch("/api/lapor/hari-ini", {headers: {accept: "application/json"}});
+    const w = cwAktif(), r = await fetch(urlHariIni(w), {headers: {accept: "application/json"}});
     if (r.status === 404) return keadaan("Halaman ini belum dibuka.");
     if (!r.ok) throw new Error(r.status);
     const d = await r.json();
-    state.baris = Array.isArray(d.baris) ? d.baris : [];
+    state.baris = saringHariIni(Array.isArray(d.baris) ? d.baris : [], w);
     $("stempel").textContent = d.dibuat ? `Diperbarui ${jam(d.dibuat)} WIB` : "";
     gambarSaring(); gambarDaftar(); $("daftar").setAttribute("aria-busy", "false");
   } catch { keadaan("Data belum bisa dimuat. Coba lagi.", true); }
@@ -50,7 +65,7 @@ function tampil() { return state.jenis ? state.baris.filter(b => b.jenis === sta
 function gambarDaftar() {
   const w = $("daftar"), t = tampil(); w.setAttribute("aria-label", "Daftar kejadian");
   if (!t.length) { const b = el("div", "hi-keadaan"); b.setAttribute("role", "status");
-    b.append(el("p", null, "Belum ada laporan terverifikasi dalam 24 jam terakhir. Ini bukan berarti tidak ada kejadian. Lihat Situasi terkini atau hubungi BPBD setempat.")); w.replaceChildren(b); }
+    b.append(el("p", null, `${cwAktif() ? CWM.w.kosong(CW, "laporan terverifikasi") : "Belum ada laporan terverifikasi"} dalam 24 jam terakhir. Ini bukan berarti tidak ada kejadian. Lihat Situasi terkini atau hubungi BPBD setempat.`)); w.replaceChildren(b); }
   else w.replaceChildren(...t.map(kartuPublik));
   gambarPeta(t);
   const id = location.hash.startsWith("#k-") ? document.getElementById(location.hash.slice(1)) : null; if (id) id.scrollIntoView({block: "nearest"});
@@ -66,7 +81,8 @@ const tok = v => { const c = document.createElement("canvas").getContext("2d"); 
   const [r, g, b] = c.getImageData(0, 0, 1, 1).data; return `rgb(${r},${g},${b})`; };
 const fc = t => ({type: "FeatureCollection", features: t.filter(b => b.titik).map(b => ({type: "Feature", geometry: {type: "Point", coordinates: [b.titik.lon, b.titik.lat]},
   properties: {id: b.id, judul: b.jenis, tempat: [b.lokasi.desa && `Desa/Kel. ${b.lokasi.desa}`, b.lokasi.kab].filter(Boolean).join(", ")}}))});
-function pas(data) {
+function pas(data, kb) {
+  if (kb) return peta.fitBounds(kb, {padding: 48, maxZoom: 10, duration: 0});   // mode BPBD: terbang ke batas daerah
   if (!data.features.length) return peta.jumpTo({center: [118, -2], zoom: 3.6});
   const b = new maplibregl.LngLatBounds(); for (const f of data.features) b.extend(f.geometry.coordinates);
   peta.fitBounds(b, {padding: 48, maxZoom: 11, duration: 0});
@@ -75,8 +91,9 @@ function gambarPeta(t) {
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 3000}) : f => setTimeout(f, 200);
   idle(async () => {
     try { await muatMaplibre(); } catch { return; }
-    const data = fc(t);
-    if (peta) { await petaSiap; peta.getSource("hi")?.setData(data); pas(data); return; }
+    const data = fc(t), kb = cwAktif() ? await cwBatas() : null;
+    cwPilan?.batasHilang(!!cwAktif() && !kb && !data.features.length);
+    if (peta) { await petaSiap; peta.getSource("hi")?.setData(data); pas(data, kb); return; }
     try { peta = new maplibregl.Map({container: $("peta"), style: "https://tiles.openfreemap.org/styles/positron", center: [118, -2], zoom: 3.6, attributionControl: {compact: true}}); }
     catch { $("kolomPeta").hidden = true; return; }   // tanpa WebGL: daftar kartu tetap lengkap
     peta.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right");
@@ -91,7 +108,7 @@ function gambarPeta(t) {
         l.addEventListener("click", () => { const k = document.getElementById(`k-${p.id}`); if (!k) return; k.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "nearest"}); k.focus({preventScroll: true}); k.classList.remove("sorot"); requestAnimationFrame(() => requestAnimationFrame(() => k.classList.add("sorot"))); });
         box.append(l); new maplibregl.Popup({offset: 10, closeButton: false}).setLngLat(e.features[0].geometry.coordinates).setDOMContent(box).addTo(peta); });
       for (const l of ["kelompok", "titik"]) { peta.on("mouseenter", l, () => { peta.getCanvas().style.cursor = "pointer"; }); peta.on("mouseleave", l, () => { peta.getCanvas().style.cursor = ""; }); }
-      pas(data); ok(); }));
+      pas(data, kb); ok(); }));
   });
 }
-muat();
+if (document.documentElement.dataset.bpbdWilayah) cwSiap.then(muat); else muat();   // tanpa atribut: persis seperti sebelumnya

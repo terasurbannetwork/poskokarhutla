@@ -99,3 +99,5 @@ ul.mt{margin:0;padding-left:18px;display:grid;gap:6px}
 #laci .gp-tanda svg,#laci .gp-gg svg{flex:none;width:12px;height:12px}
 #laci .gp-gg{display:inline-flex;align-items:flex-start;gap:6px;color:var(--warn-tx);font-weight:600}
 #laci .gp-gg svg{margin-top:2px}
+/* pil wilayah akun BPBD di bawah kotak cari panel kiri (cakupan-wilayah CW-07; .cw-wadah dari inti/wilayah_bpbd.css) */
+.cari + .cw-wadah{margin-top:var(--jr-2)}

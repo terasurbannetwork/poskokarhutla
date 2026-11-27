@@ -2,7 +2,7 @@
    Tidak mengimpor worker.js, admin_halaman.js, atau peta_situs.js, jadi peta_situs.js dan admin_halaman.js bisa dimuat tanpa siklus. Kode dipindah apa adanya dari
    src/worker.js, src/pemirsa.js (arahPemirsa), src/akademisi.js (P_AKADEMISI), src/dalops.js (PERAN_DALOPS); modul asal mengekspor ulang.
    Satu-satunya yang tetap milik worker.js: tabel rute gabungan, dipasang lewat pasangTabelRute saat worker.js dimuat. */
-import {ruteBencana} from "./bencana.js";
+import {ruteBencana, hidup} from "./bencana.js";
 import {ruteDocs, jalurDocs, DOCS_HTML_LANGSUNG} from "./docs_rute.js";
 
 let tabelRute = () => { throw new Error("gerbang_halaman: tabel rute belum dipasang (muat src/worker.js)"); };
@@ -27,6 +27,49 @@ export function arahPemirsa(p, pathname, search = "") {
   const ke = pb ? (banjir ? "/banjir/" + pb : awalTab(pb)) : p.tab.includes("monitor") ? "/monitor?bencana=banjir" : "/bnpb/dalops";
   if (banjir && tab === "monitor") return p.tab.includes("monitor") ? "/monitor?bencana=banjir" : ke;
   return tab !== "pusdalops" && p.tab.includes(tab) ? null : ke;
+}
+/* ---- Akun BPBD bersesi profil (KEPUTUSAN-CAKUPAN K7, D13, D14, D17, D20, D22; Q12 dijawab K9, K11). Ditulis sendiri, BUKAN salinan arahPemirsa
+   (yang mengurai segmen /banjir/): daftar jalur eksplisit. Peta utama: tab yang diizinkan dikurangi TAB_SEMBUNYI public/index.html (ringkasan, posko, informasi,
+   kompleks, satelit, tentang, foto) yang tetap tersembunyi untuk semua orang; Saham tidak diizinkan. Halaman bencana aktif di registri dengan subjalur tab-nya
+   (ruteBencana), /prediksi, /monitor (K8), /laporan (D20), /paparan hanya tingkat provinsi (Q15). Berkas .html yang dibuka langsung tetap terkunci. ---- */
+export const TAB_BPBD = ["peta", "operasi", "dalops", "insight", "berita", "tren", "dampak", "metode", "sim", "monitor", "pelaporan"];   // isi data-bpbd-tab (urutan = TABS index.html)
+const JALUR_AKAR_BPBD = new RegExp(`^/(${[...TAB_BPBD, "kompleks"].join("|")}|k/K\\d+|sim/K\\d+)/?$`);   // kompleks = bagian Insight; k/K… = kejadian di Peta; sim/K… = Simulasi
+const POLA_BENCANA_BPBD = ruteBencana({bencana: hidup().filter(b => b.status === "aktif" && b.rute !== "/")}).filter(([, f]) => f !== "/semua/index.html").map(([re]) => re);
+/* tab halaman bencana yang tampil untuk BPBD (K9 "asal isinya daerah dia"; penilaian per tab oleh pemilik halaman, QA 27 Nov 2026): tab yang isinya bisa disaring
+   ke daerah, atau tanpa angka (metode, tentang). Tab yang angkanya nasional disembunyikan. Daftar ini satu sumber: ditulis ke data-bpbd-tab halaman itu dan
+   ditegakkan di gerbang (tab lain lewat tautan langsung dialihkan ke Peta halaman itu). /prediksi bertab hash, jadi hanya lewat atribut. */
+export const TAB_BPBD_BENCANA = {
+  banjir: ["peta", "berita", "tren", "sim", "metode"],
+  pesisir: ["peta", "dampak", "metode", "operasi"],
+  cuaca: ["peta", "kejadian", "berita", "metode"],
+  udara: ["peta", "kejadian", "berita", "metode", "operasi"],
+  gempa: ["peta", "kejadian", "berita", "sim", "tentang", "metode"],
+  gunungapi: ["peta", "kejadian", "berita", "simulasi", "tentang", "metode"],
+  kekeringan: ["peta", "berita", "simulasi", "tentang", "metode"]};
+export const TAB_BPBD_PREDIKSI = {prov: ["besok", "tangga", "dampak", "laporan"], kab: ["besok", "tangga", "dampak"]};
+const BENCANA_BPBD = hidup().filter(b => b.status === "aktif" && b.rute !== "/" && TAB_BPBD_BENCANA[b.id]).map(b => ({id: b.id, dasar: b.rute.replace(/\/+$/, ""), tab: new Set(b.tab || [])}));
+/* murni: daftar tab untuk atribut data-bpbd-tab di halaman ini (null = halaman tanpa daftar tab BPBD) */
+export function tabBpbdUntuk(pathname, tingkat) {
+  const j = String(pathname || "/").replace(/\/+$/, "") || "/";
+  if (j === "/monitor") return null;   // halaman sendiri (monitor.html), bukan tab peta utama walau tab "monitor" berjalur sama
+  if (j === "/" || JALUR_AKAR_BPBD.test(pathname)) return TAB_BPBD;
+  if (j === "/prediksi") return TAB_BPBD_PREDIKSI[tingkat === "prov" ? "prov" : "kab"];
+  const b = BENCANA_BPBD.find(x => j === x.dasar || j.startsWith(x.dasar + "/"));
+  return b ? TAB_BPBD_BENCANA[b.id] : null;
+}
+export const HALAMAN_BPBD = {jalur: ["/", "/prediksi", "/monitor", "/laporan"], hanyaProv: ["/paparan"], tab: TAB_BPBD, bencana: POLA_BENCANA_BPBD, tabBencana: TAB_BPBD_BENCANA};
+/* murni: halaman yang dibuka sesi profil BPBD (tingkat "prov" | "kab") -> null (boleh), "/instansi" (D17), atau Peta halaman bencana itu bila tab-nya tidak diizinkan */
+export function arahBpbd(pathname, tingkat) {
+  const p = String(pathname || "/");
+  if (/\.html$/i.test(p)) return "/instansi";
+  const j = p.replace(/\/+$/, "") || "/";
+  if (HALAMAN_BPBD.hanyaProv.includes(j)) return tingkat === "prov" ? null : "/instansi";
+  for (const b of BENCANA_BPBD) {   // /<bencana>/<tab> dengan tab registri yang tidak di daftar BPBD -> Peta halaman itu
+    const m = j.startsWith(b.dasar + "/") ? j.slice(b.dasar.length + 1).split("/")[0] : null;
+    if (m && b.tab.has(m) && !TAB_BPBD_BENCANA[b.id].includes(m)) return b.dasar + "/";
+  }
+  if (HALAMAN_BPBD.jalur.includes(j) || JALUR_AKAR_BPBD.test(p) || POLA_BENCANA_BPBD.some(re => re.test(p))) return null;
+  return "/instansi";
 }
 export const HOST_TERKUNCI = new Set(["centurisk97.id", "www.centurisk97.id"]);
 /* host yang halamannya di balik login: domain + alamat workers.dev PRODUKSI (dan pratinjau versinya "<hash>-centurisk97...").
@@ -109,7 +152,7 @@ export function halamanTerkunci(url) {
   if (url.pathname.startsWith("/f/") || HTML_RUTE.some(([re]) => re.test(url.pathname))) return true;
   const kunci = /\/[0-9a-f]{16}$/.test(jalur) ? jalur.slice(0, -16) + ":id" : jalur;
   if (/^\/command-center(\/|$)/.test(jalur)) return false;
-  if (jalur === "/instansi/data-bencana") return false;   // menjaga dirinya sendiri (src/instansi.js): staf atau akun instansi aktif, tanpa sesi 303 ke /instansi
+  if (jalur === "/instansi/data-bencana" || jalur === "/instansi/dalops") return false;   // /instansi/dalops (KEPUTUSAN-CAKUPAN D5) menjaga dirinya dengan pola yang sama   // menjaga dirinya sendiri (src/instansi.js): staf atau akun instansi aktif, tanpa sesi 303 ke /instansi
   if (jalur === "/instansi/logpal" || jalur === "/logpal/index.html") return false;   // LogPal menjaga dirinya sendiri (src/logpal.js halaman): tanpa sesi sah 303 ke /instansi; BUKAN daftar putih (keputusan pemilik 9 Nov 2026: wajib login)   // meja menjaga dirinya sendiri (src/command_center.js): tamu 303 ke /admin/masuk?ke=
   return !!tabelRute()["GET " + kunci] && !/^\/(api|admin|ews|ubin|pipa)(\/|$)/.test(jalur) && !/^\/bnpb\/unit(\/|$)/.test(jalur);   // /bnpb/unit* (src/unit.js, kedeputian DT §1.4) dan /pipa* menjaga dirinya sendiri (src/sippa.js, DESAIN-TEKNIS SIPPA §1.4): tamu 303 ke /admin/masuk?ke= (satu pintu)
 }
@@ -117,7 +160,7 @@ export function halamanTerkunci(url) {
 export const perananGerbang = jalur => /^\/direktori\/?$/.test(jalur) ? ["operator_cc", ...P_AKADEMISI] : MENU_PUSDALOPS.test(jalur) ? ["operator_cc", ...PERAN_DALOPS] : ["operator_cc"];
 /* Murni: apakah satu halaman (rute, boleh berbuntut ?query atau #fragmen) dibuka Worker untuk sesi ini? Cermin gerbang fetch(): /uji-lapangan (admin atau pemirsa, semua host),
    /kemitraan* dan /siklus* (modul menjaga dirinya, sebelum gerbang host), lalu gerbang centurisk97.id (halamanTerkunci, admin, perananGerbang, tab pemirsa).
-   sesi = {jenis: "admin"|"staf"|"pemirsa"|..., peran: [], tab: []}. Hak per halaman (HALAMAN_STAF, gerbang modul) tidak dihitung di sini. */
+   sesi = {jenis: "admin"|"staf"|"pemirsa"|"instansi"|..., peran: [], tab: [], bpbd: {tingkat}} (bpbd = sesi profil BPBD sah, KEPUTUSAN-CAKUPAN D19). Hak per halaman (HALAMAN_STAF, gerbang modul) tidak dihitung di sini. */
 export function bolehHalaman(rute, sesi, terkunci = true) {
   const [depan, ...sisa] = String(rute).split("#")[0].split("?"), jalur = depan || "/", jenis = sesi?.jenis, peran = sesi?.peran || [];
   if (/^\/uji-lapangan\/?$/.test(jalur)) return jenis === "admin" || jenis === "pemirsa";
@@ -126,5 +169,6 @@ export function bolehHalaman(rute, sesi, terkunci = true) {
   if (jenis === "admin") return true;
   if (jenis === "staf" && peran.some(p => perananGerbang(jalur).includes(p))) return true;
   if (jenis === "pemirsa") return arahPemirsa({tab: sesi.tab || []}, jalur, sisa.length ? "?" + sisa.join("?") : "") === null;
+  if (jenis === "instansi" && sesi.bpbd) return arahBpbd(jalur, sesi.bpbd.tingkat) === null;
   return false;
 }

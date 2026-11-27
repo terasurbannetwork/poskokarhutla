@@ -42,7 +42,7 @@ import {RUTE_PENGUNGSIAN_TITIK} from "./pengungsian_titik.js";
 import {RUTE_ORANG_TINJAU} from "./orang_tinjau.js";
 import {RUTE_PENGINGAT, buatPengingat, buatPengingatPrioritas} from "./pengingat.js";
 import {RUTE_OPS, nilaiDropTertunda} from "./operasi_lapangan.js";
-import {RUTE_INSTANSI, catatKerja, tugasBaruDariBerkas, bersihkanInstansi, akunMenu} from "./instansi.js";
+import {RUTE_INSTANSI, catatKerja, tugasBaruDariBerkas, bersihkanInstansi, akunMenu, akunDariProfil, wilayahBpbd, kukiProfilBasi, kukiHapusProfil} from "./instansi.js";
 import {RUTE_PENUGASAN, halamanLacak} from "./penugasan.js";
 import {RUTE_SEGEL} from "./segel.js";
 import {RUTE_UJI_PILOT} from "./uji_pilot.js";
@@ -86,7 +86,7 @@ import {RUTE_AI} from "./ai.js";
 import {RUTE_PEMIRSA, bersihkanPemirsa, pemirsaSesi, arahPemirsa, hapusSesiPemirsa, cookiePemirsa} from "./pemirsa.js";
 /* gerbang halaman (host terkunci, daftar putih, bolehHalaman) tinggal di modul daun src/gerbang_halaman.js supaya peta_situs.js dan admin_halaman.js tidak mengimpor worker.js (PS-04);
    diekspor ulang di sini untuk pengimpor lama. Tabel rute dipasang ke sana lewat pasangTabelRute. */
-import {HOST_TERKUNCI, hostTerkunci, HTML_RUTE, PUBLIK_TANPA_SESI, halamanTerkunci, perananGerbang, bolehHalaman, pasangTabelRute} from "./gerbang_halaman.js";
+import {HOST_TERKUNCI, hostTerkunci, HTML_RUTE, PUBLIK_TANPA_SESI, halamanTerkunci, perananGerbang, bolehHalaman, pasangTabelRute, arahBpbd, TAB_BPBD, tabBpbdUntuk} from "./gerbang_halaman.js";
 export {HOST_TERKUNCI, hostTerkunci, HTML_RUTE, PUBLIK_TANPA_SESI, perananGerbang, bolehHalaman};
 import {RUTE_PANTAU, bersihkanPantau} from "./pantau.js";
 import {RUTE_INVENTARIS} from "./inventaris.js";
@@ -740,11 +740,27 @@ export const situsCenturisk = h => h.endsWith(".workers.dev") || HOST_TERKUNCI.h
    termasuk akun direktori saja), pemirsa; lalu instansi aktif, petugas lewat sesi akun umum, kampus lewat cookie sesi_kemitraan. Tanpa sesi = tamu (pintu Publik).
    Pembaca sesi modul dipanggil hanya bila cookie atau header miliknya ada, jadi tamu tanpa cookie tidak menyentuh D1. Jalur kode (x-kode, x-kode-regu) tidak dibaca:
    menebak kode di sini akan menambah hitungan gagal pemegangKode. ponytail: pemegang kode petugas atau kampus melihat menu tamu. */
+/* Sesi profil BPBD (KEPUTUSAN-CAKUPAN D17, D18, D19): {akun, wilayah} atau null. Hanya bila kuki sesi_profil ada (tamu tanpa kuki: tanpa baca D1); akunDariProfil memo
+   per permintaan, jadi gerbang, menu, dan layaniHTML berbagi satu bacaan. wilayah null = akun sah tanpa wilayah BPBD yang terbaca (gerbang mengalihkan ke /instansi). */
+const ADA_KUKI_PROFIL = /(?:^|;\s*)sesi_profil=/;
+async function sesiBpbd(env, req, kini) {
+  if (!ADA_KUKI_PROFIL.test(req.headers.get("cookie") || "")) return null;
+  const a = await akunDariProfil(env, req, kini); if (a instanceof Response) return null;
+  return {akun: a, wilayah: wilayahBpbd(a)};
+}
+/* kuki sesi_profil mati (tidak ada di D1, kedaluwarsa, dicabut): jawaban ikut menghapusnya (Path "/" dan Path lama) dan tidak disimpan cache. Hanya sesudah sesiBpbd. */
+async function hapusProfilBasi(req, res) {
+  if (!ADA_KUKI_PROFIL.test(req.headers.get("cookie") || "") || !await kukiProfilBasi(req)) return res;
+  for (const c of kukiHapusProfil()) res.headers.append("set-cookie", c);
+  res.headers.set("cache-control", "private, no-store"); res.headers.append("vary", "cookie");
+  return res;
+}
 async function sesiMenu(env, req, kini) {
   if (await adminOK(env, req, kini)) return {jenis: "admin", peran: []};
   const s = await stafSesiSemua(env, req, kini); if (s) return {jenis: "staf", peran: s.peran};
   const p = await pemirsaSesi(env, req, kini); if (p) return {jenis: "pemirsa", peran: [], tab: p.tab};
   const kuki = req.headers.get("cookie") || "", kode = req.headers.has("x-kode") || req.headers.has("x-kode-regu");
+  const b = await sesiBpbd(env, req, kini); if (b) return {jenis: "instansi", peran: [], ...(b.wilayah ? {bpbd: {tingkat: b.wilayah.tingkat}} : {})};   // sesi profil BPBD: pintu instansi + halaman peta HALAMAN_BPBD (D19)
   if (/(?:^|;\s*)sesi_instansi=/.test(kuki) && await akunMenu(env, req, kini)) return {jenis: "instansi", peran: []};   // tanpa syarat sesi profil (PS-07): menu hanya menunjuk /instansi
   if (!kode && /(?:^|;\s*)sesi_masuk=/.test(kuki) && !((await petugasSesi(env, req, kini)) instanceof Response)) return {jenis: "petugas", peran: []};
   if (!kode && /(?:^|;\s*)sesi_kemitraan=/.test(kuki) && (await hakKm(env, req, kini)).peran === "KK") return {jenis: "kemitraan", peran: []};
@@ -793,7 +809,10 @@ async function layaniHTML(req, env, ctx, url) {
   /* laporan konsesi hanya di alamat Centurisk97 (*.workers.dev), pemilik 18 Okt 2026 */
   if ((jalur === "/laporan-konsesi" || jalur === "/laporan-bnpb") && !situsCenturisk(url.hostname) && url.hostname !== "localhost") return new Response("Tidak ditemukan", {status: 404});
   // meta og/twitter/canonical per rute dari data/og/meta.json (src/og_meta.js); gagal = HTML apa adanya
-  const aset = await terapkanOg(env, url, await env.ASSETS.fetch(new Request(new URL(cocok[3] ? cocok[3](url.pathname) : cocok[1], url), req)));
+  /* pembawa kuki sesi_profil: validasi bersyarat dibuang (di host mana pun), supaya ASSETS tidak menjawab 304 dari salinan tanpa atribut wilayah BPBD (D7) */
+  let qAset = new Request(new URL(cocok[3] ? cocok[3](url.pathname) : cocok[1], url), req);
+  if (ADA_KUKI_PROFIL.test(req.headers.get("cookie") || "")) { const h = new Headers(qAset.headers); h.delete("if-none-match"); h.delete("if-modified-since"); qAset = new Request(qAset, {headers: h}); }
+  const aset = await terapkanOg(env, url, await env.ASSETS.fetch(qAset));
   if (!aset.ok || req.method === "HEAD") return aset;
   const docs = jalurDocs(jalur);   // Docs murni aset statis: tanpa tulis hit dan tanpa baca angka pil D1 (hemat kuota D1 Free), boleh di-cache bersama
   if (!docs) catatHTML(env, req, jalur, ctx);
@@ -804,15 +823,24 @@ async function layaniHTML(req, env, ctx, url) {
      pantau.terasurban.com tanpa atribut */
   const situsW = situsCenturisk(url.hostname);
   /* akun pemirsa: tab yang boleh dilihat ditulis di <html data-pemirsa-tab>, public/index.html menyembunyikan tab lain (admin tidak dibatasi) */
-  const pm = await pemirsaSesi(env, req), pmTab = pm && !await adminOK(env, req) ? [...new Set(pm.tab.flatMap(t => t === "pusdalops" ? ["peta", "operasi"] : [t]))].join(",") : null;   // pusdalops = peta utama + tab Operasi lapangan (/?operasi); index.html tidak perlu tahu tab ini
+  /* akun BPBD bersesi profil (KEPUTUSAN-CAKUPAN D7, D8, D13): wilayah ditulis di <html data-bpbd-wilayah> (JSON tingkat, prov, kab, label; tanpa nama, id, token) di semua
+     halaman HTML_RUTE, dan daftar tab di <html data-bpbd-tab> di peta utama. Admin tidak ditandai, sama dengan pemirsa. */
+  /* Urutan sama dengan sesiMenu: admin, staf (stafSesiSemua), pemirsa, baru BPBD. Admin, staf, atau pemirsa yang juga membawa kuki sesi_profil tidak ditandai wilayah BPBD.
+     Staf hanya diperiksa bila sesi profil sah (tamu dan pemirsa tanpa kuki profil tidak menambah baca D1). */
+  const bp = await sesiBpbd(env, req), pm = await pemirsaSesi(env, req), adm = !!(bp?.wilayah || pm) && await adminOK(env, req);
+  const bw = bp?.wilayah && !adm && !pm && !await stafSesiSemua(env, req) ? bp.wilayah : null, bTab = bw ? tabBpbdUntuk(jalur, bw.tingkat)?.join(",") ?? null : null;   // peta utama, halaman bencana, /prediksi (KEPUTUSAN-CAKUPAN K9, D13)
+  const pmTab = pm && !adm ? [...new Set(pm.tab.flatMap(t => t === "pusdalops" ? ["peta", "operasi"] : [t]))].join(",") : null;   // pusdalops = peta utama + tab Operasi lapangan (/?operasi); index.html tidak perlu tahu tab ini
   /* merek: semua berkas sudah bertulisan "Centurisk97" di sumbernya (pemilik, 26 Okt 2026), jadi tidak ada penulisan ulang merek per alamat */
   const keluaran = new HTMLRewriter().on("html", {element: el => {
     if (a) { el.setAttribute("data-pb-online", String(a.online)); el.setAttribute("data-pb-tampil", String(a.tampilan)); }
     if (situsW) el.setAttribute("data-situs", "w");
     if (pmTab) el.setAttribute("data-pemirsa-tab", pmTab);
+    if (bw) el.setAttribute("data-bpbd-wilayah", JSON.stringify(bw));
+    if (bTab) el.setAttribute("data-bpbd-tab", bTab);
   }}).transform(aset);
   /* HTML per orang (pemirsa) dan di balik login (host terkunci): jangan disimpan cache bersama */
-  if (pmTab || (hostTerkunci(url.hostname) && !docs) || jalur === "/uji-lapangan") { keluaran.headers.set("cache-control", "private, no-store"); keluaran.headers.append("vary", "cookie"); }
+  if (pmTab || bw || (hostTerkunci(url.hostname) && !docs) || jalur === "/uji-lapangan") { keluaran.headers.set("cache-control", "private, no-store"); keluaran.headers.append("vary", "cookie"); }
+  if (bw) keluaran.headers.delete("etag");   // HTML beratribut per orang di host mana pun: tanpa ETag, supaya tidak divalidasi ulang untuk pengunjung lain (D7)
   /* /petugas dan /petugas/panel memuat data pribadi: CSP ketat (tanpa skrip/gaya inline; aset sendiri + Google Fonts) dan tanpa referrer; kode pribadi ada di fragmen #k= */
   if (jalur === "/lapor/s") { keluaran.headers.set("cache-control", "private, no-store"); keluaran.headers.set("x-robots-tag", "noindex, nofollow"); keluaran.headers.set("referrer-policy", "no-referrer"); }   // token kabar selamat ada di jalur
   if (jalur === "/verifikasi") { keluaran.headers.set("cache-control", "no-store"); keluaran.headers.set("x-robots-tag", "noindex, nofollow"); keluaran.headers.set("referrer-policy", "no-referrer"); }   // segel: status dicabut harus langsung terbaca (D15)
@@ -822,7 +850,7 @@ async function layaniHTML(req, env, ctx, url) {
     keluaran.headers.set("content-security-policy", jalur === "/petugas" ? CSP_PETUGAS : CSP_PETUGAS_PANEL); keluaran.headers.set("referrer-policy", "no-referrer");
     keluaran.headers.set("permissions-policy", "camera=(self), geolocation=(self), microphone=()");   // menimpa camera=() dari public/_headers (memblokir getUserMedia untuk absen wajah)
   }
-  return keluaran;
+  return hapusProfilBasi(req, keluaran);
 }
 /* panel: peta MapLibre (worker-src/child-src blob: untuk worker petanya) + gaya, ubin, glyph, sprite dari tiles.openfreemap.org (gaya positron/dark dimuat dari host yang sama; panel_ops.js GAYA) */
 const CSP_PETUGAS_PANEL_TAMBAHAN = "; worker-src blob:; child-src blob:";
@@ -960,8 +988,10 @@ const W = {
     if (!ujiOK && hostTerkunci(url.hostname) && (req.method === "GET" || req.method === "HEAD") && halamanTerkunci(url) && !await adminOK(env, req)
       && !await stafPeran(env, req, perananGerbang(url.pathname))) {   // operator command center (sesi staf) melihat semua halaman terkunci, GET/HEAD saja; staf berperan Direktori (P_AKADEMISI) membuka /direktori saja
       /* akun pemirsa (src/pemirsa.js): hanya tab miliknya; halaman lain dialihkan ke tab pertamanya */
-      const p = await pemirsaSesi(env, req), ke = p ? arahPemirsa(p, url.pathname, url.search) : "/masuk?ke=" + encodeURIComponent(url.pathname + url.search);
-      if (ke) return new Response(null, {status: 303, headers: {location: ke, "cache-control": "no-store"}});
+      /* akun BPBD bersesi profil (KEPUTUSAN-CAKUPAN K7, D17): halaman di HALAMAN_BPBD lolos, halaman terkunci lain 303 ke /instansi; sesi profil tidak sah = perilaku lama */
+      const p = await pemirsaSesi(env, req), b = p ? null : await sesiBpbd(env, req);
+      const ke = p ? arahPemirsa(p, url.pathname, url.search) : b ? (b.wilayah ? arahBpbd(url.pathname, b.wilayah.tingkat) : "/instansi") : "/masuk?ke=" + encodeURIComponent(url.pathname + url.search);
+      if (ke) return p ? new Response(null, {status: 303, headers: {location: ke, "cache-control": "no-store"}}) : hapusProfilBasi(req, new Response(null, {status: 303, headers: {location: ke, "cache-control": "no-store"}}));
     }
     const r = await rute(env, req, url, ctx); if (r) return bacaSaja(env, req, pasangKeluar(req, url, r));
     const h = await layaniHTML(req, env, ctx, url);
