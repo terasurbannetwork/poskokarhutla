@@ -10,9 +10,10 @@ import {readFileSync, existsSync, statSync, writeFileSync, mkdirSync} from "node
 import path from "node:path";
 import {bukaPeramban, cariChrome} from "./_peramban.mjs";
 import {petaSitus} from "./_peta.mjs";
+import {fileURLToPath} from "node:url";
 
 const CSP = readFileSync(new URL("../../src/bnpb.js", import.meta.url), "utf8").match(/export const CSP = "([^"]+)"/)[1];
-const PUB = path.resolve(new URL("../../public", import.meta.url).pathname), CHROME = cariChrome();
+const PUB = fileURLToPath(new URL("../../public", import.meta.url)), CHROME = cariChrome();
 const CONTOH = JSON.parse(readFileSync(new URL("./fixtures/unit/r2/contoh.json", import.meta.url), "utf8"));
 const TIPE = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png"};
 const SISTEM_BERKAS = {satu_data: "PUS-1", pendampingan_ikd: "PERB-1", kerugian: "PERB-2"};

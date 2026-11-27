@@ -12,8 +12,9 @@ import vm from "node:vm";
 import {spawnSync} from "node:child_process";
 import {bukaPeramban, cariChrome} from "./_peramban.mjs";
 import {petaSitus} from "./_peta.mjs";
+import {fileURLToPath} from "node:url";
 
-const AKAR = path.resolve(new URL("../..", import.meta.url).pathname), PUB = path.join(AKAR, "public"), CHROME = cariChrome();
+const AKAR = fileURLToPath(new URL("../..", import.meta.url)), PUB = path.join(AKAR, "public"), CHROME = cariChrome();
 const baca = p => readFileSync(path.join(AKAR, p), "utf8");
 const ctx = {window: {}, Date, Intl, Number, String, Array, Math, Object, isNaN, Map, URL};
 vm.createContext(ctx);

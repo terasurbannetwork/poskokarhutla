@@ -10,8 +10,9 @@ import vm from "node:vm";
 import {bukaPeramban, cariChrome} from "./_peramban.mjs";
 import {buatDunia} from "./_dunia.mjs";
 import {badanPanjang} from "../warga/_bantu.mjs";
+import {fileURLToPath} from "node:url";
 
-const AKAR = new URL("../../", import.meta.url).pathname;
+const AKAR = fileURLToPath(new URL("../../", import.meta.url));
 const baca = p => readFileSync(AKAR + p, "utf8");
 /* 8 tampilan DS §3 + "data" (Data lapor, agregat Lapor Bencana, KEPUTUSAN-LAPOR-AI K62 dan D93, 8c15499e0) */
 const TAMPILAN = ["daerah", "masalah", "riset", "dana", "satgas", "talenta", "kampus", "dasbor", "data"];

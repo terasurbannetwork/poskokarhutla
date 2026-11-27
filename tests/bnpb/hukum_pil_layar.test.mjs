@@ -7,9 +7,10 @@ import {readFileSync, existsSync, statSync} from "node:fs";
 import path from "node:path";
 import {bukaPeramban, cariChrome} from "./_peramban.mjs";
 import {petaSitus} from "./_peta.mjs";
+import {fileURLToPath} from "node:url";
 
 const CSP = readFileSync(new URL("../../src/bnpb.js", import.meta.url), "utf8").match(/export const CSP = "([^"]+)"/)[1];
-const PUB = path.resolve(new URL("../../public", import.meta.url).pathname), CHROME = cariChrome();
+const PUB = fileURLToPath(new URL("../../public", import.meta.url)), CHROME = cariChrome();
 const TIPE = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml"};
 const bukanSisi = g => !/favicon\.ico|fonts\.g(oogleapis|static)\.com|ERR_(INTERNET|NAME|CONNECTION)|status of 404/.test(g);
 const dok = (id, status, dicabut_oleh) => ({id, judul: "Judul " + id, jenis: "PERBAN", singkatan: "perban", nomor: 6, tahun: 2021, status, halaman: 1, segmen: [{id: 1, jenis: "pasal", label: "Pasal 1", teks: "x"}], ...(dicabut_oleh ? {dicabut_oleh} : {})});

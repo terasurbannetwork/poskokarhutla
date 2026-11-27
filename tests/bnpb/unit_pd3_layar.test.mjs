@@ -11,8 +11,9 @@ import vm from "node:vm";
 import {bukaPeramban, cariChrome} from "./_peramban.mjs";
 import {petaSitus} from "./_peta.mjs";
 import {pesanStandar} from "../../public/ews_tindakan.js";
+import {fileURLToPath} from "node:url";
 
-const AKAR = path.resolve(new URL("../..", import.meta.url).pathname), PUB = path.join(AKAR, "public"), CHROME = cariChrome();
+const AKAR = fileURLToPath(new URL("../..", import.meta.url)), PUB = path.join(AKAR, "public"), CHROME = cariChrome();
 const baca = p => readFileSync(path.join(AKAR, p), "utf8");
 const D = {terpapar: JSON.parse(baca("public/data/bnpb/terpapar.json")), siaga: JSON.parse(baca("public/data/bnpb/siaga.json")), risiko: JSON.parse(baca("public/data/bnpb/risiko_hvc.json"))};
 D.kab = Object.entries(D.risiko.kab).map(([kode, v]) => ({kode, nama: v.nama}));
