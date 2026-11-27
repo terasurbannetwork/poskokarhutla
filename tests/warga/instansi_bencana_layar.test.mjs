@@ -114,9 +114,9 @@ else {
     await pilihChip("karhutla"); p = await panel("t_k"); assert.match(p, /Kondisi api/i); assert.match(p, /Luas terbakar/i); assert.match(p, /Kartu Api/i); assert.match(p, /Masih menyala/i); assert.match(p, /Navigasi ke titik api/i); await bersih(w);
     assert.deepEqual(tab.galat().filter(bukanFavicon), []);
   });
-  test("Hanya karhutla: tanpa chip, tampilan lama (Tugas api)", async () => {
+  test("Hanya karhutla: tanpa chip, tampilan lama (Tugas lapangan)", async () => {
     await buka(1440, [TUGAS[0]]);
-    assert.equal(await tab.eval("document.getElementById('fBencana').hidden"), true); assert.match(await tab.eval("document.querySelector('[data-tab=tugas]').innerText"), /Tugas api/);
+    assert.equal(await tab.eval("document.getElementById('fBencana').hidden"), true); assert.match(await tab.eval("document.querySelector('[data-tab=tugas]').innerText"), /Tugas lapangan/);
     assert.equal(await tab.eval("!!document.querySelector('.in-baris .in-bc')"), false);
     /* PS-07: tautan menu dari /api/instansi/peta-situs, halaman ini sendiri tidak ditautkan, Data bencana tetap terkunci ke wilayah akun */
     assert.deepEqual(await tab.eval("[...document.querySelectorAll('#tab a.in-tab-tautan')].map(a => a.getAttribute('href').split('?')[0])"), ["/lapor/meja", "/instansi/data-bencana", "/instansi/logpal"]);

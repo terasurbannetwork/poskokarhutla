@@ -92,10 +92,13 @@ uji("halaman U-21: /masuk hanya username dan sandi (K25: tanpa kode WhatsApp); g
   assert.doesNotMatch(js, /\/api\/masuk\/kode|\/api\/masuk\/periksa/, "halaman tidak memanggil rute kode");
   assert.match(js, /\$\("fAkun"\)\.action = "\/masuk" \+ \(ke \? "\?ke=" \+ encodeURIComponent\(ke\) : ""\)/, "?ke= ikut dikirim ke POST /masuk");
   assert.match(js, /document\.body\.dataset\.galat/, "galat server dibaca dari <body data-galat>");
-  /* satu pintu (KEPUTUSAN-MASUK K16, 24 Nov 2026): /instansi tidak punya layar masuk sendiri; tamu dialihkan ke /masuk?ke=/instansi (K21) */
+  /* satu pintu (KEPUTUSAN-MASUK K16, 24 Nov 2026): /instansi tidak punya layar masuk sendiri. K26 (27 Nov 2026): tamu tidak dialihkan paksa,
+     melihat kartu "khusus akun daerah" yang tombolnya menuju pintu tunggal /masuk?ke=<halaman ini> */
   const ins = baca("public/instansi.html"), insJs = baca("public/instansi.js");
   assert.doesNotMatch(ins, /id="fMasuk"|type="password"/, "tanpa form sandi kedua di /instansi");
-  assert.match(insJs, /location\.replace\("\/masuk\?ke=" \+ encodeURIComponent\(location\.pathname/, "tamu ke pintu tunggal");
+  assert.match(ins, /id="vTamu"[\s\S]*id="tamuMasuk"[^>]*href="\/masuk\?ke=%2Finstansi"/, "kartu tamu dengan tombol ke pintu tunggal");
+  assert.match(insJs, /\$\("tamuMasuk"\)\.href = "\/masuk\?ke=" \+ encodeURIComponent\(location\.pathname/, "tombol tamu membawa halaman asal");
+  assert.doesNotMatch(insJs, /location\.replace\("\/masuk/, "K26: tamu tidak dialihkan paksa");
 });
 
 uji("halaman L-1b: penyaring ?ke= menolak jalur di luar situs; akun pendataan dan kampus ke layar sandinya sendiri; galat lewat textContent", () => {

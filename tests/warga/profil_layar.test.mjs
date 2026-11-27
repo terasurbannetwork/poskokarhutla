@@ -12,7 +12,7 @@ import {cariChrome, bukaPeramban} from "../bnpb/_peramban.mjs";
 import "../../src/worker.js";
 
 const CHROME = cariChrome();
-const TIPE = {".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".html": "text/html; charset=utf-8", ".svg": "image/svg+xml"};
+const TIPE = {".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".html": "text/html; charset=utf-8", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg"};   // tipe gambar seperti Cloudflare: tanpa itu Chrome di Windows kadang menolak gambar (ERR_INVALID_HTTP_RESPONSE)
 const aset = async req => {
   const p = decodeURIComponent(new URL(req.url).pathname), f = path.join(AKAR, "public", p);
   return existsSync(f) && f.startsWith(path.join(AKAR, "public")) && !p.endsWith("/") ? new Response(readFileSync(f), {headers: {"content-type": TIPE[path.extname(f)] || "application/octet-stream"}}) : new Response("tidak ada", {status: 404});
@@ -39,8 +39,14 @@ const akun = async ({status = "aktif", prov = "13", wajibGanti = 0} = {}) => {
 const ketik = (sel, v) => tab.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event("input", {bubbles: true})); return true; })()`);
 const masuk = async a => {
   await tab.kirim("Network.clearBrowserCookies");
-  /* satu pintu (KEPUTUSAN-MASUK K16, K21, K25): /instansi mengalihkan tamu ke /masuk?ke=/instansi; form sandi langsung tampil dan mengembalikan ke /instansi */
-  await tab.buka(base + "/instansi", {tunggu: "#fAkun"});
+  /* satu pintu (KEPUTUSAN-MASUK K16, K21, K25, K26): tamu di /instansi TIDAK dialihkan paksa; kartu "khusus akun daerah" tampil dengan tombol masuk ke /masuk?ke=/instansi;
+     form sandi di /masuk mengembalikan ke /instansi */
+  await tab.buka(base + "/instansi", {tunggu: "#vTamu:not([hidden])"});
+  assert.equal(await tab.eval("location.pathname"), "/instansi", "K26: tamu tetap di /instansi");
+  assert.match(await tab.eval("document.getElementById('vTamu').innerText"), /khusus akun daerah/);
+  assert.equal(await tab.eval("document.getElementById('memuat').hidden"), true, "tulisan memeriksa akun hilang sesudah jawaban");
+  assert.equal(await tab.eval("new URL(document.getElementById('tamuMasuk').href).search"), "?ke=%2Finstansi");
+  await tab.klik("#tamuMasuk");
   await tab.tungguFungsi("location.pathname === '/masuk' && !!document.getElementById('fAkun')", 8000);
   await ketik("#iAkun", a.username); await ketik("#iSandiAkun", SANDI); await tab.klik("#bAkun");
   try { await tab.tungguFungsi("location.pathname === '/instansi' && ['vVerif', 'vUtama', 'vGanti', 'vProfil', 'vDaftarPic'].some(v => document.getElementById(v) && !document.getElementById(v).hidden)", 8000); }

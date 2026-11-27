@@ -8,7 +8,8 @@
   const IK = {orang: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5"/>', kunci: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     mata: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', kamera: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     galeri: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 17l4.5-4.5L13 16l2.5-2.5L19 17"/>', tukar: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
-    jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', tambah: '<path d="M12 5v14M5 12h14"/>', dok: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>', cek: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+    jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', tambah: '<path d="M12 5v14M5 12h14"/>', dok: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>', cek: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    potong: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>', kecil: '<circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/>', besar: '<circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/>'};
   const ik = n => `<svg class="pf-ik" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
   const tombolIkon = (n, label, data = "") => `<button type="button" class="pf-ikon" aria-label="${esc(label)}" title="${esc(label)}" ${data}>${ik(n)}</button>`;
   const jam = ms => { const d = new Date(ms + 7 * 36e5); return `${String(d.getUTCHours()).padStart(2, "0")}.${String(d.getUTCMinutes()).padStart(2, "0")}`; };
@@ -29,14 +30,66 @@
     } catch (e) { return null; }
   }
 
+  /* ---------- alat potong foto: geser untuk memindah, penggeser, roda, atau cubit untuk memperbesar; keluar JPEG persegi 512 px (EXIF terbuang lewat canvas).
+     Hasil: Blob, null bila gambar tak terbaca, false bila dibatalkan. Berkas asli disimpan di memori per profil selama halaman terbuka supaya bisa disesuaikan lagi. ---------- */
+  const fotoAsli = new Map();
+  let dlgPotong = null;
+  async function potongFoto(sumber, sisi = 512) {
+    let bmp; try { bmp = await createImageBitmap(sumber); } catch (e) { return null; }
+    if (!dlgPotong) {
+      dlgPotong = document.createElement("dialog"); dlgPotong.className = "pf-dlg"; dlgPotong.setAttribute("aria-labelledby", "pfPotJudul");
+      dlgPotong.innerHTML = `<form class="pf-dlg-isi" novalidate><div class="pf-dlg-kepala"><div><div id="pfPotJudul" class="pf-nama">Sesuaikan foto</div><div class="pf-jabatan">Geser dan perbesar sampai wajah pas</div></div></div>
+        <div class="pf-potong-bidang" tabindex="0" role="img" aria-label="Pratinjau foto. Geser dengan jari atau tetikus, atau pakai tombol panah"><canvas></canvas></div>
+        <label class="pf-potong-zoom">${ik("kecil")}<input type="range" min="1" max="4" step="0.01" value="1" aria-label="Perbesar foto">${ik("besar")}</label>
+        <div class="pf-dlg-aksi"><button type="button" class="lp-tombol" data-batal>Batal</button><button type="submit" class="lp-tombol utama">Pakai foto</button></div></form>`;
+      document.body.append(dlgPotong);
+    }
+    const d = dlgPotong, bid = d.querySelector(".pf-potong-bidang"), kv = bid.querySelector("canvas"), zoom = d.querySelector("input[type=range]");
+    d.returnValue = ""; if (!d.open) d.showModal();
+    const V = bid.clientWidth || 300, dpr = Math.min(3, devicePixelRatio || 1);
+    kv.width = Math.round(V * dpr); kv.height = Math.round(V * dpr);
+    const cx = kv.getContext("2d"), dasar = V / Math.min(bmp.width, bmp.height);
+    let z = 1, x = 0, y = 0;   // x, y: pojok kiri atas gambar dalam koordinat bidang (px CSS)
+    const ukuran = () => [bmp.width * dasar * z, bmp.height * dasar * z];
+    const jepit = () => { const [w, h] = ukuran(); x = Math.min(0, Math.max(V - w, x)); y = Math.min(0, Math.max(V - h, y)); };
+    const gambar = () => { const [w, h] = ukuran(); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, V, V); cx.imageSmoothingQuality = "high"; cx.drawImage(bmp, x, y, w, h); };
+    const keZoom = (zBaru, px = V / 2, py = V / 2) => { zBaru = Math.min(4, Math.max(1, zBaru)); const k = zBaru / z; x = px - (px - x) * k; y = py - (py - y) * k; z = zBaru; zoom.value = String(z); jepit(); gambar(); };
+    { const [w, h] = ukuran(); x = (V - w) / 2; y = (V - h) / 2; } zoom.value = "1"; gambar();
+    const jari = new Map(); let jarakAwal = 0, zAwal = 1;
+    const titik = e => { const r = bid.getBoundingClientRect(), s = V / (r.width || V); return [(e.clientX - r.left) * s, (e.clientY - r.top) * s]; };
+    const turun = e => { bid.setPointerCapture(e.pointerId); jari.set(e.pointerId, titik(e)); if (jari.size === 2) { const [a, b] = [...jari.values()]; jarakAwal = Math.hypot(a[0] - b[0], a[1] - b[1]); zAwal = z; } };
+    const gerak = e => {
+      if (!jari.has(e.pointerId)) return; const lama = jari.get(e.pointerId), baru = titik(e); jari.set(e.pointerId, baru);
+      if (jari.size === 2) { const [a, b] = [...jari.values()]; keZoom(zAwal * Math.hypot(a[0] - b[0], a[1] - b[1]) / (jarakAwal || 1), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); return; }
+      x += baru[0] - lama[0]; y += baru[1] - lama[1]; jepit(); gambar();
+    };
+    const naik = e => { jari.delete(e.pointerId); };
+    const roda = e => { e.preventDefault(); const [px, py] = titik(e); keZoom(z * (e.deltaY < 0 ? 1.08 : 1 / 1.08), px, py); };
+    const tombol = e => { const g = {ArrowLeft: [8, 0], ArrowRight: [-8, 0], ArrowUp: [0, 8], ArrowDown: [0, -8]}[e.key]; if (g) { e.preventDefault(); x += g[0]; y += g[1]; jepit(); gambar(); } else if (e.key === "+" || e.key === "=") keZoom(z * 1.1); else if (e.key === "-") keZoom(z / 1.1); };
+    const geser = () => keZoom(Number(zoom.value));
+    const pasang = on => { const f = on ? "addEventListener" : "removeEventListener";
+      bid[f]("pointerdown", turun); bid[f]("pointermove", gerak); bid[f]("pointerup", naik); bid[f]("pointercancel", naik); bid[f]("wheel", roda, {passive: false}); bid[f]("keydown", tombol); zoom[f]("input", geser); };
+    pasang(true);
+    const hasil = await new Promise(selesai => {
+      d.querySelector("[data-batal]").onclick = () => d.close("batal");
+      d.querySelector("form").onsubmit = e => { e.preventDefault(); d.close("pakai"); };
+      d.addEventListener("close", () => selesai(d.returnValue), {once: true});
+    });
+    pasang(false); jari.clear();
+    if (hasil !== "pakai") { bmp.close?.(); return false; }
+    const k = sisi / V, out = document.createElement("canvas"); out.width = sisi; out.height = sisi;
+    const oc = out.getContext("2d"), [w, h] = ukuran(); oc.imageSmoothingQuality = "high"; oc.drawImage(bmp, x * k, y * k, w * k, h * k); bmp.close?.();
+    return await new Promise(r => out.toBlob(r, "image/jpeg", 0.85));
+  }
+
   /* ---------- dialog PIN: enam kotak per baris; satu dialog untuk masuk, atur PIN, dan ganti PIN ---------- */
   let dlg = null, pinSementara = "", cekAktif = null;   // cekAktif: pemeriksa tombol untuk dialog yang sedang terbuka (satu pendengar tetap)
   function bangunDialog() {
     if (dlg) return dlg;
     dlg = document.createElement("dialog"); dlg.className = "pf-dlg"; dlg.setAttribute("aria-labelledby", "pfDlgNama");
     dlg.innerHTML = `<form class="pf-dlg-isi" novalidate><div class="pf-dlg-kepala"><span id="pfDlgFoto"></span><div><div id="pfDlgNama" class="pf-nama"></div><div id="pfDlgJab" class="pf-jabatan"></div></div></div>
-      <p id="pfDlgKet" class="pf-kecil"></p><div id="pfBaris"></div>
-      <div class="pf-aksi"><button type="button" id="pfMata" class="pf-ikon" aria-pressed="false" aria-label="Tampilkan PIN" title="Tampilkan PIN">${ik("mata")}</button></div>
+      <p id="pfDlgKet" class="pf-kecil pf-dlg-ket"></p><div id="pfBaris"></div>
+      <div class="pf-dlg-bantu"><button type="button" id="pfMata" class="pf-ikon" aria-pressed="false" aria-label="Tampilkan PIN">${ik("mata")}<span>Tampilkan PIN</span></button></div>
       <p id="pfDlgPesan" class="pf-pesan" role="status" aria-live="polite"></p>
       <div class="pf-dlg-aksi"><button type="button" id="pfBatal" class="lp-tombol">Batal</button><button type="submit" id="pfOk" class="lp-tombol utama" disabled>Masuk</button></div></form>`;
     document.body.append(dlg);
@@ -44,9 +97,10 @@
     dlg.querySelector("#pfBaris").addEventListener("pfubah", () => cekAktif?.());
     dlg.querySelector("#pfMata").addEventListener("click", e => {
       const buka = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", String(buka));
-      e.currentTarget.setAttribute("aria-label", buka ? "Sembunyikan PIN" : "Tampilkan PIN"); for (const i of dlg.querySelectorAll(".pf-pin input")) i.type = buka ? "text" : "password";
+      e.currentTarget.setAttribute("aria-label", buka ? "Sembunyikan PIN" : "Tampilkan PIN"); e.currentTarget.querySelector("span").textContent = e.currentTarget.getAttribute("aria-label"); for (const i of dlg.querySelectorAll(".pf-pin input")) i.type = buka ? "text" : "password";
     });
-    dlg.addEventListener("close", () => { for (const i of dlg.querySelectorAll(".pf-pin input")) i.value = ""; dlg.querySelector("#pfBaris").replaceChildren(); });
+    dlg.addEventListener("close", () => { for (const i of dlg.querySelectorAll(".pf-pin input")) i.value = ""; dlg.querySelector("#pfBaris").replaceChildren();
+      const m = dlg.querySelector("#pfMata"); m.setAttribute("aria-pressed", "false"); m.setAttribute("aria-label", "Tampilkan PIN"); m.querySelector("span").textContent = "Tampilkan PIN"; });
     return dlg;
   }
   const barisPin = (label, n) => {
@@ -84,7 +138,7 @@
 
   /* ---------- L2: pilih profil ---------- */
   async function pilih(w, opsi = {}) {
-    w.innerHTML = `<h2 class="pf-judul">${ik("orang")}Pilih profil</h2><div id="pfKisi" class="pf-kisi" aria-busy="true"></div><div class="pf-aksi" id="pfBawah"></div>`;
+    w.innerHTML = `<div class="pf-pilih"><div class="pf-pilih-kepala"><h2 class="pf-judul">Pilih profil</h2><p class="pf-kecil">Pilih profil Anda, lalu masukkan PIN 6 angka.</p></div><div id="pfKisi" class="pf-kisi" aria-busy="true"></div><div class="pf-pilih-bawah" id="pfBawah"></div></div>`;
     const r = await K.api("GET", "/api/instansi/profil");
     if (!r.ok) { $("pfKisi").textContent = r.j?.galat || "Daftar profil belum bisa dimuat."; return; }
     const aktif = r.j.profil.filter(p => p.status === "aktif"), kisi = $("pfKisi"); kisi.removeAttribute("aria-busy");
@@ -132,8 +186,10 @@
     const [st, kls] = STATUS[p.status] || [p.status, ""], baca = !(p.status === "draf" && !p.pin_ada) || !boleh;
     const kurang = p.kurang?.length ? `kurang ${p.kurang.join(" dan ")}` : "lengkap";
     return `<section class="pf-kartu" data-id="${esc(p.id)}"><header>${ik("orang")}PIC ${no}<span class="pf-pil ${p.lengkap ? "ok" : "tunggu"}">${esc(p.status === "draf" ? kurang : st)}</span></header><form class="pf-badan" novalidate>
-      <div class="pf-foto-baris">${foto(p, "b")}${boleh && p.status === "draf" && !p.pin_ada ? `<div class="pf-aksi">${tombolIkon("kamera", "Ambil foto dengan kamera", 'data-foto="kamera"')}${tombolIkon("galeri", "Pilih foto dari galeri", 'data-foto="galeri"')}</div>
-        <input type="file" accept="image/*" capture="user" data-kamera hidden><input type="file" accept="image/*" data-galeri hidden>` : ""}</div>
+      <div class="pf-foto-baris">${boleh && p.status === "draf" && !p.pin_ada ? `<button type="button" class="pf-foto-tombol" data-foto="${p.foto ? "sesuai" : "galeri"}" aria-label="${p.foto ? "Sesuaikan foto" : "Pilih foto"}" title="${p.foto ? "Sesuaikan foto" : "Pilih foto"}">${foto(p, "b")}</button>
+        <div class="pf-foto-ket"><div class="pf-aksi">${tombolIkon("kamera", "Ambil foto dengan kamera", 'data-foto="kamera"')}${tombolIkon("galeri", "Pilih foto dari galeri", 'data-foto="galeri"')}${p.foto ? tombolIkon("potong", "Sesuaikan posisi dan ukuran foto", 'data-foto="sesuai"') : ""}</div>
+        <p class="pf-kecil">${p.foto ? "Ketuk foto untuk menggeser atau memperbesar lagi." : "Foto wajah yang tampak jelas."}</p></div>
+        <input type="file" accept="image/*" capture="user" data-kamera hidden><input type="file" accept="image/*" data-galeri hidden>` : foto(p, "b")}</div>
       <div class="pf-grid">${isian(p, baca)}</div><p class="pf-pesan" role="status" aria-live="polite" data-pesan></p>
       <div class="pf-aksi">${!baca ? `<button type="submit" class="lp-tombol">Simpan data</button>` : ""}
         ${boleh && p.status === "draf" && !p.pin_ada ? `<button type="button" class="lp-tombol" data-atur>${ik("kunci")}Atur PIN</button>` : ""}
@@ -165,7 +221,7 @@
         <label>Foto kartu pegawai<input type="file" id="pfKartu" accept="image/*"><span class="pf-kecil" id="pfKartuInfo">${saya.verifikasi.kartu ? "Foto kartu sudah terunggah. Pilih foto lagi untuk menggantinya." : "Belum ada foto kartu."}</span></label></div>
         <p class="pf-pesan" role="status" aria-live="polite" id="pfKirimPesan"></p><div class="pf-aksi"><button type="button" class="lp-tombol utama" id="pfKirim" ${lengkap >= wajib ? "" : "disabled"}>Kirim untuk disetujui</button></div></div></section>`;
       const isi = $("pfIsi"); isi.removeAttribute("aria-busy");
-      isi.innerHTML = status + `<p class="pf-kecil">Urutan yang aman: isi data dan foto lebih dulu, lalu atur PIN. Sesudah PIN dibuat, data dan foto tidak bisa diubah dari layar ini.</p><div class="pf-dua">${kartu}${baru}</div>` + dok;
+      isi.innerHTML = status + `<p class="pf-langkah">Urutan yang aman: isi data dan foto lebih dulu, lalu atur PIN. Sesudah PIN dibuat, data dan foto tidak bisa diubah dari layar ini.</p><div class="pf-dua">${kartu}${baru}</div>` + dok;
       pulihkan(lama, tanpaBaru === true); pasangKartu(isi, profil, muat);
     };
     await muat();
@@ -180,12 +236,21 @@
         const h = await K.api("POST", `/api/instansi/profil/${id}`, ambilIsian(f)); if (t) { t.disabled = false; t.removeAttribute("aria-busy"); }
         h.ok ? (pesanDi(sec, "Data tersimpan.", "ok"), muat()) : pesanDi(sec, h.j?.galat || "Belum tersimpan.", "galat");
       });
-      for (const b of sec.querySelectorAll("[data-foto]")) b.addEventListener("click", () => sec.querySelector(b.dataset.foto === "kamera" ? "[data-kamera]" : "[data-galeri]").click());
-      for (const inp of sec.querySelectorAll("[data-kamera],[data-galeri]")) inp.addEventListener("change", async () => {
-        const berkas = inp.files[0]; inp.value = ""; if (!berkas) return; pesanDi(sec, "Memperkecil foto…");
-        const kecil = await kecilkan(berkas); if (!kecil) return pesanDi(sec, "Foto tidak terbaca. Coba foto lain.", "galat");
+      const simpanFoto = async sumber => {
+        const kecil = await potongFoto(sumber); if (kecil === false) return; if (!kecil) return pesanDi(sec, "Foto tidak terbaca. Coba foto lain.", "galat");
         pesanDi(sec, "Mengunggah…"); const h = await K.api("POST", `/api/instansi/profil/foto/${id}`, kecil);
         h.ok ? (pesanDi(sec, "Foto tersimpan.", "ok"), muat()) : pesanDi(sec, h.j?.galat || "Foto belum tersimpan.", "galat");
+      };
+      for (const b of sec.querySelectorAll("[data-foto]")) b.addEventListener("click", async () => {
+        if (b.dataset.foto !== "sesuai") return sec.querySelector(b.dataset.foto === "kamera" ? "[data-kamera]" : "[data-galeri]").click();
+        /* sesuaikan lagi: berkas asli sesi ini bila ada (resolusi penuh), bila tidak foto tersimpan di server */
+        let sumber = fotoAsli.get(id);
+        if (!sumber) { pesanDi(sec, "Membuka foto…"); try { const r = await fetch(`/api/instansi/profil/foto/${id}?t=${Date.now()}`, {credentials: "same-origin"}); if (r.ok) sumber = await r.blob(); } catch (e) {} pesanDi(sec, ""); }
+        if (!sumber) return pesanDi(sec, "Foto lama belum bisa dibuka. Pilih foto lagi.", "galat");
+        simpanFoto(sumber);
+      });
+      for (const inp of sec.querySelectorAll("[data-kamera],[data-galeri]")) inp.addEventListener("change", () => {
+        const berkas = inp.files[0]; inp.value = ""; if (!berkas) return; fotoAsli.set(id, berkas); simpanFoto(berkas);
       });
       sec.querySelector("[data-atur]")?.addEventListener("click", () => {
         if (!p.foto) return pesanDi(sec, "Tambahkan foto dulu, lalu atur PIN.", "galat");
@@ -252,5 +317,5 @@
     await muat();
   }
 
-  window.InstansiProfil = {pasang: k => { K = k; }, pilih, daftar, kepala, wajibGanti, kecilkan};
+  window.InstansiProfil = {pasang: k => { K = k; }, pilih, daftar, kepala, wajibGanti, kecilkan, potongFoto};
 })();
