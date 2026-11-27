@@ -1,0 +1,11 @@
+{
+    "folder": "../../peluang-banjir-harian/naskah",
+    "gbr": "../../peluang-banjir-harian/gbr",
+    "keluaran": "../../peluang-banjir-harian/keluaran",
+    "judul": "Sistem Peluang Banjir Harian per Kecamatan",
+    "anak_judul": "Dari curah hujan ke peluang banjir dan status peringatan untuk 7.270 kecamatan",
+    "label": "KAJIAN SINGKAT BNPB",
+    "nama_keluaran": "Sistem Peluang Banjir Harian",
+    "berkas": ["00-ringkasan.md", "01-pendahuluan.md", "02-metode.md", "03-hasil.md", "04-pembahasan.md", "05-kesimpulan.md", "pustaka.md", "lampiran-a.md"],
+    "tata": {"toc_tingkat": 2, "tinggi_gambar_cm": 21}
+}
