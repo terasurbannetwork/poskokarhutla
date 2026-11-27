@@ -12,7 +12,7 @@ Isi halaman (kiri ke kanan):
 - Tabel kondisi menurut BPBD dan BMKG: semua kab/kota tercatat (BPBD dan dirasakan BMKG), kolom korban dan kerusakan, sampai ke
   kotak MMI; satu baris paparan penduduk dibulatkan hanya bila model menunjukkan MMI VI ke atas. Tabel penduduk per kelas MMI
   dibuang (pemilik 20 Nov 2026: presisi palsu dari model yang belum diuji); masih bisa dinyalakan dengan 'tabel_penduduk': True.
-- Kotak arti MMI (semua kelas di peta, bahasa umum) dan kotak tautan "Skala lengkap" ke situs BMKG.
+- Kotak arti MMI (semua kelas di peta, bahasa umum), selebar kolom; tanpa kotak tautan "Skala lengkap" (pemilik 26 Nov 2026).
 
 BAWAAN SEJAK 23 Nov 2026 (pemilik: "jadikan alternatif ini sebagai default", Talaud 221126 Alternatif 1): SATU halaman. Tabel
 kondisi setinggi isinya, di bawahnya blok peluang susulan M5 (blok_susulan_hal1: skala bertingkat per jendela 24 jam/3 hari/7 hari,
@@ -24,7 +24,7 @@ Halaman kedua (pemilik 20 Nov 2026): kiri prediksi gempa susulan, kanan penangan
   peluang kumulatif sejak gempa utama; susulan tercatat dari USGS FDSN dalam jendela Gardner-Knopoff.
 - Langkah disarankan dipilih dengan aturan tetap dari katalog tindakan gempa (public/bencana.json, logbook Pusdalops), tidak dikarang.
 """
-import importlib.util, json, math, os, sys
+import importlib.util, json, math, os, re, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
@@ -211,6 +211,7 @@ def bangun(c):
         pos = tata_label(calon, {kab: titik_kab(kab) for kab in calon}, {kab: lebar_label(kab, band(MAKS[kab])) for kab in calon},
                          hindari + [(x - 3, y - 3, 6, 6) for x, y in (titik_kab(kb) for kb in calon)], laut, beririsan)
         print('label otomatis:', {kab: (round(x), round(y)) for kab, (x, y) in pos.items()})
+    print('titik label:', {kab: tuple(round(v) for v in titik_kab(kab)) for kab in pos}, 'pusat:', (round(ex), round(ey)))
     hindari += [(min(x, 461 - lebar_label(kab, band(MAKS[kab]))), y, lebar_label(kab, band(MAKS[kab])), 15.8) for kab, (x, y) in pos.items()]
     km_pt = PETA[2] / PX[0] * KM_PX
     for r in c['radius']:   # label cincin: pil kecil abu di laut, ditaruh sebelum label kab/kota supaya di bawahnya
@@ -358,7 +359,8 @@ def bangun(c):
         dampak = c.get('dampak', {})
         rasa = c.get('rasa_bmkg', {})   # {kab: (kelas BMKG, nama tempat di daftar BMKG)} untuk kab yang hanya dirasakan BMKG
         isi_baris = [(l[0], l[1], l[2], l[3], l[4] if len(l) > 4 else f'{DEKAT[l[0]]:.0f} km') for l in c['lapor']]
-        sudah = {l[0] for l in c['lapor']}
+        # 'tabel_gabung': kab yang sudah diwakili baris gabungan di c['lapor'] (Teluk Tomini 251126: satu halaman), tetap merah di peta
+        sudah = {l[0] for l in c['lapor']} | set(c.get('tabel_gabung', ()))
         for kab in sorted(c['dilapor'] - sudah, key=lambda kb: -MAKS[kb]):
             kb_bmkg, tempat = rasa.get(kab, ('-', None))
             isi_baris.append((kab, nama_kab(kab), kb_bmkg,
@@ -369,7 +371,7 @@ def bangun(c):
         if satu:   # tabel setinggi isinya; sisa kolom kanan untuk susulan dan langkah
             y_bawah = 184 + 24 + 33 * len(isi_baris)
         if hal1:   # baris setinggi isi (sekitar 32 pt); sisa sampai kotak MMI untuk blok susulan
-            y_rapat = 184 + 24 + 32 * len(isi_baris)
+            y_rapat = 184 + 24 + c.get('tinggi_baris', 32) * len(isi_baris)   # 'tinggi_baris': isi pendek dua baris (Teluk Tomini 251126)
             if (yk - 8) - (y_rapat + (24 if enam else 0) + 10) >= BLOK_SUSULAN_MIN:
                 y_bawah = y_rapat
             else:
@@ -394,32 +396,40 @@ def bangun(c):
             blok_susulan_langkah(k, c, MAKS, PEL, yb + 6)
         if hal1:
             y0 = yb + 10 + (24 if enam else 0)
-            blok_susulan_hal1(k, c, y0, yk - 8)
+            blok_susulan_hal1(k, c, y0, yk - 8, H=c.get('kesimpulan_hari', 7))
             print('blok susulan halaman 1:', round(y0), 'sampai', round(yk - 8))
 
-    # ================================================================ kotak arti MMI + kotak tautan BMKG
+    # ================================================================ kotak arti MMI (selebar kolom; kotak tautan 'Skala lengkap' ke BMKG
+    # dibuang, pemilik 26 Nov 2026: "Sama ini gausah bro")
     k.bulat(MX, yk, MW, h_box, KAB_TINT, radius=4)
     # 6,8 pt selebar deret kelas: kalimat pilihan pemilik 23 Nov 2026 tidak muat satu baris pada 7,5 pt
-    k.teks(MX + 8, yk + 3, MW - 112, 11, [R('MMI (Modified Mercalli Intensity)', 6.8, NAVY, True),
+    k.teks(MX + 8, yk + 3, MW - 16, 11, [R('MMI (Modified Mercalli Intensity)', 6.8, NAVY, True),
                                           R(': ukuran kuatnya guncangan yang dirasakan warga, dari tingkat I sampai XII', 6.8, TEKS)],
            bungkus=False)
-    x0k, x1k = MX + 8, MX + MW - 100 - 8   # deret kelas di kiri kotak tautan
+    x0k, x1k = MX + 8, MX + MW - 8
     wk = (x1k - x0k) / len(kelas_box)
-    dk = 13 if satu else 18
-    for n, b in enumerate(kelas_box):   # batang skala: kotak warna bersambung dari lemah (kiri) ke kuat (kanan)
+    dk = 13 if satu else 16
+    # deret warna bersambung lemah (kiri) ke kuat (kanan) tetap jadi acuan (pemilik 26 Nov 2026: kartu per kelas dan skala tipis
+    # ditolak, "lebih mending yg awal" sebagai referensi, bukan dikembalikan apa adanya; bar di samping kartu "sangat ai slop").
+    # Dihaluskan: satu pita membulat setinggi 13 pt dengan sekat putih tipis, arti dipecah dua baris seimbang rata tengah.
+    hp = 13
+    k.bulat(x0k, yk + dk, x1k - x0k, hp, WARNA.get(kelas_box[0], 'FFFFFF'), radius=hp / 2)
+    for n, b in enumerate(kelas_box):
         cx = x0k + n * wk
-        k.kotak(cx, yk + dk, wk, 12, WARNA.get(b, 'FFFFFF'), 'FFFFFF', 0.75)
-        k.teks(cx, yk + dk, wk, 12, [R(f'MMI {ROMAWI[b]}', 7.5, PUTIH if gelap(b) else TEKS, True)], rata='c', bungkus=False)
-        k.teks(cx + 3, yk + dk + (12 if satu else 14), wk - 6, 18, [R(MMI_RINGKAS[b], 7, TEKS)], rata='c', jangkar='t', spasi=0.95)
-    bw = 100; bx = MX + MW - bw
-    for sh in (k.bulat(bx, yk, bw, h_box, NAVY, radius=4),
-               k.teks(bx + 12, yk + h_box / 2 - 12.5, bw - 40, 13, [R('Skala lengkap', 8.5, PUTIH, True)], bungkus=False, jangkar='b'),
-               k.teks(bx + 12, yk + h_box / 2 + 0.5, bw - 40, 11, [R('di situs BMKG', 7, 'C9D1DC')], bungkus=False, jangkar='t')):
-        sh.click_action.hyperlink.address = URL_MMI
-    ax, ay = bx + bw - 14, yk + h_box / 2   # panah garis putih
-    k.garis(ax - 12, ay, ax, ay, PUTIH, 1.5)
-    k.garis(ax - 4.5, ay - 4.5, ax, ay, PUTIH, 1.5)
-    k.garis(ax - 4.5, ay + 4.5, ax, ay, PUTIH, 1.5)
+        kiri, kanan = (cx + hp / 2 if n == 0 else cx), (cx + wk - hp / 2 if n == len(kelas_box) - 1 else cx + wk)
+        if n == len(kelas_box) - 1 and n:
+            k.bulat(cx, yk + dk, wk, hp, WARNA.get(b, 'FFFFFF'), radius=hp / 2)
+        k.kotak(kiri, yk + dk, kanan - kiri, hp, WARNA.get(b, 'FFFFFF'))
+        if n:
+            k.garis(cx, yk + dk, cx, yk + dk + hp, PUTIH, 1.5)
+        k.teks(cx, yk + dk, wk, hp, [R(f'MMI {ROMAWI[b]}', 7.5, PUTIH if gelap(b) else TEKS, True)], rata='c', bungkus=False)
+        arti = MMI_RINGKAS[b]
+        if '; ' in arti:
+            a1, a2 = arti.split('; ', 1); a1 += ';'
+        else:
+            kata = arti.split(); pot = min(range(1, len(kata)), key=lambda m: abs(len(' '.join(kata[:m])) - len(' '.join(kata[m:]))))
+            a1, a2 = ' '.join(kata[:pot]), ' '.join(kata[pot:])
+        k.teks(cx + 2, yk + dk + hp + 2, wk - 4, 16, [R(a1, 7, TEKS), '\n', R(a2, 7, TEKS)], rata='c', jangkar='t', spasi=0.95)
 
     if satu or hal1:
         sumber2 = None
@@ -501,6 +511,8 @@ def riwayat_sekitar(g, n=3):
     for r in pilih:
         th, bl, hr = r['tanggal'].split('-')
         r['tanggal_id'] = f"{int(hr)} {BULAN[int(bl) - 1]} {th}"
+        if r.get('lokasi'):   # katalog BMKG kadang menempel kata ("SulawesiTengah", "Ternate.MalukuUtara")
+            r['lokasi'] = re.sub(r'([a-z])\.?([A-Z])', lambda m: m[1] + (', ' if '.' in m[0] else ' ') + m[2], r['lokasi'])
         r['jarak_km'] = G.jarak_km(g['lat'], g['lon'], r['lintang'], r['bujur'])   # dari pusat gempa laporan ini
     return (n_m5, pilih) if pilih else None
 
@@ -692,7 +704,7 @@ def _tint(hexa, f):
     return ''.join(f'{round(255 - (255 - v) * f):02X}' for v in (r, g, b))
 
 
-def blok_susulan_hal1(k, c, y0, y1, X=471.3, W=445.5, H=7):   # H <= 7: model hanya diuji untuk 0,04 sampai 7 hari (audit 24 Nov 2026)
+def blok_susulan_hal1(k, c, y0, y1, X=471.3, W=445.5, H=7):   # H <= 7: model hanya diuji untuk 0,04 sampai 7 hari (audit 24 Nov 2026); KONFIG 'kesimpulan_hari' atas permintaan pemilik
     """Kolom kanan halaman 1 dari y0 sampai y1 (pemilik 23 Nov 2026, Talaud 221126 Alternatif 1):
     - kiri, skala bertingkat (gaya B pilihan pemilik): tiap jendela 24 jam, 3 hari, 7 hari pertama satu skala 0-100% yang dibagi
       empat kategori selebar ambangnya, penanda navy di posisi peluang, label 10/33/66% di bawah;
@@ -720,7 +732,7 @@ def blok_susulan_hal1(k, c, y0, y1, X=471.3, W=445.5, H=7):   # H <= 7: model ha
     k.teks(X + 21, y1 - 18, W - 27, 14, [
         R('Peluang terus bertambah, tetapi semakin lambat. ', 7, TEKS3),
         R(f'Hingga {akhir.day} {BULAN_PANJANG[akhir.month - 1]} {akhir.year} (hari ke-{H}), peluangnya {kategori(pH).lower()}, '
-          f'yaitu sekitar {persen(pH)}.', 7, TEKS, True)], bungkus=False)
+          f'sekitar {persen(pH)}.', 7, TEKS, True)], bungkus=False)   # tanpa 'yaitu' (pemilik 25 Nov 2026)
     # ------------------------------------------------ kiri: skala bertingkat
     wk = 150
     tepi = [0.0] + [b for b, _ in KATEGORI[:-1]] + [1.0]
