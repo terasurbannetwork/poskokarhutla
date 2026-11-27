@@ -6,8 +6,9 @@
    - Suara (id-ID) bila peramban mendukung; foto dikecilkan di peramban (foto_kecil.js), EXIF dibaca dulu (exif.js). */
 import {maskot} from "/lapor/maskot.js?v=24"; // bervesi: berkas .js disajikan immutable
 import {ilustrasi, adaIlustrasi} from "/lapor/ilustrasi.js?v=3";
-import {BAHAYA_ALUN, barisPrakiraan} from "/lapor/dampak_peringatan.js?v=2";   // Alun-alun tampilan Peringatan (DP-11)
+import {barisPrakiraan} from "/lapor/dampak_peringatan.js?v=2";   // Alun-alun tampilan Peringatan (DP-11)
 import {gabung, saring, teksKartu} from "/lapor/alun_kabar.js?v=1";
+import {pasangLacak} from "/lapor/lacak_isi.js?v=1";   // Lacak laporan sebagai layar di dalam aplikasi (pemilik 26 Nov 2026)
 import {ikonKebutuhan, ikonSub, bertingkat, ikonOpsi} from "/lapor/ikon_opsi.js?v=2";   // peta ikon pilihan, diuji gerbang ikon   // Kabar Alun-alun (KA-05): gabung resmi, warga, berita
 /* Pelapor mengetik nomor WhatsApp tanpa kode (KEPUTUSAN-LAPOR-AI K65, D99-D102); di situs, nomor ketikan diikat ke perangkat lewat kuki HttpOnly
    dari Worker. Sesi /masuk yang sudah ada tetap dipakai bila ada. Kiriman POST wajib x-pb: 1. */
@@ -23,7 +24,7 @@ const IKON_JENIS = {banjir: "b-banjir", longsor: "b-longsor", abrasi: "b-gelomba
 const ILUS_JENIS = {}; // jenis tanpa foto memakai ilustrasi
 const KREDIT = {kekeringan: "Foto: Crisco 1492, CC BY-SA 4.0", kebakaran_gedung: "Foto: CEphoto, Uwe Aranas, CC BY-SA 3.0"}; // foto berlisensi atribusi
 const GAMBAR = {kebakaran_gedung: "kebakaran", kekeringan: "kekeringan", banjir: "banjir", longsor: "longsor", abrasi: "rob", cuaca: "cuaca", gempa: "gempa", tsunami: "tsunami", erupsi: "gunungapi", karhutla: "karhutla"};
-const KELOMPOK_IKON = {"Kejadian": "i-kejadian", "Korban": "i-korban", "Warga terdampak": "i-orang", "Pengungsian": "i-pengungsian", "Warga terdampak dan mengungsi": "i-pengungsian", "Kerusakan rumah": "i-rumah", "Fasilitas dan jalan": "i-fasilitas", "Data khusus": "i-khusus", "Kebutuhan": "i-kebutuhan", "Penyelamatan dan medis": "i-plus", "Situasi sekarang": "i-status", "Kelompok rentan": "i-orang", "Layanan dasar": "k-listrik"};
+const KELOMPOK_IKON = {"Orang yang dicari": "i-orang", "Ciri-ciri": "i-cari", "Terakhir terlihat": "i-lokasi", "Kontak": "i-telepon", "Kejadian": "i-kejadian", "Korban": "i-korban", "Warga terdampak": "i-orang", "Pengungsian": "i-pengungsian", "Warga terdampak dan mengungsi": "i-pengungsian", "Kerusakan rumah": "i-rumah", "Fasilitas dan jalan": "i-fasilitas", "Data khusus": "i-khusus", "Kebutuhan": "i-kebutuhan", "Penyelamatan dan medis": "i-plus", "Situasi sekarang": "i-status", "Kelompok rentan": "i-orang", "Layanan dasar": "k-listrik"};
 const KEPALA = {ketik_teks: ["i-tambah-teks", "Isian"], ketik_angka: ["i-orang", "Isian angka"], ketik_telepon: ["i-telepon", "Nomor telepon"], tempat: ["i-pengungsian", "Titik pengungsian"], pilihan: ["i-daftar", "Pilih salah satu"], setuju: ["i-status", "Persetujuan data"], identitas: ["i-orang", "Data pelapor"], lokasi: ["i-lokasi", "Lokasi kejadian"], jenis: ["i-kejadian", "Jenis bencana"],
   sub: ["i-kejadian", "Karakteristik"], foto: ["i-kamera", "Foto kejadian"]};
 const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"], HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
@@ -39,6 +40,16 @@ const kunciCache = () => `lapor-cache-${wa}`;
 const simpanCache = () => simpan.tulis(kunciCache(), cache);
 
 /* ============ navigasi ============ */
+let lacakIni = null;
+function bukaLacak(token) {   // layar Lacak di dalam aplikasi: rel kiri dan kepala tetap, data dari rute yang sama dengan halaman lacak (pemilik 26 Nov 2026)
+  ke("lacak"); lacakIni?.henti(); $("lacakIsi").replaceChildren();
+  lacakIni = pasangLacak($("lacakIsi"), {token, kembali: () => ke("laporan")}); $("lLacak").scrollTop = 0;
+}
+// tautan lacak (kartu Laporan saya, kartu terbaru, tiket terkirim) membuka layar dalam aplikasi; klik tengah atau dengan tombol ubah tetap membuka halaman sendiri
+document.addEventListener("click", e => {
+  const a = e.target.closest?.('a[href*="/lapor/lacak.html?t="]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+  const t = new URL(a.href, location.href).searchParams.get("t"); if (!t) return; e.preventDefault(); bukaLacak(t);
+});
 function ke(tab) {
   for (const s of document.querySelectorAll(".lp-layar")) s.hidden = s.dataset.tab !== tab;
   if (tab !== "privasi") kembaliKe = tab;
@@ -47,7 +58,8 @@ function ke(tab) {
   app.classList.toggle("di-lapor", tab === "chat");   // obrolan lapor: tombol Lapor kejadian di menu samping disembunyikan (pemilik 24 Nov 2026)
   app.classList.toggle("di-alun", tab === "alun");   // peta Alun-alun: menu samping ciut sendiri, melebar saat disorot (pemilik 26 Nov 2026)
   for (const b of document.querySelectorAll("#tab button")) b.toggleAttribute("aria-current", b.dataset.ke === tab) || b.removeAttribute("aria-current");
-  for (const b of document.querySelectorAll("#tab button")) { if (b.dataset.ke === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
+  for (const b of document.querySelectorAll("#tab button")) { if (b.dataset.ke === (tab === "lacak" ? "laporan" : tab)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
+  if (tab !== "lacak" && lacakIni) { lacakIni.henti(); lacakIni = null; $("lacakIsi").replaceChildren(); }   // token tidak tinggal di layar yang sudah ditinggalkan
   if (tab === "laporan") { $("titikBaru").hidden = true; tampilDaftarLaporan(); muatCari(); }
   if (tab === "alun") tampilAlun();
   if (tab === "tentang" && !$("heroTentang").querySelector(".lp-hero-tengah")) { // salin maskot dan kartu kontak beranda tanpa id ganda
@@ -62,7 +74,7 @@ $("bKembali").addEventListener("click", () => { ke("beranda"); tampilBeranda(); 
 $("bLaporBaru").addEventListener("click", () => bukaChat()); $("bDarurat")?.addEventListener("click", () => bukaChat(true));
 $("bCekStatus").addEventListener("click", () => { ke("chat"); kirim({teks: "status", tampil: "Cek status laporan"}); });
 document.querySelectorAll("[data-aksi]").forEach(b => b.addEventListener("click", () => ({lapor: () => bukaChat(), darurat: () => bukaChat(true), hilang: () => bukaChat("cari"), sekali: () => sekaliKetuk(), info: () => bukaInfo("info"), prediksi: () => bukaInfo("prediksi"),
-  penting: () => bukaInfo("penting"), edukasi: () => { ke("bantuan"); pilihGrup("Edukasi"); }})[b.dataset.aksi]()));
+  penting: () => bukaInfo("penting"), alun: () => ke("alun"), edukasi: () => { ke("bantuan"); pilihGrup("Edukasi"); }})[b.dataset.aksi]()));
 $("bSemuaBantu").addEventListener("click", () => ke("bantuan"));
 /* Sigap memandu fitur beranda (pemilik 21 Nov 2026): gelembung bergilir 8 detik, berhenti saat disentuh atau difokus,
    tombol Jeda sesuai WCAG 2.2.2; tanpa gilir otomatis bila pengguna meminta gerak dikurangi. Delegasi: salinan di Cara melapor ikut jalan. */
@@ -177,11 +189,11 @@ function kartuAntar(j) {
   Object.assign(q, {spellcheck: false, autocapitalize: "none", enterKeyHint: "search"}); q.setAttribute("autocorrect", "off");
   cari.append(ikon("i-cari"), q);
   // ikon per jenis tempat (pemilik 26 Nov 2026 "Bagusin": kantor bukan segitiga bahaya, sekolah dan rumah ibadah tidak sama)
-  const hasil = el("ul", "lp-cari-hasil"), hasilW = el("ul", "lp-cari-hasil"), IK = {Sekolah: "k-sekolah", "Rumah ibadah": "k-ibadah", "Kantor atau balai": "k-kantor", "Balai warga": "i-tetangga", "Titik kumpul": "k-kerumunan", Shelter: "k-tenda", Jalan: "k-jalan", Jembatan: "k-jalan"};
+  const hasil = el("ul", "lp-cari-hasil"), IK = {Sekolah: "k-sekolah", "Rumah ibadah": "k-ibadah", "Kantor atau balai": "k-kantor", "Balai warga": "i-tetangga", "Titik kumpul": "k-kerumunan", Shelter: "k-tenda", Jalan: "k-jalan", Jembatan: "k-jalan"};
   // titik kumpul dan shelter (tempat evakuasi) didahulukan; pil saring jenis ujung ke ujung dengan jumlah per jenis
   const UTAMA = new Set(["Titik kumpul", "Shelter"]), saring = el("div", "lp-antar-saring"); saring.setAttribute("role", "group"); saring.setAttribute("aria-label", "Saring jenis tempat"); let jenisPilih = "";
   const pakai = (teks, tampil) => kirim({teks: teks.slice(0, 200), tampil});
-  let semua = null, ulang = 0, tunda;
+  let semua = null, ulang = 0, tunda, batas = 8;   // daftar bertahap: 8 dulu, tambah 12 per klik (pemilik 26 Nov 2026: "see more gitu deh")
   const awalKata = (h, k) => h.toLowerCase().split(/[^\p{L}\p{N}]+/u).some(w => w.startsWith(k));   // "sd" cocok "SD Negeri", tidak cocok "TK Bustanul"
   const gambar = () => { if (!semua) return;
     const kata = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), cocokKata = semua.filter(x => kata.every(k => awalKata(`${x.nama} ${x.jenis}`, k)));
@@ -189,23 +201,26 @@ function kartuAntar(j) {
     if (jenisPilih && !hitung.has(jenisPilih)) jenisPilih = "";
     saring.replaceChildren(...[["", "Semua", cocokKata.length], ...[...hitung].sort((a, b) => UTAMA.has(b[0]) - UTAMA.has(a[0]) || b[1] - a[1]).map(([jn, n]) => [jn, jn, n])].map(([jn, t, n]) => {
       const c = el("button", "lp-antar-pil"); c.type = "button"; c.setAttribute("aria-pressed", String(jn === jenisPilih)); if (jn) c.append(ikon(IK[jn] || "i-lokasi")); c.append(el("span", null, t), el("small", null, n.toLocaleString("id-ID")));
-      c.addEventListener("click", () => { jenisPilih = jn; gambar(); }); return c; }));
+      c.addEventListener("click", () => { jenisPilih = jn; batas = 8; gambar(); }); return c; }));
     saring.hidden = hitung.size < 2;
     const cocok = cocokKata.filter(x => !jenisPilih || x.jenis === jenisPilih).sort((a, b) => UTAMA.has(b.jenis) - UTAMA.has(a.jenis) || a.jarakKm - b.jarakKm);
-    hasil.replaceChildren(...cocok.slice(0, 8).map(x => { const li = el("li"), b = el("button", "lp-hasil"); b.type = "button";
+    hasil.replaceChildren(...cocok.slice(0, batas).map(x => { const li = el("li"), b = el("button", "lp-hasil"); b.type = "button";
       const u = el("span", "lp-hasil-ikon"); u.append(ikon(IK[x.jenis] || "i-pengungsian"));
       const t = el("span", "lp-hasil-teks"), atas = el("span", "lp-hasil-atas"), km = `${x.jarakKm.toLocaleString("id-ID")} km`;
       atas.append(el("b", null, x.nama)); t.append(atas, el("small", UTAMA.has(x.jenis) ? "lp-antar-evakuasi" : null, `${UTAMA.has(x.jenis) ? "Tempat evakuasi, " : ""}${x.jenis}, ${km}`)); b.append(u, t, ikon("i-panah")); b.title = x.nama;
-      b.addEventListener("click", () => pakai(`${x.nama} (${x.jenis.toLowerCase()}), ${km} dari ${dari || "lokasi terakhir terlihat"}`, x.nama)); li.append(b); return li; })); };
+      b.addEventListener("click", () => pakai(`${x.nama} (${x.jenis.toLowerCase()}), ${km} dari ${dari || "lokasi terakhir terlihat"}`, x.nama)); li.append(b); return li; }));
+    const sisa = cocok.length - Math.min(batas, cocok.length); lagi.hidden = !sisa;
+    lagi.replaceChildren(ikon("i-plus"), `Tampilkan ${Math.min(12, sisa).toLocaleString("id-ID")} lagi dari ${sisa.toLocaleString("id-ID")}`); };
+  const lagi = el("button", "lp-kedua lp-antar-lagi"); lagi.type = "button"; lagi.hidden = true;
+  lagi.addEventListener("click", () => { batas += 12; gambar(); });
   const muat = async () => {
     try { const rs = await Promise.all(["pengungsian", "jalan"].map(jn => fetch(`/api/lapor/sekitar?wa=${encodeURIComponent(wa || "")}&jenis=${jn}&semua=1`, {signal: AbortSignal.timeout(15000)}).then(r => r.ok ? r.json() : {})));
       semua = rs.flatMap(r => r.tempat || []).sort((a, b) => a.jarakKm - b.jarakKm);
       if (rs.some(r => r.sebagian) && ulang++ < 2) setTimeout(muat, 4000);   // rumah ibadah dan jalan menyusul dari Overpass
       gambar(); } catch { semua ||= []; }
   };
-  q.addEventListener("input", () => { gambar(); clearTimeout(tunda);
-    if (q.value.trim().length < 3) { hasilW.replaceChildren(); return; }
-    tunda = setTimeout(() => cariTempat(q.value.trim(), "", hasilW, d => pakai(`${d.judul}, ${d.sub}`, d.judul), false).catch(() => hasilW.replaceChildren()), 300); });
+  // cari hanya di tempat sekitar lokasi terakhir terlihat, tanpa pencarian wilayah se-Indonesia (pemilik 26 Nov 2026: "kan ini di Jakarta harusnya ga bisa lah")
+  q.addEventListener("input", () => { clearTimeout(tunda); tunda = setTimeout(() => { batas = 8; gambar(); }, 150); });
   // alamat yang tidak ketemu: diketik sendiri (min. 5 huruf, sama dengan mesin)
   const sendiri = el("button", "lp-kedua lp-antar-sendiri"), lA = el("label", "lp-isi"), alamat = el("input"), simpanA = el("button", "lp-utama");
   sendiri.type = simpanA.type = "button"; sendiri.append(ikon("i-tambah-teks"), "Ketik alamat sendiri"); simpanA.append(ikon("i-centang"), "Simpan alamat");
@@ -214,7 +229,7 @@ function kartuAntar(j) {
   sendiri.addEventListener("click", () => { sendiri.setAttribute("aria-expanded", "true"); sendiri.hidden = true; lA.hidden = simpanA.hidden = false; if (!alamat.value) alamat.value = q.value.trim(); alamat.focus(); });
   simpanA.addEventListener("click", () => { const v = alamat.value.trim(); if (v.length < 5) { statusEl.textContent = "Tulis nama posko atau alamatnya, paling tidak nama jalan."; alamat.focus(); return; } pakai(v, v); });
   alamat.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) simpanA.click(); });   // Enter = simpan, tidak memotong ketikan IME
-  const blok = el("div", "lp-lok lp-lok-antar"); saring.hidden = true; blok.append(kp, cari, saring, hasil, hasilW, sendiri, lA, simpanA);
+  const blok = el("div", "lp-lok lp-lok-antar"); saring.hidden = true; blok.append(kp, cari, saring, hasil, lagi, sendiri, lA, simpanA);
   isi.append(blok); isi.closest(".lp-langkah").classList.add("lp-langkah-lok");
   muat(); q.focus();
 }
@@ -238,21 +253,28 @@ function tombolOpsi(label, ket, aksi, kelas = "") {
 const RE_LEWATI = /^(lewati|lewat)\b/i;
 /* isian bebas satu jawaban (pemilik 26 Nov 2026 "bagusin"): kotak bertoken, bukan textarea bawaan peramban; angka = satu baris papan angka;
    Lewati/Tidak tahu tombol kedua sejajar Kirim; hitungan huruf hanya muncul dekat batas */
+/* nomor tanpa awalan 62 yang masuk akal; sama dengan nomorSeluler di src/lapor_spek.js (pemilik 26 Nov 2026: "kalo dinilai aneh minta ulang") */
+const nomorSah = v => /^8[1-9]\d{6,9}$/.test(v) && !/(\d)\1{6}/.test(v) && !/0123456|1234567|2345678|3456789|9876543|8765432|7654321|6543210/.test(v);
+const NOMOR_ANEH = "Nomor WhatsApp itu tampaknya keliru. Periksa lagi, dimulai dengan 8, 9 sampai 12 angka.";
 const isiTeksBebas = (isi, j) => { const angka = j.minta === "angka", tel = j.minta === "telepon", maks = angka ? 3 : tel ? 20 : 300, dua = j.pilihan?.[0];
   const t = el(angka || tel ? "input" : "textarea", "lp-isian"); t.maxLength = maks; t.autocomplete = "off"; t.setAttribute("aria-label", "Jawaban");
   if (angka) { t.type = "text"; t.inputMode = "numeric"; t.pattern = "[0-9]*"; t.placeholder = "0"; }
-  else if (tel) { t.type = "tel"; t.inputMode = "tel"; t.placeholder = "0812 3456 7890"; }
+  else if (tel) { t.type = "tel"; t.inputMode = "numeric"; t.autocomplete = "tel-national"; t.maxLength = 13; t.placeholder = "812 3456 7890"; t.setAttribute("aria-label", "Nomor WhatsApp tanpa awalan +62"); }   // awalan +62 tetap seperti kartu Data pelapor (pemilik 26 Nov 2026)
   else { t.rows = 1; t.autocapitalize = "sentences"; t.placeholder = "Ketik di sini"; }
   const h = el("small", "lp-hitung"), k = el("button", "lp-utama", "Kirim"), bawah = el("div", `lp-isian-aksi${dua ? "" : " tunggal"}`); k.type = "button"; h.hidden = true;
   // kosong tidak pernah dikirim sebagai 0; validasi akhir (rentang, pola nomor) tetap di mesin Worker
-  const sah = () => angka ? /^\d{1,3}$/.test(t.value.trim()) : tel ? t.value.replace(/\D/g, "").length >= 9 : t.value.trim().length >= 1;
-  t.addEventListener("input", () => { if (angka) t.value = t.value.replace(/\D/g, ""); if (tel) t.value = t.value.replace(/[^\d+ -]/g, ""); const n = t.value.length; h.hidden = angka || tel || n < maks - 60; h.textContent = `${n}/${maks}`; t.removeAttribute("aria-invalid"); });
+  const sah = () => angka ? /^\d{1,3}$/.test(t.value.trim()) : tel ? nomorSah(t.value) : t.value.trim().length >= 1;
+  t.addEventListener("input", () => { if (angka) t.value = t.value.replace(/\D/g, ""); if (tel) { let v = t.value.replace(/\D/g, ""); if (v.startsWith("62")) v = v.slice(2); if (v.startsWith("0")) v = v.slice(1); t.value = v.slice(0, 13); } const n = t.value.length; h.hidden = angka || tel || n < maks - 60; h.textContent = `${n}/${maks}`; t.removeAttribute("aria-invalid"); });
   t.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && sah()) { e.preventDefault(); k.click(); } });
-  k.addEventListener("click", () => { if (!sah()) { t.setAttribute("aria-invalid", "true"); t.focus(); return; } const v = t.value.trim(); kirim({teks: v, tampil: angka && j.satuan ? `${v} ${j.satuan}` : v}); });   // Kirim tetap tombol utama; kosong = kursor kembali ke kotak
+  k.addEventListener("click", () => { if (!sah()) { t.setAttribute("aria-invalid", "true"); if (tel) statusEl.textContent = NOMOR_ANEH; t.focus(); return; } const v = t.value.trim(); kirim({teks: v, tampil: angka && j.satuan ? `${v} ${j.satuan}` : tel ? `+62 ${v}` : v}); });   // Kirim tetap tombol utama; kosong = kursor kembali ke kotak
   if (dua) { const l = el("button", "lp-kedua", dua); l.type = "button"; l.addEventListener("click", () => kirim({teks: "1", tampil: dua})); bawah.append(l); }
   bawah.append(k);
   // satuan di kanan kotak angka (pemilik 26 Nov 2026: "di sebelah box nya ada kata tahun"); satuan dari mesin, bukan ditebak
-  if (angka && j.satuan) { const b = el("div", "lp-isian-satuan"); b.append(t, el("span", null, j.satuan)); isi.append(b, h, bawah); } else isi.append(t, h, bawah); };
+  // angka dan telepon satu baris: kotak (dan satuannya) lalu tombol, tanpa ruang kosong di kanan (pemilik 26 Nov 2026: "kenapa dia hanya sendiri disitu")
+  // telepon: kotak nomor selebar kartu sendiri, Tidak tahu dan Kirim di bawahnya sama lebar (pemilik 26 Nov 2026: "nomor sebaris sendiri tapi lebar")
+  if (tel) { const kotak = el("div", "lp-nomor-isi lp-isian-tel"); t.className = ""; kotak.append(el("span", "lp-awalan", "+62"), t); bawah.classList.add("rata"); isi.append(kotak, h, bawah); }
+  else if (angka) { const baris = el("div", "lp-isian-baris angka"), kotak = el("div", "lp-isian-satuan"); kotak.append(t); if (j.satuan) kotak.append(el("span", null, j.satuan));
+    baris.append(kotak, ...bawah.children); isi.append(baris, h); } else isi.append(t, h, bawah); };
 /* pilihan tinggi air: orang dewasa 170 cm dengan air setinggi pilihannya (pemilik 19 Nov 2026: "bagusin") */
 /* pilihan bertingkat tanpa ikon: batang naik, yang terisi sebanyak urutan pilihannya (besar kecilnya terlihat sekilas) */
 const gambarTingkat = (i, n) => { const k = Math.max(2, Math.min(n, 5)); return `<svg viewBox="0 0 ${k * 8} 24" aria-hidden="true" class="lp-tingkat-svg">${Array.from({length: k}, (_, x) => `<rect x="${x * 8 + 1}" y="${22 - (x + 1) * (20 / k)}" width="6" height="${(x + 1) * (20 / k)}" rx="1.5" class="${x <= i * (k - 1) / Math.max(1, n - 1) ? "isi" : ""}"/>`).join("")}</svg>`; };
@@ -276,9 +298,9 @@ function kartuPilihan(j) {
     let bawah = el("small", null, sub);
     if (lk) { bawah = el("span", "lp-langkah-label"); const t = el("b", null, `${lk[2]}/${lk[3]}`), r = el("span", "lp-langkah-rantai"); r.setAttribute("aria-hidden", "true");
       t.setAttribute("aria-label", `langkah ${lk[2]} dari ${lk[3]}`);
-      for (let x = 1; x <= Number(lk[3]); x++) r.append(el("i", x <= Number(lk[2]) ? "isi" : ""));
+      for (let x = 1; x <= Number(lk[3]); x++) r.append(el("i", x < Number(lk[2]) ? "isi" : x === Number(lk[2]) ? "kini" : ""));
       // sebaris dengan judul, "Cerita kejadian" jadi "Kronologis", "4 dari 8" jadi "4/8" (pemilik 25 Nov 2026)
-      bawah.append(el("span", "lp-langkah-nama", lk[1].replace(/^cerita kejadian$/i, "Kronologis")), t, r); jd.classList.add("sebaris"); }
+      bawah.append(el("span", "lp-langkah-nama", lk[1].replace(/^cerita kejadian$/i, "Kronologis")), r, t); jd.classList.add("sebaris"); }   // nama, bilah, hitungan (pemilik 26 Nov 2026: "bagusin lagi")
     jd.append(el("b", null, judulT), bawah); kp?.querySelector("svg")?.after(jd); } // judul = judul pertanyaan, di baris mana pun
   if (j.minta === "jenis" && j.kunci) { // kartu bergambar
     const g = el("div", "lp-jenis");
@@ -347,10 +369,12 @@ function kartuSetuju(j) {
   for (const [ik, t] of [["i-pesan", "Percakapan, nomor WhatsApp, lokasi, dan foto Anda dicatat untuk penanganan bencana."],
     ["i-orang", "Hanya petugas BNPB dan BPBD yang menangani yang bisa membacanya."], ["i-status", "Data Anda tidak ditampilkan ke publik."]]) { const li = el("li"); li.append(ikon(ik), t); ul.append(li); }
   atas.append(m, ul);
-  const d = el("div", "lp-opsi dua");
-  j.pilihan.forEach((o, i) => d.append(tombolOpsi(o, null, () => kirim({teks: String(i + 1), tampil: o}), i === 0 ? "utama" : "")));
-  const priv = el("button", "lp-catatan-kecil lp-tautan-polos", "Baca kebijakan privasi lengkap"); priv.type = "button"; priv.addEventListener("click", bukaPrivasi);
-  isi.append(atas, d, priv);
+  const d = el("div", "lp-opsi dua lp-setuju-aksi");
+  j.pilihan.forEach((o, i) => { const b = tombolOpsi(o, null, () => kirim({teks: String(i + 1), tampil: o}), i === 0 ? "utama" : ""); b.prepend(ikon(i === 0 ? "i-centang" : "i-tutup")); d.append(b); });
+  // kebijakan privasi: ikon seru berlingkar di kanan atas kartu, tanpa kalimat tautan (pemilik 26 Nov 2026)
+  const priv = el("button", "lp-setuju-info"); priv.type = "button"; priv.append(ikon("i-info")); priv.title = "Kebijakan privasi"; priv.setAttribute("aria-label", "Baca kebijakan privasi lengkap"); priv.addEventListener("click", bukaPrivasi);
+  isi.closest(".lp-langkah").classList.add("lp-langkah-setuju"); isi.closest(".lp-langkah").querySelector(".lp-langkah-kepala").append(priv);
+  isi.append(atas, d);
 }
 
 /* lanjutAwal: dipanggil dari tanyaNomor sebelum nomor dikenal (K65). Kolom WhatsApp bisa diisi; isian disimpan di idAwal dan
@@ -382,7 +406,7 @@ function kartuIdentitas(lanjutAwal = null) {
     if (peran === "bpbd" && (kab.value.trim().length < 3 || jab.value.trim().length < 2)) { statusEl.textContent = "Petugas BPBD, isi kabupaten/kota dan jabatan Anda."; return; }
     const form = {nama: nama.value.trim(), peran, kab: kab.value.trim(), jabatan: jab.value.trim()}, tampil = `${form.nama}, ${peran === "bpbd" ? `Petugas BPBD ${form.kab}` : "warga"}`;
     if (!lanjutAwal) return kirim({form, tampil});
-    if (!/^8\d{8,12}$/.test(ino.value)) { ino.focus(); statusEl.textContent = "Nomor WhatsApp dimulai dengan 8, misalnya 812 3456 7890."; return; }
+    if (!nomorSah(ino.value)) { ino.focus(); ino.setAttribute("aria-invalid", "true"); statusEl.textContent = NOMOR_ANEH; return; }
     idAwal = form; wadah.replaceChildren(); tambah("saya", `${tampil}\n+62 ${ino.value}`, {simpanKe: false});
     mulai(`62${ino.value}`, {diChat: true}).then(lanjutAwal);
   });
@@ -440,9 +464,11 @@ function bacaPosisi(ok, gagal) {
     navigator.geolocation.getCurrentPosition(ok, e2 => gagal(pesan(e2)), {enableHighAccuracy: false, maximumAge: 300000, timeout: 15000});
   }, {enableHighAccuracy: true, maximumAge: 0, timeout: 12000});
 }
-function kartuLokasi() {
+/* lapor orang hilang: panel isian berkelompok "Terakhir terlihat", kartu lokasi bertanya tempat terakhir terlihat (pemilik 26 Nov 2026) */
+const modeCari = j => (j.isian || []).some(x => x.kelompok === "Terakhir terlihat");
+function kartuLokasi(cari = false) {
   const isi = kartu("lokasi"); isi.closest(".lp-langkah").classList.add("lp-langkah-lok");
-  isiLokasi(isi, {judul: "Di mana kejadiannya?", ket: "Paling tepat bila Anda sedang di lokasi kejadian.",
+  isiLokasi(isi, {judul: cari ? "Di mana terakhir terlihat?" : "Di mana kejadiannya?", ket: cari ? "Pakai lokasi HP bila Anda di tempat itu, atau cari nama desanya." : "Paling tepat bila Anda sedang di lokasi kejadian.",
     pakaiPosisi: p => kirim({lokasi: {lat: p.coords.latitude, lon: p.coords.longitude, akurasi: p.coords.accuracy, sumber: "gps"}, tampil: `Lokasi saat ini, akurasi ${Math.round(p.coords.accuracy).toLocaleString("id-ID")} m`}),
     pilihCari: d => kirim({lokasi: {kode: d.kode}, tampil: `${d.judul}, ${d.sub.split(",")[0]}`}), kabupatenCukup: false,
     terakhir: POSTER ? {judul: "Desa dari poster yang Anda pindai", ket: "Pakai bila kejadiannya di desa ini", aksi: () => kirim({lokasi: {kode: POSTER, poster: true}, tampil: "Lokasi dari poster desa"})} : null});
@@ -536,6 +562,41 @@ function kartuAngka(j) {
   const n = f.isian.length; daftar.style.setProperty("--kol", n === 4 ? 2 : Math.min(n, 3)); // kolom sesuai jumlah isian: tanpa sel kosong
   isi.closest(".lp-langkah").classList.add("lp-langkah-angka", n === 1 ? "satu" : "banyak"); // satu isian: kartu ringkas, tombol sebaris
   isi.append(daftar, el("p", "lp-catatan-kecil", "Biarkan ? bila belum tahu."), aksi);
+}
+
+/* kartu isian gabungan (lapor orang hilang): teks, pilihan, angka dalam satu kartu; kosong dikirim kosong, mesin membacanya "tidak tahu" (pemilik 26 Nov 2026: "digabung") */
+function kartuIsian(j) {
+  const f = j.form, judul = (j.inti || j.balasan)?.match(/\*([^*]+)\*/)?.[1]?.replace(/[.?]$/, "") || "Isi data";
+  const isi = kartu("i-orang", judul); isi.closest(".lp-langkah").classList.add("lp-langkah-gabung");
+  const kisi = el("div", "lp-gabung"), nilai = {}, pertama = [];
+  for (const x of f.isian) {
+    const lb = el(x.tipe === "pilihan" ? "div" : "label", "lp-isi"), atas = el("span", "lp-gabung-label");
+    atas.append(x.label, ...(x.wajib ? [] : [el("small", null, "boleh kosong")])); lb.append(atas);
+    nilai[x.nama] = x.nilai == null ? "" : String(x.nilai);
+    if (x.tipe === "pilihan") {
+      const seg = el("div", "lp-segmen lp-gabung-opsi"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", x.label);
+      for (const o of x.opsi) { const b = el("button"), ik = ikonOpsi(o); if (ik) b.append(ikon(ik)); b.append(o); b.type = "button";   // pilihan berikon (pemilik 26 Nov 2026: "Kasih icon") b.setAttribute("aria-pressed", String(nilai[x.nama] === o));
+        b.addEventListener("click", () => { nilai[x.nama] = o; seg.querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", String(y === b))); }); seg.append(b); }
+      lb.append(seg); pertama.push(seg.firstChild);
+    } else {
+      const inp = el("input"); inp.type = "text"; inp.value = nilai[x.nama]; inp.maxLength = x.maks && x.tipe === "teks" ? x.maks : 3;
+      if (x.tipe === "angka") { inp.inputMode = "numeric"; inp.placeholder = x.ket ? "?" : ""; inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 3); nilai[x.nama] = inp.value; }); }
+      else { inp.autocomplete = "off"; inp.addEventListener("input", () => { nilai[x.nama] = inp.value; }); }
+      if (x.satuan) { const w = el("span", "lp-gabung-satuan"); w.append(inp, el("span", null, x.satuan)); lb.append(w); } else lb.append(inp);
+      if (x.ket && x.tipe === "teks") lb.append(el("small", "lp-gabung-ket", x.ket));
+      pertama.push(inp);
+    }
+    kisi.append(lb);
+  }
+  const s = el("button", "lp-utama", f.kirim || "Lanjut"); s.type = "button"; s.append(ikon("i-panah"));
+  s.addEventListener("click", () => {
+    const kurang = f.isian.find(x => x.wajib && !String(nilai[x.nama]).trim());
+    if (kurang) { statusEl.textContent = `${kurang.label} wajib diisi.`; pertama[f.isian.indexOf(kurang)]?.focus(); return; }
+    const ringkas = f.isian.map(x => String(nilai[x.nama]).trim() ? `${x.label} ${nilai[x.nama]}${x.satuan ? ` ${x.satuan}` : ""}` : `${x.label} tidak tahu`).join(", ");
+    kirim({form: {...nilai}, tampil: ringkas});
+  });
+  isi.append(kisi, s);
+  (pertama.find(e => e.tagName === "INPUT" && !e.value) || pertama[0])?.focus();
 }
 
 function kartuWaktu(j) {
@@ -698,18 +759,25 @@ function kartuFoto(j) {
 
 /* foto orang dicari (pemilik 26 Nov 2026): satu foto wajah, boleh dari galeri atau foto lama; tanpa syarat kamera, waktu, atau lokasi, dan tanpa GPS dikirim */
 function kartuFotoCari(j) {
-  // sampai 10 foto (pemilik 26 Nov 2026), kisi pratinjau seperti kartuFoto; Lewati sebelum ada foto, Lanjut sesudahnya. Batas juga di mesin dan rute unggah
+  // sampai 10 foto (pemilik 26 Nov 2026); susunan meniru kartu foto laporan kejadian: hitungan berketerangan, kisi, satu baris aksi (pemilik 26 Nov 2026: "tiru yang laporan kejadian")
   if (j.pilihan?.[0] === "Lewati") { cache.fotoCari = []; simpanCache(); }   // mesin belum menerima foto: pratinjau lama dari laporan lain dibuang
   const MAKS = 10, ada = cache.fotoCari || [], isi = kartu("foto", "Foto orang yang dicari"), kisi = el("div", "lp-foto-kisi");
-  const masukan = el("input"); masukan.type = "file"; masukan.accept = "image/jpeg,image/*"; masukan.hidden = true;
-  for (const src of ada) { const fig = el("figure", "lp-foto tanpa-titik"), g = el("div", "lp-foto-gambar"), im = el("img"); im.src = src; im.alt = "Foto orang yang dicari"; g.append(im); fig.append(g); kisi.append(fig); }
+  isi.closest(".lp-langkah").classList.add("lp-langkah-foto");
+  const masukan = el("input"); masukan.type = "file"; masukan.accept = "image/jpeg,image/*"; masukan.hidden = true;   // galeri boleh: foto lama orang yang dicari
+  const kamera = el("input"); kamera.type = "file"; kamera.accept = "image/jpeg,image/*"; kamera.capture = "user"; kamera.hidden = true;
+  ada.forEach((src, i) => { const fig = el("figure", "lp-foto tanpa-titik"), g = el("div", "lp-foto-gambar"), im = el("img"); im.src = src; im.alt = `Foto ${i + 1} orang yang dicari`;
+    g.append(im); const ket = el("div", "lp-foto-ket"); ket.append(el("span", "lp-pil selesai", `Foto ${i + 1}`), el("small", null, "Hanya dilihat petugas")); fig.append(g, ket); kisi.append(fig); });
   if (ada.length < MAKS) { const z = el("button", `lp-foto-ajak${ada.length ? " kecil" : ""}`); z.type = "button";
-    z.append(ikon(ada.length ? "i-plus" : "i-kamera"), el("b", null, ada.length ? "Tambah foto" : "Pilih foto"), el("small", null, ada.length ? `Sisa ${MAKS - ada.length} foto` : "Dari galeri atau kamera. Pilih yang wajahnya terlihat jelas."));
+    z.append(ikon(ada.length ? "i-plus" : "i-kamera"), el("b", null, ada.length ? "Tambah foto" : "Foto wajah yang jelas"), el("small", null, ada.length ? `Sisa ${MAKS - ada.length} foto` : "Foto lama dari galeri boleh. Pilih yang wajahnya terlihat jelas."));
     z.addEventListener("click", () => masukan.click()); kisi.append(z); }
-  masukan.addEventListener("change", () => { if (masukan.files[0]) unggahFoto(masukan.files[0], {cari: true}); });
-  const hitung = el("p", "lp-foto-hitung"); hitung.append(ikon("i-kamera"), `${ada.length} dari ${MAKS} foto`);
-  const lanjut = el("div", "lp-opsi"); (j.pilihan || []).forEach((o, i) => { const b = tombolOpsi(o, j.ket?.[i], () => kirim({teks: String(i + 1), tampil: o}), ada.length ? "utama" : ""); lanjut.append(b); });
-  isi.append(hitung, kisi, lanjut, masukan);
+  for (const m of [masukan, kamera]) m.addEventListener("change", () => { if (m.files[0]) unggahFoto(m.files[0], {cari: true}); });
+  const hitung = el("p", "lp-foto-hitung"); hitung.append(ikon("i-kamera"), `${ada.length} dari ${MAKS} foto`, el("small", null, "Foto memudahkan petugas dan relawan mengenali orang yang Anda cari."));
+  const galeri = el("button", "lp-utama"); galeri.type = "button"; galeri.append(ikon("i-plus"), "Pilih dari galeri"); galeri.addEventListener("click", () => masukan.click());
+  const potret = el("button", "lp-kedua"); potret.type = "button"; potret.append(ikon("i-kamera"), "Ambil foto"); potret.addEventListener("click", () => kamera.click());
+  if (ada.length >= MAKS) galeri.disabled = potret.disabled = true;
+  const aksi = el("div", "lp-aksi-dua lp-foto-aksi"); aksi.append(galeri, potret);
+  (j.pilihan || []).forEach((o, i) => { const b = tombolOpsi(o, j.ket?.[i], () => kirim({teks: String(i + 1), tampil: o}), "lp-foto-lanjut"); b.prepend(ikon("i-panah")); aksi.append(b); });
+  isi.append(hitung, kisi, aksi, masukan, kamera);
 }
 
 /* layar terima kasih sesudah laporan terkirim (pemilik 19 Nov 2026: "harusnya ada animasi terima kasih, kaya waktu pertama kali buka"):
@@ -815,11 +883,12 @@ function terapkan(j, {dariCache = false} = {}) {
   if (j.nomor && j.unduhan) kartuTiket(j);
   else if (j.minta === "setuju") kartuSetuju(j);
   else if (j.minta === "identitas") kartuIdentitas();
-  else if (j.minta === "lokasi") kartuLokasi();
+  else if (j.minta === "lokasi") kartuLokasi(modeCari(j));
   else if (j.minta === "foto") kartuFoto(j);
   else if (j.minta === "foto_cari") kartuFotoCari(j);
   else if (j.minta?.startsWith("tempat")) kartuTempat(j);
   else if (j.minta === "antar") kartuAntar(j);
+  else if (j.form?.jenis === "isian") kartuIsian(j);
   else if (j.form?.isian?.[0]?.tipe === "tanggal") kartuWaktu(j);
   else if (j.form?.isian?.[0]?.nama === "rt") kartuRtRw(j);
   else if (j.form) kartuAngka(j);
@@ -908,6 +977,7 @@ function sigapKonteks(j) {
   const f = j.form?.isian?.[0];
   if (j.minta === "jenis") return ["sapa", "Pilih yang paling mirip", "Bila ragu, pilih yang paling mendekati. Petugas bisa membetulkannya nanti."];
   if (j.minta === "sub") return ["sapa", "Seperti apa kejadiannya?", "Baca penjelasan di bawah tiap pilihan. Tidak yakin? Pilih Tidak tahu."];
+  if (j.minta === "lokasi" && modeCari(j)) return ["sapa", "Di mana terakhir terlihat?", "Pilih tempat terakhir ia terlihat. Bila tidak tahu persis, cari nama desanya."];
   if (j.minta === "lokasi") return ["semangat", "Di mana kejadiannya?", "Bila Anda di tempat kejadian, pakai lokasi HP. Bila tidak, cari nama desanya."];
   if (j.minta === "foto_cari") return ["sapa", "Foto memudahkan pencarian", "Pilih foto yang wajahnya jelas. Foto lama dari galeri boleh."];
   if (j.minta === "foto") return ["semangat", "Foto dari kamera", "Potret langsung supaya waktu dan lokasinya terekam. Jaga jarak aman saat memotret."];
@@ -967,6 +1037,11 @@ function tampilIsian(isian, lengkap) {
   // kepala chat: bilah kemajuan kecil + persen, bukan kalimat polos (pemilik 19 Nov 2026: "bagusin")
   // kemajuan cukup satu tempat: kartu Isian laporan di kiri (pemilik 19 Nov 2026: "ini kan sama ya, digabung di yang kiri aja, dilengkapi")
   $("langkahTeks").textContent = "Asisten AI, dipandu sampai lengkap"; $("barIsian").style.width = `${lengkap}%`;
+  // label jalur laporan di kepala chat dan panel (pemilik 26 Nov 2026), dari nama isian yang dikirim server; kosong bila belum memilih jalur
+  const jalur = !isian.length ? null : isian.some(x => x.nama.startsWith("cari_")) ? ["Laporan Orang Hilang", "hilang"] : isian.some(x => x.nama === "darurat_korban") ? ["Laporan Darurat", "darurat"] : ["Laporan Kejadian", "kejadian"];
+  for (const id of ["jalurChat"])   /* label jalur di panel Isian dihapus (pemilik 26 Nov 2026) */
+   { const e = $(id); e.hidden = !jalur; e.textContent = jalur?.[0] || ""; e.className = `lp-jalur ${jalur?.[1] || ""}`; }
+  log.querySelector(".lp-jalur-tanda")?.remove();   // penanda jalur di awal obrolan dihapus (pemilik 26 Nov 2026 "hilangkan")
   if (!isian.length) { $("ringkasIsian").textContent = "Terisi otomatis dari percakapan"; $("isian").replaceChildren(el("p", "lp-redup lp-kecil", "Isian muncul begitu Anda mulai melapor.")); return; }
   const jawab = x => !["kosong", "belum"].includes(x.status);
   const belum = isian.filter(x => !jawab(x));
@@ -982,12 +1057,12 @@ function tampilIsian(isian, lengkap) {
   for (const [kel, daftar] of per) {
     const n = daftar.filter(jawab).length, penuh = n === daftar.length;
     const d = el("details", `lp-kelompok${penuh ? " penuh" : ""}`), sm = el("summary");
-    d.open = !penuh && daftar.some(x => x.status !== "kosong");
+    d.open = true;   // semua kelompok terbuka di semua keadaan dan semua jenis laporan (pemilik 26 Nov 2026: "Iya ini agar terbuka semua")
     // kartu per kelompok: ikon, nama, bilah kemajuan, jumlah; nilai ringkas tanpa koordinat (pemilik 19 Nov 2026: "bagusin")
     const nm = el("span", "lp-kel-nama"), bar = el("span", "lp-kel-bar"), bi = el("i"); bi.style.width = `${Math.round(n / daftar.length * 100)}%`; bar.append(bi); nm.append(el("b", null, kel), bar);
     sm.append(ikon(KELOMPOK_IKON[kel] || "i-kejadian"), nm, el("span", `lp-pil ${penuh ? "selesai" : n ? "ditelaah" : ""}`, `${n}/${daftar.length}`));
     const dl = el("dl");
-    for (const x of daftar) { const b = el("div", x.status); b.append(el("span", "lp-titik"), el("dt", null, x.label), el("dd", null, String(x.tampil ?? "").replace(/\s*\(-?\d+\.\d+,\s*-?\d+\.\d+\)$/, ""))); dl.append(b); }
+    for (const x of daftar) { const b = el("div", x.status); b.append(el("span", "lp-titik"), el("dt", null, x.label), el("dd", null, String(x.tampil ?? "").replace(/\s*\(-?\d+\.\d+,\s*-?\d+\.\d+\)$/, "") || (x.status === "nihil" ? "Tidak ada" : x.status === "tidaktahu" ? "Tidak tahu" : ""))); dl.append(b); }
     d.append(sm, dl); frag.append(d);
   }
   if (isian.every(jawab)) { const b = el("div", "lp-isian-selesai"), ic = el("span"); ic.append(ikon("i-centang")); const tx = el("span"); tx.append(el("b", null, "Laporan lengkap"), el("small", null, "Periksa ringkasan lalu kirim.")); b.append(ic, tx); frag.prepend(b); }
@@ -1176,9 +1251,9 @@ function tampilDaftarLaporan() {
   const w = $("daftarLaporan"), daftar = cache.laporan || [];
   const aktif = cache.keadaan && !["terkirim", "batal", "cari_terkirim"].includes(cache.keadaan.status) && cache.transkrip.length;
   const selesai = daftar.filter(l => l.status === "selesai").length;
-  const ring = $("ringkasLaporan"); ring.replaceChildren(el("b", null, "Ringkasan"));
+  const ring = $("ringkasLaporan"); ring.replaceChildren();
   for (const [t, n, ik] of [["Laporan terkirim", daftar.length, "i-kirim"], ["Sedang ditangani", daftar.length - selesai, "i-status"], ["Selesai", selesai, "i-centang"]]) {
-    const u = el("div", "lp-pita-ubin"), ic = el("span"); ic.append(ikon(ik)); const tx = el("span"); tx.append(el("b", null, String(n)), el("small", null, t)); u.append(ic, tx); ring.append(u); }
+    const u = el("div", n ? "lp-stat" : "lp-stat nol"); u.append(el("b", null, String(n)), ikon(ik), el("small", null, t)); ring.append(u); }   // angka besar, tanpa kotak; nol netral (26 Nov 2026)
   const isi = [];
   if (aktif) { const b = el("button", "lp-lap-kartu draf"); b.type = "button"; const g = el("div", "lp-lap-gambar"); const ic = el("span", "lp-lap-ikon"); ic.append(ikon("i-pesan")); const mk = el("span", "lp-lap-maskot"); mk.innerHTML = maskot("semangat"); g.append(ic, el("span", "lp-pil ditelaah", "Belum dikirim"), mk);
     const tx = el("div", "lp-lap-isi"), bar = el("span", "lp-lap-bar"), bi = el("i"); bi.style.width = `${cache.keadaan.lengkap || 0}%`; bar.append(bi);
@@ -1188,18 +1263,19 @@ function tampilDaftarLaporan() {
   for (const l of daftar) {
     const id = ID_JENIS[l.jenis], a = Object.assign(el("a", "lp-lap-kartu"), {href: l.lacak}), g = el("div", "lp-lap-gambar");
     // foto asli yang diunggah pelapor; foto contoh jenis hanya bila laporan tanpa foto (pemilik 19 Nov 2026: "pakai foto real yang diupload")
-    if (l.foto) { g.style.setProperty("background-image", `url("${l.foto}")`, "important"); g.classList.add("asli"); } else if (GAMBAR[id]) g.style.backgroundImage = `url(/img/bencana-${GAMBAR[id]}.jpg)`;
+    if (l.foto) { g.style.setProperty("background-image", `url("${l.foto}")`, "important"); g.classList.add("asli"); } else g.classList.add("tanpa");   // tanpa foto: latar warna jenis lembut (26 Nov 2026)
     if (!l.foto && l.fotoCek2 !== true && l.lacak) { const t = new URL(l.lacak, location.href).searchParams.get("t"); // laporan lama: ambil foto pertama dari halaman lacak sekali
-      fetch(`/api/lapor/lacak?t=${encodeURIComponent(t || "")}`).then(r => r.json()).then(x => { l.fotoCek2 = true; const f = x.fotoPertama; if (f) { l.foto = f; g.style.setProperty("background-image", `url("${f}")`, "important"); g.classList.add("asli"); } simpanCache(); }).catch(() => {}); }
-    const ic = el("span", "lp-lap-ikon"); ic.style.setProperty("--jn", warnaJenis(id)); ic.append(ikon(IKON_JENIS[id] || "i-kejadian")); g.append(ic, STATUS_PIL(l));
+      fetch(`/api/lapor/lacak?t=${encodeURIComponent(t || "")}`).then(r => r.json()).then(x => { l.fotoCek2 = true; const f = x.fotoPertama; if (f) { l.foto = f; g.style.setProperty("background-image", `url("${f}")`, "important"); g.classList.add("asli"); g.classList.remove("tanpa"); } simpanCache(); }).catch(() => {}); }
+    const ic = el("span", "lp-lap-ikon"); ic.style.setProperty("--jn", warnaJenis(id)); ic.append(ikon(IKON_JENIS[id] || "i-kejadian")); g.append(ic);
     const tx = el("div", "lp-lap-isi"), n = Math.max(0, URUT_STATUS.indexOf(l.status)), lk = el("span", "lp-terbaru-langkah");
-    lk.append(...[["Diterima", "i-centang"], ["Dilihat", "i-cari"], ["Ditelaah", "i-daftar"], ["Ditindaklanjuti", "i-status"], ["Selesai", "i-centang"]].map(([t, ik], i) => { const sp = el("span", i <= n ? "aktif" : i === n + 1 ? "berikut" : ""); sp.append(ikon(ik), t); return sp; }));
+    lk.append(...[["Diterima", "i-centang"], ["Dilihat", "i-cari"], ["Ditelaah", "i-daftar"], ["Ditindaklanjuti", "i-status"], ["Selesai", "i-centang"]].map(([t, ik], i) => { const sp = el("span", i === n ? "aktif kini" : i < n ? "aktif" : i === n + 1 ? "berikut" : ""); sp.append(ikon(ik), t); return sp; }));
     const aksi = el("span", "lp-lap-aksi"); aksi.append(ikon("i-status"), l.balasan ? `${l.balasan} balasan petugas, lihat` : "Lacak laporan");
     // baris meta: nomor tiket dan waktu kirim berikon (pemilik 19 Nov 2026 "bagusin")
     const meta = el("span", "lp-lap-meta"), m1 = el("span"), m2 = el("span"); m1.append(ikon("i-daftar"), l.nomor);
     m2.append(ikon("i-kalender"), l.waktu ? new Date(l.waktu).toLocaleString("id-ID", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}).replace(":", ".") : "Terkirim"); meta.append(m1, m2);
     const rk = l.ringkas, rkEl = [];
-    if (rk?.lokasi) { const p = el("span", "lp-lap-lokasi"); p.append(ikon("i-lokasi"), rk.lokasi); rkEl.push(p); }
+    { const lok = (rk?.lokasi || "").replace(/\s*\(?-?\d{1,3}[.,]\d+\s*[,;]\s*-?\d{1,3}[.,]\d+\)?.*$/, "").replace(/\s*\(-?\d.*$/, "").replace(/Desa\/Kel\./, "Kel.").trim();   // tanpa koordinat, satu baris
+      const p = el("span", lok ? "lp-lap-lokasi" : "lp-lap-lokasi kosong"); p.title = lok; p.append(ikon("i-lokasi"), lok || "Lokasi belum dicatat"); rkEl.push(p); }
     if (rk?.angka?.length) { const d = el("span", "lp-lap-angka"); for (const [v, t, ik] of rk.angka) { const c = el("span"); c.append(ikon(ik), el("b", null, v.toLocaleString("id-ID")), ` ${t}`); d.append(c); } rkEl.push(d); }
     // laporan susulan (F-28): Tambah kabar 72 jam sejak terkirim, sebelum laporan selesai (Q26); server memeriksa ulang
     const bisaSusul = l.bisaSusul ?? (l.waktu && Date.now() - l.waktu < 72 * 3600e3 && !["selesai", "tidak_valid"].includes(l.status));
@@ -1207,7 +1283,7 @@ function tampilDaftarLaporan() {
     if (bisaSusul) { const tk = el("button", "lp-lap-susul"); tk.type = "button"; tk.append(ikon("i-tambah-teks"), "Tambah kabar");
       tk.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); mulaiSusulan(l.nomor); }); tombolKep.append(tk); }
     // judul dan meta di atas, langkah di tengah, tombol di kaki kartu supaya semua kartu rata (pemilik 21 Nov 2026: "bagusin lagi")
-    tombolKep.append(aksi); tombolKep.classList.add("lp-lap-kaki"); kep.append(el("b", null, l.ringkas?.sub && !/tidak tahu/i.test(l.ringkas.sub) ? l.ringkas.sub : l.jenis || "Laporan"), meta, ...rkEl);
+    tombolKep.append(aksi); tombolKep.classList.add("lp-lap-kaki"); const jd = el("span", "lp-lap-judul"); jd.append(el("b", null, l.ringkas?.sub && !/tidak tahu/i.test(l.ringkas.sub) ? l.ringkas.sub : l.jenis || "Laporan"), STATUS_PIL(l)); kep.append(jd, meta, ...rkEl);
     tx.append(kep, lk, tombolKep); a.append(g, tx); isi.push(a);
   }
   // laporan orang dicari milik nomor ini (pemilik 25 Nov 2026: "disini agar ada masuk juga"), dari /api/lapor/selamat/saya
@@ -1272,21 +1348,36 @@ function sekaliKetuk() {
     if (!jalan) st.textContent = `Lokasi terbaca, ketelitian ${Math.round(terbaik.akurasi).toLocaleString("id-ID")} m.`;
     if (terbaik.akurasi <= 50) kirimSekarang(); }, () => kirimSekarang(), {enableHighAccuracy: true, maximumAge: 60000, timeout: 15000});
 }
+/* tiap laporan baru mulai dari layar kosong: obrolan laporan sebelumnya tidak ikut tampil (pemilik 26 Nov 2026: "histori yang sebelumnya dihilangkan aja").
+   Laporan lama tetap ada di halaman Laporan; draf yang belum dikirim dilanjutkan lewat kartu "Lanjutkan melapor", bukan dihapus. */
+function kosongkanChat() { $("mengetik").hidden = true; log.replaceChildren(); wadah.replaceChildren(); cache.transkrip = []; if (wa) simpanCache(); }
+/* draf belum dikirim saat menekan Lapor: tanya lanjutkan atau mulai baru (pemilik 26 Nov 2026: "tambahin tanya lanjut draf atau mulai baru").
+   Mulai baru = draf dibatalkan di mesin ("batal"), layar dikosongkan, lalu laporan baru dibuka. */
+function tanyaDraf() {
+  const isi = kartu("i-pesan", "Ada laporan yang belum dikirim"); isi.closest(".lp-langkah").querySelector(".lp-kembali-langkah")?.remove();
+  fPesan.hidden = true; const d = el("div", "lp-ringkas-aksi lp-draf-aksi"), lengkap = cache.keadaan?.lengkap || 0;
+  for (const [t, ket, ik, kls, aksi] of [
+    ["Lanjutkan laporan tadi", `Sudah lengkap ${lengkap} persen`, "i-panah", "utama", () => terapkan(cache.keadaan, {dariCache: true})],
+    ["Mulai laporan baru", "Laporan tadi dibatalkan dan tidak dikirim", "i-tambah-teks", "", async () => { await kirim({teks: "batal", tampil: false}); kosongkanChat(); kirim({teks: "lapor", tampil: false}); }]]) {
+    const b = tombolOpsi(t, ket, aksi, kls), u = el("span", "lp-opsi-ubin"); u.append(ikon(ik)); b.prepend(u); d.append(b); }
+  isi.append(d); gulir.scrollTop = gulir.scrollHeight;
+}
 async function bukaChat(darurat = false) {
   if (darurat === "cari") {   // lapor orang hilang lewat obrolan, tanpa kode WA (pemilik 25 Nov 2026)
     ke("chat"); hangatkanTerima();
-    if (log.children.length) log.append(el("li", "tengah", "Lapor orang hilang"));
+    kosongkanChat();
     const mulaiCari = () => kirim({teks: "lapor orang hilang", tampil: false});
     return tanyaBahasa(() => wa ? mulaiCari() : tanyaNomor(mulaiCari));
   }
   if (darurat === true) {   // K68: laporan darurat selalu dimulai baru; draf laporan biasa yang belum terkirim diganti
     ke("chat"); hangatkanTerima();
-    if (log.children.length) log.append(el("li", "tengah", "Laporan darurat"));
+    kosongkanChat();
     const mulaiDarurat = () => kirim({teks: "darurat", tampil: false});
     return tanyaBahasa(() => wa ? mulaiDarurat() : tanyaNomor(mulaiDarurat));
   }
   ke("chat"); hangatkanTerima();
-  if (!log.children.length || ["terkirim", "batal", "cari_terkirim"].includes(cache.keadaan?.status)) { if (["terkirim", "batal", "cari_terkirim"].includes(cache.keadaan?.status)) { log.append(el("li", "tengah", "Laporan baru")); } const mulaiLapor = () => kirim({teks: "lapor", tampil: false});
+  if (log.children.length && cache.keadaan?.status && !["terkirim", "batal", "cari_terkirim", "identitas"].includes(cache.keadaan.status)) return tanyaDraf();
+  if (!log.children.length || ["terkirim", "batal", "cari_terkirim"].includes(cache.keadaan?.status)) { kosongkanChat(); const mulaiLapor = () => kirim({teks: "lapor", tampil: false});
     tanyaBahasa(() => wa ? mulaiLapor() : tanyaNomor(mulaiLapor)); }   // bahasa dipilih di jendela awal; di chat ditanya hanya bila belum
 }
 
@@ -1435,27 +1526,43 @@ const IK_BUTIR = [[/^Identitas|^Petugas|^Pemegang/, "i-orang"], [/^Isi laporan|^
 function bukaPrivasi() {
   const w = $("isiPrivasi");
   if (!w.childElementCount) {
-    const kp = el("header", "lp-legal-kepala"), mk = el("div", "lp-pita-maskot"); mk.setAttribute("aria-hidden", "true"); pasangMaskot(mk, "status"); kp.append(mk,el("p", "lp-alis lp-alis-terang", "Pantau Bencana BNPB"), el("h1", null, "Kebijakan privasi"), el("p", "lp-legal-catatan", "Ini draf uji coba. Bagian hukum BNPB akan meninjau isinya sebelum layanan dibuka untuk umum."));
-    const daftar = el("ol", "lp-legal-daftar"), isi = el("div", "lp-legal-isi"), meta = el("dl", "lp-legal-meta");
-    isi.append(el("p", null, "Kebijakan ini menjelaskan data apa yang dikumpulkan layanan Pantau Bencana BNPB, untuk apa data itu dipakai, siapa yang dapat melihatnya, dan hak Anda atas data tersebut."));
+    /* tata letak meniru Bantuan (pemilik 26 Nov 2026 "layoutnya gini"): pita berfoto + maskot + ubin hak di kanan, lalu bilah kelompok, lalu kartu */
+    const ringkas = "Kebijakan ini menjelaskan data apa yang dikumpulkan layanan Pantau Bencana BNPB, untuk apa data itu dipakai, siapa yang dapat melihatnya, dan hak Anda atas data tersebut.";
+    const pita = el("header", "lp-pita lp-pita-dua lp-pita-privasi"); pita.style.setProperty("--foto", "url(/img/bencana-banjir.jpg)");
+    const kiri = el("div", "lp-pita-kiri"), mk = el("div", "lp-pita-maskot"); mk.setAttribute("aria-hidden", "true"); pasangMaskot(mk, "status");
+    kiri.append(el("p", "lp-alis", "Privasi"), el("h1", null, "Kebijakan privasi"), el("p", "lp-legal-ringkas", ringkas), el("p", "lp-legal-catatan", "Ini draf uji coba, berlaku 25 November 2026. Bagian hukum BNPB akan meninjau isinya sebelum layanan dibuka untuk umum."));
+    const kanan = el("aside", "lp-pita-kanan"); kanan.setAttribute("aria-label", "Pakai hak atas data Anda");
+    const ubin = (tag, ik, b, k, kelas) => { const u = el(tag, `lp-pita-ubin${kelas ? " " + kelas : ""}`), s1 = el("span"), s2 = el("span"); s1.append(ikon(ik)); s2.append(el("b", null, b), el("small", null, k)); u.append(s1, s2); if (tag === "button") u.type = "button"; return u; };
+    const tel = ubin("a", "i-telepon", "Telepon 117", "Call center BNPB", "darurat"); tel.href = "tel:117";
+    const surel = ubin("a", "i-pesan", "Kirim surel", "persuratan@bnpb.go.id"); surel.href = "mailto:persuratan@bnpb.go.id";
+    const hak = ubin("button", "i-centang", "Hak Anda", "Lihat, perbaiki, atau hapus data");
+    kanan.append(el("b", null, "Ingin memakai hak Anda?"), tel, surel, hak);
+    pita.append(kiri, mk, kanan);
+    const saring = el("div", "lp-saring"); saring.id = "saringPrivasi"; saring.setAttribute("role", "tablist"); saring.setAttribute("aria-label", "Kelompok kebijakan");
+    $("lPrivasi").insertBefore(pita, w); $("lPrivasi").insertBefore(saring, w);
+    const isi = el("div", "lp-legal-isi");
     const IK_LEGAL = PRIVASI.map(x => x[2] || "i-daftar");
-    PRIVASI.forEach(([judul, blok], i) => {   // daftar isi berikon sama dengan kartunya (pemilik 25 Nov 2026: "kasih icon")
-      const id = `privasi-${i + 1}`, a = Object.assign(el("a"), {href: `#${id}`}), u = el("span"); u.append(ikon(IK_LEGAL[i % IK_LEGAL.length])); a.append(u, judul);
-      a.addEventListener("click", e => { e.preventDefault(); $(id).scrollIntoView({behavior: "smooth", block: "start"}); });
-      const li = el("li"); li.append(a); daftar.append(li);
-      isi.append(Object.assign(el("h2", null, `${i + 1}. ${judul}`), {id}));
+    PRIVASI.forEach(([judul, blok], i) => {
+      const id = `privasi-${i + 1}`;
+      isi.append(Object.assign(el("h2", null, judul), {id}));
       // butir "Label: isi" jadi ubin berlabel, kalimat "Kami tidak ..." jadi catatan tegas (pemilik 25 Nov 2026: "terlalu kata-kata banget")
       for (const [jenis, x] of blok) { if (jenis === "p") isi.append(el("p", /^Kami tidak/.test(x) ? "lp-legal-tegas" : null, x));
         else { const ul = el("ul", "lp-legal-butir"); x.forEach(b => { const m = b.match(/^([^:]{2,24}):\s*(.+)$/), li = el("li");
           li.append(ikon(IK_BUTIR.find(([r]) => r.test(b))?.[1] || "i-centang")); if (m) { const t = el("span"); t.append(el("b", null, m[1]), el("small", null, m[2].replace(/^./, c => c.toUpperCase()))); li.append(t); } else li.append(el("span", null, b));
           ul.append(li); }); isi.append(ul); } }
     });
-    for (const [k, v] of [["Berlaku", "25 November 2026"], ["Jenis", "Kebijakan"], ["Untuk", "Pelapor"], ["Bahasa", "Indonesia"]]) meta.append(el("dt", null, k), el("dd", null, v));
     // bagian per h2 jadi kartu berikon (pemilik 19 Nov 2026: "bagusin"); pembuka tetap di atas kartu
     const anak = [...isi.children], kartuL = []; let kini = null, n = 0;
     for (const e of anak) { if (e.tagName === "H2") { kini = el("section", "lp-legal-kartu"); const h = el("h2"), u = el("span"); u.append(ikon(IK_LEGAL[n++ % IK_LEGAL.length])); h.id = e.id; h.append(u, e.textContent); kini.append(h); kartuL.push(kini); } else (kini || (kartuL.pembuka ||= el("div", "lp-legal-pembuka"))).append(e); }
     isi.replaceChildren(...(kartuL.pembuka ? [kartuL.pembuka] : []), ...kartuL);
-    w.append(kp, daftar, isi, meta);
+    w.append(isi);
+    /* kelompok seperti saringan Bantuan: indeks bagian PRIVASI per kelompok */
+    const GRUP = [["Semua", "i-daftar", null], ["Data", "i-kebutuhan", [0, 1, 2, 5]], ["Pemakaian", "i-kirim", [3, 4, 6, 7]], ["Keamanan", "i-status", [8, 9, 11]], ["Hak Anda", "i-centang", [10, 12, 13, 14]]];
+    const pilih = g => { for (const b of saring.children) b.setAttribute("aria-selected", String(b.dataset.g === g[0])); kartuL.forEach((k, n) => { k.hidden = !!g[2] && !g[2].includes(n); }); };
+    saring.replaceChildren(...GRUP.map(g => { const b = el("button"); b.type = "button"; b.dataset.g = g[0]; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(g[0] === "Semua"));
+      b.append(ikon(g[1]), el("span", null, g[0]), el("small", null, String(g[2] ? g[2].length : PRIVASI.length))); b.addEventListener("click", () => pilih(g)); return b; }));
+    hak.addEventListener("click", () => { pilih(GRUP[4]); saring.scrollIntoView({behavior: "smooth", block: "start"}); });
+    pasangGeser(saring);
   }
   ke("privasi");
 }
@@ -1611,12 +1718,15 @@ function opsiLanjut(q) {
   const d = el("div", "lp-opsi lp-opsi-ikon lp-opsi-banyak lp-lanjut");
   const pilih = [["info", "Info dan prediksi", "i-lokasi"], ["penting", "Nomor penting", "i-telepon"]].filter(([m]) => m !== infoMode && !(m === "info" && infoMode === "prediksi"))
     .map(([m, t, ik]) => [t, ik, () => { infoMode = m; ambilDaerah(q, t); }]);
-  for (const [t, ik, f, kelas] of [...pilih, ["Lapor kejadian", "i-kirim", bukaChat, "utama"], ["Daerah lain", "i-cari", kartuLokasiInfo]]) {
+  for (const [t, ik, f, kelas] of [...pilih, ["Lapor darurat", "i-sirene", () => bukaChat(true), "darurat"], ["Lapor kejadian", "i-kirim", () => bukaChat(), "utama"], ["Lapor orang hilang", "i-orang", () => bukaChat("cari")], ["Daerah lain", "i-cari", kartuLokasiInfo]]) {
     const b = tombolOpsi(t, null, f, kelas || ""); const u = el("span", "lp-opsi-ubin"); u.append(ikon(ik)); b.prepend(u); d.append(b); }
   d.style.setProperty("--kol", d.children.length); // sebaris sampai ujung (pemilik 19 Nov 2026)
   return d;
 }
 const peta = (lat, lon) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+/* nama berhuruf kapital semua dari OpenStreetMap jadi huruf judul; singkatan lembaga tetap (pemilik benci kapital semua, 26 Nov 2026) */
+const SINGKAT = new Set(["RS", "RSU", "RSUD", "RSIA", "RSAB", "RSJ", "RSKO", "TNI", "POLRI", "BPBD", "UPT", "UPTD", "PT", "DKI", "DI", "PMI", "TK", "SD", "SMP", "SMA", "SMK"]);
+const rapiNama = s => { s = String(s || ""); return /\p{Ll}/u.test(s) || !/\p{Lu}{3}/u.test(s) ? s : s.split(/(\s+)/).map(w => SINGKAT.has(w.replace(/\W/g, "")) ? w : w.charAt(0) + w.slice(1).toLowerCase()).join(""); };
 function kartuPenting(j) {
   const k = el("section", "lp-langkah"), kp = el("div", "lp-langkah-kepala"), isi = el("div", "lp-langkah-isi"); kp.append(ikon("i-telepon"), "Nomor penting");
   const kisi = el("div", "lp-kontak-kisi");
@@ -1627,7 +1737,7 @@ function kartuPenting(j) {
   const grup = (judul, ik, isiFn) => { const g = el("section", `lp-kontak-grup g-${ik.replace("i-", "")}`), h = el("h3"); h.append(ikon(ik), judul); const daftar = el("div", "lp-kontak"); isiFn(daftar); g.append(h, daftar); kolom.append(g); };
   // baris fasilitas: ikon jenis, nama dengan label jarak berikon sebaris, alamat di bawah, tombol berikon (pemilik 19 Nov 2026: "jarak dibuat ikon dan label, satu baris")
   const baris = (judul, {ik, km, alamat}, kanan, href, merah) => { const a = Object.assign(el(href ? "a" : "div", "lp-fas"), href ? {href, target: href.startsWith("http") ? "_blank" : "", rel: "noopener"} : {});
-    const u = el("span", "lp-fas-ikon"); u.append(ikon(ik)); const t = el("span", "lp-fas-teks"), atas = el("span", "lp-fas-atas"); atas.append(el("b", null, judul));
+    const u = el("span", "lp-fas-ikon"); u.append(ikon(ik)); const t = el("span", "lp-fas-teks"), atas = el("span", "lp-fas-atas"); atas.append(el("b", null, rapiNama(judul)));
     if (km != null) { const l = el("span", "lp-fas-jarak"); l.append(ikon("i-lokasi"), `${km.toLocaleString("id-ID")} km`); atas.append(l); }
     t.append(atas); if (alamat) t.append(el("small", null, alamat)); a.append(u, t);
     if (kanan) { const k = el("span", `no${merah ? " merah" : ""}`); k.append(ikon(merah ? "i-telepon" : "i-arah"), el("span", "lp-no-teks", kanan)); k.title = kanan; a.append(k); } return a; };
@@ -1638,9 +1748,10 @@ function kartuPenting(j) {
     if (list?.length) grup(judul, ik, daftar => { for (const x of list) {
       // nomor dari OpenStreetMap bila tercatat: tombol Telepon di samping Arah (pemilik 25 Nov 2026: "dilengkapi dengan nomor hapenya")
       if (!x.nomor) { daftar.append(baris(x.nama, {ik, km: x.jarakKm}, "Arah", peta(x.lat, x.lon))); continue; }
-      const r = baris(x.nama, {ik, km: x.jarakKm, alamat: x.nomor.replace(/^\+62(21|22|24|31|61)/, "0$1 ").replace(/^\+62/, "0")}, null, null); r.classList.add("dua-aksi");   // baris bukan tautan: dua tombol sendiri
+      const no = x.nomor.replace(/^\+62(21|22|24|31|61)/, "0$1 ").replace(/^\+62/, "0");   // nomor hanya di balik tombol telepon (pemilik 26 Nov 2026: "Nomor hapenya gausah")
+      const r = baris(x.nama, {ik, km: x.jarakKm}, null, null); r.classList.add("dua-aksi");   // baris bukan tautan: dua tombol sendiri
       const tombol = (kls, href, ikn, label) => { const t = Object.assign(el("a", kls), {href, title: label}); if (href.startsWith("http")) Object.assign(t, {target: "_blank", rel: "noopener"}); t.setAttribute("aria-label", `${label}, ${x.nama}`); t.append(ikon(ikn), el("span", "lp-no-teks", label)); return t; };
-      r.append(tombol("no merah", `tel:${x.nomor}`, "i-telepon", "Telepon"), tombol("no", peta(x.lat, x.lon), "i-arah", "Arah"));
+      r.append(tombol("no merah", `tel:${x.nomor}`, "i-telepon", `Telepon ${no}`), tombol("no", peta(x.lat, x.lon), "i-arah", "Arah"));
       daftar.append(r); } });
   k.classList.add("lp-langkah-penting");
   kolom.style.setProperty("--kol", kolom.childElementCount);
@@ -1744,7 +1855,7 @@ function kabarWarga(kartu) {
     f.append(ta, nomor, bawah, pesan);
     f.addEventListener("submit", async e => {
       e.preventDefault(); pesan.textContent = "";
-      if (!wa && !/^8\d{8,12}$/.test(iN.value)) { pesan.textContent = "Isi nomor WhatsApp yang dimulai dengan 8, misalnya 812 3456 7890."; return iN.focus(); }
+      if (!wa && !nomorSah(iN.value)) { pesan.textContent = NOMOR_ANEH; return iN.focus(); }
       const pakai = wa ? nomorKetik() : {wa: `62${iN.value}`};
       kirimB.disabled = true;
       try {
@@ -1810,7 +1921,7 @@ const singkatProv = n => SINGKAT_PROV[n] || n.replace(/^Sumatera /, "Sum. ").rep
 let alunGrup = new Map(), alunTempat = new Map(), alunProvTerdampak = [];
 let alunKjId = new Map();   // id kejadian -> data lengkap kartu (gambarKabar), untuk jendela rincian dari pop-up peta
 /* arsiran provinsi satu warna bertingkat menurut total kejadian (pemilik 26 Nov 2026); tanpa kejadian = tanpa isi. Ambang bawah tiap tingkat, sama dengan legenda */
-const TINGKAT_PROV = [[1, .18, "1 sampai 2"], [3, .32, "3 sampai 5"], [6, .5, "6 sampai 10"], [11, .7, "lebih dari 10"]];   // arsiran oranye --f2 (pemilik 26 Nov 2026 "jangan pakai abu, pakai orange")
+const TINGKAT_PROV = [[1, .15, "1 sampai 2"], [3, .27, "3 sampai 5"], [6, .4, "6 sampai 10"], [11, .55, "lebih dari 10"]];   // arsiran oranye --f2 (pemilik 26 Nov 2026 "jangan pakai abu, pakai orange")
 const tingkatProv = n => TINGKAT_PROV.reduce((o, [a, v]) => n >= a ? v : o, 0);
 const isiProv = () => { const m = []; for (const [k, g] of alunGrup) if (/^\d{2}$/.test(k)) m.push(k, tingkatProv(g.n)); return m.length ? ["match", ["get", "kode"], ...m, 0] : 0; };
 /* ruang untuk panel daftar (kiri di layar lebar, bawah di HP) dan legenda bersaringan jenis di bawah */
@@ -1820,26 +1931,20 @@ const padPeta = () => matchMedia("(min-width:900px)").matches ? {top: 48, right:
 const ZOOM_NASIONAL = 5.2;   // sama dengan peta karhutla (public/index.html): diperkecil pengguna di bawah ini = tingkat provinsi dilepas ke Indonesia
 const NAMA_JENIS_KECIL = {banjir: "banjir", longsor: "tanah longsor", cuaca: "cuaca ekstrem", gempa: "gempa bumi", erupsi: "erupsi", karhutla: "karhutla", abrasi: "gelombang pasang dan abrasi", kekeringan: "kekeringan", lainnya: "lainnya"};
 let alunDonat = [], alunGerakProgram = false, alunSudahPas = false;   // penyesuaian peta pertama instan, berikutnya beranimasi
-const diameterDonat = n => Math.round(Math.min(52, Math.max(28, 20 + 8 * Math.sqrt(n))));   // 1 kejadian 28 px, 16 ke atas 52 px
+const diameterDonat = n => Math.round(Math.min(40, Math.max(24, 18 + 5.5 * Math.sqrt(n))));   // satu lingkaran per jenis: 1 kejadian 24 px, 16 ke atas 44 px
+/* lingkaran per jenis berdampingan seperti peta Laporan Kejadian Bencana Harian (pemilik 26 Nov 2026 "Bagusin maksimal"): lebar deretan = jumlah diameter dikurangi tumpang 5 px */
+const TUMPANG = 5, ukuranDeret = (j, ukur) => { const ds = [...j].sort((a, b) => b[1] - a[1]).map(([, n]) => ukur(n)); return {ds, w: ds.reduce((a, b) => a + b, 0) - TUMPANG * Math.max(0, ds.length - 1), h: Math.max(...ds, 0)}; };
 /* tanpa tumpukan di zoom berapa pun (pemilik 26 Nov 2026: "Tapi jangan gini ya. Menimpa"): tiap kali peta berhenti, posisi layar dihitung ulang;
    cincin mengecil mengikuti zoom (minimal 28 px supaya angka terbaca), cincin yang masih bersentuhan digabung jadi cincin gugus (per jenis dijumlah)
    dan terpecah lagi saat diperbesar; label nama dan gunung api disembunyikan bila bertabrakan; segitiga gunung api yang menimpa cincin disembunyikan. */
-const skalaDonat = z => Math.min(1, Math.max(.62, .62 + (z - 3.6) * .2));
+const skalaDonat = z => Math.min(1, Math.max(.8, .8 + (z - 3.6) * .15));
 let alunGunung = [];
 function elDonat(c) {
-  const NS = "http://www.w3.org/2000/svg", d = c.d, w = Math.max(4, Math.round(d * .14)), r = (d - w) / 2, C = 2 * Math.PI * r;
-  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${d} ${d}`); svg.setAttribute("width", d); svg.setAttribute("height", d); svg.setAttribute("aria-hidden", "true");
-  const isi = document.createElementNS(NS, "circle"); Object.entries({cx: d / 2, cy: d / 2, r: r + w / 2, class: "lp-donat-isi"}).forEach(([k, v]) => isi.setAttribute(k, v)); svg.append(isi);
-  const jenis = [...c.j].sort((a, b) => b[1] - a[1]); let jalan = 0;
-  for (const [j, n] of jenis) { const pj = C * n / c.n, el2 = document.createElementNS(NS, "circle");
-    Object.entries({cx: d / 2, cy: d / 2, r, class: `lp-donat-potong lp-jenis-${j}`, "stroke-width": w, "stroke-dasharray": `${Math.max(0, pj - (jenis.length > 1 ? 1.5 : 0))} ${C}`, "stroke-dashoffset": -jalan, transform: `rotate(-90 ${d / 2} ${d / 2})`}).forEach(([k, v]) => el2.setAttribute(k, v));
-    svg.append(el2); jalan += pj; }
-  // angka muat di cakram putih: ukuran huruf mengikuti diameter cakram dan banyaknya digit, tidak pernah menyentuh cincin
-  const angka = c.n.toLocaleString("id-ID"), dalam = d - 2 * w, fs = Math.max(9, Math.floor(Math.min(dalam * .46, dalam * .74 / (angka.length * .62))));
-  const t = document.createElementNS(NS, "text"); Object.entries({x: d / 2, y: d / 2, "text-anchor": "middle", "dominant-baseline": "central", class: "lp-donat-angka", "font-size": fs}).forEach(([k, v]) => t.setAttribute(k, v)); t.textContent = angka; svg.append(t);
+  const jenis = [...c.j].sort((a, b) => b[1] - a[1]), deret = el("span", "lp-donat-deret");
+  jenis.forEach(([jn, n], i) => { const t = el("span", `lp-donat-j lp-jenis-${jn}`, n.toLocaleString("id-ID")); t.style.setProperty("--s", `${c.ds[i]}px`); if (TEKS_JENIS[jn]) t.style.color = TEKS_JENIS[jn]; deret.append(t); });
   const rinci = jenis.map(([j, n]) => `${NAMA_JENIS_KECIL[j] || j} ${n.toLocaleString("id-ID")}`).join(", "), siapa = c.nama.join(", ") || "Provinsi";
-  const b = el("button", "lp-donat"); b.type = "button"; b.style.setProperty("--d", `${d}px`); b.title = `${siapa}: ${rinci}`; b.setAttribute("aria-label", `${siapa}, ${c.n.toLocaleString("id-ID")} kejadian: ${rinci}`);
-  const lbl = el("span", "lp-donat-nama", c.label); b.append(svg, lbl);
+  const b = el("button", "lp-donat"); b.type = "button"; b.style.setProperty("--w", `${c.w}px`); b.style.setProperty("--d", `${c.h}px`); b.title = `${siapa}: ${rinci}`; b.setAttribute("aria-label", `${siapa}, ${c.n.toLocaleString("id-ID")} kejadian: ${rinci}`);
+  const lbl = el("span", "lp-donat-nama", c.label); b.append(deret, lbl);
   const satu = c.kunci.length === 1 && /^\d{2}$/.test(c.kunci[0]);
   const buka = () => satu ? pilihProv(c.kunci[0]) : alunPeta.fitBounds(c.b, {padding: padPeta(), maxZoom: 9});   // gugus: diperbesar sampai terpecah
   b.addEventListener("click", e => {
@@ -1847,11 +1952,13 @@ function elDonat(c) {
       const box = el("div", "lp-alun-pop"), bk = el("button", "lp-alun-pop-baris"), tx = el("span"); bk.type = "button";
       tx.append(el("b", null, siapa), el("small", null, rinci)); bk.append(tx, ikon("i-panah"));
       bk.addEventListener("click", () => { pop.remove(); buka(); }); box.append(bk);
-      const pop = new maplibregl.Popup({offset: d / 2 + 4, closeButton: false, maxWidth: "260px"}).setLngLat(c.lngLat).setDOMContent(box).addTo(alunPeta); return; }
+      const pop = new maplibregl.Popup({offset: c.h / 2 + 4, closeButton: false, maxWidth: "260px"}).setLngLat(c.lngLat).setDOMContent(box).addTo(alunPeta); return; }
     buka(); });
   return {el: b, lbl};
 }
 function elGunung(g) { const b = el("div", "lp-gunung-tanda"), n = el("span", null, g.nama); b.title = `${g.nama}, ${g.level === 4 ? "Awas" : "Siaga"}`;
+  b.setAttribute("role", "button"); b.tabIndex = 0; b.setAttribute("aria-label", b.title);
+  b.addEventListener("click", e => { e.stopPropagation(); popGunung(g); }); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); popGunung(g); } });
   b.innerHTML = '<svg viewBox="0 0 20 18" width="20" height="18" aria-hidden="true"><path d="M10 1.6 18.6 16.4H1.4Z"/></svg>'; b.append(n); return {el: b, lbl: n}; }
 /* label peta biasa tanpa kotak (pemilik 26 Nov 2026: pil putih "jelek"): lebar diukur dari huruf sebenarnya, dicoba kanan, kiri, bawah, atas */
 const lebarTeks = (s, f) => { const x = lebarTeks.k ||= document.createElement("canvas").getContext("2d"); x.font = f; return x.measureText(s).width; };
@@ -1884,27 +1991,27 @@ function gambarDonat() {
   gambarGunung();
   for (const m of alunDonat) m.remove(); alunDonat = [];
   if (!alunPeta || alunPeta.getZoom() >= ZOOM_KAB || alunMode === "peringatan") return;
-  const sk = skalaDonat(alunPeta.getZoom()), ukur = n => Math.max(28, Math.round(diameterDonat(n) * sk));
+  const sk = skalaDonat(alunPeta.getZoom()), ukur = n => Math.max(21, Math.round(diameterDonat(n) * sk)), deret = c => Object.assign(c, ukuranDeret(c.j, ukur));
   let gs = [...alunGrup].map(([kunci, g]) => { const ll = [g.x / g.k, g.y / g.k], p = alunPeta.project(ll);
-    return {kunci: [kunci], n: g.n, j: new Map(g.j), lngLat: ll, px: p.x, py: p.y, b: new maplibregl.LngLatBounds(g.b.getSouthWest(), g.b.getNorthEast()), d: ukur(g.n)}; });
+    return {kunci: [kunci], n: g.n, j: new Map(g.j), lngLat: ll, px: p.x, py: p.y, b: new maplibregl.LngLatBounds(g.b.getSouthWest(), g.b.getNorthEast())}; }).map(deret);
   for (let ubah = true; ubah;) { ubah = false;   // gabung cincin yang bersentuhan (jarak tepi < 8 px, termasuk tepi putih) sampai tidak ada lagi
     gs.sort((a, b) => b.n - a.n);
     luar: for (let i = 0; i < gs.length; i++) for (let k = i + 1; k < gs.length; k++) { const a = gs[i], c = gs[k];
-      if (Math.hypot(a.px - c.px, a.py - c.py) < (a.d + c.d) / 2 + 8) { const n = a.n + c.n;
+      if (Math.abs(a.px - c.px) < (a.w + c.w) / 2 + 2 && Math.abs(a.py - c.py) < (a.h + c.h) / 2 + 2) { const n = a.n + c.n;   // deretan bersentuhan: digabung
         for (const [jj, v] of c.j) a.j.set(jj, (a.j.get(jj) || 0) + v);
         a.px = (a.px * a.n + c.px * c.n) / n; a.py = (a.py * a.n + c.py * c.n) / n; a.lngLat = alunPeta.unproject([a.px, a.py]).toArray();
-        a.b.extend(c.b); a.kunci.push(...c.kunci); a.n = n; a.d = ukur(n); gs.splice(k, 1); ubah = true; break luar; } } }
+        a.b.extend(c.b); a.kunci.push(...c.kunci); a.n = n; deret(a); gs.splice(k, 1); ubah = true; break luar; } } }
   const kotak = [], kv = alunPeta.getContainer(), layar = {w: kv.clientWidth, h: kv.clientHeight};   // ruang terpakai di layar: cincin dulu, lalu label
   for (const c of gs) { const prov = c.kunci.filter(k => /^\d{2}$/.test(k)); c.nama = prov.map(k => namaProv(k));
     // gugus: dua provinsi disebut namanya, lebih dari dua disebut jumlahnya; bila nama lengkap tidak muat, dicoba singkatannya
     c.label = c.nama.length > 2 ? `${c.nama.length} provinsi` : c.nama.join(" dan ");
     c.labelPendek = c.nama.length > 2 ? c.label : prov.map(k => singkatProv(namaProv(k))).join(" dan ");
-    kotak.push({x1: c.px - c.d / 2 - 1, x2: c.px + c.d / 2 + 1, y1: c.py - c.d / 2 - 1, y2: c.py + c.d / 2 + 1}); }
+    kotak.push({x1: c.px - c.w / 2 - 1, x2: c.px + c.w / 2 + 1, y1: c.py - c.h / 2 - 1, y2: c.py + c.h / 2 + 1}); }
   kotak.push(...halangPeta(kv));
   for (const c of gs) { const {el: e, lbl} = elDonat(c), urut = ["kanan", "kiri", "bawah", "atas"];
-    let tl = c.label && letakLabel(c.px, c.py, c.d / 2, c.d / 2, c.label, HURUF_LABEL, kotak, layar, urut);
-    if (!tl && c.labelPendek && c.labelPendek !== c.label && (tl = letakLabel(c.px, c.py, c.d / 2, c.d / 2, c.labelPendek, HURUF_LABEL, kotak, layar, urut))) lbl.textContent = c.labelPendek;
-    if (!tl && c.nama.length === 2 && (tl = letakLabel(c.px, c.py, c.d / 2, c.d / 2, "2 provinsi", HURUF_LABEL, kotak, layar, urut))) lbl.textContent = "2 provinsi";
+    let tl = c.label && letakLabel(c.px, c.py, c.w / 2, c.h / 2, c.label, HURUF_LABEL, kotak, layar, urut);
+    if (!tl && c.labelPendek && c.labelPendek !== c.label && (tl = letakLabel(c.px, c.py, c.w / 2, c.h / 2, c.labelPendek, HURUF_LABEL, kotak, layar, urut))) lbl.textContent = c.labelPendek;
+    if (!tl && c.nama.length === 2 && (tl = letakLabel(c.px, c.py, c.w / 2, c.h / 2, "2 provinsi", HURUF_LABEL, kotak, layar, urut))) lbl.textContent = "2 provinsi";
     if (tl) { kotak.push(tl.b); lbl.dataset.pos = tl.pos; } else lbl.hidden = true;   // tidak muat di empat sisi: nama tetap di title dan aria-label cincin
     alunDonat.push(new maplibregl.Marker({element: e, anchor: "center"}).setLngLat(c.lngLat).addTo(alunPeta)); }
 }
@@ -1981,11 +2088,13 @@ async function gambarPetaAlun(daftar) {
   const tk = el("ul", "lp-alun-legenda-tingkat");
   for (const [, , teks] of TINGKAT_PROV) { const li = el("li", null, teks); li.prepend(el("i")); tk.append(li); }
   const tkB = el("div", "lp-alun-legenda-baris"); tkB.append(el("b", null, "Kejadian per provinsi"), tk);
-  g2.append(el("b", null, "Angka = total kejadian, warna cincin = jenis"), jl, tkB); lgI.append(g2);
+  g2.append(el("b", null, "Angka = jumlah kejadian per jenis, warna = jenis"), jl, tkB); lgI.append(g2);
   lgT.addEventListener("click", () => { const buka = lgI.hidden; lgI.hidden = !buka; lgT.setAttribute("aria-expanded", String(buka)); });
   if (!matchMedia("(min-width:900px)").matches) { lgI.hidden = true; lgT.setAttribute("aria-expanded", "false"); }   // HP: terlipat, peta tetap lega
   lg.append(lgT, lgI); wp.append(lg); segarChipJenis();
   alunPeta.on("load", () => {
+    // peta dasar polos seperti peta Laporan Harian: label negara, laut, dan kota bawaan disembunyikan; nama yang tampil hanya nama provinsi kita
+    for (const l of alunPeta.getStyle().layers) if (l.type === "symbol") alunPeta.setLayoutProperty(l.id, "visibility", "none");
     alunPeta.addSource("alun", {type: "geojson", data: fc});
     alunPeta.addSource("alun-prov", {type: "geojson", data: fp});
     // gambar tanda per jenis sekali: lingkaran, gempa persegi, erupsi segitiga; tepi putih supaya terpisah dari peta
@@ -2038,11 +2147,15 @@ async function gambarPetaAlun(daftar) {
   });
 }
 /* /lapor/?alun: tujuan /alun-alun lama (dialihkan Worker, KEPUTUSAN-LAPOR-AI K94); langsung ke peta Alun-alun tanpa animasi pembuka */
-const BUKA_ALUN = new URLSearchParams(location.search).has("alun");
-const layarAwal = () => ke(BUKA_ALUN ? "alun" : "beranda");
+const BUKA_ALUN = new URLSearchParams(location.search).has("alun") || location.hash.startsWith("#peringatan");   // #peringatan/<tab>: tautan langsung ke mode Peringatan (K7)
+/* tautan lacak lama (/lapor/lacak.html?t=) dari peramban yang sudah punya sesi dialihkan ke /lapor/#lacak=<token>: token di fragmen (tidak dikirim ke server, tidak masuk log),
+   dibaca sekali lalu dihapus dari alamat */
+const BUKA_LACAK = (/^#lacak=([0-9a-f]{16,64})$/i.exec(location.hash) || [])[1] || null;
+if (BUKA_LACAK) history.replaceState(null, "", location.pathname + location.search);
+const layarAwal = () => { if (BUKA_LACAK) bukaLacak(BUKA_LACAK); else ke(BUKA_ALUN ? "alun" : "beranda"); };
 /* Kabar Alun-alun (KA-06, KA-07): satu kartu per kejadian, empat pita tetap urutannya: Resmi BNPB, Laporan warga, Berita, Media sosial.
    Angka tiap sumber tampil di pitanya sendiri dan tidak pernah dijumlah (D3). Daftar digambar bertahap lewat requestAnimationFrame supaya klik tidak membeku. */
-const SUMBER_ALUN = [["", "Semua", "i-daftar"], ["resmi", "Resmi", "i-status"], ["warga", "Warga", "i-orang"], ["berita", "Berita", "i-pesan"], ["medsos", "Medsos", "i-bantuan"]];
+const SUMBER_ALUN = [["", "Semua", "i-daftar"], ["resmi", "Resmi", "i-status"], ["warga", "Warga", "i-orang"], ["berita", "Berita", "i-pesan"], ["medsos", "Medsos", "i-tagar"]];
 function pitaKabar(nama, ikonId, ...isi) {
   const p = el("div", "lp-kb-pita"), h = el("span", "lp-kb-pil"); h.append(ikon(ikonId), nama); p.append(h, ...isi); return p;
 }
@@ -2091,7 +2204,9 @@ function kartuKejadian(x, ikut) {
       tx.append(judul, el("small", "lp-redup", [b.media, b.tgl].filter(Boolean).join(", ")));
       // tiap berita punya kotak gambar (pemilik 26 Nov 2026: "Kasih thumbnail berita"): thumbnail kita bila ada, selain itu ikon berita di kotak yang sama, jadi daftar rata
       li.className = "ada-gambar"; const kosongG = () => { const k = el("span", "lp-kb-thumb kosong"); k.append(ikon("i-pesan")); return k; };
-      if (b.gambar) { const img = Object.assign(el("img", "lp-kb-thumb"), {src: b.gambar, alt: "", loading: "lazy", decoding: "async", width: 96, height: 64}); img.addEventListener("error", () => img.replaceWith(kosongG())); li.append(img); } else li.append(kosongG());
+      // tanpa gambar berita: logo media di kotak yang sama (pemilik 26 Nov 2026 "Mana logonya"), baru ikon berita bila logo juga tidak ada
+      const logoG = () => { if (!b.logo) return kosongG(); const k = el("span", "lp-kb-thumb logo"), im = Object.assign(el("img"), {src: b.logo, alt: b.media ? `Logo ${b.media}` : "", loading: "lazy", decoding: "async", width: 40, height: 40}); im.addEventListener("error", () => k.replaceWith(kosongG())); k.append(im); return k; };
+      if (b.gambar) { const img = Object.assign(el("img", "lp-kb-thumb"), {src: b.gambar, alt: "", loading: "lazy", decoding: "async", width: 96, height: 64}); img.addEventListener("error", () => img.replaceWith(logoG())); li.append(img); } else li.append(logoG());
       li.append(tx); ul.append(li); }
     pb.append(ul); if (t.berita.lebih) pb.append(el("small", "lp-redup", `Dan ${t.berita.lebih.toLocaleString("id-ID")} berita lain yang cocok.`)); }
   // Media sosial (KA-07) belum tersambung: tidak diulang di tiap kartu; keterangannya tampil sekali lewat saringan Medsos
@@ -2138,7 +2253,6 @@ function pitaPeriode() {
   const ref0 = alunKabar?.hari, kini0 = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);   // data belum hari ini: tombol pertama memakai tanggal datanya, bukan "Hari ini"
   for (const [n, t] of PERIODE_ALUN) { const b = el("button", null, n === 1 && ref0 && ref0 < kini0 ? tglPendekId(ref0) : t); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(n === alunPeriode));
     b.addEventListener("click", () => { if (n === alunPeriode) return; alunPeriode = n; for (const c of d.children) c.setAttribute("aria-checked", String(c === b)); gambarAlun(); }); d.append(b); }
-  const ref = alunKabar?.hari; if (ref) { const a = el("small", "lp-redup"); a.textContent = alunPeriode ? `sampai ${tglPendekId(ref)}` : `data ${tglPendekId(akhirAwal())} sampai ${tglPendekId(ref)}`; d.append(a); }
   return d;
 }
 /* layar lebar: periode jadi kartu "Tanggal data" di kanan atas peta seperti peta utama (pemilik 26 Nov 2026); HP: tetap di atas daftar. Hasil = isi untuk daftar */
@@ -2148,7 +2262,6 @@ function taruhPeriode() {
   if (lama) lama.replaceWith(k); else $("petaAlun").append(k); return [];
 }
 const tglPendekId = iso => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ""); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("id-ID", {day: "numeric", month: "short", timeZone: "UTC"}) : ""; };
-const akhirAwal = () => (alunKabar?.kejadian || []).map(k => k.lap_terakhir).filter(Boolean).sort()[0] || alunKabar?.hari;
 const muatWilayah = () => muatWilayah.j ||= new Promise(ok => { if (window.Wilayah) return ok();
   document.head.append(Object.assign(document.createElement("script"), {src: "/instansi_wilayah.js?v=1", onload: ok, onerror: ok})); });
 const lambangAlun = () => lambangAlun.j ||= fetch("/lambang/kabkota.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));   // sama dengan /bnpb/dalops
@@ -2170,26 +2283,65 @@ function sektorBahaya(g) {   // sektor dan jarak terjauh dari kalimat rekomendas
   const arah = m[1].toLowerCase(), singkat = arah.split(/[- ](?=utara|selatan|timur|barat|tenggara)/).map(a => ARAH_SINGKAT[a.trim()] || a).join("-");
   return {km, arah, singkat};
 }
+/* kartu gunung api (pemilik 26 Nov 2026: "kenapa gw ga bisa klik", "bagusin"): baris gunung Siaga/Awas jadi tombol yang menerbangkan peta ke gunungnya
+   dan membuka pop-up rincian yang sama dengan segitiga di peta; hitungan per level jadi deret ringkas, bukan empat kotak berwarna penuh */
+const NAMA_LEVEL = {4: "Awas", 3: "Siaga", 2: "Waspada", 1: "Normal"};
 function kartuGunung() {
-  const sec = el("section", "lp-alun-gunung"), kep = el("header"), isi = el("div"); kep.append(el("b", null, "Status gunung api")); sec.append(kep, isi);
+  const sec = el("section", "lp-alun-gunung"), kep = el("header"), isi = el("div", "lp-alun-gunung-isi"); kep.append(el("b", null, "Status gunung api")); sec.append(kep, isi);
   isi.append(el("p", "lp-redup lp-kecil", "Memuat status gunung api."));
   muatGunung().then(d => {
     const L = d?.gunung || [], j = d?.jumlah_level;
     if (!j || !L.length) return isi.replaceChildren(el("p", "lp-redup lp-kecil", "Status gunung api belum ada data."));
-    if (d.dibuat) { const t = new Date(d.dibuat); if (!isNaN(t)) kep.append(el("small", "lp-redup", `MAGMA PVMBG, data ${t.toLocaleDateString("id-ID", {day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta"})}`)); }
-    const kotak = el("div", "lp-alun-gunung-kotak");
-    for (const [lv, nama] of [[4, "Awas"], [3, "Siaga"], [2, "Waspada"], [1, "Normal"]]) { const k = el("div", `lv${lv}`), n = j[String(lv)];
-      k.append(el("b", null, Number.isFinite(n) ? n.toLocaleString("id-ID") : "–"), el("small", null, nama)); kotak.append(k); }
+    if (d.dibuat) { const t = new Date(d.dibuat); if (!isNaN(t)) kep.append(el("small", "lp-redup", `MAGMA PVMBG, ${t.toLocaleDateString("id-ID", {day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta"})}`)); }
+    const ringkas = el("ul", "lp-alun-gunung-ringkas");
+    for (const lv of [4, 3, 2, 1]) { const li = el("li", `lv${lv}`), n = j[String(lv)];
+      li.append(el("b", null, Number.isFinite(n) ? n.toLocaleString("id-ID") : "–"), el("small", null, NAMA_LEVEL[lv])); ringkas.append(li); }
     const ul = el("ul", "lp-alun-gunung-daftar");
     for (const g of L.filter(g => g.level >= 3).sort((a, b) => b.level - a.level || a.nama.localeCompare(b.nama, "id"))) {
-      const li = el("li"), nm = el("div"); nm.append(el("b", null, g.nama), el("small", "lp-redup", [g.level === 4 ? "Awas" : "Siaga", g.prov].filter(Boolean).join(", ")));
-      const pil = el("div", "lp-alun-gunung-pil");
-      if (Number.isFinite(g.radius_km)) pil.append(el("span", "lp-pil", `Radius ${g.radius_km.toLocaleString("id-ID")} km`));
-      const sb = sektorBahaya(g); if (sb) { const p = el("span", "lp-pil lv3", `Bahaya ${sb.km.toLocaleString("id-ID")} km arah ${sb.singkat}`); p.title = `Sektor ${sb.arah}`; pil.append(p); }
-      li.append(el("i", `lp-alun-gunung-ikon lv${g.level}`), nm, pil); ul.append(li); }
-    isi.replaceChildren(kotak, ...(ul.children.length ? [ul] : [el("p", "lp-redup lp-kecil", "Tidak ada gunung api berstatus Siaga atau Awas.")]));
+      const li = el("li"), bt = el("button", `lp-alun-gunung-baris lv${g.level}`), nm = el("span", "lp-alun-gunung-nama"), pil = el("span", "lp-alun-gunung-pil");
+      bt.type = "button"; nm.append(el("b", null, g.nama), el("small", null, [NAMA_LEVEL[g.level], g.prov].filter(Boolean).join(", ")));
+      if (Number.isFinite(g.radius_km)) pil.append(el("span", null, `Radius ${g.radius_km.toLocaleString("id-ID")} km`));
+      const sb = sektorBahaya(g); if (sb) { const p = el("span", "bahaya", `Bahaya ${sb.km.toLocaleString("id-ID")} km arah ${sb.singkat}`); p.title = `Sektor ${sb.arah}`; pil.append(p); }
+      bt.append(el("i", "lp-alun-gunung-ikon"), nm, ikon("i-panah", "lp-alun-gunung-panah")); if (pil.childElementCount) bt.append(pil);
+      if (Number.isFinite(g.lat) && Number.isFinite(g.lon)) bt.addEventListener("click", () => keGunung(g)); else bt.disabled = true;
+      li.append(bt); ul.append(li); }
+    isi.replaceChildren(ringkas, ...(ul.children.length ? [ul] : [el("p", "lp-redup lp-kecil", "Tidak ada gunung api berstatus Siaga atau Awas.")]));
   });
   return sec;
+}
+// periode MAGMA datang dalam dua bentuk ("Laporan per 6 jam, tanggal 2026-11-25 pukul 12:00 - 18:00 WIB" dan "10 November 2026, periode 06:00-12:00 WIB"): disamakan jadi satu kalimat pendek
+function periodeGunung(p) {
+  if (!p) return "";
+  const iso = /(\d{4}-\d\d-\d\d)/.exec(p), tgl = iso ? tglPendekId(iso[1]) : /\d{1,2} [A-Za-z]+ \d{4}/.exec(p)?.[0], jam = /(\d\d)[:.](\d\d)\s*-\s*(\d\d)[:.](\d\d)/.exec(p);
+  return tgl ? `Laporan PVMBG ${tgl}${jam ? `, pukul ${jam[1]}.${jam[2]} sampai ${jam[3]}.${jam[4]} WIB` : ""}` : "";
+}
+let popGunungAktif = null;
+function popGunung(g) {
+  const box = el("div", "lp-alun-pop lp-pop-kaya lp-pop-gunung"), kp = el("div", "lp-pop-kepala"), nm = el("div");
+  // kepala rata kiri: nama, jenis dan provinsi, pil level di kanan (pemilik 26 Nov 2026 "Bagusin")
+  const st = el("span", `lp-pop-st lp-gn-st lv${g.level}`, `Level ${NAMA_LEVEL[g.level] || "belum ada data"}`);
+  nm.append(el("b", null, g.nama), el("small", null, ["Gunung api", g.prov].filter(Boolean).join(", "))); kp.append(el("i", `lp-alun-gunung-ikon lv${g.level}`), nm, st); box.append(kp);
+  const kj = el("section", "lp-pop-kj"), dl = el("div", "lp-pop-dampak"), sb = sektorBahaya(g);
+  // sektor tanpa data tidak ditampilkan sebagai sel kosong; radius tanpa data tetap tertulis "belum ada data", tidak pernah 0
+  for (const [nilai, label, ik] of [[Number.isFinite(g.radius_km) ? `${g.radius_km.toLocaleString("id-ID")} km` : null, "radius warga dilarang beraktivitas", "i-lokasi"],
+    ...(sb ? [[`${sb.km.toLocaleString("id-ID")} km ${sb.singkat}`, `sektor ${sb.arah}`, "i-arah"]] : [])]) {
+    const sel = el("div"), ub = el("span", "lp-pop-ik"), tx = el("span"); ub.append(ikon(ik));
+    tx.append(el("b", nilai ? null : "kosong", nilai || "belum ada data"), el("small", null, label)); sel.append(ub, tx); dl.append(sel); }
+  if (dl.childElementCount === 1) dl.classList.add("satu");
+  kj.append(dl);
+  const wk = periodeGunung(g.periode); if (wk) { const p = el("p", "lp-pop-waktu"); p.append(ikon("k-jam"), el("span", null, wk)); kj.append(p); }
+  if (/^https:\/\/magma\.esdm\.go\.id\//.test(g.laporan || "")) { const a = el("a", "lp-alun-pop-baris lp-pop-buka"), tx = el("span"); a.href = g.laporan; a.target = "_blank"; a.rel = "noopener";
+    tx.append(el("b", null, "Laporan lengkap di MAGMA")); a.append(tx, ikon("i-panah")); kj.append(a); }
+  box.append(kj);
+  popGunungAktif?.remove();
+  popGunungAktif = new maplibregl.Popup({offset: 14, closeButton: false, maxWidth: "300px", focusAfterOpen: false}).setLngLat([g.lon, g.lat]).setDOMContent(box).addTo(alunPeta);
+}
+function keGunung(g) {
+  if (!alunPeta) return;
+  const kv = alunPeta.getContainer(), kr = kv.getBoundingClientRect(), pan = kv.closest("#petaAlun")?.querySelector(".lp-alun-panel"), r = pan?.offsetParent ? pan.getBoundingClientRect() : null;
+  const kiri = r && kr.width > 700 && r.right < kr.left + kr.width * .6 ? Math.max(0, r.right - kr.left) : 0;   // layar lebar: gunung tidak tertutup panel kiri
+  alunPeta.flyTo({center: [g.lon, g.lat], zoom: Math.max(alunPeta.getZoom(), 9), padding: {left: kiri, top: 0, right: 0, bottom: 0}, duration: 900, essential: false});
+  alunPeta.once("moveend", () => popGunung(g));
 }
 function tabelProvinsi(w, daftar) {
   const g = new Map();
@@ -2224,28 +2376,61 @@ function bukaRincianKejadian(id) {
   d.addEventListener("click", e => { if (e.target === d) d.close(); });   // klik latar menutup
   d.showModal(); k.querySelector(".lp-kb-buka")?.click(); tutup.focus();
 }
-function bukaBarisKejadian(tr, x, ikut) {
+function bukaBarisKejadian(tr, xs, ikut) {
   const lalu = tr.nextElementSibling?.classList.contains("lp-alun-kj-rinci") ? tr.nextElementSibling : null, buka = !lalu;
   tr.setAttribute("aria-expanded", String(buka)); if (lalu) { lalu.remove(); return null; }
   const r = el("tr", "lp-alun-kj-rinci"), td = el("td"); td.colSpan = tr.children.length; r.append(td); tr.after(r);
-  requestAnimationFrame(() => { const k = kartuKejadian(x, ikut); td.append(k); k.querySelector(".lp-kb-buka")?.click(); });
+  requestAnimationFrame(() => { for (const x of xs) { const k = kartuKejadian(x, ikut); td.append(k); k.querySelector(".lp-kb-buka")?.click(); } });
   return r;
 }
+/* nama kab/kota dipersingkat (pemilik 26 Nov 2026 "nama daerahnya agar kaya di persingkat"): arah mata angin disingkat, nama lengkap di title */
+const SINGKAT_ARAH = [[/\bUtara\b/g, "Utr."], [/\bSelatan\b/g, "Sel."], [/\bBarat\b/g, "Bar."], [/\bTimur\b/g, "Tim."], [/\bTengah\b/g, "Teng."]];
+const singkatKab = n => SINGKAT_ARAH.reduce((t, [r, g]) => t.replace(r, g), n);
+const URUT_KJ = {berjalan: 0, belum: 1, tanpa: 2, selesai: 3}, IKON_KJ = {berjalan: "k-jam", belum: "i-bantuan", tanpa: "i-bantuan", selesai: "i-centang"};
+/* satu baris per kab/kota (pemilik 26 Nov 2026 "nias harusnya bisa dimerge"): beberapa kejadian di kab yang sama jadi satu baris,
+   jenis berjejer sebagai ikon berwarna, mulai = paling awal, status = yang paling mendesak, berita dijumlah (angka satu sumber, D3 tetap) */
+function barisKab(daftar) {
+  const g = new Map();
+  for (const x of daftar) { const k = x.kab || `id-${x.id}`, r = g.get(k) || {kab: x.kab || "Lokasi belum diketahui", xs: [], jenis: new Map(), mulai: "", status: "selesai", berita: 0}; r.xs.push(x);
+    if (!r.jenis.has(x.jenis)) r.jenis.set(x.jenis, x.jenisLabel);
+    const m = x.resmi?.mulai || x.warga.map(w => String(w.waktu || "").slice(0, 10)).filter(Boolean).sort()[0] || "";   // pemilik 26 Nov 2026 "mana tanggal mulainya?"
+    if (m && (!r.mulai || m < r.mulai)) r.mulai = m;
+    const st = x.status in URUT_KJ ? x.status : "tanpa"; if (URUT_KJ[st] < URUT_KJ[r.status]) r.status = st;
+    r.berita += x.nBerita || 0; g.set(k, r); }
+  return [...g.values()].map(r => ({...r, statusLabel: r.xs.find(x => (x.status in URUT_KJ ? x.status : "tanpa") === r.status)?.statusLabel || "–"}));
+}
+const KOLOM_KJ = [["kab", "Kab/kota", "", (a, b) => a.kab.localeCompare(b.kab, "id")], ["jenis", "Bencana", "", (a, b) => [...a.jenis.values()].join().localeCompare([...b.jenis.values()].join(), "id")],
+  ["mulai", "Mulai", "Tanggal mulai menurut laporan resmi; bila belum ada, laporan warga pertama", (a, b) => (a.mulai || "9").localeCompare(b.mulai || "9")],
+  ["status", "Status", "Status menurut laporan resmi BNPB", (a, b) => URUT_KJ[a.status] - URUT_KJ[b.status]], ["berita", "Berita", "Berita yang cocok dengan kejadian", (a, b) => a.berita - b.berita]];
+let urutKj = {kol: "", turun: false};   // urutan kolom diingat selama halaman terbuka; bawaan = urutan daftar (terbaru dulu)
 function tabelKejadianProv(w, daftar, ikut, giliran) {
-  const t = el("table", "ex-tabel lp-alun-prov lp-alun-kj"), th = el("thead"), tb = el("tbody"), kep = el("tr");
-  for (const [teks, judul] of [["Kab/kota", ""], ["Bencana", ""], ["Mulai", "Tanggal mulai menurut laporan resmi; bila belum ada, laporan warga pertama"], ["Status", "Status menurut laporan resmi BNPB"], ["Berita", "Berita yang cocok dengan kejadian"]]) { const c = el("th", null, teks); c.scope = "col"; if (judul) c.title = judul; kep.append(c); }
+  const t = el("table", "ex-tabel lp-alun-prov lp-alun-kj"), th = el("thead"), tb = el("tbody"), kep = el("tr"), asal = barisKab(daftar);
+  // kolom bisa diurutkan (pemilik 26 Nov 2026 "agar bisa sort"): ketuk kepala kolom, ketuk lagi membalik
+  for (const [kol, teks, judul] of KOLOM_KJ) { const c = el("th"), bt = el("button", "lp-urut"); c.scope = "col"; if (judul) c.title = judul;
+    bt.type = "button"; bt.append(el("span", null, teks), ikon("i-panah", "lp-urut-ik")); c.append(bt);
+    if (urutKj.kol === kol) c.setAttribute("aria-sort", urutKj.turun ? "descending" : "ascending");
+    bt.addEventListener("click", () => { urutKj = {kol, turun: urutKj.kol === kol ? !urutKj.turun : kol === "berita"}; for (const h of kep.children) h.removeAttribute("aria-sort");
+      c.setAttribute("aria-sort", urutKj.turun ? "descending" : "ascending"); isi(); });
+    kep.append(c); }
   th.append(kep); t.append(th, tb); w.append(t);
-  let i = 0; const lanjut = () => { if (giliran !== alunGiliran) return; const f = document.createDocumentFragment();
-    for (const x of daftar.slice(i, i + 40)) {
-      const tr = el("tr"), jn = el("span", `lp-alun-kj-jenis lp-jenis-${x.jenis || "lainnya"}`);   // pil berwarna per jenis dari token --kat-* (pemilik 26 Nov 2026: "harusnya ada labelnya dan kasih warna") tr.dataset.id = x.id; tr.tabIndex = 0; tr.setAttribute("aria-expanded", "false");
-      jn.append(ikon(IKON_JENIS[x.jenis] || "i-kejadian"), x.jenisLabel);
-      const tdJ = el("td"); tdJ.append(jn); const tdS = el("td"); tdS.append(el("span", `lp-pil ${x.status || ""}`, x.statusLabel || "–"));
-      const mulai = x.resmi?.mulai || x.warga.map(g => String(g.waktu || "").slice(0, 10)).filter(Boolean).sort()[0] || "";   // pemilik 26 Nov 2026 "mana tanggal mulainya?"
-      tr.append(el("td", "lp-alun-kj-kab", x.kab || "Lokasi belum diketahui"), tdJ, el("td", "lp-alun-kj-mulai", mulai ? tglPendekId(mulai) : "–"), tdS, el("td", null, x.nBerita ? x.nBerita.toLocaleString("id-ID") : "–"));
-      const tekan = () => bukaBarisKejadian(tr, x, ikut); tr.addEventListener("click", e => { if (!e.target.closest(".lp-alun-kj-rinci")) tekan(); });
-      tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tekan(); } }); f.append(tr);
-    }
-    tb.append(f); i += 40; if (i < daftar.length) requestAnimationFrame(lanjut); else if (alunPeta) alunPeta.resize(); }; lanjut();
+  const isi = () => {
+    const f = KOLOM_KJ.find(k => k[0] === urutKj.kol)?.[3], baris = f ? [...asal].sort((a, b) => (urutKj.turun ? -1 : 1) * f(a, b)) : asal;
+    tb.replaceChildren(); let i = 0;
+    const lanjut = () => { if (giliran !== alunGiliran) return; const fr = document.createDocumentFragment();
+      for (const r of baris.slice(i, i + 40)) {
+        const tr = el("tr"), tdJ = el("td"), jk = el("div", "lp-alun-kj-jeniskol"), tdS = el("td"), st = el("span", `lp-pil lp-alun-kj-st ${r.status}`);
+        tr.dataset.id = r.xs[0].id; tr.tabIndex = 0; tr.setAttribute("aria-expanded", "false");
+        // pil berwarna per jenis dari token --kat-* (pemilik 26 Nov 2026); panel sempit: ikon saja, nama jenis di title (pemilik 26 Nov 2026)
+        for (const [id, label] of r.jenis) { const jn = el("span", `lp-alun-kj-jenis lp-jenis-${id || "lainnya"}`); jn.title = label; jn.append(ikon(IKON_JENIS[id] || "i-kejadian"), el("span", "teks", label)); jk.append(jn); } if (r.jenis.size > 1) jk.classList.add("ikon"); tdJ.append(jk);   // dua jenis atau lebih: ikon berjejer, nama di title
+        st.append(ikon(IKON_KJ[r.status] || "i-bantuan"), r.statusLabel); tdS.append(st);   // status berikon (pemilik 26 Nov 2026 "Kasih icon")
+        const kb = el("td", "lp-alun-kj-kab", singkatKab(r.kab)); kb.title = r.xs.length > 1 ? `${r.kab}, ${r.xs.length} kejadian` : r.kab;
+        tr.append(kb, tdJ, el("td", "lp-alun-kj-mulai", r.mulai ? tglPendekId(r.mulai) : "–"), tdS, el("td", null, r.berita ? r.berita.toLocaleString("id-ID") : "–"));
+        const tekan = () => bukaBarisKejadian(tr, r.xs, ikut); tr.addEventListener("click", e => { if (!e.target.closest(".lp-alun-kj-rinci")) tekan(); });
+        tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tekan(); } }); fr.append(tr);
+      }
+      tb.append(fr); i += 40; if (i < baris.length) requestAnimationFrame(lanjut); else if (alunPeta) alunPeta.resize(); }; lanjut();
+  };
+  isi();
 }
 function gambarKabar(ikut) {
   muatWilayah();   // nama provinsi dimuat sejak awal supaya tabel tidak sempat menampilkan kode
@@ -2279,64 +2464,47 @@ function gambarKabar(ikut) {
   });
 }
 /* ---- tampilan Peringatan (DP-11): modul bersama inti/dampak_peringatan.js dipasang per bahaya; kartu kejadian tidak pernah bercampur dengan kartu prakiraan (D23) ---- */
-let alunMode = "kejadian", dpBahaya = "bnj", dpDok;   // dpDok: undefined = belum dicoba, null = tak ada, {status, ringkas}
-const dpAlat = {}, dpJson = u => fetch(u, {signal: AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : null).catch(() => null);
+let alunMode = "kejadian", dpDok;   // dpDok: undefined = belum dicoba, null = tak ada, {status, ringkas}
+const dpJson = u => fetch(u, {signal: AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : null).catch(() => null);
 const dpModul = () => dpModul.j ||= new Promise(ok => { if (window.DampakPeringatan) return ok();
   document.head.append(Object.assign(document.createElement("link"), {rel: "stylesheet", href: "/inti/dampak_peringatan.css?v=1"}));
   document.head.append(Object.assign(document.createElement("script"), {src: "/inti/dampak_peringatan.js?v=2", onload: ok, onerror: ok})); });
 const muatDp = () => muatDp.j ||= Promise.all([dpModul(), dpJson("/api/dampak-peringatan/status"), dpJson("/api/dampak-peringatan/ringkas")]).then(([, status, ringkas]) => {
   dpDok = window.DampakPeringatan && status?.kab && !status.belum_terukur ? {status, ringkas} : null; });
-const LABEL_BAHAYA = {bnj: "Banjir", lsr: "Longsor", cex: "Cuaca", kht: "Karhutla"};
 const KAMUS_PETA = ["kelompok", "kelompok-n", "titik", "titik-n", "prov-terdampak", "prov-garis", "gunung-siaga"];
 const petaAlunSiap = async () => { for (let i = 0; i < 100 && !alunPeta; i++) await new Promise(r => setTimeout(r, 100));
   if (!alunPeta) return false; if (!alunPeta.getLayer("titik")) await new Promise(r => alunPeta.once("load", r)); return true; };
-function tabBahaya() {
-  const w = $("bahayaAlun");
-  w.replaceChildren(...BAHAYA_ALUN.map(([kode, , ik]) => { const b = el("button"); b.append(ikon(ik), el("span", null, LABEL_BAHAYA[kode])); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.bahaya = kode;
-    b.setAttribute("aria-selected", String(kode === dpBahaya)); b.addEventListener("click", () => setModeAlun("peringatan", kode)); return b; }));
-}
-async function nyalakanPeringatan() {
-  const catat = $("catatPeringatan"), kartu = $("kartuPeringatan"), bahaya = dpBahaya;
-  catat.textContent = "Memuat status prakiraan...";
-  const [siap] = await Promise.all([petaAlunSiap(), muatDp()]);
-  if (alunMode !== "peringatan" || bahaya !== dpBahaya) return;   // pengguna sudah pindah lagi
-  if (!siap || !dpDok) { catat.textContent = "Status prakiraan belum terukur. Sebagian sumber belum masuk atau sudah basi."; return; }
-  for (const l of KAMUS_PETA) if (alunPeta.getLayer(l)) alunPeta.setLayoutProperty(l, "visibility", "none");
-  for (const [k, a] of Object.entries(dpAlat)) if (k !== bahaya) a.matikan();
-  kartu.hidden = true; kartu.replaceChildren();
-  dpAlat[bahaya] ||= window.DampakPeringatan.pasang(alunPeta, {bahaya, kartu});
-  const ok = await dpAlat[bahaya].nyalakan();
-  if (alunMode !== "peringatan" || bahaya !== dpBahaya) return;
-  catat.textContent = !ok ? "Status prakiraan belum terukur. Sebagian sumber belum masuk atau sudah basi."
-    : `Prakiraan 3 hari ke depan. Ketuk kabupaten atau kota untuk rincian.${bahaya === "kht" ? " Karhutla tidak punya peringatan BMKG." : ""} Prakiraan Centurisk97 berstatus hipotesis sampai lolos uji balik; peringatan resmi hanya dari BMKG.`;
-  if (ok) saringPeringatan();
-}
 /* mode BPBD di tampilan Peringatan (D9, D16): lapisan status kab (dp-kab-<bahaya>, properti kab = kode 4 angka) disaring ke kab di wilayah akun lewat filter MapLibre,
    jadi kab di luar wilayah tidak tergambar dan tidak bisa diketuk. Poligon peringatan BMKG tetap apa adanya. "Seluruh Indonesia" = filter dilepas. */
 function saringPeringatan() {
   if (!CW || !alunPeta || !dpDok) return;
   const kab = cwAktif() ? CWM.c.kabPeringatan(dpDok.status, CW, CWM.w.cocok, dpDok.ringkas) : null;
   const f = kab ? ["in", ["get", "kab"], ["literal", kab]] : null;
-  for (const [kode] of BAHAYA_ALUN) for (const l of [`dp-kab-${kode}`, `dp-kab-${kode}-garis`]) if (alunPeta.getLayer(l)) alunPeta.setFilter(l, f);
+  for (const {id} of alunPeta.getStyle()?.layers || []) if (id.startsWith("dp-kab-")) alunPeta.setFilter(id, f);
   /* akun kab yang kodenya tidak ketemu: tidak ada kab tergambar, dan teksnya berkata demikian, bukan diam (D16) */
   if (kab && !kab.length && $("catatPeringatan")) $("catatPeringatan").textContent = CWM.w.kosong(CW, "status prakiraan");
 }
-function setModeAlun(mode, bahaya) {
-  const per = mode === "peringatan"; alunMode = mode; if (bahaya) dpBahaya = bahaya;
+const potensi = () => potensi.j ||= import("/lapor/peringatan_potensi.js?v=8");   // K7: isi /potensi pindah ke sini; dimuat malas saat mode Peringatan pertama kali
+function setModeAlun(mode, bahaya, tab) {
+  const per = mode === "peringatan"; alunMode = mode;
   for (const b of $("modeAlun").children) b.setAttribute("aria-selected", String(b.dataset.mode === mode));   // chrome langsung
   $("saringPanel").hidden = per; $("daftarAlun").hidden = per; if ($("legendaAlun")) $("legendaAlun").hidden = per; if ($("periodeAlun")) $("periodeAlun").hidden = per; if ($("menuJenisAlun")) $("menuJenisAlun").hidden = per; $("isiPeringatan").hidden = !per; $("sumberAlun").hidden = !alunKabar;
   requestAnimationFrame(() => {   // kerja berat ditunda
     if (alunMode !== mode) return;
     if (typeof gambarDonat === "function") gambarDonat();   // cincin dan gunung api penanda DOM: ikut sembunyi di mode Peringatan
-    if (per) { tabBahaya(); if (!$("isiPeringatan").querySelector(".lp-alun-gunung")) $("isiPeringatan").append(kartuGunung()); nyalakanPeringatan(); return; }
-    for (const a of Object.values(dpAlat)) a.matikan();
+    if (per) { potensi().then(m => alunMode === mode && m.buka({ambilPeta: () => alunPeta, siap: petaAlunSiap, kamus: KAMUS_PETA, kartuGunung, bahaya, tab})); return; }
+    potensi.j?.then(m => m.tutup());
+    tabPeringatanAwal();
     if (alunPeta) for (const l of KAMUS_PETA) if (alunPeta.getLayer(l)) alunPeta.setLayoutProperty(l, "visibility", "visible");
   });
 }
-new MutationObserver(() => { const k = $("kartuPeringatan"); if (!k.hidden && k.firstChild) k.scrollIntoView({block: "nearest", behavior: "smooth"}); }).observe($("kartuPeringatan"), {childList: true});   // HP: kartu kab di bawah legenda, gulir ke situ
+if (location.hash.startsWith("#peringatan")) setModeAlun("peringatan");
 $("modeAlun").addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b && b.dataset.mode !== alunMode) setModeAlun(b.dataset.mode); });
+/* bilah tab Peringatan tampil sejak mode Kejadian (pemilik 26 Nov 2026 "Dari awal gini aja. Gausan nunggu peringatan") */
+const tabPeringatanAwal = () => potensi().then(m => { if (alunMode !== "peringatan") m.tabAwal({kartuGunung, ke: t => setModeAlun("peringatan", null, t)}); });
 async function tampilAlun() {
   if (cwSiap) await cwSiap;   // hanya akun BPBD: modul wilayah dimuat dulu supaya daftar pertama sudah tersaring
+  if (alunMode !== "peringatan") tabPeringatanAwal();
   const w = $("daftarAlun"); pasangPilAlun();
   if (!alunData.length) w.replaceChildren(el("p", "lp-redup", "Memuat laporan..."));
   try {
@@ -2345,7 +2513,7 @@ async function tampilAlun() {
     alunData = j.baris || [];
     gambarAlun();
     if (dpDok === undefined) muatDp().then(() => { if (dpDok && alunKabar && alunMode === "kejadian") gambarAlun(); });   // baris prakiraan menyusul, tidak menahan daftar
-  } catch { w.replaceChildren(el("p", "lp-redup", "Alun-alun belum bisa dimuat. Coba lagi.")); }
+  } catch { w.replaceChildren(el("p", "lp-redup", "Situasi bencana belum bisa dimuat. Coba lagi.")); }
 }
 
 /* ============ bahasa (K58, D80): dipilih pelapor, tidak ditebak; disimpan di perangkat. Percakapan diterjemahkan server, data tetap Indonesia ============ */
@@ -2522,7 +2690,7 @@ iNomor.addEventListener("input", () => { let v = iNomor.value.replace(/\D/g, "")
 iNomor.addEventListener("beforeinput", e => { if (e.inputType === "insertText" && e.data && /\D/.test(e.data)) e.preventDefault(); });
 $("fNomor").addEventListener("submit", e => {
   e.preventDefault();
-  if (!/^8\d{8,12}$/.test(iNomor.value)) { iNomor.setCustomValidity("Nomor WhatsApp dimulai dengan 8, misalnya 812 3456 7890"); iNomor.reportValidity(); return; }
+  if (!nomorSah(iNomor.value)) { iNomor.setCustomValidity(NOMOR_ANEH); iNomor.reportValidity(); return; }
   mulai(`62${iNomor.value}`);
 });
 const tersimpan = simpan.baca("lapor-wa");
@@ -2536,7 +2704,7 @@ const pasangMaskot = (m, aksi) => { m.innerHTML = maskot("semangat", "", aksi); 
   const g = el("div", "lp-pita-ucap"); g.append(el("b", null, u[0]), el("span", null, u[1])); m.prepend(g); };
 for (const m of document.querySelectorAll("[data-maskot]")) pasangMaskot(m, m.dataset.maskot);
 if (!$("sigapMaskot").childElementCount) { $("sigapMaskot").innerHTML = maskot("sapa"); poseSigap = "sapa"; }   // Sigap di menu samping tampil sejak awal, bukan setelah chat jalan
-const pernah = BUKA_ALUN;   // tautan langsung ke Alun-alun: tanpa animasi pembuka
+const pernah = BUKA_ALUN || !!BUKA_LACAK;   // tautan langsung ke Alun-alun: tanpa animasi pembuka
 if (!pernah) {
   const pb = $("pembuka"); $("maskotPembuka").innerHTML = maskot("sapa", "Sigap, maskot Pantau Bencana"); pb.hidden = false;
   // tampil lebih lama (pemilik 19 Nov 2026: "agak lamain"); ketuk atau tekan tombol apa saja untuk melewati
@@ -2716,10 +2884,13 @@ function mulaiTur() {
   }
   const NS = "http://www.w3.org/2000/svg", lonceng = document.createElementNS(NS, "svg"); lonceng.setAttribute("viewBox", "0 0 24 24"); lonceng.setAttribute("aria-hidden", "true");
   for (const d of ["M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9", "M10.3 21a1.94 1.94 0 0 0 3.4 0"]) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); lonceng.append(p); }
-  const bLanggan = el("button", "lp-ikon-atas"), bNomor = el("button", "lp-ikon-atas"), titik = el("span", "lp-ikon-atas-titik"); titik.hidden = true;
-  bLanggan.type = bNomor.type = "button"; bLanggan.append(lonceng, titik); bNomor.append(ikon("i-telepon"));
-  for (const [b, t] of [[bLanggan, "Peringatan dini"], [bNomor, "Nomor darurat"]]) { b.title = t; b.setAttribute("aria-label", t); }
-  const grup = el("div", "lp-ikon-atas-grup"); tema.before(grup); grup.append(bLanggan, bNomor, tema);
+  // Kebijakan privasi pindah dari menu samping ke deretan ikon ini (pemilik 26 Nov 2026: "Kebijakan privasi kayanya disamain disini")
+  const perisai = document.createElementNS(NS, "svg"); perisai.setAttribute("viewBox", "0 0 24 24"); perisai.setAttribute("aria-hidden", "true");
+  for (const d of ["M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z", "M9 12l2 2 4-4"]) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); perisai.append(p); }
+  const bLanggan = el("button", "lp-ikon-atas"), bNomor = el("button", "lp-ikon-atas"), bPrivasi = el("button", "lp-ikon-atas"), titik = el("span", "lp-ikon-atas-titik"); titik.hidden = true;
+  bLanggan.type = bNomor.type = bPrivasi.type = "button"; bLanggan.append(lonceng, titik); bNomor.append(ikon("i-telepon")); bPrivasi.append(perisai); bPrivasi.addEventListener("click", bukaPrivasi);
+  for (const [b, t] of [[bLanggan, "Peringatan dini"], [bNomor, "Nomor darurat"], [bPrivasi, "Kebijakan privasi"]]) { b.title = t; b.setAttribute("aria-label", t); }
+  const grup = el("div", "lp-ikon-atas-grup"); tema.before(grup); grup.append(bLanggan, bNomor, bPrivasi, tema);
   // titik oranye: hanya dari data, tanpa tebakan; status belum terukur = tanpa titik
   const cekAktif = () => { let a = null; try { a = JSON.parse(localStorage.getItem("pb-peringatan") || "null"); } catch { /* tanpa penyimpanan */ }
     const kab = [...new Set((a?.kec || []).map(k => String(k.kode || "").slice(0, 4)).filter(k => k.length === 4))];

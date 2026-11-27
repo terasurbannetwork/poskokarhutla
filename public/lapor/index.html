@@ -18,13 +18,15 @@
 <script src="/halaman_awal.js" data-tema></script>
 <link href="/bnpb/bnpb.css" rel="stylesheet">
 <link href="/inti/kartu.css?v=2" rel="stylesheet">
-<link href="/lapor/lapor.css?v=233" rel="stylesheet">
+<link href="/lapor/lapor.css?v=258" rel="stylesheet">
 <link href="/lapor/selamat.css?v=3" rel="stylesheet">
+<link href="/lapor/lacak.css?v=11" rel="stylesheet">
 </head>
 <body data-tanpa-keluar>
 <svg width="0" height="0" class="lp-sr" aria-hidden="true">
   <symbol id="i-rumah-tab" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/></symbol>
   <symbol id="i-pesan" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-tagar" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></symbol>
   <symbol id="i-bantuan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
   <symbol id="i-kejadian" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></symbol>
   <symbol id="i-korban" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3M18.2 14.8c1.6.7 2.7 2.4 3 5.2"/></symbol>
@@ -51,10 +53,12 @@
   <symbol id="i-centang" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-mik" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
   <symbol id="i-daftar" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
-  <symbol id="i-tutup" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-tutup" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v6M12 16.5v.01"/></symbol>
   <symbol id="i-unduh" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-telepon" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-titik3" viewBox="0 0 24 24"><path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-bagikan" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7"/></symbol>
   <symbol id="i-kurang" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></symbol>
@@ -219,15 +223,19 @@
       <h2 class="lp-kompartemen-kepala" id="hLayanan"><svg aria-hidden="true"><use href="#i-daftar"/></svg>Apa yang ingin Anda lakukan?</h2>
       <!-- Lapor darurat masuk kisi layanan, Darurat sekali ketuk dihapus dari beranda (pemilik 25 Nov 2026) -->
       <div class="lp-layanan-kisi lp-kompartemen-isi">
-        <button class="lp-layanan-kartu utama" type="button" data-aksi="lapor" style="--foto:url(/img/bencana-banjir.jpg)">
-          <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#i-kirim"/></svg></span>
-          <b>Lapor kejadian</b><small>Ceritakan lewat obrolan. Setelah terkirim, Anda dapat nomor laporan.</small></button>
         <button class="lp-layanan-kartu darurat" type="button" data-aksi="darurat" style="--foto:url(/img/foto-pemadam.jpg)">
           <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#i-sirene"/></svg></span>
           <b>Lapor darurat</b><small>Kejadian sedang berlangsung? Cukup lokasi, jenis, dan ada korban atau tidak.</small></button>
+        <button class="lp-layanan-kartu utama" type="button" data-aksi="lapor" style="--foto:url(/img/bencana-banjir.jpg)">
+          <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#i-kirim"/></svg></span>
+          <b>Lapor kejadian</b><small>Ceritakan lewat obrolan. Setelah terkirim, Anda dapat nomor laporan.</small></button>
         <button class="lp-layanan-kartu hilang" type="button" data-aksi="hilang" style="--foto:url(/img/foto-pasca.jpg)">
           <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#i-cari"/></svg></span>
           <b>Lapor orang hilang</b><small>Kabarkan keluarga atau kerabat yang belum ditemukan sesudah bencana.</small></button>
+        <!-- baris bawah tiga kartu informasi, sejajar tiga kartu lapor di atas (pemilik 26 Nov 2026) -->
+        <button class="lp-layanan-kartu" type="button" data-aksi="alun" style="--foto:url(/img/foto-heli.jpg)">
+          <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#i-pengungsian"/></svg></span>
+          <b>Situasi bencana</b><small>Kejadian di peta per provinsi, laporan harian BNPB, dan kabar warga.</small></button>
         <button class="lp-layanan-kartu" type="button" data-aksi="info" style="--foto:url(/img/bencana-cuaca.jpg)">
           <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#i-lokasi"/></svg></span>
           <b>Info bencana, prediksi, dan sistem peringatan dini daerah</b><small>Prakiraan 3 hari, peringatan dini kecamatan, dan nomor penting.</small></button>
@@ -285,29 +293,33 @@
         <h1>Pantau laporan yang Anda kirim</h1>
         <p class="lp-hero-sub">Tiap laporan punya nomor tiket, status penanganan, dan balasan petugas.</p>
       </div>
-      <div class="lp-pita-maskot" data-maskot="laporan" aria-hidden="true"></div>
-      <aside class="lp-pita-kanan lp-ringkas-laporan" id="ringkasLaporan" aria-label="Ringkasan laporan"></aside>
+      <div class="lp-pita-kartu">
+        <div class="lp-pita-maskot" data-maskot="laporan" aria-hidden="true"></div>
+        <aside class="lp-pita-kanan lp-ringkas-laporan" id="ringkasLaporan" aria-label="Ringkasan laporan"></aside>
+      </div>
     </header>
     <div class="lp-laporan-kisi" id="daftarLaporan"></div>
   </section>
+
+  <!-- ===== layar lacak laporan di dalam aplikasi (pemilik 26 Nov 2026): isi dibangun lacak_isi.js ===== -->
+  <section class="lp-layar" id="lLacak" data-tab="lacak" hidden><div class="lk" id="lacakIsi"></div></section>
 
   <!-- ===== layar alun-alun: laporan warga yang sudah ditindaklanjuti (K30, Q14) ===== -->
   <!-- peta penuh layar, saringan dan daftar kejadian di dalam peta (pemilik 20 Nov 2026: "petanya full", "header atasnya gausah", "masuk ke dalam peta") -->
   <section class="lp-layar" id="lAlun" data-tab="alun" hidden>
     <div class="lp-alun-peta" id="petaAlun">
       <div class="lp-peta-alun"></div>
-      <aside class="lp-alun-panel" aria-label="Daftar kejadian dan status prakiraan" data-tarik-lebar-kunci="lapor-alun">
-        <div class="lp-alun-mode" id="modeAlun" role="tablist" aria-label="Tampilan peta">
+      <!-- sakelar mode dan tab Peringatan satu bilah sebaris di tengah atas peta (pemilik 26 Nov 2026: "semua sebaris rata tengah", "Kejadian dan peringatan dikeluarkan"; tombol Peringatan dihapus, tab langsung: "Peringatan gausah ada langsung aja yang lain") -->
+      <div class="lp-alun-atas" id="atasAlun">
+          <div class="lp-alun-mode" id="modeAlun" role="tablist" aria-label="Tampilan peta">
           <button type="button" role="tab" data-mode="kejadian" aria-selected="true"><svg aria-hidden="true"><use href="#i-kejadian"/></svg><span>Kejadian</span></button>
-          <button type="button" role="tab" data-mode="peringatan" aria-selected="false"><svg aria-hidden="true"><use href="#i-sirene"/></svg><span>Peringatan</span></button>
         </div>
+      </div>
+      <aside class="lp-alun-panel" aria-label="Daftar kejadian dan status prakiraan" data-tarik-lebar-kunci="lapor-alun">
         <!-- saringan status dan sumber satu kelompok di panel; jenis bencana di legenda peta (pemilik 26 Nov 2026: "Ya, pakai usul itu") -->
         <div class="lp-alun-saring" id="saringPanel"><!-- deretan Semua, Diikuti, Selesai dihapus (pemilik 26 Nov 2026: "Hilangkan ini"); tampilan selalu Semua --><div class="lp-alun-sumber" id="sumberAlun" role="tablist" aria-label="Sumber kabar" hidden></div></div><div class="lp-alun" id="daftarAlun"></div>
         <div class="lp-alun-per" id="isiPeringatan" hidden>
-          <div class="lp-alun-sumber" id="bahayaAlun" role="tablist" aria-label="Jenis bahaya"></div>
-          <ul class="lp-dp-legenda" aria-label="Arti warna"><li style="--w:var(--dp-0)">Normal</li><li style="--w:var(--dp-1)">Waspada</li><li style="--w:var(--dp-2)">Siaga</li><li style="--w:var(--dp-3)">Awas</li><li style="--w:var(--dp-belum)">Belum terukur</li></ul>
-          <p class="lp-redup lp-kecil" id="catatPeringatan" role="status"></p>
-          <div id="kartuPeringatan" hidden></div>
+          <!-- isi dibangun peringatan_potensi.js (K7) -->
         </div>
       </aside>
     </div>
@@ -358,16 +370,33 @@
           <article><span class="lp-tt-ikon"><svg aria-hidden="true"><use href="#i-kirim"/></svg></span><b>Diteruskan ke daerah</b><p>Petugas BNPB menelaah laporan, lalu meneruskannya ke BPBD kabupaten/kota tempat kejadian.</p></article>
         </div>
       </section>
+      <section class="lp-tt-blok" id="ttJenis">
+        <h2><svg aria-hidden="true"><use href="#i-pesan"/></svg>Tiga jenis laporan</h2>
+        <div class="lp-tt-jenis">
+          <article class="darurat"><span class="lp-tt-jenis-ikon"><svg aria-hidden="true"><use href="#i-sirene"/></svg></span><b>Lapor darurat</b>
+            <p>Kejadian sedang berlangsung dan perlu bantuan sekarang.</p>
+            <ul><li>Cukup lokasi, jenis bencana, dan ada korban atau orang terjebak.</li><li>Langsung muncul sebagai peringatan di meja BNPB dan BPBD setempat.</li><li>Foto dan rincian bisa menyusul lewat Tambah kabar.</li></ul>
+            <button type="button" data-aksi="darurat">Mulai lapor darurat</button></article>
+          <article class="kejadian"><span class="lp-tt-jenis-ikon"><svg aria-hidden="true"><use href="#i-kirim"/></svg></span><b>Lapor kejadian</b>
+            <p>Bencana sudah terjadi dan Anda bisa menceritakannya lengkap.</p>
+            <ul><li>Ikuti enam langkah di bawah: lokasi, jenis, urutan kejadian, dampak, kebutuhan, dan foto.</li><li>Ditelaah petugas BNPB, lalu diteruskan ke BPBD tempat kejadian.</li><li>Anda mendapat nomor tiket, PDF, dan tautan lacak.</li></ul>
+            <button type="button" data-aksi="lapor">Mulai lapor kejadian</button></article>
+          <article class="hilang"><span class="lp-tt-jenis-ikon"><svg aria-hidden="true"><use href="#i-cari"/></svg></span><b>Lapor orang hilang</b>
+            <p>Keluarga atau kerabat belum ditemukan sesudah bencana.</p>
+            <ul><li>Isi nama panggilan, umur, tinggi dan berat badan, serta ciri lain.</li><li>Lampirkan sampai 10 foto orang yang dicari, boleh dari galeri.</li><li>Petugas memakai data ini untuk mencocokkan dengan pencarian di lapangan.</li></ul>
+            <button type="button" data-aksi="hilang">Mulai lapor orang hilang</button></article>
+        </div>
+      </section>
       <section class="lp-tt-blok" id="ttCara">
         <h2><svg aria-hidden="true"><use href="#i-daftar"/></svg>Cara melapor</h2>
-        <ol class="lp-tt-langkah">
-          <li><span>1</span><div><b>Kenalkan diri</b><p>Pilih Warga atau Petugas BPBD, lalu tulis nama. Cukup sekali. Berikutnya nomor Anda dikenali.</p></div></li>
-          <li><span>2</span><div><b>Bagikan lokasi</b><p>Ketuk Pakai lokasi saat ini, atau cari desa dan nama jalan. Isi RT dan RW bila tahu.</p></div></li>
-          <li><span>3</span><div><b>Pilih jenis bencana</b><p>Banjir, longsor, cuaca ekstrem, karhutla, gempa, dan lainnya, lalu karakteristiknya.</p></div></li>
-          <li><span>4</span><div><b>Ceritakan lewat pilihan</b><p>Jawab pertanyaan tentang urutan kejadian: tanda awal, kejadian utama, dampak, dan keadaan sekarang. Tambahkan keterangan bila perlu.</p></div></li>
-          <li><span>5</span><div><b>Isi dampak dan kebutuhan</b><p>Jumlah korban, pengungsi, rumah dan fasilitas rusak, serta kebutuhan mendesak. Kosongkan bila belum tahu.</p></div></li>
-          <li><span>6</span><div><b>Kirim foto dan laporan</b><p>Ambil foto langsung dari kamera, paling banyak 10. Periksa ringkasan, lalu pilih Kirim. Anda mendapat nomor tiket, PDF, dan tautan lacak.</p></div></li>
-        </ol>
+        <div class="lp-tt-cara">
+          <div class="lp-tt-cara-kol darurat"><h3><span class="lp-tt-jenis-ikon"><svg aria-hidden="true"><use href="#i-sirene"/></svg></span>Lapor darurat</h3>
+            <ol class="lp-tt-langkah satu"><li><span>1</span><div><b>Ketuk Lapor darurat</b><p>Laporan langsung terkirim dengan titik lokasi Anda. Tanpa sinyal, laporan disimpan dan terkirim sendiri begitu ada sinyal.</p></div></li><li><span>2</span><div><b>Diterima petugas</b><p>Laporan muncul sebagai peringatan di meja BNPB dan BPBD setempat.</p></div></li><li><span>3</span><div><b>Lengkapi bila sempat</b><p>Lewat Tambah kabar, pilih jenis bencana, ada korban atau tidak, dan kirim foto. Bila ada nyawa terancam sekarang, hubungi juga 112.</p></div></li></ol></div>
+          <div class="lp-tt-cara-kol kejadian"><h3><span class="lp-tt-jenis-ikon"><svg aria-hidden="true"><use href="#i-kirim"/></svg></span>Lapor kejadian</h3>
+            <ol class="lp-tt-langkah satu"><li><span>1</span><div><b>Kenalkan diri dan lokasi</b><p>Pilih Warga atau Petugas BPBD, tulis nama, lalu ketuk Pakai lokasi saat ini atau cari desa.</p></div></li><li><span>2</span><div><b>Pilih jenis dan ceritakan</b><p>Banjir, longsor, cuaca ekstrem, karhutla, gempa, dan lainnya. Jawab pertanyaan tentang urutan kejadian.</p></div></li><li><span>3</span><div><b>Isi dampak dan kebutuhan</b><p>Korban, pengungsi, rumah dan fasilitas rusak, serta kebutuhan mendesak. Kosongkan bila belum tahu.</p></div></li><li><span>4</span><div><b>Kirim foto dan laporan</b><p>Foto langsung dari kamera, paling banyak 10. Anda mendapat nomor tiket, PDF, dan tautan lacak.</p></div></li></ol></div>
+          <div class="lp-tt-cara-kol hilang"><h3><span class="lp-tt-jenis-ikon"><svg aria-hidden="true"><use href="#i-cari"/></svg></span>Lapor orang hilang</h3>
+            <ol class="lp-tt-langkah satu"><li><span>1</span><div><b>Kenalkan diri dan lokasi</b><p>Tandai tempat orang itu terakhir terlihat.</p></div></li><li><span>2</span><div><b>Ceritakan orangnya</b><p>Nama dan nama panggilan, hubungan Anda dengannya, umur, tinggi dan berat badan, serta ciri lain.</p></div></li><li><span>3</span><div><b>Lampirkan foto</b><p>Sampai 10 foto orang yang dicari, boleh dari galeri, dan waktu terakhir terlihat.</p></div></li><li><span>4</span><div><b>Kirim</b><p>Periksa ringkasan lalu kirim. Petugas mencocokkan dengan pencarian di lapangan.</p></div></li></ol></div>
+        </div>
       </section>
       <section class="lp-tt-blok" id="ttKata">
         <h2><svg aria-hidden="true"><use href="#i-pesan"/></svg>Kata yang bisa Anda ketik</h2>
@@ -406,8 +435,8 @@
   <section class="lp-layar lp-chat" id="lChat" hidden aria-label="Percakapan laporan">
     <header class="lp-chat-kepala">
       <button class="lp-ikon" id="bKembali" type="button" aria-label="Kembali"><svg aria-hidden="true"><use href="#i-kembali"/></svg></button>
-      <img class="lp-avatar" src="/lapor/lambang-bnpb.png" alt="" width="36" height="36">
-      <div class="lp-chat-judul"><b>Pantau Bencana BNPB</b><small id="langkahTeks">Asisten AI</small></div>
+      <img class="lp-avatar" src="/lapor/logo-pantau.svg" alt="Pantau Bencana" width="36" height="36">
+      <div class="lp-chat-judul"><b>Pantau Bencana BNPB <span class="lp-jalur" id="jalurChat" hidden></span></b><small id="langkahTeks">Asisten AI</small></div>
       <button class="lp-ikon lp-isian-tombol" id="bIsian" type="button" aria-controls="panelIsian" aria-expanded="false"><svg aria-hidden="true"><use href="#i-daftar"/></svg><span id="lengkapKecil">0%</span></button>
       <button type="button" class="lp-tema lp-tema-atas" aria-label="Ganti tema terang atau gelap"><svg class="lp-tema-bulan" aria-hidden="true"><use href="#i-bulan"/></svg><svg class="lp-tema-matahari" aria-hidden="true"><use href="#i-matahari"/></svg></button>
     </header>
@@ -457,11 +486,10 @@
     <a class="lp-tab-merek" href="/lapor/"><img src="/lapor/lambang-bnpb.png" alt="" width="36" height="36"><img class="lp-logo-pantau" src="/lapor/logo-pantau.svg" alt="" width="36" height="36"><span>Pantau Bencana<small>BNPB</small></span></a>
     <button type="button" data-ke="beranda" aria-current="page"><svg aria-hidden="true"><use href="#i-rumah-tab"/></svg>Beranda</button>
     <button type="button" data-ke="laporan"><svg aria-hidden="true"><use href="#i-pesan"/></svg>Laporan<span class="lp-titik-baru" id="titikBaru" hidden></span><span class="lp-tab-jumlah" id="tabJumlah" hidden></span></button>
-    <button type="button" data-ke="alun"><svg aria-hidden="true"><use href="#i-pengungsian"/></svg>Situasi terkini</button>
+    <button type="button" data-ke="alun"><svg aria-hidden="true"><use href="#i-pengungsian"/></svg>Situasi bencana</button>
     <button type="button" data-ke="tentang"><svg aria-hidden="true"><use href="#i-bantuan"/></svg>Cara melapor</button>
     <!-- Edukasi siaga bencana di menu samping (pemilik 25 Nov 2026) -->
     <button type="button" data-aksi="edukasi"><svg aria-hidden="true"><use href="#i-daftar"/></svg>Edukasi siaga</button>
-    <button type="button" data-ke="privasi"><svg aria-hidden="true"><use href="#i-status"/></svg>Kebijakan privasi</button>
     <button type="button" class="lp-bahasa-menu" hidden aria-label="Ganti bahasa"><svg aria-hidden="true"><use href="#i-bahasa"/></svg><span>Indonesia</span></button>
     <!-- tur bisa diputar ulang kapan saja (pemilik 21 Nov 2026: "kenapa ga mulai tournya? ... ada mulai tour gitu") -->
     <button type="button" class="lp-menu-tur" id="bMulaiTur"><svg aria-hidden="true"><use href="#i-putar"/></svg><span>Mulai tur</span></button>
@@ -481,8 +509,8 @@
 <script src="/inti/antre.js" defer></script>
 <script src="/inti/tarik_lebar.js?v=1" defer></script>
 <script src="/bagi.js" defer></script>
-<script type="module" src="/lapor/lapor.js?v=191"></script>
-<script type="module" src="/lapor/peringatan.js?v=5"></script>
+<script type="module" src="/lapor/lapor.js?v=209"></script>
+<script type="module" src="/lapor/peringatan.js?v=8"></script>
 <script type="module" src="/lapor/luring.js?v=4"></script>
 <script src="/bnpb/turnstile.js" defer></script>
 <script type="module" src="/lapor/selamat.js?v=4"></script>

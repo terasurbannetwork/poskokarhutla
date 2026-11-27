@@ -107,6 +107,22 @@ export async function buatServer({hulu = "https://centurisk97.id", akar = AKAR, 
           res.writeHead(r.status, {...Object.fromEntries(r.headers), "cache-control": "no-store"}); return res.end(Buffer.from(await r.arrayBuffer()));
         }
       }
+      /* Potensi Hidromet (data/kajian-bnpb/potensi-hidromet) sebelum rutenya terbit: /api/potensi/analisis dari
+         data/raw/prediksi/analisis.json, /api/bmkg/desa dengan ASSETS = folder public lokal (BMKG bisa menolak Mac, 403) */
+      if (req.method === "GET" && /^\/api\/(potensi\/analisis|bmkg\/desa)$/.test(jalur)) {
+        const {RUTE_POTENSI} = await import(pathToFileURL(path.join(akar, "src/potensi.js")).href);
+        const fn = RUTE_POTENSI[`GET ${jalur}`];
+        if (fn) {
+          const baca = async f => { try { const t = await fs.readFile(path.join(akar, f), "utf8"); return {text: async () => t, json: async () => JSON.parse(t), size: t.length}; } catch { return null; } };
+          const MEDIA = {get: async k => k === "dampak_peringatan/analisis.json" ? baca("data/raw/prediksi/analisis.json") : null};
+          const ASSETS = {fetch: async u => { const p = new URL(typeof u === "string" ? u : u.url, "http://lokal").pathname;
+            try { return new Response(await fs.readFile(path.join(akar, "public", p))); } catch { return new Response("", {status: 404}); } }};
+          const DB = {prepare: () => ({bind: () => ({first: async () => ({n: 0}), run: async () => ({}), all: async () => ({results: []})})})};
+          globalThis.caches ??= {default: {match: async () => undefined, put: async () => {}}};
+          const r = await fn({DB, MEDIA, ASSETS, IP_SALT: "lokal"}, new Request(new URL(req.url, "http://lokal")), url, {waitUntil() {}});
+          res.writeHead(r.status, {...Object.fromEntries(r.headers), "cache-control": "no-store"}); return res.end(Buffer.from(await r.arrayBuffer()));
+        }
+      }
       const kepala = {};
       for (const [k, v] of Object.entries(req.headers)) if (!["host", "connection", "accept-encoding", "content-length"].includes(k)) kepala[k] = v;
       if (kepala.origin) kepala.origin = H.origin;

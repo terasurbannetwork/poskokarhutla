@@ -753,6 +753,16 @@ Sebelum menyentuh cakupan wilayah akun BPBD di layar mana pun (Path kuki `sesi_p
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`CW-*`), `GLOSARIUM.md`.
 
 Aturan berhentinya sama dengan §2.1. Alur masuk profil-bpbd tidak diubah (sandi lembaga di `/masuk`, pilih profil, PIN, beranda `/instansi`); tanpa sesi profil tidak ada cakupan dan tidak ada halaman peta; tidak ada sesi, tabel, atau jenis akun baru, dan satu-satunya perubahan kuki adalah `sesi_profil` berjalur `/` (K7), `sesi_instansi` tetap sempit; halaman peta dibuka untuk BPBD lewat gerbang server seperti akun pemirsa, jalur pemirsa tidak berubah; tab yang disembunyikan pemilik (`TAB_SEMBUNYI`) tetap tersembunyi; aturan wilayah satu (`cakupanMeja` di `src/lapor_meja_hak.js`), tidak disalin; Dalops BPBD baca saja dan hanya kolom daftar izin; `/bnpb/dalops` staf tidak berubah; saringan peta adalah tampilan dan tidak pernah disebut pengaman; atribut halaman tanpa nama, id, atau token; butir tanpa wilayah lengkap tidak ditebak; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/instansi/dalops` dan `http://localhost:8800/`.
+### 2.54 Potensi Bencana Hidromet (mode Peringatan Alun-alun `/lapor`, K7; modul `public/potensi/**`: tab Status, Dampak, Iklim, Analisis, Lapisan, Ringkasan, Sumber, Rekomendasi staf; kelas bahaya desa BNPB, status banjir bandang, ONI dan IOD, debit GloFAS per kab, prakiraan BMKG per desa): baca dulu, baru bangun
+
+Sebelum menyentuh mode Peringatan `/lapor` atau modul `public/potensi/**`, kelas bahaya per desa dari berkas BNPB, kode status `BDG`, analisis wilayah, rute `/api/potensi/*` atau `/api/bmkg/desa`, atau katalog rekomendasi per pihak, baca dokumen di
+`data/kajian-bnpb/potensi-hidromet/` dengan urutan otoritas ini (`public/potensi/**` dan `public/lapor/peringatan_potensi.*` milik `layar-peta`; `scripts/siklus/kelas_desa_bnpb.py` milik `siklus`; `scripts/prediksi/status_prakiraan*`, `scripts/prediksi/analisis_wilayah.py` milik `prediksi`; `src/potensi.js`, `src/rekomendasi_katalog.js` milik `warga-api`; `public/inti/dampak_peringatan.*` milik `inti-layar`; `tests/potensi/**` milik `penulis-gerbang`). Paket induk `data/kajian-bnpb/dampak-peringatan/` tetap berlaku:
+
+1. `KEPUTUSAN-POTENSI.md`: keputusan pemilik K1-K7 (K7: semua tab di mode Peringatan `/lapor`, halaman `/potensi` dihapus), rancangan D1-D21, pertanyaan terbuka Q1-Q8 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md` (status per hari, kelas kab dari kelas desa terkunci), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PH-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Rekomendasi per pihak hanya staf, tidak pernah di `public/` atau respons publik; debit dan nowcast bandang tidak menaikkan status; status dan kelas baru berpil hipotesis sampai uji balik lulus; kelas desa kosong "belum terukur", tidak pernah rendah atau 0; yang ditiru dari Foundry dan METI pola tata letak, bukan rupa atau angka; tanpa kotak tanya; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/lapor/` mode Peringatan.
 
 ## 3. Bentuk kerja
 
