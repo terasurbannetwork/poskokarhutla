@@ -9,24 +9,24 @@ Status: **Siap** = bisa dikerjakan tanpa jawaban pemilik (bawaan sudah cukup dan
 | Tiket | Isi singkat | Status | Q yang menahan |
 | --- | --- | --- | --- |
 | OH-00 | Pasang paket: bagian di AGENTS, catatan di lapor-ai | Siap | |
-| OH-01 | Ukur celah data dan daftar kejadian untuk warga | Siap | |
-| OH-02 | Fungsi murni dan uji murni | Siap | |
-| OH-03 | Migrasi `oh_*`, hak tabel, pembaca kejadian | Siap | |
-| OH-04 | Mesin obrolan: penyaring bencana dan persetujuan | Siap (teks draf Q18) | |
-| OH-05 | Foto publik turunan | Siap | |
-| OH-06 | Profil anak dan wali | Siap | |
-| OH-07 | Meja tinjau | Siap | |
-| OH-08 | Cabut, perpanjang, turun otomatis, cron | Siap | |
-| OH-09 | Rute publik dan tab publik (bendera mati) | Siap | |
-| OH-10 | Jalur menemukan orang (tanpa tayang) | Siap | |
-| OH-11 | Informasi, laporkan, tombol "Saya orang ini", protokol penyalahgunaan | Siap (nomor layanan perlu pemilik untuk dipasang) | tidak menahan kode; Q15 menahan tayang |
+| OH-01 | Ukur celah data dan daftar kejadian untuk warga | **Selesai** (27 Nov 2026, belum di-commit) | |
+| OH-02 | Fungsi murni dan uji murni | **Selesai** (27 Nov 2026, belum di-commit) | |
+| OH-03 | Migrasi `oh_*`, hak tabel, pembaca kejadian | **Selesai** (27 Nov 2026, belum di-commit) | |
+| OH-04 | Mesin obrolan: penyaring bencana dan persetujuan | **Selesai** (27 Nov 2026, belum di-commit; teks persetujuan masih draf Q18) | |
+| OH-05 | Foto publik turunan | **Selesai (bagian Worker, 27 Nov 2026, belum di-commit; layar menunggu layar-peta)** | |
+| OH-06 | Profil anak dan wali | **Selesai (bagian Worker, 27 Nov 2026, belum di-commit; layar menunggu layar-peta)** | |
+| OH-07 | Meja tinjau | **Selesai (bagian Worker, 27 Nov 2026, belum di-commit; layar menunggu layar-peta)** | |
+| OH-08 | Cabut, perpanjang, turun otomatis, cron | **Selesai** (27 Nov 2026, belum di-commit; jalur `cabut` tanpa sesi lewat `oh_info` menunggu OH-11) | |
+| OH-09 | Rute publik dan tab publik (bendera mati) | **Selesai (bagian Worker, 27 Nov 2026, belum di-commit; halaman `/lapor/hilang` dan `/lapor/h/<token>` menunggu layar-peta; entri `PUBLIK_TANPA_SESI` menunggu keputusan pemilik di daftar beku `pintu_masuk.json`)** | |
+| OH-10 | Jalur menemukan orang (tanpa tayang) | **Selesai (bagian Worker dan mesin, 27 Nov 2026, belum di-commit; tombol jalur dan `public/lapor/meja_cari.js` menunggu layar-peta; saran cocok sudah di meja OH-07)** | |
+| OH-11 | Informasi, laporkan, tombol "Saya orang ini", protokol penyalahgunaan | **Selesai (bagian Worker, 27 Nov 2026, belum di-commit; layar dan panduan `docs` menunggu; nomor layanan belum dipasang, teks rujukan hanya 112 dan kepolisian)** | tidak menahan kode; Q15 menahan tayang |
 | OH-12 | Menyalakan `OH_PUBLIK` dan tinjau pemilik | **Tertahan** | Semua Q tayang: Q1 sampai Q8, Q13 (K105), Q15 sampai Q18, Q20 sampai Q25; plus tinjauan pengacara |
 | OH-13 | Daftar publik "Ditemukan, mencari keluarga" | **Tertahan** | Q9 |
 | OH-14 | Lab pembanding foto | Siap untuk bagian tiruan, **tertahan** untuk model sungguhan | Q11, Q12 |
 | OH-15 | DPIA, tinjauan hukum, menyalakan `OH_FOTO` | **Tertahan** | Q13, Q14 |
-| OH-16 | Gerbang `gerbang-orang-hilang` | Siap | |
-| OH-17 | Dokumentasi `/docs` | Siap | |
-| OH-18 | Metrik petugas | Siap | |
+| OH-16 | Gerbang `gerbang-orang-hilang` | Selesai (27 Nov 2026) | |
+| OH-17 | Dokumentasi `/docs` | Selesai (27 Nov 2026) | |
+| OH-18 | Metrik petugas | Selesai (27 Nov 2026) | |
 | OH-19 | Uji perangkat nyata dan penutupan | **Tertahan** (pemilik) | OH-12 |
 
 Format tiap tiket: Tujuan, Berkas, Di luar, Dependensi, Pengerja, Pemeriksa, Langkah, Bukti, Pemilik.
@@ -117,6 +117,7 @@ Format tiap tiket: Tujuan, Berkas, Di luar, Dependensi, Pengerja, Pemeriksa, Lan
 - **Pengerja**: `warga-api` (rute), `layar-peta` (layar). **Pemeriksa**: `guard-api`, `security-reviewer`, `selera-angka`, `inp-reviewer`.
 - **Langkah**: kartu tinjau dengan panel privat bertanda "Hanya petugas"; setiap aksi tulis menulis `oh_riwayat` (alasan baku plus teks pendek tersaring, D31; pembacaan tidak dicatat, Q26); **daftar periksa wajib sebelum Tayang untuk dewasa**: petugas menelepon `nomor_dicari` bila ada dan menandai hasilnya (D34).
 - **Bukti**: uji 2.4, 2.5, 2.13; tinjau di `http://localhost:8800/lapor/meja.html`.
+- **Wajib dari tinjauan keamanan OH-03**: rute tayang memeriksa `layak(oh) && persetujuanSah(oh)` (dan bendera `OH_PUBLIK`) SEBELUM `ohPindah(..., "tayang")`; `ohPindah` sendiri hanya menjaga pasangan status. Rute publik OH-05 wajib mengembalikan keluaran `profilPublik` (untuk anak: `{...baris, nama: baris.inisial}`), bukan baris D1 mentah, dan memanggil `ohDaftarPublik`/`ohByToken` dengan `sejak = kini - masa tayang`.
 - **Pemilik**: meninjau tampilan.
 
 ## OH-08 Cabut, perpanjang, turun otomatis, cron
@@ -171,6 +172,7 @@ Format tiap tiket: Tujuan, Berkas, Di luar, Dependensi, Pengerja, Pemeriksa, Lan
 - **Dependensi**: OH-09, OH-11, OH-16; jawaban semua Q tayang (Q1 sampai Q8, Q13 untuk K105, Q15 sampai Q18, Q20 sampai Q25); **tinjauan pengacara wajib**: (a) teks persetujuan dan dasar hukum (Q18), (b) transfer foto ke Claude API yang **sudah berjalan lewat K105** (D33, Q13); migrasi di produksi.
 - **Pengerja**: `mekanik-mesin` (hanya konfigurasi, tanpa deploy dari agent), sesi induk. **Pemeriksa**: `security-reviewer`.
 - **Langkah**: pemilik menjawab Q; pemilik meninjau di lokal; pemilik menerapkan migrasi dan menyalakan bendera; uji manual bagian 7.
+- **Urutan migrasi dan bendera (wajib)**: pemilik menerapkan 0188 dan 0190 ke D1 produksi LEBIH DULU, baru menyalakan `OH_TULIS = "1"` (bawaan "0" di kedua wrangler; tanpa itu kiriman cari orang tidak menulis `oh_publik`), baru `OH_PUBLIK`.
 - **Bukti**: lembar manual bertanda pemilik; respons publik diperiksa dengan data uji sintetis.
 - **Pemilik**: ya, penuh.
 
@@ -216,7 +218,7 @@ Format tiap tiket: Tujuan, Berkas, Di luar, Dependensi, Pengerja, Pemeriksa, Lan
 ## OH-17 Dokumentasi
 
 - **Tujuan**: Panduan pengguna dan petugas, halaman Pengembang di `/docs`.
-- **Berkas**: `docs/centurisk97/panduan/lapor/09-orang-hilang.md`, `docs/centurisk97/pengembang/lapor/12-orang-hilang.md`, `docs/centurisk97/peta.json` (daftarkan dua halaman baru).
+- **Berkas**: `docs/centurisk97/panduan/lapor/08-orang-hilang.md`, `docs/centurisk97/pengembang/lapor/11-orang-hilang.md dan 12-orang-hilang-alur.md`, `docs/centurisk97/peta.json` (daftarkan dua halaman baru).
 - **Di luar**: nama berkas atau kode di Panduan; angka tanpa rujukan kode.
 - **Dependensi**: OH-09.
 - **Pengerja**: `docs-situs`. **Pemeriksa**: `selera-angka`.
