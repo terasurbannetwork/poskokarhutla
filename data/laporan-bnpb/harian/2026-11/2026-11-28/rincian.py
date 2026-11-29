@@ -123,7 +123,9 @@ def peta(isi_p, ke, nama, bbox, pw, ph, R_px):
     """Render satu panel (peta_kab.mjs); kembalikan isi <nama>.json (titik label px)."""
     import json, os, subprocess
     di = os.path.dirname(os.path.abspath(__file__)); sp = os.path.join(ke, f'{nama}_spek.json')
-    json.dump({'ke': ke, 'nama': nama, 'pw': pw, 'ph': ph, 'bbox': bbox, 'R': R_px,
+    akar = os.path.normpath(os.path.join(di, '..', '..', '..', '..', '..'))
+    ke_rel = os.path.relpath(ke, akar).replace(os.sep, '/')
+    json.dump({'ke': ke_rel, 'nama': nama, 'pw': pw, 'ph': ph, 'bbox': bbox, 'R': R_px,
                'lok': [{'no': n, 'prov': x['prov'], 'lokasi': x.get('lokasi_asli', x['lokasi']), 'jenis': x['jenis']} for n, x in isi_p]},
               open(sp, 'w', encoding='utf-8'), ensure_ascii=False)
     subprocess.run(['node', os.path.join(di, 'peta_kab.mjs'), sp], check=True)
@@ -149,17 +151,7 @@ def gambar(dk, H, isi):
     o = s.kotak(X0, Y0, WM, YB - Y0, 'FFFFFF', 'roundRect', ln='BFC5CC', adj=2500)
     o += s.tx(X0 + 164592, Y0 + 91440, WM - 329184, 182880, ['PETA KAB/KOTA TERDAMPAK'], sz=750, b=True, c=H.NAVY, spc=100)
     # multipanel per zona berskala sama (pemilik 20 Nov, tiru peta paparan banjir sepekan); nomor label = nomor baris tabel; legenda di bawah
-    E = 12700; MX, MY, MW = X0 + 91440, Y0 + 338328, WM - 182880; LEG = 228600
-    # 26 Nov: enam butir legenda (gempa dan kebakaran ikut) tidak muat satu baris; mesin deck menaikkan huruf di bawah 7 pt, jadi legenda dibagi dua baris
-    jenis = []
-    for x in baris:
-        if URUT_J.get(x['jenis']) not in [URUT_J.get(j) for j in jenis]: jenis.append(x['jenis'])
-    _ada_baru = any(x['jenis'] == 'banjir' and x.get('baru') for x in baris)
-    LBUTIR = [(nama_j(j), warna_j(j), False) for j in jenis] + ([('banjir baru', H.ORG, True)] if _ada_baru else [])
-    _lb = lambda bs: sum(128016 + 45720 + s.lebar_runs([(t_, H.TEKS, False)], 700) for t_, _, _ in bs) + 45720 * (len(bs) - 1)
-    LBARIS = [LBUTIR] if _lb(LBUTIR) <= MW else [LBUTIR[:(len(LBUTIR) + 1) // 2], LBUTIR[(len(LBUTIR) + 1) // 2:]]
-    LEG = 228600 + (len(LBARIS) - 1) * 164592
-    MH = YB - 91440 - LEG - MY
+    E = 12700; MX, MY, MW = X0 + 91440, Y0 + 338328, WM - 182880; LEG = 228600; MH = YB - 91440 - LEG - MY
     PITA = 14
     S, panel = tata_panel(baris, H, MW / E, MH / E, lambda t: s.lebar_runs([(t, H.ABU, True)], 700) / E, pita=PITA)
     d_no = 150876
@@ -186,19 +178,26 @@ def gambar(dk, H, isi):
             xu = px0 + pw_e - 54864 - 82296; xt = xu - 73152 - tw_; xs = xt - 45720 - lb
             o += s.garis(xs, yc + 18288, lb, H.NAVY, t=15875) + s.tx(xt, py0, tw_ + 18288, PITA * E, ['100 km'], sz=700, c=H.NAVY, an='ctr', wrap='none')
             o += s.kotak(xu, yc - 45720, 82296, 91440, H.NAVY, 'triangle')
-    # legenda jenis (pemilik 20 Nov: tabel jenis "hapus aja, ubah jadi legenda"); 25 Nov pemilik: legenda "rata tengah"
-    HB = 182880; yl0 = YB - 91440 - LEG + 45720
-    for ib, bs in enumerate(LBARIS):
-        yl = yl0 + ib * 164592
-        gap_ = 164592
-        while gap_ > 45720 and _lb(bs) - 45720 * (len(bs) - 1) + gap_ * (len(bs) - 1) > MW: gap_ -= 18288   # 22 Nov: jarak dipersempit secukupnya
-        xl = MX + (MW - (_lb(bs) - 45720 * (len(bs) - 1)) - gap_ * (len(bs) - 1)) / 2
-        for t_, w_, seru in bs:
-            d = 128016; lw_ = s.lebar_runs([(t_, H.TEKS, False)], 700)
-            o += s.kotak(xl, yl + (HB - d) // 2, d, d, w_, 'ellipse')
-            if seru: o += s.tx(xl - 20000, yl, d + 40000, HB, ['!'], sz=700, b=True, c='FFFFFF', al='ctr', an='ctr', wrap='none')
-            o += s.tx(xl + d + 45720, yl, lw_ + 18288, HB, [t_], sz=700, c=H.TEKS, an='ctr', wrap='none')
-            xl += d + 45720 + lw_ + gap_
+    # legenda jenis (pemilik 20 Nov: tabel jenis "hapus aja, ubah jadi legenda")
+    jenis = []
+    for x in baris:
+        if URUT_J.get(x['jenis']) not in [URUT_J.get(j) for j in jenis]: jenis.append(x['jenis'])
+    yl = YB - 91440 - LEG + 45720; xl = MX
+    # 22 Nov: lima jenis tidak muat selebar panel peta -> jarak antarlegenda dipersempit secukupnya
+    _lw = sum(128016 + 45720 + s.lebar_runs([(nama_j(j), H.TEKS, False)], 700) for j in jenis); gap_ = 164592
+    _ada_baru = any(x['jenis'] == 'banjir' and x.get('baru') for x in baris)
+    if _ada_baru: _lw += 128016 + 45720 + s.lebar_runs([('banjir baru', H.TEKS, False)], 700)
+    _nl = len(jenis) + (1 if _ada_baru else 0)
+    while gap_ > 45720 and _lw + gap_ * (_nl - 1) > MW: gap_ -= 18288
+    xl = MX + (MW - _lw - gap_ * (_nl - 1)) / 2   # 25 Nov pemilik: legenda "rata tengah"
+    for j in jenis:
+        d = 128016; t_ = nama_j(j); lw_ = s.lebar_runs([(t_, H.TEKS, False)], 700)
+        o += s.kotak(xl, yl + (LEG - 45720 - d) // 2, d, d, warna_j(j), 'ellipse') + s.tx(xl + d + 45720, yl, lw_ + 18288, LEG - 45720, [t_], sz=700, c=H.TEKS, an='ctr', wrap='none')
+        xl += d + 45720 + lw_ + gap_
+    if any(x['jenis'] == 'banjir' and x.get('baru') for x in baris):   # legenda lencana !
+        d = 128016; t_ = 'banjir baru'; lw_ = s.lebar_runs([(t_, H.TEKS, False)], 700)
+        o += s.kotak(xl, yl + (LEG - 45720 - d) // 2, d, d, H.ORG, 'ellipse') + s.tx(xl - 20000, yl, d + 40000, LEG - 45720, ['!'], sz=700, b=True, c='FFFFFF', al='ctr', an='ctr', wrap='none')
+        o += s.tx(xl + d + 45720, yl, lw_ + 18288, LEG - 45720, [t_], sz=700, c=H.TEKS, an='ctr', wrap='none')
     # ---- kanan: tabel
     o += s.kotak(XT, Y0, WT, YB - Y0, 'FFFFFF', 'roundRect', ln='BFC5CC', adj=2500)
     o += s.tx(XT + 164592, Y0 + 91440, 4000000, 182880, ['RINCIAN LOKASI KEJADIAN'], sz=750, b=True, c=H.NAVY, spc=100)
@@ -229,16 +228,17 @@ def gambar(dk, H, isi):
         """(KK, rumah, lain) untuk tiga lajur pil kolom DAMPAK (pemilik 20 Nov: "gabung aja, pastiin pembagian pillnya dan gaada pengulangan",
         "untuk rumah rusak sedang/berat/ringan/dll gabungin aja jadi pill rumah"). KK: angka KK, atau jiwa bila KK tidak ada. Rumah: "N rumah" dari butir
         kerusakan pertama berbentuk angka + rumah; rincian rusak ringan/sedang/berat sesudahnya dibuang (sudah termasuk N). Lain: sisa butir kerusakan."""
-        m = re.search(r'±?[\d.]+ KK', r['dampak']) or re.search(r'±?[\d.]+ jiwa', r['dampak']) or re.search(r'[\d.]+ (?:MD|hilang)', r['dampak'])   # 22 Nov: Simalungun 1 MD; 28 Nov: Garut 1 hilang
+        m = re.search(r'±?[\d.]+ KK', r['dampak']) or re.search(r'±?[\d.]+ jiwa', r['dampak']) or re.search(r'[\d.]+ MD', r['dampak'])   # 22 Nov: Simalungun 1 MD
         kk = m[0] if m else None
         ml = re.fullmatch(r'([\d.]+) jiwa luka(?:-luka| ringan)?', r['dampak'])
         if ml: kk = f'{ml[1]} luka'   # 23 Nov: Pidie Jaya dampak hanya "2 jiwa luka-luka"; pil "2 jiwa" terbaca 2 jiwa terdampak
+        mh = re.fullmatch(r'([\d.]+) jiwa hilang', r['dampak'])
+        if mh: kk = f'{mh[1]} hilang'
         butir = [] if r['kerusakan'] in ('–', 'Pendataan') else r['kerusakan'].split(', ')
         rumah = None
         if butir:
             mr = re.match(r'^(±?)([\d.]+) rumah\b ?(.*)$', butir[0])
-            if mr and mr[3].lower().startswith('terancam'): rumah = f'{mr[1]}{mr[2]} rumah terancam'; butir = [b_ for b_ in [mr[3][8:].strip()] if b_] + butir[1:]
-            elif mr: rumah = f'{mr[1]}{mr[2]} rumah'; butir = ([mr[3]] if mr[3] else []) + butir[1:]
+            if mr: rumah = f'{mr[1]}{mr[2]} rumah'; butir = ([mr[3]] if mr[3] else []) + butir[1:]
         butir = [b_ for b_ in butir if not RUSAK.match(b_)]
         lain = ', '.join(butir) or None
         if lain: lain = lain[0].upper() + lain[1:]
@@ -281,7 +281,7 @@ def gambar(dk, H, isi):
             pv = H.AKRONIM.get(H.PENDEK(x['prov']), H.PENDEK(x['prov']))
             o += s.tx(kol[1][1] + 54864, y, kol[1][2] - 54864, (m - n) * rp, [pv], sz=sz, b=True, c=H.INK, an='ctr', wrap='none')
         lok = x.get('lokasi_asli', x['lokasi']); lok = lok if lok.startswith('Kota ') else f'Kab. {lok}'
-        lok = {'Kota Administrasi Jakarta Selatan': 'Kota Jakarta Selatan', 'Kota Administrasi Jakarta Timur': 'Kota Jakarta Timur'}.get(lok, lok)   # 22 Nov: nama penuh terpotong
+        lok = {'Kota Administrasi Jakarta Selatan': 'Kota Jakarta Selatan'}.get(lok, lok)   # 22 Nov: nama penuh terpotong
         r = isi(x)
         d = min(140208, rp - 9144); xn = kol[2][1] + 54864   # bulatan nomor berwarna jenis di kiri nama kab/kota
         o += s.kotak(xn, y + (rp - d) / 2, d, d, warna_j(x['jenis']), 'ellipse') + s.tx(xn - 30000, y, d + 60000, rp, [str(n + 1)], sz=700, b=True, c='FFFFFF', al='ctr', an='ctr', wrap='none')
@@ -291,7 +291,7 @@ def gambar(dk, H, isi):
         kk, rumah, lain = pecah_dampak(r)
         # pemilik 20 Nov ("pendataan pake pill", "yang gaada pake pill isinya -", "pendataan juga bikin pill"): KK dan rumah selalu pil
         xd = kol[3][1] + 45720; wp_ = kol[3][2] - 2 * 45720   # DAMPAK: pil KK selebar kolom dikurangi celah kiri-kanan
-        if kk: o += s.pil(xd, yp, kk, H.T_NAVY, H.NAVY, 'awas_navy' if ('hilang' in kk or 'MD' in kk) else 'orang_navy', sz=620, h=hp, w=wp_)[0]
+        if kk: o += s.pil(xd, yp, kk, H.T_NAVY, H.NAVY, 'orang_navy', sz=620, h=hp, w=wp_)[0]
         else: o += pil_abu(xd, yp, wp_, hp, 'Pendataan' if r['dampak'] == 'Pendataan' else '–')
         # KERUSAKAN (pemilik 20 Nov: "yang rumah gausah dibedain", "masih berantakan, coba bagusin"): semua pil satu gaya (abu, ikon, tidak tebal),
         # selebar slot kisi yang sama untuk semua baris, kisi di tengah kolom, pil mengisi slot dari kiri supaya sejajar ke bawah

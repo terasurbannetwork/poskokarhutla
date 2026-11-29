@@ -1,17 +1,17 @@
 {
- "spek": "spek",
+ "spek": "Laporan Kejadian Bencana Harian 281126 (spek deck)",
  "pesan_kunci": "Laporan Kejadian Bencana Harian, 28-11-2026.",
  "slide": [
   {
    "nomor": 1,
    "jenis": "impor",
-   "asal": "spek#1",
+   "asal": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keluarga": [],
    "judul": null,
    "peta": null,
    "struktur": [
     "1",
-    "Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; PVMBG, 27 Nov 2026 18.00 WIB",
+    "Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
     "01  ",
     "02  ",
     "03  "
@@ -202,6 +202,8 @@
     "ikon",
     "ikon",
     "ikon",
+    "ikon",
+    "ikon",
     "ikon"
    ],
    "panel": [],
@@ -212,7 +214,7 @@
   {
    "nomor": 2,
    "jenis": "impor",
-   "asal": "spek#2",
+   "asal": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
    "keluarga": [],
    "judul": null,
    "peta": null,
@@ -374,6 +376,12 @@
     "ikon",
     "ikon",
     "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
     "ikon"
    ],
    "panel": [],
@@ -384,7 +392,7 @@
   {
    "nomor": 3,
    "jenis": "impor",
-   "asal": "spek#3",
+   "asal": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
    "keluarga": [],
    "judul": null,
    "peta": null,
@@ -477,10 +485,6 @@
      "impor"
     ],
     [
-     "E6EAF0",
-     "impor"
-    ],
-    [
      "F3F5F8",
      "impor"
     ],
@@ -554,9 +558,6 @@
     "ikon",
     "ikon",
     "ikon",
-    "ikon",
-    "ikon",
-    "ikon",
     "ikon"
    ],
    "panel": [],
@@ -567,1054 +568,1054 @@
  ],
  "angka": [
   {
-   "kunci": "turunan:spek#1#impor0.8",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor0.8",
    "tampil": "27",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor0.20",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor0.20",
    "tampil": "2026",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor1.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor1.0",
    "tampil": "9",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor3.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor3.0",
    "tampil": "7",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor6.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor6.0",
    "tampil": "2",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor9.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor9.0",
    "tampil": "9",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor11.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor11.0",
    "tampil": "7",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor13.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor13.0",
    "tampil": "2",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor15.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor15.0",
    "tampil": "3",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor17.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor17.0",
    "tampil": "2",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor18.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor18.0",
    "tampil": "1",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor20.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor20.0",
    "tampil": "1",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor22.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor22.0",
    "tampil": "1",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor24.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor24.0",
    "tampil": "1",
    "nilai": null,
-   "naskah": "spek#1",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#1#impor70.0",
-   "tampil": "3",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor71.1",
-   "tampil": "6.259",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor74.1",
-   "tampil": "5.940",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor80.1",
-   "tampil": "12",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor86.0",
-   "tampil": "2",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor87.1",
-   "tampil": "398",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor90.0",
-   "tampil": "0",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor92.0",
-   "tampil": "2",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor94.0",
-   "tampil": "25",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor96.0",
-   "tampil": "42",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor99.7",
-   "tampil": "3",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor100.7",
-   "tampil": "7",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor102.7",
-   "tampil": "5",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor103.7",
-   "tampil": "13",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor114.0",
-   "tampil": "27",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor114.3",
-   "tampil": "29",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor118.0",
-   "tampil": "27",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor118.3",
-   "tampil": "29",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor122.32",
-   "tampil": "12.211",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor124.29",
-   "tampil": "398",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor124.40",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor126.17",
-   "tampil": "4",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor127.2",
-   "tampil": "2026",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#1#impor128.0",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#1",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari PVMBG, 27 Nov 2026 18.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor1.0",
-   "tampil": "9",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor3.0",
-   "tampil": "9",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor5.0",
-   "tampil": "5",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor8.0",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor9.0",
-   "tampil": "2",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor11.0",
-   "tampil": "3",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor12.0",
-   "tampil": "100",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor14.0",
-   "tampil": "4",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor15.0",
-   "tampil": "5",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor17.0",
-   "tampil": "6",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor19.0",
-   "tampil": "8",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor20.0",
-   "tampil": "9",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor22.0",
-   "tampil": "7",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor39.0",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor41.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor73.0",
    "tampil": "2.666",
    "nilai": null,
-   "naskah": "spek#2",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#2#impor42.1",
-   "tampil": "2.010",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor45.0",
-   "tampil": "19",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor46.0",
-   "tampil": "2",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor48.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor75.0",
    "tampil": "8",
    "nilai": null,
-   "naskah": "spek#2",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#2#impor49.0",
-   "tampil": "8",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor50.0",
-   "tampil": "27",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor51.0",
-   "tampil": "3",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor53.1",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor77.1",
    "tampil": "3.585",
    "nilai": null,
-   "naskah": "spek#2",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#2#impor54.1",
-   "tampil": "3.585",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor55.0",
-   "tampil": "15",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor56.0",
-   "tampil": "5",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor57.0",
-   "tampil": "14",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor59.0",
-   "tampil": "4",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor61.1",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor80.1",
    "tampil": "5.940",
    "nilai": null,
-   "naskah": "spek#2",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#2#impor62.1",
-   "tampil": "4.568",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor63.0",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor64.0",
-   "tampil": "3",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor65.0",
-   "tampil": "26",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor67.0",
-   "tampil": "5",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor70.0",
-   "tampil": "3",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor71.0",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor73.0",
-   "tampil": "27",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor75.0",
-   "tampil": "6",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor77.1",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor86.1",
    "tampil": "12",
    "nilai": null,
-   "naskah": "spek#2",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#2#impor78.0",
-   "tampil": "12",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor80.0",
-   "tampil": "27",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor82.0",
-   "tampil": "7",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor85.0",
-   "tampil": "4",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor86.0",
-   "tampil": "2",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor87.0",
-   "tampil": "27",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor90.0",
-   "tampil": "8",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor92.1",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor93.1",
    "tampil": "398",
    "nilai": null,
-   "naskah": "spek#2",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#2#impor93.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor95.0",
    "tampil": "1",
    "nilai": null,
-   "naskah": "spek#2",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#2#impor94.0",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor95.0",
-   "tampil": "3",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor96.0",
-   "tampil": "26",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor97.0",
-   "tampil": "9",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor99.0",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor100.0",
-   "tampil": "1",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor101.0",
-   "tampil": "27",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor102.2",
-   "tampil": "2026",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor103.0",
-   "tampil": "2",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor1.0",
-   "tampil": "2",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor3.2",
-   "tampil": "25",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor3.14",
-   "tampil": "42",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor5.0",
-   "tampil": "2",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor6.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor98.0",
    "tampil": "0",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor9.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor100.0",
    "tampil": "2",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor12.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor102.0",
    "tampil": "25",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor15.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor104.0",
    "tampil": "42",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor32.8",
-   "tampil": "2026",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor35.0",
-   "tampil": "5",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor36.0",
-   "tampil": "10",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor37.0",
-   "tampil": "15",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor39.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor107.7",
    "tampil": "3",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor43.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor108.7",
    "tampil": "7",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor56.8",
-   "tampil": "2026",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor59.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor110.7",
    "tampil": "5",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor60.0",
-   "tampil": "10",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor61.0",
-   "tampil": "15",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor63.0",
-   "tampil": "5",
-   "nilai": null,
-   "naskah": "spek#3",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#3#impor67.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor111.7",
    "tampil": "13",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor79.2",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor122.0",
+   "tampil": "27",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor122.3",
+   "tampil": "29",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor126.0",
+   "tampil": "27",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor126.3",
+   "tampil": "29",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor130.35",
+   "tampil": "12.211",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor130.46",
+   "tampil": "18",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor132.50",
+   "tampil": "398",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor133.2",
    "tampil": "2026",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#1#impor134.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; Pengolahan data sistem BNPB dari BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor1.0",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor3.0",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor5.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor8.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor9.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor11.0",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor12.0",
+   "tampil": "100",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor14.0",
+   "tampil": "4",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor15.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor17.0",
+   "tampil": "6",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor19.0",
+   "tampil": "8",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor20.0",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor22.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor39.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor41.0",
+   "tampil": "2.666",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor42.1",
+   "tampil": "2.010",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor46.0",
+   "tampil": "19",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor47.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor49.0",
+   "tampil": "8",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor50.0",
+   "tampil": "8",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor51.0",
+   "tampil": "27",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor52.0",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor54.1",
+   "tampil": "3.585",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor55.1",
+   "tampil": "3.585",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor56.0",
+   "tampil": "15",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor57.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor58.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor59.0",
+   "tampil": "14",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor61.0",
+   "tampil": "4",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor63.1",
+   "tampil": "5.940",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor64.1",
+   "tampil": "4.568",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor65.0",
+   "tampil": "53",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor66.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor67.0",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor68.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor70.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor73.0",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor77.0",
+   "tampil": "27",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor79.0",
+   "tampil": "6",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor81.1",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor82.0",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor84.0",
+   "tampil": "27",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor86.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor89.0",
+   "tampil": "4",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor90.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor91.0",
+   "tampil": "27",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor94.0",
+   "tampil": "8",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor96.1",
+   "tampil": "398",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor97.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor98.0",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor99.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor100.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor101.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor102.0",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor104.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor105.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor106.0",
+   "tampil": "27",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor107.2",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#2#impor108.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor1.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
    "keyakinan": "resmi",
    "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
    "dari": []
   },
   {
-   "kunci": "turunan:spek#3#impor80.0",
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor3.2",
+   "tampil": "25",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor3.14",
+   "tampil": "42",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor5.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor6.0",
+   "tampil": "0",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor9.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor12.0",
+   "tampil": "25",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor15.0",
+   "tampil": "42",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor33.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor34.0",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor35.0",
+   "tampil": "15",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor37.0",
    "tampil": "3",
    "nilai": null,
-   "naskah": "spek#3",
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor41.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor56.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor57.0",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor58.0",
+   "tampil": "15",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor60.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor64.0",
+   "tampil": "13",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor76.2",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:Laporan Kejadian Bencana Harian 281126 (spek deck)#3#impor77.0",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
    "keyakinan": "resmi",
    "sumber": "Pengolahan data sistem BNPB dari PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; Pengolahan data sistem BNPB dari definisi status Permen ESDM 15/2011",
    "dari": []
@@ -1622,17 +1623,17 @@
  ],
  "catatan": [
   [
-   "spek#1",
+   "Laporan Kejadian Bencana Harian 281126 (spek deck)#1",
    "impor_warna",
    {
+    "F1F2F4": "F1F3F6",
     "E5E7EB": "E6EAF0",
     "D1D5DB": "C9D1E3",
-    "F1F2F4": "F1F3F6",
     "F2D3BA": "F4C3A0"
    }
   ],
   [
-   "spek#2",
+   "Laporan Kejadian Bencana Harian 281126 (spek deck)#2",
    "impor_warna",
    {
     "F6F8FA": "F3F5F8",
@@ -1645,7 +1646,7 @@
    }
   ],
   [
-   "spek#3",
+   "Laporan Kejadian Bencana Harian 281126 (spek deck)#3",
    "impor_warna",
    {
     "FBE7DC": "FBE7D6",
@@ -1663,11 +1664,11 @@
  "keputusan": [],
  "peringatan": [],
  "masukan": {
-  "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-bnpb\\data\\angka.json": "f07d7e3ced9d03ddd72354b534f786e93a3519fc6c3b3317f424f30fd6a72158",
-  "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-bnpb\\logo\\sumber-bnpb.png": "40625fac249ac73b97d4b25bcd29b48961037a80bf49ae2a789877db29bacb64",
-  "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-bnpb\\tema.json": "e01beb88bdb9217a75fcde1568ad206fcd48c6e18589e5a06fa067b73e706255",
-  "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\templat-bnpb.pptx": "acf66a00eb40f6c1e49e9baed26e2b7837924ab78d56061c797f2da8bba94262",
-  "isi.pptx": "bafd120ccc2e2a91164a19ede945772c73b537016a0457faf98f13c07f6d78f3",
-  "spek.json": "f00ecc7914abafbd99dde8c2e2e4ca48ca383d6551ac66bbed4385ba47007e30"
+  "../../../../../../../.claude/skills/ppt-konsultan/bnpb/assets/proyek-bnpb/data/angka.json": "a3e0a29bfa06bed81f08cb2f7392225674766400874d53cd81468d74cc1b95fd",
+  "../../../../../../../.claude/skills/ppt-konsultan/bnpb/assets/proyek-bnpb/logo/sumber-bnpb.png": "40625fac249ac73b97d4b25bcd29b48961037a80bf49ae2a789877db29bacb64",
+  "../../../../../../../.claude/skills/ppt-konsultan/bnpb/assets/proyek-bnpb/tema.json": "e6594fae0cc2d74401922f76d2a2cb9e86f7203bc87a46248837217bc9c6c546",
+  "../../../../../../../.claude/skills/ppt-konsultan/bnpb/assets/templat-bnpb.pptx": "acf66a00eb40f6c1e49e9baed26e2b7837924ab78d56061c797f2da8bba94262",
+  "Laporan Kejadian Bencana Harian 281126 (isi).pptx": "2616c779de7063bcf7b111ba8ea4531207a9d441a623e06d78343ad0fe34baa2",
+  "Laporan Kejadian Bencana Harian 281126 (spek deck).json": "796ac31d9c2cf336007b30640a25c7c05ddc3f613112a1683146053cf169bceb"
  }
 }

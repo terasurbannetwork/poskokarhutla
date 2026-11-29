@@ -1,6 +1,6 @@
 {
  "hari": "2026-11-28",
- "cutoff": "2026-11-28T07:00+07:00",
+ "cutoff": "07:00",
  "kejadian": [
   {
    "jenis": "banjir",
@@ -23,10 +23,7 @@
    "tangani": true,
    "perhatian": false,
    "mulai": "2026-11-19",
-   "kondisi_pil": [
-    "Masih tergenang",
-    "waspada"
-   ]
+   "dampak_pil": "2.666 KK"
   },
   {
    "jenis": "banjir",
@@ -48,10 +45,7 @@
    "tangani": false,
    "perhatian": false,
    "mulai": "2026-11-27",
-   "kondisi_pil": [
-    "Telah surut",
-    "selesai"
-   ]
+   "dampak_pil": "8 KK"
   },
   {
    "jenis": "banjir",
@@ -72,11 +66,7 @@
    },
    "tangani": true,
    "perhatian": false,
-   "mulai": "2026-11-14",
-   "kondisi_pil": [
-    "Sebagian surut",
-    "surut"
-   ]
+   "mulai": "2026-11-14"
   },
   {
    "jenis": "longsor",
@@ -84,7 +74,7 @@
    "lokasi": "Cianjur",
    "status": "belum",
    "baru": false,
-   "label": "Longsor",
+   "label": "Tanah Longsor",
    "angka": {
     "kk": 398.0
    },
@@ -96,11 +86,7 @@
    },
    "tangani": true,
    "perhatian": false,
-   "mulai": "2026-11-26",
-   "kondisi_pil": [
-    "Akses R4 terputus",
-    "waspada"
-   ]
+   "mulai": "2026-11-26"
   },
   {
    "jenis": "banjir",
@@ -121,11 +107,7 @@
    },
    "tangani": true,
    "perhatian": false,
-   "mulai": "2026-11-26",
-   "kondisi_pil": [
-    "Berangsur surut",
-    "surut"
-   ]
+   "mulai": "2026-11-26"
   },
   {
    "jenis": "longsor",
@@ -146,10 +128,6 @@
    "tangani": true,
    "perhatian": false,
    "mulai": "2026-11-27",
-   "kondisi_pil": [
-    "Pencarian korban",
-    "tangani"
-   ],
    "dampak_pil": "1 hilang"
   },
   {
@@ -168,11 +146,7 @@
    },
    "tangani": true,
    "perhatian": false,
-   "mulai": "2026-11-27",
-   "kondisi_pil": [
-    "Penanganan",
-    "tangani"
-   ]
+   "mulai": "2026-11-27"
   },
   {
    "jenis": "banjir",
@@ -193,11 +167,7 @@
    },
    "tangani": false,
    "perhatian": false,
-   "mulai": "2026-11-27",
-   "kondisi_pil": [
-    "Telah surut",
-    "selesai"
-   ]
+   "mulai": "2026-11-27"
   },
   {
    "jenis": "banjir",
@@ -215,15 +185,8 @@
    },
    "tangani": false,
    "perhatian": false,
-   "mulai": "2026-11-27",
-   "kondisi_pil": [
-    "Surut, pembersihan",
-    "tangani"
-   ]
+   "mulai": "2026-11-27"
   }
  ],
- "prioritas_baru": [
-  "93",
-  "74"
- ]
+ "prioritas_baru": []
 }

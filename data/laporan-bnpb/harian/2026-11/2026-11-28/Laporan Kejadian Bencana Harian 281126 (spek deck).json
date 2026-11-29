@@ -7,23 +7,23 @@
  "slide": [
   {
    "jenis": "impor",
-   "pptx": "data\\laporan-bnpb\\harian\\2026-11\\2026-11-28\\Laporan Kejadian Bencana Harian 281126 (isi).pptx",
-   "sumber": "Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; PVMBG, 27 Nov 2026 18.00 WIB",
+   "pptx": "data/laporan-bnpb/harian/2026-11/2026-11-28/Laporan Kejadian Bencana Harian 281126 (isi).pptx",
+   "sumber": "Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB; BMKG & PVMBG, 27 Nov 2026 18.00 WIB",
    "halaman": 2,
    "bagian": 1
   },
   {
    "jenis": "impor",
-   "pptx": "data\\laporan-bnpb\\harian\\2026-11\\2026-11-28\\Laporan Kejadian Bencana Harian 281126 (isi).pptx",
+   "pptx": "data/laporan-bnpb/harian/2026-11/2026-11-28/Laporan Kejadian Bencana Harian 281126 (isi).pptx",
    "sumber": "Laporan Harian Dit. Koordalops BNPB, 27 Nov 2026 07.00 s.d. 19.00 WIB",
-   "halaman": 6,
+   "halaman": 5,
    "bagian": 2
   },
   {
    "jenis": "impor",
-   "pptx": "data\\laporan-bnpb\\harian\\2026-11\\2026-11-28\\Laporan Kejadian Bencana Harian 281126 (isi).pptx",
+   "pptx": "data/laporan-bnpb/harian/2026-11/2026-11-28/Laporan Kejadian Bencana Harian 281126 (isi).pptx",
    "sumber": "PVMBG Badan Geologi, 27 Nov 2026 18.00 WIB; definisi status Permen ESDM 15/2011",
-   "halaman": 5,
+   "halaman": 4,
    "bagian": 3
   }
  ],
