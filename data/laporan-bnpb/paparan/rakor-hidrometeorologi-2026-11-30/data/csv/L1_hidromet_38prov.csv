@@ -1,0 +1,39 @@
+provinsi,kejadian,banjir,longsor,cuaca,korban,terdampak_rb,prak72,kec_siaga,bmkg
+Aceh,103,77,6,20,6,134.9,Awas,23,Siaga lebat
+Sumatera Utara,136,85,17,34,19,184.6,Awas,83,Siaga lebat
+Sumatera Barat,36,28,5,3,4,46.7,Awas,57,Siaga lebat
+Riau,17,15,1,1,0,21.5,Siaga,15,Waspada sedang
+Jambi,8,6,0,2,2,37.4,Siaga,6,Waspada sedang
+Sumatera Selatan,43,32,7,4,1,171.5,Awas,8,Siaga lebat
+Bengkulu,19,16,1,2,0,49.2,Awas,35,Siaga lebat
+Lampung,41,21,2,18,4,19.5,Waspada,0,Siaga lebat
+Kep. Bangka Belitung,1,0,1,0,7,0.0,Waspada,0,Siaga lebat
+Kepulauan Riau,3,0,0,3,0,0.3,Waspada,0,Waspada sedang
+DKI Jakarta,42,34,4,4,0,34.3,Waspada,0,Siaga lebat
+Jawa Barat,367,97,117,153,125,627.0,Siaga,6,Siaga lebat
+Jawa Tengah,326,97,85,144,34,703.4,Siaga,16,Waspada sedang
+DI Yogyakarta,15,2,6,7,0,1.0,Siaga,2,Waspada sedang
+Jawa Timur,237,79,34,124,15,201.9,Siaga,1,Siaga lebat
+Banten,45,32,4,9,4,356.8,Waspada,0,Siaga lebat
+Bali,14,6,3,5,5,5.0,Waspada,0,Siaga lebat
+Nusa Tenggara Barat,88,50,11,27,9,66.4,Waspada,0,Waspada sedang
+Nusa Tenggara Timur,33,8,13,12,7,21.4,Aman,0,Siaga lebat
+Kalimantan Barat,32,25,1,6,1,119.5,Siaga,1,Terpantau
+Kalimantan Tengah,11,9,0,2,0,2.3,Waspada,0,Waspada sedang
+Kalimantan Selatan,35,11,3,21,0,32.8,Waspada,0,Waspada sedang
+Kalimantan Timur,8,5,0,3,1,24.5,Waspada,0,Waspada sedang
+Kalimantan Utara,14,10,3,1,1,72.2,Waspada,0,Waspada sedang
+Sulawesi Utara,16,12,0,4,20,5.1,Waspada,0,Angin kencang
+Sulawesi Tengah,45,34,3,8,3,20.1,Waspada,0,Waspada sedang
+Sulawesi Selatan,77,20,8,49,7,31.1,Siaga,2,Waspada sedang
+Sulawesi Tenggara,9,6,0,3,0,33.5,Waspada,0,Waspada sedang
+Gorontalo,11,9,1,1,6,8.0,Aman,0,Siaga lebat
+Sulawesi Barat,9,5,1,3,0,1.5,Waspada,0,Waspada sedang
+Maluku,13,3,1,9,0,2.8,Waspada,0,Terpantau
+Maluku Utara,16,8,0,8,4,12.5,Waspada,0,Siaga lebat
+Papua,5,3,0,2,0,0.2,Waspada,0,Terpantau
+Papua Barat,0,0,0,0,0,0.0,Siaga,1,Terpantau
+Papua Selatan,0,0,0,0,0,0.0,Aman,0,Terpantau
+Papua Tengah,8,3,3,2,2,6.8,Siaga,1,Siaga lebat
+Papua Pegunungan,0,0,0,0,0,0.0,Siaga,2,Siaga lebat
+Papua Barat Daya,0,0,0,0,0,0.0,Waspada,0,Waspada sedang

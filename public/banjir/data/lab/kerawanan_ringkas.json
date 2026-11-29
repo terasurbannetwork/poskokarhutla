@@ -1,0 +1,858 @@
+{
+ "status": "Hipotesis, belum lolos uji. Uji pakai ulang: label 2022-2025 sudah pernah dibuka sekali (model_bahaya.py, 1 Nov 2026). Label dari berita (Groundsource), jadi mencerminkan sorotan media selain kejadian banjir.",
+ "sidik": {
+  "prareg": "6ecb8aeb68f866f0558f85dd8ccc13e40f6ae5cd5f5ff23c96dc1fee951bc4b1",
+  "kode": "882880e7fc26d72e9cf705d28696af0eab41bb47c928e8e468ef88fe32b74399",
+  "fitur_gabung": "febb6908abbd49ab54845d80dafe0194f5d37c3b95069b3c95066bc45a10b95e",
+  "label": "91c9ee0c93883adae6e038640cf8d17e0dbc777fc27b4d48d6540779a39edc1f"
+ },
+ "fitur_F": [
+  "elev_p10",
+  "elev_p50",
+  "elev_p90",
+  "relief",
+  "lereng_rata",
+  "lereng_p90",
+  "porsi_landai",
+  "twi_rata",
+  "twi_p90",
+  "hand_rata",
+  "hand_p50",
+  "porsi_hand2",
+  "porsi_hand5",
+  "lengkung_rata",
+  "jarak_alur_p50",
+  "kerapatan_alur",
+  "hujan_maks1_rata",
+  "hujan_maks3_rata",
+  "hujan_p99",
+  "hujan_rp10",
+  "hari_lebat",
+  "hari_sangat_lebat",
+  "hujan_tahunan",
+  "lahan_bangun",
+  "lahan_tani",
+  "lahan_pohon",
+  "lahan_semak_rumput",
+  "lahan_basah",
+  "lahan_air",
+  "lahan_terbuka",
+  "tutup_kedap",
+  "tanah_lempung",
+  "tanah_pasir",
+  "jarak_sungai100_p50",
+  "jarak_sungai1000_p50",
+  "hulu_maks_log",
+  "debit_maks_log",
+  "dilintasi_sungai100",
+  "jarak_pantai_p50",
+  "pesisir",
+  "log_luas"
+ ],
+ "fitur_R": [
+  "log_padat",
+  "log_pend",
+  "dibi_kab_100rb",
+  "ina_sedang_tinggi",
+  "ina_tinggi"
+ ],
+ "dibuang_null": [],
+ "n_th": {
+  "label": {
+   "batas_latih_F": 12.0,
+   "batas_latih_G": 8.0,
+   "batas_uji": 18.0,
+   "positif_uji": 1887,
+   "n": 7270
+  },
+  "nilai": {
+   "AHP_F": {
+    "auc": [
+     0.6701,
+     0.59,
+     0.7549
+    ],
+    "auc_pr": 0.3941,
+    "presisi_atas25": 0.4202,
+    "recall_atas25": 0.4049,
+    "selisih_vs_B_pend": [
+     -0.0193,
+     -0.1092,
+     0.071
+    ]
+   },
+   "FR_F": {
+    "auc": [
+     0.7032,
+     0.6276,
+     0.7819
+    ],
+    "auc_pr": 0.4726,
+    "presisi_atas25": 0.4664,
+    "recall_atas25": 0.4494,
+    "selisih_vs_B_pend": [
+     0.0138,
+     -0.0868,
+     0.0887
+    ]
+   },
+   "LR_F": {
+    "auc": [
+     0.7068,
+     0.6182,
+     0.7953
+    ],
+    "auc_pr": 0.4936,
+    "presisi_atas25": 0.4736,
+    "recall_atas25": 0.4563,
+    "selisih_vs_B_pend": [
+     0.0175,
+     -0.0764,
+     0.1005
+    ]
+   },
+   "RF_F": {
+    "auc": [
+     0.7686,
+     0.7012,
+     0.8352
+    ],
+    "auc_pr": 0.5561,
+    "presisi_atas25": 0.5374,
+    "recall_atas25": 0.5178,
+    "selisih_vs_B_pend": [
+     0.0793,
+     0.0028,
+     0.1446
+    ]
+   },
+   "XGB_F": {
+    "auc": [
+     0.7781,
+     0.6996,
+     0.8487
+    ],
+    "auc_pr": 0.5711,
+    "presisi_atas25": 0.5314,
+    "recall_atas25": 0.5119,
+    "selisih_vs_B_pend": [
+     0.0888,
+     0.0202,
+     0.1589
+    ],
+    "selisih_vs_XGB_F_glo": [
+     0.0032,
+     -0.0001,
+     0.0076
+    ]
+   },
+   "FR_G": {
+    "auc": [
+     0.7492,
+     0.6788,
+     0.8226
+    ],
+    "auc_pr": 0.5281,
+    "presisi_atas25": 0.5127,
+    "recall_atas25": 0.4939,
+    "selisih_vs_B_riw3": [
+     -0.1415,
+     -0.2065,
+     -0.078
+    ]
+   },
+   "LR_G": {
+    "auc": [
+     0.8729,
+     0.8331,
+     0.9155
+    ],
+    "auc_pr": 0.7339,
+    "presisi_atas25": 0.6639,
+    "recall_atas25": 0.6396,
+    "selisih_vs_B_riw3": [
+     -0.0178,
+     -0.0443,
+     0.0039
+    ]
+   },
+   "RF_G": {
+    "auc": [
+     0.8755,
+     0.8381,
+     0.9149
+    ],
+    "auc_pr": 0.7072,
+    "presisi_atas25": 0.6584,
+    "recall_atas25": 0.6343,
+    "selisih_vs_B_riw3": [
+     -0.0152,
+     -0.0399,
+     0.0104
+    ]
+   },
+   "XGB_G": {
+    "auc": [
+     0.8874,
+     0.8597,
+     0.9216
+    ],
+    "auc_pr": 0.7607,
+    "presisi_atas25": 0.692,
+    "recall_atas25": 0.6667,
+    "selisih_vs_B_riw3": [
+     -0.0033,
+     -0.0127,
+     0.009
+    ],
+    "selisih_vs_XGB_G_glo": [
+     0.0023,
+     -0.0003,
+     0.0055
+    ]
+   },
+   "XGB_F_glo": {
+    "auc": [
+     0.7749,
+     0.6955,
+     0.8464
+    ],
+    "auc_pr": 0.566,
+    "presisi_atas25": 0.5336,
+    "recall_atas25": 0.514
+   },
+   "XGB_G_glo": {
+    "auc": [
+     0.8851,
+     0.8575,
+     0.9195
+    ],
+    "auc_pr": 0.757,
+    "presisi_atas25": 0.687,
+    "recall_atas25": 0.6619
+   },
+   "B_pend": {
+    "auc": [
+     0.6893,
+     0.5934,
+     0.797
+    ],
+    "auc_pr": 0.5016,
+    "presisi_atas25": 0.4703,
+    "recall_atas25": 0.4531
+   },
+   "B_riw3": {
+    "auc": [
+     0.8907,
+     0.8669,
+     0.9199
+    ],
+    "auc_pr": 0.775,
+    "presisi_atas25": 0.709,
+    "recall_atas25": 0.6831
+   },
+   "B_riw6": {
+    "auc": [
+     0.9089,
+     0.8862,
+     0.9321
+    ],
+    "auc_pr": 0.8108,
+    "presisi_atas25": 0.7387,
+    "recall_atas25": 0.7117
+   },
+   "B_ina": {
+    "auc": [
+     0.6879,
+     0.6138,
+     0.7635
+    ],
+    "auc_pr": 0.4153,
+    "presisi_atas25": 0.4455,
+    "recall_atas25": 0.4293
+   }
+  },
+  "vonis": {
+   "AHP_F": "TIDAK LOLOS",
+   "FR_F": "TIDAK LOLOS",
+   "LR_F": "TIDAK LOLOS",
+   "RF_F": "LOLOS",
+   "XGB_F": "LOLOS",
+   "FR_G": "TIDAK LOLOS",
+   "LR_G": "TIDAK LOLOS",
+   "RF_G": "TIDAK LOLOS",
+   "XGB_G": "TIDAK LOLOS"
+  },
+  "vonis_dem": {
+   "XGB_F": "TIDAK LOLOS",
+   "XGB_G": "TIDAK LOLOS"
+  },
+  "e2_tinggal_pulau": {
+   "AHP_F": 0.6846,
+   "LR_F": 0.6656,
+   "RF_F": 0.7183,
+   "XGB_F": 0.7307,
+   "LR_G": 0.8715,
+   "RF_G": 0.8695,
+   "XGB_G": 0.8806,
+   "B_riw3": 0.8907,
+   "B_pend": 0.6893
+  },
+  "auc_per_pulau": {
+   "XGB_F": {
+    "Sumatra": 0.6749,
+    "Jawa-Bali": 0.7452,
+    "Kalimantan": 0.685,
+    "Sulawesi": 0.7778,
+    "Nusa Tenggara-Maluku-Papua": 0.8423
+   },
+   "XGB_G": {
+    "Sumatra": 0.8732,
+    "Jawa-Bali": 0.8777,
+    "Kalimantan": 0.8307,
+    "Sulawesi": 0.8823,
+    "Nusa Tenggara-Maluku-Papua": 0.9416
+   },
+   "LR_G": {
+    "Sumatra": 0.8504,
+    "Jawa-Bali": 0.8711,
+    "Kalimantan": 0.8292,
+    "Sulawesi": 0.868,
+    "Nusa Tenggara-Maluku-Papua": 0.9215
+   },
+   "B_riw3": {
+    "Sumatra": 0.871,
+    "Jawa-Bali": 0.8843,
+    "Kalimantan": 0.8575,
+    "Sulawesi": 0.8722,
+    "Nusa Tenggara-Maluku-Papua": 0.9231
+   },
+   "B_pend": {
+    "Sumatra": 0.6096,
+    "Jawa-Bali": 0.6941,
+    "Kalimantan": 0.6303,
+    "Sulawesi": 0.69,
+    "Nusa Tenggara-Maluku-Papua": 0.8239
+   },
+   "B_ina": {
+    "Sumatra": 0.6,
+    "Jawa-Bali": 0.6802,
+    "Kalimantan": 0.5795,
+    "Sulawesi": 0.6618,
+    "Nusa Tenggara-Maluku-Papua": 0.6319
+   },
+   "AHP_F": {
+    "Sumatra": 0.5241,
+    "Jawa-Bali": 0.64,
+    "Kalimantan": 0.6455,
+    "Sulawesi": 0.6645,
+    "Nusa Tenggara-Maluku-Papua": 0.5317
+   }
+  },
+  "permutasi_XGB_F": {
+   "lahan_bangun": 0.1051,
+   "tutup_kedap": 0.0551,
+   "lahan_tani": 0.0325,
+   "log_luas": 0.0211,
+   "elev_p10": 0.0092,
+   "porsi_hand2": 0.0073,
+   "hujan_tahunan": 0.0053,
+   "hujan_maks3_rata": 0.0042,
+   "debit_maks_log": 0.0034,
+   "kerapatan_alur": 0.003,
+   "lahan_basah": 0.0027,
+   "twi_rata": 0.0025,
+   "lereng_p90": 0.0018,
+   "porsi_hand5": 0.0016,
+   "porsi_landai": 0.0014,
+   "twi_p90": 0.0014,
+   "lahan_semak_rumput": 0.0014,
+   "lahan_pohon": 0.0012,
+   "tanah_pasir": 0.0012,
+   "jarak_sungai100_p50": 0.0012,
+   "lereng_rata": 0.001,
+   "jarak_alur_p50": 0.0006,
+   "elev_p50": 0.0005,
+   "relief": 0.0003,
+   "hari_lebat": 0.0003,
+   "hand_rata": 0.0002,
+   "hari_sangat_lebat": 0.0002,
+   "hand_p50": 0.0001,
+   "lengkung_rata": 0.0,
+   "pesisir": -0.0001,
+   "dilintasi_sungai100": -0.0002,
+   "tanah_lempung": -0.0003,
+   "elev_p90": -0.0004,
+   "jarak_sungai1000_p50": -0.0005,
+   "lahan_air": -0.0006,
+   "hujan_maks1_rata": -0.0007,
+   "lahan_terbuka": -0.0012,
+   "hulu_maks_log": -0.0013,
+   "jarak_pantai_p50": -0.0015,
+   "hujan_p99": -0.0024,
+   "hujan_rp10": -0.0037
+  },
+  "permutasi_LR_F": {
+   "twi_p90": 0.0916,
+   "hari_lebat": 0.0449,
+   "debit_maks_log": 0.0448,
+   "tutup_kedap": 0.044,
+   "lahan_bangun": 0.0392,
+   "hujan_maks3_rata": 0.0372,
+   "lahan_pohon": 0.0251,
+   "hujan_maks1_rata": 0.0242,
+   "porsi_hand5": 0.0234,
+   "elev_p50": 0.0169,
+   "hujan_p99": 0.0145,
+   "elev_p10": 0.0072,
+   "lahan_terbuka": 0.0068,
+   "kerapatan_alur": 0.0062,
+   "jarak_sungai100_p50": 0.0056,
+   "tanah_pasir": 0.005,
+   "hujan_tahunan": 0.0045,
+   "log_luas": 0.0044,
+   "elev_p90": 0.0032,
+   "lereng_rata": 0.003,
+   "twi_rata": 0.0028,
+   "tanah_lempung": 0.0028,
+   "lahan_tani": 0.0025,
+   "porsi_hand2": 0.0024,
+   "hand_rata": 0.0017,
+   "hulu_maks_log": 0.0016,
+   "dilintasi_sungai100": 0.0014,
+   "jarak_alur_p50": 0.0011,
+   "lahan_semak_rumput": 0.0011,
+   "lereng_p90": 0.0009,
+   "hari_sangat_lebat": 0.0008,
+   "pesisir": 0.0001,
+   "lengkung_rata": -0.0001,
+   "lahan_air": -0.0002,
+   "lahan_basah": -0.0003,
+   "hujan_rp10": -0.0005,
+   "jarak_pantai_p50": -0.0006,
+   "hand_p50": -0.0008,
+   "jarak_sungai1000_p50": -0.001,
+   "relief": -0.0023,
+   "porsi_landai": -0.0051
+  },
+  "shap_XGB_F": {
+   "lahan_bangun": 0.6664,
+   "tutup_kedap": 0.4629,
+   "lahan_tani": 0.3995,
+   "log_luas": 0.3699,
+   "elev_p10": 0.3246,
+   "tanah_lempung": 0.1548,
+   "porsi_hand2": 0.1403,
+   "hujan_tahunan": 0.1253,
+   "tanah_pasir": 0.1172,
+   "debit_maks_log": 0.1153,
+   "kerapatan_alur": 0.1099,
+   "jarak_pantai_p50": 0.1054,
+   "lereng_p90": 0.1027,
+   "lahan_semak_rumput": 0.1,
+   "jarak_sungai100_p50": 0.0927,
+   "porsi_landai": 0.0898,
+   "lahan_air": 0.0754,
+   "hujan_maks3_rata": 0.0744,
+   "porsi_hand5": 0.071,
+   "lahan_basah": 0.0707,
+   "hujan_rp10": 0.0669,
+   "elev_p50": 0.066,
+   "hujan_maks1_rata": 0.0629,
+   "lahan_pohon": 0.0621,
+   "hujan_p99": 0.0616,
+   "twi_rata": 0.0615,
+   "jarak_sungai1000_p50": 0.0596,
+   "lereng_rata": 0.0593,
+   "relief": 0.0581,
+   "hulu_maks_log": 0.0565,
+   "twi_p90": 0.0515,
+   "jarak_alur_p50": 0.0468,
+   "hari_sangat_lebat": 0.0457,
+   "hari_lebat": 0.0355,
+   "hand_p50": 0.0255,
+   "hand_rata": 0.0245,
+   "lengkung_rata": 0.0238,
+   "lahan_terbuka": 0.0231,
+   "elev_p90": 0.0209,
+   "dilintasi_sungai100": 0.0166,
+   "pesisir": 0.0035
+  },
+  "shap_XGB_G": {
+   "riwayat3": 1.3453,
+   "log_pend": 0.3579,
+   "dibi_kab_100rb": 0.3305,
+   "elev_p10": 0.1663,
+   "lahan_tani": 0.1618,
+   "lahan_bangun": 0.1597,
+   "tanah_lempung": 0.1178,
+   "ina_sedang_tinggi": 0.1129,
+   "tanah_pasir": 0.11,
+   "tutup_kedap": 0.1048,
+   "log_padat": 0.0986,
+   "log_luas": 0.0926,
+   "porsi_landai": 0.0898,
+   "elev_p50": 0.0889,
+   "jarak_pantai_p50": 0.0832,
+   "debit_maks_log": 0.0802,
+   "hulu_maks_log": 0.0787,
+   "ina_tinggi": 0.078,
+   "hujan_maks3_rata": 0.0755,
+   "lahan_semak_rumput": 0.0703,
+   "kerapatan_alur": 0.0678,
+   "lahan_pohon": 0.0676,
+   "hari_lebat": 0.0634,
+   "lahan_air": 0.0634,
+   "jarak_alur_p50": 0.0619,
+   "lereng_p90": 0.0583,
+   "jarak_sungai1000_p50": 0.058,
+   "hujan_rp10": 0.0575,
+   "lahan_basah": 0.055,
+   "hujan_tahunan": 0.0526,
+   "porsi_hand2": 0.0488,
+   "relief": 0.048,
+   "hujan_p99": 0.0473,
+   "hujan_maks1_rata": 0.0446,
+   "hari_sangat_lebat": 0.0439,
+   "jarak_sungai100_p50": 0.0375,
+   "lengkung_rata": 0.0362,
+   "lereng_rata": 0.0348,
+   "twi_rata": 0.0334,
+   "dilintasi_sungai100": 0.0323,
+   "lahan_terbuka": 0.0316,
+   "twi_p90": 0.0271,
+   "hand_rata": 0.0269,
+   "elev_p90": 0.0192,
+   "porsi_hand5": 0.0192,
+   "hand_p50": 0.0181,
+   "pesisir": 0.0096
+  },
+  "reliabilitas": {
+   "LR_G": {
+    "kotak": [
+     [
+      0.004,
+      0.008
+     ],
+     [
+      0.016,
+      0.015
+     ],
+     [
+      0.039,
+      0.051
+     ],
+     [
+      0.087,
+      0.074
+     ],
+     [
+      0.165,
+      0.11
+     ],
+     [
+      0.285,
+      0.183
+     ],
+     [
+      0.45,
+      0.3
+     ],
+     [
+      0.629,
+      0.415
+     ],
+     [
+      0.812,
+      0.576
+     ],
+     [
+      0.954,
+      0.862
+     ]
+    ],
+    "brier": 0.1342,
+    "brier_iklim": 0.1922
+   },
+   "RF_G": {
+    "kotak": [
+     [
+      0.025,
+      0.006
+     ],
+     [
+      0.051,
+      0.014
+     ],
+     [
+      0.084,
+      0.034
+     ],
+     [
+      0.13,
+      0.061
+     ],
+     [
+      0.197,
+      0.11
+     ],
+     [
+      0.289,
+      0.169
+     ],
+     [
+      0.394,
+      0.338
+     ],
+     [
+      0.499,
+      0.466
+     ],
+     [
+      0.609,
+      0.6
+     ],
+     [
+      0.78,
+      0.798
+     ]
+    ],
+    "brier": 0.1245,
+    "brier_iklim": 0.1922
+   },
+   "XGB_G": {
+    "kotak": [
+     [
+      0.004,
+      0.006
+     ],
+     [
+      0.013,
+      0.01
+     ],
+     [
+      0.03,
+      0.043
+     ],
+     [
+      0.066,
+      0.058
+     ],
+     [
+      0.134,
+      0.106
+     ],
+     [
+      0.247,
+      0.182
+     ],
+     [
+      0.414,
+      0.282
+     ],
+     [
+      0.62,
+      0.396
+     ],
+     [
+      0.831,
+      0.64
+     ],
+     [
+      0.962,
+      0.875
+     ]
+    ],
+    "brier": 0.1246,
+    "brier_iklim": 0.1922
+   },
+   "XGB_F": {
+    "kotak": [
+     [
+      0.005,
+      0.004
+     ],
+     [
+      0.02,
+      0.061
+     ],
+     [
+      0.048,
+      0.133
+     ],
+     [
+      0.086,
+      0.175
+     ],
+     [
+      0.135,
+      0.175
+     ],
+     [
+      0.197,
+      0.221
+     ],
+     [
+      0.275,
+      0.303
+     ],
+     [
+      0.382,
+      0.381
+     ],
+     [
+      0.525,
+      0.468
+     ],
+     [
+      0.774,
+      0.675
+     ]
+    ],
+    "brier": 0.1569,
+    "brier_iklim": 0.1922
+   }
+  }
+ },
+ "n_th_tunggal": {
+  "label": {
+   "batas_latih_F": 4.0,
+   "batas_latih_G": 3.0,
+   "batas_uji": 6.0,
+   "positif_uji": 2038,
+   "n": 7270
+  },
+  "nilai": {
+   "AHP_F": {
+    "auc": [
+     0.6457,
+     0.5824,
+     0.7121
+    ],
+    "auc_pr": 0.4006,
+    "presisi_atas25": 0.4252,
+    "recall_atas25": 0.3793
+   },
+   "FR_F": {
+    "auc": [
+     0.6914,
+     0.6235,
+     0.7582
+    ],
+    "auc_pr": 0.4828,
+    "presisi_atas25": 0.484,
+    "recall_atas25": 0.4318
+   },
+   "LR_F": {
+    "auc": [
+     0.7136,
+     0.6375,
+     0.7843
+    ],
+    "auc_pr": 0.521,
+    "presisi_atas25": 0.495,
+    "recall_atas25": 0.4416
+   },
+   "RF_F": {
+    "auc": [
+     0.7681,
+     0.702,
+     0.831
+    ],
+    "auc_pr": 0.5804,
+    "presisi_atas25": 0.5649,
+    "recall_atas25": 0.5039
+   },
+   "XGB_F": {
+    "auc": [
+     0.7831,
+     0.7097,
+     0.8451
+    ],
+    "auc_pr": 0.6088,
+    "presisi_atas25": 0.5666,
+    "recall_atas25": 0.5054
+   },
+   "FR_G": {
+    "auc": [
+     0.7391,
+     0.6718,
+     0.8027
+    ],
+    "auc_pr": 0.5447,
+    "presisi_atas25": 0.5341,
+    "recall_atas25": 0.4764
+   },
+   "LR_G": {
+    "auc": [
+     0.8796,
+     0.8507,
+     0.9138
+    ],
+    "auc_pr": 0.7771,
+    "presisi_atas25": 0.7294,
+    "recall_atas25": 0.6506
+   },
+   "RF_G": {
+    "auc": [
+     0.8718,
+     0.8432,
+     0.907
+    ],
+    "auc_pr": 0.7402,
+    "presisi_atas25": 0.7096,
+    "recall_atas25": 0.633
+   },
+   "XGB_G": {
+    "auc": [
+     0.8806,
+     0.8548,
+     0.9148
+    ],
+    "auc_pr": 0.777,
+    "presisi_atas25": 0.7233,
+    "recall_atas25": 0.6452
+   },
+   "B_pend": {
+    "auc": [
+     0.697,
+     0.6171,
+     0.7771
+    ],
+    "auc_pr": 0.5036,
+    "presisi_atas25": 0.4895,
+    "recall_atas25": 0.4367
+   },
+   "B_riw3": {
+    "auc": [
+     0.8606,
+     0.8325,
+     0.895
+    ],
+    "auc_pr": 0.7738,
+    "presisi_atas25": 0.7255,
+    "recall_atas25": 0.6472
+   },
+   "B_riw6": {
+    "auc": [
+     0.8843,
+     0.8542,
+     0.9121
+    ],
+    "auc_pr": 0.8032,
+    "presisi_atas25": 0.747,
+    "recall_atas25": 0.6663
+   },
+   "B_ina": {
+    "auc": [
+     0.674,
+     0.6066,
+     0.7391
+    ],
+    "auc_pr": 0.4222,
+    "presisi_atas25": 0.4549,
+    "recall_atas25": 0.4058
+   }
+  }
+ }
+}

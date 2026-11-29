@@ -1,0 +1,172 @@
+{
+  "proyek": "rakor-hidrometeorologi-301126",
+  "jenis_deck": "rakor",
+  "pertanyaan": "Situasi hidrometeorologi basah menjelang 30 November 2026 dan kesiapan BNPB serta pemerintah daerah.",
+  "inferensi": [
+    "Banyak provinsi menerima risiko prakiraan dalam jendela rapat; validasi kesiapan di level provinsi menjadi keluaran paling berguna untuk rapat.",
+    "Rekap publik per deputi dan per provinsi belum ditemukan; jangan mengubah ketiadaan publikasi menjadi status tidak siap."
+  ],
+  "celah": [
+    "Data stok logistik, kesiapan personel, cakupan EWS, rencana evakuasi, dan kebutuhan peralatan per provinsi untuk seluruh lima deputi belum tersedia pada sumber publik yang dihimpun.",
+    "Status kejadian kabupaten yang tidak disebut di ringkasan BNPB yang ditelusuri tidak disimpulkan sebagai nihil."
+  ],
+  "sub": [
+    {
+      "id": "Q1",
+      "pertanyaan": "Situasi hidrometeorologi dan paparan per provinsi",
+      "sub": [
+        {
+          "id": "Q1.1",
+          "pertanyaan": "Apa prakiraan dan pengamatan BMKG?",
+          "klaim": [
+            {
+              "teks": "BMKG menetapkan potensi hujan lebat kategori Siaga pada 9 provinsi untuk 30 November–3 Desember; 25 provinsi unik masuk prakiraan hujan sedang karena Sulawesi Utara tercantum dua kali pada rilis.",
+              "angka": "9, 25",
+              "url": "https://www.bmkg.go.id/cuaca/potensi-hujan-sepekan/prakiraan-cuaca-indonesia-sepekan-periode-27-november-03-desember-2026-musim-hujan-mulai-mendominasi-sejumlah-wilayah-kondisi-kering-masih-bertahan-di-sebagian-wilayah-indonesia-timur",
+              "lembaga": "BMKG",
+              "tanggal": "2026-11-26",
+              "status": "temuan",
+              "id": "R1"
+            },
+            {
+              "teks": "BMKG melaporkan curah hujan harian maksimum 253 mm di Bali, 221 mm di Sulawesi Tengah, dan 215,6 mm di Jawa Timur pada 22–25 November.",
+              "angka": "253, 221, 215,6",
+              "url": "https://www.bmkg.go.id/cuaca/potensi-hujan-sepekan/prakiraan-cuaca-indonesia-sepekan-periode-27-november-03-desember-2026-musim-hujan-mulai-mendominasi-sejumlah-wilayah-kondisi-kering-masih-bertahan-di-sebagian-wilayah-indonesia-timur",
+              "lembaga": "BMKG",
+              "tanggal": "2026-11-26",
+              "status": "temuan",
+              "id": "R2"
+            }
+          ]
+        },
+        {
+          "id": "Q1.2",
+          "pertanyaan": "Kejadian yang tercatat di daerah?",
+          "klaim": [
+            {
+              "teks": "Pada longsor Banjarnegara, 5 korban meninggal ditemukan, 2 orang masih dicari, 4 luka, dan 170 jiwa mengungsi.",
+              "angka": "5, 2, 4, 170",
+              "url": "https://bnpb.go.id/berita/update-operasi-sar-hari-kedua-longsor-banjarnegara-temukan-empat-korban-dua-warga-masih-dicari",
+              "lembaga": "BNPB",
+              "tanggal": "2026-11-29",
+              "status": "temuan",
+              "id": "R3"
+            },
+            {
+              "teks": "Subang: 103 KK/412 jiwa terdampak rob dan 83 rumah; Cilacap: 1 sekolah dan 3 unit toko terdampak banjir.",
+              "angka": "103, 412, 83, 1, 3",
+              "url": "https://www.bnpb.go.id/index.php/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-28-november-2026",
+              "lembaga": "BNPB",
+              "tanggal": "2026-11-28",
+              "status": "temuan",
+              "id": "R4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "pertanyaan": "Operasi yang sudah dilakukan",
+      "sub": [
+        {
+          "id": "Q2.1",
+          "pertanyaan": "Apa tindakan BNPB dan unsur terkait?",
+          "klaim": [
+            {
+              "teks": "BNPB mencatat OMC Aceh dengan 17 sortie kumulatif dan 15.000 kg NaCl hingga 25 November.",
+              "angka": "17, 15.000",
+              "url": "https://www.bnpb.go.id/berita/bnpb-intensifkan-operasi-modifikasi-cuaca-tekan-potensi-hujan-di-aceh",
+              "lembaga": "BNPB",
+              "tanggal": "2026-11-25",
+              "status": "temuan",
+              "id": "R5"
+            },
+            {
+              "teks": "BNPB menerbitkan Surat Edaran 4/2026 untuk kesiapsiagaan musim hujan kepada gubernur dan bupati/wali kota.",
+              "angka": "4/2026",
+              "url": "https://bnpb.go.id/berita/bnpb-terbitkan-delapan-langkah-kesiapsiagaan-hadapi-musim-hujan-2026-2027",
+              "lembaga": "BNPB",
+              "tanggal": "2026-10-30",
+              "status": "temuan",
+              "id": "R6"
+            },
+            {
+              "teks": "Pembagian fungsi BNPB mencakup lima kedeputian: sistem dan strategi, pencegahan, penanganan darurat, rehabilitasi dan rekonstruksi, serta logistik dan peralatan.",
+              "angka": "lima",
+              "url": "https://bnpb.go.id/index.php/struktur-organisasi-bnpb",
+              "lembaga": "BNPB",
+              "tanggal": "2026-11-28",
+              "status": "temuan",
+              "id": "R7"
+            },
+            {
+              "teks": "Gubernur Kepulauan Riau menerbitkan surat edaran kesiapsiagaan musim hujan 2026/2027; BPBD daerah merinci 7 kelompok langkah.",
+              "angka": "7 langkah",
+              "url": "https://bpbd.kepriprov.go.id/blog-64-GUBERNUR%2BKEPRI%2BTERBITKAN%2BSURAT%2BEDARAN%2BKESIAPSIAGAAN%2BMENGHADAPI%2BMUSIM%2BHUJAN%2B2026%2B2027%2C%2BPERKUAT%2BSINERGI%2BLINTAS%2BSEKTOR%2BANTISIPASI%2BBENCANA%2BHIDROMETEOROLOGI.html",
+              "lembaga": "BPBD Provinsi Kepulauan Riau",
+              "tanggal": "2026-11-06",
+              "status": "temuan",
+              "id": "R8"
+            }
+          ]
+        },
+        {
+          "id": "Q2.2",
+          "pertanyaan": "Apa pembagian fungsi dan kesiapan lintas sektor?",
+          "klaim": [
+            {
+              "teks": "Kantor SAR Cilacap menggelar apel kesiapsiagaan hidrometeorologi pada 27 November bersama unsur Potensi SAR.",
+              "angka": "27 November",
+              "url": "https://cilacap.basarnas.go.id/berita/antisipasi-bencana-musim-hujan-kantor-sar-cilacap-gelar-apel-kesiapsiagaan-hidrometeorologi-bersama-potensi-sar",
+              "lembaga": "Basarnas",
+              "tanggal": "2026-11-27",
+              "status": "temuan",
+              "id": "R9"
+            },
+            {
+              "teks": "BRIN mencatat pemetaan partisipatif risiko dilakukan warga Aceh Tamiang pada 9–18 November 2026.",
+              "angka": "9–18 November",
+              "url": "https://www.brin.go.id/news/131731/brin-libatkan-warga-petakan-risiko-banjir-di-aceh-tamiang",
+              "lembaga": "BRIN",
+              "tanggal": "2026-11-26",
+              "status": "temuan",
+              "id": "R10"
+            },
+            {
+              "teks": "Ditjen SDA menyebut 34 Balai memiliki sistem pemantauan telemetri dan posko piket banjir 24 jam pada musim hujan.",
+              "angka": "34 Balai; 24 jam",
+              "url": "https://sda.pu.go.id/post/detail/atasi_banjir_ditjen_sda_lakukan_sejumlah_aksi_",
+              "lembaga": "Kementerian Pekerjaan Umum, Ditjen SDA",
+              "tanggal": "2026-08-26",
+              "status": "temuan",
+              "id": "R11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "pertanyaan": "Risiko lanjutan dan kesiapan daerah",
+      "sub": [
+        {
+          "id": "Q3.1",
+          "pertanyaan": "Apa status kesiapan lima deputi per provinsi?",
+          "klaim": []
+        },
+        {
+          "id": "Q3.2",
+          "pertanyaan": "Apa keluaran yang perlu diminta dari rapat?",
+          "klaim": [
+            {
+              "id": "R12",
+              "teks": "Pemerintah daerah perlu mengonfirmasi status peringatan, rencana siaga, komando, dan kecukupan logistik per kabupaten/kota.",
+              "status": "inferensi"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

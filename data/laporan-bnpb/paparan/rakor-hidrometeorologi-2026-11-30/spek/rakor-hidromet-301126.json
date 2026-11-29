@@ -1,0 +1,1388 @@
+{
+ "_catatan": "Dibangun oleh bangun_bahan.py dari data nyata repo poskokarhutla untuk Rakor Kepala BNPB di Kemendagri, Senin 30 November 2026 pukul 08.00 WIB.",
+ "pesan_kunci": "Puncak musim hujan menuntut penetapan status siaga darurat lebih dini, penyelarasan stok logpal dan OMC per provinsi, serta pengawalan 5 provinsi berstatus Awas.",
+ "judul_dokumen": "Rapat Koordinasi Antisipasi Bencana Hidrometeorologi Basah",
+ "subjek_dokumen": "Kesiapsiagaan BNPB dan Pemerintah Daerah Menghadapi Puncak Musim Hujan 2026/2027",
+ "format": "kajian",
+ "kajian": "rakor-hidromet",
+ "tanggal": "2026-11-30",
+ "cut_off": "27 Nov 2026, 22.32 WIB",
+ "elemen": "setengah",
+ "bagian": [
+  {
+   "judul": "Kondisi Hidrometeorologi dan Kejadian",
+   "label": "Hidrometeorologi"
+  },
+  {
+   "judul": "Kesiapsiagaan Sistem Strategi dan Pencegahan",
+   "label": "Deputi I dan II"
+  },
+  {
+   "judul": "Operasi Darurat serta Logistik dan Pemulihan",
+   "label": "Deputi III–V"
+  },
+  {
+   "judul": "Pembagian Peran dan Keputusan Rakor",
+   "label": "Keputusan"
+  }
+ ],
+ "slide": [
+  {
+   "jenis": "sampul",
+   "layout": "putih",
+   "judul_penuh": true,
+   "skala_subjudul": 0.88,
+   "foto": "foto/kepala-rakor.jpg",
+   "kredit": "Foto: Komunikasi Kebencanaan BNPB, Ratna Riadhini Darmawan, Medan, 16 November 2026",
+   "kota": "Jakarta",
+   "subjudul": "Kesiapsiagaan BNPB dan Pemerintah Daerah Menghadapi Puncak Musim Hujan 2026/2027",
+   "penyaji": {
+    "nama": "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "jabatan": "Kepala Badan Nasional Penanggulangan Bencana"
+   },
+   "kepada": "Disampaikan kepada Mendagri dan Pimpinan K/L serta Kepala Daerah"
+  },
+  {
+   "jenis": "daftar-isi"
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 1
+  },
+  {
+   "jenis": "kesimpulan",
+   "jenis_slide": "navigasi",
+   "judul_bentuk": "deskriptif",
+   "pesan": "Ringkasan eksekutif kondisi hidrometeorologi dan kesiapsiagaan lima kedeputian BNPB.",
+   "cut_off": false,
+   "sumber": "DIBI BNPB dan BMKG serta kompilasi data kedeputian BNPB (27 November 2026)",
+   "judul": "Puncak hujan akhir November mengaktifkan kesiapsiagaan lima kedeputian BNPB di seluruh provinsi",
+   "skala_isi": 1.05,
+   "kartu": [
+    {
+     "label": "Kejadian 2026",
+     "ikon": "banjir",
+     "warna": "merah",
+     "judul": "{{angka:hid.total}} kejadian basah",
+     "isi": "Sepanjang tahun berjalan tercatat banjir bersama cuaca ekstrem dan longsor yang menewaskan {{angka:hid.md_hilang}} jiwa."
+    },
+    {
+     "label": "Prakiraan tiga hari",
+     "ikon": "peringatan",
+     "warna": "oranye",
+     "judul": "{{angka:prak.awas_prov}} provinsi status Awas",
+     "isi": "Sebanyak {{angka:prak.jiwa_jt|fmt=2}} juta jiwa bermukim di {{angka:prak.kec_tot}} kecamatan berstatus Awas dan Siaga banjir."
+    },
+    {
+     "label": "Peringatan BMKG",
+     "ikon": "cuaca-ekstrem",
+     "warna": "navy",
+     "judul": "{{angka:bmkg.siaga_prov}} provinsi Siaga lebat",
+     "isi": "BMKG menetapkan Siaga hujan lebat hingga 3 Desember 2026 meski indeks El Nino dan IOD positif masih aktif."
+    },
+    {
+     "label": "Kesiapsiagaan BNPB",
+     "ikon": "lembaga",
+     "warna": "navy",
+     "judul": "{{angka:nas.deputi}} kedeputian siap gerak",
+     "isi": "Data per provinsi dari lima kedeputian dipadukan untuk mendukung aksi dini gubernur dan bupati/walikota."
+    },
+    {
+     "label": "Deputi I dan II",
+     "ikon": "kapasitas",
+     "warna": "navy",
+     "judul": "{{angka:dep1.ikd_rendah_pct|fmt=1}}% kab/kota ber-IKD rendah",
+     "isi": "Dari {{angka:dep1.kab_ikd}} kab/kota, {{angka:dep2.desa_isolir}} desa teridentifikasi rawan terisolir saat puncak hujan."
+    },
+    {
+     "label": "Deputi III (Darurat)",
+     "ikon": "tanggap-darurat",
+     "warna": "oranye",
+     "judul": "{{angka:dep3.sk_aktif}} SK darurat aktif",
+     "isi": "Berlaku di {{angka:dep3.sk_prov}} provinsi; BNPB juga mendukung {{angka:dep3.omc_bnpb}} operasi OMC sepanjang 2026."
+    },
+    {
+     "label": "Deputi IV (LogPal)",
+     "ikon": "infrastruktur",
+     "warna": "navy",
+     "judul": "{{angka:dep4.pra_prov}} provinsi terpetakan",
+     "isi": "Stok penyangga gudang pusat dan BPBD mencakup {{angka:dep4.perahu}} perahu serta {{angka:dep4.pompa}} pompa air."
+    },
+    {
+     "label": "Deputi V (RR)",
+     "ikon": "rumah",
+     "warna": "navy",
+     "judul": "{{angka:hid.rumah_rusak}} rumah terdampak rusak",
+     "isi": "Sebanyak {{angka:dep5.trans_prov}} provinsi berada pada status Transisi Darurat ke Pemulihan."
+    }
+   ],
+   "arahan": {
+    "label": "Keputusan yang diminta dalam Rakor",
+    "ikon": "peringatan",
+    "teks": "Penetapan status Siaga Darurat dini di provinsi rawan beserta pembaruan stok LogPal dan kesiapan jalur evakuasi"
+   }
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "peta",
+   "judul_bentuk": "temuan",
+   "rasio": 0.68,
+   "pesan": "Sebaran kejadian hidrometeorologi basah 2026 per provinsi terpusat di Jawa dan Sumatera bagian utara.",
+   "cut_off": false,
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "judul": "Sebanyak {{angka:hid.total}} kejadian hidrometeorologi basah tercatat pada 2026; tiga provinsi di Jawa menyumbang {{angka:hid.top3_pct|fmt=1}}% total kejadian",
+   "utama": {
+    "judul": "Sebaran kejadian hidrometeorologi basah per provinsi 2026",
+    "ikon": "wilayah",
+    "gambar": true,
+    "peta": {
+     "mode": "koroplet",
+     "tingkat": "provinsi",
+     "skala": "air",
+     "ambang": [
+      20,
+      50,
+      100,
+      200
+     ],
+     "satuan": "Kejadian hidrometeorologi basah 2026",
+     "label": 6,
+     "label_juga": [
+      "Aceh",
+      "Sulawesi Selatan"
+     ],
+     "data": {
+      "csv": "data/csv/peta_kejadian_2026.csv",
+      "kolom": [
+       {
+        "nama": "provinsi",
+        "kepala": "Provinsi"
+       },
+       {
+        "nama": "kejadian",
+        "kepala": "Kejadian",
+        "fmt": "0"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026"
+     }
+    }
+   },
+   "panel": {
+    "judul": "Dampak nasional 2026",
+    "ikon": "data",
+    "nada": "netral",
+    "angka_besar": {
+     "mode": "kartu",
+     "tata": "kisi",
+     "kolom": 1,
+     "latar": "tint",
+     "kartu": [
+      {
+       "nilai": "{{angka:hid.md_hilang}}",
+       "satuan": "jiwa",
+       "label": "Meninggal dan hilang",
+       "ikon": "jiwa"
+      },
+      {
+       "nilai": "{{angka:hid.terdampak_jt|fmt=2}}",
+       "satuan": "juta jiwa",
+       "label": "Penduduk terdampak",
+       "ikon": "pengungsi"
+      },
+      {
+       "nilai": "{{angka:hid.rumah_rusak}}",
+       "satuan": "unit",
+       "label": "Rumah rusak terdampak",
+       "ikon": "rumah"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "rasio": 0.64,
+   "pesan": "Komposisi banjir, cuaca ekstrem, dan tanah longsor berbeda antarprovinsi.",
+   "cut_off": false,
+   "sumber": "DIBI BNPB s.d. 23 November 2026 dan Rekap Harian Pusdalops BNPB (27 November 2026)",
+   "judul": "Jawa Barat mencatat {{angka:hid.jabar}} kejadian dan Jawa Tengah {{angka:hid.jateng}}, sedangkan banjir mendominasi Sumatera Utara dan Aceh",
+   "utama": {
+    "judul": "Komposisi jenis kejadian di {{angka:hid.top10_n}} provinsi terbanyak 2026",
+    "ikon": "banjir",
+    "gambar": true,
+    "subjudul_grafik": "Jumlah kejadian per jenis bencana hidrometeorologi basah",
+    "kolom_tumpuk": {
+     "warna": [
+      "skala.air.5",
+      "oranye",
+      "kategori.geologi"
+     ],
+     "data": {
+      "csv": "data/csv/top10_komposisi_2026.csv",
+      "kolom": [
+       {
+        "nama": "provinsi",
+        "kepala": "Provinsi"
+       },
+       {
+        "nama": "banjir",
+        "kepala": "Banjir",
+        "fmt": "0"
+       },
+       {
+        "nama": "cuaca",
+        "kepala": "Cuaca ekstrem",
+        "fmt": "0"
+       },
+       {
+        "nama": "longsor",
+        "kepala": "Tanah longsor",
+        "fmt": "0"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026"
+     }
+    }
+   },
+   "panel": {
+    "judul": "Kejadian aktif 27 November 2026",
+    "ikon": "tanggap-darurat",
+    "nada": "netral",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "banjir",
+       "judul": "Aceh",
+       "isi": "Tiga wilayah (Subulussalam hingga Gayo Lues) masih mengalami genangan dan jalan rusak."
+      },
+      {
+       "ikon": "longsor",
+       "judul": "Jawa Barat",
+       "isi": "Banjir di Kab. Bandung serta longsor di Cianjur dan Garut dalam penanganan BPBD."
+      },
+      {
+       "ikon": "banjir",
+       "judul": "Jawa Tengah dan Timur",
+       "isi": "Banjir baru dilaporkan di Kab. Cilacap dan Kab. Nganjuk; genangan mulai surut."
+      },
+      {
+       "ikon": "wilayah",
+       "judul": "Kalimantan Utara",
+       "isi": "Pembersihan lumpur pascabanjir berlangsung di Kab. Nunukan."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "panel",
+   "judul_bentuk": "temuan",
+   "rasio": 0.52,
+   "pesan": "Pengamatan hujan ekstrem dan dinamika atmosfer BMKG menuntut kewaspadaan di 17 provinsi Siaga.",
+   "cut_off": false,
+   "sumber": "BMKG Prakiraan Cuaca Sepekan, 27 November s.d. 3 Desember 2026",
+   "judul": "BMKG menetapkan {{angka:bmkg.siaga_prov}} provinsi Siaga hujan lebat hingga awal Desember 2026; curah hujan pengamatan menembus {{angka:bmkg.bali_mm|fmt=1}} mm di Bali",
+   "utama": {
+    "judul": "Curah hujan harian tertinggi akhir November 2026",
+    "ikon": "cuaca-ekstrem",
+    "gambar": true,
+    "lollipop": {
+     "satuan": "Milimeter per hari (stasiun pengamatan BMKG)",
+     "data": {
+      "csv": "data/csv/bmkg_hujan_pengamatan.csv",
+      "kolom": [
+       {
+        "nama": "provinsi",
+        "kepala": "Provinsi"
+       },
+       {
+        "nama": "mm",
+        "kepala": "Curah hujan (mm)",
+        "fmt": "1"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "BMKG Prakiraan Cuaca Sepekan, 27 November s.d. 3 Desember 2026"
+     }
+    }
+   },
+   "panel": {
+    "judul": "Dinamika atmosfer dan peringatan",
+    "ikon": "peringatan",
+    "nada": "kendala",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "cuaca-ekstrem",
+       "judul": "Global dan regional",
+       "isi": "El Nino (+{{angka:iklim.enso|fmt=2}}) serta IOD (+{{angka:iklim.iod|fmt=2}}) aktif; gelombang MJO dan Rossby tetap memicu hujan."
+      },
+      {
+       "ikon": "peringatan",
+       "judul": "Sirkulasi siklonik",
+       "isi": "Terpantau di barat Aceh serta Samudra Hindia barat Bengkulu bersama Laut Jawa dan Laut Maluku."
+      },
+      {
+       "ikon": "banjir",
+       "judul": "{{angka:bmkg.siaga_prov}} provinsi Siaga",
+       "isi": "Tujuh provinsi di Sumatera, enam di Jawa hingga NTT, Gorontalo, Malut, dan dua di Papua."
+      },
+      {
+       "ikon": "cuaca-ekstrem",
+       "judul": "{{angka:bmkg.waspada_prov}} provinsi Waspada",
+       "isi": "Jateng, DIY, NTB, Kalimantan, Sulawesi, dan Papua Barat Daya; Sulut waspada angin kencang."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "tabel-peringkat",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "temuan",
+   "rasio": 0.66,
+   "pesan": "Prakiraan 72 jam menempatkan lima provinsi pada status Awas banjir.",
+   "cut_off": true,
+   "sumber": "Sistem pemantauan banjir BNPB, 27 November 2026",
+   "judul": "Prakiraan {{angka:prak.jam}} jam menandai {{angka:prak.awas_prov}} provinsi berstatus Awas dan {{angka:prak.siaga_prov}} provinsi Siaga dengan {{angka:prak.kej_aktif}} kejadian aktif",
+   "tabel": {
+    "judul_panel": "Dua belas provinsi terpapar prakiraan tertinggi (27 Nov 2026)",
+    "ikon": "banjir",
+    "peringkat": true,
+    "skala_huruf": 1.0,
+    "sorot_baris": [
+     "Sumatera Utara",
+     "Sumatera Barat",
+     "Bengkulu",
+     "Aceh",
+     "Sumatera Selatan"
+    ],
+    "data": {
+     "csv": "data/csv/prakiraan_72jam_top12.csv",
+     "kolom": [
+      {
+       "nama": "provinsi",
+       "kepala": "Provinsi",
+       "rata": "l",
+       "bobot": 1.8
+      },
+      {
+       "nama": "status",
+       "kepala": "Status",
+       "rata": "c",
+       "bobot": 0.8
+      },
+      {
+       "nama": "aktif",
+       "kepala": "Aktif",
+       "fmt": "0",
+       "bobot": 0.6
+      },
+      {
+       "nama": "hujan",
+       "kepala": "Hujan (mm)",
+       "fmt": "1",
+       "bobot": 0.9
+      },
+      {
+       "nama": "kec",
+       "kepala": "Kec.",
+       "fmt": "0",
+       "bobot": 0.6
+      },
+      {
+       "nama": "jiwa_juta",
+       "kepala": "Terpapar (jt)",
+       "fmt": "2",
+       "bobot": 0.9
+      }
+     ],
+     "keyakinan": "resmi",
+     "sumber": "Sistem pemantauan banjir BNPB, 27 November 2026"
+    }
+   },
+   "panel": {
+    "judul": "Fokus {{angka:prak.awas_prov}} provinsi status Awas",
+    "ikon": "peringatan",
+    "nada": "bahaya",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "banjir",
+       "judul": "Sumut dan Sumbar",
+       "isi": "Hujan tiga hari melebihi seratus lima puluh mm dengan kejadian aktif tertinggi."
+      },
+      {
+       "ikon": "banjir",
+       "judul": "Bengkulu dan Sumsel",
+       "isi": "Puncak hujan tiga hari mencapai seratus sembilan puluh empat mm di hulu."
+      },
+      {
+       "ikon": "banjir",
+       "judul": "Aceh",
+       "isi": "Empat kejadian aktif berjalan dengan curah hujan mencapai seratus lima puluh mm."
+      },
+      {
+       "ikon": "peringatan",
+       "judul": "Sebaran nasional",
+       "isi": "Tercatat {{angka:prak.awas_kec}} kecamatan Awas dan {{angka:prak.siaga_kec}} kecamatan Siaga banjir."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 2
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "matriks",
+   "judul_bentuk": "temuan",
+   "rasio": 0.66,
+   "pesan": "Deputi 1 memetakan ketimpangan antara paparan penduduk dan Indeks Kapasitas Daerah per provinsi.",
+   "cut_off": false,
+   "sumber": "InaRISK BNPB dan Dukcapil Kemendagri",
+   "judul": "Deputi Sistem dan Strategi mencatat {{angka:dep1.ikd_rendah}} dari {{angka:dep1.kab_ikd}} kab/kota masih berkapasitas rendah di tengah {{angka:dep1.papar_bjr_jt|fmt=1}} juta jiwa terpapar banjir",
+   "utama": {
+    "judul": "Posisi {{angka:nas.prov}} provinsi: IKD terhadap paparan penduduk",
+    "ikon": "peringatan",
+    "gambar": true,
+    "matriks": {
+     "sumbu_x": "Rerata Indeks Kapasitas Daerah (IKD)",
+     "sumbu_y": "Penduduk terpapar risiko sedang hingga tinggi banjir dan longsor (juta jiwa)",
+     "batas_x": "rerata",
+     "batas_y": "rerata",
+     "kuadran": [
+      "Paparan tinggi, kapasitas rendah",
+      "Paparan tinggi, kapasitas kuat",
+      "Paparan rendah, kapasitas rendah",
+      "Paparan rendah, kapasitas kuat"
+     ],
+     "sorot": [
+      "Sumatera Utara",
+      "Jawa Timur",
+      "Jawa Barat",
+      "Jawa Tengah",
+      "Aceh",
+      "Sulawesi Selatan"
+     ],
+     "data": {
+      "csv": "data/csv/deputi1_ikd_paparan.csv",
+      "kolom": [
+       {
+        "nama": "provinsi",
+        "kepala": "Provinsi"
+       },
+       {
+        "nama": "ikd",
+        "kepala": "IKD",
+        "fmt": "3"
+       },
+       {
+        "nama": "terpapar_juta",
+        "kepala": "Terpapar (juta)",
+        "fmt": "2"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "InaRISK BNPB dan Dukcapil Kemendagri"
+     }
+    }
+   },
+   "panel": {
+    "judul": "Tindak lanjut Deputi I per provinsi",
+    "ikon": "regulasi",
+    "nada": "netral",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "peringatan",
+       "judul": "Paparan longsor",
+       "isi": "Sebanyak {{angka:dep1.papar_lng_jt|fmt=1}} juta jiwa berada di zona longsor sedang hingga tinggi."
+      },
+      {
+       "ikon": "wilayah",
+       "judul": "Kesenjangan luar Jawa",
+       "isi": "Mayoritas kab/kota luar Jawa masih berada pada kelas IKD rendah."
+      },
+      {
+       "ikon": "regulasi",
+       "judul": "Kawal RPBD dan IKD",
+       "isi": "Dit. PERB dan Dit. PSPB mengawal penguatan kapasitas pemda (lihat Lampiran)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "rasio": 0.62,
+   "pesan": "Deputi 2 memetakan kabupaten rawan puncak musim dan desa terisolir yang memerlukan rute alternatif.",
+   "cut_off": false,
+   "sumber": "Logbook Pusdalops BNPB dan peta BPBD BNPB",
+   "judul": "Deputi Pencegahan memetakan {{angka:dep2.kab_siaga}} kab/kota rawan puncak musim hujan dan {{angka:dep2.desa_isolir}} desa rawan terisolir dengan dukungan {{angka:dep2.bpbd}} kantor BPBD",
+   "utama": {
+    "judul": "Dua belas provinsi dengan desa rawan terisolir terbanyak",
+    "ikon": "wilayah",
+    "gambar": true,
+    "lollipop": {
+     "satuan": "Jumlah desa berpotensi terisolir yang terpetakan dari logbook Pusdalops",
+     "sorot": "Aceh",
+     "data": {
+      "csv": "data/csv/deputi2_desa_terisolir.csv",
+      "kolom": [
+       {
+        "nama": "provinsi",
+        "kepala": "Provinsi"
+       },
+       {
+        "nama": "desa",
+        "kepala": "Desa terisolir",
+        "fmt": "0"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "Logbook Pusdalops BNPB dan peta BPBD BNPB"
+     }
+    }
+   },
+   "panel": {
+    "judul": "Kesiapan peringatan dini dan BPBD",
+    "ikon": "peringatan",
+    "nada": "netral",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "peringatan",
+       "judul": "Aceh dan Jateng",
+       "isi": "Aceh mencatat {{angka:dep2.aceh_isolir}} desa dan Jawa Tengah {{angka:dep2.jateng_isolir}} desa rawan terisolir."
+      },
+      {
+       "ikon": "prabencana",
+       "judul": "Gladi pra-musim",
+       "isi": "Puncak hujan memicu persiapan jalur evakuasi bersama posko serta sirine peringatan dini."
+      },
+      {
+       "ikon": "lembaga",
+       "judul": "Jaringan BPBD",
+       "isi": "Sebanyak {{angka:dep2.bpbd}} kantor BPBD provinsi dan kab/kota terpetakan di sistem."
+      },
+      {
+       "ikon": "data",
+       "judul": "Dokumen siaga",
+       "isi": "Pembaruan rencana kontingensi dan Destana terus disinkronkan bersama pemda."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 3
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "temuan",
+   "rasio": 0.64,
+   "pesan": "Deputi 3 memantau 115 SK status darurat hidrometeorologi basah aktif per 30 November 2026.",
+   "cut_off": false,
+   "sumber": "Data Status Keadaan Darurat BNPB (CKAN, Drive Pusdalops, DIBI) dan Peraturan BNPB Nomor 11 Tahun 2025",
+   "judul": "Deputi Penanganan Darurat mencatat {{angka:dep3.sk_aktif}} SK status darurat hidrometeorologi aktif di {{angka:dep3.sk_prov}} provinsi per 30 November 2026",
+   "utama": {
+    "judul": "Sepuluh provinsi SK status darurat aktif terbanyak 30 Nov 2026",
+    "ikon": "tanggap-darurat",
+    "gambar": true,
+    "kolom_tumpuk": {
+     "warna": [
+      "skala.air.4",
+      "merah",
+      "oranye"
+     ],
+     "data": {
+      "csv": "data/csv/deputi3_sk_darurat_aktif.csv",
+      "kolom": [
+       {
+        "nama": "provinsi",
+        "kepala": "Provinsi"
+       },
+       {
+        "nama": "siaga",
+        "kepala": "Siaga Darurat",
+        "fmt": "0"
+       },
+       {
+        "nama": "tanggap",
+        "kepala": "Tanggap Darurat",
+        "fmt": "0"
+       },
+       {
+        "nama": "transisi",
+        "kepala": "Transisi Darurat",
+        "fmt": "0"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "Kompilasi SK Darurat BNPB dan BMKG Modifikasi Cuaca"
+     }
+    }
+   },
+   "panel": {
+    "judul": "Komposisi status dan pembagian wilayah",
+    "ikon": "lembaga",
+    "nada": "netral",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "prabencana",
+       "judul": "Siaga Darurat",
+       "isi": "Berlaku {{angka:dep3.sk_siaga}} SK pemda sebagai dasar mobilisasi siaga awal."
+      },
+      {
+       "ikon": "tanggap-darurat",
+       "judul": "Tanggap Darurat",
+       "isi": "Berlaku {{angka:dep3.sk_tanggap}} SK di daerah yang masih mengalami banjir dan longsor aktif."
+      },
+      {
+       "ikon": "rumah",
+       "judul": "Transisi Pemulihan",
+       "isi": "Berlaku {{angka:dep3.sk_transisi}} SK, terbanyak di Sumatera Barat dan Sumatera Utara."
+      },
+      {
+       "ikon": "wilayah",
+       "judul": "Pendampingan wilayah",
+       "isi": "Tiga direktorat wilayah (Dit. Wilayah I–III) mengawal seluruh {{angka:nas.prov}} provinsi (lihat Lampiran)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "rasio": 0.62,
+   "pesan": "BNPB menggerakkan Operasi Modifikasi Cuaca untuk pengurangan curah hujan di provinsi rawan banjir.",
+   "cut_off": false,
+   "sumber": "BMKG Modifikasi Cuaca dan Laporan Operasi Udara Pusdalops BNPB (27 November 2026)",
+   "judul": "BNPB dan BMKG melaksanakan {{angka:dep3.omc_ch}} operasi modifikasi cuaca pengurangan hujan serta {{angka:dep3.omc_bnpb}} dukungan OMC di {{angka:dep3.omc_prov}} provinsi",
+   "utama": {
+    "judul": "Dua belas provinsi operasi modifikasi cuaca terbanyak 2026",
+    "ikon": "cuaca-ekstrem",
+    "gambar": true,
+    "lollipop": {
+     "satuan": "Jumlah periode operasi modifikasi cuaca tercatat sepanjang 2026",
+     "data": {
+      "csv": "data/csv/deputi3_omc_2026.csv",
+      "kolom": [
+       {
+        "nama": "provinsi",
+        "kepala": "Provinsi"
+       },
+       {
+        "nama": "operasi",
+        "kepala": "Operasi",
+        "fmt": "0"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "Kompilasi SK Darurat BNPB dan BMKG Modifikasi Cuaca"
+     }
+    }
+   },
+   "panel": {
+    "judul": "Operasi aktif dan kesiagaan OMC",
+    "ikon": "data",
+    "nada": "netral",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "cuaca-ekstrem",
+       "judul": "Operasi aktif Aceh",
+       "isi": "Tim OMC BNPB dan BMKG mengurangi curah hujan di Aceh sejak 21 November 2026."
+      },
+      {
+       "ikon": "banjir",
+       "judul": "Sumatera dan Jawa",
+       "isi": "Operasi terbanyak mencakup Sumut bersama Aceh dan Sumbar serta DKI Jakarta dan Jabar."
+      },
+      {
+       "ikon": "regulasi",
+       "judul": "Aktivasi cepat OMC",
+       "isi": "Permohonan OMC BNPB memerlukan surat penetapan status darurat kepala daerah."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "tabel-peringkat",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "temuan",
+   "rasio": 0.65,
+   "pesan": "Deputi 4 memetakan stok penyangga logistik dan peralatan serta kebutuhan pra-pemusim per provinsi.",
+   "cut_off": false,
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "judul": "Deputi Logistik dan Peralatan menyiagakan {{angka:dep4.perahu}} perahu dan {{angka:dep4.pompa}} pompa di {{angka:dep4.lg_prov}} provinsi serta memetakan kebutuhan di {{angka:dep4.pra_prov}} provinsi",
+   "tabel": {
+    "judul_panel": "Persediaan peralatan dan logistik BPBD dan Poslog per provinsi",
+    "ikon": "infrastruktur",
+    "peringkat": false,
+    "skala_huruf": 1.0,
+    "data": {
+     "csv": "data/csv/deputi4_logpal_prov.csv",
+     "kolom": [
+      {
+       "nama": "provinsi",
+       "kepala": "Provinsi / Poslog",
+       "rata": "l",
+       "bobot": 2.0
+      },
+      {
+       "nama": "perahu",
+       "kepala": "Perahu",
+       "fmt": "0",
+       "bobot": 0.7
+      },
+      {
+       "nama": "pompa",
+       "kepala": "Pompa",
+       "fmt": "0",
+       "bobot": 0.7
+      },
+      {
+       "nama": "genset",
+       "kepala": "Genset",
+       "fmt": "0",
+       "bobot": 0.7
+      },
+      {
+       "nama": "tenda",
+       "kepala": "Tenda",
+       "fmt": "0",
+       "bobot": 0.7
+      },
+      {
+       "nama": "matras",
+       "kepala": "Matras",
+       "fmt": "0",
+       "bobot": 0.8
+      },
+      {
+       "nama": "selimut",
+       "kepala": "Selimut",
+       "fmt": "0",
+       "bobot": 0.8
+      }
+     ],
+     "keyakinan": "resmi",
+     "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal"
+    }
+   },
+   "panel": {
+    "judul": "Penyangga gudang dan hibah daerah",
+    "ikon": "tanggap-darurat",
+    "nada": "netral",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "infrastruktur",
+       "judul": "Gudang penyangga",
+       "isi": "UPT Padang bersama Kualanamu memasok ulang Aceh beserta Sumut dan Sumbar."
+      },
+      {
+       "ikon": "tanggap-darurat",
+       "judul": "Bantuan LogPal",
+       "isi": "Disalurkan ke {{angka:dep4.hibah_unit}} unit pemda di {{angka:dep4.hibah_prov}} provinsi."
+      },
+      {
+       "ikon": "data",
+       "judul": "Profil pra-pemusim",
+       "isi": "Sebanyak {{angka:dep4.pra_prov}} provinsi memiliki profil kebutuhan logpal tahunan."
+      },
+      {
+       "ikon": "peringatan",
+       "judul": "Pembaruan stok BPBD",
+       "isi": "BPBD provinsi memperbarui stok melalui INALOGPAL sebelum Desember."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "rasio": 0.64,
+   "pesan": "Deputi 5 mengawal pemulihan kerusakan rumah akibat banjir dan longsor 2026 serta transisi darurat.",
+   "cut_off": false,
+   "sumber": "DIBI BNPB s.d. 23 November 2026 dan Status Darurat BNPB",
+   "judul": "Deputi Rehabilitasi dan Rekonstruksi menghadapi beban {{angka:dep5.rb}} rumah rusak berat, {{angka:dep5.rs}} rusak sedang, dan {{angka:dep5.rr}} rusak ringan sepanjang 2026",
+   "utama": {
+    "judul": "Delapan provinsi kerusakan rumah hidrometeorologi terbanyak 2026",
+    "ikon": "rumah",
+    "gambar": true,
+    "subjudul_grafik": "Unit rumah menurut tingkat kerusakan (DIBI 1 Januari s.d. 23 November 2026)",
+    "kolom_tumpuk": {
+     "warna": [
+      "merah",
+      "oranye",
+      "skala.air.3"
+     ],
+     "data": {
+      "csv": "data/csv/deputi5_rumah_rusak_2026.csv",
+      "kolom": [
+       {
+        "nama": "provinsi",
+        "kepala": "Provinsi"
+       },
+       {
+        "nama": "rb",
+        "kepala": "Rusak berat",
+        "fmt": "0"
+       },
+       {
+        "nama": "rs",
+        "kepala": "Rusak sedang",
+        "fmt": "0"
+       },
+       {
+        "nama": "rr",
+        "kepala": "Rusak ringan",
+        "fmt": "0"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026"
+     }
+    }
+   },
+   "panel": {
+    "judul": "Kesiapan transisi dan pemulihan awal",
+    "ikon": "kapasitas",
+    "nada": "netral",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "regulasi",
+       "judul": "Transisi Pemulihan",
+       "isi": "Sebanyak {{angka:dep5.trans_prov}} provinsi memiliki SK Transisi Darurat aktif."
+      },
+      {
+       "ikon": "rumah",
+       "judul": "Jitupasna pascabencana",
+       "isi": "Pemda menyusun Jitupasna saat tanggap darurat agar pemulihan tepat waktu."
+      },
+      {
+       "ikon": "pembiayaan",
+       "judul": "Kesiapan hibah RR",
+       "isi": "Verifikasi kerusakan by name by address menjadi syarat bantuan stimulan."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 4
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "panel",
+   "judul_bentuk": "temuan",
+   "rasio": 1.0,
+   "pesan": "Pembagian peran yang jelas antara pemerintah pusat dan daerah mencegah tumpang tindih saat puncak hujan.",
+   "cut_off": false,
+   "sumber": "UU Nomor 24 Tahun 2007 dan Perban BNPB 6/2025",
+   "judul": "Kesiapsiagaan hidrometeorologi basah memadukan peran {{angka:nas.prov}} provinsi, K/L, dan {{angka:nas.deputi}} kedeputian BNPB",
+   "foto_sisi": {
+    "foto": "foto/kepala-arahan.jpg",
+    "sisi": "kiri",
+    "lebar": 0.34,
+    "keterangan": "Kepala BNPB memberi arahan kesiapsiagaan operasi darurat.",
+    "kredit": "Foto: Komunikasi Kebencanaan BNPB, Danung Arifin, Lanud Halim Perdanakusuma, 18 Oktober 2026"
+   },
+   "utama": {
+    "judul": "Pembagian peran lintas tingkat pemerintahan",
+    "ikon": "lembaga",
+    "kolom_teks": {
+     "mode": "kartu",
+     "kolom": [
+      {
+       "judul": "Gubernur",
+       "isi": "Menetapkan SK Siaga Darurat tingkat provinsi lebih awal guna mengoordinasikan kab/kota serta mengaktifkan posko siaga penuh."
+      },
+      {
+       "judul": "Bupati dan Walikota",
+       "isi": "Memastikan drainase dan tanggul kritis diperiksa, menyiapkan tempat evakuasi aman, dan memperbarui data stok BPBD serta desa terisolir."
+      },
+      {
+       "judul": "Kemendagri dan K/L",
+       "isi": "Kemendagri mendorong surat edaran kesiapsiagaan pemda dan belanja tak terduga; BMKG serta Kementerian PU memasok peringatan dini dan operasi sungai."
+      },
+      {
+       "judul": "Lima Kedeputian BNPB",
+       "isi": "Menyediakan analisis risiko dan IKD (Deputi I), peringatan dan gladi (Deputi II), OMC dan komando (Deputi III), logpal (Deputi IV), serta pemulihan (Deputi V)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jenis": "rekomendasi",
+   "jenis_slide": "rekomendasi",
+   "judul_bentuk": "temuan",
+   "seri": "keputusan",
+   "keputusan": true,
+   "pesan": "Lima keputusan operasional yang diminta dari peserta Rapat Koordinasi.",
+   "cut_off": false,
+   "skala_huruf": 1.05,
+   "sumber": "Sintesis kondisi hidrometeorologi dan kesiapsiagaan kedeputian BNPB, November 2026",
+   "judul": "Sebanyak {{angka:rek.jumlah}} langkah kesiapsiagaan disepakati Kemendagri bersama kementerian terkait serta seluruh gubernur dan bupati/walikota",
+   "rekomendasi": [
+    {
+     "kode": "R-1",
+     "jenis": "regulasi",
+     "ikon": "regulasi",
+     "langkah": "Tetapkan status Siaga Darurat dini",
+     "rincian": "Lima provinsi berstatus Awas dan tujuh belas provinsi Siaga hujan lebat menetapkan atau memperpanjang SK Siaga Darurat agar OMC dan dukungan pusat dapat digerakkan cepat.",
+     "lembaga": [
+      "Gubernur dan Bupati/Walikota",
+      "Kemendagri"
+     ],
+     "waktu": "100-hari",
+     "tenggat": "Paling lambat {{angka:rek.hari_siaga}} hari pascarakor",
+     "dasar": "slide 8",
+     "risiko": "Penetapan terlambat menghambat aktivasi OMC dan pencairan dana siap pakai."
+    },
+    {
+     "kode": "R-2",
+     "jenis": "data",
+     "ikon": "data",
+     "langkah": "Lengkapi stok logpal dan posko provinsi",
+     "rincian": "Seluruh BPBD provinsi memperbarui posisi perahu, pompa, tenda, dan kebutuhan logistik pada sistem INALOGPAL serta menunjuk satu narahubung siaga.",
+     "lembaga": [
+      "BPBD Provinsi/Kab/Kota",
+      "Deputi Logistik dan Peralatan"
+     ],
+     "waktu": "100-hari",
+     "tenggat": "Paling lambat {{angka:rek.hari_posko}} hari pascarakor",
+     "dasar": "slide 15",
+     "risiko": "Kekosongan data stok BPBD memperlambat penempatan barang penyangga sebelum banjir."
+    },
+    {
+     "kode": "R-3",
+     "jenis": "infrastruktur",
+     "ikon": "peringatan",
+     "langkah": "Amankan {{angka:dep2.desa_isolir}} desa rawan terisolir",
+     "rincian": "Daerah dengan desa terisolir terbanyak seperti Aceh dan Jawa Tengah menyiapkan perahu bersama komunikasi darurat serta cadangan pangan di kecamatan.",
+     "lembaga": [
+      "Bupati/Walikota",
+      "Deputi Pencegahan"
+     ],
+     "waktu": "100-hari",
+     "tenggat": "Sebelum puncak hujan Desember 2026",
+     "dasar": "slide 11",
+     "risiko": "Desa terputus akses menghambat distribusi bantuan dan evakuasi warga rentan."
+    },
+    {
+     "kode": "R-4",
+     "jenis": "kapasitas",
+     "ikon": "cuaca-ekstrem",
+     "langkah": "Arahkan OMC berbasis prakiraan hujan",
+     "rincian": "Operasi pengurangan curah hujan diarahkan ke wilayah Awas banjir dan DAS kritis berdasarkan evaluasi BMKG serta permintaan resmi pemerintah daerah.",
+     "lembaga": [
+      "Deputi Penanganan Darurat",
+      "BMKG"
+     ],
+     "waktu": "100-hari",
+     "tenggat": "Berjalan {{angka:rek.hari_omc}} hari selama puncak musim",
+     "dasar": "slide 14",
+     "risiko": "Tanpa prioritas DAS kritis, sortie pesawat tidak tepat sasaran saat awan konvektif padat."
+    },
+    {
+     "kode": "R-5",
+     "jenis": "kapasitas",
+     "ikon": "kapasitas",
+     "langkah": "Naikkan IKD dan percepat Jitupasna",
+     "rincian": "Provinsi dengan dominasi IKD rendah dan daerah berstatus Transisi Darurat mempercepat pembaruan RPBD serta pendataan kerusakan rumah untuk dukungan pemulihan.",
+     "lembaga": [
+      "Deputi Sistem dan Strategi",
+      "Deputi RR",
+      "Pemda"
+     ],
+     "waktu": "2026-2027",
+     "tenggat": "Triwulan I tahun 2027",
+     "dasar": "slide 10",
+     "risiko": "Kapasitas daerah yang rendah membuat kejadian berulang menimbulkan kerugian lebih besar."
+    }
+   ]
+  },
+  {
+   "jenis": "penutup",
+   "foto": "foto/air-penutup-sermo.jpg",
+   "kredit": "Foto: Wikimedia Commons, Waduk Sermo, Kulon Progo, DI Yogyakarta",
+   "teks": "Terima Kasih",
+   "laporan": "Rapat Koordinasi Antisipasi Bencana Hidrometeorologi Basah"
+  },
+  {
+   "jenis": "lampiran-tabel",
+   "jenis_slide": "lampiran",
+   "judul_bentuk": "deskriptif",
+   "pesan": "Lampiran kondisi hidrometeorologi dan prakiraan per provinsi (seluruh 38 provinsi).",
+   "kode": "L1",
+   "judul_tanpa_kode": true,
+   "maks_baris": 19,
+   "sumber": "DIBI BNPB s.d. 23 Nov 2026, Sistem Banjir BNPB 27 Nov 2026, dan BMKG",
+   "judul": "Lampiran data kejadian hidrometeorologi basah 2026 dan prakiraan {{angka:prak.jam}} jam seluruh {{angka:nas.prov}} provinsi",
+   "judul_daftar": "Hidrometeorologi dan prakiraan per provinsi",
+   "data": {
+    "csv": "data/csv/L1_hidromet_38prov.csv",
+    "kolom": [
+     {
+      "nama": "provinsi",
+      "kepala": "Provinsi",
+      "rata": "l",
+      "bobot": 1.8
+     },
+     {
+      "nama": "kejadian",
+      "kepala": "Kejadian",
+      "fmt": "0",
+      "bobot": 0.7
+     },
+     {
+      "nama": "banjir",
+      "kepala": "Banjir",
+      "fmt": "0",
+      "bobot": 0.65
+     },
+     {
+      "nama": "longsor",
+      "kepala": "Longsor",
+      "fmt": "0",
+      "bobot": 0.7
+     },
+     {
+      "nama": "cuaca",
+      "kepala": "Cuaca",
+      "fmt": "0",
+      "bobot": 0.65
+     },
+     {
+      "nama": "korban",
+      "kepala": "MD/Hlg",
+      "fmt": "0",
+      "bobot": 0.65
+     },
+     {
+      "nama": "terdampak_rb",
+      "kepala": "Terdampak (rb)",
+      "fmt": "1",
+      "bobot": 0.9
+     },
+     {
+      "nama": "prak72",
+      "kepala": "Prakiraan",
+      "rata": "c",
+      "bobot": 0.8
+     },
+     {
+      "nama": "kec_siaga",
+      "kepala": "Kec.",
+      "fmt": "0",
+      "bobot": 0.55
+     },
+     {
+      "nama": "bmkg",
+      "kepala": "BMKG Sepekan",
+      "rata": "l",
+      "bobot": 1.1
+     }
+    ],
+    "keyakinan": "resmi",
+    "sumber": "DIBI BNPB s.d. 23 Nov 2026, Sistem Banjir BNPB 27 Nov 2026, BMKG 27 Nov s.d. 3 Des 2026"
+   }
+  },
+  {
+   "jenis": "lampiran-tabel",
+   "jenis_slide": "lampiran",
+   "judul_bentuk": "deskriptif",
+   "pesan": "Lampiran data kesiapsiagaan Deputi 1 dan Deputi 2 seluruh 38 provinsi.",
+   "kode": "L2",
+   "judul_tanpa_kode": true,
+   "maks_baris": 19,
+   "sumber": "InaRISK BNPB, Dukcapil Kemendagri, Logbook Pusdalops, Peta BPBD BNPB",
+   "judul": "Lampiran data Deputi Sistem dan Strategi serta Deputi Pencegahan seluruh {{angka:nas.prov}} provinsi",
+   "judul_daftar": "Data Deputi I dan Deputi II per provinsi",
+   "data": {
+    "csv": "data/csv/L2_deputi12_38prov.csv",
+    "kolom": [
+     {
+      "nama": "provinsi",
+      "kepala": "Provinsi",
+      "rata": "l",
+      "bobot": 1.9
+     },
+     {
+      "nama": "papar_bjr_rb",
+      "kepala": "Papar Bjr (rb)",
+      "fmt": "0",
+      "bobot": 0.95
+     },
+     {
+      "nama": "papar_lng_rb",
+      "kepala": "Papar Lng (rb)",
+      "fmt": "0",
+      "bobot": 0.95
+     },
+     {
+      "nama": "ikd",
+      "kepala": "IKD Rerata",
+      "fmt": "2",
+      "bobot": 0.75
+     },
+     {
+      "nama": "ikd_ren",
+      "kepala": "IKD Rnd",
+      "fmt": "0",
+      "bobot": 0.65
+     },
+     {
+      "nama": "ikd_sed_tgg",
+      "kepala": "IKD S/T",
+      "fmt": "0",
+      "bobot": 0.65
+     },
+     {
+      "nama": "kab_rawan",
+      "kepala": "Kab Rawan",
+      "fmt": "0",
+      "bobot": 0.75
+     },
+     {
+      "nama": "desa_isolir",
+      "kepala": "Desa Isolir",
+      "fmt": "0",
+      "bobot": 0.75
+     },
+     {
+      "nama": "bpbd",
+      "kepala": "BPBD",
+      "fmt": "0",
+      "bobot": 0.55
+     }
+    ],
+    "keyakinan": "resmi",
+    "sumber": "InaRISK BNPB, Dukcapil Kemendagri, Logbook Pusdalops, dan Peta BPBD BNPB"
+   }
+  },
+  {
+   "jenis": "lampiran-tabel",
+   "jenis_slide": "lampiran",
+   "judul_bentuk": "deskriptif",
+   "pesan": "Lampiran data kesiapsiagaan Deputi 3 seluruh 38 provinsi.",
+   "kode": "L3",
+   "judul_tanpa_kode": true,
+   "maks_baris": 19,
+   "sumber": "Status Darurat BNPB, BMKG Modifikasi Cuaca 2026, Perban BNPB 11/2025",
+   "judul": "Lampiran data Deputi Penanganan Darurat seluruh {{angka:nas.prov}} provinsi akhir November 2026",
+   "judul_daftar": "Data Deputi III per provinsi",
+   "data": {
+    "csv": "data/csv/L3_deputi3_38prov.csv",
+    "kolom": [
+     {
+      "nama": "provinsi",
+      "kepala": "Provinsi",
+      "rata": "l",
+      "bobot": 2.0
+     },
+     {
+      "nama": "dit_wil",
+      "kepala": "Dit. Wilayah",
+      "rata": "c",
+      "bobot": 0.9
+     },
+     {
+      "nama": "sk_siaga",
+      "kepala": "SK Siaga",
+      "fmt": "0",
+      "bobot": 0.75
+     },
+     {
+      "nama": "sk_tanggap",
+      "kepala": "SK Tanggap",
+      "fmt": "0",
+      "bobot": 0.8
+     },
+     {
+      "nama": "sk_transisi",
+      "kepala": "SK Transisi",
+      "fmt": "0",
+      "bobot": 0.8
+     },
+     {
+      "nama": "sk_total",
+      "kepala": "Total SK",
+      "fmt": "0",
+      "bobot": 0.75
+     },
+     {
+      "nama": "omc_ch",
+      "kepala": "OMC Hujan",
+      "fmt": "0",
+      "bobot": 0.8
+     },
+     {
+      "nama": "omc_bnpb",
+      "kepala": "OMC BNPB",
+      "fmt": "0",
+      "bobot": 0.8
+     }
+    ],
+    "keyakinan": "resmi",
+    "sumber": "Status Keadaan Darurat BNPB, BMKG Modifikasi Cuaca 2026, Perban BNPB Nomor 11 Tahun 2025"
+   }
+  },
+  {
+   "jenis": "lampiran-tabel",
+   "jenis_slide": "lampiran",
+   "judul_bentuk": "deskriptif",
+   "pesan": "Lampiran data kesiapsiagaan Deputi 4 seluruh 38 provinsi.",
+   "kode": "L4",
+   "judul_tanpa_kode": true,
+   "maks_baris": 19,
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "judul": "Lampiran data Deputi Logistik dan Peralatan seluruh {{angka:nas.prov}} provinsi",
+   "judul_daftar": "Data Deputi IV per provinsi",
+   "data": {
+    "csv": "data/csv/L4_deputi4_38prov.csv",
+    "kolom": [
+     {
+      "nama": "provinsi",
+      "kepala": "Provinsi",
+      "rata": "l",
+      "bobot": 2.0
+     },
+     {
+      "nama": "pra_n",
+      "kepala": "Kej. Pra-Musim",
+      "fmt": "0",
+      "bobot": 0.9
+     },
+     {
+      "nama": "pra_makan",
+      "kepala": "Keb. Makan/thn",
+      "fmt": "1",
+      "bobot": 0.9
+     },
+     {
+      "nama": "pra_tenda",
+      "kepala": "Keb. Tenda/thn",
+      "fmt": "1",
+      "bobot": 0.9
+     },
+     {
+      "nama": "lg_perahu",
+      "kepala": "Perahu BPBD",
+      "fmt": "0",
+      "bobot": 0.8
+     },
+     {
+      "nama": "lg_pompa",
+      "kepala": "Pompa BPBD",
+      "fmt": "0",
+      "bobot": 0.8
+     },
+     {
+      "nama": "lg_tenda",
+      "kepala": "Tenda BPBD",
+      "fmt": "0",
+      "bobot": 0.8
+     },
+     {
+      "nama": "hibah_unit",
+      "kepala": "Unit Hibah",
+      "fmt": "0",
+      "bobot": 0.75
+     }
+    ],
+    "keyakinan": "resmi",
+    "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap bantuan LogPal 2025–2026"
+   }
+  },
+  {
+   "jenis": "lampiran-tabel",
+   "jenis_slide": "lampiran",
+   "judul_bentuk": "deskriptif",
+   "pesan": "Lampiran beban pemulihan Deputi 5 seluruh 38 provinsi.",
+   "kode": "L5",
+   "judul_tanpa_kode": true,
+   "maks_baris": 19,
+   "sumber": "DIBI BNPB 1 Jan s.d. 23 Nov 2026 dan Status Darurat BNPB",
+   "judul": "Lampiran data Deputi Rehabilitasi dan Rekonstruksi seluruh {{angka:nas.prov}} provinsi tahun 2026",
+   "judul_daftar": "Data Deputi V per provinsi",
+   "data": {
+    "csv": "data/csv/L5_deputi5_38prov.csv",
+    "kolom": [
+     {
+      "nama": "provinsi",
+      "kepala": "Provinsi",
+      "rata": "l",
+      "bobot": 2.4
+     },
+     {
+      "nama": "rb",
+      "kepala": "Rusak Berat",
+      "fmt": "0",
+      "bobot": 0.9
+     },
+     {
+      "nama": "rs",
+      "kepala": "Rusak Sedang",
+      "fmt": "0",
+      "bobot": 0.9
+     },
+     {
+      "nama": "rr",
+      "kepala": "Rusak Ringan",
+      "fmt": "0",
+      "bobot": 0.9
+     },
+     {
+      "nama": "rtot",
+      "kepala": "Total Rusak",
+      "fmt": "0",
+      "bobot": 0.9
+     },
+     {
+      "nama": "sk_transisi",
+      "kepala": "SK Transisi Aktif",
+      "fmt": "0",
+      "bobot": 0.9
+     }
+    ],
+    "keyakinan": "resmi",
+    "sumber": "DIBI BNPB 1 Januari s.d. 23 November 2026 dan Status Darurat BNPB"
+   }
+  }
+ ]
+}

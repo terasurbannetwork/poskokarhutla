@@ -1,0 +1,61 @@
+{
+ "judul_dokumen": "",
+ "pesan_kunci": "",
+ "slide": [
+  {
+   "jenis": "sampul",
+   "judul_sampul": "",
+   "kota": "Jakarta",
+   "penyaji": {
+    "nama": "Alfatehan Septianta",
+    "jabatan": "Staf Ahli"
+   }
+  },
+  {
+   "jenis": "?",
+   "pesan": "",
+   "jenis_slide": "?",
+   "judul_bentuk": "temuan",
+   "judul": "?"
+  },
+  {
+   "jenis": "?",
+   "pesan": "",
+   "jenis_slide": "?",
+   "judul_bentuk": "temuan",
+   "judul": "?"
+  },
+  {
+   "jenis": "?",
+   "pesan": "",
+   "jenis_slide": "?",
+   "judul_bentuk": "temuan",
+   "judul": "?"
+  },
+  {
+   "jenis": "?",
+   "pesan": "",
+   "jenis_slide": "?",
+   "judul_bentuk": "temuan",
+   "judul": "?"
+  },
+  {
+   "jenis": "?",
+   "pesan": "",
+   "jenis_slide": "?",
+   "judul_bentuk": "temuan",
+   "judul": "?"
+  },
+  {
+   "jenis": "?",
+   "pesan": "",
+   "jenis_slide": "?",
+   "judul_bentuk": "temuan",
+   "judul": "?"
+  },
+  {
+   "jenis": "penutup"
+  }
+ ],
+ "format": "daerah"
+}
