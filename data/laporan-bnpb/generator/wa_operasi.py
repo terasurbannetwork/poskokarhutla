@@ -159,8 +159,9 @@ def operasi(teks):
             # "Pada *13 November*, hujan di *TNTP* memadamkan ..." (Kalteng 14 Nov): tanggal di depan, tanpa kata "dilaporkan"
             hujan = {'intensitas': '', 'lokasi': h5.group(3), 'tanggal': dt.date(tanggal.year, BULAN[h5.group(2).lower()], int(h5.group(1)))
                      if h5.group(2).lower() in BULAN else tanggal}
-        tg = h and not h2 and re.search(r'tanggal \*?(\d{1,2}) (\w+)', isi[isi.rfind('\n', 0, h.start()) + 1:h.end()])   # "Hujan ... dilaporkan tanggal 26 Oktober 2026 di *X*" (Jambi 28 Okt)
-        if hujan and tg:
+        tg = h and not h2 and re.search(r'(?:tanggal|[Pp]ada) \*?(\d{1,2}) (\w+)', isi[isi.rfind('\n', 0, h.start()) + 1:h.end()])   # "Hujan ... dilaporkan tanggal 26 Oktober 2026 di *X*" (Jambi 28 Okt)
+        # "Pada *18 November*, hujan dilaporkan terjadi di *TNTP*" (Kalteng 22 Nov): tanggal di depan kalimat, hujan hari lain; "pada 15 FS" bukan bulan
+        if hujan and tg and tg.group(2).lower() in BULAN:
             hujan['tanggal'] = dt.date(tanggal.year, BULAN[tg.group(2).lower()], int(tg.group(1)))
         if hujan and hujan['tanggal'] != tanggal:
             hujan = None   # hujan hari lain bukan hasil OMC hari laporan
