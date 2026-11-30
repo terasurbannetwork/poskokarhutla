@@ -146,11 +146,14 @@ _y1, _y2, _h = 102.0, 274.0, 166.0
 SUSUN = [   # (judul panel, kode provinsi, x, y, w, h, kelompok skala)
     ('Aceh', ['11'], 43.2, _y1, 196.0, _h, 'sum'),
     ('Sumatera Utara', ['12'], 245.2, _y1, 194.0, _h, 'sum'),
-    ('Sumatera Barat', ['13'], 43.2, _y2, 116.0, _h, 'sum'),
-    ('Riau', ['14'], 165.2, _y2, 140.0, _h, 'sum'),
-    ('Bengkulu dan Sumatera Selatan', ['16', '17'], 311.2, _y2, 128.0, _h, 'sum'),
-    ('Jawa dan Nusa Tenggara Barat', ['31', '32', '33', '34', '35', '36', '51', '52', '53'], 445.2, _y1, 158.0, 230.0, 'lain'),   # 30 Nov: 21 kab/kota, panel dipanjangkan
-    ('Kalimantan', ['61', '64', '65'], 445.2, 338.0, 158.0, 102.0, 'lain'),
+    # 30 Nov 2026 (pemilik: panel Jawa "kepenuhan", 21 kab/kota di panel 158 pt): panel Sumatera baris bawah dirampingkan
+    # (Sumatera Barat 5, Riau 3, Bengkulu dan Sumatera Selatan 3 kab/kota), Jawa, Bali, dan NTB dapat panel lebar sendiri di
+    # bawah kanan dengan skala sendiri; Kalimantan pindah ke kanan atas.
+    ('Sumatera Barat', ['13'], 43.2, _y2, 96.0, _h, 'sum'),
+    ('Riau', ['14'], 145.2, _y2, 92.0, _h, 'sum'),
+    ('Bengkulu dan Sumsel', ['16', '17'], 243.2, _y2, 112.0, _h, 'sum'),
+    ('Jawa, Bali, NTB', ['31', '32', '33', '34', '35', '36', '51', '52', '53'], 361.2, _y2, 242.0, _h, 'jawa'),
+    ('Kalimantan', ['61', '64', '65'], 445.2, _y1, 158.0, _h, 'lain'),
 ]
 _pts = {r[1]: M.pusat(M.KODE[r[0]], r[1]) for r in M.BANJIR}
 _isi = {nm: [r for r in M.BANJIR if M.KODE[r[0]] in kode] for nm, kode, *_ in SUSUN}
@@ -161,7 +164,7 @@ for nm, kode, x, y, w, h, g in SUSUN:
     xs, ys = [_pts[r[1]][0] for r in _isi[nm]], [_pts[r[1]][1] for r in _isi[nm]]
     bw, bh = max(max(xs) - min(xs) + 2 * _PAD, 1.2), max(max(ys) - min(ys) + 2 * _PAD, 1.2)
     _batas[nm] = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, min(w / bw, (h - 14 - 16) / bh))   # 16 pt bawah: skala 100 km
-SKALA = {g: min(60.0, *[_batas[nm][2] for nm, *_, g_ in SUSUN if g_ == g]) for g in ('sum', 'lain')}
+SKALA = {g: min(60.0, *[_batas[nm][2] for nm, *_, g_ in SUSUN if g_ == g]) for g in ('sum', 'lain', 'jawa')}
 KODE_PANEL = {nm: set(kode) for nm, kode, *_ in SUSUN}   # pemilik 23 Nov 2026: panel provinsi hanya mewarnai kab/kota provinsinya sendiri
 SEMUA = sorted(M.SEMUA_PROV)
 M.PANEL_BANJIR, SKALA_PANEL, _titik = [], {}, {}

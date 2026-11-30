@@ -1,6 +1,6 @@
 # Laporan QA deck Paparan Situasi Banjir Sepekan 291126
 
-Berkas `Paparan Situasi Banjir Sepekan 291126.pptx` dan `Paparan Situasi Banjir Sepekan 291126.pdf`, spek `spek`, diperiksa 30-11-2026 09.38 WIB.
+Berkas `Paparan Situasi Banjir Sepekan 291126.pptx` dan `Paparan Situasi Banjir Sepekan 291126.pdf`, spek `spek`, diperiksa 30-11-2026 10.31 WIB.
 Vonis: **LOLOS**. Kosakata vonis LOLOS dan GAGAL mengikuti qa/periksa.py (Buku Pegangan S39); LULUS, GAGAL RINGAN, dan GAGAL BERAT hanya untuk pindaian anti-AI per bab naskah.
 
 Pesan kunci: Laporan Situasi dan Kondisi Wilayah Terdampak Banjir, 30-11-2026.
