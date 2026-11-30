@@ -1,0 +1,23 @@
+{
+    "judul": "Pedoman Praktis Menghadapi Bencana Hidrometeorologi Basah",
+    "anak_judul": "Bagi Pemerintah Provinsi dan Kabupaten/Kota",
+    "label": "PEDOMAN BNPB",
+    "folder": "../../../laporan-bnpb/paparan/kesiapsiagaan-hidromet-basah-2026-11-30/pedoman-daerah/praktis/naskah",
+    "gbr": "../../../laporan-bnpb/paparan/kesiapsiagaan-hidromet-basah-2026-11-30/pedoman-daerah/buku/gbr",
+    "keluaran": "../../../laporan-bnpb/paparan/kesiapsiagaan-hidromet-basah-2026-11-30/pedoman-daerah/praktis/keluaran",
+    "nama_keluaran": "Pedoman Praktis Menghadapi Bencana Hidrometeorologi Basah",
+    "foto": "../../../laporan-bnpb/paparan/kesiapsiagaan-hidromet-basah-2026-11-30/pedoman-daerah/sampul/foto/c2.jpg",
+    "foto_kredit": "Foto: Dispenau TNI AU, banjir Sumatera Barat 29 November 2025, domain publik, Wikimedia Commons",
+    "berkas": [
+        "00-kata-pengantar.md",
+        "01-pendahuluan.md",
+        "02-ancaman-peringatan-dini.md",
+        "03-kesiapsiagaan.md",
+        "04-status-penanganan-darurat.md",
+        "05-dukungan-pusat-pemulihan.md",
+        "06-penutup.md",
+        "l1-daftar-periksa.md",
+        "l2-dokumen-status-dsp.md",
+        "l3-kontak.md"
+    ]
+}

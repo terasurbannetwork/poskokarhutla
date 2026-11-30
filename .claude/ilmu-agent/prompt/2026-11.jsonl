@@ -8572,3 +8572,33 @@
 {"t":"2026-11-30T10:42:04.619+07:00","sesi":"3481944b","prompt":"E tapi footernya masih jelek","label":[],"berkas":[]}
 {"t":"2026-11-30T10:42:40.220+07:00","sesi":"3481944b","prompt":"terus ini coba jangan pake rounded box putih, tapi logonya kasih drop shadow aja langsung biar agak kontras","label":[],"berkas":[]}
 {"t":"2026-11-30T10:44:55.126+07:00","sesi":"3481944b","prompt":"<!-- reply 1 -->\n> - BAB I Pendahuluan\n> - BAB II Ancaman dan Risiko Bencana Hidrometeorologi Basah\n> - BAB III Peringatan Dini\n> - BAB IV Rencana Aksi Berdasarkan Tingkat Peringatan Dini\n> - BAB V Status Keadaan Darurat Bencana\n> - BAB VI Kesiapsiagaan\n> - BAB VII Diseminasi Peringatan Dini dan Evakuasi\n> - BAB VIII Tanggap Darurat\n> - BAB IX Dukungan Pemerintah Pusat\n> - BAB X Transisi Darurat dan Pemulihan\n> - BAB XI Peran dan Tanggung Jawab Para Pihak\n> - BAB XII Penutup\n\ncoba bikin versi yang babnya lebih sedikit, nanti penyesuaiannya di subbab","label":[],"berkas":[]}
+{"t":"2026-11-30T10:46:19.870+07:00","sesi":"3481944b","prompt":"list ada lampiran apa ajanya juga masuk ke daftar isi ya","label":[],"berkas":[]}
+{"t":"2026-11-30T10:51:47.729+07:00","sesi":"3481944b","prompt":"jujur masih jelek\n\nkegedean dan kebanyakan whitespace","label":[],"berkas":[]}
+{"t":"2026-11-30T10:52:52.655+07:00","sesi":"3481944b","prompt":"sama coba layoutnya begini, biar tengahnya ga terlalu kosong","label":[],"berkas":[]}
+{"t":"2026-11-30T10:54:14.723+07:00","sesi":"3481944b","prompt":"coba kalo gradientnya emang sampe bawah, ga berenti di atas, kecepetan","label":[],"berkas":[]}
+{"t":"2026-11-30T10:55:48.328+07:00","sesi":"3481944b","prompt":"terus dimozaiknya, banjir bandang ganti sama angin kencang/puting beliung","label":["banjir"],"berkas":[]}
+{"t":"2026-11-30T10:56:41.774+07:00","sesi":"3481944b","prompt":"jujur saya masih ga suka sama footernya, terlalu kaku (?)\n\ncoba explore lagi","label":[],"berkas":[]}
+{"t":"2026-11-30T10:58:58.265+07:00","sesi":"3481944b","prompt":"https://ruber.id/wp-content/uploads/2024/02/Tornado-atau-Angin-Puting-Beliung-di-Sumedang.jpg\n\nputing beliung pake ini","label":[],"berkas":["ruber.id/wp-content/uploads/2024/02/Tornado-atau-Angin-Puting-Beliung-di-Sumedang.jpg"]}
+{"t":"2026-11-30T11:04:38.811+07:00","sesi":"3481944b","prompt":"lampiran 8 bikin mendatar aja","label":[],"berkas":[]}
+{"t":"2026-11-30T11:05:02.323+07:00","sesi":"3481944b","prompt":"sama ini ganti jadi outline dokumennya aja","label":[],"berkas":[]}
+{"t":"2026-11-30T11:07:42.696+07:00","sesi":"3481944b","prompt":"ganti jadi icon, instead of numbers","label":[],"berkas":[]}
+{"t":"2026-11-30T11:11:03.884+07:00","sesi":"3481944b","prompt":"agak nyaru ya warna iconnya\n\ncoba bikin solid","label":[],"berkas":[]}
+{"t":"2026-11-30T11:25:04.170+07:00","sesi":"3481944b","prompt":"kebanyakan, persingkat bgtbgtbgt, yang penting2 aja","label":[],"berkas":[]}
+{"t":"2026-11-30T11:27:40.024+07:00","sesi":"3481944b","prompt":"Sekarang buat docx baru, untuk Pedoman Praktis\n\nYang udah dibuat, ubah jadi Pedoman Lengkap\n\nYang pedoman praktis itu isinya jauh2 lebih singkat dan ringkas, bener2 yang penting2nya aja","label":[],"berkas":[]}
+{"t":"2026-11-30T11:27:40.883+07:00","sesi":"3481944b","prompt":"Yang dokumen lengkap, as it is aja, perubahan2 tadi untuk persingkat pendahuluan dll itu gausah dikerjain","label":[],"berkas":[]}
+{"t":"2026-11-30T11:50:44.602+07:00","sesi":"3481944b","prompt":"udah tutup","label":[],"berkas":[]}
+{"t":"2026-11-30T11:54:01.525+07:00","sesi":"3481944b","prompt":"filenya mana?","label":[],"berkas":[]}
+{"t":"2026-11-30T11:55:24.876+07:00","sesi":"3481944b","prompt":"ini pakai yang lengkap","label":[],"berkas":[]}
+{"t":"2026-11-30T11:55:56.460+07:00","sesi":"3481944b","prompt":"dsp ini apa, jgn disingkat klo judul","label":[],"berkas":[]}
+{"t":"2026-11-30T11:56:15.522+07:00","sesi":"3481944b","prompt":"cara mengajukan\n\npakai yang formal lah bahasanya","label":[],"berkas":[]}
+{"t":"2026-11-30T11:56:45.455+07:00","sesi":"3481944b","prompt":"ini pasal mana? dokumen apa?","label":[],"berkas":[]}
+{"t":"2026-11-30T11:57:21.656+07:00","sesi":"3481944b","prompt":"bagusin, bikin card2 gitu","label":[],"berkas":[]}
+{"t":"2026-11-30T11:57:41.883+07:00","sesi":"3481944b","prompt":"hapus","label":[],"berkas":[]}
+{"t":"2026-11-30T11:58:34.068+07:00","sesi":"3481944b","prompt":"ini gausah ada kalimat2 yang refer ke paparan kayak \"pada saat paparan, xxxx\" cek2 lagi coba","label":[],"berkas":[]}
+{"t":"2026-11-30T11:59:45.895+07:00","sesi":"3481944b","prompt":"Yang kayak gini2 tuh bikin jadi kayak:\n\n1. Lapor Ancaman\n\nBPBD melaporkan ancaman atau kejadian ke BNPB paling lambat 3 hari sejak terjadinya,\natau segera setelah kondisi memungkinkan (Peraturan BNPB 4/2020, Pasal 4 huruf a).\n\n2. Tetapkan Status\n\nKepala daerah menetapkan status paling lambat 24 jam sesudah rekomendasi rapat\nkoordinasi dan menerbitkan keputusan pembentukan posko (Pedoman 2016, Bab IV huruf A).\n\ngitu. jangan jadi nanggung pake frasa terus titik\n\ncek2 lagi","label":[],"berkas":[]}
+{"t":"2026-11-30T12:01:08.117+07:00","sesi":"5cd2e69a","prompt":"@\"C:\\Users\\USER\\Desktop\\[token].docx\"","label":[],"berkas":[]}
+{"t":"2026-11-30T12:09:56.954+07:00","sesi":"5cd2e69a","prompt":"buat format WA coba","label":[],"berkas":[]}
+{"t":"2026-11-30T12:10:22.753+07:00","sesi":"5cd2e69a","prompt":"gausah pake mohon2\n\nto the point aja, ini bukan ngomong ke orang, notes dalam format wa aja","label":[],"berkas":[]}
+{"t":"2026-11-30T12:11:03.068+07:00","sesi":"5cd2e69a","prompt":"setelah heading pake bullet point","label":[],"berkas":[]}
+{"t":"2026-11-30T12:18:34.274+07:00","sesi":"3481944b","prompt":"ini antarbab gausah ada garis kayak gini","label":[],"berkas":[]}
+{"t":"2026-11-30T12:19:12.353+07:00","sesi":"3481944b","prompt":"BTW DATA2 DAN FILE2 YANG JADI INPUT UNTUK PAPARAN INI MASUKIN REPO YAAA","label":[],"berkas":[]}

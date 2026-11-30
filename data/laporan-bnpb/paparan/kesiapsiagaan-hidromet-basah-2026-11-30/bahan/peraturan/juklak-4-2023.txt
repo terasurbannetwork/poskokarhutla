@@ -1,0 +1,169 @@
+### juklak-4-2023 :: ('Petunjuk Pelaksanaan Penilaian Awal Nomor 4 Tahun 2023', 'BERLAKU')
+
+@@ [Judul] jenis=judul bab=None hal=1
+Petunjuk Pelaksanaan Penilaian Awal Nomor 4 Tahun 2023
+
+@@ [Isi hal. 1] jenis=lain bab=None hal=1
+SALINAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA PETUNJUK PELAKSANAAN PENILAIAN AWAL NOMOR 4 TAHUN 2023
+
+@@ [BAB I] jenis=lain bab=None hal=1
+PENDAHULUAN Latar Belakang Keberhasilan dalam merespons setiap keadaan darurat bencana bergantung pada ketersediaan informasi yang dapat dijadikan masukan dalam menentukan tindakan lebih lanjut. Ketersediaan informasi ini tentunya dapat dimulai dari masyarakat, relawan, dan petugas lokal yang berada di lokasi terdampak. Sesuai dengan ketentuan Pasal 27 huruf b dan huruf c Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana, bahwa kewajiban masyarakat adalah melakukan kegiatan penanggulangan bencana dan memberikan informasi yang benar kepada publik tentang penanggulangan bencana.
+Dalam rangka mendapatkan informasi ini dibutuhkan penilaian awal terhadap ancaman maupun kejadian bencana. Penilaian awal ini merupakan kegiatan yang diarahkan untuk mengumpulkan informasi awal dari lokasi terancam maupun terdampak yang diperlukan pemerintah kabupaten/kota dalam melakukan kegiatan pengkajian cepat situasi dan kebutuhan terkait keadaan darurat bencana yang dilakukan oleh Tim Reaksi Cepat Penanggulangan Bencana (TRC PB) multisektor.
+
+@@ [BAB I (lanjutan 1)] jenis=lain bab=None hal=1
+Agar penilaian awal dapat berjalan dengan baik dan terstandar, dibutuhkan suatu petunjuk pelaksanaan. Petunjuk pelaksanaan yang ditetapkan, diharapkan dapat menjadi acuan bagi masyarakat, relawan, dan petugas lokal didalam menyiapkan informasi pada saat awal diketahuinya tanda-tanda terjadi bencana atau kejadian ancaman yang mengarah ke situasi bencana melalui kegiatan penilaian awal. Informasi dimaksud sangat berguna sebagai bahan masukan bagi TRC PB multisektor di tingkat kabupaten/kota dalam melakukan kegiatan pengkajian cepat situasi dan kebutuhan sebagaimana telah kita atur dalam Petunjuk Pelaksanaan yang terpisah, yaitu Petunjuk Pelaksanaan Pengkajian Cepat Kebutuhan Pada Keadaan Darurat Bencana Nomor 3 Tahun 2022.
+Dalam pelaksanaan penilaian awal, yang dapat menjadi dasar hukum antara lain:
+1. Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana.
+2. Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah.
+3. Peraturan Pemerintah Nomor 21 Tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana.
+4. Peraturan Pemerintah Nomor 2 Tahun 2018 tentang Standar Pelayanan Minimal.
+
+@@ [BAB I (lanjutan 2)] jenis=lain bab=None hal=2
+S. Peraturan Menteri Dalam Negeri Nomor 101 Tahun 2018 tentang Standar Teknis Pelayanan Dasar pada Standar Pelayanan Minimal Sub Urusan Bencana Daerah Kabupaten/Kota Atas dasar hal tersebut di atas, maka perlu disusunlah Petunjuk Pelaksanaan Penilaian Awal untuk masyarakat, relawan, dan petugas lokal dalam rangka menyusun dan menyampaikan informasi awal terkait kejadian bencana keadaan darurat bencana.
+Maksud dan Tujuan
+1. Maksud Petunjuk pelaksanaan ini dimaksudkan untuk memberikan panduan bagi masyarakat, relawan, dan petugas lokal dalam menyampaikan informasi awal terkait keadaan darurat bencana melalui kegiatan penilaian awal.
+2. Tujuan Petunjuk Pelaksanaan ini bertujuan untuk mendapatkan informasi awal kejadian bencana sebagai bahan masukan pelaksanaan pengkajian cepat situasi dan kebutuhan Ruang Lingkup Ruang lingkup petunjuk pelaksanaan penilaian awal adalah sebagai berikut:
+1. prosedur penyampaian informasi awal kejadian bencana: dan
+2. proses pengelolaan data dalam rangka penyiapan informasi.
+Pengertian
+1. Bencana adalah peristiwa atau rangkaian peristiwa yang mengancam dan mengganggu kehidupan dan penghidupan masyarakat yang disebabkan baik oleh faktor alam, faktor non-alam, maupun faktor manusia sehingga mengakibatkan timbulnya korban jiwa manusia, kerusakan lingkungan, kerugian harta benda dan dampak psikologis.
+
+@@ [BAB I (lanjutan 3)] jenis=lain bab=None hal=2
+2. Informasi adalah keterangan, pernyataan, gagasan, dan tanda-tanda yang mengandung nilai, makna, dan pesan, baik data, fakta maupun penjelasannya yang dapat dilihat, didengar, dan dibaca yang disajikan dalam berbagai kemasan dan format sesuai dengan perkembangan teknologi informasi dan komunikasi secara elektronik ataupun nonelektronik.
+
+@@ [BAB II] jenis=lain bab=None hal=3
+PELAKSANAAN Kebutuhan Informasi Kegiatan penilaian awal dapat dibedakan menjadi dua yaitu:
+1. Penilaian awal terhadap peningkatan potensi ancaman bencana (Slow onset). Penilaian awal ini dilakukan segera pada saat-saat awal diketahuinya ada tanda-tanda mengarah ke terjadinya keadaan darurat bencana. Hal ini dilakukan hanya untuk jenis bencana yang perkembangan kejadian bencananya dapat diamati /tidak mendadak, seperti bencana banjir genangan, letusan gunungapi, kekeringan, dan lain-lain.
+2. Penilaian awal terhadap kondisi peristiwa kedaruratan bencana (sudden onset). Penilaian awal ini dilakukan segera pada saat awal terjadinya keadaan darurat bencana.
+Dalam pelaksanaan kegiatan penilaian awal informasi penting yang dibutuhkan terhadap peningkatan potensi ancaman bencana adalah:
+a. Informasi terkini potensi ancaman bencana berdasarkan sistem peringatan dini yang diterapkan.
+b. Informasi wilayah yang terancam, perkiraan jumlah penduduk, dan fasilitas pelayanan masyarakat yang terancam.
+c. Informasi upaya mandiri yang dilakukan oleh masyarakat setempat terkait adanya informasi potensi ancaman.
+d. Informasi akses menuju lokasi wilayah yang terancam.
+e. Informasi fasilitas pelayanan masyarakat yang dapat dimanfaatkan untuk penyelamatan diri, antara lain:
+1) tempat ibadah:
+2) fasilitas pendidikan, 3) fasilitas pelayanan Kesehatan: dan 4) fasilitas umum lainya.
+Sedangkan informasi penting yang dibutuhkan dalam penilaian awal terhadap kondisi peristiwa kedaruratan bencana adalah:
+
+@@ [BAB II (lanjutan 1)] jenis=lain bab=None hal=3
+a. Informasi kronologis kejadian bencana.
+b. Informasi wilayah yang terdampak (hingga ke tingkat dusun/kampung/lingkungan).
+c. Informasi awal perkiraan jumlah korban dan pengungsi.
+d. Informasi awal kerusakan fisik, antara lain:
+1) rumah tinggal, 2) bangunan pemerintahan, 3) tempat ibadah, 4) fasilitas pendidikan, S) fasilitas pelayanan kesehatan:
+6) jalan, 7) jembatan, 8) fasilitas sosial: dan 9) fasilitas umum lainya.
+e. Informasi tindakan awal yang dilakukan oleh masyarakat, relawan dan petugas lokal di wilayah terdampak.
+f. Informasi perkiraan kebutuhan mendesak untuk penanganan darurat bencana.
+g. Informasi akses menuju lokasi wilayah terdampak dan tempat pengungsian.
+h. Informasi kondisi cuaca di lokasi terdampak.
+Pengelolaan Data dan Pelaporan Untuk mendapatkan informasi dari penilaian awal yang dilakukan, diperlukan proses pengelolaan data dan pelaporan dengan tata cara sebagai berikut:
+1. Pengumpulan Data Kegiatan penilaian awal dimulai dengan aktivitas pengumpulan data yaitu dengan mengumpulkan fakta dan data berdasarkan pengamatan lapangan di wilayah terancam maupun terdampak bencana. Fakta dan data yang dikumpulkan berkaitan dengan karakteristik peristiwanya. Untuk kejadian yang slow onset (secara perlahan-lahan), fakta dan data yang dikumpulkan dan dilaporkan (Format 1) adalah berkaitan dengan tanda-tanda dan situasi awal berhubungan dengan keadaan yang mengarah ke terjadinya bencana yang mungkin muncul.
+
+@@ [BAB II (lanjutan 2)] jenis=lain bab=None hal=4
+Sedangkan untuk yang sudden onset (secara tiba-tiba), fakta dan data yang dikumpulkan dan dilaporkan (Format 2) adalah berkaitan dengan tanda-tanda dan situasi awal yang berhubungan dengan terjadinya keadaan darurat bencana.
+2. Pelaporan (penyusunan informasi) Hasil pencatatan fakta dan data lapangan, kemudian dibuat tulisan uraian informasi secara singkat dan jelas serta mempunyai arti yang dapat dipahami yang berhubungan dengan keadaan darurat bencana. Uraian informasi tersebut selanjutnya dituangkan kedalam bentuk laporan tertulis (Format 3) yang singkat dan mudah dipahami.
+Informasi hasil penilaian awal ini disampaikan segera ke Badan Penanggulangan Bencana Daerah Kabupaten/Kota setempat melalui sarana komunikasi, antara lain:
+a. radio komunikasi,
+b. telpon:
+Cc. telpon genggam:
+d. fax, dan
+e. melalui kurir, menyampaikan langsung.
+Selanjutnya Pusdalops PB BPBD Kabupaten/Kota melakukan pengecekan segera setelah menerima informasi yang disampaikan.
+
+@@ [BAB III] jenis=lain bab=None hal=5
+PENUTUP Petunjuk Pelaksanaan Penilaian Awal ini digunakan sebagai acuan bagi penyelenggara penanganan darurat bencana baik di tingkat kabupaten/kota.
+Diharapkan dengan adanya acuan ini pelaksanaan penilaian awal yang dilakukan oleh masyarakat, relawan, dan petugas lokal dapat terselenggara dengan baik, cepat dan berhasil guna.
+Ditetapkan di Jakarta pada tanggal 6 November 2023 KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA, Ttd.
+SUHARYANTO Salinan sesuai dengan aslinya BADAN NASIONAL PENANGGULANGAN BENCANA Kepala Birp-H g
+
+@@ [LAMPIRAN] jenis=lampiran bab=None hal=6
+PETUNJUK PELAKSANAAN TENTANG PENILAIAN AWAL NOMOR 4 TAHUN 2023 FORMAT DOKUMEN PELAPORAN PENILAIAN AWAL Format 1 - Pelaporan Ketika Terjadi Potensi Ancaman Bencana PELAPORAN POTENSI ANCAMAN BENCANA (SLOW ONSET)
+1. Nama pengumpul data/pelapor?
+2. Nomor kontak pengumpul data/pelapor?
+3. Waktu melaporkan?
+4. Waktu diketahui meningkatnya ancaman?
+5. Jenis potensi bencana dan tanda-tanda ancamannya?
+6. Potensi wilayah yang terancam?
+7. Perkiraan jumlah penduduk terancam? (jika jumlah dapat diketahui)
+8. Upaya mandiri yang dilakukan masyarakat setempat?
+9. Akses menuju lokasi wilayah terancam?
+10. Dokumentasi (foto/video) Petunjuk Pengisian:
+(1) Diisi dengan nama yang mengumpulkan data/melaporkan.
+(2) Diisi dengan nomor telepon, handphone pengumpul data/pelapor yang bisa dihubungi.
+(3) Diisi dengan hari, tanggal, dan jam waktu melaporkan.
+(4) Diisi dengan hari, tanggal, dan jam waktu pertama kali diketahui adanya tanda-tanda meningkatnya potensi ancaman bencana yang mengarah terjadinya bencana berdasarkan sistem peringatan dini yang diterapkan.
+(5) Diisi dengan jenis bencana yang mungkin mempunyai potensi siaga darurat (banjir genangan, kekeringan, letusan gunung berapi, kegagalan teknologi, dan lain-lain) disertai tanda-tanda situasinya yang mengarah ke bakal terjadinya bencana berdasarkan sistem peringatan dini yang diterapkan. Jika ada dokumentasi foto dapat disertakan dalam laporan.
+
+@@ [LAMPIRAN (lanjutan 1)] jenis=lampiran bab=None hal=6
+(6) Diisi dengan nama daerah yang kemungkinan terkena/terlanda bencana, dapat diisi dengan nama Dusun/Kampung, Desa/Kelurahan dan Kecamatan/ Distrik.
+(7) Diisi dengan jumlah jiwa dan Kepala Keluarga (KK) per masing-masing wilayah yang terancam.
+(8) Diisi dengan kegiatan yang secara mandiri dilakukan oleh masyarakat terkait adanya peningkatan potensi ancaman bencana.
+(9) Diisi dengan kondisi menuju lokasi wilayah yang terancam antara lain :
+a. hambatan:
+b. alternatif jalan menuju lokasi,
+c. alat transportasi yang memungkinkan menuju lokasi: dan
+d. perkiraan waktu tempuh menuju lokasi.
+(10) Dilampirkan Video/Foto yang dapat menjadi data dukung kejadian Format 2 - Pelaporan Ketika Terjadinya Kejadian Bencana PELAPORAN KETIKA TERJADINYA KEJADIAN BENCANA (SUDDEN ONSET)
+1. Nama pengumpul/pelapor?
+2. Nomor kontak pengumpul data/pelapor?
+3. Waktu melaporkan?
+4. Waktu kejadian?
+5. Jenis kejadian bencana?
+6. Wilayah yang terdampak?
+7. Informasi awal korban?
+8. Informasi awal pengungsian?
+9. Informasi awal kerusakan, antara lain:
+a. Rumah penduduk? (jika dapat diketahui)
+b. Fasilitas bandara, pelabuhan, terminal? (jika dapat diketahui) Cc. Kantor pemerintahan? (jika dapat diketahui)
+d. Fasilitas layanan publik (jika dapat diketahui), antara lain:
+1) fasilitas kesehatan:
+2) Fasilitas pendidikan, 3) tempat ibadah, 4) jalan: dan 5) jembatan.
+10. Tindakan awal penanganan darurat bencana yang telah dilakukan masyarakat dan petugas lokal?
+
+@@ [LAMPIRAN (lanjutan 2)] jenis=lampiran bab=None hal=8
+11. Informasi kebutuhan mendesak penanganan darurat bencana?
+12. Akses menuju lokasi wilayah terdampak?
+13. Dokumentasi (foto/Video) Petunjuk Pengisian:
+(1) Diisi dengan nama yang mengumpulkan data/melaporkan.
+(2) Diisi dengan nomor telepon, handphone pengumpul data/ pelapor yang bisa dihubungi.
+(3) Diisi dengan hari, tanggal, dan jam waktu melaporkan.
+(4) Diisi dengan hari, tanggal, dan jam waktu awal kejadian bencana diketahui.
+(S) Diisi dengan jenis bencana yang terjadi.
+(6) Diisi dengan nama daerah yang terdampak bencana, dapat diisi dengan nama Dusun/Kampung, Desa/Kelurahan, dan Kecamatan / Distrik.
+(7) Diisi dengan ada atau tidaknya korban meninggal, luka dan hilang. Jika diketahui jumlahnya dapat disampaikan.
+(8) Diisi dengan penjelasan ada atau tidaknya penduduk yang mengungsi. Bila ada yang mengungsi dimana titik lokasi pengungsian/titik kumpul pengungsi (Sebutkan lokasinya dan perkiraan jumlah pengungsi jika diketahui).
+(9) Informasi awal kerusakan diisi dengan, sebagai berikut:
+a. terdapat atau tidak terdapatnya rumah penduduk yang mengalami kerusakan (Sebutkan wilayah yang diketahui ada 3G kerusakan rumah penduduk dan perkiraan jumlah rumah penduduk jika diketahui)
+b. terdapat atau tidak terdapatnya fasilitas bandara, pelabuhan, terminal yang mengalami kerusakan. (Sebutkan lokasinya dan jumlah yang mengalami kerusakan jika diketahui)
+
+@@ [LAMPIRAN (lanjutan 3)] jenis=lampiran bab=None hal=9
+c. terdapat atau tidak terdapatnya kantor pemerintahan (kantor desa/kelurahan, kantor kecamatan, dan lain-lain) yang mengalami kerusakan. (Sebutkan lokasinya)
+d. terdapat atau tidak terdapatnya fasilitas layanan publik (puskesmas, rumah sakit, pasar, tempat ibadah, sekolah, bank) yang mengalami kerusakan. (Sebutkan lokasinya dan jumlah yang mengalami kerusakan jika diketahui)
+e. terdapat atau tidak terdapatnya sarana dan prasarana fisik (jalan, jembatan, tanggul, saluran irigasi, waduk, jaringan air bersih, jaringan listrik dan jaringan telekomunikasi) yang mengalami kerusakan. (Sebutkan lokasinya dan jumlah yang mengalami kerusakan jika diketahui)
+(10) Diisi dengan upaya-upaya yang sudah dilakukan masyarakat setempat, relawan, dan petugas lokal di wilayah terdampak bencana, antara lain:
+a. evakuasi mandiri,
+b. penyelamatan dan evakuasi:
+Cc. pemenuhan kebutuhan dasar, dan lain-lain.
+(11) Diisi dengan kebutuhan yang paling mendesak, antara lain:
+a. tempat hunian sementara,
+b. distribusi pangan,
+c. air bersih:
+d. pelayanan kesehatan, dan lain-lain.
+(12) Diisi dengan kondisi menuju lokasi terdampak, antara lain:
+a. hambatan:
+b. alternatif jalan menuju lokasi:
+c. alat transportasi yang memungkinkan menuju lokasi: dan
+d. perkiraan waktu tempuh menuju lokasi.
+(13) Dilampirkan Video/Foto yang dapat menjadi data dukung kejadian.
+Format 3 -— Laporan tertulis keadaan darurat bencana Contoh pelaporan terkait dengan keadaan darurat bencana |
+
+@@ [LAMPIRAN (lanjutan 4)] jenis=lampiran bab=None hal=10
+a. Pelaporan penilaian awal terhadap peningkatan potensi ancaman bencana (slow onset).
+Kepada Yth. Kepala Pelaksana BPBD Kabupaten X Dilaporkan bahwa pada jam 15.30 WIB telah terjadi perubahan situasi aliran Sungai Blanakan tampak keruh berwarna coklat dan tinggi muka air juga meninggi. Pada pintu air Soka menunjukkan angka 100 mm (kondisi normal ketinggian 70mm). situasi ini mengkhawatirkan terjadinya banjir untuk wilayah dusun Melati dan Cisangka, desa Suka Makmur, kecamatan Palaga. Mengingat hujan masih terus berlangsung, masyarakat setempat mulai berkemas untuk melakukan evakuasi. Akses jalan menuju ke daerah tersebut saat ini masih dapat dilalui kendaraan roda 4.
+Demikian laporan ini, atas perhatiannya terima kasih Suka Makmur, 03-06-2016 (pukul 16.00 WIB) Hormat Saya Pelapor, Ahmad Sani (Hp. 0O813XXXXXXXX)
+b. Pelaporan penilaian awal terhadap kondisi peristiwa kedaruratan bencana (sudden onset).
+
+@@ [LAMPIRAN (lanjutan 5)] jenis=lampiran bab=None hal=10
+Kepada Yth. Kepala Pelaksana BPBD Kota C Dilaporkan bahwa pada jam 16.20 WIB telah terjadi pergerakan tanah di wilayah kampung Parigi, Salatua dan Pemanah, Kelurahan Kertamukti, kecamatan Sawahan. Akibat bencana itu diketahui ada beberapa korban meninggal dan yang hilang belum diketemukan. Selain itu ada yang mengalami luka parah dan ada sejumlah warga yang mengungsi akibat rumahnya hancur ke gedung SDN 04 Sawahan. Akses jalan menuju ke lokasi terputus akibat rubuhnya jembatan Paiton. Warga setempat secara bersama-sama dengan menggunakan peralatan seadanya melakukan pencarian korban yang hilang tertimbun. Kebutuhan yang mendesak adalah bahan makanan, tikar, selimut dan air bersih serta sarana penerangan karena aliran listrik mati.
+Demikian laporan ini, atas perhatiannya terima kasih Sawahan, 12-04-2016 (pukul 18.00 WIB) Hormat Saya Pelapor, Sukron (Hp. 0813XXXXXXKX) KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA, Ttd.
+SUHARYANTO Salinan.sesuyai dengan aslinya BADAN NA RBENANGGULANGAN BENCANA LO ganisas dan Kerja Sama

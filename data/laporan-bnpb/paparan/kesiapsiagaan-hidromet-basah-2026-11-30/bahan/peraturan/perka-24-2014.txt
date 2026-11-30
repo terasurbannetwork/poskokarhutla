@@ -1,0 +1,213 @@
+### perka-24-2014 :: ('Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 24 Tahun 2014 tentang Perubahan Atas Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 4 Tahun 2009 tentang Pedoman Bantuan Logistik', 'BERLAKU')
+
+@@ [Judul] jenis=judul bab=None hal=1
+Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 24 Tahun 2014 tentang Perubahan Atas Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 4 Tahun 2009 tentang Pedoman Bantuan Logistik
+
+@@ [Menimbang] jenis=menimbang bab=None hal=1
+a. bahwa dalam rangka meningkatkan upaya pemerintah dan pemerintah daerah dalam melaksanakan manajemen logistik penanggulangan bencana perlu menetapkan Pedoman Bantuan Logistik;
+b. bahwa Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 4 Tahun 2009 tentang Pedoman Bantuan Logistik perlu diubah karena sudah tidak sesuai dengan perkembangan keadaan masyarakat;
+c. bahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a dan huruf b, perlu menetapkan Peraturan Kepala Badan Nasional Penanggulangan Bencana tentang Perubahan Atas Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 4 Tahun 2009 tentang Pedoman Bantuan Logistik;
+
+@@ [Mengingat] jenis=mengingat bab=None hal=2
+2014, No.2081 2
+1. Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2007 Nomor 66, Tambahan Lembaran Negara Republik Indonesia Nomor 4723);
+2. Undang-Undang Nomor 12 Tahun 2008 tentang Perubahan Kedua Atas Undang-Undang Nomor 32 Tahun 2004 Tentang Pemerintahan Daerah (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 59, Tambahan Lembaran Negara Republik Indonesia Nomor 4844);
+3. Peraturan Pemerintah Nomor 21 Tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 42, Tambahan Lembaran Negara Republik Indonesia Nomor 4828);
+4. Peraturan Pemerintah Nomor 22 Tahun 2008 tentang Pendanaan dan Pengelolaan Bantuan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 43, Tambahan Lembaran Negara Republik Indonesia Nomor 4829);
+5. Peraturan Pemerintah Nomor 23 Tahun 2008 tentang Peran Serta Lembaga Internasional dan Lembaga Asing Nonpemerintah dalam Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 44, Tambahan Lembaran Negara Republik Indonesia Nomor 4830);
+6. Peraturan Presiden Nomor 8 Tahun 2008 tentang Badan Nasional Penanggulangan Bencana;
+
+@@ [Menetapkan] jenis=menetapkan bab=None hal=2
+Menetapkan : PERATURAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA TENTANG PERUBAHAN ATAS PERATURAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA NOMOR 4 TAHUN 2009 TENTANG PEDOMAN BANTUAN LOGISTIK.
+
+@@ [Pasal 1] jenis=pasal bab=BAB II RUANG LINGKUP hal=2
+Dalam Peraturan Kepala ini yang dimaksud dengan:
+3 2014, No.2081
+1. Pemerintah Pusat, selanjutnya disebut Pemerintah, adalah Presiden Republik Indonesia yang memegang kekuasaan pemerintahan negara Republik Indonesia sebagaimana dimaksud dalam Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.
+2. Pemerintah Daerah adalah Gubernur, Bupati, atau Walikota, dan perangkat daerah sebagai unsur penyelenggara pemerintahan daerah.
+3. Bencana adalah peristiwa atau rangkaian peristiwa yang mengancam dan mengganggu kehidupan dan penghidupan masyarakat yang disebabkan, baik oleh faktor alam dan/atau faktor nonalam maupun faktor manusia, sehingga mengakibatkan timbulnya korban jiwa manusia, kerusakan lingkungan, kerugian harta benda, dan dampak psikologis.
+4. Bencana Alam adalah bencana yang diakibatkan oleh peristiwa atau serangkaian peristiwa yang disebabkan oleh alam antara lain berupa gempa bumi, tsunami, gunung meletus, banjir, kekeringan, angin topan, dan tanah longsor.
+5. Penyelenggaraan Penanggulangan Bencana adalah serangkaian upaya yang meliputi penetapan kebijakan pembangunan yang berisiko timbulnya bencana, kegiatan pencegahan bencana, tanggap darurat, dan rehabilitasi.
+6. Koordinasi adalah kegiatan manajemen yang mencakup penyusunan rencana, pelaksanaan kegiatan, dan monitoring evaluasi yang dilakukan dalam bentuk pertemuan atau rapat; konsultasi; permintaan laporan, analisis dan umpan balik baik secara lisan maupun secara tertulis yang mengarah pada upaya pelaksanaan penyelenggaraan penanggulangan bencana dan penyelesaian persoalan yang dihadapi untuk mencapai tujuan pengurangan risiko bencana.
+7. Badan Penanggulangan Bencana Daerah, yang selanjutnya disingkat BPBD adalah badan pemerintah daerah yang melakukan penyelenggaraan penanggulangan bencana di daerah.
+8. Logistik adalah segala sesuatu yang berwujud yang dapat digunakan untuk memenuhi suatu kebutuhan dasar manusia yang habis pakai terdiri atas pangan, sandang dan papan atau turunannya.
+9. Standardisasi Logistik adalah standar minimal ketersediaan logistik yang wajib dimiliki oleh BNPB dan BPBD Provinsi/Kabupaten/Kota sebagai barang persediaan yang siap diberikan kepada korban bencana.
+10. Persediaan Logistik Minimal adalah persediaan logistik untuk kebutuhan keadaan darurat bencana pada kurun waktu 72 jam pertama sejak keadaan darurat bencana ditetapkan.
+2014, No.2081 4
+11. Pangan adalah logistik yang dikonsumsi untuk memenuhi kebutuhan lapar dan dahaga untuk kelangsungan hidup.
+12. Sandang adalah logistik yang digunakan untuk memenuhi kebutuhan dasar melindungi tubuh berupa pakaian dan perlengkapan pribadi.
+13. Papan adalah Logistik yang digunakan untuk memenuhi kebutuhan manusia dalam hal tempat tinggal sementara.
+14. Logistik Lainnya adalah logistik yang tidak termasuk sandang, pangan dan papan.
+15. Standar Persediaan Logistik Bencana adalah suatu ukuran tertentu dalam persediaan dan pemberian bantuan kepada korban bencana sesuai dengan kejadian bencana yang digunakan BNPB dan/atau BPBD.
+16. Metode Perhitungan Persediaan Logistik adalah suatu cara yang digunakan berdasarkan rumus yang tersedia untuk menghitung standar minimal dalam pemenuhan jumlah persediaan logistik.
+17. Bantuan adalah segala sesuatu yang diperoleh dari hasil bantuan dan/atau sumbangan dari berbagai pihak yang diberikan kepada pihak yang membutuhkan.
+18. Bantuan Logistik adalah bantuan terhadap logistik yang diperoleh berdasarkan serangkaian kegiatan yang dimulai dari perencanaan, permintaan bantuan, pelaporan serta pemantauan dan evaluasi kegiatan bantuan logistik yang dapat dipergunakan untuk membantu pemenuhan kebutuhan dasar.
+
+@@ [Pasal 2] jenis=pasal bab=BAB III MAKSUD DAN TUJUAN hal=4
+Ruang lingkup Peraturan Kepala ini, meliputi:
+a. Prinsip dasar, kebijakan dan strategi standardisasi logistik;
+b. Kategori, paket dan standar persediaan logistik;
+c. Metode perhitungan persediaan logistik bagi BNPB, BPBD Provinsi dan Kabupaten/kota; dan
+d. Pengendalian, pengawasan dan pertanggungjawaban.
+5 2014, No.2081 Maksud
+
+@@ [Pasal 3] jenis=pasal bab=BAB III MAKSUD DAN TUJUAN hal=5
+Memberikan panduan bagi BNPB dan BPBD dalam melaksanakan kegiatan permintaan bantuan logistik dalam menghadapi keadaan darurat bencana.
+Tujuan
+
+@@ [Pasal 4] jenis=pasal bab=BAB IV PRINSIP DASAR, KEBIJAKAN DAN STRATEGI hal=5
+(1) Meningkatkan prosedur dan mekanisme permintaan bantuan logistik secara terencana dalam rangka pemenuhan jumlah ketersediaan dalam menghadapi keadaan darurat bencana oleh BPBD secara mandiri dan/atau bersama-sama pemangku kepentingan;
+(2) Meningkatkan koordinasi dalam penanganan keadaan darurat bencana dan memperlancar pengerahan logistik pada saat kejadian bencana untuk pemberian bantuan kepada korban bencana.
+
+@@ [Pasal 5] jenis=pasal bab=BAB IV PRINSIP DASAR, KEBIJAKAN DAN STRATEGI hal=5
+Prinsip dasar standarisasi logistik :
+a. Menggunakan tata cara dan mekanisme permintaan sampai pelaporan dan mendapatkan rekomendasi provinsi;
+b. Permintaan dilakukan berdasarkan kegiatan pemetaan sumberdaya dan penilaian kebutuhan bantuan logistik;
+c. Bantuan diajukan khusus untuk memenuhi kebutuhan dasar berbasis pada korban bencana termasuk kelompok rentan; dan
+d. Berdasarkan pada jumlah penduduk dan prosentase korban bencana di wilayah bencana dan sepenuhnya memanfaatkan sumberdaya internal daerah.
+KEBIJAKAN
+
+@@ [Pasal 6] jenis=pasal bab=BAB IV PRINSIP DASAR, KEBIJAKAN DAN STRATEGI hal=5
+Kebijakan standarisasi logistik adalah :
+a. Bantuan logistik penanggulangan bencana diberikan kepada daerah rawan bencana sebagai persediaan dalam rangka kesiapsiagaan;
+b. Bantuan logistik penanggulangan bencana diberikan kepada daerah pada keadaan darurat bencana sesuai kebutuhan;
+c. Diberikan kepada pemerintah daerah/BPBD dan atau instansi/lembaga yang terkait dalam penanggulangan bencana; dan 2014, No.2081 6
+d. Bantuan logistik penanggulangan bencana harus menjamin jumlah, mutu, sasaran, efektif, efisien dan akuntabel.
+STRATEGI
+
+@@ [Pasal 7] jenis=pasal bab=BAB V PERENCANAAN DAN PENGADAAN BANTUAN LOGISTIK hal=6
+(1) Permintaan bantuan disertai dengan pernyataan penetapan status keadaan darurat bencana;
+(2) Diutamakan untuk memenuhi kebutuhan logistik dalam keadaan siaga darurat, tanggap darurat dan transisi darurat ke pemulihan;
+(3) Dilaksanakan bersama-sama dengan pemangku kepentingan yang bekerja pada bidang keadaan darurat bencana dan bidang logistik bencana;
+(4) Dijalankan melalui serangkaian perencanaan sampai pemantauan dan evaluasi;
+(5) Dilaksanakan dalam rangka pemenuhan kebutuhan dasar dan pengembalian hak korban bencana secara bermartabat;
+(6) Memperkuat koordinasi dan kerjasama antar pemangku kepentingan.
+
+@@ [Pasal 8] jenis=pasal bab=BAB V PERENCANAAN DAN PENGADAAN BANTUAN LOGISTIK hal=6
+Perencanaan bantuan logistik merupakan langkah awal untuk mengetahui dan memenuhi kebutuhan bantuan logistik, baik jenis, jumlah, spesifikasi, waktu dan tata cara pendistribusian.
+
+@@ [Pasal 9] jenis=pasal bab=BAB V PERENCANAAN DAN PENGADAAN BANTUAN LOGISTIK hal=6
+Kebutuhan bantuan logistik dapat berasal dari permintaan BPBD Kabupaten/Kota dan BPBD Provinsi, atas dasar laporan kaji cepat dari Tim Reaksi Cepat (TRC) dan inisiatif BNPB.
+
+@@ [Pasal 10] jenis=pasal bab=BAB V PERENCANAAN DAN PENGADAAN BANTUAN LOGISTIK hal=6
+Permintaan bantuan logistik pada saat pra bencana dan pasca bencana ditujukan sebagai persediaan gudang-gudang BPBD Kabupaten/Kota, BPBD Provinsi dan Unit Pelaksana Teknis (UPT).
+
+@@ [Pasal 11] jenis=pasal bab=BAB V PERENCANAAN DAN PENGADAAN BANTUAN LOGISTIK hal=6
+Permintaan bantuan logistik pada tahap tanggap darurat ditujukan untuk pemenuhan kebutuhan dasar, membantu pencarian, penyelamatan, evakuasi korban serta pemulihan fungsi sarana dan prasarana vital yang rusak akibat bencana.
+7 2014, No.2081 PENGADAAN
+
+@@ [Pasal 12] jenis=pasal bab=BAB V PERENCANAAN DAN PENGADAAN BANTUAN LOGISTIK hal=7
+Pengadaan bantuan logistik dapat bersumber dari :
+a. Pemerintah;
+b. Pemerintah Daerah;
+c. Dunia Usaha; dan
+d. Masyarakat.
+
+@@ [Pasal 13] jenis=pasal bab=BAB V PERENCANAAN DAN PENGADAAN BANTUAN LOGISTIK hal=7
+Tata cara pengadaan logistik mengacu pada peraturan perundang-undangan yang berlaku.
+
+@@ [Pasal 14] jenis=pasal bab=BAB VI MEKANISME PERMINTAAN BANTUAN LOGISTIK hal=7
+Pada saat terjadi bencana, pengadaan logistik dapat dilakukan melalui :
+a. Penggunaan dana siap pakai yang dialokasikan dalam APBN/APBD;
+b. Bantuan logistik dari Luar Negeri dikoordinasikan oleh BNPB.
+
+@@ [Pasal 15] jenis=pasal bab=BAB VI MEKANISME PERMINTAAN BANTUAN LOGISTIK hal=7
+Mekanisme permintaan bantuan logistik pada masing-masing tingkatan wilayah dan kewenangan mengacu pada Lampiran I dan Lampiran II peraturan ini merupakan bagian yang tidak terpisahkan.
+Permintaan Bantuan Nasional
+
+@@ [Pasal 16] jenis=pasal bab=BAB VI MEKANISME PERMINTAAN BANTUAN LOGISTIK hal=7
+(1) Dalam hal bencana di Kabupaten/Kota dan Provinsi, BNPB mengerahkan langsung sumber daya logistik atau dari Unit Pelaksana Teknis (UPT) regional, instansi/lembaga, dunia usaha dan masyarakat sesuai kebutuhan ke lokasi bencana;
+(2) Apabila kebutuhan tersebut tidak tersedia/tidak mencukupi, maka BNPB dapat mengerahkan bantuan kepada BPBD Provinsi terdekat, atau sumber lain;
+(3) Apabila terdapat keterbatasan bantuan logistik yang dikerahkan oleh Kepala BPBD Provinsi, maka BNPB dapat membantu melalui pola pendampingan dana siap pakai khusus digunakan pada saat tanggap darurat dan sumber dana lain yang sudah dialokasikan.
+2014, No.2081 8 Permintaan Bantuan Provinsi
+
+@@ [Pasal 17] jenis=pasal bab=BAB VI MEKANISME PERMINTAAN BANTUAN LOGISTIK hal=8
+(1) Dalam hal bencana di Provinsi, BPBD Provinsi yang terkena bencana mengerahkan sumber daya logistik dari Instansi/Lembaga, Dunia Usaha dan Masyarakat sesuai kebutuhan ke lokasi bencana.
+(2) Apabila kebutuhan tersebut tidak tersedia/tidak mencukupi, maka pemerintah Provinsi yang bersangkutan dapat meminta bantuan logistik kepada Provinsi yang terdekat.
+(3) Apabila Provinsi yang diminta bantuan tidak memiliki ketersediaan sumber daya logistik/tidak mencukupi, maka pemerintah Provinsi yang terkena bencana dapat meminta bantuan kepada Badan Nasional Penanggulangan Bencana.
+(4) Pelaksanaan pengerahan sumber daya logistik dari asal sampai dengan lokasi bencana dikoordinasikan/dikendalikan oleh Kepala BPBD Provinsi yang bersangkutan.
+Permintaan Bantuan Kabupaten/Kota
+
+@@ [Pasal 18] jenis=pasal bab=BAB VII DISTRIBUSI BANTUAN LOGISTIK hal=8
+(1) Dalam hal bencana di Kabupaten/Kota, BPBD Kabupaten/Kota yang terkena bencana, mengerahkan sumber daya logistik dari Satuan Kerja Perangkat Daerah, Dunia Usaha dan Masyarakat sesuai kebutuhan ke lokasi bencana.
+(2) Apabila kebutuhan tersebut tidak tersedia/tidak mencukupi, maka pemerintah Kabupaten/Kota yang bersangkutan dapat meminta bantuan logistik kepada pemerintah Kabupaten/Kota terdekat baik dalam satu wilayah provinsi maupun provinsi yang terdekat.
+(3) Apabila pemerintah Kabupaten/Kota yang diminta bantuan logistik tidak memiliki ketersediaan sumberdaya/tidak mencukupi, maka pemerintah Kabupaten/Kota yang terkena bencana dapat meminta bantuan logistik kepada pemerintah provinsi yang bersangkutan.
+(4) Pelaksanaan pengerahan bantuan logistik dari pemberi bantuan sampai dengan lokasi bencana dikoordinasikan/dikendalikan oleh Kepala BPBD Kabupaten/Kota yang bersangkutan.
+
+@@ [Pasal 19] jenis=pasal bab=BAB VII DISTRIBUSI BANTUAN LOGISTIK hal=8
+Pelaksanaan distribusi bantuan logistik untuk penanggulangan bencana berdasarkan pada:
+9 2014, No.2081
+a. Persetujuan dari pejabat yang berwenang dibidang penanggulangan bencana;
+b. Data dan informasi penerima bantuan, jumlah dan jenis barang, waktu pendistribusian dan alat transportasi yang digunakan;
+c. Inisiatif dari pejabat berwenang dalam penanggulangan bencana.
+
+@@ [Pasal 20] jenis=pasal bab=BAB VIII PENGAWASAN, PELAPORAN DAN PERTANGGUNGJAWABAN hal=9
+Penanganan sisa bantuan logistik di posko darurat, diatur sebagai berikut:
+a. Dihibahkan untuk penguatan persediaan BPBD;
+b. Barang logistik yang tidak dapat digunakan atau tidak dapat dimanfaatkan atau hilang atau musnah dapat dilakukan penghapusan berdasarkan peraturan perundang-undangan yang berlaku.
+
+@@ [Pasal 21] jenis=pasal bab=BAB VIII PENGAWASAN, PELAPORAN DAN PERTANGGUNGJAWABAN hal=9
+(1) Dalam rangka terselenggaranya bantuan logistik yang efektif dan efisien, perlu dilakukan pengawasan secara berjenjang sesuai dengan tingkat kewenangannya;
+(2) Pengawasan ini dilakukan oleh instansi/lembaga yang berwenang baik dari pihak internal maupun pihak eksternal;
+(3) Pengawasan dilakukan agar pelaksanaan proses perencanaan, pengadaan dan pendistribusian bantuan upervis penanggulangan bencana dapat dipertanggungjawabkan, tepat sasaran dan tepat prosedur;
+
+@@ [Pasal 22] jenis=pasal bab=BAB VIII PENGAWASAN, PELAPORAN DAN PERTANGGUNGJAWABAN hal=9
+Pengawasan ini meliputi:
+a. Pemantauan;
+b. Supervisi; dan
+c. Evaluasi
+
+@@ [Pasal 23] jenis=pasal bab=BAB VIII PENGAWASAN, PELAPORAN DAN PERTANGGUNGJAWABAN hal=9
+Pemantauan sebagaimana dimaksud dalam pasal 22 huruf a mencakup:
+a. Semua kegiatan pelaksanaan pemberian bantuan upervis penanggulangan bencana senantiasa dilakukan pemantauan oleh BNPB, instansi/lembaga terkait, BPBD, intansi/dinas terkait sesuai 2014, No.2081 10 dengan peraturan yang berlaku dan sesuai dengan tingkat kewenangannya.
+b. Pemantauan dilakukan agar proses bantuan upervis penanggulangan bencana dapat dijamin jumlah, mutu dan sasarannya.
+
+@@ [Pasal 24] jenis=pasal bab=BAB VIII PENGAWASAN, PELAPORAN DAN PERTANGGUNGJAWABAN hal=10
+Supervisi sebagaimana dimaksud dalam pasal 22 huruf b mencakup:
+a. Supervisi dilakukan sesuai dengan kebutuhan dan atau atas permintaan. Penanggung Jawab di tingkat Pusat oleh BNPB atau di daerah oleh BPBD Provinsi/ Kabupaten /Kota sesuai tingkat kewenangannya.
+b. Supervisi dilakukan untuk mengetahui kekurangan dan kelebihan bantuan upervis dalam rangka penanggulangan bencana serta penyebabnya agar sesuai dengan perencanaan dan kebutuhannya.
+
+@@ [Pasal 25] jenis=pasal bab=BAB VIII PENGAWASAN, PELAPORAN DAN PERTANGGUNGJAWABAN hal=10
+Evaluasi sebagaimana dimaksud dalam pasal 22 huruf c mencakup:
+a. Jumlah daerah penerima bantuan logistik;
+b. Jenis dan jumlah upervis yang didistribusikan;
+c. Nilai upervis yang didistribusikan; dan
+d. Pemanfaatan upervis.
+Pelaporan
+
+@@ [Pasal 26] jenis=pasal bab=BAB VIII PENGAWASAN, PELAPORAN DAN PERTANGGUNGJAWABAN hal=10
+(1) Hasil pemantauan, upervise dan evaluasi ini dituangkan dalam bentuk laporan dilampirkan berita acara sebagai bahan dokumentasi yang dapat dipertanggungjawabkan.
+(2) Pelaporan dilakukan secara berkala.
+Pertanggungjawaban
+
+@@ [Pasal 27] jenis=pasal bab=BAB IX KETENTUAN PENUTUP hal=10
+Pertanggungjawaban keuangan maupun kinerja dalam bantuan logistik, dilakukan pada setiap tahapan persiapan, proses dan setelah proses pengiriman bantuan, dalam bentuk laporan secara berjenjang dan berkala sesuai dengan prinsip akuntabilitas dan transparansi.
+11 2014, No.2081
+
+@@ [Pasal 28] jenis=pasal bab=BAB IX KETENTUAN PENUTUP hal=11
+Peraturan Kepala ini mulai berlaku pada tanggal diundangkan.
+Agar setiap orang mengetahuinya, memerintahkan pengundangan Peraturan Kepala ini dengan penempatannya dalam Berita Negara Republik Indonesia.
+
+@@ [Penutup] jenis=lain bab=None hal=11
+Ditetapkan di Jakarta pada tanggal 1 Desember 2014 KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA, SYAMSUL MAARIF Diundangkan di Jakarta pada tanggal 31 Desember 2014 MENTERI HUKUM DAN HAK ASASI MANUSIA REPUBLIK INDONESIA, YASONNA H. LAOLY 2014, No.2081 12
+
+@@ [Lampiran hal. 12] jenis=lampiran bab=None hal=12
+LAMPIRAN I PERATURAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA NOMOR 24 TAHUN 2014 TENTANG PERUBAHAN ATAS PERATURAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA NOMOR 4 TAHUN 2009 TENTANG PEDOMAN BANTUAN LOGISTIK Alur Permintaan/ Distribusi Pada Saat Tanggap Darurat RAPAT KOORDINASI KOMANDAN TANGGAP LINTAS SEKTOR DARURAT PEMBAHASAN — Ia PROSES
+1. Jumlah pengungsi, letak titik posko 1. Penerimaan data 2.Kebutuhan Logistik & Peralatan yang 2.Membuat Surat Pengeluaran Barang diperlukan dan meneruskannya kepada Kepala
+3. Data permintaan Logistik & Peralatan Gudang
+3. Data permintaan Logistik & Peralatan @ DISTRIBUSI D KEPALA GUDANG
+1. Konfirmasi ke Provinsi, Kabupaten / 1. Cek Stok Barang Kota untuk alamat lengkap pengiriman dA— 2.Menerima barang dan membuat Surat dan nomor telepon Terima Barang 2.Menentukan ekspedisi dan menitipkan 3.Mengeluarkan barang dan membuat dokumen pengiriman ke tempat tujuan Surat Jalan
+4. Membuat Berita Acara Serah Terima 5.Memastikan bahwa barang yang keluar dari gudang sesuai dengan jumlah dan jenis barang PELAPORAN KEPALA GUDANG
+1. Membuat rekapitulasi pengeluaran barang, sudah sesuai dengan stok atau tidak
+2. Membuat rekapitulasi data biaya distribusi
+3. Mengumpulkan Berita Acara yang sudah ditandatangani oleh penerima
+4. Membuat rekapitulasi tagihan / invoice yang akan dibayarkan
+
+@@ [Lampiran hal. 12] jenis=lampiran bab=None hal=12
+5. Melaporkan rekapitulasi pengeluaran gudang kepada Komandan Tanggap Darurat www .peraturan.go.id 13 2014, No.2081 LAMPIRAN II PERATURAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA NOMOR 24 TAHUN 2014 TENTANG PERUBAHAN ATAS PERATURAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA NOMOR 4 TAHUN 2009 TENTANG PEDOMAN BANTUAN LOGISTIK Alur Permintaan/ Distribusi Penguatan/ Kesiapsiagaan SURAT PERMOHONAN PERMINTAAN BANTUAN LOGISTIK 1Surat Permintaan Bantuan Logistik Kedaruratan dari BPBD Prov. /Kab.,/ Kota 2.Surat Permohonan Bantuan Logistik dari Deputi Penanganan Darurat 3.Kebijakan Pimpinan BNPB Y 4 TIDAK DIBANTU DIAGENDAKAN DI Masuk ke DEPUTI IV.
+DEPUTI IV. untuk diDisposisi Y YA DIBANTU Dir. Logistik menerima Disposisi dari DEPUTI IV. @ DISTRIBUSI D PENGECEKAN (Ket: Untuk APBN Lihat poin 1-5, 1.Memastikan bahwa barang sudah keluar untuk APBD cukup poin 5) dari gudang, sesuai dengan jumlah dar 1.Konfirmasi ke Prov. Untuk alamat jenis barang pengiriman dan no. telp. 2 Memastikan bahwa barang sudah DISPOSISI PENUGASAN Llist barang dan alamat kirim di fax ke diterima sesuai dengan jumlah dan jenis #xpedisi untuk estimasi biaya kirirn barang PENELAAHAN 2.Konfirmasi larna pengiriman KEBUTUHAN KEPADA 4,Menyerahkan dokumen beserta alamat, KASUBDIT nama penerima dan no. Telp. Kepada PENY. & DIST. LOG. ekspedisi yang ditunjuk 5.Konfirmasi ke gudang untuk pengambilan — Penelaahan Bantuan oleh Kasubdit Pony. & barang Dist. Log berdasarkan: PELAPORAN
+
+@@ [Lampiran hal. 13] jenis=lampiran bab=None hal=13
+1. Jumilah stok BNPB 2, Jumlah masyarakat yang kemungkinan terdampak 1Membuat rekapitulasi pengeluaran
+3. Hasil koordinasi dengan BPBD Prov/Kabu 3 A barang, sudah sesuai dengar stok atau Kota dan Posko BNPB (sebagai validasi Koordinasi dengan Gudang tidak Yata kejadian bencana) tentang Pengeluaran Barang 2.Membuat rekapitulasi data biaya distribusi 4.Stok gudang, biaya distribusi, 3.Mengumpulkan Berita Acara yang sudah pengangkutan, alat angkut ditandatangani oleh penerima gudang kepada Komandan Tanggap 4,Membuat rekapitulasi tagihan atau invoice yang akan dibayarkan (APBN) 5.Memberi uxan Inporan ke Kepala BMPB dan Sesrama Y Penandatanganan Surat Pengeluaran Barang oleh Dir.Log atau an. ES III, @ USULAN BANTUAN KE tembusan DIV. Dan Dir. Log.
+DIREKTUR LOGISTIK Y YA TERUS Dibuat Surat Perintah Mulai Kerja (SPMK), Surat Pengeluaran Barang dan Berita Acara ARAHAN DIREKTUR LOGISTIK www .peraturan.go.id

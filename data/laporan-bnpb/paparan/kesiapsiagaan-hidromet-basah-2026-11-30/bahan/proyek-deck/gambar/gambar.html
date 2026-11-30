@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Diagram paparan Kepala BNPB, Rakor Hidrometeorologi Basah 30 November 2026</title>
+<style>
+@font-face{font-family:Roboto;src:url({FR});font-weight:400}
+@font-face{font-family:Roboto;src:url({FM});font-weight:500}
+@font-face{font-family:Roboto;src:url({FB});font-weight:700}
+:root{
+  --navy:#051C2C; --navy2:#16324A; --oranye:#D9600B; --oranye-muda:#FBE7D6; --biru:#2F86D1; --biru-muda:#DCEBF8;
+  --hijau:#2E7D5B; --hijau-muda:#DDF0E5; --merah:#C8102E; --merah-muda:#F8DDE1; --kuning:#C98A06;
+  --teks:#1A1A1A; --teks2:#2E3440; --teks3:#6B7280; --garis:#C9CED4; --tint:#F1F3F6; --putih:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:Roboto,sans-serif;color:var(--teks);font-size:18px;line-height:1.32}
+.fig{background:#fff;margin-bottom:40px;position:relative;overflow:hidden}
+svg.ik{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+b{font-weight:700}
+.pil{display:inline-block;border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+
+/* ===== 1. Tiga status: jembatan ===== */
+.st{display:flex;flex-direction:column;height:100%;gap:14px}
+.st .atas{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:6px;position:relative;height:44px}
+.st .atas .br{grid-column:2 / 5;border:2.5px solid var(--navy);border-bottom:0;border-radius:10px 10px 0 0;margin:20px 0 0 0;position:relative}
+.st .atas .br span{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:16px;border-radius:99px;padding:5px 16px;white-space:nowrap}
+.st .baris{flex:1;display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:6px}
+.st .s{position:relative;padding:18px 40px 16px 44px;display:flex;flex-direction:column}
+.st .s:first-child{padding-left:22px}
+
+.st .s .ic{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:10px}
+.st .s h4{margin:0 0 4px;font-size:24px;line-height:1.12;color:#fff}
+.st .s .sub{font-size:15px;font-weight:700;opacity:.85;color:#fff;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.st .s dl{margin:0;display:grid;grid-template-rows:repeat(3,1fr);gap:8px;flex:1}
+.st .s dl > div{background:rgba(255,255,255,.14);border-radius:10px;padding:7px 12px;display:flex;flex-direction:column;justify-content:center}
+.st .s dt{align-self:flex-start;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.18);border-radius:99px;padding:2px 9px}
+.st .s dd{margin:4px 0 0;font-size:17px;line-height:1.25;color:#fff}
+.st .s.k{background:#8C96A3}.st .s.k .ic{color:#5B6675}
+.st .s.sg{background:var(--oranye)}.st .s.sg .ic{color:var(--oranye)}
+.st .s.td{background:var(--merah)}.st .s.td .ic{color:var(--merah)}
+.st .s.tr{background:var(--biru)}.st .s.tr .ic{color:var(--biru)}
+.st .s.sg::after{content:"JEMBATAN";position:absolute;right:46px;top:20px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--oranye);background:#fff;border-radius:99px;padding:3px 10px}
+.st .bawah{display:grid;grid-template-columns:200px 0.85fr 1fr 1fr 1.35fr;gap:10px;height:118px;border:2px dashed #C9CED4;border-radius:16px;padding:7px;margin-top:6px;position:relative}
+.st .bawah::before{content:"";position:absolute;left:-2px;right:-2px;top:-16px;border-top:2px solid #E4E8EE}
+.st .bawah .lbl{background:var(--navy);color:#fff;border-radius:12px;display:flex;flex-direction:column;justify-content:center;padding:0 16px;font-weight:700;font-size:17px;line-height:1.15}
+.st .bawah .lbl span{font-weight:400;font-size:14px;opacity:.8;margin-top:3px}
+.st .bawah .p{background:var(--tint);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.st .bawah .p .ic{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.st .bawah .p b{display:block;font-size:18px;color:var(--navy);line-height:1.15}
+.st .bawah .p span{font-size:14.5px;color:var(--teks2);line-height:1.2;display:block}
+.st .bawah .p.r{background:var(--oranye-muda)}
+.st .bawah .p.r .ic{background:var(--oranye)}
+
+/* ===== 2. Mekanisme permohonan ===== */
+.mk{display:flex;flex-direction:column;height:100%;gap:16px}
+.mk .row{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
+.mk .b{position:relative;border:2px solid #DCE1E7;border-radius:16px;padding:20px 16px 16px;background:var(--tint);display:flex;flex-direction:column}
+.mk .b .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mk .b .ic{width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.mk .b .no{font-size:15px;font-weight:700;color:var(--teks3);letter-spacing:.06em}
+.mk .b h4{margin:0;font-size:22px;color:var(--navy);line-height:1.12}
+.mk .b ul{margin:0;padding-left:20px;font-size:17px;color:var(--teks2)}
+.mk .b li{margin:0 0 6px}
+.mk .b .oleh{margin-top:auto;align-self:flex-start;background:var(--tint);color:var(--navy);font-weight:700;font-size:15px;border-radius:99px;padding:5px 12px}
+.mk .b.sorot{border-color:var(--oranye);background:#FFF7F1;box-shadow:0 0 0 6px var(--oranye-muda)}
+.mk .b.sorot .ic{background:var(--oranye)}
+.mk .b.sorot .oleh{background:var(--oranye);color:#fff}
+.mk .b:not(:last-child)::after{content:"";position:absolute;right:-26px;top:44%;border-left:17px solid var(--oranye);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.mk .waktu{display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
+.mk .waktu div{background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;font-size:16px;display:flex;align-items:center;gap:8px}
+.mk .waktu div b{font-size:17px}
+.mk .waktu div svg{font-size:20px}
+.mk .waktu div.o{background:var(--oranye)}
+
+/* ===== 3. Dukungan siaga dan tanggap ===== */
+.dk{display:grid;grid-template-columns:230px 1fr 52px 1fr;grid-auto-rows:1fr;gap:9px 10px;height:100%}
+.dk .h{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;font-weight:700;font-size:21px;color:#fff}
+.dk .h svg{font-size:26px}
+.dk .h.a{background:var(--tint);color:var(--navy);font-size:17px;text-transform:uppercase;letter-spacing:.05em}
+.dk .h.sg{background:var(--oranye)}
+.dk .h.td{background:var(--merah)}
+.dk .asp{background:var(--tint);border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:700;font-size:18px;color:var(--navy)}
+.dk .asp .ic{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.dk .c{border-radius:12px;border:2px solid var(--garis);display:flex;align-items:center;gap:12px;padding:6px 16px;font-size:17px;color:var(--teks2);line-height:1.25}
+.dk .c .m{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;color:#fff}
+.dk .c.sg{border-color:#F2C8A8;background:#FFF8F2}.dk .c.sg .m{background:var(--oranye)}
+.dk .c.td{border-color:#EFB9C1;background:#FFF6F7}.dk .c.td .m{background:var(--merah)}
+.dk .c.no{background:#fff;border-style:dashed;color:var(--teks3)}.dk .c.no .m{background:#C9CED4}
+.dk .pn{display:flex;align-items:center;justify-content:center;color:var(--teks3);font-size:26px}
+
+/* ===== 4. Peran lintas instansi berlogo ===== */
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:100%}
+.pr .kol{display:flex;flex-direction:column;gap:8px;background:var(--tint);border-radius:14px;padding:8px}
+.pr .kep{border-radius:12px;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
+.pr .kep svg{font-size:26px}
+.pr .kol.km .kep{background:var(--navy)}
+.pr .kol.lb .kep{background:var(--biru)}
+.pr .kol.tp .kep{background:var(--hijau)}
+.pr .kol.pd .kep{background:var(--oranye)}
+.pr .it{flex:1;display:flex;align-items:center;gap:14px;background:#fff;border-radius:10px;padding:10px 14px}
+.pr .lg{width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+.pr .lg img{width:60px;height:60px;object-fit:contain}
+.pr .lg img.bulat{width:60px;height:60px}
+.pr .lg .ini{display:none;font-weight:700;color:#fff;font-size:17px}
+.pr .lg.tanpa{background:var(--navy2);border:0}
+.pr .lg.tanpa img{display:none}
+.pr .lg.tanpa .ini{display:block}
+.pr .lg.ik{background:var(--navy2);border-radius:50%;color:#fff;font-size:30px;width:58px;height:58px}
+.pr .it b{display:block;font-size:19px;color:var(--navy);line-height:1.15}
+.pr .it span{font-size:15.5px;color:var(--teks2);line-height:1.25;display:block;margin-top:2px}
+.pr .kol.pd{background:#FDEBDD}
+
+/* ===== 5. Alur kerja Pusdalops ===== */
+.ko{display:flex;flex-direction:column;height:100%;gap:14px}
+.ko .row{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.ko .b{position:relative;border-radius:16px;background:var(--tint);padding:14px 16px 12px;display:grid;grid-template-columns:62px 1fr;grid-template-rows:auto 1fr auto;column-gap:14px;text-align:left}
+.ko .b .no{position:absolute;right:14px;top:8px;font-size:30px;font-weight:700;color:#C9CED4}
+.ko .b .ic{grid-row:1 / 3;width:62px;height:62px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px}
+.ko .b h4{margin:4px 30px 4px 0;font-size:22px;color:var(--navy);line-height:1.12}
+.ko .b p{margin:0 0 8px;font-size:16.5px;color:var(--teks2)}
+.ko .b .ol{grid-column:1 / 3;justify-self:start;margin-top:auto;background:#fff;color:var(--navy);font-weight:700;font-size:14.5px;border-radius:99px;padding:5px 12px;border:1.5px solid #DCE1E7}
+.ko .b.s{background:var(--oranye)}
+.ko .b.s .no{color:rgba(255,255,255,.45)}
+.ko .b.s .ic{background:#fff;color:var(--oranye)}
+.ko .b.s h4,.ko .b.s p{color:#fff}
+.ko .b.s .ol{background:var(--navy);color:#fff;border:0}
+.ko .b:not(:last-child)::after{content:"";position:absolute;right:-21px;top:40%;border-left:14px solid var(--oranye);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ko .hs{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;position:relative}
+.ko .hs::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:6px;margin-top:-3px;border-radius:99px;background:linear-gradient(90deg,#16324A,#2F86D1,#D9600B,#2E7D5B)}
+.ko .hs div{position:relative;background:var(--navy);color:#fff;border-radius:99px;padding:9px 12px;font-size:16px;text-align:center;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.ko .hs div svg{font-size:19px}
+.ko .hs div.s{background:var(--oranye)}
+.ko .hs div.z{background:var(--hijau)}
+
+/* ===== 6. Pengadaan logistik dan peralatan ===== */
+.lo{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 78px;gap:14px 18px;height:100%}
+.lo .blk{border-radius:16px;background:var(--tint);padding:10px 14px 12px;display:flex;flex-direction:column}
+.lo .blk h3{margin:2px 4px 8px;font-size:20px;color:var(--navy);display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.05em}
+.lo .blk h3 span{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+.lo .blk.lg h3 span{background:var(--oranye)}
+.lo .gr{flex:1;display:grid;gap:8px}
+.lo .alat .gr{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+.lo .lg .gr{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}
+.lo .r{background:#fff;border-radius:12px;display:flex;align-items:center;gap:14px;padding:6px 16px}
+.lo .r .ic{width:50px;height:50px;border-radius:50%;background:#E4E8EE;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
+.lo .lg .r .ic{background:var(--oranye-muda);color:var(--oranye)}
+.lo .r .t{flex:1}
+.lo .r .t b{display:block;font-size:19px;color:var(--navy)}
+.lo .r .t span{font-size:15px;color:var(--teks3)}
+.lo .r .n{font-size:38px;font-weight:700;color:var(--navy);line-height:1;text-align:right}
+.lo .r .n small{display:block;font-size:13px;font-weight:700;color:var(--teks3);margin-top:3px;text-transform:uppercase;letter-spacing:.05em}
+.lo .lg .r .n{color:var(--oranye)}
+.lo .kirim{grid-column:1 / 3;background:var(--navy);border-radius:14px;color:#fff;display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;gap:24px;padding:0 22px}
+.lo .kirim .ic{width:52px;height:52px;border-radius:50%;background:var(--oranye);display:flex;align-items:center;justify-content:center;font-size:28px}
+.lo .kirim .tx b{font-size:21px}
+.lo .kirim .m{text-align:center;border-left:1.5px solid rgba(255,255,255,.25);padding-left:22px}
+.lo .kirim .m b{display:block;font-size:30px;line-height:1}
+.lo .kirim .m span{font-size:14px;opacity:.85}
+.ko .apel{display:grid;grid-template-columns:200px repeat(4,1fr);gap:12px;height:132px}
+.ko .apel .lbl{background:var(--navy);color:#fff;border-radius:14px;padding:0 18px;display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:20px;line-height:1.15}
+.ko .apel .lbl span{font-weight:400;font-size:14px;opacity:.8;margin-top:4px}
+.ko .apel .a{border:2px solid #DCE1E7;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ko .apel .a .ic{width:48px;height:48px;border-radius:50%;background:var(--oranye-muda);color:var(--oranye);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.ko .apel .a b{display:block;font-size:19px;color:var(--navy)}
+.ko .apel .a span{font-size:15.5px;color:var(--teks2);line-height:1.25}
+
+/* ===== 7. Kejadian bulanan dan provinsi ===== */
+.bl{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 92px;gap:14px 22px;height:100%}
+.bl .kp{border-radius:16px;background:var(--tint);padding:14px 18px 10px;display:flex;flex-direction:column}
+.bl h3{margin:0 0 4px;font-size:19px;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.bl .sub{font-size:14.5px;color:var(--teks3);margin-bottom:6px}
+.bl .lg{display:flex;gap:18px;font-size:15px;color:var(--teks2);margin-bottom:6px}
+.bl .lg span{display:flex;align-items:center;gap:6px}.bl .lg i{width:14px;height:14px;border-radius:3px;display:block}
+.bl .kol{height:345px;display:flex;align-items:stretch;gap:10px;position:relative;margin-top:auto}
+.bl .k{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;height:100%}
+.bl .k.hj::before{content:"";position:absolute;left:-5px;right:-5px;top:0;bottom:24px;background:rgba(29,95,174,.07)}
+.bl .k .t{font-size:15px;font-weight:700;color:var(--teks2);margin-bottom:4px;position:relative}
+.bl .k .st{width:100%;display:flex;flex-direction:column;flex:none;border-radius:5px 5px 0 0;overflow:hidden;position:relative}
+.bl .k .st i{display:block;width:100%;flex:none}
+.bl .k .b{font-size:13.5px;color:var(--teks3);margin-top:6px;white-space:nowrap;position:relative}
+.bl .k.puncak .t{color:#fff;background:var(--oranye);border-radius:99px;padding:2px 10px}
+.bl .k.kini .t{color:#fff;background:var(--navy);border-radius:99px;padding:2px 10px}
+.bl .tag{position:absolute;top:0;font-size:14px;font-weight:700;color:#1D5FAE;background:#fff;border:1.5px solid #B9D3F0;border-radius:99px;padding:2px 10px}
+.bl .p{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;flex:1}
+.bl .p .n{font-size:16.5px;font-weight:700;color:var(--navy);text-align:right}
+.bl .bar{display:flex;align-items:center;height:30px}
+.bl .bar i{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;font-style:normal}
+.bl .bar i:first-child{border-radius:6px 0 0 6px}
+.bl .bar b{margin-left:10px;font-size:17px;color:var(--navy)}
+.bl .dp{grid-column:1 / 3;display:grid;grid-template-columns:190px repeat(6,1fr);gap:10px}
+.bl .dp .lbl{background:var(--navy);color:#fff;border-radius:14px;display:flex;flex-direction:column;justify-content:center;padding:0 20px;font-weight:700;font-size:22px;line-height:1.1}
+.bl .dp .lbl span{font-weight:400;font-size:15px;opacity:.8;margin-top:6px}
+.bl .dp .d{border:2px solid #DCE1E7;border-radius:14px;display:flex;align-items:center;gap:12px;padding:0 14px}
+.bl .dp .d .ic{width:44px;height:44px;border-radius:50%;background:#E4E8EE;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
+.bl .dp .d b{display:block;font-size:25px;color:var(--navy);line-height:1}
+.bl .dp .d span{font-size:14px;color:var(--teks2);line-height:1.15;display:block;margin-top:3px}
+.bl .dp .d.s{background:var(--oranye);border-color:var(--oranye)}
+.bl .dp .d.s b,.bl .dp .d.s span{color:#fff}
+.bl .dp .d.s .ic{background:#fff;color:var(--oranye)}
+
+/* ===== 8. Matriks kapasitas lawan paparan ===== */
+.mt{display:grid;grid-template-columns:1fr 330px;grid-template-rows:504px 150px;gap:14px 20px;height:100%}
+.mt .ax{position:relative;padding:0 0 30px 34px}
+.mt .ax .yl{position:absolute;left:0;top:0;bottom:30px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:15px;font-weight:700;color:var(--teks3)}
+.mt .ax .xl{position:absolute;left:34px;right:0;bottom:0;text-align:center;font-size:15px;font-weight:700;color:var(--teks3)}
+.mt svg.mxs{width:100%;height:100%;display:block;border-radius:12px}
+.mt .qd{font-size:15px;font-weight:700;letter-spacing:.05em}
+.mt .lb{font-size:17px}.mt .lb.b{font-weight:700}.mt .lb .v{font-weight:400}
+.mt .rr{font-size:14px;fill:#4B5563;font-weight:700}
+.mt .sisi{display:flex;flex-direction:column;gap:12px}
+.mt .kt{background:var(--oranye);color:#fff;border-radius:14px;padding:14px 16px}
+.mt .kt h4{margin:0 0 4px;font-size:19px}.mt .kt p{margin:0;font-size:15px;opacity:.95}
+.mt ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1}
+.mt li{flex:1;background:#FFF4EC;border-radius:10px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center}
+.mt li b{font-size:18px;color:#B4500A}.mt li span{font-size:14px;color:var(--teks2)}
+.mt .lgd{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--teks2);background:var(--tint);border-radius:12px;padding:10px 14px}
+.mt .lgd span{display:flex;align-items:center;gap:8px}.mt .lgd i{width:14px;height:14px;border-radius:50%;display:block}
+
+/* ===== 9. Arahan Kepala BNPB ===== */
+.ar{display:flex;flex-direction:column;gap:8px;height:100%}
+.ar .kp,.ar .r{display:grid;grid-template-columns:58px 300px 1fr 262px;gap:0;align-items:stretch}
+.ar .kp div{font-size:14px;font-weight:700;color:#fff;background:var(--navy);text-transform:uppercase;letter-spacing:.06em;padding:9px 16px;display:flex;align-items:center}
+.ar .kp div:first-child{border-radius:10px 0 0 10px}.ar .kp div:last-child{border-radius:0 10px 10px 0}
+.ar .r{flex:1;background:var(--tint);border-radius:12px;overflow:hidden}
+.ar .r .no{background:var(--navy);color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ar .r.s{background:#FFF1E6}.ar .r.s .no{background:var(--oranye)}
+.ar .r .lk{display:flex;align-items:center;gap:12px;padding:0 14px;font-size:20px;font-weight:700;color:var(--navy);line-height:1.15}
+.ar .r .lk .ic{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.ar .r.s .lk .ic{color:var(--oranye)}
+.ar .r .rc{display:flex;align-items:center;padding:0 14px;font-size:16px;color:var(--teks2);line-height:1.28;border-left:2px solid #fff}
+.ar .r .rc b{color:var(--navy)}
+.ar .r .pj{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 14px;border-left:2px solid #fff}
+.ar .r .pj span{background:var(--navy);color:#fff;font-size:14.5px;font-weight:700;border-radius:99px;padding:5px 12px}
+.ar .r .pj span.d{background:#fff;color:var(--navy);border:1.5px solid #C9CED4}
+
+/* ===== 10. Peta kejadian dan celah data ===== */
+.pk{display:grid;grid-template-columns:1fr 440px;gap:20px;height:100%}
+.pk .kiri{display:flex;flex-direction:column;gap:10px}
+.pk .peta{flex:1;border-radius:16px;background:#F4F7FA;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pk svg.pts{width:100%;height:auto}
+.pk .pl{font-size:15.5px;font-weight:700;fill:#fff}
+.pk .pno{font-size:13px;font-weight:700;fill:#fff}.pk .pn{font-weight:400}
+.pk .jdl{position:absolute;right:18px;bottom:14px;text-align:right;font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.pk .jdl span{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:14.5px;color:var(--teks3);margin-top:2px}
+.pk .lgd{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--teks2)}
+.pk .lgd b{color:var(--navy);margin-right:4px}
+.pk .lgd span{display:flex;align-items:center;gap:6px}.pk .lgd i{width:22px;height:12px;border-radius:3px;display:block}
+.pk .jn{display:grid;grid-template-columns:repeat(4,1fr) 1.5fr;gap:8px}
+.pk .jn > div{border-radius:12px;background:var(--tint);padding:8px 10px;display:flex;align-items:center;gap:8px}
+.pk .jn .ic{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.pk .jn b{display:block;font-size:21px;color:var(--navy);line-height:1}.pk .jn span{font-size:13.5px;color:var(--teks2)}
+.pk .jn > div.bs .ic{background:#1D5FAE}
+.pk .jn > div.ln{background:#fff;border:2px dashed #C9CED4}.pk .jn > div.ln .ic{background:#9AA4B2}
+.pk .kanan{display:flex;flex-direction:column;gap:8px;min-height:0}
+.pk .gp{background:var(--navy);color:#fff;border-radius:16px;padding:12px 16px;flex:none}
+.pk .gp .pil{background:var(--oranye);color:#fff;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.pk .gp h4{margin:0 0 6px;font-size:21px;line-height:1.2}
+.pk .gp p{margin:0;font-size:14.5px;opacity:.92;line-height:1.32}
+.pk .an{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk .an div{border-radius:14px;background:#FFF1E6;padding:10px 14px}
+.pk .an b{display:block;font-size:34px;color:var(--oranye);line-height:1}
+.pk .an span{font-size:13.5px;color:var(--teks2);line-height:1.22;display:block;margin-top:3px}
+.pk .lh{font-size:14px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin:2px 0 -4px}
+.pk ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;flex:1;min-height:0}
+.pk li{flex:1;min-height:0;background:var(--tint);border-radius:10px;padding:2px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pk li b{font-size:15.5px;color:var(--navy)}.pk li span{font-size:13.5px;color:var(--teks2);text-align:right}
+.pk .ajak{flex:none;background:var(--oranye);color:#fff;border-radius:14px;padding:10px 16px;font-size:16px;line-height:1.3;display:flex;gap:12px;align-items:center}
+.pk .ajak svg{font-size:30px}.pk .ajak b{font-size:17px}
+
+/* ===== 11. Ancaman ke depan ===== */
+.bk{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;height:100%}
+.bk .ki{display:flex;flex-direction:column;gap:10px}
+.bk .ki .gb{flex:1;min-height:0;border-radius:16px;border:2px solid #E4E8EE;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.bk .ki .gb img{max-width:100%;max-height:100%}
+.bk .ki .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk .ki .ps div{border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+.bk .ki .ps .aw{background:#FBE1E4}.bk .ki .ps .sg{background:#FFF1E6}
+.bk .ki .ps b{font-size:30px;line-height:1}.bk .ki .ps .aw b{color:var(--merah)}.bk .ki .ps .sg b{color:var(--oranye)}
+.bk .ki .ps span{font-size:14.5px;color:var(--teks2);line-height:1.25}
+.bk .ka{display:flex;flex-direction:column;gap:7px;min-height:0}
+.bk .wl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.bk .wl::after{content:"";flex:1;height:2px;background:#E4E8EE}
+.bk .c{flex:1;min-height:0;border-radius:14px;background:var(--tint);padding:4px 16px;display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center}
+.bk .c .ic{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px}
+.bk .c h5{margin:0;font-size:17px;color:var(--navy);line-height:1.15}
+.bk .c p{margin:2px 0 0;font-size:13.5px;color:var(--teks2);line-height:1.3}
+.bk .c .n{text-align:right}.bk .c .n b{display:block;font-size:28px;color:var(--navy);line-height:1}
+.bk .c .n span{font-size:12.5px;font-weight:700;color:var(--teks3);text-transform:uppercase;letter-spacing:.04em}
+.bk .c.o{background:#FFF1E6}.bk .c.o .ic{background:var(--oranye)}.bk .c.o .n b{color:var(--oranye)}
+.bk .c.k{background:#fff;border:2px dashed #9AB8DD}.bk .c.k .ic{background:#1D5FAE}.bk .c.k .n b{color:#1D5FAE}
+.bk .pil{background:#1D5FAE;color:#fff;font-size:12px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+
+/* ===== IKD komponen ===== */
+.mt .ikd{grid-column:1 / 3;border:2px solid #DCE1E7;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#FAFBFC}
+.mt .ikh{display:flex;align-items:baseline;gap:14px}
+.mt .ikh b{font-size:17px;color:var(--navy)}
+.mt .ikh span{font-size:14px;color:var(--teks2)}
+.mt .ikr{flex:1;display:grid;grid-template-columns:170px repeat(7,1fr);gap:8px}
+.mt .ikd .lbl{background:var(--navy);color:#fff;border-radius:12px;padding:0 16px;display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:16px;line-height:1.2}
+.mt .ikd .lbl span{font-weight:400;font-size:13px;opacity:.85;margin-top:3px}
+.mt .ikd .k{background:#fff;border:1.5px solid #E4E8EE;border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:10px}
+.mt .ikd .k .ic{width:40px;height:40px;border-radius:50%;background:var(--oranye-muda);color:var(--oranye);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.mt .ikd .k i{font-style:normal;font-weight:700;color:var(--oranye);font-size:14px}
+.mt .ikd .k span{font-size:13.5px;color:var(--navy);font-weight:700;line-height:1.2}
+
+/* ===== 12. Ringkasan ===== */
+.rk{display:grid;grid-template-columns:1fr 470px;gap:22px;height:100%}
+.rk .ki{display:flex;flex-direction:column;gap:12px}
+.rk .hero{background:var(--navy);color:#fff;border-radius:18px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.rk .hero .jb{display:flex;align-items:center;gap:0}
+.rk .hero .jb span{font-size:15px;font-weight:700;border-radius:8px;padding:0 12px;height:44px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.rk .hero .jb span svg{font-size:19px}
+.rk .hero .jb .a{background:#8C96A3}.rk .hero .jb .b{background:var(--oranye)}.rk .hero .jb .c{background:var(--merah)}
+.rk .hero .jb i{width:16px;height:3px;background:#fff;display:block}
+.rk .hero h3{margin:0 0 6px;font-size:24px;line-height:1.2}
+.rk .hero p{margin:0;font-size:16px;opacity:.9;line-height:1.35}
+.rk .gr{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.rk .f{border-radius:16px;background:var(--tint);padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.rk .f .ic{width:50px;height:50px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.rk .f .n{font-size:40px;font-weight:700;color:var(--navy);line-height:1}
+.rk .f .n small{font-size:18px;color:var(--teks2);font-weight:700;margin-left:6px}
+.rk .f p{grid-column:1 / 3;margin:0;font-size:16px;color:var(--teks2);line-height:1.32}
+.rk .f .k{grid-column:1 / 3;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teks3)}
+.rk .f.o{background:#FFF1E6}.rk .f.o .ic{background:var(--oranye)}.rk .f.o .n{color:var(--oranye)}
+.rk .ka{border-radius:18px;background:#FFF7F1;border:2px solid #F2C8A8;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.rk .ka h4{margin:0;font-size:17px;color:var(--oranye);text-transform:uppercase;letter-spacing:.06em}
+.rk .ar{flex:1;background:#fff;border-radius:12px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:8px 14px}
+.rk .ar .no{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-size:23px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rk .ar b{display:block;font-size:19px;color:var(--navy)}.rk .ar span{font-size:15px;color:var(--teks2)}
+.rk .ar.s .no{background:var(--oranye)}
+
+/* ===== 13. Pelajaran Sumatra ===== */
+.sm{display:grid;grid-template-columns:1fr 430px;gap:20px;height:100%}
+.sm .ki{display:flex;flex-direction:column;gap:12px}
+.sm .kr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:210px}
+.sm .kr div{border-radius:16px;padding:16px 18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.sm .kr .ic{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:26px}
+.sm .kr b{font-size:44px;line-height:1;display:block}
+.sm .kr span{font-size:16px;opacity:.95}
+.sm .kr .a{background:var(--merah)}.sm .kr .b{background:#8B5CF6}.sm .kr .c{background:var(--oranye)}.sm .kr .d{background:#1D5FAE}
+.sm .wl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.sm .wl::after{content:"";flex:1;height:2px;background:#E4E8EE}
+.sm .lp{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sm .lp div{border-radius:16px;background:var(--tint);padding:16px 18px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--navy)}
+.sm .lp div:nth-child(1){border-top-color:var(--oranye)}.sm .lp div:nth-child(2){border-top-color:#1D5FAE}.sm .lp div:nth-child(3){border-top-color:var(--hijau)}
+.sm .lp .ic{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.sm .lp div:nth-child(1) .ic{background:var(--oranye)}.sm .lp div:nth-child(2) .ic{background:#1D5FAE}.sm .lp div:nth-child(3) .ic{background:var(--hijau)}
+.sm .lp h4{margin:0;font-size:20px;color:var(--navy);line-height:1.15}
+.sm .lp p{margin:0;font-size:16px;color:var(--teks2);line-height:1.35}
+.sm .ft{border-radius:16px;overflow:hidden;position:relative;background:#000}
+.sm .ft img{width:100%;height:100%;object-fit:cover;object-position:30% 70%;transform:scale(1.18);transform-origin:20% 80%}
+.sm .ft .kt{position:absolute;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:10px 16px;font-size:15px}
+.sm .ft .kt b{display:block;font-size:16px}
+.sm .ft .kt span{font-size:12.5px;opacity:.8}
+.rk .ls{flex:1;display:flex;flex-direction:column;gap:8px}
+.rk .l{flex:1;border-radius:14px;background:var(--tint);display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;padding:6px 18px}
+.rk .l .ic{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px}
+.rk .l .n{font-size:38px;font-weight:700;color:var(--navy);line-height:1}
+.rk .l .n small{display:block;font-size:14px;color:var(--teks3);font-weight:700;margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+.rk .l .t i{font-style:normal;font-size:17px;font-weight:700;color:var(--navy)}
+.rk .l.o .t i{color:#B4500A}
+.rk .l .t p{margin:2px 0 0;font-size:16.5px;color:var(--teks2);line-height:1.3}
+.rk .l .t b{color:var(--navy)}
+.rk .l.o{background:#FFF1E6}.rk .l.o .ic{background:var(--oranye)}.rk .l.o .n{color:var(--oranye)}
+.pr .it.tp2{align-items:flex-start;padding-top:14px}
+.pr .it ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:var(--teks2);line-height:1.3}
+.pr .it li{margin:2px 0}
+
+/* ===== 14. Distribusi ===== */
+.ds{display:grid;grid-template-columns:1fr 330px;gap:20px;height:100%}
+.ds .tl{display:flex;flex-direction:column;gap:8px}
+.ds .kp{display:grid;grid-template-columns:200px 120px repeat(6,1fr);gap:0;font-size:13px;font-weight:700;color:#fff;background:var(--navy);border-radius:10px;padding:9px 0;text-transform:uppercase;letter-spacing:.05em}
+.ds .kp div{text-align:center}.ds .kp div:first-child{text-align:left;padding-left:18px}
+.ds .r{flex:1;display:grid;grid-template-columns:200px 120px repeat(6,1fr);align-items:center;background:var(--tint);border-radius:12px;position:relative}
+.ds .r .rg{display:flex;align-items:center;gap:12px;padding-left:12px;font-size:18px;font-weight:700;color:var(--navy)}
+.ds .r .rg i{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.ds .r .tg{justify-self:center;background:var(--oranye);color:#fff;font-weight:700;font-size:15px;border-radius:99px;padding:5px 12px;white-space:nowrap}
+.ds .r .v{text-align:center;font-size:18px;font-weight:700;color:var(--navy)}
+.ds .r .v small{display:block;font-size:12px;color:var(--teks3);font-weight:400}
+.ds .r.j{background:#FFF1E6}
+.ds .sk{display:flex;flex-direction:column;gap:10px}
+.ds .sk h4{margin:0;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;font-size:18px}
+.ds .sk h4 span{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px}
+.ds .sk .b{flex:1;background:var(--tint);border-radius:12px;display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:0 16px}
+.ds .sk .b .ic{width:48px;height:48px;border-radius:50%;background:var(--oranye-muda);color:var(--oranye);display:flex;align-items:center;justify-content:center;font-size:25px}
+.ds .sk .b b{font-size:17px;color:var(--navy)}.ds .sk .b .n{font-size:30px;font-weight:700;color:var(--navy)}
+.ds .sk .b .n small{display:block;text-align:right;font-size:12px;color:var(--teks3);text-transform:uppercase;font-weight:700}
+
+/* ===== 15. OMC ===== */
+.om{display:grid;grid-template-columns:1fr 470px;gap:20px;height:100%}
+.om .ki{display:flex;flex-direction:column;gap:12px}
+.om .bd{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;height:250px}
+.om .vs{background:var(--navy);color:#fff;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column}
+.om .vs h4{margin:0 0 10px;font-size:16px;text-transform:uppercase;letter-spacing:.05em;opacity:.85}
+.om .vs .bars{flex:1;display:flex;align-items:flex-end;gap:26px;padding:0 10px}
+.om .vs .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.om .vs .bar b{font-size:34px;line-height:1;margin-bottom:6px}
+.om .vs .bar i{width:100%;border-radius:8px 8px 0 0;display:block}
+.om .vs .bar span{font-size:14px;margin-top:6px;opacity:.85;text-align:center}
+.om .vs .tag{align-self:center;margin-top:10px;background:var(--oranye);border-radius:99px;padding:5px 14px;font-weight:700;font-size:16px}
+.om .st4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.om .st4 div{background:var(--tint);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center}
+.om .st4 b{font-size:32px;color:var(--navy);line-height:1}.om .st4 span{font-size:14px;color:var(--teks2);margin-top:4px;line-height:1.25}
+.om .st4 div.o{background:#FFF1E6}.om .st4 div.o b{color:var(--oranye)}
+.om .wl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.om .wl::after{content:"";flex:1;height:2px;background:#E4E8EE}
+.om .rt{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.om .rt div{border-radius:14px;background:var(--tint);padding:14px 16px;border-top:5px solid var(--navy)}
+.om .rt div:first-child{border-top-color:var(--oranye)}
+.om .rt h5{margin:0 0 6px;font-size:19px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.om .rt h5 svg{font-size:22px;color:var(--oranye)}
+.om .rt p{margin:0;font-size:15.5px;color:var(--teks2);line-height:1.35}
+.om .ft{display:grid;grid-template-rows:1fr 1fr;gap:10px;height:100%;min-height:0}
+.om .ft div{border-radius:16px;overflow:hidden;position:relative;min-height:0}
+.om .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.om .ft span{position:absolute;left:0;right:0;bottom:0;background:rgba(5,28,44,.88);color:#fff;font-size:14px;padding:7px 12px}
+
+/* ===== 16. Peringatan dini dan kesiapsiagaan ===== */
+.sr{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;height:100%}
+.sr .mp{display:flex;flex-direction:column;gap:10px}
+.sr .mp .gb{flex:1;border-radius:16px;overflow:hidden;border:2px solid #E4E8EE;display:flex;align-items:center;justify-content:center;background:#fff}
+.sr .mp .gb img{width:100%;height:100%;object-fit:contain}
+.sr .mp .ang{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sr .mp .ang div{border-radius:12px;background:var(--tint);padding:8px 12px}
+.sr .mp .ang b{display:block;font-size:26px;color:var(--navy);line-height:1}.sr .mp .ang span{font-size:13px;color:var(--teks2)}
+.sr .mp .ang div.o{background:#FFF1E6}.sr .mp .ang div.o b{color:var(--oranye)}
+.sr .ls{display:flex;flex-direction:column;gap:9px}
+.sr .it{flex:1;border-radius:14px;background:var(--tint);display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:8px 16px}
+.sr .it .ic{width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px}
+.sr .it h5{margin:0;font-size:18px;color:var(--navy)}
+.sr .it p{margin:2px 0 0;font-size:14.5px;color:var(--teks2);line-height:1.3}
+.sr .it .n{text-align:right}.sr .it .n b{display:block;font-size:30px;color:var(--navy);line-height:1}
+.sr .it .n span{font-size:12px;font-weight:700;color:var(--teks3);text-transform:uppercase}
+.sr .it.o{background:#FFF1E6}.sr .it.o .ic{background:var(--oranye)}.sr .it.o .n b{color:var(--oranye)}
+
+.omf{display:grid;grid-template-rows:1fr 1fr;gap:12px;height:100%}
+.omf div{border-radius:16px;overflow:hidden;position:relative}
+.omf img{width:100%;height:100%;object-fit:cover;display:block}
+.omf span{position:absolute;left:0;right:0;bottom:0;background:rgba(5,28,44,.88);color:#fff;font-size:15px;padding:8px 14px}
+.ds .sk .b.ln{background:#fff;border:2px dashed #C9CED4}
+.ds .sk .b.ln .ic{background:#E4E8EE;color:var(--navy)}
+
+.pk .bk2{flex:1;min-height:0;border-radius:16px;background:var(--tint);padding:9px 12px;display:flex;flex-direction:column;gap:6px}
+.pk .bh{font-size:15px;font-weight:700;color:var(--navy);padding:0 4px}
+.pk .bx{flex:1;min-height:0;background:#fff;border-radius:12px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:0 12px}
+.pk .bx .ic{width:44px;height:44px;border-radius:50%;background:#1D5FAE;color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px}
+.pk .bt b{display:block;font-size:17px;color:var(--navy)}
+.pk .bt span{font-size:13.5px;color:var(--teks2);line-height:1.25}
+.pk .bd{text-align:right}
+.pk .bd i{font-style:normal;display:inline-block;background:var(--oranye);color:#fff;font-weight:700;font-size:13.5px;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.pk .bd span{display:block;font-size:12px;color:var(--teks3);margin-top:4px}
+.rk .hero .es{display:inline-block;background:var(--oranye);color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 12px;margin-bottom:8px}
+.pk .an2{display:flex;flex-direction:column;gap:6px;flex:none}
+.pk .an2 > div{border-radius:12px;background:#FFF1E6;padding:5px 14px;display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center}
+.pk .an2 b{font-size:31px;color:var(--oranye);line-height:1}
+.pk .an2 span{font-size:13.5px;color:var(--teks2);line-height:1.25}
+.pk .ajak{padding:8px 14px;font-size:15px}
+
+/* ===== RR: pemulihan Sumatra ===== */
+.ps{display:grid;grid-template-columns:430px 1fr 470px;grid-template-rows:1fr 74px;gap:14px;height:100%}
+.ps .kb{background:var(--navy);color:#fff;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column}
+.ps h5{margin:0 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.ps .kb h5{color:#F6B98A}
+.ps .kb .big{font-size:50px;font-weight:700;line-height:1.05}.ps .kb .big small{font-size:22px;margin-left:6px}
+.ps .kb .sub{font-size:15px;opacity:.85;margin-bottom:14px}
+.ps .kb .pr{display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center;background:rgba(255,255,255,.06);border-radius:12px;padding:16px;margin-top:4px}
+.ps .kb .pr > div{display:grid;grid-template-columns:1fr auto;row-gap:5px}
+.ps .kb .pr b{font-size:20px}.ps .kb .pr i{font-style:normal;font-size:20px;font-weight:700;text-align:right}
+.ps .kb .pr .bar{grid-column:1 / 3;height:18px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.ps .kb .pr .bar span{display:block;height:100%;background:var(--oranye);border-radius:99px}
+.ps .kb .pr em{grid-column:1 / 3;font-style:normal;font-size:13.5px;opacity:.8}
+.ps .st2{background:var(--tint);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
+.ps .st2 h5,.ps .hu h5{color:var(--navy)}
+.ps .st2 .sub{font-size:15px;color:var(--teks2);margin-bottom:12px}
+.ps .dn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}
+.ps .dn > div{background:#fff;border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ps .ring{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.ps .ring span{width:112px;height:112px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:700;color:var(--navy)}
+.ps .dn b{font-size:19px;color:var(--navy)}
+.ps .dn p{margin:4px 0 0;font-size:15.5px;color:var(--teks2);line-height:1.3}
+.ps .dn .rb .ring span{color:var(--merah)}
+.ps .hu{background:var(--tint);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.ps .hu .kt{background:#fff;border-radius:14px;padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ps .hu .kt .ab{display:flex;justify-content:space-between;align-items:center}
+.ps .hu .kt .ab b{font-size:40px;color:var(--navy);line-height:1}.ps .hu .kt .ab span{font-size:14.5px;color:var(--teks2);text-align:right;line-height:1.25}
+.ps .hu .bar2{height:16px;border-radius:99px;background:#E4E8EE;overflow:hidden;display:flex}
+.ps .hu .bar2 i{display:block;height:100%}
+.ps .hu .lg2{display:flex;gap:16px;font-size:13.5px;color:var(--teks2)}.ps .hu .lg2 span{display:flex;align-items:center;gap:6px}.ps .hu .lg2 span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.ps .kd{grid-column:1 / 4;background:var(--oranye-muda);border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 20px;font-size:17px;color:var(--teks2)}
+.ps .kd .ic{width:46px;height:46px;border-radius:50%;background:var(--oranye);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.ps .kd b{color:var(--navy)}
+
+/* ===== RR: alur pemulihan umum ===== */
+.pa{display:flex;flex-direction:column;gap:12px;height:100%}
+.pa .fs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;height:80px;flex:none}
+.pa .fs > div{position:relative;border-radius:14px;background:var(--tint);padding:10px 16px;display:flex;align-items:center;gap:12px}
+.pa .fs > div:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;margin-top:-8px;border-left:13px solid #9AA4B2;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.pa .fs .ic{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.pa .fs b{display:block;font-size:18px;color:var(--navy);line-height:1.15}.pa .fs span{font-size:14px;color:var(--teks2)}
+.pa .fs .on{background:var(--navy)}.pa .fs .on b,.pa .fs .on span{color:#fff}.pa .fs .on .ic{background:var(--oranye)}
+.pa .al{background:#fff;border:2px solid #DCE1E7;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;flex:none}
+.pa h5{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.pa .al .st3{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.pa .al .st3 > div{background:var(--biru-muda);border-radius:12px;padding:10px;min-height:112px}
+.pa .al .st3 .no{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.pa .al .st3 b{display:block;font-size:16px;color:var(--navy);line-height:1.15}
+.pa .al .st3 span{font-size:13.5px;color:var(--teks2);line-height:1.25;display:block;margin-top:3px}
+.pa .al .st3 .hot{background:var(--oranye-muda)}.pa .al .st3 .hot .no{background:var(--oranye)}
+.pa .bw{flex:1;display:grid;grid-template-columns:1.25fr 1fr 1.2fr;gap:12px;min-height:0}
+.pa .bw > div{background:var(--tint);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.pa .srm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}
+.pa .srm > div{background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px}
+.pa .srm .ic{width:48px;height:48px;border-radius:50%;background:var(--biru-muda);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:8px}
+.pa .srm .rb .ic{background:var(--oranye-muda);color:var(--oranye)}
+.pa .srm i{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teks3)}
+.pa .srm b{font-size:27px;color:var(--navy);line-height:1.1}.pa .srm b small{font-size:14px;margin-left:3px}
+.pa .srm span{font-size:12.5px;color:var(--teks3);line-height:1.2}
+.pa .srm .rb b{color:var(--oranye)}
+.pa .sd{display:flex;flex-direction:column;gap:5px;flex:1}
+.pa .sd div{flex:1;background:#fff;border-radius:10px;padding:0 12px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--teks2)}
+.pa .sd div b{color:var(--navy);min-width:52px}
+.pa .sy{display:flex;flex-direction:column;gap:6px;flex:1}
+.pa .sy div{flex:1;background:#fff;border-radius:10px;padding:0 12px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--teks2);line-height:1.25}
+.pa .sy .ic{width:34px;height:34px;border-radius:50%;background:var(--oranye);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+
+/* ===== RR: hibah 2026 ===== */
+.hb{display:grid;grid-template-columns:440px 1fr 400px;gap:14px;height:100%}
+.hb .tt{background:var(--navy);color:#fff;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column}
+.hb h5{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.hb .tt h5{color:#F6B98A}
+.hb .tt .big{font-size:52px;font-weight:700;line-height:1.05}.hb .tt .big small{font-size:22px;margin-left:6px}
+.hb .tt .sub{font-size:15.5px;opacity:.85;margin-bottom:12px}
+.hb .tt .pl{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;background:rgba(255,255,255,.06);border-radius:12px;padding:14px 16px;margin-top:6px}
+.hb .tt .pl > div{display:grid;grid-template-columns:140px 1fr 34px;align-items:center;gap:10px;font-size:18px}
+.hb .tt .pl .bar{height:20px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.hb .tt .pl .bar span{display:block;height:100%;background:var(--oranye)}
+.hb .tt .pl i{font-style:normal;font-weight:700;text-align:right}
+.hb .tt .pl em{font-style:normal;font-size:14px;opacity:.75;text-transform:uppercase;letter-spacing:.05em}
+.hb .wk{background:var(--tint);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.hb .wk h5,.hb .ep h5{color:var(--navy)}
+.hb .wk .t{flex:1;display:grid;grid-template-columns:52px 1fr;gap:0 14px;background:#fff;border-radius:14px;padding:12px 16px;align-items:center}
+.hb .wk .t .ic{width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.hb .wk .t i{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--teks3);text-transform:uppercase}
+.hb .wk .t b{display:block;font-size:20px;color:var(--navy);line-height:1.15}
+.hb .wk .t span{display:block;font-size:14.5px;color:var(--teks2);line-height:1.25;margin-top:2px}
+.hb .wk .t.hot{background:var(--oranye)}.hb .wk .t.hot i,.hb .wk .t.hot b,.hb .wk .t.hot span{color:#fff}.hb .wk .t.hot .ic{background:#fff;color:var(--oranye)}
+.hb .ep{display:flex;flex-direction:column;gap:10px}
+.hb .ep .ls{background:var(--tint);border-radius:16px;padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:7px}
+.hb .ep .ls div{flex:1;background:#fff;border-radius:10px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:17px;font-weight:700;color:var(--navy)}
+.hb .ep .ls div .ic{width:32px;height:32px;border-radius:50%;background:var(--biru-muda);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:17px}
+.hb .ep .ls p{margin:2px 0 0;font-size:14px;color:var(--teks2);line-height:1.3}
+.hb .ep .dsr{background:#fff;border:2px solid #DCE1E7;border-radius:14px;padding:12px 16px;font-size:14.5px;color:var(--teks2);line-height:1.35}
+.hb .ep .dsr b{color:var(--navy)}
+
+
+/* ===== Bantuan per provinsi ===== */
+.lp{height:100%;display:flex;flex-direction:column}
+.lp table{width:100%;height:100%;border-collapse:separate;border-spacing:0 3px;table-layout:fixed;font-size:15px}
+.lp col.c-nm{width:190px}.lp col.c-tg{width:78px}.lp col.c-pn{width:78px}
+.lp thead th{background:var(--navy);color:#fff;font-weight:700;font-size:13px;line-height:1.15;padding:5px 4px;text-align:center;vertical-align:middle}
+.lp thead tr.g th{font-size:13.5px;letter-spacing:.06em;padding:6px 4px}
+.lp thead tr.g th.lg{background:var(--oranye)}.lp thead tr.g th.al{background:#1D5FAE}
+.lp thead tr.g th.kos{background:transparent}
+.lp thead tr.h th:first-child{text-align:left;padding-left:12px;border-radius:10px 0 0 10px}
+.lp thead tr.h th:last-child{border-radius:0 10px 10px 0}
+.lp thead tr.g th.lg{border-radius:10px 0 0 0}.lp thead tr.g th.al{border-radius:0 10px 0 0}
+.lp tbody th{text-align:left;font-weight:700;color:var(--navy);padding:0 12px;background:var(--tint);border-radius:8px 0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp tbody td{text-align:center;background:var(--tint);color:var(--teks);padding:0 2px;font-variant-numeric:tabular-nums}
+.lp tbody td:last-child{border-radius:0 8px 8px 0}
+.lp tbody td.a{background:#E6EEF8}
+.lp tbody td.tg span{display:inline-block;background:var(--oranye);color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.lp tbody tr.tot th,.lp tbody tr.tot td{background:var(--navy);color:#fff;font-weight:700}
+
+/* ===== Stok penyangga gudang ===== */
+.sg2{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 70px;gap:14px;height:100%}
+.sg2 .gd{background:var(--tint);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.sg2 .gh{display:flex;align-items:center;gap:12px}
+.sg2 .gh .ic{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.sg2 .gh b{display:block;font-size:20px;color:var(--navy);line-height:1.1}.sg2 .gh span{font-size:14px;color:var(--teks2)}
+.sg2 .kl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teks3);margin:2px 0 -4px 2px}
+.sg2 .kl.o{color:var(--oranye)}.sg2 .kl.b{color:#1D5FAE}
+.sg2 .gr{display:grid;gap:7px;flex:1;min-height:0}
+.sg2 .gr.c4{grid-template-columns:repeat(4,1fr)}.sg2 .gr.c5{grid-template-columns:repeat(5,1fr)}.sg2 .gr.c3{grid-template-columns:repeat(3,1fr)}
+.sg2 .t{background:#fff;border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;align-content:center}
+.sg2 .gd:last-child .t,.sg2 .gd + .gd .t{grid-template-columns:46px 1fr;column-gap:12px}
+.sg2 .gd + .gd .t .ic{width:46px;height:46px;font-size:24px}
+.sg2 .gd + .gd .t b{font-size:25px}.sg2 .gd + .gd .t span{font-size:15px}
+.sg2 .t .ic{grid-row:1 / 3;width:38px;height:38px;border-radius:50%;background:var(--oranye-muda);color:var(--oranye);display:flex;align-items:center;justify-content:center;font-size:20px}
+.sg2 .t.al .ic{background:var(--biru-muda);color:#1D5FAE}
+.sg2 .t b{font-size:21px;color:var(--navy);line-height:1.05;font-variant-numeric:tabular-nums}.sg2 .t b small{font-size:12px;font-weight:700;color:var(--teks3);margin-left:4px;text-transform:uppercase}
+.sg2 .t span{font-size:13.5px;color:var(--teks2);line-height:1.15}
+.sg2 .ft{grid-column:1 / 3;background:var(--navy);color:#fff;border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 20px;font-size:17px}
+.sg2 .ft .ic{width:44px;height:44px;border-radius:50%;background:var(--oranye);display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
+.sg2 .ft b{color:#F6B98A}
+.st .dsr2{font-size:14.5px;color:var(--teks2);line-height:1.3;padding:0 4px}
+.st .dsr2 b{color:var(--navy)}
+
+/* ===== Pesan penutup arahan ===== */
+.pn2{display:grid;grid-template-columns:520px 1fr;gap:18px;height:100%}
+.pn2 .ft{border-radius:18px;overflow:hidden;position:relative}
+.pn2 .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.pn2 .ft span{position:absolute;left:0;right:0;bottom:0;background:rgba(5,28,44,.88);color:#fff;font-size:15px;padding:9px 16px}
+.pn2 .kn{display:flex;flex-direction:column;gap:14px}
+.pn2 .pl{background:var(--tint);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.pn2 .pl h5{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.pn2 .ln{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pn2 .ln > div{position:relative;background:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.pn2 .ln > div:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;margin-top:-8px;border-left:13px solid #9AA4B2;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.pn2 .ln .ic{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.pn2 .ln b{display:block;font-size:18px;color:var(--navy);line-height:1.15;margin-bottom:3px}
+.pn2 .ln span{font-size:15px;color:var(--teks2);line-height:1.3}
+.pn2 .ln .x{background:var(--merah-muda)}.pn2 .ln .x .ic{background:var(--merah)}
+.pn2 .qt{flex:1;background:var(--navy);color:#fff;border-radius:18px;padding:26px 34px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.pn2 .qt::before{content:"\201C";position:absolute;left:22px;top:-6px;font-size:120px;color:var(--oranye);font-weight:700;line-height:1}
+.pn2 .qt p{margin:0 0 0 40px;font-size:48px;font-weight:700;line-height:1.18}
+.pn2 .qt p em{font-style:normal;color:#F6B98A}
+.pn2 .ak{background:var(--oranye);color:#fff;border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:16px;font-size:19px;line-height:1.3}
+.pn2 .ak .ic{width:50px;height:50px;border-radius:50%;background:#fff;color:var(--oranye);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+
+/* ===== Pesan penutup dramatis ===== */
+.pd{position:relative;width:100%;height:100%;overflow:hidden;background:var(--navy)}
+.pd .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 45%}
+.pd .gr{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,28,44,.97) 0%,rgba(5,28,44,.92) 45%,rgba(5,28,44,.5) 68%,rgba(5,28,44,.05) 100%)}
+.pd .isi{position:absolute;left:84px;top:80px;bottom:80px;width:900px;display:flex;flex-direction:column;justify-content:center;gap:22px;color:#fff}
+.pd .pil{align-self:flex-start;background:var(--oranye);color:#fff;font-size:14px;letter-spacing:.08em}
+.pd .ln{display:flex;flex-direction:column;gap:10px}
+.pd .ln div{display:flex;align-items:center;gap:14px;font-size:22px;line-height:1.3;opacity:.95}
+.pd .ln i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.pd .ln i.x{background:var(--merah);color:#fff}
+.pd .q{margin:6px 0 0;font-size:66px;font-weight:700;line-height:1.12;position:relative;padding-left:0}
+.pd .q em{font-style:normal;color:#F6B98A}
+.pd .q::before{content:"";display:block;width:90px;height:6px;border-radius:3px;background:var(--oranye);margin-bottom:20px}
+.pd .ak{display:flex;align-items:center;gap:16px;font-size:22px;line-height:1.3;background:rgba(217,96,11,.94);border-radius:16px;padding:16px 22px;align-self:flex-start;max-width:880px}
+.pd .ak svg{font-size:28px;flex:none}
+.pd .kr{position:absolute;right:16px;bottom:12px;color:#fff;font-size:13px;background:rgba(5,28,44,.7);border-radius:99px;padding:4px 12px}
+.ps .dn .bi{width:74px;height:74px;border-radius:50%;background:var(--biru-muda);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:12px}
+.ps .dn .bn{font-size:40px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:6px}
+.ps .dn > div:last-child{background:var(--navy)}.ps .dn > div:last-child .bn,.ps .dn > div:last-child b{color:#fff}.ps .dn > div:last-child p{color:#DDE3EA}.ps .dn > div:last-child .bi{background:var(--oranye);color:#fff}
+.pd .lgo{position:absolute;right:36px;top:30px;display:flex;align-items:center;gap:22px;background:#fff;border-radius:16px;padding:12px 22px}
+.pd .lgo img{height:62px;width:auto;display:block}
+.pd .lgo img:first-child{height:48px}
+.pd .pil{font-size:16px !important;padding:6px 16px}
+.ps .kb .pr .pv{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}
+.ps .kb .pr .pv .ic{width:44px;height:44px;border-radius:50%;background:var(--oranye);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.lp thead tr.g th.nt{vertical-align:bottom;text-align:left;padding:0 10px 4px 2px}
+.lp thead tr.g th.nt span{display:block;background:var(--oranye-muda);color:var(--navy);font-weight:500;font-size:12.5px;letter-spacing:0;line-height:1.25;border-radius:8px;padding:5px 9px;white-space:normal}
+.lp thead tr.g th.nt b{color:var(--oranye);font-size:15px}
+.lp tbody td.rsc{background:var(--oranye-muda);font-weight:700;color:var(--navy);text-align:center}
+.lp tbody td.rsc .bt{font-style:normal;color:var(--oranye);font-size:15px;margin-left:2px;position:static}
+.lp .ct{flex:none;margin-top:6px;background:var(--oranye-muda);border-radius:10px;padding:7px 14px;font-size:14px;color:var(--navy);line-height:1.3}
+.lp .ct b{color:var(--oranye);font-size:16px}
+.lp table{flex:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+{IKON}
+  <symbol id="i-sinyal" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-sirena" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.9 4.9l.7.7M12 12v6"/></symbol>
+  <symbol id="i-pulih" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></symbol>
+  <symbol id="i-perisai" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-lampu" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-palu" viewBox="0 0 24 24"><path d="m14 13-8.4 8.4a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></symbol>
+  <symbol id="i-kab" viewBox="0 0 24 24"><path d="M10 12h4M10 8h4M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol>
+  <symbol id="i-kirim" viewBox="0 0 24 24"><path d="M14.5 2.5 21.5 9.5 9 22 2 22 2 15z"/><path d="m22 2-7 7"/></symbol>
+  <symbol id="i-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/></symbol>
+  <symbol id="i-truk" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-awan" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M8 19v1M8 14v1M16 19v1M16 14v1M12 21v1M12 16v1"/></symbol>
+  <symbol id="i-kunci" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
+  <symbol id="i-amb" viewBox="0 0 24 24"><path d="M10 10H6"/><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14"/><path d="M8 8v4"/><path d="M9 18h6"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-paket" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="M3.29 7 12 12l8.71-5"/></symbol>
+  <symbol id="i-jalan" viewBox="0 0 24 24"><path d="M4 19 8 5M16 5l4 14M12 6v2M12 11v2M12 16v2"/></symbol>
+  <symbol id="i-tenda" viewBox="0 0 24 24"><path d="M3.5 21 14 3M20.5 21 10 3M15.5 21 12 15l-3.5 6M2 21h20"/></symbol>
+  <symbol id="i-tim" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-centang" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-silang" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-panah" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sasaran" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-bintang" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-tugu" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10"/><path d="M2 10 12 3l10 7z"/></symbol>
+  <symbol id="i-buku" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-bendera" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+  <symbol id="i-grafik" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-6"/></symbol>
+  <symbol id="i-perahu" viewBox="0 0 24 24"><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M3 12h15l3-3"/><path d="M3 12l2 4h11l2-4"/><path d="M8 12V9h5v3"/></symbol>
+  <symbol id="i-panci" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></symbol>
+  <symbol id="i-sendok" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-matras" viewBox="0 0 24 24"><rect x="2" y="9" width="20" height="8" rx="2"/><path d="M8 9v8M16 9v8"/></symbol>
+  <symbol id="i-terpal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="6" cy="8" r="1"/><circle cx="18" cy="8" r="1"/><circle cx="6" cy="16" r="1"/><circle cx="18" cy="16" r="1"/><path d="M3 12h18"/></symbol>
+</svg>
+
+<!-- 1. Tiga status: siaga darurat sebagai jembatan -->
+<div class="fig" id="g-status" style="width:1500px;height:700px">
+  <div class="st">
+    <div class="atas"><div class="br"><span>Status keadaan darurat bencana</span></div></div>
+    <div class="baris">
+      <div class="s k"><div class="ic"><svg class="ik"><use href="#i-perisai"/></svg></div><h4>Kesiapsiagaan</h4><div class="sub">Pra bencana</div>
+        <dl><div><dt>Keadaan</dt><dd>Ancaman belum mengarah pada bencana.</dd></div><div><dt>Pemicu</dt><dd>Musim hujan mendekat, belum ada peringatan.</dd></div><div><dt>Fokus</dt><dd>Rencana kontinjensi, gladi, dan logistik awal.</dd></div></dl></div>
+      <div class="s sg"><div class="ic"><svg class="ik"><use href="#i-sinyal"/></svg></div><h4>Siaga darurat</h4><div class="sub">Status pertama</div>
+        <dl><div><dt>Keadaan</dt><dd>Ancaman pasti mengarah pada bencana, tetapi kejadiannya belum terjadi.</dd></div><div><dt>Pemicu</dt><dd>Peringatan dini dan rekomendasi instansi teknis seperti BMKG atau PVMBG, dikuatkan rapid assessment.</dd></div><div><dt>Fokus</dt><dd>Rapid assessment, aktifkan komando, dan evakuasi warga terancam.</dd></div></dl></div>
+      <div class="s td"><div class="ic"><svg class="ik"><use href="#i-sirena"/></svg></div><h4>Tanggap darurat</h4><div class="sub">Status kedua</div>
+        <dl><div><dt>Keadaan</dt><dd>Bencana terjadi dan mengganggu kehidupan serta penghidupan warga.</dd></div><div><dt>Pemicu</dt><dd>Fakta lapangan dan rekomendasi instansi teknis.</dd></div><div><dt>Fokus</dt><dd>Penyelamatan, kebutuhan dasar, dan prasarana vital.</dd></div></dl></div>
+      <div class="s tr"><div class="ic"><svg class="ik"><use href="#i-pulih"/></svg></div><h4>Transisi ke pemulihan</h4><div class="sub">Status ketiga</div>
+        <dl><div><dt>Keadaan</dt><dd>Ancaman mereda, gangguan kehidupan dan penghidupan masih ada.</dd></div><div><dt>Pemicu</dt><dd>Pantauan lapangan dan rekomendasi instansi teknis.</dd></div><div><dt>Fokus</dt><dd>Prasarana vital dan pemulihan awal sosial ekonomi.</dd></div></dl></div>
+    </div>
+    <div class="bawah">
+      <div class="lbl">Yang menetapkan<span>dan masa berlaku awal</span></div>
+      <div class="p"><div class="ic"><svg class="ik"><use href="#i-bintang"/></svg></div><div><b>Presiden</b><span>nasional, 1&ndash;3 bulan</span></div></div>
+      <div class="p"><div class="ic"><svg class="ik"><use href="#i-tugu"/></svg></div><div><b>Gubernur</b><span>provinsi, 14 hari&ndash;1 bulan</span></div></div>
+      <div class="p"><div class="ic"><svg class="ik"><use href="#i-kab"/></svg></div><div><b>Bupati atau wali kota</b><span>kab/kota, 7&ndash;14 hari</span></div></div>
+      <div class="p r"><div class="ic"><svg class="ik"><use href="#i-cari"/></svg></div><div><b>Atas rekomendasi rapat koordinasi</b><span>BPBD dan instansi teknis, berdasarkan rapid assessment</span></div></div>
+    </div>
+    <div class="dsr2"><b>Dasar penetapan status:</b> Pedoman Penetapan Status Keadaan Darurat Bencana (BNPB, 2016) dan PP Nomor 21 Tahun 2008, Pasal 23. Informasi awal dapat datang dari masyarakat, relawan, atau petugas lokal, lalu diperiksa melalui rapid assessment paling lambat 1 x 24 jam (Juklak BNPB Nomor 3 Tahun 2022).</div>
+  </div>
+</div>
+
+<!-- 2. Mekanisme permohonan dukungan -->
+<div class="fig" id="g-mekanisme" style="width:1150px;height:530px">
+  <div class="mk">
+    <div class="row">
+      <div class="b"><div class="top"><div class="ic"><svg class="ik"><use href="#i-sinyal"/></svg></div><div><div class="no">LANGKAH 1</div><h4>Lapor ancaman</h4></div></div>
+        <ul><li>BPBD melaporkan ancaman atau kejadian ke BNPB</li><li>Disertai data wilayah dan warga terancam</li></ul><span class="oleh">BPBD</span></div>
+      <div class="b sorot"><div class="top"><div class="ic"><svg class="ik"><use href="#i-palu"/></svg></div><div><div class="no">LANGKAH 2</div><h4>Tetapkan status</h4></div></div>
+        <ul><li>Rapid assessment dan rapat koordinasi dengan instansi teknis</li><li>Keputusan status paling lambat 24 jam sesudah rekomendasi</li><li>Keputusan posko</li></ul><span class="oleh">Kepala daerah</span></div>
+      <div class="b"><div class="top"><div class="ic"><svg class="ik"><use href="#i-surat"/></svg></div><div><div class="no">LANGKAH 3</div><h4>Ajukan dukungan</h4></div></div>
+        <ul><li>Surat kepala daerah kepada Kepala BNPB</li><li>Rencana operasi dan rincian kebutuhan</li><li>Kajian instansi teknis</li></ul><span class="oleh">Kepala daerah</span></div>
+      <div class="b"><div class="top"><div class="ic"><svg class="ik"><use href="#i-cari"/></svg></div><div><div class="no">LANGKAH 4</div><h4>Verifikasi</h4></div></div>
+        <ul><li>Tim BNPB memeriksa kebutuhan dan dokumen</li><li>Persetujuan Kepala BNPB</li></ul><span class="oleh">BNPB</span></div>
+      <div class="b"><div class="top"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><div><div class="no">LANGKAH 5</div><h4>Penyaluran</h4></div></div>
+        <ul><li>Dana, barang, atau jasa disalurkan</li><li>Perjanjian kerja sama dengan BPBD</li></ul><span class="oleh">BNPB dan BPBD</span></div>
+    </div>
+    <div class="waktu">
+      <div><svg class="ik"><use href="#i-jam"/></svg><span><b>Paling lambat 3 hari</b> sejak ancaman</span></div>
+      <div class="o"><svg class="ik"><use href="#i-dok"/></svg><span><b>Pintu masuk</b> dukungan pusat</span></div>
+      <div><svg class="ik"><use href="#i-dok"/></svg><span><b>6 dokumen pokok</b> bupati atau wali kota</span></div>
+      <div><svg class="ik"><use href="#i-cek"/></svg><span><b>Disetujui</b> Kepala BNPB</span></div>
+      <div><svg class="ik"><use href="#i-paket"/></svg><span><b>Dukungan tiba</b> di daerah</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Dukungan saat siaga dan tanggap darurat -->
+<div class="fig" id="g-dukungan" style="width:1500px;height:525px">
+  <div class="dk">
+    <div class="h a">Bentuk dukungan</div><div class="h sg"><svg class="ik"><use href="#i-sinyal"/></svg>Saat siaga darurat</div><div></div><div class="h td"><svg class="ik"><use href="#i-sirena"/></svg>Saat tanggap darurat</div>
+
+    <div class="asp"><div class="ic"><svg class="ik"><use href="#i-sasaran"/></svg></div>Tujuan</div>
+    <div class="c sg"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Mencegah korban sebelum bencana terjadi</div><div class="pn"><svg class="ik"><use href="#i-panah"/></svg></div>
+    <div class="c td"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Menyelamatkan warga dan memenuhi kebutuhan dasar</div>
+
+    <div class="asp"><div class="ic"><svg class="ik"><use href="#i-tim"/></svg></div>Pendampingan BNPB</div>
+    <div class="c sg"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Mendampingi posko dan penyusunan rencana operasi</div><div class="pn"><svg class="ik"><use href="#i-panah"/></svg></div>
+    <div class="c td"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Pos pendamping nasional membantu komando kepala daerah</div>
+
+    <div class="asp"><div class="ic"><svg class="ik"><use href="#i-awan"/></svg></div>Modifikasi cuaca</div>
+    <div class="c sg"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>OMC bersama BMKG, BRIN, dan TNI AU di wilayah rawan</div><div class="pn"><svg class="ik"><use href="#i-panah"/></svg></div>
+    <div class="c td"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Mengurangi intensitas hujan bila wilayah terdampak masih terancam</div>
+
+    <div class="asp"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div>Logistik dan peralatan</div>
+    <div class="c sg"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Prapenempatan di dekat wilayah rawan</div><div class="pn"><svg class="ik"><use href="#i-panah"/></svg></div>
+    <div class="c td"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Pangan, air bersih, tenda, dan hunian sementara</div>
+
+    <div class="asp"><div class="ic"><svg class="ik"><use href="#i-amb"/></svg></div>Penyelamatan</div>
+    <div class="c sg"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Evakuasi dini warga di zona bahaya</div><div class="pn"><svg class="ik"><use href="#i-panah"/></svg></div>
+    <div class="c td"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Pencarian dan evakuasi bersama Basarnas serta TNI dan Polri</div>
+
+    <div class="asp"><div class="ic"><svg class="ik"><use href="#i-uang"/></svg></div>Dana Siap Pakai</div>
+    <div class="c sg"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Dapat dimohonkan atas dasar status siaga darurat</div><div class="pn"><svg class="ik"><use href="#i-panah"/></svg></div>
+    <div class="c td"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Pencarian korban dan kebutuhan dasar pengungsi</div>
+
+    <div class="asp"><div class="ic"><svg class="ik"><use href="#i-kunci"/></svg></div>Kemudahan akses</div>
+    <div class="c sg"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Bagi BNPB dan BPBD selama status keadaan darurat</div><div class="pn"><svg class="ik"><use href="#i-panah"/></svg></div>
+    <div class="c td"><div class="m"><svg class="ik"><use href="#i-centang"/></svg></div>Pengerahan sumber daya dan pengadaan barang dipercepat</div>
+  </div>
+</div>
+
+<!-- 4. Peran lintas instansi -->
+<div class="fig" id="g-peran" style="width:1500px;height:575px">
+  <div class="pr">
+    <div class="kol km"><div class="kep"><svg class="ik"><use href="#i-tugu"/></svg>Kementerian</div>
+      <div class="it"><div class="lg"><img class="logo bulat" src="{LOGO:kemenkopmk}"><span class="ini">PMK</span></div><div><b>Kemenko PMK</b><span>Koordinasi kebijakan lintas sektor</span></div></div>
+      <div class="it"><div class="lg"><img class="logo" src="{LOGO:kemendagri}"><span class="ini">KMD</span></div><div><b>Kemendagri</b><span>Pembinaan pemda dan belanja tidak terduga</span></div></div>
+      <div class="it"><div class="lg"><img class="logo" src="{LOGO:kemenpu}"><span class="ini">PU</span></div><div><b>Kementerian PU</b><span>Sungai, tanggul, pompa, dan alat berat</span></div></div>
+      <div class="it"><div class="lg"><img class="logo" src="{LOGO:kemensos}"><span class="ini">SOS</span></div><div><b>Kemensos</b><span>Logistik dan dapur umum pengungsi</span></div></div>
+      <div class="it"><div class="lg"><img class="logo" src="{LOGO:kemenkes}"><span class="ini">KES</span></div><div><b>Kemenkes</b><span>Layanan kesehatan dan obat-obatan</span></div></div>
+    </div>
+    <div class="kol lb"><div class="kep"><svg class="ik"><use href="#i-gedung"/></svg>Lembaga</div>
+      <div class="it"><div class="lg"><img class="logo bulat" src="{LOGO:bnpb}"><span class="ini">BNPB</span></div><div><b>BNPB</b><span>Komando darurat, koordinasi nasional, Dana Siap Pakai</span></div></div>
+      <div class="it"><div class="lg"><img class="logo bulat" src="{LOGO:bmkg}"><span class="ini">BMKG</span></div><div><b>BMKG</b><span>Peringatan dini cuaca dan dukungan OMC</span></div></div>
+      <div class="it"><div class="lg"><img class="logo bulat" src="{LOGO:basarnas}"><span class="ini">SAR</span></div><div><b>Basarnas</b><span>Pencarian, pertolongan, dan evakuasi</span></div></div>
+    </div>
+    <div class="kol tp"><div class="kep"><svg class="ik"><use href="#i-perisai"/></svg>TNI dan Polri</div>
+      <div class="it"><div class="lg"><img class="logo" src="{LOGO:tni}"><span class="ini">TNI</span></div><div><b>TNI</b><span>Personel, helikopter, jembatan darurat, dan dapur lapangan</span></div></div>
+      <div class="it"><div class="lg"><img class="logo" src="{LOGO:polri}"><span class="ini">POLRI</span></div><div><b>Polri</b><span>Pengamanan lokasi, jalur evakuasi, dan identifikasi korban</span></div></div>
+    </div>
+    <div class="kol pd"><div class="kep"><svg class="ik"><use href="#i-pin"/></svg>Pemerintah daerah</div>
+      <div class="it"><div class="lg ik"><svg class="ik"><use href="#i-kab"/></svg></div><div><b>Gubernur, bupati, wali kota</b><span>Menetapkan status dan memimpin komando darurat</span></div></div>
+      <div class="it"><div class="lg ik"><svg class="ik"><use href="#i-sirena"/></svg></div><div><b>BPBD</b><span>Pusdalops dan posko siaga sepanjang hari</span></div></div>
+      <div class="it"><div class="lg ik"><svg class="ik"><use href="#i-tim"/></svg></div><div><b>Camat dan kepala desa</b><span>Relawan desa, jalur evakuasi, titik pengungsian</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Alur kerja Pusdalops -->
+<div class="fig" id="g-komando" style="width:1500px;height:530px">
+  <div class="ko">
+    <div class="row">
+      <div class="b"><span class="no">1</span><div class="ic"><svg class="ik"><use href="#i-radar"/></svg></div><h4>Deteksi dini</h4><p>Informasi BMKG, sensor, dan pantauan Pusdalops</p><span class="ol">BMKG dan Pusdalops</span></div>
+      <div class="b"><span class="no">2</span><div class="ic"><svg class="ik"><use href="#i-grafik"/></svg></div><h4>Analisis data</h4><p>Situasi dan wilayah yang terancam</p><span class="ol">Pusdalops</span></div>
+      <div class="b s"><span class="no">3</span><div class="ic"><svg class="ik"><use href="#i-sirena"/></svg></div><h4>Aktivasi komando</h4><p>Instruksi darurat dan satu pintu koordinasi</p><span class="ol">Kepala daerah</span></div>
+      <div class="b"><span class="no">4</span><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><h4>Mobilisasi</h4><p>Pengerahan TRC, tim SAR, dan logistik</p><span class="ol">BNPB dan BPBD</span></div>
+      <div class="b"><span class="no">5</span><div class="ic"><svg class="ik"><use href="#i-tim"/></svg></div><h4>Respons</h4><p>Evakuasi dan penanganan di lapangan</p><span class="ol">Semua unsur</span></div>
+    </div>
+    <div class="hs">
+      <div>Ancaman dikenali</div><div>Wilayah prioritas</div><div class="s">Posko aktif</div><div>Sumber daya tiba</div><div class="z"><svg class="ik"><use href="#i-centang"/></svg>Warga selamat</div>
+    </div>
+    <div class="apel">
+      <div class="lbl">Apel kesiapsiagaan<span>empat aspek yang diperiksa</span></div>
+      <div class="a"><div class="ic"><svg class="ik"><use href="#i-tim"/></svg></div><div><b>Personel</b><span>Posko, TRC, tim medis, dan tim evakuasi</span></div></div>
+      <div class="a"><div class="ic"><svg class="ik"><use href="#i-perahu"/></svg></div><div><b>Sarana dan peralatan</b><span>Perahu, pompa, rescue, alat berat</span></div></div>
+      <div class="a"><div class="ic"><svg class="ik"><use href="#i-paket"/></svg></div><div><b>Logistik darurat</b><span>Pangan, tenda, obat, dan air bersih</span></div></div>
+      <div class="a"><div class="ic"><svg class="ik"><use href="#i-sirena"/></svg></div><div><b>Peringatan dini</b><span>Sirene, jalur evakuasi, titik kumpul</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Pengadaan logistik dan peralatan -->
+<div class="fig" id="g-logistik" style="width:1500px;height:610px">
+  <div class="lo">
+    <div class="blk alat"><h3><span><svg class="ik"><use href="#i-truk"/></svg></span>Peralatan</h3><div class="gr">
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-amb"/></svg></div><div class="t"><b>Mobil rescue</b><span>kendaraan pertolongan</span></div><div class="n">56<small>unit</small></div></div>
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><div class="t"><b>Tenda pengungsi</b><span>untuk pengungsian massal</span></div><div class="n">360<small>set</small></div></div>
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><div class="t"><b>Truk tangki air</b><span>penyedia air bersih</span></div><div class="n">105<small>unit</small></div></div>
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><div class="t"><b>Tenda keluarga</b><span>hunian sementara keluarga</span></div><div class="n">500<small>set</small></div></div>
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-perahu"/></svg></div><div class="t"><b>Perahu</b><span>beserta mesin</span></div><div class="n">75<small>unit</small></div></div>
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-panci"/></svg></div><div class="t"><b>Mobil dapur umum</b><span>dapur lapangan</span></div><div class="n">40<small>unit</small></div></div>
+    </div></div>
+    <div class="blk lg"><h3><span><svg class="ik"><use href="#i-paket"/></svg></span>Logistik</h3><div class="gr">
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-sendok"/></svg></div><div class="t"><b>Makanan siap saji</b></div><div class="n">55.000<small>paket</small></div></div>
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-lapis"/></svg></div><div class="t"><b>Selimut</b></div><div class="n">65.000<small>paket</small></div></div>
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-matras"/></svg></div><div class="t"><b>Matras</b></div><div class="n">65.000<small>lembar</small></div></div>
+      <div class="r"><div class="ic"><svg class="ik"><use href="#i-terpal"/></svg></div><div class="t"><b>Terpal</b></div><div class="n">45.000<small>lembar</small></div></div>
+    </div></div>
+    <div class="kirim"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><div class="tx"><b>Dikirim ke BPBD menjelang dan selama puncak musim hujan</b></div>
+      <div class="m"><b>542</b><span>BPBD provinsi dan kab/kota penerima, dari 552 daerah</span></div><div class="m"><b>7</b><span>regional</span></div><div class="m"><b>10&ndash;16 Des</b><span>jadwal kirim</span></div></div>
+  </div>
+</div>
+
+<!-- 7. Kejadian bulanan dan provinsi -->
+<div class="fig" id="g-bulan" style="width:1500px;height:575px">
+  <div class="bl">
+    <div class="kp"><h3>Kejadian per bulan</h3><div class="sub">Desember 2025 sampai November 2026; latar biru adalah bulan musim hujan</div>
+      <div class="lg">{FRAG:legenda}</div>
+      <div class="kol">{FRAG:bulan}</div></div>
+    <div class="kp"><h3>Delapan provinsi terbanyak, 2026</h3><div class="sub">banjir {FRAG:banjir_persen}% dari seluruh kejadian hidrometeorologi basah</div>
+      <div class="lg">{FRAG:legenda}</div>
+      {FRAG:prov}</div>
+    <div class="dp">
+      <div class="lbl">Dampak 2026<span>semua jenis bencana</span></div>
+      <div class="d"><div class="ic"><svg class="ik"><use href="#i-orang"/></svg></div><div><b>452</b><span>meninggal dunia</span></div></div>
+      <div class="d"><div class="ic"><svg class="ik"><use href="#i-cari"/></svg></div><div><b>37</b><span>hilang</span></div></div>
+      <div class="d"><div class="ic"><svg class="ik"><use href="#i-amb"/></svg></div><div><b>3.306</b><span>luka-luka</span></div></div>
+      <div class="d s"><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><div><b>6,29 juta</b><span>menderita dan mengungsi</span></div></div>
+      <div class="d"><div class="ic"><svg class="ik"><use href="#i-pulih"/></svg></div><div><b>32.893</b><span>rumah rusak berat</span></div></div>
+      <div class="d"><div class="ic"><svg class="ik"><use href="#i-gedung"/></svg></div><div><b>2.428</b><span>sekolah rusak</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. Matriks kapasitas lawan paparan -->
+<div class="fig" id="g-matriks" style="width:1500px;height:680px">
+  <div class="mt">
+    <div class="ax"><div class="yl">Penduduk terpapar banjir (juta jiwa)</div>{FRAG:matriks}<div class="xl">Rata-rata Indeks Kapasitas Daerah, makin kanan makin siap</div></div>
+    <div class="sisi">
+      <div class="kt"><h4>Prioritas Pendampingan</h4><p>Kelima daerah di bawah memiliki tingkat keterpaparan yang tinggi, tetapi kapasitasnya masih rendah.</p></div>
+      <ul>{FRAG:rawan}</ul>
+      <div class="lgd"><span><i style="background:#D9600B"></i>Paparan di atas, kapasitas di bawah rerata</span><span><i style="background:#1D5FAE"></i>Paparan dan kapasitas di atas rerata</span><span><i style="background:#9AA4B2"></i>Paparan di bawah rerata; ukuran = jumlah terpapar</span></div>
+    </div>
+    <div class="ikd"><div class="ikh"><b>Sekilas mengenai Indeks Kapasitas Daerah</b><span>71 indikator dalam 7 komponen; skor 0 sampai 1, kapasitas rendah bila di bawah 0,4</span></div>
+      <div class="ikr">
+      <div class="lbl">Komponen IKD<span>7 komponen penilaian</span></div>
+      <div class="k"><div class="ic"><svg class="ik"><use href="#i-surat"/></svg></div><span>Kebijakan dan kelembagaan</span></div>
+      <div class="k"><div class="ic"><svg class="ik"><use href="#i-cari"/></svg></div><span>Kajian risiko dan perencanaan</span></div>
+      <div class="k"><div class="ic"><svg class="ik"><use href="#i-db"/></svg></div><span>Informasi, diklat, logistik</span></div>
+      <div class="k"><div class="ic"><svg class="ik"><use href="#i-pin"/></svg></div><span>Kawasan rawan bencana</span></div>
+      <div class="k"><div class="ic"><svg class="ik"><use href="#i-perisai"/></svg></div><span>Pencegahan dan mitigasi</span></div>
+      <div class="k"><div class="ic"><svg class="ik"><use href="#i-sirena"/></svg></div><span>Kesiapsiagaan dan darurat</span></div>
+      <div class="k"><div class="ic"><svg class="ik"><use href="#i-pulih"/></svg></div><span>Sistem pemulihan</span></div>
+      </div>
+</div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. Arahan Kepala BNPB -->
+<div class="fig" id="g-arahan" style="width:1320px;height:620px">
+  <div class="ar">
+    <div class="kp"><div></div><div>Arahan</div><div>Rincian</div><div>Penanggung jawab</div></div>
+    <div class="r s"><div class="no">1</div><div class="lk"><div class="ic"><svg class="ik"><use href="#i-sinyal"/></svg></div>Tetapkan status siaga darurat</div><div class="rc"><span>Tetapkan status atas dasar <b>rapid assessment dan rekomendasi instansi teknis</b> seperti BMKG atau PVMBG, paling lambat 24 jam sesudah rapat koordinasi; Lebak dan Sukabumi kini berperingatan Awas.</span></div><div class="pj"><span>Gubernur</span><span>Bupati/Wali Kota</span></div></div>
+    <div class="r"><div class="no">2</div><div class="lk"><div class="ic"><svg class="ik"><use href="#i-sirena"/></svg></div>Aktifkan posko dan Pusdalops</div><div class="rc"><span>Bentuk pos komando dengan keputusan kepala daerah; Pusdalops BPBD berjaga <b>sepanjang hari</b> selama status berlaku.</span></div><div class="pj"><span>Kepala daerah</span><span class="d">BPBD</span></div></div>
+    <div class="r"><div class="no">3</div><div class="lk"><div class="ic"><svg class="ik"><use href="#i-tim"/></svg></div>Siapkan evakuasi dini</div><div class="rc"><span>Tetapkan jalur evakuasi dan tempat pengungsian di desa rawan, dengan prioritas <b>warga bantaran sungai</b>.</span></div><div class="pj"><span>BPBD</span><span class="d">Camat dan kepala desa</span></div></div>
+    <div class="r"><div class="no">4</div><div class="lk"><div class="ic"><svg class="ik"><use href="#i-uang"/></svg></div>Siapkan belanja tidak terduga</div><div class="rc"><span>Anggarkan belanja tidak terduga dan logistik awal; penetapan status menjadi dasar penggunaannya agar penanganan berjalan <b>sebelum bantuan pusat tiba</b>.</span></div><div class="pj"><span>Sekretaris daerah</span><span class="d">Kemendagri</span></div></div>
+    <div class="r s"><div class="no">5</div><div class="lk"><div class="ic"><svg class="ik"><use href="#i-db"/></svg></div>Mutakhirkan data kebencanaan</div><div class="rc"><span>Laporkan kejadian dan dampak ke BNPB <b>paling lambat 3 hari</b>, lalu catat di DIBI; data menjadi dasar keputusan dukungan pusat. Laporan yang lengkap menjadi dasar strategi kesiapsiagaan dan tanggap darurat, termasuk data stok peralatan BPBD.</span></div><div class="pj"><span>Kepala daerah</span><span class="d">BPBD</span></div></div>
+    <div class="r s"><div class="no">6</div><div class="lk"><div class="ic"><svg class="ik"><use href="#i-surat"/></svg></div>Ajukan dukungan pusat</div><div class="rc"><span>Kirim surat kepala daerah kepada Kepala BNPB dengan <b>6 dokumen pokok</b> agar Dana Siap Pakai dan logistik segera disalurkan.</span></div><div class="pj"><span>Kepala daerah</span><span class="d">BNPB</span></div></div>
+    <div class="r"><div class="no">7</div><div class="lk"><div class="ic"><svg class="ik"><use href="#i-perisai"/></svg></div>Perkuat kapasitas daerah</div><div class="rc"><span><b>218 kab/kota</b> berkapasitas rendah menuntaskan rencana kontinjensi banjir dan longsor serta gladinya.</span></div><div class="pj"><span>Pemerintah daerah</span><span class="d">BNPB</span></div></div>
+    <div class="r"><div class="no">8</div><div class="lk"><div class="ic"><svg class="ik"><use href="#i-rumah"/></svg></div>Tuntaskan administrasi pemulihan</div><div class="rc"><span>Selesaikan laporan pertanggungjawaban tahap I, cocokkan NIK dan KK penerima, dan sampaikan permintaan penyaluran hibah RR <b>paling lambat 7 Desember 2026</b>.</span></div><div class="pj"><span>Kepala daerah</span><span class="d">BPBD</span></div></div>
+  </div>
+</div>
+
+<!-- 10. Peta kejadian dan celah data -->
+<div class="fig" id="g-peta" style="width:1500px;height:560px">
+  <div class="pk">
+    <div class="kiri">
+      <div class="peta"><div class="jdl">Kejadian bencana per provinsi, semua jenis<span>1 Januari sampai 28 November 2026</span></div>{FRAG:peta}</div>
+      <div class="lgd"><b>Kejadian</b>{FRAG:peta_lgd}</div>
+      <div class="jn">
+        <div class="bs"><div class="ic"><svg class="ik"><use href="#i-banjir"/></svg></div><div><b>703</b><span>banjir</span></div></div>
+        <div class="bs"><div class="ic"><svg class="ik"><use href="#i-awan"/></svg></div><div><b>410</b><span>cuaca ekstrem</span></div></div>
+        <div class="bs"><div class="ic"><svg class="ik"><use href="#i-longsor"/></svg></div><div><b>126</b><span>tanah longsor</span></div></div>
+        <div class="bs"><div class="ic"><svg class="ik"><use href="#i-pantai"/></svg></div><div><b>14</b><span>gelombang pasang</span></div></div>
+        <div class="ln"><div class="ic"><svg class="ik"><use href="#i-api"/></svg></div><div><b>1.245</b><span>bencana lain: karhutla, kekeringan, geologi</span></div></div>
+      </div>
+    </div>
+    <div class="kanan">
+      <div class="gp"><span class="pil">KELENGKAPAN DATA</span><h4>Data-driven disaster decision making</h4><p>Pemutakhiran laporan ke DIBI belum merata; laporan lengkap membuat kebutuhan daerah terbaca utuh.</p></div>
+      <div class="an2"><div><b>{FRAG:gap_nol}</b><span>dari 514 kab/kota belum tercatat melaporkan satu pun kejadian hidrometeorologi basah ke DIBI tahun ini</span></div>
+        <div><b>{FRAG:gap_tinggi}</b><span>di antaranya masing-masing punya lebih dari 100 ribu warga di zona banjir, total {FRAG:gap_jiwa} juta jiwa</span></div></div>
+      <div class="bk2"><div class="bh">Contoh kejadian yang belum tercatat di DIBI</div>
+        <div class="bx"><div class="ic"><svg class="ik"><use href="#i-banjir"/></svg></div><div class="bt"><b>Kota Palembang</b><span>Merendam Sekip dan Jalan Rivai</span></div><div class="bd"><i>26 Nov 2026</i><span>Bisnis, Suara</span></div></div>
+        <div class="bx"><div class="ic"><svg class="ik"><use href="#i-banjir"/></svg></div><div class="bt"><b>Kota Pontianak</b><span>Terparah dalam 30 tahun</span></div><div class="bd"><i>16 Jun 2026</i><span>Kompas, RRI</span></div></div>
+        <div class="bx"><div class="ic"><svg class="ik"><use href="#i-pantai"/></svg></div><div class="bt"><b>Kota Banjarmasin</b><span>Rob tiga pekan, hingga 60 cm</span></div><div class="bd"><i>Jan&ndash;Mei 2026</i><span>Antara, Hallobanua</span></div></div>
+      </div>
+      <div class="ajak"><svg class="ik"><use href="#i-db"/></svg><div><b>Mari lengkapi data bersama.</b> Laporkan kejadian ke BNPB paling lambat 3 hari, lalu catat di DIBI.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 11. Ancaman ke depan: BMKG dan prakiraan sistem -->
+<div class="fig" id="g-bmkg" style="width:1500px;height:600px">
+  <div class="bk">
+    <div class="ki">
+      <div class="gb"><img src="{IMG:bmkg-pd-dasarian3-nov.jpg}"></div>
+    </div>
+    <div class="ka">
+      <div class="wl">Awal Desember menurut BMKG</div>
+      <div class="c o"><div class="ic"><svg class="ik"><use href="#i-awan"/></svg></div><div><h5>Prakiraan sepekan BMKG</h5><p>Siaga hujan lebat di tingkat provinsi, 27 November sampai 3 Desember</p></div><div class="n"><b>18</b><span>provinsi</span></div></div>
+      <div class="c"><div class="ic"><svg class="ik"><use href="#i-sinyal"/></svg></div><div><h5>Prakiraan 10 hari BMKG</h5><p>Hujan petir atau hujan lebat, 28 November sampai 7 Desember</p></div><div class="n"><b>96</b><span>kab/kota</span></div></div>
+      <div class="c k"><div class="ic"><svg class="ik"><use href="#i-grafik"/></svg></div><div><h5>Prakiraan sistem BNPB<span class="pil">HIPOTESIS</span></h5><p>Siaga atau Awas banjir dan longsor 3 hari ke depan; 25,7 juta penduduk</p></div><div class="n"><b>62</b><span>kab/kota</span></div></div>
+      <div class="wl">Musim hujan 2026/2027</div>
+      <div class="c"><div class="ic"><svg class="ik"><use href="#i-jam"/></svg></div><div><h5>Musim hujan datang terlambat</h5><p>Lebih lambat dari normal di 61,1% wilayah daratan; dipicu El Nino kuat dan IOD positif</p></div><div class="n"><b>61,1%</b><span>daratan</span></div></div>
+      <div class="c o"><div class="ic"><svg class="ik"><use href="#i-banjir"/></svg></div><div><h5>Puncak musim hujan pada Desember</h5><p>Di 36,9% wilayah daratan; hujan terberat datang pekan-pekan ini</p></div><div class="n"><b>155</b><span>zona musim</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 12. Ringkasan -->
+<div class="fig" id="g-ringkas" style="width:1500px;height:600px">
+  <div class="rk">
+    <div class="ki">
+      <div class="hero"><div class="jb"><span class="a"><svg class="ik"><use href="#i-perisai"/></svg>Kesiapsiagaan</span><i></i><span class="b"><svg class="ik"><use href="#i-sinyal"/></svg>Siaga darurat</span><i></i><span class="c"><svg class="ik"><use href="#i-sirena"/></svg>Tanggap darurat</span></div>
+        <div><span class="es">Executive Summary</span><h3>Status siaga darurat adalah jembatan</h3><p>Kepala daerah yang menetapkannya lebih awal membuka jalan bagi dukungan pusat sebelum korban jatuh.</p></div></div>
+      <div class="ls">
+        <div class="l o"><div class="ic"><svg class="ik"><use href="#i-awan"/></svg></div><div class="t"><i>Ancaman</i><p>BMKG memprakirakan <b>puncak musim hujan pada Desember di lebih dari sepertiga daratan Indonesia</b>, memberi peringatan Awas hujan di 2 kabupaten dan Siaga di 8 provinsi, serta Siaga hujan lebat di 18 provinsi sampai 3 Desember.</p></div></div>
+        <div class="l"><div class="ic"><svg class="ik"><use href="#i-bendera"/></svg></div><div class="t"><i>Status saat ini</i><p>Status siaga darurat baru berlaku di <b>5 provinsi dan 21 kab/kota</b>; Lebak dan Sukabumi yang berperingatan Awas belum menetapkan status.</p></div></div>
+        <div class="l"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><div class="t"><i>Dukungan pusat</i><p>Sejak status ditetapkan, daerah dapat meminta <b>Dana Siap Pakai, logistik, peralatan, dan pendampingan</b> BNPB dengan <b>6 dokumen pokok</b>; BNPB memverifikasi sebelum bantuan disalurkan.</p></div></div>
+        <div class="l"><div class="ic"><svg class="ik"><use href="#i-buku"/></svg></div><div class="t"><i>Pelajaran tahun lalu</i><p>Desember 2025 mencatat <b>375 kejadian hidrometeorologi basah, terbanyak dalam setahun</b>, termasuk banjir dan longsor Sumatra yang menelan 1.202 korban jiwa.</p></div></div>
+        <div class="l o"><div class="ic"><svg class="ik"><use href="#i-db"/></svg></div><div class="t"><i>Kelengkapan data</i><p>Pemutakhiran laporan kejadian ke DIBI <b>belum merata antardaerah</b>; contohnya banjir Palembang dan Pontianak tahun ini belum tercatat; <b>laporan yang lengkap</b> menjadi dasar data-driven disaster decision making.</p></div></div>
+      </div>
+    </div>
+    <div class="ka"><h4>Arahan utama kepada kepala daerah</h4>
+      <div class="ar s"><div class="no"><svg class="ik"><use href="#i-bendera"/></svg></div><div><b>Tetapkan status siaga darurat</b><span>Begitu peringatan Siaga atau Awas BMKG berlaku</span></div></div>
+      <div class="ar"><div class="no"><svg class="ik"><use href="#i-sirena"/></svg></div><div><b>Aktifkan posko dan Pusdalops</b><span>Pos komando dan Pusdalops BPBD sepanjang hari</span></div></div>
+      <div class="ar"><div class="no"><svg class="ik"><use href="#i-tim"/></svg></div><div><b>Siapkan evakuasi dini</b><span>Jalur evakuasi dan tempat pengungsian yang layak</span></div></div>
+      <div class="ar"><div class="no"><svg class="ik"><use href="#i-db"/></svg></div><div><b>Mutakhirkan data kebencanaan</b><span>Laporkan kejadian ke DIBI paling lambat 3 hari</span></div></div>
+      <div class="ar s"><div class="no"><svg class="ik"><use href="#i-surat"/></svg></div><div><b>Ajukan dukungan pusat</b><span>Dengan dokumen lengkap kepada Kepala BNPB</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 13. Pelajaran Sumatra -->
+<div class="fig" id="g-sumatra" style="width:1500px;height:620px">
+  <div class="sm">
+    <div class="ki">
+      <div class="wl">Dampak banjir dan longsor Sumatra, 15 November sampai 31 Desember 2025</div>
+      <div class="kr">
+        <div class="a"><div class="ic"><svg class="ik"><use href="#i-orang"/></svg></div><div><b>1.202</b><span>jiwa meninggal dunia</span></div></div>
+        <div class="b"><div class="ic"><svg class="ik"><use href="#i-cari"/></svg></div><div><b>140</b><span>jiwa hilang</span></div></div>
+        <div class="c"><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><div><b>970.876</b><span>jiwa mengungsi</span></div></div>
+        <div class="d"><div class="ic"><svg class="ik"><use href="#i-pulih"/></svg></div><div><b>62.956</b><span>rumah rusak berat</span></div></div>
+      </div>
+      <div class="wl">Yang perlu dilakukan lebih awal</div>
+      <div class="lp">
+        <div><div class="ic"><svg class="ik"><use href="#i-sinyal"/></svg></div><h4>Tindak lanjuti peringatan dini</h4><p>Peringatan BMKG segera diikuti penetapan status siaga darurat dan kesiapan evakuasi.</p></div>
+        <div><div class="ic"><svg class="ik"><use href="#i-tim"/></svg></div><h4>Siapkan evakuasi dan pengungsian</h4><p>Jalur evakuasi dan tempat pengungsian disiapkan sebelum hujan memuncak.</p></div>
+        <div><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><h4>Pastikan komando dan logistik</h4><p>Posko, logistik, dan peralatan sudah siap di daerah rawan sejak awal musim.</p></div>
+      </div>
+    </div>
+    <div class="ft"><img src="{IMG:banjir-aceh-tamiang.jpg}"><div class="kt"><b>Banjir Aceh Tamiang, Desember 2025</b><span>Foto: BNPB, 6 Desember 2025, domain publik, Wikimedia Commons</span></div></div>
+  </div>
+</div>
+
+<!-- 14. Distribusi -->
+<div class="fig" id="g-distribusi" style="width:1500px;height:560px">
+  <div class="ds">
+    <div class="tl"><div class="kp"><div>Regional</div><div>Kirim</div><div>Provinsi</div><div>Kab/kota</div><div>Tenda</div><div>Perahu</div><div>Rescue</div><div>Selimut</div></div><div class="r"><div class="rg"><i>1</i>Papua</div><div class="tg">10 Des</div><div class="v">6</div><div class="v">40</div><div class="v">40</div><div class="v">4</div><div class="v">6</div><div class="v">5.840</div></div><div class="r"><div class="rg"><i>2</i>Maluku</div><div class="tg">11 Des</div><div class="v">2</div><div class="v">21</div><div class="v">28</div><div class="v">1</div><div class="v">4</div><div class="v">2.760</div></div><div class="r"><div class="rg"><i>3</i>Sulawesi</div><div class="tg">12 Des</div><div class="v">6</div><div class="v">81</div><div class="v">56</div><div class="v">9</div><div class="v">13</div><div class="v">9.080</div></div><div class="r"><div class="rg"><i>4</i>Kalimantan</div><div class="tg">13 Des</div><div class="v">5</div><div class="v">59</div><div class="v">24</div><div class="v">11</div><div class="v">1</div><div class="v">5.320</div></div><div class="r"><div class="rg"><i>5</i>Bali Nusa Tenggara</div><div class="tg">14 Des</div><div class="v">3</div><div class="v">41</div><div class="v">32</div><div class="v">9</div><div class="v">3</div><div class="v">4.680</div></div><div class="r"><div class="rg"><i>6</i>Sumatera</div><div class="tg">15 Des</div><div class="v">10</div><div class="v">154</div><div class="v">104</div><div class="v">25</div><div class="v">8</div><div class="v">16.240</div></div><div class="r"><div class="rg"><i>7</i>Jawa</div><div class="tg">16 Des</div><div class="v">5</div><div class="v">110</div><div class="v">48</div><div class="v">14</div><div class="v">16</div><div class="v">10.480</div></div></div>
+    <div class="sk"><h4>Stok penyangga gudang Jatiasih<span>siap dikirim ke daerah yang membutuhkan</span></h4>
+      <div class="b"><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><b>Tenda pengungsi</b><div class="n">202<small>set</small></div></div>
+      <div class="b"><div class="ic"><svg class="ik"><use href="#i-matras"/></svg></div><b>Matras</b><div class="n">53.040<small>lembar</small></div></div>
+      <div class="b"><div class="ic"><svg class="ik"><use href="#i-lapis"/></svg></div><b>Selimut</b><div class="n">34.560<small>lembar</small></div></div>
+      <div class="b"><div class="ic"><svg class="ik"><use href="#i-sendok"/></svg></div><b>Makanan siap saji</b><div class="n">22.500<small>paket</small></div></div>
+      <div class="b ln"><div class="ic"><svg class="ik"><use href="#i-paket"/></svg></div><b>Dan kebutuhan lainnya</b><div class="n" style="font-size:15px;color:var(--teks3)">sesuai permintaan</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 15. OMC -->
+<div class="fig" id="g-omc" style="width:1500px;height:560px">
+  <div class="om">
+    <div class="ki">
+      <div class="bd">
+        <div class="vs"><h4>Kejadian bencana di Aceh</h4><div class="bars">
+          <div class="bar"><b>55</b><i style="height:150px;background:#8C96A3"></i><span>sebelum operasi</span></div>
+          <div class="bar"><b style="color:#F6A15E">27</b><i style="height:74px;background:var(--oranye)"></i><span>selama operasi</span></div></div>
+          <div class="tag">turun 50,91%</div></div>
+        <div class="st4"><div><b>23</b><span>sorti penerbangan semai awan</span></div><div><b>20,4</b><span>ton bahan semai (garam dan kapur tohor)</span></div>
+          <div class="o"><b>26,97%</b><span>penurunan rata-rata hujan harian</span></div><div><b>18&ndash;26</b><span>November 2026, masa operasi</span></div></div>
+      </div>
+      <div class="wl">Rencana tindak lanjut</div>
+      <div class="rt">
+        <div><h5><svg class="ik"><use href="#i-pin"/></svg>Aceh</h5><p>Operasi diusulkan diperpanjang sampai awal Desember 2026.</p></div>
+        <div><h5><svg class="ik"><use href="#i-pin"/></svg>Sumatera Utara</h5><p>Dukungan darurat banjir dan longsor dengan prioritas wilayah Tapanuli.</p></div>
+        <div><h5><svg class="ik"><use href="#i-pin"/></svg>Sumatera Barat</h5><p>Rencana tambahan satu pesawat CASA TNI AU.</p></div>
+      </div>
+    </div>
+    <div class="ft"><div><img src="{IMG:omc-pesawat-potong.jpg}"><span>Pesawat OMC di Aceh Besar, 26 November 2026</span></div>
+      <div><img src="{IMG:omc-posko-lebar.jpg}"><span>Pemuatan bahan semai, 28 November 2026</span></div></div>
+  </div>
+</div>
+
+<!-- 16. Peringatan dini dan kesiapsiagaan -->
+<div class="fig" id="g-sirene" style="width:1500px;height:560px">
+  <div class="sr">
+    <div class="mp"><div class="gb"><img src="{IMG:peta-sirene.jpg}"></div>
+      <div class="ang"><div class="o"><b>99</b><span>sirene di 47 kab/kota</span></div><div><b>37</b><span>milik BNPB (kuning di peta)</span></div><div><b>62</b><span>program IDRIP (biru di peta)</span></div><div><b>25</b><span>untuk banjir</span></div></div></div>
+    <div class="ls">
+      <div class="it o"><div class="ic"><svg class="ik"><use href="#i-sirena"/></svg></div><div><h5>Sirene peringatan dini</h5><p>Pengeras bunyi tanda warga segera mengungsi. Dari 99 sirene, 25 dipasang untuk banjir; sisanya untuk tsunami, longsor, dan gunung api.</p></div><div class="n"><b>25</b><span>dari 99 untuk banjir</span></div></div>
+      <div class="it"><div class="ic"><svg class="ik"><use href="#i-dok"/></svg></div><div><h5>Renkon (rencana kontinjensi)</h5><p>Rencana penanganan satu ancaman tertentu: siapa berbuat apa, dengan sumber daya apa.</p></div><div class="n"><b>7</b><span>kab/kota</span></div></div>
+      <div class="it"><div class="ic"><svg class="ik"><use href="#i-pulih"/></svg></div><div><h5>Destana (desa tangguh bencana)</h5><p>Desa yang mampu mengenali ancaman dan mengorganisasi warganya sendiri; dibina di Karangasem, Bali.</p></div><div class="n"><b>10</b><span>desa/kelurahan</span></div></div>
+      <div class="it"><div class="ic"><svg class="ik"><use href="#i-tim"/></svg></div><div><h5>ULD-PB (unit layanan disabilitas)</h5><p>Unit di BPBD yang memastikan warga penyandang disabilitas terlayani saat evakuasi dan pengungsian.</p></div><div class="n"><b>58</b><span>unit</span></div></div>
+      <div class="it"><div class="ic"><svg class="ik"><use href="#i-cek"/></svg></div><div><h5>SOP peringatan ke aksi dini</h5><p>Ambang bersama BNPB, Kementerian PU, dan BMKG agar peringatan banjir langsung diikuti tindakan.</p></div><div class="n"><b>3</b><span>lembaga</span></div></div>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.st .s').forEach((el,i)=>{
+  const w=el.offsetWidth,h=el.offsetHeight,a=30,r=14,m=h/2,first=i===0;
+  const p=[];
+  // titik sudut chevron: kiri atas, kanan atas, ujung kanan, kanan bawah, kiri bawah, takik kiri
+  const pts=[[0,0],[w-a,0],[w,m],[w-a,h],[0,h]];
+  if(!first) pts.push([a,m]);
+  const n=pts.length; let d='';
+  for(let k=0;k<n;k++){
+    const P=pts[k],A=pts[(k-1+n)%n],B=pts[(k+1)%n];
+    const ua=[A[0]-P[0],A[1]-P[1]],ub=[B[0]-P[0],B[1]-P[1]];
+    const la=Math.hypot(...ua),lb=Math.hypot(...ub),rr=Math.min(r,la/2,lb/2);
+    const s1=[P[0]+ua[0]/la*rr,P[1]+ua[1]/la*rr],s2=[P[0]+ub[0]/lb*rr,P[1]+ub[1]/lb*rr];
+    d+=(k?'L':'M')+s1[0].toFixed(1)+','+s1[1].toFixed(1)+'Q'+P[0]+','+P[1]+' '+s2[0].toFixed(1)+','+s2[1].toFixed(1);
+  }
+  el.style.clipPath="path('"+d+"Z')";
+});
+</script>
+
+<div class="fig" id="g-omcfoto" style="width:520px;height:600px">
+  <div class="omf"><div><img src="{IMG:omc-pesawat-potong.jpg}"><span>Pesawat OMC di Aceh Besar, 26 November 2026</span></div>
+    <div><img src="{IMG:omc-posko-lebar.jpg}"><span>Pemuatan bahan semai, 28 November 2026</span></div></div>
+</div>
+
+<!-- RR1. Ongkos pemulihan Sumatra -->
+<div class="fig" id="g-pulsum" style="width:1500px;height:600px">
+  <div class="ps">
+    <div class="kb"><h5>Anggaran rehabilitasi dan rekonstruksi</h5><div class="big">Rp100,1<small>triliun</small></div><div class="sub">Rencana Induk Percepatan Rehabilitasi dan Rekonstruksi Pascabencana Sumatra, 2026 sampai 2028</div>
+      <div class="pr">
+        <div class="pv"><span class="ic"><svg class="ik"><use href="#i-pin"/></svg></span><b>Aceh</b></div>
+        <div class="pv"><span class="ic"><svg class="ik"><use href="#i-pin"/></svg></span><b>Sumatera Utara</b></div>
+        <div class="pv"><span class="ic"><svg class="ik"><use href="#i-pin"/></svg></span><b>Sumatera Barat</b></div>
+      </div></div>
+    <div class="st2"><h5>Rumah yang sudah dibantu</h5><div class="sub">Bantuan stimulan perbaikan dan pembangunan rumah, Aceh, Sumatera Utara, dan Sumatera Barat</div>
+      <div class="dn">
+        <div><div class="bi"><svg class="ik"><use href="#i-rumah"/></svg></div><div class="bn">48.489</div><b>Rusak ringan</b><p>unit rumah sudah menerima bantuan</p></div>
+        <div><div class="bi"><svg class="ik"><use href="#i-rumah"/></svg></div><div class="bn">24.313</div><b>Rusak sedang</b><p>unit rumah sudah menerima bantuan</p></div>
+        <div><div class="bi"><svg class="ik"><use href="#i-rumah"/></svg></div><div class="bn">72.802</div><b>Total</b><p>unit rumah, senilai Rp1,45 triliun</p></div>
+      </div></div>
+    <div class="hu"><h5>Hunian tetap rusak berat</h5>
+      <div class="kt"><div class="ab"><b>31.234</b><span>dari 38.472 usulan<br>lolos reviu APIP</span></div>
+        <div class="bar2"><i style="width:81.2%;background:var(--navy)"></i><i style="width:18.8%;background:#9AA4B2"></i></div>
+        <div class="lg2"><span style="--c:var(--navy)">sudah direviu 81,2%</span><span style="--c:#9AA4B2">7.238 masih direviu</span></div></div>
+      <div class="kt"><div class="ab"><b>1.688</b><span>unit dibangun di tempat<br>atau relokasi mandiri</span></div>
+        <div class="bar2"><i style="width:50.7%;background:var(--hijau)"></i><i style="width:49.3%;background:var(--kuning)"></i></div>
+        <div class="lg2"><span style="--c:var(--hijau)">856 selesai</span><span style="--c:var(--kuning)">832 dalam pengerjaan</span></div></div>
+    </div>
+    <div class="kd"><div class="ic"><svg class="ik"><use href="#i-palu"/></svg></div><div><b>Yang perlu dijaga bersama:</b> ketersediaan material dan tukang di lapangan, serta kelengkapan laporan pertanggungjawaban daerah agar bantuan tahap berikutnya dapat disalurkan.</div></div>
+  </div>
+</div>
+
+<!-- RR2. Alur pemulihan umum -->
+<div class="fig" id="g-pulalur" style="width:1500px;height:620px">
+  <div class="pa">
+    <div class="fs">
+      <div><div class="ic"><svg class="ik"><use href="#i-sirena"/></svg></div><div><b>Siaga darurat</b><span>Dana Siap Pakai</span></div></div>
+      <div><div class="ic"><svg class="ik"><use href="#i-amb"/></svg></div><div><b>Tanggap darurat</b><span>Dana Siap Pakai</span></div></div>
+      <div><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><div><b>Transisi darurat ke pemulihan</b><span>Dana Siap Pakai</span></div></div>
+      <div class="on"><div class="ic"><svg class="ik"><use href="#i-rumah"/></svg></div><div><b>Rehabilitasi dan rekonstruksi</b><span>Hibah RR dan sumber lain</span></div></div>
+    </div>
+    <div class="al"><h5>Alur pengusulan hibah rehabilitasi dan rekonstruksi</h5>
+      <div class="st3">
+        <div><div class="no">1</div><b>Kajian kebutuhan</b><span>Jitupasna dan rencana rehab-rekon (R3P)</span></div>
+        <div><div class="no">2</div><b>Praverifikasi</b><span>Pemeriksaan awal usulan</span></div>
+        <div><div class="no">3</div><b>e-Proposal</b><span>Usulan masuk sistem BNPB</span></div>
+        <div><div class="no">4</div><b>e-Konsultasi</b><span>Telaah dan konsultasi teknis</span></div>
+        <div><div class="no">5</div><b>Penetapan hibah</b><span>Surat Penetapan Pemberian Hibah (SPPH)</span></div>
+        <div class="hot"><div class="no">6</div><b>RKA</b><span>Disusun bersama BNPB paling lambat 10 hari</span></div>
+        <div><div class="no">7</div><b>Penyaluran</b><span>Dana dicatat dalam APBD</span></div>
+      </div></div>
+    <div class="bw">
+      <div><h5>Bantuan stimulan perbaikan rumah</h5><div class="srm">
+        <div class="rb"><span class="ic"><svg class="ik"><use href="#i-rumah"/></svg></span><i>Rusak berat</i><b>Rp70<small>juta</small></b><span>per unit, Kepmendagri dan Kepka BNPB 2026</span></div>
+        <div><span class="ic"><svg class="ik"><use href="#i-rumah"/></svg></span><i>Rusak sedang</i><b>Rp30<small>juta</small></b><span>per unit, nilai transfer tahap I</span></div>
+        <div><span class="ic"><svg class="ik"><use href="#i-rumah"/></svg></span><i>Rusak ringan</i><b>Rp15<small>juta</small></b><span>per unit, nilai transfer tahap I</span></div></div></div>
+      <div><h5>Sumber pendanaan pemulihan</h5><div class="sd">
+        <div><b>APBN</b>Belanja kementerian dan lembaga</div><div><b>DAK</b>Infrastruktur kewenangan daerah</div>
+        <div><b>APBD</b>Dukungan provinsi ke kab/kota</div><div><b>SBSN</b>Surat berharga syariah negara</div><div><b>PHLN</b>Pinjaman luar negeri</div></div></div>
+      <div><h5>Agar dana tidak tertahan</h5><div class="sy">
+        <div><div class="ic"><svg class="ik"><use href="#i-db"/></svg></div>Data penerima dengan NIK dan KK yang cocok, dikumpulkan sejak tanggap darurat</div>
+        <div><div class="ic"><svg class="ik"><use href="#i-dok"/></svg></div>Laporan pertanggungjawaban tiap tahap selesai sebelum tahap berikutnya diajukan</div>
+        <div><div class="ic"><svg class="ik"><use href="#i-pin"/></svg></div>Kajian kelayakan lahan tersedia untuk usulan relokasi</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RR3. Hibah RR 2026 -->
+<div class="fig" id="g-hibah" style="width:1500px;height:610px">
+  <div class="hb">
+    <div class="tt"><h5>Hibah rehabilitasi dan rekonstruksi 2026</h5><div class="big">Rp564,57<small>miliar</small></div><div class="sub">untuk 36 pemerintah daerah provinsi, kabupaten, dan kota</div>
+      <div class="pl"><em>Jumlah daerah penerima per wilayah</em>
+        <div><span>Sulawesi</span><div class="bar"><span style="width:100%"></span></div><i>16</i></div>
+        <div><span>Sumatra</span><div class="bar"><span style="width:31.25%"></span></div><i>5</i></div>
+        <div><span>Nusa Tenggara</span><div class="bar"><span style="width:31.25%"></span></div><i>5</i></div>
+        <div><span>Maluku, Papua</span><div class="bar"><span style="width:31.25%"></span></div><i>5</i></div>
+        <div><span>Jawa</span><div class="bar"><span style="width:25%"></span></div><i>4</i></div>
+        <div><span>Kalimantan</span><div class="bar"><span style="width:6.25%"></span></div><i>1</i></div>
+      </div></div>
+    <div class="wk"><h5>Tenggat yang harus dipenuhi daerah</h5>
+      <div class="t"><div class="ic"><svg class="ik"><use href="#i-dok"/></svg></div><div><i>Tahap 1, segera</i><b>Penyusunan RKA</b><span>Bersama BNPB paling lambat 10 hari sejak SPPH terbit</span></div></div>
+      <div class="t hot"><div class="ic"><svg class="ik"><use href="#i-jam"/></svg></div><div><i>Tahap 2, batas akhir</i><b>7 Desember 2026</b><span>Permintaan penyaluran dana hibah disampaikan ke BNPB</span></div></div>
+      <div class="t"><div class="ic"><svg class="ik"><use href="#i-uang"/></svg></div><div><i>Tahap 3, pelaksanaan</i><b>Masuk APBD</b><span>Dana dialokasikan dalam APBD 2026 dan 2027</span></div></div>
+    </div>
+    <div class="ep">
+      <div class="ls"><h5>Usulan dalam proses e-proposal</h5>
+        <div><span class="ic"><svg class="ik"><use href="#i-pin"/></svg></span>Kota Dumai</div>
+        <div><span class="ic"><svg class="ik"><use href="#i-pin"/></svg></span>Kabupaten Landak</div>
+        <div><span class="ic"><svg class="ik"><use href="#i-pin"/></svg></span>Kota Sungai Penuh</div>
+        <div><span class="ic"><svg class="ik"><use href="#i-pin"/></svg></span>Kabupaten Sarolangun</div>
+        <div><span class="ic"><svg class="ik"><use href="#i-pin"/></svg></span>Kabupaten Kebumen</div>
+        <p>Praverifikasi kelima daerah segera ditugaskan.</p></div>
+      <div class="dsr"><b>Dasar:</b> Perban BNPB Nomor 4 Tahun 2024, Juklak BNPB Nomor 9 Tahun 2024, dan PMK Nomor 29 Tahun 2024.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="fig" id="g-lprov1" style="width:1500px;height:650px">
+  <div class="lp"><table><colgroup><col class="c-nm"><col class="c-tg"><col class="c-pn"><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col></colgroup><thead><tr class="g"><th class="kos" colspan="3"></th><th class="lg" colspan="6">LOGISTIK</th><th class="al" colspan="10">PERALATAN</th></tr>
+<tr class="h"><th>Provinsi</th><th>Kirim</th><th>BPBD prov + kab/kota</th><th>Selimut (lembar)</th><th>Matras (lembar)</th><th>Kasur lipat (lembar)</th><th>Terpal (lembar)</th><th>Makanan siap saji</th><th>Family kit</th>
+<th>Mobil rescue</th><th>Truk tangki air</th><th>Mobil pick up</th><th>Truk serba guna</th><th>Mobil dapur umum</th><th>Motor trail</th><th>Perahu dan mesin</th><th>Tenda pengungsi</th><th>Tenda keluarga</th><th>Lampu tenaga surya</th></tr></thead><tbody>{FRAG:lpa}</tbody></table><div class="ct"><b>*</b> Mobil rescue Aceh, Sumatera Utara, dan Sumatera Barat termasuk 16 unit Rencana Induk pemulihan Sumatra tahap 2026, bagian dari program 2026 sampai 2028 untuk 43 daerah (16 daerah pada 2026, 16 pada 2027, dan 11 pada 2028).</div></div>
+</div>
+
+<div class="fig" id="g-lprov2" style="width:1500px;height:680px">
+  <div class="lp"><table><colgroup><col class="c-nm"><col class="c-tg"><col class="c-pn"><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col></colgroup><thead><tr class="g"><th class="kos" colspan="3"></th><th class="lg" colspan="6">LOGISTIK</th><th class="al" colspan="10">PERALATAN</th></tr>
+<tr class="h"><th>Provinsi</th><th>Kirim</th><th>BPBD prov + kab/kota</th><th>Selimut (lembar)</th><th>Matras (lembar)</th><th>Kasur lipat (lembar)</th><th>Terpal (lembar)</th><th>Makanan siap saji</th><th>Family kit</th>
+<th>Mobil rescue</th><th>Truk tangki air</th><th>Mobil pick up</th><th>Truk serba guna</th><th>Mobil dapur umum</th><th>Motor trail</th><th>Perahu dan mesin</th><th>Tenda pengungsi</th><th>Tenda keluarga</th><th>Lampu tenaga surya</th></tr></thead><tbody>{FRAG:lpb}</tbody></table></div>
+</div>
+
+<div class="fig" id="g-stok" style="width:1500px;height:620px">
+  <div class="sg2">
+    <div class="gd"><div class="gh"><div class="ic"><svg class="ik"><use href="#i-gedung"/></svg></div><div><b>Gudang BNPB Jatiasih, Bekasi</b><span>Stok penyangga nasional, termasuk barang pengadaan 2026</span></div></div>
+      <div class="kl o">Logistik</div><div class="gr c4"><div class="t"><div class="ic"><svg class="ik"><use href="#i-matras"/></svg></div><b>53.100<small>lembar</small></b><span>Matras</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-lapis"/></svg></div><b>34.620<small>lembar</small></b><span>Selimut</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-terpal"/></svg></div><b>30.913<small>lembar</small></b><span>Terpal</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-matras"/></svg></div><b>10.075<small>lembar</small></b><span>Kasur lipat</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-sendok"/></svg></div><b>22.500<small>paket</small></b><span>Makanan siap saji</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-paket"/></svg></div><b>14.850<small>set</small></b><span>Family kit, ditambah 5.190 paket</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><b>202<small>set</small></b><span>Tenda pengungsi</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><b>19<small>set</small></b><span>Tenda keluarga</span></div></div>
+      <div class="kl b">Peralatan</div><div class="gr c4"><div class="t al"><div class="ic"><svg class="ik"><use href="#i-amb"/></svg></div><b>18<small>unit</small></b><span>Mobil rescue</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><b>27<small>unit</small></b><span>Mobil pick up</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><b>7<small>unit</small></b><span>Mobil tangki air</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-panci"/></svg></div><b>3<small>unit</small></b><span>Mobil dapur umum</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-perahu"/></svg></div><b>7<small>unit</small></b><span>Perahu, dengan 18 mesin</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-aliran"/></svg></div><b>4<small>unit</small></b><span>Pengolah air portabel</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-lampu"/></svg></div><b>306<small>unit</small></b><span>Lampu lentera</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-perisai"/></svg></div><b>54<small>buah</small></b><span>Pelampung</span></div></div></div>
+    <div class="gd"><div class="gh"><div class="ic"><svg class="ik"><use href="#i-gedung"/></svg></div><div><b>Gudang UPT BNPB Sumatera Barat</b><span>Penyangga wilayah Sumatra</span></div></div>
+      <div class="gr c3"><div class="t"><div class="ic"><svg class="ik"><use href="#i-tenda"/></svg></div><b>315<small>set</small></b><span>Tenda keluarga</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-matras"/></svg></div><b>5.347<small>lembar</small></b><span>Matras</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-matras"/></svg></div><b>6.871<small>lembar</small></b><span>Kasur busa dan lipat</span></div><div class="t"><div class="ic"><svg class="ik"><use href="#i-orang"/></svg></div><b>9.254<small>buah</small></b><span>Pakaian</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-perahu"/></svg></div><b>24<small>unit</small></b><span>Perahu, dengan 16 mesin</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-aliran"/></svg></div><b>39<small>unit</small></b><span>Pompa air</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-bolt"/></svg></div><b>6<small>unit</small></b><span>Genset</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-aliran"/></svg></div><b>9<small>unit</small></b><span>Pengolah air portabel</span></div><div class="t al"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><b>13<small>unit</small></b><span>Motor trail</span></div></div></div>
+    <div class="ft"><div class="ic"><svg class="ik"><use href="#i-truk"/></svg></div><div><b>Dikirim atas permintaan daerah.</b> Stok ini melengkapi bantuan yang dikirim ke BPBD pada 10 sampai 16 Desember 2026.</div></div>
+  </div>
+</div>
+
+<div class="fig" id="g-pesan" style="width:1600px;height:900px">
+  <div class="pd">
+    <img class="bg" src="{IMG:banjir-kompas-281125.jpg}">
+    <div class="gr"></div>
+    <div class="isi">
+      <span class="pil">PELAJARAN DARI SUMATRA, AKHIR 2025</span>
+      <div class="ln">
+        <div><i>1</i><span><b>Rapat serupa sudah digelar,</b> termasuk di Aceh satu bulan sebelum bencana.</span></div>
+        <div><i class="x">2</i><span><b>Tidak ada daerah</b> yang menetapkan status siaga darurat.</span></div>
+        <div><i class="x">3</i><span><b>Saat bencana terjadi,</b> semua terdadak dan tidak siap.</span></div>
+      </div>
+      <p class="q">Tidak ada tanggap darurat yang efektif <em>tanpa kesiapsiagaan yang optimal.</em></p>
+      <div class="ak"><svg class="ik"><use href="#i-sirena"/></svg><span><b>Para kepala daerah mohon menindaklanjuti rapat ini:</b> tetapkan status siaga darurat begitu ada peringatan dini dan rekomendasi instansi teknis.</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

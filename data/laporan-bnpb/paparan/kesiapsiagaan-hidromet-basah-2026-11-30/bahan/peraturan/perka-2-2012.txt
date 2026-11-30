@@ -1,0 +1,33 @@
+### perka-2-2012 :: ('Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 2 Tahun 2012 tentang Pedoman Umum Pengkajian Risiko Bencana', 'BERLAKU')
+
+@@ [Judul] jenis=judul bab=None hal=1
+Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 2 Tahun 2012 tentang Pedoman Umum Pengkajian Risiko Bencana
+
+@@ [Menimbang] jenis=menimbang bab=None hal=1
+bahwa untuk melaksanakan ketentuan Pasa l36 ayat (1) dan a y a t (2) Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana dan Pasal 6 Peraturan Pemerintah Nomor 21 Tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana perlu menetapkan Peraturan Kepala Badan Nasional Penanggulangan Bencana tentang Pedoman Umum Pengkajian Risiko Bencana;
+
+@@ [Mengingat] jenis=mengingat bab=None hal=1
+1. Undang-Undang Nomor 32 Tahun 2004 tentang Pemerintahan Daerah (Lembaran Negara Republik Indonesia Tahun 2004 Nomor 125, Tambahan Lembaran Negara Republik Indonesia Nomor 4437) sebagaimana telah diubah beberapa kali, terakhir dengan Undang-Undang Nomor 12 Tahun 2008 tentang Perubahan Kedua atas Undang-Undang Nomor 32 Tahun 2004 tentang Pemerintahan Daerah (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 59,Tambahan Lembaran Negara Republik Indonesia Nomor 4844);
+2. Undang-Undang Nomor 25 Tahun 2004 tentang Sistem Perencanaan Pembangunan Nasional (Lembaran Negara www.peraturan.go.id 2012, No.1096 2 Republik Indonesia Tahun 2004 Nomor 104,Tambahan Lembaran Negara Republik Indonesia Nomor 4421);
+3. Undang-Undang Nomor 17 Tahun 2006 tentang Rencana Pembangunan Jangka Panjang Nasional Tahun 2005-2025 (Lembaran Negara Republik Indonesia Tahun 2007 Nomor 33, Tambahan Lembaran Negara Republik Indonesia Nomor 4700);
+4. Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2007 Nomor 66, Tambahan Lembaran Negara Republik Indonesia Nomor 4723);
+5. Peraturan Pemerintah Nomor 21 Tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 42, Tambahan Lembaran Negara Republik Indonesia Nomor 4828);
+6. Peraturan Presiden Nomor 8 Tahun 2008 tentang Badan Nasional Penanggulangan Bencana;
+
+@@ [Menetapkan] jenis=menetapkan bab=None hal=2
+Menetapkan : PERATURAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA TENTANG PEDOMAN UMUM PENGKAJIAN RISIKO BENCANA.
+
+@@ [Pasal 1] jenis=pasal bab=None hal=2
+Pedoman Umum Pengkajian Risiko Bencana sebagaimana tersebut dalam Lampiran Peraturan ini merupakan pelaksanaan dari UU No. 24 Tahun 2007 tentang Penanggulangan Bencana dan Peraturan Pemerintah Nomor 21 Tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana yang tidak terpisahkan dari Peraturan Kepala ini.
+
+@@ [Pasal 2] jenis=pasal bab=None hal=2
+Pedoman Umum Pengkajian Risiko Bencana sebagaimana dimaksud dalam Pasal 1, dipergunakan sebagai acuan bagi Kementerian/Lembaga, Pemerintah Daerah dan Masyarakat di Indonesia dalam melaksanakan program penanggulangan bencana di Indonesia.
+
+@@ [Pasal 3] jenis=pasal bab=None hal=2
+Hal-hal yang belum diatur dalam Peraturan Kepala ini akan diatur kemudian.
+
+@@ [Pasal 4] jenis=pasal bab=None hal=2
+Peraturan Kepala ini mulai berlaku pada tanggal ditetapkan. www.peraturan.go.id 3 2014, No.1096 Agar setiap orang mengetahuinya, memerintahkan pengundangan Peraturan Kepala ini dengan penempatannya dalam Berita Negara Republik Indonesia.
+
+@@ [Penutup] jenis=lain bab=None hal=3
+Ditetapkan di Jakarta pada tanggal 12 Januari 2012 KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA SYAMSUL MAARIF Diundangkan di Jakarta pada tanggal 11 Agustus 2014 MENTERI HUKUM DAN HAK ASASI MANUSIA REPUBLIK INDONESIA, AMIR SYAMSUDIN www.peraturan.go.id

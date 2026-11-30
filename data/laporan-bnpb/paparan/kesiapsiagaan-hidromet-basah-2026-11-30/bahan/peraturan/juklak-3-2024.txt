@@ -1,0 +1,221 @@
+### juklak-3-2024 :: ('Petunjuk Pelaksanaan Pemberian Bantuan Pemerintah Logistik dan Peralatan Penanggulangan Bencana Untuk Kesiapsiagaan Nomor 3 Tahun 2024', 'BERLAKU')
+
+@@ [Judul] jenis=judul bab=None hal=1
+Petunjuk Pelaksanaan Pemberian Bantuan Pemerintah Logistik dan Peralatan Penanggulangan Bencana Untuk Kesiapsiagaan Nomor 3 Tahun 2024
+
+@@ [Isi hal. 1] jenis=lain bab=None hal=1
+SALINAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA PETUNJUK PELAKSANAAN PEMBERIAN BANTUAN PEMERINTAH LOGISTIK DAN PERALATAN PENANGGULANGAN BENCANA UNTUK KESIAPSIAGAAN NOMOR 3 TAHUN 2024
+
+@@ [BAB I] jenis=lain bab=None hal=1
+PENDAHULUAN Latar Belakang Berdasarkan ketentuan Peraturan Menteri Keuangan Nomor 168/PMK.05/2015 tentang Mekanisme Pelaksanaan Anggaran Bantuan Pemerintah Pada Kementerian Negara/Lembaga sebagaimana telah diubah dengan Peraturan Menteri Keuangan Nomor 173/PMK.05/2016 tentang perubahan atas Peraturan Menteri Keuangan Nomor 168/PMK.05/2015 tentang Mekanisme Pelaksanaan Anggaran Bantuan Pemerintah Pada Kementerian Negara/ Lembaga, Kementerian Keuangan telah memberikan panduan dalam pelaksanaan pemberian bantuan pemerintah. Menindaklanjuti peraturan tersebut, Badan Nasional Penanggulangan Bencana telah membentuk Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 1 Tahun 2017 tentang Pedoman Umum Mekanisme Pelaksanaan Anggaran Bantuan Pemerintah Di lingkungan Badan Nasional Penanggulangan Bencana.
+Badan Nasional Penanggulangan Bencana sebagai lembaga pemerintah nonkementerian memiliki fungsi koordinator, komando, dan pelaksana dalam penyelenggaraan penanggulangan bencanaa. Melalui Kedeputian Bidang Logistik dan peralatan, sesuai dengan tugas dan fungsinya, penyelenggaraan pemberian bantuan logistik dan peralatan Penanggulangan Bencana dilakukan bedasarkan analisis kebutuhan dan ketersediaan anggaran.
+
+@@ [BAB I (lanjutan 1)] jenis=lain bab=None hal=1
+Penyelenggaraan pemberian bantuan logistik dan peralatan Penanggulangan Bencana merupakan bentuk patisipasi aktif Badan Nasional Penanggulangan Bencana dalam program kesiapsiagaan, yang mana dalam pelaksanaan pemberian bantuan logistik dan peralatan Penanggulangan Bencana tersebut dilakukan melalui langkah yang tepat guna dan berdaya guna. Selain itu, dalam rangka melakukan upaya pencegahan, pengurangan risiko, dan mitigasi bencana dibutuhkan logistik dan peralatan penanggulangan bencana yang memadai.
+Berdasarkan hal tersebut perlu disusun petunjuk pelaksanaan pemberian bantuan pemerintah logistik dan peralatan penanggulangan bencana untuk kesiapsiagaan agar penyelenggaraannya dapat berjalan dengan efektif, efisien dan akuntabel.
+Maksud dan Tujuan
+1. Maksud Petunjuk Pelaksanaan ini sebagai panduan pemberian bantuan pemerintah logistik dan peralatan penanggulangan bencana untuk kesiapsiagaan dalam rangka penguatan kelembagaan dan upaya penanggulangan bencana.
+2. Tujuan Petunjuk Pelaksanaan ini agar terlaksananya pemberian bantuan pemerintah logistik dan peralatan penanggulangan bencana untuk kesiapsiagaan berjalan secara cepat, tepat, efektif, efisien dan akuntabel.
+Ruang Lingkup Ruang Lingkup Petunjuk Pelaksanaan ini mencakup prosedur pemberian bantuan pemerintah logistik dan peralatan penanggulangan bencana untuk kesiapsiagaan.
+Pengertian
+
+@@ [BAB I (lanjutan 2)] jenis=lain bab=None hal=2
+1. Kuasa Pengguna Anggaran yang selanjutnya disingkat KPA adalah pejabat yang ditunjuk oleh Pengguna Anggaran untuk melaksanakan sebagian kewenangan dan tanggung jawab penggunaan anggaran
+2. Logistik adalah barang untuk pemenuhan kebutuhan dasar seperti pangan, sandang, papan dan turunannya dalam rangka penanggulangan bencana.
+3. Peralatan adalah segala bentuk alat yang dapat dipergunakan untuk melakukan, pencarian, penyelamatan dan evakuasi masyarakat terdampak bencana, membantu pemenuhan kebutuhan dasar untuk pemulihan segera sarana dan prasarana vital.
+4. Badan Nasional Penanggulangan Bencana, yang selanjutnya disingkat dengan BNPB, adalah lembaga pemerintah non-departemen sesuai dengan ketentuan peraturan perundang-undangan.
+5. Badan Penanggulangan Bencana Daerah, yang selanjutnya disingkat BPBD, adalah badan pemerintah daerah yang melakukan penyelenggaraan penanggulangan bencana di daerah.
+
+@@ [BAB II] jenis=lain bab=None hal=3
+PELAKSANAAN Pemberian Bantuan Pemerintah dan Sumber Pendanaan Bantuan pemerintah dalam bentuk Logistik dan peralatan penanggulangan bencana untuk kesiapsiagaan diberikan oleh BNPB.
+Pemberian Bantuan Logistik dan Peralatan ini dilaksanakan oleh Deputi Bidang Logistik dan Peralatan melalui program dan kegiatan bantuan pemerintah.
+Bantuan Logistik dan Peralatan dapat dialokasikan untuk keperluan buffer stock minimal sepuluh persen (1096) dari jumlah pengadaan.
+Alokasi tersebut dipergunakan untuk tujuan pemberian bantuan pemerintah dalam rangka mengantisipasi kejadian bencana.
+Sumber dana pengadaan Bantuan Logistik dan Peralatan penanggulangan bencana berasal dari Anggaran Pendapatan dan Belanja Negara yang dituangkan pada daftar isian pelaksanaan anggaran BNPB yang dialokasikan pada Deputi Bidang Logistik dan Peralatan.
+Persyaratan Penerima Bantuan Pemerintah Penerima bantuan pemerintah Logistik dan Peralatan penanggulangan untuk kesiapsiagaan terdiri atas:
+a. BPBD/perangkat daerah yang terlibat dalam penyelenggaraan penanggulangan bencana,
+b. kementerian/lembaga,
+c. lembaga sosial, lembaga budaya, lembaga keagamaan, lembaga kemanusiaan, atau lembaga pendidikan yang bersifat non komersial: dan
+d. pemerintah negara lain dalam kerangka hubungan internasional.
+Secara umum, persyaratan penerima bantuan pemerintah bidang penanggulangan bencana sangat tergantung pada aspek lokasi dan ketersediaan prasarana di daerah. Calon penerima bantuan wajib memenuhi ketentuan:
+
+@@ [BAB II (lanjutan 1)] jenis=lain bab=None hal=3
+1. Lolos persyaratan administrasi permohonan bantuan Logistik dan Peralatan dan mengirimkan surat pernyataan bersedia menerima hibah kepada BNPB. Format Surat Pernyataan Bersedia Menerima Hibah tercantum dalam Lampiran I yang merupakan bagian tidak terpisahkan dari Petunjuk Pelaksanaan ini,
+2. Bagi BPBD yang baru terbentuk akan mendapatkan bantuan Logistik dan Peralatan penanggulangan bencana sesuai dengan skala prioritas dan ketersediaan anggaran Deputi Bidang Logistik dan Peralatan,
+3. Prioritas sebagaimana dimaksud di atas dilakukan dengan penilaian terhadap:
+a. Kelembagaan BPBD,
+b. Indeks Risiko Bencana:
+c. Kesesuaian karakteristik wilayah bencana,
+d. Jenis ancaman bencana,
+e. Program prioritas pembangunan nasional, fl. Anggaran dan Sumber Daya Penerima Bantuan, dan
+g. Analisis strategis berdasarkan kebijakan situasi dan kondisi sehingga harus diberikan bantuan Logistik dan Peralatan.
+4 Adapun pemberian bantuan pemerintah Logistik dan Peralatan penanggulangan bencana untuk kesiapsiagaan meliputi beberapa tahapan:
+1. Perencanaan Perencanaan bantuan Logistik dan Peralatan penanggulangan bencana untuk kesiapsiagaan diawali dari pengumpulan data: analisis kebutuhan, dan inisiatif pemerintah/BNPB berdasarkan analisa kebutuhan Logistik dan Peralatan PB.
+a. Pengumpulan Data Pengumpulan data dilakukan melalui kegiatan:
+
+@@ [BAB II (lanjutan 2)] jenis=lain bab=None hal=4
+1) Inventarisasi ketersediaan dan kebutuhan baik ditingkat pusat maupun daerah melalui pertemuan dengan BPBD Provinsi/ Kabupaten/Kota, 2) Rekapitulasi permohonan kebutuhan Logistik dan Peralatan Penanggulangan Bencana yang disampaikan oleh BPBD Provinsi/ Kabupaten/Kota dengan persyaratan sebagai berikut: a) Telah dibentuk BPBD yang didukung dengan Peraturan Daerah: b) Permintaan bantuan Logistik dan Peralatan dari BPBD Provinsi ditandatangani serendah-rendahnya oleh Sekretaris Daerah yang ditujukan kepada Kepala BNPB cg. Deputi Bidang Logistik dan Peralatan dengan melampirkan rekomendasi dari Gubernur/Wakil Gubernur/ Sekretaris Daerah an.
+Gubernur, c) Sedangkan permintaan bantuan Logistik dan Peralatan dari BPBD Kabupaten/Kota ditandatangani oleh Kepala Daerah yang ditujukan kepada Kepala BNPB cg. Deputi Bidang Logistik dan Peralatan dengan melampirkan rekomendasi dari Gubernur, d) Mengajukan proposal yang memuat informasi tentang:
+(1) karakteristik wilayah,
+(2) informasi BPBD yang mencakup ketersediaan Sumber Daya Manusia, Logistik dan Peralatan, ketersediaan anggaran untuk operasional, pemeliharaan serta ketersediaan sarana dan prasarana pendukung seperti kantor, gudang, garasi, dan dermaga,
+(3) informasi frekuensi kejadian bencana minimal kurun waktu 1 (satu) tahun sebelumnya,
+(4) data ketersediaan Logistik dan Peralatan di BPBD Intstansi terkait dan swasta di wilayah pemohon proposal bantuan, dan
+
+@@ [BAB II (lanjutan 3)] jenis=lain bab=None hal=4
+(5) jenis, jumlah, dan spesifikasi Logistik dan Peralatan yang diperlukan sesuai dengan kondisi daerah.
+b. Analisis Kebutuhan 0 Hasil pengumpulan data kebutuhan dilakukan analisis untuk mendapatkan data antara lain: jenis, jumlah, dan spesifikasi teknis Logistik dan Peralatan untuk bahan usulan rencana kerja dan anggaran.
+Analisis kebutuhan dilakukan melalui kegiatan antara lain:
+1) membandingkan antara data kebutuhan dan ketersediaan Logistik dan Peralatan, 2) penilaian kebutuhan melalui rapat koordinasi, dan 3) penentuan skala prioritas berdasarkan ketersediaan anggaran pada Deputi Bidang Logistik dan Peralatan.
+c. Inisiatif BNPB berdasarkan analisa kebutuhan Logistik dan Peralatan PB.
+Dalam perencanaan kebutuhan selain berdasarkan analisa yang tersedia berdasarkan pengajuan permohonan dan inventarisasi kebutuhan, dapat juga melalui inisiatif pemerintah dalam upaya penanggulangan bencana berdasarkan hasil kajian/ pembahasan.
+2. Penetapan Penerima Bantuan Pemerintah Logistik dan Peralatan Penanggulangan Bencana untuk kesiapsiagaan Penerima bantuan pemerintah Logistik dan Peralatan Penanggulangan Bencana untuk kesiapsiagaan ditetapkan atas dasar hasil identifikasi calon penerima bantuan Logistik dan Peralatan melalui Keputusan Deputi Bidang Logistik dan Peralatan.
+Keputusan tersebut paling sedikit memuat jenis, jumlah, dan lokasi penerima Logistik dan Peralatan.
+
+@@ [BAB II (lanjutan 4)] jenis=lain bab=None hal=5
+3. Penyaluran Bantuan Pemerintah Logistik dan Peralatan Penanggulangan Bencana untuk kesiapsiagaan Penyaluran bantuan Logistik dan Peralatan Penanggulangan Bencana dilakukan melalui mekanisme hibah dengan cara mengajukan kepada KPA. Ketentuan dalam penyaluran bantuan Logistik dan Peralatan Penanggulangan Bencana adalah sebagai berikut:
+a. proses hibah wajib dilakukan oleh unit pemberi bantuan Logistik dan Peralatan dengan berdasarkan Surat Persetujuan Hibah dari Pengguna Barang/ Kuasa Pengguna Barang berdasarkan aturan yang berlaku,
+b. biaya distribusi bantuan Logistik dan Peralatan dibebankan pada Anggaran Pendapatan dan Belanja Negara dan Anggaran Pendapatan dan Belanja Daerah, dan
+c. alokasi Logistik dan Peralatan yang dijadikan buffer stock harus diberikan kepada daerah yang telah ditentukan dalam Keputusan.
+Format Perjanjian Hibah Barang Milik Negara tercantum dalam Lampiran III yang merupakan bagian tidak terpisahkan dari Petunjuk Pelaksanaan ini.
+Bentuk Bantuan Pemerintah Bantuan pemerintah diberikan oleh Badan Nasional Penanggulangan Bencana dalam bentuk Logistik dan Peralatan penanggulangan bencana.
+Dalam upaya penguatan kelembagaan dapat diberikan bantuan dalam bentuk sarana dan prasarana melalui penyediaan Peralatan kebencanaan. Melalui bantuan pemerintah tersebut, diharapkan standar minimal sarana penanggulangan bencana yang dimiliki pemerintah daerah dapat terpenuhi sehingga mampu mendukung petugas dalam penanggulangan bencana.
+
+@@ [BAB II (lanjutan 5)] jenis=lain bab=None hal=6
+Jenis bantuan pemerintah dapat ditetapkan melalui keputusan sekretaris utama selaku KPA setiap tahun anggaran.
+Rincian Jumlah Bantuan Pemerintah Bantuan Pemerintah yang dikelola oleh Deputi Bidang Logistik dan Peralatan Badan Nasional Penanggulangan Bencana ditetapkan secara berkala setiap tahun anggaran.
+Tata Kelola Pencairan Bantuan Pemerintah Pencairan bantuan pemerintah yang berupa dana dan bantuan lainnya yang memiliki karakteristik bantuan pemerintah yang ditetapkan oleh Pengguna Anggaran dalam rangka pengadaan barang/jasa yang akan disalurkan untuk penerima bantuan pemerintah dilaksanakan sesuai dengan ketentuan peraturan perundang-undangan.
+Terkait pemberian bantuan pemerintah Logistik dan peralatan penanggulangan bencana untuk kesiapsiagaan, Deputi Bidang Logistik dan Peralatan tidak memberikan bantuan berupa uang.
+Pertanggungjawaban Bantuan Pemerintah Deputi Bidang Logistik dan Peralatan selaku pelaksana program bantuan pemerintah membuat laporan pelaksanaan kegiatan yang menggambarkan proses pelaksanaan bantuan dari perencanaan, Pengadaan, Penyimpanan, Distribusi hingga berakhirnya pelaksanaan bantuan sebagai bentuk pertanggungjawaban kepada KPA.
+
+@@ [BAB II (lanjutan 6)] jenis=lain bab=None hal=6
+Setelah pekerjaan selesai, maka diperlukan adanya Berita Acara Serah Terima Barang Milik Negara (BAST) yang ditandatangani oleh Kepala Pelaksana BPBD provinsi/kabupaten/kota dan disertai dokumentasi pelaksanaan kegiatan. Format Berita Acara Serah Terima Barang Milik Negara tercantum dalam Lampiran II yang merupakan bagian tidak terpisahkan dari Petunjuk Pelaksanaan ini.
+Deputi Bidang Logistik dan Peralatan melakukan pencatatan/pembukuan bukti serah terima barang. Pemerintah daerah selaku penerima bantuan pemerintah wajib melakukan:
+a. pencatatan/pembukuan secara sederhana atas barang yang diterima
+b. membuat laporan penggunaan barang kepada Deputi Bidang Logistik dan Peralatan.
+Ketentuan Perpajakan Ketentuan perpajakan dalam penggunaan dana bantuan pemerintah dilaksanakan sesuai dengan peraturan perundang-undangan tentang perpajakan. Deputi Bidang Logistik dan Peralatan memiliki program dan kegiatan bantuan pemerintah tidak melakukan pemungutan pajak pada saat pemberian bantuan kepada lembaga penerima bantuan pemerintah.
+Pemungutan pajak adalah tanggung jawab penerima bantuan sebagai unit pengelola keuangan dan kegiatan.
+Sanksi Penerima bantuan pemerintah wajib melaksanakan pengelolaan barang dan kegiatan sesuai petunjuk pelaksanaan. Bagi yang tidak melaksanakan kegiatan sesuai dengan petunjuk pelaksanaan ini dikenai sanksi akan dipertimbangkan untuk tidak mendapatkan atau menerima program bantuan pemerintah pada tahun anggaran berikutnya.
+
+@@ [BAB III] jenis=lain bab=None hal=8
+PENUTUP Petunjuk pelaksanaan ini dapat dijadikan acuan dalam pemberian bantuan pemerintah Logistik dan Peralatan penanggulangan bencana untuk kesiasiagaan dengan harapan penanganan administrasi tercipta lebih tertib, efektif, dan efesien, sehingga dapat terselanggaranya penanggulangan bencana dengan baik.
+Ditetapkan di Jakarta pada tanggal 21 Maret 2024 KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA, ttd.
+SUHARYANTO Salinan sesuai dengan aslinya
+
+@@ [LAMPIRAN I] jenis=lampiran bab=None hal=9
+PETUNJUK PELAKSANAAN PEMBERIAN BANTUAN PEMERINTAH LOGISTIK DAN PERALATAN PENANGGULANAN BENCANA UNTUK KESIAPSIAGAAN NOMOR 3 TAHUN 2024 FORMAT SURAT PERNYATAAN BERSEDIA MENERIMA HIBAH KOP BPBD SURAT PERNYATAAN BERSEDIA MENERIMA HIBAH NOMOT ? no... oo. inn anna Saya yang kerana tangan di bawah ini :
+Nama? neeaaananenannannnnnnnnaannnnnnnnnnanln Jabatan : Kepala Pelaksana BPBD Provinsi/ Kabupaten/Kota .
+Dengan ini bersedia untuk :
+1. Menerima hibah bantuan Peralatan penanggulangan bencana (PB) dari Badan Nasional Penanggulangan Bencana (daftar terlampir).
+2. Mengalokasikan anggaran operasional dan pemeliharaan Peralatan PB yang dimiliki oleh BPBD.
+3. Menyediakan gudang tempat penyimpanan Peralatan penanggulangan bencana.
+4. Menyediakan operator dan penanggung jawab Peralatan Penanggulangan Bencana.
+5. Mengerahkan Peralatan Penanggulangan Bencana guna mendukung wilayah sekitar ketika terjadi bencana.
+Demikian surat pernyataan ini dibuat, untuk digunakan sebagaimana mestinya. a.n. Gubernur/Bupati/ Walikota Kepala Pelaksana Badan Penanggulangan Bencana Daerah Provinsi/ Kabupaten/Kota .....
+Lampiran Surat pernyataan bersedia menerima hibah Nomor Tanggal No. | Jenis Logistik/Peralatan | Kondisi Logistik/Peralatan | Jumlah Kepala Pelaksana Badang Penanggulangan Bencana Daerah Provinsi/ Kabupaten/Kota ............
+1. 2. a.n. Gubernur/Bupati/ Walikota KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA, ttd.
+SUHARYANTO Salinan sesuai dengan aslinya BADAN NASIONAL PENANGGULANGAN BENCANA
+
+@@ [LAMPIRAN II] jenis=lampiran bab=None hal=11
+PETUNJUK PELAKSANAAN PEMBERIAN BANTUAN PEMERINTAH LOGISTIK DAN PERALATAN PENANGGULANAN BENCANA UNTUK KESIAPSIAGAAN NOMOR 3 TAHUN 2024 FORMAT BERITA ACARA SERAH TERIMA BARANG MILIK NEGARA KOP BNPB BERITA ACARA SERAH TERIMA BARANG MILIK NEGARA Nomor : BA...... /D V/RT.03.03/..../20..
+Pada hari ini...... , tanggal..... bulan..... tahun....... , yang bertandatangan dibawah ini :
+1. Nama / NIP nnannnanatatannnnnnnnan Jabatan : Deputi Bidang Logistik dan Peralatan Badan Nasional Penanggulangan Bencana Alamat : Jl. Pramuka Raya Kav. 38 Jakarta Timur Selanjutnya disebut PIHAK PERTAMA,
+2. Nama / NIP 5 sacccereeeettnnetetentaan Jabatan : Kepala Pelaksana Badan Penanggulangan Bencana Daerah Provinsi/Kabupaten/Kota ....
+Alamat PD snnanannaaenaan Selanjutnya disebut PIHAK KEDUA, telah melaksanakan serah terima barang dengan menyatakan sebagai berikut:
+1. PIHAK PERTAMA menyerahkan kepada PIHAK KEDUA dan PIHAK
+
+@@ [KEDUA menerima penyerahan dari PIHAK PERTAMA, Barang Milik] jenis=lain bab=None hal=11
+Negara selain tanah dan/atau bangunan dengan rincian sebagaimana terlampir dalam lampiran Berita Acara Serah Terima Ini:
+2. Penyerahan ini dilakukan dalam rangka hibah dari Badan Nasional Penanggulangan Bencana kepada Badan Penaggulangan Bencana Daerah Provinsi/Kabupaten/Kota ..... sesuai Surat Sekretaris Utama Selaku Kuasa Pengguna Barang Nomor .......... tentang Persetujuan Hibah Barang Milik Negara selain tanah dan/atau Bangunan Pada Deputi Bidang Logistik dan Peralatan dan Naskah Perjanjian Hibah antara Badan Nasional Penanggulangan Bencana dengan Badan Penanggulangan Bencana Daerah Nomor ...... tanggal........... :
+3. Terhitung sejak penandatanganan Berita Acara Serah Terima ini, maka seluruh hak dan kewajiban, tanggungjawab, dan kepemilikan terhadap Barang Milik Negara sebagaimana dimaksud dalam angka 1 beralih dari PIHAK PERTAMA ke PIHAK KEDUA,
+4. Apabila dikemudian hari ternyata terdapat kekeliruan dalam Berita Acara Serah Terima ini, akan diadakan perbaikan sebagaimana mestinya.
+Demikian Berita Acara Serah Terima ini dibuat untuk dipergunakan Dibuat di Jakarta, sebagaimana mestinya.
+PIHAK PERTAMA PIHAK KEDUA SEKRETARIS UTAMA SELAKU KUASA PENGGUNA BARANG (Deputi Bidang Logisiik dan (Kepala Pelaksana BPBD Peralatan) Provinsi/ Kabuapten/Kota) MENGETAHUI, KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA, ttd.
+SUHARYANTO Salinan sesuai dengan aslinya BADAN NASIONAL PENANGGULANGAN BENCANA
+
+@@ [LAMPIRAN III] jenis=lampiran bab=None hal=13
+PETUNJUK PELAKSANAAN PEMBERIAN BANTUAN LOGISTIK DAN PERALATAN PENANGGULANAN BENCANA UNTUK KESIAPSIAGAAN NOMOR 3 TAHUN 2024 FORMAT NASKAH PERJANJIAN HIBAH NASKAH PERJANJIAN HIBAH ANTARA BADAN NASIONAL PENANGGULANGAN BENCANA DENGAN BADAN PENANGGULANGAN BENCANA DAERAH PROVINSI/ KABUPATEN/KOTA .......
+TENTANG HIBAH BARANG MILIK NEGARA BERUPA SELAIN TANAH DAN/ATAU BANGUNAN PADA BADAN NASIONAL PENANGGULANGAN BENCANA KEPADA BADAN PENANGGULANGAN BENCANA DAERAH PROVINSI/ KABUPATEN/KOTA .......
+Pada hari ini ..... , tanggal .... bulan .... tahun ...., bertempat di Jakarta, yang bertanda tangan di bawah ini: senam dalam jabatannya sebagai Sekretaris Utama, Badan Nasional Penanggulangan Bencana Selaku Kuasa Pengguna Barang, beralamat di Jalan Pramuka Raya Kav. 38 Jakarta Timur, dalam hal ini bertindak untuk dan atas nama Kepala Badan Nasional Penanggulangan Bencana, yang memberikan hibah dan untuk selanjutnya disebut sebagai PIHAK I, sannawsnma dalam jabatannya sebagai Kepala Pelaksana Badan Penanggulangan Bencana Daerah Provinsi/Kabupaten/Kota beralamat di ...... dalam hal ini bertindak untuk dan atas nama Pemerintah Gubernur/Bupati/Walikota ....... , yang menerima hibah dan untuk selanjutnya disebut sebagai PIHAK II.
+Memperhatikan:
+1. Undang-Undang Nomor 1 Tahun 2004 tentang Perbendaharaan Negara (Lembaran Negara Republik Indonesia Tahun 2003 Nomor 70, Tambahan Lembaran Negara Republik Indonesia Nomor 4355),
+
+@@ [LAMPIRAN III (lanjutan 1)] jenis=lampiran bab=None hal=13
+2. Undang-Undang Nomor 24 tahun 2007 tentang Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2007 Nomor 66, Tambahan Lembaran Negara Republik Indonesia Nomor 4723), 3: bai ran Pemerintah Nomor 21 tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 243, Tambahan Lembaran Negara Republik Indonesia Nomor 4828):
+4. Peraturan Pemerintah Nomor 27 Tahun 2014 tentang Pengelolaan Barang Milik Negara/Daerah (Lembaran Negara Republik Indonesia Tahun 2014 Nomor 92, Tambahan Lembaran Negara 14 Republik Indonesia Nomor 5533),
+5. Peraturan Presiden Nomor 1 Tahun 2019 tentang Badan Nasional Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2019 Nomor 1):
+6. Peraturan Menteri Keuangan Nomor 4/PMK.06/2015 tentang Pendelegasian Kewenangan dan Tanggung Jawab Tertentu dari Pengelola Barang Kepada Pengguna Barang (Berita Negara Republik Indonesia Tahun 2015 Nomor 20):
+7. Peraturan Menteri Keuangan Nomor 111/PMK.06/2016 tentang Tata Cara Pelaksanaan Pemindahtanganan Barang Milik Negara (Berita Negara Republik Indonesia Tahun 2016 Nomor 1018):
+8. Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 5 Tahun 2009 tentang Pedoman Bantuan Peralatan Penanggulangan Bencana (Berita Negara Republik Indonesia Tahun 2014 Nomor 1413),
+
+@@ [LAMPIRAN III (lanjutan 2)] jenis=lampiran bab=None hal=14
+9. Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 18 Tahun 2010 tentang Pedoman Distribusi Logistik dan Peralatan Penanggulangan Bencana (Berita Negara Republik Indonesia Tahun 2014 Nomor 1554),
+10. Peraturan Badan Nasional Penanggulangan Bencana Nomor 04 Tahun 2018 tentang Sistem Manajemen Logistik dan Peralatan (Berita Negara Republik Indonesia Tahun 2018 Nomor 828):
+11. Peraturan Badan Nasional Penanggulangan Bencana Republik Indonesia Nomor 4 Tahun 2019 tentang Organisasi dan Tata Kerja Badan Nasional Penanggulangan Bencana (Berita Negara Republik Indonesia Tahun 2019 Nomor 1156),
+12. Surat Persetujuan Hibah Nomor B.
+03/BNPB/SU/RT.03.03/03/2020 tentang Persetujuan Hibah Barang Milik Negara selain tanah dan/atau Bangunan Pada Deputi Bidang Logistik dan Peralatan,
+13. Surat Persetujuan Hibah Nomor B.
+04/BNPB/SU/RT.03.03/03/2020 tentang Persetujuan Hibah Barang Milik Negara selain tanah dan/atau Bangunan Pada Deputi Bidang Logistik dan Peralatan,
+14. Surat Keputusan Deputi Bidang Logistik dan Peralatan Badan Nasional Penanggulangan Bencana Nomor .... Tahun .... tentang Penetapan Daerah Penerima Bantuan Logistik dan Peralatan Penanggulangan Bencana Dalam Rangka Penguatan Kelembagaan Badan Penanggulangan Bencana Daerah Provinsi, Kabupaten dan Kota Tahun ......
+PIHAK I dan PIHAK II menerangkan bahwa hibah ini dilakukan dengan ketentuan sebagai berikut :
+TUJUAN PERJANJIAN HIBAH Pasal 1
+
+@@ [LAMPIRAN III (lanjutan 3)] jenis=lampiran bab=None hal=14
+1. Hibah ini diperuntukan bagi Badan Penanggulangan Bencana Daerah yang kemudian digunakan dalam Penanggulangan Bencana.
+2. Hibah ini bertujuan untuk menunjang penyelenggaraan tugas dan fungsi Badan Penanggulangan Bencana Daerah dalam rangka penguatan kelembagaan.
+3. Perjanjian Hibah ini untuk perpindahan status aset dari semula Barang Milik Negara pada Badan Nasional Penanggulangan Bencana menjadi Barang Milik Daerah pada Badan Penanggulangan Bencana Daerah untuk tertib administrasi sesuai dengan peraturan perundang-undangan yang berlaku.
+RUANG LINGKUP KERJASAMA OBJEK Pasal 2
+1. Objek Hibah ini yaitu Barang Milik Negara yang dari awal perolehan dimaksudkan untuk dihibahkan oleh Badan Nasional Penanggulangan Bencana dan saat ini telah disetujui untuk diserahkan oleh Badan Nasional Penanggulangan Bencana c.g.
+Sekretaris Utama selaku Kuasa Pengguna Barang kepada PIHAK Il.
+2. Jumlah dan Jenis Objek hibah sebagaimana lampiran yang merupakan bagian tidak terpisahkan dari Naskah Perjanjian Hibah ini.
+HAK DAN KEWAJIBAN Pasal 3 PIHAK I berhak untuk: a Melakukan monitoring atas pelaksanaan Naskah Perjanjian Hibah ini oleh PIHAK II untuk menjamin difungsikannya aset sesuai dengan permohonan hibah, baik secara berkala maupun sewaktu-waktu.
+b. Meminta keterangan, tanggapan, atas penjelasan dari PIHAK II terhadap hal-hal yang diperlukan terkait dengan pelaksanaan monitoring tersebut pada huruf a PIHAK I berkewajiban untuk:
+a. Menyerahkan OBJEK HIBAH kepada PIHAK II.
+
+@@ [LAMPIRAN III (lanjutan 4)] jenis=lampiran bab=None hal=15
+b. Melakukan koordinasi dengan PIHAK II dalam pelaksanaan Naskah Perjanjian Hibah ini.
+PIHAK II berhak untuk:
+a. Menerima penyerahan OBJEK HIBAH dari PIHAK I.
+b. Menggunakan OBJEK HIBAH sesuai dengan ketentuan dan persyaratan dalam Naskah Perjanjian Hibah ini.
+PIHAK II berkewajiban untuk:
+a. Mencatat OBJEK HIBAH dalam Sistem Informasi Manajemen dan Akuntansi Barang Milik Daerah.
+b. Mempergunakan dan memelihara OBJEK HIBAH dengan baik.
+c. Melakukan pengamanan OBJEK HIBAH, yang meliputi pengamanan administrasi, pengamanan fisik, dan pengamanan hukum.
+d. Melaporkan pencatatan OBJEK HIBAH kepada PIHAK I.
+e. Bertanggung jawab sepenuhnya atas segala risiko yang berkaitan dengan OBJEK HIBAH, kecuali ditentukan lain dalam Naskah Perjanjian Hibah ini.
+f. Tidak menjaminkan atau menggadaikan OBJEK HIBAH.
+g. Tidak merubah spesifikasi OBJEK HIBAH.
+h. Tidak melakukan pemanfaatan OBJEK HIBAH selain sesuai peruntukan hibah.
+i. Mengelola dan melaksanakan penerimaan hibah secara transparan dan akuntabel sesuai dengan ketentuan peraturan perundang-undangan.
+PELAKSANAAN Pasal 4 1) PIHAK I menetapkan pemberian OBJEK HIBAH, atas pernyataan bersedia menerima hibah dari PIHAK II:
+
+@@ [LAMPIRAN III (lanjutan 5)] jenis=lampiran bab=None hal=16
+2) PIHAK II sebagaimana dimaksud ayat (1) Bertanggung jawab atas segala biaya yang dikeluarkan dalam kaitan dengan penggunaan, pemeliharaan, dan pengamanan OBJEK HIBAH berikut bagian-bagiannya, 3) Pelaksanaan penyerahan OBJEK HIBAH dari PIHAK I kepada PIHAK II dilakukan dengan mekanisme satu tahap, 4) Penyerahan OBJEK HIBAH dari PIHAK I dilakukan oleh Sekretaris Utama BNPB melaui Deputi Bidang Logistik Dan Peralatan kepada Kepala Pelaksana Badan Penanggulangan Bencana Daerah Provinsi/Kabupaten/Kota ..... sebagaimana dimaksud ayat (1), 5) Setelah penandatangan naskah perjanjian hibah Kepala Pelaksana Badan Penanggulangan Bencana Daerah dapat mencatatkan OBJEK HIBAH ke dalam Sistem Informasi Manajemen dan Akuntansi Barang Milik Daerah, 6) Pencatatan objek hibah diatur dalam Peraturan Perundang-Undangan yang Berlaku.
+PEMBIAYAAN Pasal 5 Biaya yang timbul meliputi :
+1) Biaya yang timbul dari tersedianya OBJEK Hibah bersumber dari Anggaran Pendapatan dan Belanja Negara pada Daftar Isian Pelaksanaan Anggaran Badan Nasional Penanggulangan Bencana, 2) Segala biaya yang berkaitan dengan pembuatan Naskah Perjanjian Hibah menjadi tanggungan PARA PIHAK.
+PENYELESAIAN PERSELISIHAN Pasal 6 1) Apabila dalam pelaksanaan Perjanjian Hibah ini terjadi perselisihan antara PARA PIHAK, PARA PIHAK sepakat untuk menyelesaikan melalui jalur musyawarah untuk mencapai mufakat.
+
+@@ [LAMPIRAN III (lanjutan 6)] jenis=lampiran bab=None hal=16
+2) Apabila penyelesaian secara musyawarah untuk mencapai mufakat tidak terpenuhi, maka penyelesaian perselisihan dilakukan sesuai dengan ketentuan peraturan perundangan-undangan.
+LAIN- LAIN Pasal 7 1) Apabila terjadi peristiwa di luar dugaan atau di luar kemampuan PARA PIHAK untuk mengatasi yang merupakan keadaan memaksa, sehingga mengakibatkan tertunda, terhambat, dan terhalangnya pelaksanaan kewajiban PARA PIHAK, maka untuk memberitahukan secara tertulis kepada Pihak lain dalam waktu 3 (tiga) hari setelah terjadinya peristiwa tersebut.
+2) Keadaan memaksa sebagaimana dimaksud pada ayat (1) meliputi peristiwa yang terjadi di luar kemampuan PARA PIHAK yang berakibat tidak dapat dipenuhinya hak dan kewajiban salah satu pihak, antara lain:
+a. peperangan, 17- 3) 4
+b. kerusuhan/huru-hara:
+Cc. revolusi:
+d. bencana alam: dan
+e. kebakaran.
+Bila terjadi keadaan memaksa, maka PARA PIHAK sepakat untuk merundingkan kembali hak dan kewajiban PARA PIHAK dengan tujuan untuk melanjutkan Perjanjian Hibah ini, selama belum tercapai kesepakatan mengenai Perjanjian Hibah yang baru tersebut, maka ketentuan dalam Perjanjian Hibah ini tetap berlaku.
+PIHAK I menyatakan dan menjamin kepada PIHAK II dan PIHAK II menyatakan dan menjamin kepada PIHAK I, sebagai berikut:
+PARA PIHAK, mempunyai wewenang penuh untuk menandatangani dan melaksanakan Naskah Hibah ini.
+PARA PIHAK telah melakukan seluruh tindakan yang dibutuhkan dalam pengikatan Naskah Hibah ini.
+
+@@ [LAMPIRAN III (lanjutan 7)] jenis=lampiran bab=None hal=17
+Naskah Hibah ini, setelah ditandatangani menjadi sah dan mengikat PARA PIHAK untuk melaksanakan Naskah Hibah ini.
+PARA PIHAK setuju bahwa segala tuntutan atau gugatan terhadap pelaksanaan Naskah Hibah ini termasuk segala risiko yang diakibatkannya, tidak dilakukan secara pribadi terhadap setiap orang yang terlibat dalam pembuatan dan pelaksanaan Naskah Hibah ini.
+Apabila dikemudian hari ditemukan suatu kondisi dalam Naskah Hibah ini yang ternyata cacat sehingga Naskah Hibah ini dapat dianggap tidak sah, maka hal-hal tersebut diperbaiki atau diperbaharui dengan persetujuan PARA PIHAK sesuai dengan ketentuan yang berlaku. Hak dan kewajiban PARA PIHAK akan tetap diakui dan dilaksanakan dengan tetap memperhatikan tujuan dan kesepakatan PARA PIHAK.
+Naskah Hibah ini ditindaklanjuti dengan pembuatan Berita Acara Serah Terima Barang.
+Berdasarkan Naskah Hibah ini, PIHAK I dan PIHAK II melakukan penatausahaan OBJEK HIBAH sesuai ketentuan peraturan perundang-undangan.
+PENUTUP Pasal 8 Naskah Perjanjian Hibah ini berlaku sejak ditandatangani pada tanggal, bulan, dan tahun sebagaimana tersebut di atas, dibuat dalam rangkap 2 (dua), bermaterai cukup dan masing-masing mempunyai kekuatan hukum yang sama.
+Demikian Naskah Perjanjian Hibah ini dibuat dan ditandatangani oleh PARA PIHAK pada hari, tanggal, bulan, dan tahun sebagaimana tersebut di atas.
+
+@@ [LAMPIRAN III (lanjutan 8)] jenis=lampiran bab=None hal=18
+BADAN PENANGGULANGAN BADAN NASIONAL BENCANA DAERAH PENANGGULANGAN BENCANA, PROVINSI/ KABUPATEN/KOTA SEKRETARIS UTAMA SELAKU KUASA PENGGUNA BARANG as) A oo Ef 2 5 0: 3 w : 1 P O 5: sz 25 25 YO ba GG 5

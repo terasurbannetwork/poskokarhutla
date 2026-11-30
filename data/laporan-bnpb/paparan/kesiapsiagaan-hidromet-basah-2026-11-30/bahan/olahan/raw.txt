@@ -1,0 +1,630 @@
+@7|mobil_rescue|Calon Penerima Mobil Rescue – Tahun 2026
+Bali|Kabupaten Bangli
+Banten|Kabupaten Serang
+Bengkulu|Kabupaten Rejang Lebong
+D.I. Yogyakarta|Kabupaten Bantul
+D.I. Yogyakarta|Kota Yogyakarta
+Jawa Barat|Kota Bogor
+Jawa Tengah|Kabupaten Pemalang
+Jawa Tengah|Kabupaten Kebumen
+Jawa Tengah|Kabupaten Batang
+Jawa Tengah|Kabupaten Pati
+Jawa Tengah|Kota Magelang
+Jawa Timur|Kabupaten Banyuwangi
+Jawa Timur|Kabupaten Bojonegoro
+Jawa Timur|Kabupaten Nganjuk
+Jawa Timur|Kabupaten Ponorogo
+Jawa Timur|Kabupaten Sidoarjo
+Jawa Timur|Kota Surabaya
+Kalimantan Barat|Kabupaten Sintang
+Maluku|Provinsi Maluku
+Maluku|Kabupaten Kepulauan Tanimbar
+Nusa Tenggara Timur|Kabupaten Sabu Raijua
+Papua Pegunungan|Kabupaten Jayawijaya
+Papua Pegunungan|Kabupaten Lanny Jaya
+Papua Selatan|Provinsi Papua Selatan
+Riau|Kabupaten Indragiri Hilir
+Sulawesi Selatan|Kabupaten Bulukumba
+Sulawesi Selatan|Kabupaten Toraja Utara
+Sulawesi Selatan|Kabupaten Wajo
+Sulawesi Selatan|Kota Parepare
+Sulawesi Tenggara|Kabupaten Kolaka Timur
+Sulawesi Utara|Provinsi Sulawesi Utara
+Sulawesi Utara|Kabupaten Bolaang Mongondow Timur
+Sulawesi Utara|Kabupaten Bolaang Mongondow Utara
+Sulawesi Utara|Kabupaten Minahasa Utara
+Sumatera Utara|Kabupaten Padang Lawas Utara
+Sumatera Utara|Kota Gunung sitoli
+@8|mobil_rescue|Calon Penerima Mobil Rescue – Tahun 2025 Tahap II
+Aceh|Kabupaten Aceh Tamiang
+Aceh|Kabupaten Aceh Tengah
+Aceh|Kota Sabang
+Gorontalo|Provinsi Gorontalo
+Jambi|Kabupaten Tanjung Jabung Barat
+Jawa Timur|Kota Kediri
+Maluku Utara|Kota Tidore Kepulauan
+Nusa Tenggara Barat|Kabupaten Sumbawa
+Papua Barat Daya|Provinsi Papua Barat Daya
+Papua Pegunungan|Provinsi Papua Pegunungan
+Papua Tengah|Provinsi Papua Tengah
+Sulawesi Barat|Provinsi Sulawesi Barat
+Sulawesi Tengah|Provinsi Sulawesi Tengah
+Sulawesi Utara|Kabupaten Minahasa Tenggara
+@8|mobil_rescue|Calon Penerima Mobil Rescue – Renduk PRR
+Aceh|Kabupaten Pidie
+Aceh|Kabupaten Aceh Selatan
+Aceh|Kabupaten Aceh Utara
+Aceh|Kabupaten Bener Meriah
+Aceh|Kabupaten Gayo Lues
+Aceh|Kabupaten Nagan Raya
+Aceh|Kabupaten Pidie Jaya
+Aceh|Kota Lhokseumawe
+Sumatera Barat|Kabupaten Lima Puluh Kota
+Sumatera Barat|Kabupaten Pesisir Selatan
+Sumatera Barat|Kabupaten Solok
+Sumatera Barat|Kota Padang
+Sumatera Barat|Kota Pariaman
+Sumatera Barat|Kabupaten Agam
+Sumatera Utara|Kota Medan
+Sumatera Utara|Kabupaten Tapanuli Utara
+@9|tangki_air|Calon Penerima Mobil Tangki Air Tahun 2026
+Aceh|Kabupaten Aceh Singkil
+Aceh|Kabupaten Simeulue
+Bali|Kabupaten Badung
+Bali|Kabupaten Klungkung
+Bengkulu|Kabupaten Lebong
+D.I. Yogyakarta|Kabupaten Sleman
+Gorontalo|Kabupaten Bone Bolango
+Jambi|Kabupaten Kerinci
+Jambi|Kabupaten Merangin
+Jambi|Kabupaten Muaro Jambi
+Jambi|Kabupaten Tebo
+Jawa Barat|Kabupaten Cirebon
+Jawa Barat|Kabupaten Pangandaran
+Jawa Barat|Kabupaten Subang
+Jawa Tengah|Kabupaten Karanganyar
+Jawa Tengah|Kabupaten Pekalongan
+Jawa Tengah|Kabupaten Sragen
+Jawa Tengah|Kabupaten Tegal
+Jawa Tengah|Kabupaten Wonosobo
+Jawa Timur|Kabupaten Kediri
+Jawa Timur|Kabupaten Lamongan
+Jawa Timur|Kabupaten Mojokerto
+Jawa Timur|Kabupaten Sumenep
+Kalimantan Barat|Kabupaten Kapuas Hulu
+Kalimantan Barat|Kabupaten Kayong Utara
+Kalimantan Barat|Kabupaten Landak
+Kalimantan Barat|Kabupaten Melawi
+Kalimantan Barat|Kota Pontianak
+Kalimantan Selatan|Kabupaten Hulu Sungai Tengah
+Kalimantan Selatan|Kabupaten Kotabaru
+Kalimantan Selatan|Kabupaten Tabalong
+Kalimantan Selatan|Kabupaten Tanah Bumbu
+Kalimantan Selatan|Kota Banjarmasin
+Kalimantan Selatan|Provinsi Kalimantan Selatan
+Kalimantan Tengah|Kabupaten Barito Selatan
+Kalimantan Tengah|Kabupaten Barito Utara
+Kalimantan Tengah|Kabupaten Kapuas
+Kalimantan Tengah|Kabupaten Kotawaringin Barat
+Kalimantan Tengah|Kabupaten Pulang Pisau
+Kalimantan Tengah|Kabupaten Seruyan
+@10|tangki_air|Calon Penerima Mobil Tangki Air Tahun 2026
+Kalimantan Tengah|Kabupaten Sukamara
+Kalimantan Tengah|Kota Palangka Raya
+Kalimantan Timur|Kabupaten Berau
+Kalimantan Timur|Kabupaten Kutai Kartanegara
+Kalimantan Timur|Kota Balikpapan
+Kalimantan Timur|Provinsi Kalimantan Timur
+Kalimantan Utara|Kabupaten Malinau
+Kalimantan Utara|Kabupaten Nunukan
+Kepulauan Riau|Kabupaten Bintan
+Kepulauan Riau|Kota Batam
+Lampung|Kabupaten Lampung Selatan
+Lampung|Kabupaten Mesuji
+Lampung|Kabupaten Pringsewu
+Lampung|Kabupaten Tanggamus
+Lampung|Kota Metro
+Maluku|Kabupaten Buru Selatan
+Maluku|Kabupaten Seram Bagian Timur
+Maluku|Kota Tual
+Maluku Utara|Kabupaten Pulau Morotai
+Nusa Tenggara Barat|Provinsi Nusa Tenggara Barat
+Nusa Tenggara Timur|Kabupaten Lembata
+Papua|Kabupaten Biak Numfor
+Papua|Kabupaten Supiori
+Papua|Kota Jayapura
+Papua Barat|Kabupaten Kaimana
+Papua Barat|Kabupaten Pegunungan Arfak
+Papua Barat Daya|Kota Sorong
+Papua Selatan|Kabupaten Merauke
+Papua Tengah|Kabupaten Intan Jaya
+Riau|Kabupaten Kampar
+Riau|Kabupaten Kepulauan Meranti
+Riau|Kabupaten Kuantan Singingi
+Riau|Kabupaten Pelalawan
+Riau|Kabupaten Siak
+Sulawesi Barat|Kabupaten Mamuju
+Sulawesi Selatan|Kabupaten Gowa
+Sulawesi Selatan|Kabupaten Luwu Utara
+Sulawesi Selatan|Kabupaten Soppeng
+Sulawesi Selatan|Kabupaten Tana Toraja
+Sulawesi Tengah|Kabupaten Banggai Kepulauan
+@11|tangki_air|Calon Penerima Mobil Tangki Air – Tahun 2026
+Sulawesi Tengah|Kabupaten Morowali
+Sulawesi Tengah|Kabupaten Parigi Moutong
+Sulawesi Tenggara|Kabupaten Konawe Selatan
+Sulawesi Tenggara|Kota Kendari
+Sumatera Selatan|Kabupaten Muara Enim
+Sumatera Selatan|Kabupaten Musi Banyuasin
+Sumatera Selatan|Kabupaten Musi Rawas Utara
+Sumatera Selatan|Kabupaten Ogan Komering Ilir
+Sumatera Selatan|Kabupaten Ogan Komering Ulu Timur
+Sumatera Selatan|Kota Prabumulih
+Sumatera Selatan|Provinsi Sumatera Selatan
+Sumatera Utara|Kabupaten Deli Serdang
+Sumatera Utara|Kabupaten Labuhanbatu
+Sumatera Utara|Kabupaten Nias
+Sumatera Utara|Kabupaten Nias Barat
+Sumatera Utara|Kabupaten Tapanuli Tengah
+Sumatera Utara|Kabupaten Toba
+Sumatera Utara|Kota Tanjung Balai
+@11|tangki_air|Calon Penerima Mobil Tangki Air – Tahun 2025 Tahap II
+Kalimantan Barat|Kabupaten Ketapang
+Nusa Tenggara Timur|Kabupaten Alor
+@12|truk_serbaguna|Calon Penerima Truk Serbaguna – Tahun 2026
+Aceh|Kabupaten Aceh Barat
+Bali|Kabupaten Karangasem
+Banten|Kota Tangerang
+Bengkulu|Kabupaten Kepahiang
+Jawa Barat|Kota Banjar
+Jawa Tengah|Kabupaten Jepara
+Jawa Tengah|Kabupaten Kudus
+Jawa Timur|Kabupaten Trenggalek
+Jawa Timur|Kabupaten Tulung agung
+Jawa Timur|Kota Malang
+Kalimantan Barat|Provinsi Kalimantan Barat
+Kalimantan Selatan|Kabupaten Hulu Sungai Utara
+Maluku|Kabupaten Buru
+Maluku|Kabupaten Maluku Barat Daya
+Maluku Utara|Kabupaten Halmahera Selatan
+Nusa Tenggara Timur|Kabupaten Belu
+Nusa Tenggara Timur|Kabupaten Kupang
+Nusa Tenggara Timur|Kabupaten Rote Ndao
+Nusa Tenggara Timur|Kabupaten Sumba Barat
+Nusa Tenggara Timur|Kabupaten Sumba Timur
+Nusa Tenggara Timur|Kabupaten Timor Tengah Selatan
+Papua Barat|Kabupaten Fakfak
+Papua Barat Daya|Kabupaten Raja Ampat
+Sulawesi Selatan|Kabupaten Barru
+Sulawesi Selatan|Kabupaten Takalar
+Sulawesi Selatan|Kota Makassar
+Sulawesi Tenggara|Kabupaten Muna Barat
+Sulawesi Tenggara|Kabupaten Wakatobi
+Sulawesi Utara|Kabupaten Kepulauan Sangihe
+Sulawesi Utara|Kabupaten Kepulauan Talaud
+Sulawesi Utara|Kota Bitung
+Sumatera Selatan|Kota Pagar alam
+Sumatera Selatan|Kota Palembang
+Sumatera Utara|Kabupaten Asahan
+Sumatera Utara|Kabupaten Batu Bara
+Sumatera Utara|Kabupaten Humbang Hasundutan
+Sumatera Utara|Kabupaten Labuhanbatu Utara
+Sumatera Utara|Kabupaten Nias Selatan
+Sumatera Utara|Kabupaten Nias Utara
+Sumatera Utara|Kabupaten Serdang Bedagai
+Sumatera Utara|Kabupaten Simalungun
+Sumatera Utara|Kota Binjai
+@12|truk_serbaguna|Calon Penerima Truk Serbaguna – Tahun 2025 Tahap 2
+Maluku|Kabupaten Maluku Tenggara
+Nusa Tenggara Timur|Kabupaten Manggarai Barat
+Papua|Kabupaten Waropen
+Sulawesi Selatan|Kabupaten Luwu
+@13|pickup|Calon Penerima Mobil Pick Up – Tahun 2026
+Aceh|Kabupaten Aceh Tenggara
+Aceh|Kabupaten Bireuen
+Aceh|Kota Subulussalam
+Bali|Kabupaten Gianyar
+Bengkulu|Kota Bengkulu
+Gorontalo|Kota Gorontalo
+Jambi|Kabupaten Sarolangun
+Jawa Tengah|Kabupaten Purworejo
+Jawa Tengah|Kota Semarang
+Jawa Timur|Kabupaten Ngawi
+Jawa Timur|Kabupaten Pacitan
+Jawa Timur|Kota Pasuruan
+Kepulauan Bangka Belitung|Kota Pangkal pinang
+Kepulauan Riau|Kabupaten Lingga
+Maluku Utara|Kabupaten Kepulauan Sula
+Papua|Kabupaten Keerom
+Papua|Kabupaten Kepulauan Yapen
+Papua|Kabupaten Mamberamo Raya
+Papua Barat|Kabupaten Manokwari
+Papua Barat|Kabupaten Teluk Bintuni
+Papua Barat|Kabupaten Teluk Wondama
+Papua Barat Daya|Kabupaten Maybrat
+Papua Barat Daya|Kabupaten Sorong Selatan
+Papua Barat Daya|Kabupaten Tambrauw
+Papua Pegunungan|Kabupaten Mamberamo Tengah
+Papua Pegunungan|Kabupaten Pegunungan Bintang
+Papua Pegunungan|Kabupaten Tolikara
+Papua Pegunungan|Kabupaten Yalimo
+Papua Tengah|Kabupaten Deiyai
+Papua Tengah|Kabupaten Dogiyai
+Papua Tengah|Kabupaten Paniai
+Papua Tengah|Kabupaten Puncak
+Papua Tengah|Kabupaten Puncak Jaya
+Sulawesi Barat|Kabupaten Mamasa
+Sulawesi Barat|Kabupaten Pasangkayu
+Sulawesi Selatan|Kabupaten Pangkajene dan Kepulauan
+Sulawesi Tengah|Kabupaten Morowali Utara
+Sulawesi Tenggara|Kabupaten Kolaka
+Sulawesi Tenggara|Kabupaten Muna
+Sulawesi Utara|Kota Manado
+Sulawesi Utara|Kota Tomohon
+Sumatera Selatan|Kabupaten Empat Lawang
+Sumatera Selatan|Kota Lubuk Linggau
+@14|pickup|Calon Penerima Mobil Pick Up – Tahun 2025 Tahap II
+Jambi|Kabupaten Bungo
+Jawa Barat|Kota Tasikmalaya
+Jawa Barat|Kota Sukabumi
+Jawa Tengah|Kabupaten Purbalingga
+Jawa Tengah|Kabupaten Demak
+Jawa Tengah|Kabupaten Magelang
+Jawa Timur|Kota Batu
+Jawa Timur|Kabupaten Pasuruan
+Jawa Timur|Kabupaten Situbondo
+Kalimantan Barat|Kabupaten Sekadau
+Kalimantan Selatan|Kabupaten Balangan
+Kalimantan Selatan|Kabupaten Hulu Sungai Selatan
+Kalimantan Tengah|Kabupaten Kotawaringin Timur
+Kalimantan Timur|Kabupaten Paser
+Kepulauan Bangka Belitung|Provinsi Kepulauan Bangka Belitung
+Lampung|Kota Bandar Lampung
+Lampung|Kabupaten Tulang Bawang
+Nusa Tenggara Barat|Kota Bima
+Nusa Tenggara Barat|Kota Mataram
+Nusa Tenggara Timur|Kabupaten Ngada
+Sulawesi Barat|Kabupaten Mamuju Tengah
+Sumatera Utara|Kabupaten Padang Lawas
+Sumatera Utara|Kota Pematang siantar
+@15|dapur_umum|Calon Penerima Mobil Dapur Umum Lapangan Tahun 2026
+Aceh|Kabupaten Aceh Barat Daya
+Aceh|Kota Langsa
+Bali|Kota Denpasar
+Banten|Kabupaten Tangerang
+Jawa Tengah|Kabupaten Kendal
+Jawa Tengah|Kota Salatiga
+Jawa Tengah|Kota Tegal
+Jawa Timur|Kabupaten Jombang
+Jawa Timur|Kota Madiun
+Jawa Timur|Kota Probolinggo
+Kalimantan Timur|Kota Bontang
+Lampung|Kabupaten Lampung Timur
+Lampung|Kabupaten Way Kanan
+Maluku|Kabupaten Seram Bagian Barat
+Nusa Tenggara Barat|Kabupaten Dompu
+Nusa Tenggara Barat|Kabupaten Lombok Utara
+Nusa Tenggara Timur|Kabupaten Malaka
+Nusa Tenggara Timur|Kabupaten Manggarai
+Nusa Tenggara Timur|Kabupaten Sumba Tengah
+Sulawesi Selatan|Kabupaten Enrekang
+Sulawesi Selatan|Kabupaten Luwu Timur
+Sulawesi Tengah|Kabupaten Banggai
+Sulawesi Tengah|Kabupaten Banggai Laut
+Sulawesi Tengah|Kota Palu
+Sulawesi Tenggara|Provinsi Sulawesi Tenggara
+Sulawesi Tenggara|Kabupaten Buton Tengah
+Sulawesi Tenggara|Kabupaten Konawe
+Sulawesi Utara|Kabupaten Kepulauan Siau Tagulandang Biaro
+Sumatera Selatan|Kabupaten Musi Rawas
+Sumatera Selatan|Kabupaten Lahat
+Sumatera Selatan|Kabupaten Penukal Abab Lematang Ilir
+Sumatera Utara|Provinsi Sumatera Utara
+Sumatera Utara|Kabupaten Dairi
+Sumatera Utara|Kabupaten Karo
+@16|motor_trail|Calon Penerima Motor Trail
+Banten|Kota Tangerang Selatan
+Bengkulu|Provinsi Bengkulu
+D.I. Yogyakarta|Provinsi D.I. Yogyakarta
+D.I. Yogyakarta|Kabupaten Gunung Kidul
+D.I. Yogyakarta|Kabupaten Kulon Progo
+DKI Jakarta|Provinsi DKI Jakarta
+Gorontalo|Kabupaten Boalemo
+Jawa Barat|Provinsi Jawa Barat
+Jawa Barat|Kabupaten Bogor
+Jawa Barat|Kabupaten Sukabumi
+Jawa Barat|Kabupaten Bandung Barat
+Jawa Barat|Kabupaten Indramayu
+Jawa Barat|Kabupaten Ciamis
+Jawa Barat|Kabupaten Cianjur
+Jawa Barat|Kota Bandung
+Jawa Barat|Kota Bekasi
+Jawa Barat|Kota Cirebon
+Jawa Barat|Kabupaten Sumedang
+Jawa Tengah|Kabupaten Rembang
+Jawa Tengah|Kabupaten Sukoharjo
+Jawa Tengah|Kabupaten Blora
+Jawa Tengah|Kabupaten Klaten
+Jawa Tengah|Kabupaten Boyolali
+Jawa Tengah|Kabupaten Cilacap
+Jawa Timur|Kabupaten Magetan
+Jawa Timur|Kota Blitar
+Jawa Timur|Kabupaten Bangkalan
+Jawa Timur|Kabupaten Jember
+Jawa Timur|Kabupaten Madiun
+Jawa Timur|Kabupaten Sampang
+@17|motor_trail|Calon Penerima Motor Trail
+Jawa Timur|Kabupaten Pamekasan
+Kalimantan Barat|Kabupaten Sambas
+Kalimantan Barat|Kabupaten Kapuas Hulu
+Kalimantan Selatan|Kabupaten Banjar
+Kalimantan Tengah|Kabupaten Barito Timur
+Kalimantan Timur|Kabupaten Kutai Barat
+Kalimantan Timur|Kabupaten Mahakam Ulu
+Kalimantan Utara|Kabupaten Bulungan
+Kalimantan Utara|Kabupaten Tana Tidung
+Kalimantan Utara|Kota Tarakan
+Kepulauan Riau|Kabupaten Karimun
+Lampung|Kabupaten Lampung Utara
+Maluku Utara|Kabupaten Halmahera Tengah
+Nusa Tenggara Barat|Kabupaten Lombok Timur
+Papua|Provinsi Papua
+Papua|Kabupaten Jayapura
+Papua|Kabupaten Sarmi
+Papua Barat|Provinsi Papua Barat
+Papua Barat Daya|Provinsi Papua Barat Daya
+Papua Pegunungan|Provinsi Papua Pegunungan
+Papua Selatan|Provinsi Papua Selatan
+Papua Selatan|Kabupaten Mappi
+Papua Tengah|Provinsi Papua Tengah
+Riau|Provinsi Riau
+Riau|Kabupaten Bengkalis
+Sulawesi Selatan|Kota Palopo
+Sulawesi Selatan|Kabupaten Kepulauan Selayar
+Sumatera Barat|Provinsi Sumatera Barat
+Sumatera Barat|Kabupaten Pasaman
+Sumatera Barat|Kabupaten Pasaman Barat
+Sumatera Selatan|Kota Lubuk Linggau
+Sumatera Utara|Kabupaten Samosir
+Sumatera Utara|Kabupaten Labuhanbatu Selatan
+@18|perahu+mesin|Calon Penerima Perahu dan Mesin Perahu
+Aceh|BPBD Kabupaten Aceh Besar
+Aceh|BPBD Kabupaten Aceh Timur
+Sumatera Utara|BPBD Kabupaten Pakpak Bharat
+Sumatera Utara|BPBD Kabupaten Tapanuli Selatan
+Sumatera Utara|BPBD Kota Sibolga
+Sumatera Barat|BPBD Kabupaten Tanah Datar
+Sumatera Barat|BPBD Kabupaten Solok Selatan
+Sumatera Barat|BPBD Kabupaten Kepulauan Mentawai
+Sumatera Barat|BPBD Kabupaten Sijunjung
+Sumatera Barat|BPBD Kota Payakumbuh
+Riau|BPBD Kota Pekanbaru
+Jambi|BPBD Kabupaten Batang Hari
+Jambi|BPBD Kota Jambi
+Jambi|BPBD Kabupaten Tanjung Jabung Barat
+Jambi|BPBD Kabupaten Bungo
+Bengkulu|BPBD Kabupaten Seluma
+Sumatera Selatan|BPBD Kabupaten Ogan Komering Ulu
+Sumatera Selatan|BPBD Kota Lubuk Linggau
+Sumatera Selatan|BPBD Kota Palembang
+Kepulauan Bangka Belitung|BPBD Kabupaten Bangka Barat
+Kepulauan Bangka Belitung|BPBD Kabupaten Belitung
+Lampung|BPBD Provinsi Lampung
+Lampung|BPBD Kabupaten Lampung Utara
+Lampung|BPBD Kabupaten Pesisir Barat
+Lampung|BPBD Kabupaten Tulang Bawang Barat
+Banten|BPBD Kabupaten Lebak
+Banten|BPBD Kabupaten Pandeglang
+Banten|BPBD Kota Serang
+Jawa Barat|BPBD Kabupaten Tasikmalaya
+Jawa Tengah|BPBD Provinsi Jawa Tengah
+Jawa Tengah|BPBD Kota Surakarta
+Jawa Tengah|BPBD Kabupaten Banyumas
+Jawa Tengah|BPBD Kabupaten Semarang
+Jawa Tengah|BPBD Kabupaten Demak
+Jawa Timur|BPBD Kabupaten Probolinggo
+Jawa Timur|BPBD Kabupaten Tuban
+Jawa Timur|BPBD Kabupaten Lumajang
+Jawa Timur|BPBD Kabupaten Pasuruan
+Jawa Timur|BPBD Kabupaten Situbondo
+Kalimantan Barat|BPBD Kabupaten Sanggau
+@19|perahu+mesin|Calon Penerima Perahu dan Mesin Perahu
+Kalimantan Barat|BPBD Kota Singkawang
+Kalimantan Barat|BPBD Kabupaten Sekadau
+Kalimantan Tengah|BPBD Kabupaten Gunung Mas
+Kalimantan Tengah|BPBD Kabupaten Katingan
+Kalimantan Tengah|BPBD Kabupaten Murung Raya
+Kalimantan Tengah|BPBD Kabupaten Kotawaringin Timur
+Kalimantan Selatan|BPBD Kabupaten Tanah Laut
+Kalimantan Selatan|BPBD Kabupaten Balangan
+Kalimantan Selatan|BPBD Kabupaten Hulu Sungai Selatan
+Kalimantan Timur|BPBD Kota Samarinda
+Bali|BPBD Provinsi Bali
+Bali|BPBD Kabupaten Tabanan
+Nusa Tenggara Barat|BPBD Kabupaten Lombok Tengah
+Nusa Tenggara Barat|BPBD Kabupaten Lombok Barat
+Nusa Tenggara Barat|BPBD Kota Bima
+Nusa Tenggara Barat|BPBD Kota Mataram
+Nusa Tenggara Timur|BPBD Kabupaten Nagekeo
+Nusa Tenggara Timur|BPBD Kabupaten Timor Tengah Utara
+Nusa Tenggara Timur|BPBD Kabupaten Lembata
+Sulawesi Selatan|BPBD Kabupaten Bone
+Sulawesi Selatan|BPBD Kabupaten Barru
+Sulawesi Selatan|BPBD Kabupaten Maros
+Sulawesi Tengah|BPBD Kabupaten Poso
+Sulawesi Tenggara|BPBD Kabupaten Wakatobi
+Gorontalo|BPBD Provinsi Gorontalo
+Gorontalo|BPBD Kabupaten Gorontalo
+Sulawesi Utara|BPBD Kabupaten Bolaang Mongondow Selatan
+Sulawesi Utara|BPBD Kota Kotamobagu
+Maluku Utara|BPBD Kabupaten Halmahera Barat
+Papua Barat Daya|BPBD Provinsi Papua Barat Daya
+Papua Tengah|BPBD Provinsi Papua Tengah
+Papua Pegunungan|BPBD Provinsi Papua Pegunungan
+Papua Selatan|DKPPB dan Satpol PP Provinsi Papua Selatan
+@20|tenda_pengungsi|Calon Penerima Tenda Pengungsi
+Aceh|Provinsi Aceh
+Bali|Provinsi Bali
+Banten|Provinsi Banten
+Bengkulu|Provinsi Bengkulu
+D.I. Yogyakarta|Provinsi D.I. Yogyakarta
+DKI Jakarta|Provinsi DKI Jakarta
+Gorontalo|Provinsi Gorontalo
+Gorontalo|Kabupaten Gorontalo Utara
+Jambi|Provinsi Jambi
+Jambi|Kota Sungai Penuh
+Jawa Barat|Provinsi Jawa Barat
+Jawa Barat|Kabupaten Purwakarta
+Jawa Barat|Kabupaten Karawang
+Jawa Barat|Kabupaten Garut
+Jawa Barat|Kabupaten Majalengka
+Jawa Barat|Kota Bekasi
+Jawa Tengah|Provinsi Jawa Tengah
+Jawa Tengah|Kabupaten Brebes
+Jawa Timur|Provinsi Jawa Timur
+Kalimantan Barat|Provinsi Kalimantan Barat
+Kalimantan Selatan|Provinsi Kalimantan Selatan
+Kalimantan Tengah|Provinsi Kalimantan Tengah
+Kalimantan Timur|Provinsi Kalimantan Timur
+Kalimantan Timur|Kabupaten Kutai Timur
+Kalimantan Utara|Provinsi Kalimantan Utara
+Kepulauan Bangka Belitung|Provinsi Kepulauan Bangka Belitung
+Kepulauan Bangka Belitung|Kabupaten Bangka
+Kepulauan Bangka Belitung|Kebupaten Belitung Timur
+Kepulauan Riau|Provinsi Kepulauan Riau
+Kepulauan Riau|Kota Tanjung Pinang
+Kepulauan Riau|Kabupaten Kepulauan Anambas
+Lampung|Provinsi Lampung
+Lampung|Kabupaten Lampung Tengah
+Lampung|Kabupaten Lampung Utara
+Lampung|Kabupaten Pesawaran
+Maluku|Provinsi Maluku
+Maluku|Kota Ambon
+Maluku|Kabupaten Kepulauan Aru
+Maluku Utara|Provinsi Maluku Utara
+Maluku Utara|Kabupaten Halmahera Timur
+@21|tenda_pengungsi|Calon Penerima Tenda Pengungsi
+Maluku Utara|Kabupaten Pulau Taliabu
+Maluku Utara|Kota Ternate
+Nusa Tenggara Barat|Provinsi Nusa Tenggara Barat
+Nusa Tenggara Barat|Kabupaten Bima
+Nusa Tenggara Barat|Kabupaten Sumbawa Barat
+Nusa Tenggara Timur|Provinsi Nusa Tenggara Timur
+Nusa Tenggara Timur|Kabupaten Sumba Barat Daya
+Nusa Tenggara Timur|Kabupaten Flores Timur
+Nusa Tenggara Timur|Kota Kupang
+Papua|Provinsi Papua
+Papua Barat|Provinsi Papua Barat
+Papua Barat Daya|Provinsi Papua Barat Daya
+Papua Barat Daya|Kabupaten Sorong
+Papua Pegunungan|Provinsi Papua Pegunungan
+Papua Pegunungan|Kabupaten Yahukimo
+Papua Selatan|Provinsi Papua Selatan
+Papua Selatan|Kabupaten Boven Digoel
+Papua Selatan|Kabupaten Mappi
+Papua Tengah|Provinsi Papua Tengah
+Riau|Provinsi Riau
+Riau|Kota Dumai
+Sulawesi Barat|Provinsi Sulawesi Barat
+Sulawesi Selatan|Provinsi Sulawesi Selatan
+Sulawesi Tengah|Provinsi Sulawesi Tengah
+Sulawesi Tengah|Kabupaten Donggala
+Sulawesi Tengah|Kabupaten Toli toli
+Sulawesi Tenggara|Provinsi Sulawesi Tenggara
+Sulawesi Tenggara|Kabupaten Buton Selatan
+Sulawesi Tenggara|Kabupaten Konawe Kepulauan
+Sulawesi Tenggara|Kabupaten Konawe Utara
+Sulawesi Utara|Provinsi Sulawesi Utara
+Sulawesi Utara|Kabupaten Bolaang Mongondow
+Sulawesi Utara|Kabupaten Minahasa
+Sumatera Barat|Provinsi Sumatera Barat
+Sumatera Barat|Kabupaten Padang Pariaman
+Sumatera Barat|Kabupaten Dharmasraya
+Sumatera Selatan|Provinsi Sumatera Selatan
+Sumatera Selatan|Kota Lubuk Linggau
+Sumatera Selatan|Kota Pagar Alam
+Sumatera Utara|Provinsi Sumatera Utara
+Sumatera Utara|Kabupaten Langkat
+Sumatera Utara|Kabupaten Mandailing Natal
+Sumatera Utara|Kota Tebing Tinggi
+@22|tenda_keluarga|Calon Penerima Tenda Keluarga
+Aceh|Provinsi Aceh
+Bali|Provinsi Bali
+Bali|Kabupaten Buleleng
+Banten|Provinsi Banten
+Banten|Kota Cilegon
+Banten|Kota Serang
+Bengkulu|Provinsi Bengkulu
+Bengkulu|Kabupaten Mukomuko
+Bengkulu|Kota Bengkulu
+D.I. Yogyakarta|Provinsi D.I. Yogyakarta
+DKI Jakarta|Provinsi DKI Jakarta
+Gorontalo|Provinsi Gorontalo
+Jambi|Provinsi Jambi
+Jambi|Kota Sungai Penuh
+Jambi|Kabupaten Kerinci
+Jambi|Kabupaten Sarolangun
+Jambi|Kabupaten Tebo
+Jawa Barat|Provinsi Jawa Barat
+Jawa Barat|Kota Cimahi
+Jawa Barat|Kabupaten Majalengka
+Jawa Tengah|Provinsi Jawa Tengah
+Jawa Tengah|Kabupaten Banjarnegara
+Jawa Timur|Provinsi Jawa Timur
+Jawa Timur|Kota Mojokerto
+Kalimantan Barat|Provinsi Kalimantan Barat
+Kalimantan Barat|Kabupaten Bengkayang
+Kalimantan Selatan|Provinsi Kalimantan Selatan
+Kalimantan Tengah|Provinsi Kalimantan Tengah
+Kalimantan Tengah|Kabupaten Lamandau
+Kalimantan Timur|Provinsi Kalimantan Timur
+Kalimantan Timur|Kabupaten Kutai Timur
+Kalimantan Utara|Provinsi Kalimantan Utara
+Kepulauan Bangka Belitung|Provinsi Kepulauan Bangka Belitung
+Kepulauan Bangka Belitung|Kabupaten Bangka
+Kepulauan Bangka Belitung|Kabupaten Bangka Tengah
+Kepulauan Riau|Provinsi Kepulauan Riau
+Lampung|Provinsi Lampung
+Lampung|Kabupaten Lampung Utara
+Lampung|Kabupaten Lampung Barat
+Lampung|Kabupaten Tulang Bawang Barat
+@23|tenda_keluarga|Calon Penerima Tenda Keluarga
+Maluku|Provinsi Maluku
+Maluku|Kabupaten Maluku Tengah
+Maluku Utara|Provinsi Maluku Utara
+Nusa Tenggara Barat|Provinsi Nusa Tenggara Barat
+Nusa Tenggara Barat|Kabupaten Lombok Tengah
+Nusa Tenggara Barat|Kabupaten Lombok Barat
+Nusa Tenggara Barat|Kabupaten Dompu
+Nusa Tenggara Timur|Provinsi Nusa Tenggara Timur
+Nusa Tenggara Timur|Kabupaten Manggarai Timur
+Nusa Tenggara Timur|Kabupaten Nagekeo
+Nusa Tenggara Timur|Kota Kupang
+Nusa Tenggara Timur|Kabupaten Rote Ndao
+Papua|Provinsi Papua
+Papua Barat|Provinsi Papua Barat
+Papua Barat Daya|Provinsi Papua Barat Daya
+Papua Barat Daya|Kabupaten Sorong
+Papua Barat Daya|Kota Sorong
+Papua Pegunungan|Provinsi Papua Pegunungan
+Papua Selatan|Provinsi Papua Selatan
+Papua Tengah|Provinsi Papua Tengah
+Riau|Provinsi Riau
+Riau|Kabupaten Indragiri Hulu
+Riau|Kabupaten Kuantan Singingi
+Sulawesi Barat|Provinsi Sulawesi Barat
+Sulawesi Selatan|Provinsi Sulawesi Selatan
+Sulawesi Selatan|Kabupaten Bone
+Sulawesi Tengah|Provinsi Sulawesi Tengah
+Sulawesi Tengah|Kabupaten Donggala
+Sulawesi Tengah|Kabupaten Sigi
+Sulawesi Tengah|Kabupaten Banggai
+Sulawesi Tenggara|Provinsi Sulawesi Tenggara
+Sulawesi Tenggara|Kabupaten Buton Selatan
+Sulawesi Tenggara|Kabupaten Buton
+Sulawesi Utara|Provinsi Sulawesi Utara
+Sumatera Barat|Provinsi Sumatera Barat
+Sumatera Selatan|Provinsi Sumatera Selatan
+Sumatera Selatan|Kabupaten Banyuasin
+Sumatera Selatan|Kota Lubuk Linggau
+Sumatera Utara|Provinsi Sumatera Utara
