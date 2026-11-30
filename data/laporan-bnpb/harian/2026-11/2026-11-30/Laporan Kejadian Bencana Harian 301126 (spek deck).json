@@ -1,0 +1,82 @@
+{
+ "format": "harian",
+ "pesan_kunci": "Laporan Kejadian Bencana Harian, 30-11-2026.",
+ "judul_dokumen": "Laporan Kejadian Bencana Harian",
+ "kajian": "rehab",
+ "tanggal": "2026-11-30",
+ "slide": [
+  {
+   "jenis": "impor",
+   "pptx": "data/laporan-bnpb/harian/2026-11/2026-11-30/Laporan Kejadian Bencana Harian 301126 (isi).pptx",
+   "sumber": "Laporan Harian Dit. Koordalops BNPB, 29 Nov 2026 07.00 s.d. 30 Nov 2026 07.00 WIB; BMKG & PVMBG, 30 Nov 2026 06.00 WIB",
+   "halaman": 2,
+   "bagian": 1
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data/laporan-bnpb/harian/2026-11/2026-11-30/Laporan Kejadian Bencana Harian 301126 (isi).pptx",
+   "sumber": "Laporan Harian Dit. Koordalops BNPB, 29 Nov 2026 07.00 s.d. 30 Nov 2026 07.00 WIB",
+   "halaman": 5,
+   "bagian": 2
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data/laporan-bnpb/harian/2026-11/2026-11-30/Laporan Kejadian Bencana Harian 301126 (isi).pptx",
+   "sumber": "Tim Pendampingan OMC Aceh (Posko Bandara SIM & Lanud Soewondo), 28 Nov 2026; infografis OMC Aceh, 28 Nov 2026",
+   "halaman": 6,
+   "bagian": 3
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data/laporan-bnpb/harian/2026-11/2026-11-30/Laporan Kejadian Bencana Harian 301126 (isi).pptx",
+   "sumber": "Tim Pendampingan OMC Sumatera Utara (Posko Silangit & Kualanamu), 28 Nov 2026; Radar PAC 24 jam, 28 Nov 23.45 WIB",
+   "halaman": 7,
+   "bagian": 4
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data/laporan-bnpb/harian/2026-11/2026-11-30/Laporan Kejadian Bencana Harian 301126 (isi).pptx",
+   "sumber": "PVMBG Badan Geologi, 30 Nov 2026 06.00 WIB; definisi status Permen ESDM 15/2011",
+   "halaman": 4,
+   "bagian": 5
+  }
+ ],
+ "bagian": [
+  {
+   "judul": "Ringkasan Situasi",
+   "label": "Ringkasan",
+   "halaman_tetap": [
+    1
+   ]
+  },
+  {
+   "judul": "Rincian Lokasi",
+   "label": "Rincian lokasi",
+   "halaman_tetap": [
+    2
+   ]
+  },
+  {
+   "judul": "OMC Pengurangan Curah Hujan Aceh",
+   "label": "OMC Aceh",
+   "halaman_tetap": [
+    3
+   ]
+  },
+  {
+   "judul": "OMC Pengurangan Curah Hujan Sumut",
+   "label": "OMC Sumut",
+   "halaman_tetap": [
+    4
+   ]
+  },
+  {
+   "judul": "Status Siaga Bencana",
+   "label": "Status siaga",
+   "halaman_tetap": [
+    5
+   ]
+  }
+ ],
+ "panel_sisi": "gelap"
+}
