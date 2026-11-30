@@ -1,0 +1,17 @@
+{
+ "format": "kajian",
+ "pesan_kunci": "Laporan Khusus Gempa Bumi M5,5 Teluk Tomini, 25-11-2026.",
+ "judul_dokumen": "Laporan Khusus Gempa Bumi M5,5 Teluk Tomini",
+ "kajian": "rehab",
+ "tanggal": "2026-11-25",
+ "slide": [
+  {
+   "jenis": "impor",
+   "pptx": "D:\\Project\\Work\\BNPB\\poskokarhutla\\data\\laporan-bnpb\\insidental\\gempa-puah-2026-11-25\\Laporan Khusus Gempa M5,5 Teluk Tomini 251126 (isi).pptx",
+   "halaman": 1,
+   "sumber": "BMKG 25 Nov 2026; BPBD lewat Pusdalops BNPB; MMI model; penduduk WorldPop 2026"
+  }
+ ],
+ "subjek_dokumen": "Laporan Khusus Gempa Bumi M5,5 Teluk Tomini",
+ "tanpa_alur": "laporan khusus satu halaman"
+}

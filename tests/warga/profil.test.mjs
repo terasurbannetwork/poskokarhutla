@@ -225,14 +225,19 @@ uji("setuju akun pemda ditolak 409 bila kurang dari 3 profil lengkap menunggu (p
   assert.equal((await DB.prepare("SELECT status FROM instansi_akun WHERE id = ?").bind(s.a.id).first()).status, "menunggu");
 });
 
-uji("UP-6, UP-3 PIN benar menerbitkan sesi profil (3 kuki berjalur); rute kerja butuh sesi profil; rute akun tetap terbuka", async () => {
+uji("UP-6, UP-3 PIN benar menerbitkan sesi profil (kuki berjalur /, penghapus tiga Path lama); rute kerja butuh sesi profil; rute akun tetap terbuka", async () => {
   const s = await aktifSiap(), {a, m, ps} = s;
   const ip = ipBaru(), salah = await masukPin(m, ps[0].id, "000111", ip); assert.equal(salah.s, 401); assert.ok(!/000111/.test(salah.t));
   const ok = await masukPin(m, ps[0].id, ps[0].pin, ipBaru()); assert.equal(ok.s, 200, ok.t);
   assert.ok(!/pin_sha|pin_garam|482915/.test(ok.t));
-  const garis = ok.sc.filter(c => c.startsWith("sesi_profil="));
-  assert.deepEqual(garis.map(c => c.match(/Path=([^;]+)/)[1]).sort(), ["/api/instansi", "/api/lapor", "/instansi"]);
-  for (const c of garis) for (const f of ["HttpOnly", "Secure", "SameSite=Lax", "Max-Age=43200"]) assert.ok(c.includes(f), f);
+  /* KEPUTUSAN-CAKUPAN K7, D1 (26 Nov 2026, keputusan pemilik): satu kuki berjalur "/" menggantikan tiga Path /instansi, /api/instansi, /api/lapor;
+     tiga Path lama ikut dihapus (Max-Age=0) supaya kuki lama yang tertinggal tidak terbaca lebih dulu. Ini perubahan rancangan, bukan pelonggaran. */
+  const garis = ok.sc.filter(c => c.startsWith("sesi_profil=")), terbit = garis.filter(c => !c.includes("Max-Age=0")), lama = garis.filter(c => c.includes("Max-Age=0"));
+  assert.deepEqual(terbit.map(c => c.match(/Path=([^;]+)/)[1]), ["/"]);
+  assert.deepEqual(lama.map(c => c.match(/Path=([^;]+)/)[1]).sort(), ["/api/instansi", "/api/lapor", "/instansi"]);
+  assert.ok(lama.every(c => c.startsWith("sesi_profil=;")), "penghapus tanpa token");
+  for (const c of garis) for (const f of ["HttpOnly", "Secure", "SameSite=Lax"]) assert.ok(c.includes(f), f);
+  assert.ok(terbit[0].includes("Max-Age=43200"));
   const profil = {cookie: `${m.cookie}; sesi_profil=${kukiDari(ok).sesi_profil}`};
   for (const [met, j] of [["GET", "/api/instansi/tugas"], ["GET", "/api/instansi/kontak"], ["POST", "/api/instansi/kontak"], ["POST", "/api/instansi/media"], ["POST", "/api/instansi/konfirmasi/" + "c".repeat(16)], ["GET", "/api/instansi/media/" + "c".repeat(16)]]) {
     const tanpa = await api(met, j, met === "POST" ? {} : undefined, m); assert.equal(tanpa.s, 401, `${met} ${j} tanpa profil: ${tanpa.t}`); assert.equal(tanpa.j?.profil_perlu, true);
@@ -390,15 +395,17 @@ uji("UP-24 gantisandi, reset, dan cabut akun menghapus semua sesi profil akun it
   }
 });
 
-uji("UP-25 keluar profil menghapus sesi profil dan kuki di tiga Path; sesi akun tetap; keluar penuh mencabut keduanya", async () => {
+uji("UP-25 keluar profil menghapus sesi profil dan kuki di Path / dan tiga Path lama; sesi akun tetap; keluar penuh mencabut keduanya", async () => {
   const {a, m, ps} = await aktifSiap(), ok = await masukPin(m, ps[0].id, ps[0].pin, ipBaru()), kuki = {cookie: `${m.cookie}; sesi_profil=${kukiDari(ok).sesi_profil}`};
   const k = await api("POST", "/api/instansi/profil/keluar", {}, kuki); assert.equal(k.s, 200);
-  const hapus = k.sc.filter(c => c.startsWith("sesi_profil=;")); assert.deepEqual(hapus.map(c => c.match(/Path=([^;]+)/)[1]).sort(), ["/api/instansi", "/api/lapor", "/instansi"]); assert.ok(hapus.every(c => c.includes("Max-Age=0")));
+  /* KEPUTUSAN-CAKUPAN K7, D1: hapus di Path "/" dan di tiga Path lama */
+  const hapus = k.sc.filter(c => c.startsWith("sesi_profil=;")); assert.deepEqual(hapus.map(c => c.match(/Path=([^;]+)/)[1]).sort(), ["/", "/api/instansi", "/api/lapor", "/instansi"]); assert.ok(hapus.every(c => c.includes("Max-Age=0")));
+  assert.equal(k.sc.filter(c => c.startsWith("sesi_profil=") && !c.startsWith("sesi_profil=;")).length, 0, "tidak ada token terbit saat keluar");
   assert.equal(await n("instansi_sesi_profil", `akun_id = '${a.id}'`), 0);
   assert.equal((await api("GET", "/api/instansi/saya", undefined, m)).s, 200, "sesi akun tetap");
   assert.equal((await masukPin(m, ps[0].id, "999999", ipBaru())).s, 401, "pilih profil lagi wajib PIN");
   const ok2 = await masukPin(m, ps[0].id, ps[0].pin, ipBaru()), kuki2 = {cookie: `${m.cookie}; sesi_profil=${kukiDari(ok2).sesi_profil}`};
-  const penuh = await api("POST", "/api/instansi/keluar", {}, kuki2); assert.equal(penuh.s, 200); assert.ok(penuh.sc.filter(c => c.startsWith("sesi_profil=;")).length === 3);
+  const penuh = await api("POST", "/api/instansi/keluar", {}, kuki2); assert.equal(penuh.s, 200); assert.ok(penuh.sc.filter(c => c.startsWith("sesi_profil=;")).length === 4, "Path / dan tiga Path lama (KEPUTUSAN-CAKUPAN K7)");
   assert.equal(await n("instansi_sesi_profil", `akun_id = '${a.id}'`), 0); assert.equal(await n("instansi_sesi", `akun_id = '${a.id}'`), 0);
   assert.equal((await DB.prepare("SELECT count(*) n FROM instansi_profil_log WHERE akun_id = ? AND jenis IN ('ganti_profil', 'keluar')").bind(a.id).first()).n, 2);
 });

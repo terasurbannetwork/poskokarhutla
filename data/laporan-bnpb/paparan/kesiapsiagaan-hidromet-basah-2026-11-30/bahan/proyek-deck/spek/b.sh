@@ -1,0 +1,2 @@
+cd ~/.claude/skills/ppt-konsultan/bnpb; export PYTHONUTF8=1; PY=.venv/Scripts/python.exe; P=assets/proyek-hidromet-basah-301126
+export PATH=".venv/Scripts:$PATH" SOFFICE="/c/Program Files/LibreOffice/program/soffice.exe"; $PY $P/spek/bangun_spek.py >/dev/null && $PY scripts/deck.py $P/spek/hidromet-301126.json "$P/keluaran/Paparan Kepala BNPB Kesiapsiagaan Hidromet Basah 301126.pptx" --pdf --akar $P 2>&1 | tail -${1:-25}

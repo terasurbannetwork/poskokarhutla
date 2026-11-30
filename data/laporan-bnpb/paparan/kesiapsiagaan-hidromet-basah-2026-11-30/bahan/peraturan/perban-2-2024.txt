@@ -1,0 +1,332 @@
+### perban-2-2024 :: ('Peraturan Badan Nasional Penanggulangan Bencana Nomor 2 Tahun 2024 tentang Sistem Peringatan Dini Bencana', 'BERLAKU')
+
+@@ [Judul] jenis=judul bab=None hal=1
+Peraturan Badan Nasional Penanggulangan Bencana Nomor 2 Tahun 2024 tentang Sistem Peringatan Dini Bencana
+
+@@ [Menimbang] jenis=menimbang bab=None hal=1
+a. bahwa untuk melindungi masyarakat dari dampak buruk yang diakibatkan oleh bencana, perlu penyelenggaraan layanan peringatan dini;
+b. bahwa layanan peringatan dini untuk berbagai ancaman bencana sebagai bagian dari penyelenggaraan penanggulangan bencana, perlu ditingkatkan dengan mengintegrasikan ke dalam suatu sistem nasional;
+c. bahwa untuk mewujudkan penyelenggaraan sistem peringatan dini bencana yang terintegrasi, diperlukan pengaturan mengenai sistem peringatan dini bencana;
+d. bahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a, huruf b, dan huruf c, perlu menetapkan Peraturan Badan Nasional Penanggulangan Bencana tentang Sistem Peringatan Dini Bencana;
+
+@@ [Mengingat] jenis=mengingat bab=None hal=1
+1. Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2007 Nomor 66, Tambahan Lembaran Negara Republik Indonesia Nomor 4723);
+2. Peraturan Pemerintah Nomor 21 Tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 42, Tambahan Lembaran Negara Republik Indonesia Nomor 4828);
+3. Peraturan Presiden Nomor 1 Tahun 2019 tentang Badan Nasional Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2019 Nomor 1) sebagaimana telah diubah dengan Peraturan Presiden Nomor 29 Tahun 2021 tentang Perubahan atas Peraturan Presiden Nomor 1 Tahun 2019 tentang Badan Nasional Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2021 Nomor 103);
+4. Peraturan Badan Nasional Penanggulangan Bencana Nomor 4 Tahun 2019 tentang Organisasi dan Tata Kerja Badan Nasional Penanggulangan Bencana (Berita Negara Republik Indonesia Tahun 2019 Nomor 1156) sebagaimana telah diubah dengan Peraturan Badan Nasional Penanggulangan Bencana Nomor 8 Tahun 2020 tentang Perubahan atas Peraturan Badan Nasional Penanggulangan Bencana Nomor 4 Tahun 2019 tentang Organisasi dan Tata Kerja Badan Nasional Penanggulangan Bencana (Berita Negara Republik Indonesia Tahun 2020 Nomor 1461);
+5. Peraturan Badan Nasional Penanggulangan Bencana Nomor 4 Tahun 2022 tentang Pelaksanaan Peringatan Dini Bencana pada Badan Nasional Penanggulangan Bencana dan Badan Penanggulangan Bencana Daerah (Berita Negara Republik Indonesia Tahun 2022 Nomor 282);
+
+@@ [Menetapkan] jenis=menetapkan bab=None hal=2
+Menetapkan : PERATURAN BADAN NASIONAL PENANGGULANGAN BENCANA TENTANG SISTEM PERINGATAN DINI BENCANA.
+
+@@ [Pasal 1] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kesatu Komponen Utama Sistem Peringatan Dini Bencana hal=2
+Dalam Peraturan Badan ini yang dimaksud dengan:
+1. Bencana adalah peristiwa atau rangkaian peristiwa yang mengancam dan mengganggu kehidupan dan penghidupan masyarakat yang disebabkan, baik oleh faktor alam dan/atau faktor nonalam maupun faktor manusia sehingga mengakibatkan timbulnya korban jiwa manusia, kerusakan lingkungan, kerugian harta benda, dan dampak psikologis.
+2. Bahaya adalah suatu situasi, kondisi, atau karakteristik biologis, geografis, sosial, ekonomi, politik, budaya dan teknologi suatu masyarakat di suatu wilayah untuk jangka waktu tertentu yang berpotensi menimbulkan korban dan kerusakan.
+3. Peringatan Dini Bencana adalah serangkaian kegiatan pemberian peringatan sesegera mungkin kepada masyarakat tentang kemungkinan terjadinya Bencana pada suatu tempat oleh Badan Nasional Penanggulangan Bencana dan Badan Penanggulangan Bencana Daerah.
+4. Sistem Peringatan Dini Bencana adalah sebuah sistem terintegrasi yang mencakup pemantauan ancaman, peramalan dan prediksi, pengkajian risiko Bencana, aktivitas komunikasi dan Kesiapsiagaan, yang memungkinkan individu, komunitas, pemerintah, lembaga usaha, dan pihak-pihak lain mengambil tindakan tepat waktu untuk mengurangi risiko Bencana.
+5. Platform Sistem Peringatan Dini Bencana yang selanjutnya disebut Platform adalah sistem yang terdiri dari kombinasi perangkat keras dan perangkat lunak yang menjalankan Program peringatan dini multi ancaman Bahaya yang dikelola oleh BNPB.
+6. Aksi Merespon Peringatan Dini adalah serangkaian tindakan yang dilaksanakan oleh Pemerintah dan/atau masyarakat untuk mengantisipasi dampak, menyelamatkan nyawa, dan mengurangi kerugian serta kerusakan yang ditimbulkan akibat Bencana dengan berbasis pada prakiraan dan deteksi dini potensi Bencana.
+7. Kesiapsiagaan adalah serangkaian kegiatan yang dilakukan untuk mengantisipasi Bencana melalui pengorganisasian serta melalui langkah yang tepat guna dan berdaya guna.
+8. Kerentanan adalah suatu kondisi dari suatu komunitas atau masyarakat yang mengarah atau menyebabkan ketidakmampuan dalam menghadapi ancaman Bencana.
+9. Kapasitas adalah kemampuan daerah dan masyarakat untuk melakukan tindakan pengurangan tingkat ancaman dan tingkat kerugian akibat Bencana.
+10. Risiko Bencana adalah potensi kerugian yang ditimbulkan akibat Bencana pada suatu wilayah dan kurun waktu tertentu yang dapat merupakan kematian, luka, sakit, jiwa terancam, hilangnya rasa aman, mengungsi, kerusakan atau kehilangan harta, dan gangguan kegiatan masyarakat.
+11. Interoperabilitas Data adalah kemampuan data untuk dibagipakaikan antar sistem elektronik yang saling berinteraksi.
+12. Interkoneksi Sistem adalah keterhubungan berbagai sistem dari penyelenggara sistem yang berbeda.
+13. Integrasi adalah kemampuan interkoneksi dan Interoperabilitas Data suatu sistem.
+14. Pengguna Data adalah Instansi Pusat dan Instansi Daerah, perseorangan, kelompok orang, atau badan hukum yang menggunakan Data.
+15. Pengelola Informasi adalah kelompok kerja yang melaksanakan tata kelola Sistem Peringatan Dini Bencana.
+16. Pemerintah Pusat yang selanjutnya disebut Pemerintah adalah Presiden Republik Indonesia yang memegang kekuasaan pemerintahan negara Republik Indonesia yang dibantu oleh Wakil Presiden dan menteri sebagaimana dimaksud dalam Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.
+17. Pemerintah Daerah adalah kepala daerah sebagai unsur penyelenggara Pemerintahan Daerah yang memimpin pelaksanaan urusan pemerintahan yang menjadi kewenangan daerah otonom.
+18. Badan Nasional Penanggulangan Bencana yang selanjutnya disingkat BNPB adalah lembaga pemerintah non-kementerian sesuai dengan ketentuan peraturan perundang-undangan.
+19. Badan Penanggulangan Bencana Daerah yang selanjutnya disingkat BPBD adalah badan pemerintah daerah yang melakukan penyelenggaraan penanggulangan bencana di daerah.
+
+@@ [Pasal 2] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kedua Platform hal=3
+(1) Penyelenggaraan Sistem Peringatan Dini Bencana dilaksanakan melalui pemenuhan terhadap komponen utama.
+(2) Komponen utama sebagaimana dimaksud pada ayat (1) merupakan unsur yang secara sistimatis yang digunakan dalam melaksanakan Sistem Peringatan Dini Bencana.
+(3) Komponen utama sebagaimana dimaksud pada ayat (1) antara lain:
+a. Platform;
+b. konektivitas data dan informasi;
+c. Interoperabilitas Data;
+d. rekomendasi aksi merespon peringatan dini;
+e. diseminasi Peringatan Dini Bencana;
+f. aksi merespon peringatan dini; dan
+g. pemanfaatan oleh pengguna.
+
+@@ [Pasal 3] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kedua Platform hal=4
+(1) BNPB membangun Platform sebagaimana dimaksud dalam Pasal 2 ayat (3) huruf a.
+(2) Platform sebagaimana dimaksud pada ayat (1) dikelola oleh Deputi Bidang Pencegahan.
+
+@@ [Pasal 4] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kedua Platform hal=4
+(1) Platform sebagaimana dimaksud dalam Pasal 3 harus memiliki Kapasitas untuk:
+a. mengintegrasikan hasil pengamatan gejala Bencana;
+b. melakukan analisis hasil pengamatan gejala Bencana;
+c. merekomendasikan pengambilan keputusan oleh pihak yang berwenang;
+d. melakukan penyebarluasan informasi mengenai Peringatan Dini Bencana; dan
+e. mendorong pengambilan tindakan oleh masyarakat.
+(2) Kapasitas Platform sebagaimana dimaksud pada ayat (1) harus memenuhi kriteria:
+a. memiliki Interkoneksi Sistem dan Interoperabilitas Sistem Peringatan Dini;
+b. mengintegrasikan hasil pengamatan gejala kejadian Bencana menurut kondisi terkini dan terbarukan;
+c. melakukan otomatisasi analisis sistemik dan simultan terhadap hasil pengamatan;
+d. melakukan estimasi potensi dampak yang ditimbulkan;
+e. melakukan diseminasi;
+f. memberikan rekomendasi aksi merespon informasi tentang peringatan Bencana; dan
+g. menerima laporan atas kejadian, dampak, dan aksi merespon informasi mengenai peringatan Bencana.
+
+@@ [Pasal 5] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Ketiga Konektivitas Data dan Informasi hal=4
+(1) Pengawasan dan kontrol terhadap teknologi berbasis Interkoneksi Sistem dan Interoperabilitas Data sebagaimana dimaksud dalam Pasal 4 ayat (2) huruf a dilakukan oleh Pusat Data, Informasi, dan Komunikasi Kebencanaan.
+(2) Pengawasan dan kontrol sebagaimana dimaksud pada ayat (1) dilaksanakan dengan prinsip satu data sesuai dengan ketentuan peraturan perundang-undangan.
+
+@@ [Pasal 6] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Ketiga Konektivitas Data dan Informasi hal=5
+Konektivitas data dan informasi sebagaimana dimaksud dalam Pasal 2 ayat (3) huruf b merupakan hasil dari Interkoneksi Sistem dan Interoperabilitas Data antara Platform yang dimiliki oleh kementerian/lembaga ke dalam Platform.
+
+@@ [Pasal 7] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Ketiga Konektivitas Data dan Informasi hal=5
+(1) Berdasarkan konektivitas data dan informasi sebagaimana dimaksud dalam Pasal 6, kementerian/lembaga menyampaikan data dan infomasi:
+a. peringatan dini Bahaya sesuai hasil pengamatan gejala yang dilakukan; dan
+b. keterpaparan, Kerentanan, dan Kapasitas.
+(2) Data dan informasi peringatan dini Bahaya sesuai hasil pengamatan gejala yang dilakukan sebagaimana dimaksud pada ayat (1) huruf a terdiri atas:
+a. tsunami;
+b. banjir;
+c. erupsi gunungapi;
+d. pergerakan tanah;
+e. kekeringan;
+f. cuaca ekstrim;
+g. kebakaran hutan dan lahan;
+h. gempa bumi;
+i. epidemik;
+j. kegagalan nuklir dan radiologi;
+k. teknologi industri; dan
+l. layanan informasi peringatan dini Bahaya lainnya sesuai dengan ketentuan peraturan perundang-undangan.
+(3) Kementerian/lembaga menyampaikan data dan informasi sebagaimana dimaksud pada ayat (1) sesuai dengan ketentuan peraturan perundang-undangan.
+
+@@ [Pasal 8] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Ketiga Konektivitas Data dan Informasi hal=5
+Dalam rangka memastikan konektivitas data dan informasi sebagaimana dimaksud dalam Pasal 7 BNPB bekerja sama dengan kementerian/lembaga penyedia layanan informasi Bahaya melalui:
+a. koordinasi data dan hasil pengamatan yang terintegrasi ke dalam Platform; dan
+b. pemberian pelayanan informasi Sistem Peringatan Dini Bencana kepada masyarakat selama 24 (dua puluh empat) jam.
+
+@@ [Pasal 9] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Ketiga Konektivitas Data dan Informasi hal=5
+(1) Koordinasi sebagaimana dimaksud dalam Pasal 8 huruf a meliputi perencanaan, pelaksanaan, dan evaluasi.
+(2) Pelaksanaan koordinasi sebagaimana dimaksud pada ayat
+(1) dilakukan oleh Deputi Bidang Pencegahan bersama dengan Pengelola Informasi.
+(3) Koordinasi sebagaimana dimaksud pada ayat (2) dapat dilaksanakan dalam bentuk:
+a. rapat koordinasi; dan/atau
+b. permintaan serta penyampaian data dan informasi.
+(4) Rapat koordinasi sebagaimana dimaksud pada ayat (3) huruf a diselenggarakan paling sedikit 1 (satu) kali dalam 1 (satu) tahun atau sesuai kebutuhan.
+(5) Rapat koordinasi sebagaimana dimaksud pada ayat (4) dapat melibatkan lembaga usaha, media, perguruan tinggi, dan/atau masyarakat.
+
+@@ [Pasal 10] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Keempat Interoperabilitas Data hal=6
+(1) Konektivitas data dan informasi sebagaimana dimaksud dalam Pasal 6 dilakukan oleh kelompok kerja bidang konektivitas data dan informasi.
+(2) Kelompok kerja bidang konektivitas data dan informasi sebagaimana dimaksud pada ayat (1) terdiri atas:
+a. Direktorat Peringatan Dini; dan
+b. Pusat Data, Informasi, dan Komunikasi Kebencanaan.
+(3) Direktorat Peringatan Dini sebagaimana dimaksud pada ayat (2) huruf a mempunyai tugas untuk melakukan:
+a. penyiapan koordinasi pengintegrasian layanan informasi peringatan dini dari kementerian/lembaga;
+b. pencatatan dan pelaporan konektivitas data dan informasi pengamatan gejala Bencana; dan
+c. penyiapan hasil pengolahan data dan informasi pengamatan gejala Bencana.
+(4) Pusat Data, Informasi, dan Komunikasi Kebencanaan sebagaimana dimaksud pada ayat (2) huruf b mempunyai tugas untuk melakukan:
+a. penyiapan penyusunan dan pelaksanaan teknis Integrasi dan interoperabilitas layanan peringatan dini, kerentanan, keterpaparan, dan Kapasitas kementerian/lembaga ke dalam Sistem Peringatan Dini Bencana;
+b. pengelolaan, pengembangan, keamanan sistem, infrastruktur, serta pengintegrasian teknologi dan jaringan Sistem Peringatan Dini Bencana; dan
+c. proses Integrasi data dan informasi sebagaimana dimaksud dalam Pasal 7 ayat (1) ke dalam Sistem Peringatan Dini Bencana.
+(5) Penyelenggaraan konektivitas data dan informasi sebagaimana dimaksud pada ayat (1) dikoordinasikan oleh Deputi Bidang Pencegahan.
+
+@@ [Pasal 11] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Keempat Interoperabilitas Data hal=6
+(1) Introperabilitas Data sebagaimana dimaksud dalam Pasal 2 ayat (3) huruf c digunakan sebagai bahan untuk melaksanakan analisis dan pembuatan simulasi dampak Bencana.
+(2) Pelaksanaan analisis dan pembuatan simulasi dampak Bencana sebagaimana dimaksud pada ayat (1) dilakukan dengan memperhatikan:
+a. pelaksanaan secara berkala dan terstruktur, dengan cara manual atau otomatis;
+b. kaji cepat situasi darurat dan pemberian informasi untuk mengurangi risiko;
+c. kemampuan transfer pengetahuan kepada pengguna; dan
+d. fleksibilitas penggunaan sesuai kebutuhan.
+(3) Pelaksanaan analisis dan pembuatan simulasi dampak Bencana sebagaimana dimaksud pada ayat (2) menghasilkan keluaran berupa:
+a. identifikasi jenis ancaman dan nilai risiko;
+b. intensitas atau besaran;
+c. luasan dampak;
+d. potensi jiwa dan aset terpapar;
+e. prakiraan waktu kejadian yang mencakup awal kejadian, durasi, dan pengakhiran; dan
+f. potensi Bahaya turunan.
+
+@@ [Pasal 12] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Keempat Interoperabilitas Data hal=7
+(1) Pelaksanaan analisis dan pembuatan simulasi dampak Bencana sebagaimana dimaksud dalam Pasal 11 dilakukan oleh kelompok kerja bidang Interoperabilitas Data.
+(2) Kelompok kerja bidang Interoperabilitas Data sebagaimana dimaksud pada ayat (1) terdiri atas:
+a. Direktorat Pemetaan dan Evaluasi Risiko Bencana;
+b. Direktorat Peringatan Dini;
+c. Direktorat Kesiapsiagaan; dan
+d. Pusat Pengendalian Operasi.
+(3) Direktorat Pemetaan dan Evaluasi Risiko Bencana sebagaimana dimaksud pada ayat (2) huruf a mempunyai tugas untuk mengoordinasikan penyediaan informasi untuk kebutuhan analisis dampak.
+(4) Informasi untuk kebutuhan analisis dampak sebagaimana dimaksud pada ayat (3) merupakan informasi berbasis Risiko Bencana yang meliputi:
+a. ancaman;
+b. Kerentanan;
+c. keterpaparan; dan
+d. Kapasitas.
+(5) Direktorat Peringatan Dini sebagaimana dimaksud pada ayat (2) huruf b mempunyai tugas untuk melakukan analisis pengamatan atau pengolahan hasil pengamatan gejala Bencana sebagai dasar pengambilan keputusan.
+(6) Direktorat Kesiapsiagaan sebagaimana dimaksud pada ayat (2) huruf c mempunyai tugas untuk menyediakan informasi penanggulangan kedaruratan dan rencana kontingensi di lingkungan berisiko terdampak Bencana.
+(7) Pusat Pengendalian Operasi sebagaimana dimaksud pada ayat (2) huruf d mempunyai tugas untuk melakukan:
+a. analisis hasil pengamatan gejala Bencana pada situasi kedaruratan;
+b. analisis kebutuhan rencana pengurangan dampak; dan
+c. koordinasi dengan Pusat Pengendalian Operasi di tingkat daerah untuk melakukan validasi dan verifikasi hasil analisis pengamatan gejala Bencana.
+(8) Validasi dan verifikasi sebagaimana dimaksud pada ayat
+(7) huruf c dilaksanakan sesuai kebutuhan.
+(9) Koordinasi analisis dan pembuatan simulasi dampak Bencana sebagaimana dimaksud pada ayat (1) dilakukan oleh Deputi Bidang Pencegahan.
+
+@@ [Pasal 13] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kelima Rekomendasi Aksi Merespon Peringatan Dini hal=8
+Keluaran pelaksanaan analisis dan pembuatan simulasi dampak Bencana sebagaimana dimaksud dalam Pasal 12 ayat
+(1) digunakan sebagai bahan penyusunan rekomendasi Aksi Merespon Peringatan Dini.
+
+@@ [Pasal 14] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kelima Rekomendasi Aksi Merespon Peringatan Dini hal=8
+(1) Rekomendasi Aksi Merespon Peringatan Dini sebagaimana dimaksud dalam Pasal 2 ayat (3) huruf d terdiri atas:
+a. rekomendasi yang bersifat strategis; dan
+b. rekomendasi yang bersifat teknis.
+(2) Rekomendasi yang bersifat strategis sebagaimana dimaksud pada ayat (1) huruf a merespon peringatan dini yang dilaksanakan oleh kelompok kerja rekomendasi Aksi Merespon Peringatan Dini.
+(3) Kelompok kerja rekomendasi Aksi Merespon Peringatan Dini sebagaimana dimaksud pada ayat (2) terdiri atas:
+a. Direktorat Kesiapsiagaan;
+b. Pusat Pengendalian Operasi; dan
+c. Direktorat Fasilitasi Penanganan Korban dan Pengungsi.
+(4) Direktorat Kesiapsiagaan sebagaimana dimaksud pada ayat (3) huruf a mempunyai tugas untuk melakukan penyediaan informasi mengenai:
+a. sumber daya dan penguatan ketahanan masyarakat; dan
+b. perencanaan penyelamatan dan evakuasi.
+(5) Pusat Pengendalian Operasi sebagaimana dimaksud pada ayat (3) huruf b mempunyai tugas untuk menyelenggarakan pendampingan penyusunan rencana operasi penanganan darurat.
+(6) Direktorat Fasilitasi Penanganan Korban dan Pengungsi sebagaimana dimaksud pada ayat (3) huruf c mempunyai tugas untuk menyelenggarakan fungsi pendampingan koordinasi fasilitasi penyelamatan dan evakuasi.
+(7) Koordinasi penyusunan rekomendasi Aksi Merespon Peringatan Dini sebagaimana dimaksud pada ayat (1) dilaksanakan oleh Deputi Bidang Pencegahan.
+
+@@ [Pasal 15] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kelima Rekomendasi Aksi Merespon Peringatan Dini hal=8
+Penyusunan rekomendasi aksi yang bersifat teknis sebagaimana dimaksud dalam Pasal 14 ayat (1) huruf b dilakukan oleh BPBD.
+
+@@ [Pasal 16] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kelima Rekomendasi Aksi Merespon Peringatan Dini hal=9
+(1) Rekomendasi Aksi Merespon Peringatan Dini sebagaimana dimaksud dalam Pasal 14 ayat (1) berfungsi untuk menunjang pengambilan keputusan oleh pihak yang berwenang dan pengambilan tindakan oleh masyarakat.
+(2) Rekomendasi Aksi Merespon Peringatan Dini sebagaimana dimaksud pada ayat (1) dilakukan dengan memperhatikan:
+a. prinsip penyelamatan jiwa serta perlindungan sarana dan prasarana vital;
+b. penyebarluasan informasi; dan
+c. potensi dampak multi ancaman Bahaya.
+
+@@ [Pasal 17] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kelima Rekomendasi Aksi Merespon Peringatan Dini hal=9
+(1) Pengambilan keputusan oleh pihak yang berwenang sebagaimana dimaksud dalam Pasal 16 ayat (1) dilakukan oleh:
+a. Kepala BNPB; dan
+b. Kepala Daerah.
+(2) Keputusan sebagaimana dimaksud pada ayat (1) berupa:
+a. penyebarluasan informasi mengenai peringatan Bencana; dan
+b. arahan pengambilan tindakan oleh masyarakat.
+
+@@ [Pasal 18] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Keenam Diseminasi Peringatan Dini Bencana hal=9
+(1) Arahan pengambilan tindakan oleh masyarakat sebagaimana dimaksud dalam Pasal 17 ayat (2) huruf b dikoordinasikan oleh BNPB dan/atau BPBD.
+(2) Pengambilan tindakan sebagaimana dimaksud pada ayat
+(1) dilakukan dengan cara:
+a. koordinasi antar pihak terkait pelaksanaan respon aksi peringatan dini Bencana;
+b. penyusunan langkah Aksi Merespon Peringatan Dini; dan
+c. memperkuat Kapasitas dan kearifan lokal terkait respon Peringatan Dini Bencana dalam membangun Kesiapsiagaan masyarakat.
+(3) Dalam hal pengambilan tindakan oleh masyarakat dilakukan secara mandiri tanpa dikoordinasikan oleh BNPB dan/atau BPBD, dapat dilakukan dengan tetap memperhatikan prinsip sebagaimana dimaksud dalam Pasal 16 ayat (2) huruf a.
+
+@@ [Pasal 19] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Keenam Diseminasi Peringatan Dini Bencana hal=10
+(1) Penyelenggaraan diseminasi Peringatan Dini Bencana sebagaimana dimaksud dalam Pasal 2 ayat (3) huruf e merupakan proses penyampaian informasi mengenai Peringatan Dini Bencana kepada masyarakat.
+(2) Penyelenggaraan diseminasi Peringatan Dini Bencana sebagaimana dimaksud pada ayat (1) dilakukan oleh kelompok kerja diseminasi peringatan dini Bencana.
+(3) Kelompok kerja diseminasi Peringatan Dini Bencana sebagaimana dimaksud pada ayat (2) terdiri atas:
+a. Direktorat Peringatan Dini;
+b. Pusat Data, Informasi, dan Komunikasi Kebencanaan; dan
+c. Pusat Pengendalian Operasi.
+(4) Direktorat Peringatan Dini sebagaimana dimaksud pada ayat (3) huruf a mempunyai tugas untuk melakukan:
+a. penyusunan informasi Peringatan Dini Bencana sesuai dengan kebutuhan penerima informasi; dan
+b. fasilitasi koordinasi diseminasi informasi peringatan dini kepada Pengguna Data.
+(5) Pusat Data, Informasi, dan Komunikasi Kebencanaan sebagaimana dimaksud pada ayat (3) huruf b mempunyai tugas untuk melakukan fasilitasi komunikasi melalui media, pemberitaan, dan publikasi.
+(6) Pusat Pengendalian Operasi sebagaimana dimaksud pada ayat (3) huruf c mempunyai tugas untuk melakukan fasilitasi penyusunan rekomendasi operasi penanganan darurat Bencana untuk menunjang Aksi Merespon Peringatan Dini.
+(7) Koordinasi penyelenggaraan diseminasi Peringatan Dini Bencana sebagaimana dimaksud pada ayat (1) dilakukan oleh Deputi Bidang Pencegahan.
+
+@@ [Pasal 20] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Keenam Diseminasi Peringatan Dini Bencana hal=10
+(1) Penyelenggaraan diseminasi Peringatan Dini Bencana sebagaimana dimaksud dalam Pasal 19 ayat (1) dilakukan oleh:
+a. Pemerintah;
+b. Pemerintah Daerah;
+c. lembaga penyiaran swasta; dan
+d. media massa.
+(2) Peringatan Dini Bencana yang disebarluaskan sebagaimana dimaksud pada ayat (1) memuat informasi:
+a. jenis potensi Bencana termasuk turunannya;
+b. tingkatan Peringatan Dini Bencana;
+c. daya rusak;
+d. potensi jiwa terpapar;
+e. prakiraan waktu kejadian; dan
+f. sumber daya.
+(3) Informasi sebagaimana dimaksud pada ayat (2) dapat disajikan dalam bentuk:
+a. peta; dan
+b. data statistik atau infografis;
+(4) Tingkatan Peringatan Dini Bencana sebagaimana dimaksud pada ayat (2) huruf b disebarluaskan dengan standar berupa:
+a. normal, dengan simbol warna hijau, yang diartikan sebagai keadaan tidak terjadi tanda Bahaya atau tidak memicu peningkatan Bahaya;
+b. waspada, dengan simbol warna kuning, yang diartikan sebagai keadaan terjadi peningkatan ancaman dan risiko;
+c. siaga, dengan simbol warna oranye, yang diartikan sebagai keadaan terjadi peningkatan ancaman dan risiko yang signifikan tetapi masih dapat dikendalikan; dan
+d. awas, dengan simbol warna merah, yang diartikan sebagai keadaan dengan tingkat ancaman dan risiko semakin tinggi sehingga membahayakan masyarakat.
+
+@@ [Pasal 21] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Keenam Diseminasi Peringatan Dini Bencana hal=11
+Informasi mengenai Peringatan Dini Bencana dapat dimanfaatkan oleh Pemerintah dan Pemerintah Daerah untuk:
+a. penentuan keputusan dalam perencanaan penanganan darurat;
+b. mobilisasi sumber daya;
+c. meningkatkan Kesiapsiagaan dan melakukan Aksi Merespon Peringatan Dini; dan
+d. penyebarluasan data dan informasi kepada masyarakat dengan memperhatikan kelompok rentan.
+
+@@ [Pasal 22] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Ketujuh Mekanisme Umpan Balik Peringatan Dini hal=11
+Media, perguruan tinggi, lembaga usaha, dan masyarakat dapat mendukung peran Pemerintah dan Pemerintah Daerah.
+
+@@ [Pasal 23] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kedelapan Pemanfaatan Platform hal=11
+(1) BPBD memberikan umpan balik terhadap informasi Peringatan Dini Bencana yang dihasilkan oleh Platform.
+(2) Mekanisme umpan balik sebagaimana dimaksud pada ayat (1) disampaikan dalam bentuk laporan kepada BNPB melalui Platform, berupa:
+a. gejala Bencana teramati untuk validasi dan verifikasi Peringatan Dini Bencana; dan/atau
+b. persiapan, Aksi Merespon Peringatan Dini, dan mobilisasi sumberdaya yang dilakukan.
+
+@@ [Pasal 24] jenis=pasal bab=BAB II KARAKTERISTIK SISTEM PERINGATAN DINI BENCANA; Bagian Kedelapan Pemanfaatan Platform hal=11
+(1) Sistem Peringatan Dini Bencana dapat dimanfaatkan oleh pengguna Platform.
+(2) Pengguna Platform sebagaimana dimaksud pada ayat (1) terdiri atas:
+a. Pemerintah;
+b. Pemerintah Daerah;
+c. lembaga usaha;
+d. masyarakat; dan/atau
+e. pihak lainnya.
+(3) Pihak lainnya sebagaimana dimaksud pada ayat (2) huruf e terdiri atas:
+a. lembaga pendukung pusat;
+b. pengelola kawasan hunian domestik;
+c. pengelola kawasan bisnis dan kawasan industri;
+d. pengelola kawasan pariwisata;
+e. pengelola fasilitas umum dan/atau fasilitas sosial; dan
+f. pengelola fasilitas vital dan fasilitas krisis.
+
+@@ [Pasal 25] jenis=pasal bab=BAB III OPERASIONALISASI SISTEM PERINGATAN DINI BENCANA; Bagian Kesatu Komponen Pendukung hal=12
+Penyelenggaraan Sistem Peringatan Dini Bencana di daerah dilakukan oleh BPBD melalui pemanfaatan Platform sebagaimana dimaksud dalam Pasal 2 ayat (3) huruf a.
+
+@@ [Pasal 26] jenis=pasal bab=BAB III OPERASIONALISASI SISTEM PERINGATAN DINI BENCANA; Bagian Kedua Sarana dan Prasarana Pengelola Informasi hal=12
+(1) Komponen pendukung merupakan unsur yang secara sistematis digunak7an untuk memastikan keberlanjutan komponen utama.
+(2) Komponen pendukung sebagaimana yang dimaksud pada ayat (1) antara lain:
+a. rencana strategis;
+b. organisasi;
+c. proses bisnis;
+d. indikator kinerja utama;
+e. regulasi;
+f. data; dan
+g. teknologi, informasi, dan komunikasi.
+
+@@ [Pasal 27] jenis=pasal bab=BAB III OPERASIONALISASI SISTEM PERINGATAN DINI BENCANA; Bagian Ketiga Pemantauan dan Evaluasi hal=12
+Dalam melaksanakan tugasnya, Pengelola Informasi didukung dengan sarana dan prasarana:
+a. komputasi;
+b. teknologi jaringan dan koneksi;
+c. sistem keamanan dan kontrol akses;
+d. presentasi dan visualisasi; dan
+e. telekomunikasi.
+
+@@ [Pasal 28] jenis=pasal bab=BAB III OPERASIONALISASI SISTEM PERINGATAN DINI BENCANA; Bagian Ketiga Pemantauan dan Evaluasi hal=12
+(1) Pemantauan penyelenggaraan Sistem Peringatan Dini Bencana dilakukan secara berkala oleh Deputi Bidang Pencegahan.
+(2) Pemantauan sebagaimana dimaksud pada ayat (1) dilakukan terhadap komponen utama dan komponen pendukung Sistem Peringatan Dini Bencana.
+(3) Hasil pemantauan sebagaimana dimaksud pada ayat (2) digunakan sebagai bahan untuk melaksanakan evaluasi Sistem Peringatan Dini Bencana.
+(4) Pemantauan dapat dilakukan melalui kunjungan secara berkala atau sewaktu-waktu, atau melalui rapat kinerja operasionalisasi Sistem Peringatan Dini Bencana yang dilakukan setiap bulan.
+
+@@ [Pasal 29] jenis=pasal bab=BAB III OPERASIONALISASI SISTEM PERINGATAN DINI BENCANA; Bagian Keempat Pendanaan hal=13
+(1) Evaluasi penyelenggaraan Sistem Peringatan Dini Bencana dilakukan minimal 1 (satu) kali dalam kurun waktu 4 (empat) bulan atau sewaktu-waktu oleh Deputi Bidang Pencegahan.
+(2) Evaluasi sebagaimana dimaksud pada ayat (1) dilakukan terhadap operasionalisasi Sistem Peringatan Dini Bencana.
+(3) Hasil evaluasi sebagaimana dimaksud pada ayat (2) disampaikan dalam laporan penyelenggaran Sistem Peringatan Dini Bencana oleh Deputi Bidang Pencegahan kepada Kepala BNPB.
+
+@@ [Pasal 30] jenis=pasal bab=BAB IV KETENTUAN PERALIHAN hal=13
+Pendanaan operasionalisasi Sistem Peringatan Dini Bencana bersumber dari:
+a. Anggaran Pendapatan dan Belanja Negara;
+b. Anggaran Pendapatan dan Belanja Daerah; dan
+c. sumber lain yang sah dan tidak mengikat sesuai dengan ketentuan peraturan perundang-undangan.
+
+@@ [Pasal 31] jenis=pasal bab=BAB V KETENTUAN PENUTUP hal=13
+Pada saat Peraturan Badan ini mulai berlaku, penatalaksanaan sistem peringatan dini pada penyedia layanan informasi peringatan dini yang diatur sebelum Peraturan Badan ini tetap berlaku sepanjang tidak bertentangan dengan Integrasi data dan informasi serta penyebarluasan kepada masyarakat sebagaimana diatur dalam Peraturan Badan ini.
+
+@@ [Pasal 32] jenis=pasal bab=BAB V KETENTUAN PENUTUP hal=13
+Peraturan Badan ini mulai berlaku pada tanggal diundangkan.
+Agar setiap orang mengetahuinya, memerintahkan pengundangan Peraturan Badan ini dengan penempatannya dalam Berita Negara Republik Indonesia.
+
+@@ [Penutup] jenis=lain bab=None hal=14
+Ditetapkan di Jakarta pada tanggal 25 Maret 2024 KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA, Œ SUHARYANTO Diundangkan di Jakarta pada tanggal Д DIREKTUR JENDERAL PERATURAN PERUNDANG-UNDANGAN KEMENTERIAN HUKUM DAN HAK ASASI MANUSIA REPUBLIK INDONESIA, Ѽ ASEP N. MULYANA BERITA NEGARA REPUBLIK INDONESIA TAHUN 2024 NOMOR Ж

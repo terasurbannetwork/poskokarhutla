@@ -28,6 +28,12 @@
   let dimuat = false, judulApi = "Deteksi api terbaru", judulBj = "Status banjir";
   let dets = [], pihak = "", hal = 0, tampil = [], terbuka = new Set(), baru = [], wa = null;
   const TG = {karhutla: null, banjir: null}, kejBaru = {karhutla: [], banjir: []}, BENCANA = ["karhutla", "banjir"];
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-07, D16): CW = {w, m} sesudah /inti/wilayah_bpbd.js termuat, null untuk pengunjung lain.
+     Tugas (/api/monitor) sudah disaring server (src/monitor.js lingkupSql); deteksi satelit (/api/titik), status banjir, dan status darurat adalah berkas
+     nasional publik, jadi disaring di sini ke daerah akun (kode provinsi + nama kab baku). Ringkasan nasional (/api/pantau/ringkas) tidak ditampilkan. */
+  let CW = null;
+  const cwCocok = (pk, kab) => CW.m.cocok(CW.w, pk, kab);
+  const cwKosong = benda => esc(CW.m.kosong(CW.w, benda));
   let sel = new URLSearchParams(location.search).get("bencana") || bacaL("mn_bencana", "karhutla"); if (!BENCANA.includes(sel) && sel !== "status") sel = "karhutla";   // ?bencana=banjir dari pengalihan pemirsa
 
   /* ---------- deteksi ---------- */
@@ -174,8 +180,8 @@
     $("mnDet").innerHTML = n ? tampil.slice(hal * HAL, hal * HAL + HAL).map(d =>
       `<tr data-i="${i0++}"><td>${tglJam(d.ms)}</td><td>${esc(namaProv(d.pk))}</td><td>${esc(d.kab)}</td><td>${esc(d.kec)}</td><td>${esc(SAT[d.sensor] || d.sensor)}</td><td class="k">${d.frp == null ? "" : (+d.frp).toFixed(1)}</td><td><span class="mn-p ${KEL[d.key]}" title="tertinggi dalam sel 375 m">${KEY[d.key] || ""}</span></td><td class="mn-koord">${koord(d.lat, d.lon)}</td><td class="mn-aksi"><span class="mn-aks">${aksiDet(d)}</span></td></tr>`).join("")
       : !dimuat ? kosong(9, '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/>', "Data satelit belum masuk", "Halaman mencoba lagi tiap 5 menit.")
-      : dets.length ? kosong(9, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', "Tidak ada deteksi pada saringan ini", "Coba provinsi atau keyakinan lain.")
-      : kosong(9, '<path d="M20 6 9 17l-5-5"/>', "Tidak ada deteksi api dalam 24 jam terakhir", "");
+      : dets.length ? kosong(9, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', "Tidak ada deteksi pada saringan ini", CW ? "Coba keyakinan lain." : "Coba provinsi atau keyakinan lain.")
+      : kosong(9, '<path d="M20 6 9 17l-5-5"/>', CW ? cwKosong("deteksi api dalam 24 jam terakhir") : "Tidak ada deteksi api dalam 24 jam terakhir", "");
     judulApi = dimuat ? `<b>${n.toLocaleString("id-ID")}</b> deteksi api dalam 24 jam terakhir` : "Deteksi api terbaru"; atas();
     $("mnHal").textContent = n ? `Menampilkan ${(hal * HAL + 1).toLocaleString("id-ID")}–${Math.min(n, hal * HAL + HAL).toLocaleString("id-ID")} dari ${n.toLocaleString("id-ID")} deteksi` : "";
     $("mnHal").parentElement.hidden = tot <= 1;
@@ -258,6 +264,7 @@
       return `<tr><td>${esc(namaProv(x.pk))}</td><td>${esc(x.kab)}</td><td><b>${esc(x.kec)}</b></td><td>${pil(x.b[h])}</td><td>${pil(pk)} <span class="mn-kecil">${tglPdk(BJ.hari[hk])}</span></td>
         <td class="k">${x.h3 == null ? "" : (+x.h3).toLocaleString("id-ID", {maximumFractionDigits: 0}) + " mm"}</td>
         <td>${!ada ? `<span class="mn-kecil">Masuk dulu</span>` : lap.has(kunciKec(x.pk, x.kab, x.kec)) ? `<span class="mn-p h">Sudah</span>` : `<span class="mn-p t">Belum</span>`}</td></tr>`; }).join("")
+      : CW && !BJ.kec.length ? kosong(7, '<path d="M20 6 9 17l-5-5"/>', cwKosong("status banjir kecamatan"), "")
       : kosong(7, '<path d="M20 6 9 17l-5-5"/>', "Tidak ada kecamatan pada tingkat ini", "Coba tingkat atau hari lain.");
     $("mnBHal").textContent = L.length > MAKS ? `Menampilkan ${MAKS} dari ${L.length.toLocaleString("id-ID")} kecamatan, urut tingkat lalu hujan` : "";
     const s2 = BJ.kec.filter(x => x.b[0] >= 2).length;
@@ -288,6 +295,7 @@
       const r = await fetch("/banjir/data/status.json", {cache: "no-cache"}); if (!r.ok) throw 0;
       const j = await r.json();
       BJ = {hari: j.hari || [], kec: Object.entries(j.kec || {}).map(([k, v]) => { const [pk, kab, kec] = k.split("|"); return {pk, kab, kec, b: v.b || [0], h3: v.h3}; })};
+      if (CW) BJ.kec = BJ.kec.filter(x => cwCocok(x.pk, x.kab));
       const e = $("mnSatB"); e.className = "mn-status ok"; e.innerHTML = `<i></i>Status banjir ${esc(tglPdk(BJ.hari[0]))} sampai ${esc(tglPdk(BJ.hari.at(-1)))}, diperbarui harian`;
       isiBj(); gambarBj(); cekBj();
     } catch (x) { const e = $("mnSatB"); e.className = "mn-status gagal"; e.innerHTML = "<i></i>Status banjir gagal dimuat, mencoba lagi"; }
@@ -350,6 +358,7 @@
         .map(([x, k]) => `<tr class="mn-anak" data-ag="${esc(kd)}"${o ? "" : " hidden"}><td></td>${isi(x, k)}</tr>`).join("");
       return atasB + anak;
     }).join("")
+      : CW && !SD.length ? kosong(9, '<path d="M20 6 9 17l-5-5"/>', cwKosong("status keadaan darurat"), "")
       : kosong(9, '<path d="M20 6 9 17l-5-5"/>', "Tidak ada status pada saringan ini", "Coba saringan atau periode lain.");
     $("mnSHal").innerHTML = `<span>${L.length.toLocaleString("id-ID")} SK di ${G.size} provinsi</span><span class="mn-leg">${Object.keys(IK_ST).map(s => `<span><span class="mn-sti mn-kcl ${KLS[s]}">${IK_ST[s]}</span>${esc(s)}</span>`).join("")}</span>`;
   }
@@ -395,6 +404,7 @@
     try {
       const r = await fetch("/data/status_darurat.json", {cache: "no-cache"}); if (!r.ok) throw 0;
       await muatBpbd(); const j = await r.json(); SD = (j.sk || []).slice().sort((a, b) => (b.mulai || "").localeCompare(a.mulai || ""));
+      if (CW) SD = SD.filter(x => x.skala === "provinsi" ? CW.m.cocokProv(CW.w, x.prov_kode) : cwCocok(x.prov_kode, x.kab));   // SK provinsi berlaku juga untuk kab/kota di dalamnya
       const s = $("mnSProv"), ada = [...new Map(SD.map(x => [x.prov_kode, x.prov])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
       s.innerHTML = `<option value="">Semua provinsi</option>` + ada.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join("");
       const hit = f => [...SD.flatMap(f).reduce((m, t) => m.set(t, (m.get(t) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]).map(([t]) => `<option>${esc(t)}</option>`).join("");
@@ -419,7 +429,7 @@
   async function muatTitik() {
     try {
       const r = await fetch("/api/titik", {cache: "no-cache"}); if (!r.ok) { sat("gagal", "Data satelit belum tersedia, mencoba lagi tiap 5 menit"); gambarDet(); return; }
-      const j = await r.json(); dets = urai(j); dimuat = true;
+      const j = await r.json(); dets = urai(j); if (CW) dets = dets.filter(d => cwCocok(d.pk, d.kab)); dimuat = true;
       sat("ok", `Data satelit diperbarui ${jam(Date.parse(j.dibuat || j.acuan))} WIB`);
       const b = cekBaru(dets); isiProv(); saring(); gambarDet();
       if (b.length) alarm(b);
@@ -456,7 +466,7 @@
       const j = await r.json(); if (b !== sel) return;
       const t = j.total || {}, n = v => (+v || 0).toLocaleString("id-ID"), pl = (v, l) => `<span class="mn-p"><b>${n(v)}</b>&nbsp;${l}</span>`;
       e.innerHTML = `<span class="mn-ang"><b>${n(t.kejadian)}</b> kejadian</span>${pl(t.dimonitor, "dimonitor Dalops")}${pl(t.diinfokan, "diinfokan ke BPBD")}${pl(t.groundcheck, "groundcheck")}${pl(t.tindak, "tindak lanjut")}${pl(t.selesai, "selesai")}`;
-      e.hidden = false; wa = j.wa || null; kontak();
+      e.hidden = !!CW; wa = j.wa || null; kontak();   // ringkasan nasional: tidak tampil untuk akun BPBD (D16)
     } catch (x) { if (b === sel) e.hidden = true; }
   }
   function kontak() { for (const a of document.querySelectorAll(".mn-wa")) { a.hidden = !wa; if (wa) a.href = "https://wa.me/" + encodeURIComponent(wa); } }
@@ -482,7 +492,20 @@
   $("mnTugas").addEventListener("click", togol); $("mnTugas").addEventListener("keydown", togol);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("mnModal").hidden) tutup(); });
   tombolSuara(); if (typeof PilihCantik !== "undefined") PilihCantik.pasang();
+  const mulaiData = () => {
   aturSeg(); atas(); muatRingkas(); muatBj(); if (sel === "status") muatSt();
   muatSemua().then(muatTitik);   // tugas dulu supaya popup pertama sudah tahu tugas terdekat
   setInterval(() => { if (!document.hidden) muatTitik(); }, 5 * 6e4); setInterval(() => { if (!document.hidden) muatSemua(); }, 2 * 6e4); setInterval(() => { if (!document.hidden) muatRingkas(); }, 5 * 6e4); setInterval(() => { if (!document.hidden) muatBj(); }, 30 * 6e4);
+  };
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-07; D9, D16): modul wilayah dimuat SEBELUM data supaya alarm dan tabel pertama sudah tersaring.
+     Pil "BPBD <nama>" di bawah judul TANPA tombol "Seluruh Indonesia" (tombol diberi .cw-kunci): tugas datang tersaring dari server, jadi melepas saringan
+     di layar akan mencampur tabel daerah dengan tabel nasional dan menyesatkan. Pemilih provinsi tiap tabel disembunyikan: isinya hanya provinsi akun.
+     Tanpa atribut data-bpbd-wilayah tidak ada yang berubah. Modul gagal dimuat = halaman jalan seperti biasa (tampilan, bukan penjaga hak). */
+  if (document.documentElement.dataset.bpbdWilayah) import("/inti/wilayah_bpbd.js").then(m => { const w = m.baca(); if (!w) return;
+    CW = {w, m}; m.pasangCss();
+    for (const id of ["mnFProv", "mnBProv", "mnSProv"]) { const s = $(id); if (s) (s.closest(".pc") || s).classList.add("cw-kunci"); }
+    const h = $("mnJudulDet"); if (!h) return;
+    const wd = document.createElement("div"); wd.className = "cw-wadah"; h.after(wd); m.pil(wd, w)?.el.querySelector(".cw-tombol")?.classList.add("cw-kunci"); })
+    .catch(e => console.warn("wilayah BPBD:", e?.message || e)).finally(mulaiData);
+  else mulaiData();
 })();

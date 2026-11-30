@@ -48,6 +48,7 @@ Berkas milikmu (glob paling spesifik menang):
 - `tests/e2e/**`
 - `tests/desa-waspada/**`
 - `tests/alun-kabar/**`
+- `tests/pantau-kabar/**`
 - `tests/dampak-peringatan/**`
 - `tests/potensi/**`
 

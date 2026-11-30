@@ -110,7 +110,7 @@
         h("div", {class: "dl-chips"}, label(labelBerlaku(tglBerlaku(gn, d)), "kalender", "garis"), h("span", {class: "dl-tag dl-ga-pil dl-ga-l" + gn.level}, ikon("gunungapi"), `${NAMA[gn.level]} (Level ${ROMAWI[gn.level]})`)),
         ...baris,
         /* dampak penduduk dan sarana di sekitar puncak (data/kajian-bnpb/inarisk F-14): 1, 5, 10 km dan radius larangan PVMBG */
-        ...(g.DampakRadius && gn.lat != null && gn.lon != null ? [g.DampakRadius.tabel(gn.lat, gn.lon, [1, 5, 10, radius], {larangan: radius})] : []));
+        ...(g.DampakRadius && !U.bpbd && gn.lat != null && gn.lon != null ? [g.DampakRadius.tabel(gn.lat, gn.lon, [1, 5, 10, radius], {larangan: radius})] : []));
       return bagian("gunungapi-" + gn.nama.toLowerCase().replace(/[^a-z0-9]+/g, "-"), "gunungapi", namaGn(gn.nama),
         [hl(namaGn(gn.nama)), ` berstatus ${NAMA[gn.level]}`, ...radius ? [", dilarang beraktivitas dalam radius ", hl(`${F(radius)} km`)] : []],
         h("div", {class: "dl-ga-kartu"}, h("div", {class: "dl-ga-diagram"}, diagram(gn, {...u, radius})), tengah,
@@ -149,7 +149,7 @@
     const peta = new ml.Map({container: wadah, style: "https://tiles.openfreemap.org/styles/positron", bounds: [[94.8, -11.2], [141.2, 6.2]],
       fitBoundsOptions: {padding: 16}, minZoom: 3, maxZoom: 13, dragRotate: false, pitchWithRotate: false, attributionControl: {compact: true}});
     peta.addControl(new ml.NavigationControl({showCompass: false}), "top-right");
-    peta.touchZoomRotate.disableRotation(); g.DalopsKamera?.ikat(peta);
+    peta.touchZoomRotate.disableRotation(); g.DalopsKamera?.ikat(peta); U.bpbd?.terbang(peta);   // mode BPBD: rute hitung /api/inarisk/dampak (POST) tidak dipanggil, peta ke daerah akun
     const saring = new Set();
     const tombol = [4, 3, 2, 1].map(l => { const b = h("button", {type: "button", class: "dl-saring-btn dl-ga-s" + l, "aria-pressed": "false"}, ikon("gunungapi"), NAMA[l]);
       b.addEventListener("click", () => { saring.has(l) ? saring.delete(l) : saring.add(l); b.setAttribute("aria-pressed", String(saring.has(l)));

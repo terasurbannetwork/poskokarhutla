@@ -1,0 +1,27 @@
+{
+ "format": "penanganan",
+ "pesan_kunci": "Peralatan Operasi Darat Pengendalian Karhutla, 26-11-2026.",
+ "judul_dokumen": "Peralatan Operasi Darat Pengendalian Karhutla",
+ "kajian": "rehab",
+ "tanggal": "2026-11-26",
+ "slide": [
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\penanganan-karhutla\\2026-11\\2026-11-26\\Peralatan Operasi Darat Karhutla 261126 (rev3) (isi).pptx",
+   "halaman": 1,
+   "bagian": 1,
+   "sumber": "Laporan Upaya Pemadaman Karhutla oleh Satgas, 26 Nov 2026"
+  }
+ ],
+ "bagian": [
+  {
+   "judul": "Peralatan Operasi Darat",
+   "label": "Peralatan",
+   "halaman_tetap": [
+    1
+   ]
+  }
+ ],
+ "panel_sisi": "gelap",
+ "skala_logo_bnpb": 1.0
+}

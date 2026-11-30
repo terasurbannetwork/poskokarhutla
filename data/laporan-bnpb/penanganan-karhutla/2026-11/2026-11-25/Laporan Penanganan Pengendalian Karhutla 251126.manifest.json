@@ -12,7 +12,8 @@
    "struktur": [
     "1",
     "Satelit NASA FIRMS (VIIRS dan MODIS), 25 Nov 2026 18.00 WIB; luas terbakar hari utuh 24 Nov",
-    "01  "
+    "01  ",
+    "02  "
    ],
    "warna": [
     [
@@ -42,6 +43,10 @@
     [
      "6B7280",
      "impor"
+    ],
+    [
+     "6B7280",
+     "inti"
     ],
     [
      "8F3F07",
@@ -148,7 +153,8 @@
    "struktur": [
     "2",
     "NASA FIRMS 25 Nov 18.00 WIB; luas terbakar hari utuh 24 Nov; PM2,5 CAMS 24 Nov; hujan model Open-Meteo, kelas BMKG",
-    "01  "
+    "01  ",
+    "02  "
    ],
    "warna": [
     [
@@ -190,6 +196,10 @@
     [
      "6B7280",
      "impor"
+    ],
+    [
+     "6B7280",
+     "inti"
     ],
     [
      "8F3F07",
@@ -280,6 +290,137 @@
     "ikon",
     "ikon",
     "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 3,
+   "jenis": "impor",
+   "asal": "spek#3",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "3",
+    "Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+    "01  ",
+    "02  "
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "impor"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "impor"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "3F5F80",
+     "impor"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "4A9BE0",
+     "impor"
+    ],
+    [
+     "6B7280",
+     "impor"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "8F3F07",
+     "impor"
+    ],
+    [
+     "AEBBCB",
+     "impor"
+    ],
+    [
+     "BFC5CC",
+     "impor"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "DCE1E7",
+     "impor"
+    ],
+    [
+     "E6EAF0",
+     "impor"
+    ],
+    [
+     "F3F5F8",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
     "ikon",
     "ikon",
     "ikon",
@@ -2743,6 +2884,834 @@
    "keyakinan": "resmi",
    "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS 25 Nov 18.00 WIB; Pengolahan data sistem BNPB dari luas terbakar hari utuh 24 Nov; Pengolahan data sistem BNPB dari PM2,5 CAMS 24 Nov; Pengolahan data sistem BNPB dari hujan model Open-Meteo, kelas BMKG",
    "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor15.17",
+   "tampil": "25",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor15.24",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor25.0",
+   "tampil": "16",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor27.0",
+   "tampil": "75",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor30.0",
+   "tampil": "75",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor33.0",
+   "tampil": "37",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor34.20",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor34.27",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor34.33",
+   "tampil": "16",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor35.0",
+   "tampil": "49",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor37.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor38.15",
+   "tampil": "6",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor39.0",
+   "tampil": "400",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor41.26",
+   "tampil": "6",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor42.0",
+   "tampil": "17",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor43.19",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor43.25",
+   "tampil": "8",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor47.0",
+   "tampil": "72",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor49.0",
+   "tampil": "16",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor51.0",
+   "tampil": "225",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor54.0",
+   "tampil": "100",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor56.0",
+   "tampil": "225",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor58.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor60.0",
+   "tampil": "75",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor62.0",
+   "tampil": "492",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor63.20",
+   "tampil": "1,5",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor63.31",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor65.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor67.0",
+   "tampil": "40",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor68.11",
+   "tampil": "1,5",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor69.0",
+   "tampil": "20",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor70.11",
+   "tampil": "2,5",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor71.0",
+   "tampil": "140",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor73.0",
+   "tampil": "45",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor76.0",
+   "tampil": "16",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor77.12",
+   "tampil": "1,5",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor81.0",
+   "tampil": "4",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor82.21",
+   "tampil": "5.000",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor85.0",
+   "tampil": "16",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor87.0",
+   "tampil": "14",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor89.0",
+   "tampil": "8",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor95.0",
+   "tampil": "32",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor97.0",
+   "tampil": "600",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor99.0",
+   "tampil": "500",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor101.0",
+   "tampil": "475",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor103.0",
+   "tampil": "150",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor105.0",
+   "tampil": "150",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor108.0",
+   "tampil": "200",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor110.0",
+   "tampil": "120",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor112.0",
+   "tampil": "36",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor114.0",
+   "tampil": "20",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor116.0",
+   "tampil": "200",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor118.0",
+   "tampil": "150",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor120.0",
+   "tampil": "250",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor126.0",
+   "tampil": "25",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor128.0",
+   "tampil": "500",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor130.0",
+   "tampil": "4",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor132.0",
+   "tampil": "1.280",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor133.12",
+   "tampil": "95",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor134.0",
+   "tampil": "4.000",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor135.13",
+   "tampil": "95",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor136.0",
+   "tampil": "180",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor137.15",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor137.21",
+   "tampil": "6,7",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor138.0",
+   "tampil": "150",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor139.15",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor139.21",
+   "tampil": "6,7",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor140.0",
+   "tampil": "160",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor142.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor145.0",
+   "tampil": "16.000",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor146.12",
+   "tampil": "800",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor152.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor156.0",
+   "tampil": "13",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor158.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor160.0",
+   "tampil": "100",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor161.18",
+   "tampil": "150",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor161.26",
+   "tampil": "100",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor162.0",
+   "tampil": "20",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor163.22",
+   "tampil": "75",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor169.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor170.23",
+   "tampil": "50",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor171.0",
+   "tampil": "63",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor173.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor175.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor177.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor179.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor188.0",
+   "tampil": "400",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor190.0",
+   "tampil": "50",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor192.0",
+   "tampil": "6.864",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor194.0",
+   "tampil": "1.750",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor213.2",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#3#impor214.0",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "spek#3",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026",
+   "dari": []
   }
  ],
  "catatan": [
@@ -2773,6 +3742,16 @@
     "E6ECF3": "E6EAF0",
     "FFE6D5": "FBE7D6"
    }
+  ],
+  [
+   "spek#3",
+   "impor_warna",
+   {
+    "AFC3DA": "AEBBCB",
+    "E6ECF3": "E6EAF0",
+    "7F2704": "8F3F07",
+    "F3F6F9": "F3F5F8"
+   }
   ]
  ],
  "keputusan": [],
@@ -2782,7 +3761,7 @@
   "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-bnpb\\logo\\sumber-bnpb.png": "40625fac249ac73b97d4b25bcd29b48961037a80bf49ae2a789877db29bacb64",
   "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-bnpb\\tema.json": "e01beb88bdb9217a75fcde1568ad206fcd48c6e18589e5a06fa067b73e706255",
   "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\templat-bnpb.pptx": "acf66a00eb40f6c1e49e9baed26e2b7837924ab78d56061c797f2da8bba94262",
-  "isi.pptx": "639b059985fcfd3fd5fa41f8c74142ccdeeb315e5774bdd3b4b8672003b8fb09",
-  "spek.json": "03aaf0b906962ab03812dea6f6a85c8849edb41b64fff6a7467581bb01e57014"
+  "isi.pptx": "906e35ea3abf410047accddcbed34d97d16480fba3f24b134848436d0dcf5b89",
+  "spek.json": "864ed7868fe2abd6a07112d73e090ae41279c981741af248f50b1036b2e34591"
  }
 }

@@ -76,6 +76,15 @@
     return {T, C, CB, harian, tahun, dariH: H?.dari, sampaiH: H?.sampai, darurat, posko, rambu, ada: {darurat: !!SD, posko: !!PK, rambu: !!RB}};
   }
 
+  /* akun BPBD (cakupan-wilayah CW-05 susulan): data_bencana.js mengirim event "wilayah-bpbd" di document ({tingkat, prov, kab, label}) hanya di bawah
+     /instansi/. Event disimpan di sini karena di Dalops event itu datang SEBELUM dasbor ini dipasang; tiap dasbor yang sudah berdiri dikunci saat event tiba.
+     Tanpa event perilaku lama. Ini tampilan; hak sebenarnya di Worker. */
+  let WB = null;
+  const kunciWB = new Set();
+  document.addEventListener("wilayah-bpbd", e => {
+    import("/inti/wilayah_bpbd.js").then(m => { const w = m.periksa(e.detail); if (!w) return; WB = {w, baku: m.bakuKab}; kunciWB.forEach(f => f()); }).catch(() => {});
+  });
+
   function pasang(akar, awal = {}) {
     akar.replaceChildren(h("p", {class: "dt-muat", role: "status", teks: "Memuat tren bencana…"}));
     muat().then(D => bangun(akar, D, awal)).catch(e => akar.replaceChildren(h("p", {class: "dt-galat", role: "alert", teks: "Data tren DIBI gagal dimuat. Muat ulang halaman. (" + e.message + ")"})));
@@ -96,6 +105,12 @@
     if (angkaQ("dari")) st.dari = angkaQ("dari"); if (angkaQ("sampai")) st.sampai = angkaQ("sampai"); if (st.dari > st.sampai) st.sampai = st.dari;
     if (q.get("kat")) { const k = new Set(q.get("kat").split(",").map(Number).filter(i => T.kategori[i]).map(i => T.kategori[i])); if (k.size) st.kat = k; }
     if (st.kab >= 0) st.prov = T.kab[st.kab][1]; else st.kab = -1;
+    /* kunci wilayah akun BPBD (event wilayah-bpbd): provinsi selalu provinsi akun, akun kab juga kab-nya (nama baku sama, bakuKab wilayah_bpbd.js); ?prov= dan ?kab= kalah */
+    const jepitWB = () => { if (!WB) return false; st.prov = WB.w.prov;
+      if (WB.w.tingkat === "kab") { st.kab = T.kab.findIndex(k => k[1] === WB.w.prov && WB.baku(k[2]) === WB.w.kab); WB.takCocok = st.kab < 0; }
+      else if (st.kab >= 0 && T.kab[st.kab][1] !== st.prov) st.kab = -1;
+      return true; };
+    jepitWB();
 
     /* ---------- hitung ---------- */
     const lolos = r => st.kat.has(T.kategori[r[1]]) && r[0] >= st.dari && r[0] <= st.sampai && (st.kab >= 0 ? r[2] === st.kab : !st.prov || T.kab[r[2]][1] === st.prov);
@@ -156,8 +171,11 @@
     const sProv = h("select", {id: "dtProv"}, pilihan(st.prov, [["", "Seluruh Indonesia"], ...provAda.map(p => [p, PROV[p]])]));
     const sKab = h("select", {id: "dtKab"});
     const isiKab = () => { sKab.replaceChildren(...pilihan(st.kab, [[-1, st.prov ? "Semua kab/kota" : "Pilih provinsi dulu"],
-      ...T.kab.map((k, i) => [i, k]).filter(([, k]) => k[1] === st.prov).sort((a, b) => a[1][2].localeCompare(b[1][2], "id")).map(([i, k]) => [i, k[2]])])); sKab.disabled = !st.prov; };
-    isiKab();
+      ...T.kab.map((k, i) => [i, k]).filter(([, k]) => k[1] === st.prov).sort((a, b) => a[1][2].localeCompare(b[1][2], "id")).map(([i, k]) => [i, k[2]])])); sKab.disabled = !st.prov || WB?.w.tingkat === "kab"; };
+    isiKab(); sProv.disabled = !!WB;
+    /* event wilayah-bpbd yang tiba sesudah dasbor berdiri (halaman /instansi/data-bencana): kunci lalu gambar ulang */
+    const terapWB = () => { if (!akar.isConnected) return void kunciWB.delete(terapWB); jepitWB(); sProv.value = st.prov; sProv.disabled = true; isiKab(); sKab.value = st.kab; segarKetik(); gambar(); };
+    kunciWB.add(terapWB);
     sDari.addEventListener("change", () => { st.dari = +sDari.value; if (st.dari > st.sampai) { st.sampai = st.dari; sSampai.value = st.sampai; } gambar(); });
     sSampai.addEventListener("change", () => { st.sampai = +sSampai.value; if (st.sampai < st.dari) { st.dari = st.sampai; sDari.value = st.dari; } gambar(); });
     sProv.addEventListener("change", () => { st.prov = sProv.value; st.kab = -1; isiKab(); gambar(); });
@@ -895,7 +913,11 @@
       else if (st.tab === "sebaran") gambarSebaran(); else if (st.tab === "profil") gambarProfil(); else if (st.tab === "tabel") { gambarRekap(); gambarDaftar(); }
       pasangGbr(); };   /* tombol salin/unduh gambar dipasang tiap tab digambar, juga lewat pindah tab (Profil sempat tanpa tombol) */
     let antre = false;
-    function gambar() { if (antre) return; antre = true; nanti(() => { antre = false; sembunyiTip();   /* elemen yang di-hover diganti: tanpa ini tooltip menggantung */ gambarRingkasan(); gambarTab(); pasangGbr(); kirimPeta(); if (akar.id === "dtWadah") history.replaceState(history.state, "", tautan()); }); }
+    /* akun BPBD kab/kota yang namanya tidak ketemu di dibi_tren.json: dasbor tidak menebak ke seluruh provinsi (KEPUTUSAN-CAKUPAN D16) */
+    const takCocokWB = () => { if (!WB?.takCocok) return false; const nama = String(WB.w.label || "").replace(/^BPBD\s+/i, "") || "daerah ini";
+      akar.replaceChildren(h("p", {class: "dt-catatan", role: "status", teks: `Belum ada data DIBI yang bisa dicocokkan untuk ${nama}.`})); return true; };
+    function gambar() { if (jepitWB()) { if (takCocokWB()) return; if (sProv.value !== st.prov) { sProv.value = st.prov; isiKab(); } if (sKab.value !== String(st.kab)) sKab.value = st.kab; }   // akun BPBD: saringan apa pun (Atur ulang, klik peta, klik sebaran) kembali ke wilayah akun
+      if (antre) return; antre = true; nanti(() => { antre = false; sembunyiTip();   /* elemen yang di-hover diganti: tanpa ini tooltip menggantung */ gambarRingkasan(); gambarTab(); pasangGbr(); kirimPeta(); if (akar.id === "dtWadah") history.replaceState(history.state, "", tautan()); }); }
     /* cetak A4: semua tab digambar, hanya wadah ini yang tercetak (kelas jalur di leluhurnya) */
     const jalur = []; for (let e = akar.parentElement; e && e !== document.documentElement; e = e.parentElement) jalur.push(e);
     /* cetak selalu bertema terang: tema gelap membuat teks terang tercetak di kertas putih (halaman tampak kosong, QA 25 Nov 2026) */

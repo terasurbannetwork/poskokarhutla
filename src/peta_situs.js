@@ -155,6 +155,7 @@ const _HALAMAN = [
     ["/design-system/sistem", "Peta sistem", "daftar", "pengaturan", "sesi", null, "/design-system"]]),
   ...T("instansi", [
     ["/instansi", "Instansi: tugas api", "personel", "kerja", "tamu"],
+    ["/instansi/dalops", "Pantau Dalops", "banjir", "kerja"],   // KEPUTUSAN-CAKUPAN D5, D11: Dalops tersaring wilayah untuk BPBD; ikon sama dengan /bnpb/dalops
     ["/pendataan", "Pendataan Satu Data BNPB", "daftar", "kerja", "tamu"],
     ["/instansi/data-bencana", "Data bencana Indonesia", "grafik", "data"],
     ["/instansi/logpal", "Inventori LogPal", "daftar", "data"],

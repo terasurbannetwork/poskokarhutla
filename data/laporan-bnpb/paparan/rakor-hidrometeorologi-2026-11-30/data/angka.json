@@ -1,0 +1,976 @@
+{
+ "angka": {
+  "nas.prov": {
+   "nilai": 38,
+   "satuan": "provinsi",
+   "sumber": "Kemendagri dan sistem BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.total": {
+   "nilai": 2498,
+   "satuan": "kejadian bencana",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.hidro_pct": {
+   "nilai": 99.27,
+   "satuan": "%",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.meninggal": {
+   "nilai": 452,
+   "satuan": "jiwa meninggal",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.hilang": {
+   "nilai": 37,
+   "satuan": "jiwa hilang",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.korban": {
+   "nilai": 489,
+   "satuan": "jiwa meninggal dan hilang",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.luka": {
+   "nilai": 3306,
+   "satuan": "jiwa luka",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.mengungsi_jt": {
+   "nilai": 6.29,
+   "satuan": "juta jiwa",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.rb": {
+   "nilai": 32893,
+   "satuan": "rumah rusak berat",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.rs": {
+   "nilai": 38910,
+   "satuan": "rumah rusak sedang",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.rr": {
+   "nilai": 90361,
+   "satuan": "rumah rusak ringan",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.rtot": {
+   "nilai": 162164,
+   "satuan": "unit rumah rusak",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.pendidikan": {
+   "nilai": 2428,
+   "satuan": "satuan pendidikan rusak",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.ibadat": {
+   "nilai": 940,
+   "satuan": "rumah ibadat rusak",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.yankes": {
+   "nilai": 249,
+   "satuan": "fasilitas kesehatan rusak",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.kantor": {
+   "nilai": 782,
+   "satuan": "kantor rusak",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.jembatan": {
+   "nilai": 134,
+   "satuan": "jembatan rusak",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.fasum": {
+   "nilai": 4533,
+   "satuan": "unit fasilitas umum rusak",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.jateng": {
+   "nilai": 414,
+   "satuan": "kejadian",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.jatim": {
+   "nilai": 301,
+   "satuan": "kejadian",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.jabar": {
+   "nilai": 261,
+   "satuan": "kejadian",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.aceh": {
+   "nilai": 119,
+   "satuan": "kejadian",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "bnpb28.sumut": {
+   "nilai": 129,
+   "satuan": "kejadian",
+   "sumber": "Infografis Bencana Indonesia BNPB update 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "hid.total": {
+   "nilai": 1883,
+   "satuan": "kejadian",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "hid.banjir": {
+   "nilai": 848,
+   "satuan": "kejadian banjir",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "hid.cuaca": {
+   "nilai": 694,
+   "satuan": "kejadian cuaca ekstrem",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "hid.longsor": {
+   "nilai": 341,
+   "satuan": "kejadian tanah longsor",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "hid.jabar": {
+   "nilai": 367,
+   "satuan": "kejadian",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "hid.jateng": {
+   "nilai": 326,
+   "satuan": "kejadian",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "hid.top10_n": {
+   "nilai": 8,
+   "satuan": "provinsi",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "koord29.kej": {
+   "nilai": 25,
+   "satuan": "kejadian baru/mutakhir",
+   "sumber": "Laporan Harian Pusdalops BNPB 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29",
+   "utama": true
+  },
+  "koord29.aceh_singkil": {
+   "nilai": 14004,
+   "satuan": "jiwa terdampak",
+   "sumber": "Laporan Harian Pusdalops BNPB 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29",
+   "utama": true
+  },
+  "koord29.labusel": {
+   "nilai": 1893,
+   "satuan": "KK terdampak",
+   "sumber": "Laporan Harian Pusdalops BNPB 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29",
+   "utama": true
+  },
+  "bmkg.siaga_prov": {
+   "nilai": 17,
+   "satuan": "provinsi",
+   "sumber": "BMKG Prakiraan Sepekan (27 Nov-3 Des 2026) dan Dasarian III (21-30 Nov 2026)",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "bmkg.waspada_prov": {
+   "nilai": 16,
+   "satuan": "provinsi",
+   "sumber": "BMKG Prakiraan Sepekan (27 Nov-3 Des 2026) dan Dasarian III (21-30 Nov 2026)",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "bmkg.das3_awas": {
+   "nilai": 2,
+   "satuan": "kabupaten",
+   "sumber": "BMKG Prakiraan Sepekan (27 Nov-3 Des 2026) dan Dasarian III (21-30 Nov 2026)",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-20",
+   "utama": true
+  },
+  "bmkg.das3_siaga": {
+   "nilai": 8,
+   "satuan": "provinsi",
+   "sumber": "BMKG Prakiraan Sepekan (27 Nov-3 Des 2026) dan Dasarian III (21-30 Nov 2026)",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-20",
+   "utama": true
+  },
+  "bmkg.bali_mm": {
+   "nilai": 253.0,
+   "satuan": "mm per hari",
+   "sumber": "BMKG Prakiraan Sepekan (27 Nov-3 Des 2026) dan Dasarian III (21-30 Nov 2026)",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-26",
+   "utama": true
+  },
+  "iklim.enso": {
+   "nilai": 1.97,
+   "satuan": "indeks RONI",
+   "sumber": "NOAA dan sistem iklim BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-09",
+   "utama": true
+  },
+  "iklim.iod": {
+   "nilai": 0.76,
+   "satuan": "indeks DMI",
+   "sumber": "NOAA dan sistem iklim BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-09",
+   "utama": true
+  },
+  "prak.jam": {
+   "nilai": 72,
+   "satuan": "jam",
+   "sumber": "Sistem pemantauan banjir BNPB, 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "prak.awas_prov": {
+   "nilai": 4,
+   "satuan": "provinsi",
+   "sumber": "Sistem pemantauan banjir BNPB, 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "prak.siaga_prov": {
+   "nilai": 7,
+   "satuan": "provinsi",
+   "sumber": "Sistem pemantauan banjir BNPB, 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "prak.awas_kec": {
+   "nilai": 5,
+   "satuan": "kecamatan",
+   "sumber": "Sistem pemantauan banjir BNPB, 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "prak.siaga_kec": {
+   "nilai": 65,
+   "satuan": "kecamatan",
+   "sumber": "Sistem pemantauan banjir BNPB, 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "prak.kec_tot": {
+   "nilai": 290,
+   "satuan": "kecamatan",
+   "sumber": "Sistem pemantauan banjir BNPB, 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "prak.jiwa_jt": {
+   "nilai": 11.43,
+   "satuan": "juta jiwa",
+   "sumber": "Sistem pemantauan banjir BNPB, 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "prak.kej_aktif": {
+   "nilai": 48,
+   "satuan": "kejadian aktif",
+   "sumber": "Sistem pemantauan banjir BNPB, 29 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27",
+   "utama": true
+  },
+  "dep1.papar_bjr_jt": {
+   "nilai": 103.3,
+   "satuan": "juta jiwa",
+   "sumber": "InaRISK BNPB dan Dukcapil Kemendagri",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-29",
+   "utama": true
+  },
+  "dep1.papar_lng_jt": {
+   "nilai": 44.7,
+   "satuan": "juta jiwa",
+   "sumber": "InaRISK BNPB dan Dukcapil Kemendagri",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-29",
+   "utama": true
+  },
+  "dep1.kab_ikd": {
+   "nilai": 514,
+   "satuan": "kabupaten dan kota",
+   "sumber": "InaRISK BNPB dan Dukcapil Kemendagri",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-15",
+   "utama": true
+  },
+  "dep1.ikd_rendah": {
+   "nilai": 310,
+   "satuan": "kabupaten dan kota",
+   "sumber": "InaRISK BNPB dan Dukcapil Kemendagri",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-15",
+   "utama": true
+  },
+  "dep1.ikd_rendah_pct": {
+   "nilai": 60.3,
+   "satuan": "%",
+   "sumber": "InaRISK BNPB dan Dukcapil Kemendagri",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-15",
+   "utama": true
+  },
+  "mit.rpjmn": {
+   "nilai": 32,
+   "satuan": "kabupaten dan kota prioritas",
+   "sumber": "Program Prioritas Nasional RPJMN BNPB 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "dep2.kab_siaga": {
+   "nilai": 172,
+   "satuan": "kabupaten dan kota",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-01",
+   "utama": true
+  },
+  "dep2.desa_isolir": {
+   "nilai": 259,
+   "satuan": "desa",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-01",
+   "utama": true
+  },
+  "dep2.bpbd": {
+   "nilai": 324,
+   "satuan": "kantor BPBD",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-01",
+   "utama": true
+  },
+  "dep2.aceh_isolir": {
+   "nilai": 64,
+   "satuan": "desa",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-01",
+   "utama": true
+  },
+  "dep2.jateng_isolir": {
+   "nilai": 40,
+   "satuan": "desa",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-01",
+   "utama": true
+  },
+  "mit.renkon": {
+   "nilai": 7,
+   "satuan": "kabupaten dan kota",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "mit.uld": {
+   "nilai": 58,
+   "satuan": "ULD-PB",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "mit.uld_prov": {
+   "nilai": 5,
+   "satuan": "provinsi",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "mit.uld_kab": {
+   "nilai": 53,
+   "satuan": "kabupaten dan kota",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "ews.sirene": {
+   "nilai": 99,
+   "satuan": "unit sirene EWS",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "ews.kab": {
+   "nilai": 47,
+   "satuan": "kabupaten dan kota",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "ews.prov": {
+   "nilai": 15,
+   "satuan": "provinsi",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "ews.banjir": {
+   "nilai": 25,
+   "satuan": "lokasi sirene banjir",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "ews.tsunami": {
+   "nilai": 65,
+   "satuan": "lokasi sirene tsunami",
+   "sumber": "Pusdalops bersama Peta BPBD dan Direktorat Peringatan Dini BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "dep3.sk_aktif": {
+   "nilai": 115,
+   "satuan": "SK status darurat",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep3.sk_prov": {
+   "nilai": 25,
+   "satuan": "provinsi",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep3.sk_siaga": {
+   "nilai": 66,
+   "satuan": "SK Siaga Darurat",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep3.sk_tanggap": {
+   "nilai": 20,
+   "satuan": "SK Tanggap Darurat",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep3.sk_transisi": {
+   "nilai": 29,
+   "satuan": "SK Transisi Darurat",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep3.pusd_prov": {
+   "nilai": 5,
+   "satuan": "provinsi",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "dep3.pusd_kab": {
+   "nilai": 21,
+   "satuan": "kabupaten dan kota",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "dep3.omc_ch": {
+   "nilai": 36,
+   "satuan": "operasi pengurangan hujan",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep3.omc_bnpb": {
+   "nilai": 87,
+   "satuan": "operasi OMC BNPB",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep3.omc_prov": {
+   "nilai": 24,
+   "satuan": "provinsi",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "omc28.sorti": {
+   "nilai": 23,
+   "satuan": "sorti Aceh",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "omc28.ton": {
+   "nilai": 20.4,
+   "satuan": "ton bahan semai",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "omc28.hujan_turun": {
+   "nilai": 26.97,
+   "satuan": "%",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "omc28.kej_turun": {
+   "nilai": 50.91,
+   "satuan": "%",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "omc28.kej_awal": {
+   "nilai": 55,
+   "satuan": "kejadian",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "omc28.kej_akhir": {
+   "nilai": 27,
+   "satuan": "kejadian",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "omc28.sim_sorti": {
+   "nilai": 17,
+   "satuan": "sorti Posko SIM",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "omc28.soewondo_sorti": {
+   "nilai": 6,
+   "satuan": "sorti Lanud Soewondo",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "omc28.sumut_sorti": {
+   "nilai": 3,
+   "satuan": "sorti Sumut 28 Nov",
+   "sumber": "Laporan Pelaksanaan OMC BNPB-BMKG-TNI AU 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28",
+   "utama": true
+  },
+  "dep4.pra_prov": {
+   "nilai": 27,
+   "satuan": "provinsi",
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-01",
+   "utama": true
+  },
+  "dep4.lg_prov": {
+   "nilai": 10,
+   "satuan": "provinsi dan poslog",
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-08",
+   "utama": true
+  },
+  "dep4.perahu": {
+   "nilai": 65,
+   "satuan": "unit perahu",
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-08",
+   "utama": true
+  },
+  "dep4.pompa": {
+   "nilai": 266,
+   "satuan": "unit pompa",
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-08",
+   "utama": true
+  },
+  "dep4.tenda": {
+   "nilai": 1100,
+   "satuan": "unit tenda",
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-08",
+   "utama": true
+  },
+  "dep4.hibah_unit": {
+   "nilai": 164,
+   "satuan": "unit pemda",
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-09",
+   "utama": true
+  },
+  "dep4.hibah_prov": {
+   "nilai": 7,
+   "satuan": "provinsi",
+   "sumber": "Sistem BNPB pra-pemusim bersama persediaan BPBD dan rekap LogPal",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-09",
+   "utama": true
+  },
+  "dep5.rb": {
+   "nilai": 2518,
+   "satuan": "rumah rusak berat DIBI 23 Nov",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep5.rs": {
+   "nilai": 2774,
+   "satuan": "rumah rusak sedang DIBI 23 Nov",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep5.rr": {
+   "nilai": 13802,
+   "satuan": "rumah rusak ringan DIBI 23 Nov",
+   "sumber": "DIBI BNPB, 1 Januari s.d. 23 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dep5.trans_prov": {
+   "nilai": 8,
+   "satuan": "provinsi",
+   "sumber": "Status Keadaan Darurat BNPB, Pusdalops, dan Update OMC 28 November 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23",
+   "utama": true
+  },
+  "dar.jam_rakor": {
+   "nilai": 24,
+   "satuan": "jam",
+   "sumber": "UU 24/2007, PP 21/2008, Perban BNPB 4/2020, Pedoman Status Darurat BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "dar.hari_dsp": {
+   "nilai": 3,
+   "satuan": "hari",
+   "sumber": "UU 24/2007, PP 21/2008, Perban BNPB 4/2020, Pedoman Status Darurat BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "dar.kab_min": {
+   "nilai": 7,
+   "satuan": "hari",
+   "sumber": "UU 24/2007, PP 21/2008, Perban BNPB 4/2020, Pedoman Status Darurat BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "dar.kab_maks": {
+   "nilai": 14,
+   "satuan": "hari",
+   "sumber": "UU 24/2007, PP 21/2008, Perban BNPB 4/2020, Pedoman Status Darurat BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "dar.prov_min": {
+   "nilai": 14,
+   "satuan": "hari",
+   "sumber": "UU 24/2007, PP 21/2008, Perban BNPB 4/2020, Pedoman Status Darurat BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "dar.prov_maks": {
+   "nilai": 30,
+   "satuan": "hari",
+   "sumber": "UU 24/2007, PP 21/2008, Perban BNPB 4/2020, Pedoman Status Darurat BNPB",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "rek.jumlah": {
+   "nilai": 5,
+   "satuan": "arahan prioritas",
+   "sumber": "Rakor Antisipasi Hidrometeorologi Basah 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "asumsi-kebijakan",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "rek.hari_siaga": {
+   "nilai": 7,
+   "satuan": "hari",
+   "sumber": "Rakor Antisipasi Hidrometeorologi Basah 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "asumsi-kebijakan",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "rek.hari_posko": {
+   "nilai": 14,
+   "satuan": "hari",
+   "sumber": "Rakor Antisipasi Hidrometeorologi Basah 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "asumsi-kebijakan",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  },
+  "rek.hari_omc": {
+   "nilai": 30,
+   "satuan": "hari",
+   "sumber": "Rakor Antisipasi Hidrometeorologi Basah 2026",
+   "pustaka": "bnpb-dibi",
+   "keyakinan": "asumsi-kebijakan",
+   "tanggal_data": "2026-11-30",
+   "utama": true
+  }
+ }
+}

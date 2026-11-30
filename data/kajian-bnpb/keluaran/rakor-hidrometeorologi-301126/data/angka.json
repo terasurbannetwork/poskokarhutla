@@ -1,0 +1,210 @@
+{
+  "_catatan": [
+    "Angka deck rakor 30 November 2026; klaim cuaca dan kejadian dibatasi pada sumber resmi dan tanggal publikasi."
+  ],
+  "angka": {
+    "hujan.h1": {
+      "nilai": 253,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; maksimum teramati 22–25 Nov 2026",
+      "satuan": "mm/24 jam"
+    },
+    "hujan.h2": {
+      "nilai": 221,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; maksimum teramati 22–25 Nov 2026",
+      "satuan": "mm/24 jam"
+    },
+    "hujan.h3": {
+      "nilai": 215.6,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; maksimum teramati 22–25 Nov 2026",
+      "satuan": "mm/24 jam"
+    },
+    "hujan.h4": {
+      "nilai": 175.5,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; maksimum teramati 22–25 Nov 2026",
+      "satuan": "mm/24 jam"
+    },
+    "hujan.h5": {
+      "nilai": 157,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; maksimum teramati 22–25 Nov 2026",
+      "satuan": "mm/24 jam"
+    },
+    "hujan.h6": {
+      "nilai": 124.8,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; maksimum teramati 22–25 Nov 2026",
+      "satuan": "mm/24 jam"
+    },
+    "hujan.h7": {
+      "nilai": 116.2,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; maksimum teramati 22–25 Nov 2026",
+      "satuan": "mm/24 jam"
+    },
+    "banjar.meninggal": {
+      "nilai": 5,
+      "pustaka": "bnpb29",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 29 Nov 2026, 10.37 WIB",
+      "satuan": "jiwa"
+    },
+    "banjar.hilang": {
+      "nilai": 2,
+      "pustaka": "bnpb29",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 29 Nov 2026, 10.37 WIB",
+      "satuan": "jiwa"
+    },
+    "banjar.luka": {
+      "nilai": 4,
+      "pustaka": "bnpb29",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 29 Nov 2026, 10.37 WIB",
+      "satuan": "jiwa"
+    },
+    "banjar.kk": {
+      "nilai": 55,
+      "pustaka": "bnpb29",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 29 Nov 2026, 10.37 WIB",
+      "satuan": "KK"
+    },
+    "banjar.jiwa": {
+      "nilai": 170,
+      "pustaka": "bnpb29",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 29 Nov 2026, 10.37 WIB",
+      "satuan": "jiwa"
+    },
+    "banjar.rumah_rusak_berat": {
+      "nilai": 8,
+      "pustaka": "bnpb29",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 29 Nov 2026, 10.37 WIB",
+      "satuan": "rumah rusak berat"
+    },
+    "subang.kk": {
+      "nilai": 103,
+      "pustaka": "bnpb28",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 28 Nov 2026",
+      "satuan": "KK"
+    },
+    "subang.jiwa": {
+      "nilai": 412,
+      "pustaka": "bnpb28",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 28 Nov 2026",
+      "satuan": "jiwa"
+    },
+    "subang.rumah": {
+      "nilai": 83,
+      "pustaka": "bnpb28",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 28 Nov 2026",
+      "satuan": "rumah"
+    },
+    "cilacap.sekolah": {
+      "nilai": 1,
+      "pustaka": "bnpb28",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 28 Nov 2026",
+      "satuan": "sekolah"
+    },
+    "cilacap.toko": {
+      "nilai": 3,
+      "pustaka": "bnpb28",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 28 Nov 2026",
+      "satuan": "unit toko"
+    },
+    "cilacap.ekskavator": {
+      "nilai": 2,
+      "pustaka": "bnpb28",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 28 Nov 2026",
+      "satuan": "unit ekskavator"
+    },
+    "omc.sortie": {
+      "nilai": 17,
+      "pustaka": "omc",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 25 Nov 2026; akumulasi hingga 25 Nov",
+      "satuan": "sortie"
+    },
+    "omc.nacl": {
+      "nilai": 15000,
+      "pustaka": "omc",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 25 Nov 2026; akumulasi hingga 25 Nov",
+      "satuan": "kg NaCl"
+    },
+    "bmkg.siaga": {
+      "nilai": 9,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; berlaku 30 Nov–3 Des",
+      "satuan": "provinsi"
+    },
+    "bmkg.sedang": {
+      "nilai": 25,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; berlaku 30 Nov–3 Des",
+      "satuan": "provinsi"
+    },
+    "bmkg.total": {
+      "nilai": 38,
+      "pustaka": "org",
+      "keyakinan": "resmi",
+      "sumber": "Daftar provinsi Indonesia",
+      "satuan": "provinsi"
+    },
+    "bmkg.rainmax": {
+      "nilai": 253,
+      "pustaka": "bmkg",
+      "keyakinan": "resmi",
+      "sumber": "BMKG, 26 Nov 2026; pengamatan 22–25 Nov 2026",
+      "satuan": "mm/24 jam"
+    },
+    "kejadian.terlapor": {
+      "nilai": 5,
+      "pustaka": "bnpb29",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, ringkasan kejadian 28–29 Nov 2026",
+      "satuan": "kabupaten"
+    },
+    "bnpb.dukung.ekskavator": {
+      "nilai": 2,
+      "pustaka": "bnpb28",
+      "keyakinan": "resmi",
+      "sumber": "BNPB, 28 Nov 2026; penanganan Cilacap",
+      "satuan": "unit ekskavator"
+    },
+    "deputi.count": {
+      "nilai": 5,
+      "pustaka": "org",
+      "keyakinan": "resmi",
+      "sumber": "Struktur Organisasi BNPB, diakses untuk rapat 30 Nov 2026",
+      "satuan": "deputi"
+    },
+    "arahan.count": {
+      "nilai": 6,
+      "pustaka": "se",
+      "keyakinan": "asumsi-kebijakan",
+      "sumber": "Usulan arahan untuk rapat koordinasi, 30 Nov 2026",
+      "satuan": "langkah"
+    }
+  }
+}

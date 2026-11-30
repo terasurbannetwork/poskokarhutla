@@ -1,0 +1,23 @@
+ok C:\Users\USER\AppData\Local\Temp\lewat-deck-hy1s2vqt\Laporan Penanganan Pengendalian Karhutla 261126.pptx  {"slide": 2, "huruf_terkecil_pt": 6.0, "warna": 25, "angka_diperiksa": 240}
+ok C:\Users\USER\AppData\Local\Temp\lewat-deck-eqly97k1\Peralatan Operasi Darat Karhutla 261126 (rev3).pptx  {"slide": 1, "huruf_terkecil_pt": 6.0, "warna": 14, "angka_diperiksa": 89}
+mesin ok D:\Project\Work\BNPB\poskokarhutla\data\laporan-bnpb\penanganan-karhutla\2026-11\2026-11-26\Laporan Penanganan Pengendalian Karhutla 261126.pptx
+folder D:\Project\Work\BNPB\poskokarhutla\data\laporan-bnpb\penanganan-karhutla\2026-11\2026-11-26\Revisi 3
+Traceback (most recent call last):
+  File "D:\Project\Work\BNPB\poskokarhutla\data\laporan-bnpb\penanganan-karhutla\2026-11\2026-11-26\bingkai.py", line 106, in <module>
+    lewat_deck.bingkai(nama_p, 'penanganan', 'Peralatan Operasi Darat Pengendalian Karhutla', 'Laporan Satgas 26 Nov 2026', T, pdf=False,
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        tanpa_kepada='sama dengan laporan harian 2 Nov 2026 (pola tetap 3-5 Nov): laporan dipresentasikan Kepala BNPB sendiri',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        bagian=[{'judul': 'Peralatan Operasi Darat', 'label': 'Peralatan', 'halaman_tetap': [1]}],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        spek_tambah={'panel_sisi': 'gelap', 'skala_logo_bnpb': 1.0},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        susun=[{'halaman': 1, 'bagian': 1, 'sumber': 'Laporan Upaya Pemadaman Karhutla oleh Satgas, 26 Nov 2026'}])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Project\Work\BNPB\poskokarhutla\data\laporan-bnpb\generator\lewat_deck.py", line 126, in bingkai
+    if format == 'penanganan': kris.cek_isi(keluar); cek_ada_pil(keluar)
+                                                     ~~~~~~~~~~~^^^^^^^^
+  File "D:\Project\Work\BNPB\poskokarhutla\data\laporan-bnpb\generator\lewat_deck.py", line 38, in cek_ada_pil
+    if not ada: raise RuntimeError(f'pil CUT OFF DATA tidak ada di {pertama}')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: pil CUT OFF DATA tidak ada di ppt/slides/slide1.xml

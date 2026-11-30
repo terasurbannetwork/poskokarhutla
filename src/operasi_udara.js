@@ -8,6 +8,8 @@ import {stafPeran, stafNyata, pemirsaLihat} from "./staf.js";
 import {urai, tanggalOperasi} from "./operasi_wa.js";
 import {hitungNilai, menitRespons, median} from "./operasi_nilai.js";
 import {gunaAksi, lengkapi, gerakHidup, kejadianGerak, dihapusManual} from "./operasi_hasil.js";
+import {akunDariProfil, wilayahBpbd} from "./instansi.js";
+import {dalamCakupanDalops} from "./lapor_meja_hak.js";
 
 export const PERAN_BACA = ["udara", "pusdalops", "koordalops", "pimpinan", "tmc"];
 export const tanpaTabel = e => /no such table: op_/i.test(String(e?.message || e));
@@ -17,21 +19,51 @@ export const bungkus = fn => async (env, req, ...sisa) => {
   catch (e) { if (tanpaTabel(e)) return gagal(503, "fitur Operasi Lapangan belum diaktifkan (migrasi 0103_operasi_lapangan belum diterapkan)"); throw e; }
 };
 
+/* ================================================================ cakupan BPBD (KEPUTUSAN-CAKUPAN K11, D21, Q14; ALGORITMA 7)
+   hakBaca: {w: null} = admin, staf PERAN_BACA, atau pemirsa (jawaban lama, kueri tanpa saringan); {w, nyata} = akun pemda bersesi profil sah (akunDariProfil) berwilayah
+   BPBD, hanya GET; null = tolak (pemanggil menjawab 403 seperti dulu). Saringan di SQL: base prov = w.prov, armada base itu, gerak/status/foto armada itu, renlap+target base itu
+   (Q14 bawaan: BPBD kab/kota melihat renlap base provinsinya); temuan dipersempit di SQL ke kab_kode berawalan provinsi lalu dicocokkan tepat (dalamCakupanDalops).
+   kab_kode op_temuan: kolom 0103 tanpa pengisi (catatOperasi, isian manual, dan isi_ulang_wa tidak menulisnya, 27 Nov 2026), bentuk yang diterima "PP|Nama Kab"
+   (kunci peta_karhutla_kab.json, RISET operasi-udara) atau kode "PP.KK". D23: karena kolom itu kosong di semua pengisi, temuan tanpa kab_kode yang dicatat armada base provinsi
+   itu juga dikirim (supaya BPBD tidak melihat nol padahal ada); peramban membuang titik di luar poligon kab/kota atau provinsi akun (public/operasi_*.js, dalamPoligon). */
+async function hakBaca(env, req, kini) {
+  if (await adminOK(env, req, kini) || await stafPeran(env, req, PERAN_BACA) || await pemirsaLihat(env, req)) return {w: null};
+  if (req.method !== "GET" && req.method !== "HEAD") return null;
+  const a = await akunDariProfil(env, req, kini); if (a instanceof Response) return null;
+  const w = wilayahBpbd(a); return w ? {w, nyata: !a.dummy} : null;
+}
+const KODE_KAB = /^\d{2}\.\d{2}$/;
+export function temuanDalam(w, kabKode) {
+  if (kabKode == null || kabKode === "") return true;   // D23: SQL sudah membatasi ke armada base provinsi ini; poligon diperiksa di peramban
+  const s = String(kabKode);
+  if (KODE_KAB.test(s)) return s.slice(0, 2) === w.prov && (w.tingkat === "prov" || s === w.kab);
+  const kode = KODE_KAB.test(w.kab || "");
+  return dalamCakupanDalops({jenis: "bpbd", tingkat: w.tingkat, prov: w.prov, kab: kode ? w.kab : null, kabNama: kode ? null : w.kab}, s) === true;
+}
+const B_PROV = "SELECT id FROM op_base WHERE prov = ?", A_PROV = `SELECT registrasi FROM op_armada WHERE base_id IN (${B_PROV})`;
+/* potongan SQL + ikatan per peran: staf menerima "" dan [] (kueri lama byte demi byte) */
+const saring = w => ({
+  base: w ? ` AND base_id IN (${B_PROV})` : "", baseR: w ? ` AND r.base_id IN (${B_PROV})` : "", baseA: w ? ` AND a.base_id IN (${B_PROV})` : "",
+  reg: w ? ` AND registrasi IN (${A_PROV})` : "", kab: w ? ` AND (kab_kode LIKE ? OR kab_kode LIKE ? OR ((kab_kode IS NULL OR kab_kode = '') AND registrasi IN (${A_PROV})))` : "",
+  p: w ? [w.prov] : [], pk: w ? [`${w.prov}|%`, `${w.prov}.%`, w.prov] : []});
+
 async function peta(env, req, url, kini) {
-  if (!await adminOK(env, req, kini) && !await stafPeran(env, req, PERAN_BACA) && !await pemirsaLihat(env, req)) return gagal(403, "data operasi lapangan hanya untuk akun centurisk97, staf berperan, atau moderator");
+  const h = await hakBaca(env, req, kini);
+  if (!h) return gagal(403, "data operasi lapangan hanya untuk akun centurisk97, staf berperan, atau moderator");
   const t = url.searchParams.get("tanggal") ?? wib(kini);
   if (!tglSah(t)) return gagal(400, "tanggal harus YYYY-MM-DD yang sah");
-  const dum = stafNyata(req) ? "AND dummy = 0" : "";
+  const {w} = h, S = saring(w), dum = (w ? h.nyata : stafNyata(req)) ? "AND dummy = 0" : "";
   const Q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(r => r.results);
-  const [base, armada, gerak, temuan, renlap, target, hapus] = await Promise.all([
-    Q("SELECT * FROM op_base ORDER BY id"),
-    Q(`SELECT a.*, s.status, s.alasan, s.sumber FROM op_armada a LEFT JOIN op_armada_status s ON s.registrasi = a.registrasi AND s.tanggal = ? WHERE 1 = 1 ${dum.replace("dummy", "a.dummy")} ORDER BY a.base_id, a.registrasi`, t),
-    Q(`SELECT * FROM op_gerak WHERE tanggal = ? ${dum} ORDER BY jam_utc, id LIMIT 500`, t),
-    Q(`SELECT * FROM op_temuan WHERE tanggal = ? ${dum} ORDER BY registrasi, id LIMIT 500`, t),
-    Q(`SELECT * FROM op_renlap WHERE tanggal = ? ${dum} ORDER BY versi, base_id LIMIT 100`, t),
-    Q(`SELECT g.* FROM op_target g JOIN op_renlap r ON r.id = g.renlap_id WHERE r.tanggal = ? ${dum.replace("dummy", "r.dummy")} ORDER BY g.renlap_id, g.urut LIMIT 1000`, t),
+  const [base, armada, gerak, temuan0, renlap, target, hapus] = await Promise.all([
+    w ? Q("SELECT * FROM op_base WHERE prov = ? ORDER BY id", w.prov) : Q("SELECT * FROM op_base ORDER BY id"),
+    Q(`SELECT a.*, s.status, s.alasan, s.sumber FROM op_armada a LEFT JOIN op_armada_status s ON s.registrasi = a.registrasi AND s.tanggal = ? WHERE 1 = 1 ${dum.replace("dummy", "a.dummy")}${S.baseA} ORDER BY a.base_id, a.registrasi`, t, ...S.p),
+    Q(`SELECT * FROM op_gerak WHERE tanggal = ? ${dum}${S.reg} ORDER BY jam_utc, id LIMIT 500`, t, ...S.p),
+    Q(`SELECT * FROM op_temuan WHERE tanggal = ? ${dum}${S.kab} ORDER BY registrasi, id LIMIT 500`, t, ...S.pk),
+    Q(`SELECT * FROM op_renlap WHERE tanggal = ? ${dum}${S.base} ORDER BY versi, base_id LIMIT 100`, t, ...S.p),
+    Q(`SELECT g.* FROM op_target g JOIN op_renlap r ON r.id = g.renlap_id WHERE r.tanggal = ? ${dum.replace("dummy", "r.dummy")}${S.baseR} ORDER BY g.renlap_id, g.urut LIMIT 1000`, t, ...S.p),
     dihapusManual(env),
   ]);
+  const temuan = w ? temuan0.filter(x => temuanDalam(w, x.kab_kode)) : temuan0;
   /* butir yang dihapus manual (0126) tidak tampil; status gelar baru disembunyikan bila masih berasal dari isian manual (bot yang menulis sesudah hapus mengembalikannya) */
   const hilang = (tabel, id) => hapus.has(`${tabel}|${id}`);
   armada.forEach(a => { if (a.sumber === "manual" && hilang("op_armada_status", `${t}|${a.registrasi}`)) { a.status = null; a.alasan = null; a.sumber = null; } });
@@ -175,21 +207,23 @@ async function renlapMesin(env, req, url, kini) {
 }
 
 /* GET /api/operasi/nilai: hak baca sama dengan peta (akun centurisk97, staf PERAN_BACA, moderator), staf nyata tanpa dummy. Satu kueri per tabel; rentang maks 31 hari (kuota baca D1 Free). */
-async function nilai(env, req, url) {
-  if (!await adminOK(env, req) && !await stafPeran(env, req, PERAN_BACA) && !await pemirsaLihat(env, req)) return gagal(403, "nilai operasi lapangan hanya untuk akun centurisk97, staf berperan, atau moderator");
+async function nilai(env, req, url, kini) {
+  const h = await hakBaca(env, req, kini);
+  if (!h) return gagal(403, "nilai operasi lapangan hanya untuk akun centurisk97, staf berperan, atau moderator");
   const r = rentang(url, 31); if (r instanceof Response) return r;
-  const dum = stafNyata(req), A = [r.dari, r.sampai];
+  const {w} = h, S = saring(w), dum = w ? h.nyata : stafNyata(req), A = [r.dari, r.sampai];   // BPBD: masukan hitungNilai disaring ke daerahnya (ALGORITMA 7), rumus sama
   const Q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(x => x.results);
   const nd = dum ? "AND dummy = 0" : "";
   const [base, armada, status0, gerak0, temuan0, renlap, target, hapus] = await Promise.all([
-    Q("SELECT id, nama, prov, lat, lon FROM op_base ORDER BY id"),
-    Q(`SELECT registrasi, tipe, peran, base_id FROM op_armada WHERE 1 = 1 ${nd}`),
-    Q("SELECT tanggal, registrasi, status, sumber FROM op_armada_status WHERE tanggal BETWEEN ? AND ?", ...A),
-    Q(`SELECT id, tanggal, registrasi, jenis, jam_utc, lat, lon, rujukan FROM op_gerak WHERE tanggal BETWEEN ? AND ? ${nd} LIMIT 5000`, ...A),
-    Q(`SELECT id, tanggal, jam_utc, registrasi, lat, lon, status FROM op_temuan WHERE tanggal BETWEEN ? AND ? ${nd} LIMIT 5000`, ...A),
-    Q(`SELECT id, tanggal, versi, base_id FROM op_renlap WHERE tanggal BETWEEN ? AND ? ${nd}`, ...A),
-    Q(`SELECT g.renlap_id, g.lat, g.lon, g.jenis FROM op_target g JOIN op_renlap r ON r.id = g.renlap_id WHERE r.tanggal BETWEEN ? AND ? ${dum ? "AND r.dummy = 0" : ""}`, ...A), dihapusManual(env)]);
-  const status = status0.filter(x => !(x.sumber === "manual" && hapus.has(`op_armada_status|${x.tanggal}|${x.registrasi}`))), gerak = gerak0.filter(x => !hapus.has(`op_gerak|${x.id}`)), temuan = temuan0.filter(x => !hapus.has(`op_temuan|${x.id}`));
+    w ? Q("SELECT id, nama, prov, lat, lon FROM op_base WHERE prov = ? ORDER BY id", w.prov) : Q("SELECT id, nama, prov, lat, lon FROM op_base ORDER BY id"),
+    Q(`SELECT registrasi, tipe, peran, base_id FROM op_armada WHERE 1 = 1 ${nd}${S.base}`, ...S.p),
+    Q(`SELECT tanggal, registrasi, status, sumber FROM op_armada_status WHERE tanggal BETWEEN ? AND ?${S.reg}`, ...A, ...S.p),
+    Q(`SELECT id, tanggal, registrasi, jenis, jam_utc, lat, lon, rujukan FROM op_gerak WHERE tanggal BETWEEN ? AND ? ${nd}${S.reg} LIMIT 5000`, ...A, ...S.p),
+    Q(`SELECT id, tanggal, jam_utc, registrasi, lat, lon, status${w ? ", kab_kode" : ""} FROM op_temuan WHERE tanggal BETWEEN ? AND ? ${nd}${S.kab} LIMIT 5000`, ...A, ...S.pk),
+    Q(`SELECT id, tanggal, versi, base_id FROM op_renlap WHERE tanggal BETWEEN ? AND ? ${nd}${S.base}`, ...A, ...S.p),
+    Q(`SELECT g.renlap_id, g.lat, g.lon, g.jenis FROM op_target g JOIN op_renlap r ON r.id = g.renlap_id WHERE r.tanggal BETWEEN ? AND ? ${dum ? "AND r.dummy = 0" : ""}${S.baseR}`, ...A, ...S.p), dihapusManual(env)]);
+  const status = status0.filter(x => !(x.sumber === "manual" && hapus.has(`op_armada_status|${x.tanggal}|${x.registrasi}`))), gerak = gerak0.filter(x => !hapus.has(`op_gerak|${x.id}`));
+  const temuan = (w ? temuan0.filter(x => temuanDalam(w, x.kab_kode)).map(({kab_kode, ...x}) => x) : temuan0).filter(x => !hapus.has(`op_temuan|${x.id}`));
   let titik = null, alasanTitik = null;
   if (temuan.some(t => t.status === "clear")) {
     try {
@@ -219,18 +253,22 @@ function hitungK({aks, status, tem, menitTerbang}) {
 /* GET /api/operasi/monitor?dari=&sampai= (default hari ini WIB, maks 31 hari). Hak baca = nilai/peta. Aksi = gerak berangkat (sortie atau laporan drop) bermisi wb/patroli/omc;
    hasil hanya dinilai untuk wb (padam/masih_api dari cron FIRMS, tanpa baris hasil: menunggu bila koordinat+jam ada), patroli dan omc = tak_dinilai. */
 async function monitor(env, req, url, kini) {
-  if (!await adminOK(env, req) && !await stafPeran(env, req, PERAN_BACA) && !await pemirsaLihat(env, req)) return gagal(403, "monitor operasi udara hanya untuk akun centurisk97, staf berperan, atau moderator");
+  const hk = await hakBaca(env, req, kini);
+  if (!hk) return gagal(403, "monitor operasi udara hanya untuk akun centurisk97, staf berperan, atau moderator");
   const u = new URL(url); for (const k of ["dari", "sampai"]) if (!u.searchParams.has(k)) u.searchParams.set(k, wib(kini));
   const r = rentang(u, 31); if (r instanceof Response) return r;
-  const nd = stafNyata(req) ? "AND g.dummy = 0" : "", A = [r.dari, r.sampai], Q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(x => x.results);
+  const {w} = hk, nd = (w ? hk.nyata : stafNyata(req)) ? "AND g.dummy = 0" : "", A = [r.dari, r.sampai], Q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(x => x.results);
+  /* BPBD (ALGORITMA 7): ?3 = kode provinsi (temuan: ?3 dan ?4 = awalan kab_kode); staf tanpa potongan dan tanpa ikatan tambahan */
+  const reg3 = w ? " AND registrasi IN (SELECT registrasi FROM op_armada WHERE base_id IN (SELECT id FROM op_base WHERE prov = ?3))" : "", P = w ? [...A, w.prov] : A;
   const [armada, gerak0, foto, status0, tem0, hapus] = await Promise.all([
-    Q(`SELECT registrasi, base_id, peran FROM op_armada ${nd ? "WHERE dummy = 0" : ""}`),
+    w ? Q(`SELECT registrasi, base_id, peran FROM op_armada WHERE ${nd ? "dummy = 0 AND " : ""}base_id IN (SELECT id FROM op_base WHERE prov = ?)`, w.prov) : Q(`SELECT registrasi, base_id, peran FROM op_armada ${nd ? "WHERE dummy = 0" : ""}`),
     Q(`SELECT g.id, g.tanggal, g.registrasi, g.jenis, g.jam_utc, g.misi, g.lokasi, g.lat, g.lon, g.rujukan, g.alasan, h.sumber_lokasi, h.hasil, h.titik_dekat, h.drops, h.liter, h.lapor, h.luas_terbakar_ha, h.luas_padam_ha, h.menit_terbang
-      FROM op_gerak g LEFT JOIN op_gerak_hasil h ON h.gerak_id = g.id WHERE g.tanggal BETWEEN ?1 AND ?2 ${nd} ORDER BY g.jam_utc, g.id LIMIT 3000`, ...A),
-    Q("SELECT id, gerak_id, coalesce(jam_utc, diterima) jam_utc, lat, lon FROM op_foto WHERE gerak_id IN (SELECT id FROM op_gerak WHERE tanggal BETWEEN ?1 AND ?2) ORDER BY 3, id LIMIT 5000", ...A),
-    Q("SELECT tanggal, registrasi, status, sumber FROM op_armada_status WHERE tanggal BETWEEN ?1 AND ?2", ...A),
-    Q(`SELECT id, tanggal, jam_utc, registrasi, lat, lon, status FROM op_temuan g WHERE tanggal BETWEEN ?1 AND ?2 ${nd} LIMIT 5000`, ...A), dihapusManual(env)]);
-  const status = status0.filter(x => !(x.sumber === "manual" && hapus.has(`op_armada_status|${x.tanggal}|${x.registrasi}`))), tem = tem0.filter(x => !hapus.has(`op_temuan|${x.id}`));
+      FROM op_gerak g LEFT JOIN op_gerak_hasil h ON h.gerak_id = g.id WHERE g.tanggal BETWEEN ?1 AND ?2 ${nd}${reg3.replace("registrasi IN", "g.registrasi IN")} ORDER BY g.jam_utc, g.id LIMIT 3000`, ...P),
+    Q(`SELECT id, gerak_id, coalesce(jam_utc, diterima) jam_utc, lat, lon FROM op_foto WHERE gerak_id IN (SELECT id FROM op_gerak WHERE tanggal BETWEEN ?1 AND ?2${reg3}) ORDER BY 3, id LIMIT 5000`, ...P),
+    Q(`SELECT tanggal, registrasi, status, sumber FROM op_armada_status WHERE tanggal BETWEEN ?1 AND ?2${reg3}`, ...P),
+    Q(`SELECT id, tanggal, jam_utc, registrasi, lat, lon, status${w ? ", kab_kode" : ""} FROM op_temuan g WHERE tanggal BETWEEN ?1 AND ?2 ${nd}${w ? " AND (kab_kode LIKE ?4 OR kab_kode LIKE ?5 OR ((kab_kode IS NULL OR kab_kode = '') AND registrasi IN (SELECT registrasi FROM op_armada WHERE base_id IN (SELECT id FROM op_base WHERE prov = ?3))))" : ""} LIMIT 5000`, ...(w ? [...A, w.prov, `${w.prov}|%`, `${w.prov}.%`] : A)), dihapusManual(env)]);
+  const status = status0.filter(x => !(x.sumber === "manual" && hapus.has(`op_armada_status|${x.tanggal}|${x.registrasi}`)));
+  const tem = (w ? tem0.filter(x => temuanDalam(w, x.kab_kode)).map(({kab_kode, ...x}) => x) : tem0).filter(x => !hapus.has(`op_temuan|${x.id}`));
   const gerak = gerak0.filter(x => !hapus.has(`op_gerak|${x.id}`)).map(x => hapus.has(`op_gerak_hasil|${x.id}`) ? {...x, drops: null, liter: null, lapor: null, luas_terbakar_ha: null, luas_padam_ha: null, menit_terbang: null} : x);
   const am = new Map(armada.map(a => [a.registrasi, a]));
   const aksi = gerak.filter(g => g.jenis === "berangkat").flatMap(g => {
@@ -271,9 +309,11 @@ async function jejak(env, req, url, kini) {
 
 /* GET /api/operasi/foto/:id -> byte foto dari R2. Hak baca sama; privat (data operasional). */
 async function fotoBerkas(env, req, url, kini, ctx, id) {
-  if (!await adminOK(env, req) && !await stafPeran(env, req, PERAN_BACA) && !await pemirsaLihat(env, req)) return gagal(403, "foto operasi hanya untuk akun centurisk97, staf berperan, atau moderator");
+  const h = await hakBaca(env, req, kini);
+  if (!h) return gagal(403, "foto operasi hanya untuk akun centurisk97, staf berperan, atau moderator");
   if (!env.MEDIA) return gagal(503, "penyimpanan belum aktif");
-  const r = await env.DB.prepare("SELECT w.berkas, w.tipe FROM op_foto f JOIN wa_masuk w ON w.id = f.wa_id WHERE f.id = ?").bind(Number(id)).first();
+  /* BPBD: hanya foto yang terpasang ke gerak armada base provinsinya (ALGORITMA 7); foto lain 404, sama dengan foto yang tidak ada */
+  const S = saring(h.w), r = await env.DB.prepare(`SELECT w.berkas, w.tipe FROM op_foto f JOIN wa_masuk w ON w.id = f.wa_id WHERE f.id = ?${h.w ? ` AND f.gerak_id IN (SELECT id FROM op_gerak WHERE 1 = 1${S.reg})` : ""}`).bind(Number(id), ...S.p).first();
   const o = r?.berkas && await env.MEDIA.get(r.berkas); if (!o) return gagal(404, "foto tidak ada");
   return new Response(o.body, {headers: {"content-type": /^image\/(jpeg|png|webp)$/.test(r.tipe || "") ? r.tipe : "application/octet-stream", "cache-control": "private, no-store", "x-content-type-options": "nosniff", "content-security-policy": "sandbox"}});
 }

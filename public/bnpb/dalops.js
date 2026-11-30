@@ -8,6 +8,52 @@
   "use strict";
   const {ikon, h, F, PROV} = window.Wilayah, H = window.DalopsHitung;
   const app = document.getElementById("app"), NS = "http://www.w3.org/2000/svg";
+  /* ---------- mode BPBD (cakupan-wilayah CW-04, KEPUTUSAN D5 D6 D9 D15, DESAIN-TEKNIS 6): halaman yang sama dibuka di /instansi/dalops.
+     Data dari /api/instansi/dalops (tersaring Worker), identitas dari /api/instansi/saya, menu dari /api/instansi/peta-situs.
+     Bagian staf (logbook, meja, Laporan Masuk, dampak per desa, Lifeline, kabar luar, semua tulisan) tidak dirakit.
+     Data publik (status.json, gunung api, karhutla sistem) disaring tampilannya dengan cocok() wilayah_bpbd.js. Mode staf tidak berubah. ---------- */
+  const BPBD = location.pathname.startsWith("/instansi/");
+  const DASAR = BPBD ? "/api/instansi/dalops" : "/api/dalops";
+  const MP = BPBD ? null : window.MenuPusdalops;   // panel kiri Pusdalops hanya untuk staf
+  let WB = null, WBM = null;   // wilayah akun {tingkat, prov, kab, label} dan modul /inti/wilayah_bpbd.js
+  const dalamWil = (prov, nama) => !BPBD || (!!WB && WBM.cocok(WB, prov, nama));
+  const dalamKode = kode => { const s = String(kode || ""), i = s.indexOf("|"); return i > 0 && dalamWil(s.slice(0, i), s.slice(i + 1)); };
+  /* pagar fetch mode BPBD (H.bolehBpbd): rute staf dan tulisan tidak pernah dipanggil dari halaman ini, juga dari modul bersama yang dimuatnya */
+  function pagarFetch() {
+    const asli = window.fetch.bind(window);
+    window.fetch = (masuk, opsi) => {
+      const url = typeof masuk === "string" || masuk instanceof URL ? String(masuk) : masuk?.url, metode = opsi?.method || masuk?.method || "GET";
+      return H.bolehBpbd(url, metode, location.origin) ? asli(masuk, opsi) : Promise.reject(new TypeError("Rute ini tidak dipanggil di Dalops BPBD"));
+    };
+  }
+  /* menu staf yang dipasang menu_pusdalops.js dilepas: BPBD memakai menu pintu instansi */
+  function lepasMenuStaf() {
+    document.documentElement.classList.remove("mp-pra"); document.body.classList.remove("mp-model-a");
+    document.querySelectorAll("aside.mp-side, header.ad-top .mp-menu, nav.mp-sub, .mp-a > .db-tarik").forEach(e => e.remove());
+    const w = document.querySelector(".mp-a"); if (w) w.replaceWith(...w.childNodes);
+  }
+  async function pasangMenuInstansi() {
+    const kepala = document.querySelector("header.ad-top"); if (!kepala || kepala.querySelector(".dl-nav")) return;
+    let pintu; try { const r = await fetch("/api/instansi/peta-situs", {credentials: "same-origin"}); if (r.ok) pintu = (await r.json()).find(p => p?.pintu === "instansi"); } catch (e) {}
+    const butir = (pintu?.grup || []).flatMap(g => Array.isArray(g?.butir) ? g.butir : []).filter(b => typeof b?.rute === "string" && /^\/(?![\/\\])[^\s"'<>\\:]*$/.test(b.rute) && typeof b.nama === "string");
+    const nav = h("nav", {class: "dl-nav", "aria-label": "Menu instansi"}, ...(butir.length ? butir : [{rute: "/instansi", nama: "Beranda instansi"}])
+      .map(b => h("a", {href: b.rute, teks: b.nama, "aria-current": b.rute === location.pathname.replace(/\/$/, "") ? "page" : null})));
+    kepala.append(nav);
+  }
+  async function siapkanBpbd() {
+    try {
+      const m = await import("/inti/wilayah_bpbd.js");
+      WBM = m; WB = await m.dariInstansi(); m.pasangCss();   // satu janji /api/instansi/saya bersama modul lain; gagal atau tanpa sesi profil = null
+    } catch (e) { return false; }
+    return !!WB;
+  }
+  /* terbang ke daerah akun sekali, tanpa animasi (wilayah_bpbd.terbang); peta sesudahnya ikut kamera bersama */
+  const terbangBpbd = async peta => {
+    if (!BPBD || !WB || !peta || window.DalopsKamera?.c) return;
+    const g = await ambilGeo(`/geo/kabupaten/${WB.prov}.json`);
+    WBM.terbang(peta, WB, g?.features, {prov: () => WB.prov, nama: f => f?.properties?.kab});
+  };
+  const kosongWil = (benda = "kejadian") => h("p", {class: "dl-redup dl-kosong-wil", teks: WBM.kosong(WB, benda)});   // teks bersama wilayah_bpbd.js (D3)
   const KURANG = {kk: ["KK terdampak", "sosial"], jiwa: ["Jiwa terdampak", "personel"], kk_u: ["KK pengungsi", "tenda"], mengungsi: ["Jiwa pengungsi", "tenda"], tinggi: ["Tinggi air", "air"], kec: ["Kecamatan", "pin"], desa: ["Desa/kel.", "pin"], upaya: ["Upaya penanganan", "personel"]};
   const URUT_KURANG = ["kk", "jiwa", "kk_u", "mengungsi", "tinggi", "kec", "desa", "upaya"];
   const IK_LEVEL = ["ok", "peringatan", "peringatan", "peringatan"];
@@ -49,7 +95,7 @@
   const ikonWA = () => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("class", "dl-wa-ikon");
     const p = document.createElementNS(NS, "path"); p.setAttribute("d", "M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41");
     s.appendChild(p); return s; };
-  const tombolWA = (x, teks, apa) => h("a", {class: "dl-ikon dl-wa", href: "https://wa.me/?text=" + encodeURIComponent(teks), target: "_blank", rel: "noopener",
+  const tombolWA = (x, teks, apa) => BPBD ? null : h("a", {class: "dl-ikon dl-wa", href: "https://wa.me/?text=" + encodeURIComponent(teks), target: "_blank", rel: "noopener",
     "aria-label": `Kirim ${apa} ${x.nama} lewat WhatsApp`, "data-tip": `<b>Kirim lewat WhatsApp</b><br>${apa}, pilih grup BPBD-nya`}, ikonWA());
   /* korban gempa dst (kolom md, hilang, status_darurat bila dilaporkan): merah menonjol, status darurat label kuning; aman bila kosong */
   const korbanChip = (teks, ik, nada) => { const e = label(teks, ik, nada); e.classList.add("dl-korban"); return e; };
@@ -58,7 +104,8 @@
   const chipKorban = x => (x.md > 0 || x.hilang > 0 || x.status_darurat) ? h("div", {class: "dl-chips dl-korban-baris"},
     x.md > 0 ? korbanChip(F(x.md) + " meninggal", "peringatan", "merah") : null, x.hilang > 0 ? korbanChip(F(x.hilang) + " hilang", "peringatan", "merah") : null,
     x.status_darurat ? label(tglDarurat(x.status_darurat), "peringatan", "kuning") : null) : null;
-  const kab = (x, prov) => h("div", {class: "dl-kab"}, h("b", {teks: x.nama}), prov ? h("span", {class: "bn-label", teks: namaProv(x.prov_kode, x.prov)}) : null);
+  const pilTingkatProv = x => x.tingkat_provinsi ? label("tingkat provinsi", "pin", "abu") : null;   // baris tingkat provinsi untuk akun BPBD kab (cakupan-wilayah Q2)
+  const kab = (x, prov) => h("div", {class: "dl-kab"}, h("b", {teks: x.nama}), prov ? h("span", {class: "bn-label", teks: namaProv(x.prov_kode, x.prov)}) : null, pilTingkatProv(x));
   const td = (isi, n) => h("td", {class: n ? "n" : null}, isi);
   const kosong = (ik, teks) => h("div", {class: "lb-kosong"}, ikon(ik), h("span", {teks}));
   const pesan = (teks, tautan) => app.replaceChildren(h("div", {class: "bn-blok"}, h("p", {class: "lb-p", teks}), tautan || null));
@@ -108,6 +155,9 @@
   }
 
   function kartuMasuk(s) {
+    if (BPBD) return app.replaceChildren(h("div", {class: "bn-blok dl-masuk"}, h("h2", {teks: "Pilih profil dulu"}),
+      h("p", {class: "lb-p", teks: s === 403 ? "Akun ini belum berhak membuka Pantau Dalops untuk BPBD." : "Pantau Dalops untuk BPBD dibuka dari beranda instansi sesudah memilih profil dan memasukkan PIN."}),
+      h("a", {class: "bn-tombol dl-masuk-tb", href: "/instansi", teks: "Buka beranda instansi"})));
     app.replaceChildren(h("div", {class: "bn-blok dl-masuk"}, h("h2", {teks: "Masuk staf"}),
       h("p", {class: "lb-p", teks: s === 403 ? "Akunmu belum berhak membuka Pantau Banjir Dalops. Hanya peran Pusdalops, Koordinator Pusdalops, dan Pimpinan yang boleh. Minta Super Admin menambah perannya." : "Pantau Banjir Dalops hanya untuk staf Pusdalops BNPB. Masuk dulu dengan akun staf, lalu buka halaman ini lagi."}),
       h("a", {class: "bn-tombol dl-masuk-tb", href: "/masuk?ke=" + encodeURIComponent(location.pathname + location.search), teks: "Masuk staf"})));
@@ -190,6 +240,7 @@
     segar(); return w;
   }
   function pilihWilayah(kodes, berubah) {
+    if (BPBD) return {el: [], aktif: () => false, cocok: () => true};   // pemilih di luar cakupan tidak tampil: data sudah satu wilayah akun
     const sar = {pulau: "", prov: ""}, urutP = Object.values(PULAU);
     const pilihan = (lbl, ik, isi) => h("div", {class: "dl-pilih"}, ikon(ik), h("span", {class: "dl-pilih-t", teks: lbl}), hiasPilih(isi));
     const opsi = (semua, xs) => [h("option", {value: "", teks: semua}), ...xs.map(([v, t]) => h("option", {value: v, teks: t}))];
@@ -335,7 +386,7 @@
     const tPra = J.pra === false ? [] : [[1, "waspada"], [2, "siaga"], [3, "awas"]].map(([l, v]) => [v, H.NAMA_LEVEL[l], "peringatan", waspada.filter(x => x.maks === l).length]).filter(x => x[3]).map(tombolSar);
     legenda.querySelector("b")?.remove(); wadah.append(legenda);   /* legenda di dalam peta, kiri bawah di atas bilah ringkasan (pemilik 11 Nov 2026) */    // legenda di bawah peta, dalam pil (sistem desain dashboard D16)
     wadah.append(h("div", {class: "dl-peta-alat"}, tKej.length ? h("div", {class: "dl-saring", role: "group", "aria-label": "Saring wilayah kejadian"}, tKej) : null, tPra.length ? h("div", {class: "dl-saring", role: "group", "aria-label": "Saring prakiraan"}, tPra) : null, ...(kontrol ? [kontrol] : [])));   // legenda tengah bawah; tombol Buka semua di samping +/−
-    peta.touchZoomRotate.disableRotation(); KAM.ikat(peta);
+    peta.touchZoomRotate.disableRotation(); KAM.ikat(peta); terbangBpbd(peta);
     const css = getComputedStyle(document.documentElement), warna = n => css.getPropertyValue(n).trim();
     peta.on("load", () => {
       peta.addSource("kab", {type: "geojson", data: {type: "FeatureCollection", features: fitur}});
@@ -388,7 +439,7 @@
         const kode = e.features[0].properties.kode, x = perKab.get(kode); if (!x) return;
         if (kode === kodePop) return;
         kodePop = kode;
-        pop.setLngLat(e.lngLat).setDOMContent(kartuKab(x, kontak(daftarKantor, x))).addTo(peta);
+        pop.setLngLat(e.lngLat).setDOMContent(kartuKab(x, BPBD ? null : kontak(daftarKantor, x))).addTo(peta);
         const el = pop.getElement(); el.addEventListener("mouseenter", tahan); el.addEventListener("mouseleave", tutup);
       };
       peta.on("mousemove", "kab-isi", tampil);
@@ -455,7 +506,7 @@
   let dialog;
   /* penduduk dan sarana dalam 1, 5, 10 km dari PERKIRAAN pusat desa (x.pusat dari dalops_banjir.beri_pusat, data/kajian-bnpb/inarisk K6 Q6):
      hanya kejadian dengan tepat satu desa yang cocok; tanpa titik tidak tampil */
-  const sekitarDesa = x => x.pusat && x.pusat.dasar === "pusat_desa" && globalThis.DampakRadius
+  const sekitarDesa = x => !BPBD && x.pusat &&x.pusat.dasar === "pusat_desa" && globalThis.DampakRadius
     ? [h("h3", {class: "dl-sub", teks: "Penduduk dan sarana sekitar perkiraan pusat desa"}), DampakRadius.tabel(x.pusat.lat, x.pusat.lon, [1, 5, 10], {judul: false, kaki: false})] : [];
   function bukaHistori(x, sub) {
     const rw = (x.riwayat || []).slice().reverse(), denganKondisi = !x.provinsi && !x.tingkatKec;
@@ -513,7 +564,7 @@
       const baris = [];
       for (const x of r.baris.slice().sort((a, b) => a.surut - b.surut || a.nama.localeCompare(b.nama))) {
         const tombol = h("button", {type: "button", class: "dl-buka dl-buka-kab", "aria-expanded": "false"}, h("b", {teks: x.nama}));
-        const tr = h("tr", {class: "dl-kab-baris"}, h("td", {class: "dl-wil", "data-v": x.nama}, tombol, chipKorban(x)), tdv(F(x.id.length), x.id.length), tdv(surutLabel(x.surut), x.surut ? J.ya_k : J.tidak_k), tdv(F(H.lama(x, hari)), H.lama(x, hari)), selMulai(x.mulai || x.terakhir), selSelesai(x.surut, x.terakhir),
+        const tr = h("tr", {class: "dl-kab-baris"}, h("td", {class: "dl-wil", "data-v": x.nama}, tombol, chipKorban(x), pilTingkatProv(x)), tdv(F(x.id.length), x.id.length), tdv(surutLabel(x.surut), x.surut ? J.ya_k : J.tidak_k), tdv(F(H.lama(x, hari)), H.lama(x, hari)), selMulai(x.mulai || x.terakhir), selSelesai(x.surut, x.terakhir),
           tdv(angka(x.kk), x.kk), tdv(angka(x.jiwa), x.jiwa), tdv(angka(x.kk_u), x.kk_u), tdv(angka(x.mengungsi), x.mengungsi), tdv(tinggi(x.tinggi_cm), x.tinggi_cm?.[1]), tdv(H.tglPendek(x.terakhir), x.terakhir.replace(/-/g, "")),
           h("td", null, h("div", {class: "dl-aksi"}, tombolHistori(x), x.surut ? null : tombolWA(x, H.pesanWA({...x, kurang: []}, H.KATA[J.k]), "permintaan pembaruan"))));
         /* kecamatan lalu desa: baris tabel bertingkat, sama dengan provinsi dan kab/kota */
@@ -600,6 +651,7 @@
   const chipTindak = (xs, ik, nada) => xs?.length ? h("div", {class: "dl-chips"}, xs.map(t => label(t, ik, nada))) : h("span", {class: "dl-redup", teks: "–"});
   function bagianUpaya(pekan, hari) {
     const belum = pekan.filter(x => !x.surut), lapor = belum.filter(x => upayaKini(x, hari)).length;
+    if (BPBD && !pekan.length) return null;   // mode BPBD tanpa kejadian: cukup baris "Belum ada kejadian tercatat" di Kondisi terkini
     if (!belum.length) return bagian("upaya", "personel", "Penanganan dan bantuan", `Semua wilayah ${J.kata} sepekan ${J.ya_k}`, kosong("ok", "Tidak ada penanganan yang masih berjalan."));
     let n = 0;
     const tb = kelompokProv(belum).map(([p, xs]) => tbodyProv(namaProv(p, xs[0].prov), `${F(xs.length)} kab/kota`, null, 8, xs.map(x =>
@@ -636,11 +688,13 @@
   /* ---------- lintas bencana (pemilik 12 Nov 2026): Kabar luar dan Kelengkapan data memuat SEMUA jenis berformat logbook (karhutla dan gunung api
      punya layar sendiri), disaring Bencana, Provinsi, Kab/kota; saringan daerah = semua bencana di wilayah itu. Data yang kurang diekspor ke WA
      (satu pesan) dan Excel (.xlsx, penulis di dalops_hitung.js). Saringan bersama semua panel dan hanya mengganti hidden (INP). ---------- */
-  const LINTAS = Object.keys(JN);
+  const LINTAS = Object.keys(JN).filter(j => !BPBD || j !== "udara");   // udara belum dibuka untuk BPBD (KEPUTUSAN D12)
   const dataJenis = {};   // jenis -> janji isi /api/dalops/<jenis> (null bila belum diunggah atau gagal)
-  const ambilJenis = j => dataJenis[j] ||= fetch("/api/dalops/" + j, {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null);
-  let statusJson = null;   // PK-2 (K4): prakiraan tiga hari dari /prediksi/data/prediksi.json, dalam bentuk status lama (H.statusDariPrediksi); diambil sekali
-  const muatStatus = () => statusJson || (statusJson = window.DalopsPrakiraan.prediksi().then(p => p?.kab && window.Besok ? H.statusDariPrediksi(p, window.Besok.levelSel) : null));
+  /* mode BPBD: baris tingkat provinsi diberi nama provinsinya (bukan kab pertama di barisnya) */
+  const namaiBaris = d => { if (BPBD && Array.isArray(d?.kejadian)) for (const k of d.kejadian) if (k?.tingkat_provinsi) k.kab = [namaProv(k.prov_kode, k.prov)]; return d; };
+  const ambilJenis = j => dataJenis[j] ||= fetch(DASAR + "/" + j, {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).then(namaiBaris).catch(() => null);
+  let statusJson = null;   // PK-2 (K4): prakiraan tiga hari dari /prediksi/data/prediksi.json, dalam bentuk status lama (H.statusDariPrediksi); diambil sekali; mode BPBD hanya kab wilayah akun
+  const muatStatus = () => statusJson || (statusJson = window.DalopsPrakiraan.prediksi().then(p => p?.kab && window.Besok ? H.statusDariPrediksi(p, window.Besok.levelSel) : null).then(st => BPBD ? H.saringStatus(st, dalamKode) : st));
   const SL = {jn: "", prov: "", kab: ""};
   const pakaiJ = (j, fn) => { const lama = J; J = JN[j]; try { return fn(); } finally { J = lama; } };
   const namaJenis = j => JN[j].kata[0].toUpperCase() + JN[j].kata.slice(1);
@@ -655,7 +709,7 @@
     for (const [j, d] of await Promise.all(LINTAS.map(async j => [j, await ambilJenis(j)]))) {
       if (!Array.isArray(d?.kejadian)) continue;
       const kel = H.kelompok(d.kejadian, d.hari), sk = st && JN[j].pra !== false ? H.statusKab(st, JN[j].lv) : null;
-      for (const x of kel) if (!x.surut && x.luar) out.luar.push({...x, jn: j, hari: d.hari});
+      if (!BPBD) for (const x of kel) if (!x.surut && x.luar) out.luar.push({...x, jn: j, hari: d.hari});   // mode BPBD: bagian Kabar luar tidak dirakit (D6)
       for (const x of H.perluDitanya(kel, d.hari, H.KATA[JN[j].k])) out.tanya.push({...x, jn: j, hari: d.hari, sk});
     }
     return out;
@@ -719,10 +773,10 @@
     const pilih = (kunci, aria, ...opsi) => h("div", {class: "dl-pilih dl-sl-p"}, ikon(IK_SL[kunci]), h("span", {class: "dl-pilih-t", teks: aria}), hiasPilih(h("select", {"data-sl": kunci, "aria-label": "Saring " + aria.toLowerCase()}, ...opsi)));
     const w = h("div", {class: "dl-sl", role: "group", "aria-label": "Saring daerah dan bencana"},
       pilih("jn", "Bencana", op("", "Semua bencana"), ...jn.map(j => op(j, namaJenis(j)))),
-      pilih("prov", "Provinsi", op("", "Semua provinsi"), ...prov.map(([k, t]) => op(k, t))),
-      pilih("kab", "Kab/kota", op("", "Semua kab/kota")),
+      BPBD ? null : pilih("prov", "Provinsi", op("", "Semua provinsi"), ...prov.map(([k, t]) => op(k, t))),   // mode BPBD: pemilih di luar cakupan tidak tampil
+      BPBD && WB?.tingkat === "kab" ? null : pilih("kab", "Kab/kota", op("", "Semua kab/kota")),
       ekspor ? h("div", {class: "dl-sl-ek"},
-        h("button", {type: "button", class: "dl-sl-b", "data-ekspor": "wa"}, ikonWA(), h("span", {teks: "Kirim WA"})),
+        BPBD ? null : h("button", {type: "button", class: "dl-sl-b", "data-ekspor": "wa"}, ikonWA(), h("span", {teks: "Kirim WA"})),
         h("button", {type: "button", class: "dl-sl-b", "data-ekspor": "xlsx"}, ikon("unduh"), h("span", {teks: "Unduh Excel"}))) : null);
     w.addEventListener("change", e => { const k = e.target.dataset?.sl; if (!k) return; SL[k] = e.target.value; if (k === "prov") SL.kab = ""; segarkan(); });
     w.addEventListener("click", e => { const b = e.target.closest("[data-ekspor]"); if (b) { b.setAttribute("aria-busy", "true"); nanti(() => (b.dataset.ekspor === "wa" ? kirimWA() : unduhExcel()).finally(() => b.removeAttribute("aria-busy"))); } });
@@ -763,7 +817,7 @@
       if (w._prov !== SL.prov) {   // daftar kab/kota hanya bergantung pada provinsi
         w._prov = SL.prov;
         const kabs = new Map(w._semua.filter(x => !SL.prov || x.prov_kode === SL.prov).map(x => [x.kab_kode, x.nama]));
-        w.querySelector('[data-sl="kab"]').replaceChildren(h("option", {value: "", teks: "Semua kab/kota"}), ...[...kabs].sort((a, b) => a[1].localeCompare(b[1])).map(([v, t]) => h("option", {value: v, teks: t})));
+        w.querySelector('[data-sl="kab"]')?.replaceChildren(h("option", {value: "", teks: "Semua kab/kota"}), ...[...kabs].sort((a, b) => a[1].localeCompare(b[1])).map(([v, t]) => h("option", {value: v, teks: t})));
       }
       for (const s of w.querySelectorAll("[data-sl]")) if (s.value !== SL[s.dataset.sl]) s.value = SL[s.dataset.sl];
     }
@@ -810,7 +864,7 @@
 
   /* ---------- tren kejadian per tahun dan per periode dari logbook (dalops_tren.js; pemilik 13 Nov 2026) ---------- */
   function bagianTren() {
-    if (!window.DalopsTren) return null;
+    if (!window.DalopsTren || BPBD) return null;   // mode BPBD: seri logbook nasional tidak ditampilkan (KEPUTUSAN D16)
     const w = h("div", {class: "dl-isi"}, kosong("tunggu", "Memuat tren kejadian…"));
     const s = bagian("tren", "kalender", "Tren kejadian", "Tren kejadian " + J.kata + " menurut logbook Pusdalops", w);
     window.DalopsTren.isi(w, J.k, hiasPilih).then(pasangTip);
@@ -819,7 +873,7 @@
 
   /* ---------- ringkasan Status Lifeline per kejadian aktif (dalops_lifeline.js, LF-07); dimuat hanya saat dibuka ---------- */
   function bagianLifeline() {
-    if (!window.DalopsLifeline?.JENIS[J.k]) return null;
+    if (BPBD || !window.DalopsLifeline?.JENIS[J.k]) return null;   // mode BPBD: Lifeline tidak dirakit (cakupan-wilayah Q9)
     const w = h("div", {class: "dl-isi"}), jenis = J.k;
     const d = h("details", {class: "dl-lf"}, h("summary", {teks: "Lihat status layanan kejadian aktif"}), w);
     d.addEventListener("toggle", () => { if (d.open && !d.dataset.muat) { d.dataset.muat = 1; window.DalopsLifeline.isi(w, jenis, {h, F}); } });
@@ -915,14 +969,14 @@
   /* ---------- log tindak lanjut Usulan langkah (data/kajian-bnpb/tindak-langkah/): status per langkah, catatan, riwayat; GET sekali, simpan per langkah ---------- */
   const ST_TL = {belum: ["Belum", "tunggu"], proses: ["Dikerjakan", "lanjut"], selesai: ["Selesai", "ok"]};
   let TL = null;   // janji {boleh_tulis, peta: Map kunci -> butir} atau null bila rute belum aktif
-  const muatTL = () => TL ||= fetch("/api/dalops/tindak", {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null)
-    .then(d => { if (!d) { TL = null; return null; } return {boleh_tulis: !!d.boleh_tulis, peta: new Map(d.butir.map(b => [b.kunci, b]))}; });   // gagal: dicoba lagi saat render berikutnya
+  const muatTL = () => TL ||= fetch(DASAR + "/tindak", {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(d => { if (!d) { TL = null; return null; } return {boleh_tulis: !BPBD && !!d.boleh_tulis, peta: new Map(d.butir.map(b => [b.kunci, b]))}; });   // mode BPBD: baca saja (K2)   // gagal: dicoba lagi saat render berikutnya
   const jamWib = ms => { const d = new Date(ms + 7 * 36e5).toISOString(); return `${H.tglPendek(d.slice(0, 10))} ${d.slice(11, 16)} WIB`; };
   function tandaTL(b, butir) {
     const st = butir?.status || "belum", [t, ik] = ST_TL[st];
     b.dataset.st = st; b.hidden = false;
     b.replaceChildren(ikon(ik), h("span", {teks: st === "selesai" && butir ? `${t} ${H.tglPendek(new Date(butir.waktu + 7 * 36e5).toISOString().slice(0, 10))}` : t}));
-    b.title = butir ? `${t}, ${butir.oleh_nama}, ${jamWib(butir.waktu)}${butir.catatan ? ": " + butir.catatan : ""}` : "Belum ada tindak lanjut tercatat";
+    b.title = butir ? `${t}, ${butir.oleh_nama}, ${jamWib(butir.waktu)}${butir.catatan && !BPBD ? ": " + butir.catatan : ""}` : "Belum ada tindak lanjut tercatat";
   }
   function hitungPita(tb) {
     const bs = [...tb.querySelectorAll(".dl-st-tl")], n = bs.filter(b => b.dataset.st === "selesai").length, e = tb.querySelector(".dl-tl-n");
@@ -943,7 +997,7 @@
     tutup.addEventListener("click", () => dialog.close());
     const rw = h("div", {class: "dl-tl-rw"}, h("p", {class: "dl-redup", teks: "Memuat riwayat…"}));
     let form = null;
-    if (d.boleh_tulis) {
+    if (d.boleh_tulis && !BPBD) {   // mode BPBD: tanpa tombol ubah dan tanpa kolom catatan (Q10)
       let pilih = kini?.status || "proses";
       const opsi = Object.entries(ST_TL).map(([k, [t, ik]]) => h("button", {type: "button", "data-st": k, "aria-pressed": String(k === pilih)}, ikon(ik), h("span", {teks: t})));
       const deret = h("div", {class: "dl-tl-pilih", role: "group", "aria-label": "Status langkah"}, ...opsi);
@@ -969,9 +1023,13 @@
         h("div", null, h("h2", {id: "dl-dialog-judul", teks: `${b.dataset.jenis} ${b.dataset.nama}`}), h("p", {class: "dl-sub", teks: b.dataset.langkah})), tutup),
       h("div", {class: "dl-gulir"}, form, rw));
     dialog.showModal();
-    fetch("/api/dalops/tindak/riwayat?kunci=" + encodeURIComponent(kunci), {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null).then(xs => {
+    fetch(DASAR + "/tindak/riwayat?kunci=" + encodeURIComponent(kunci), {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null).then(xs => {
       if (!xs) return rw.replaceChildren(h("p", {class: "dl-redup", teks: "Riwayat gagal dimuat."}));
       if (!xs.length) return rw.replaceChildren(h("p", {class: "dl-redup", teks: "Belum ada tindak lanjut tercatat."}));
+      if (BPBD) return rw.replaceChildren(h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, h("table", {class: "ad-tabel dl-tabel"},   // mode BPBD: tanpa kolom catatan
+        h("thead", null, h("tr", null, ["Waktu", "Pengisi", "Status"].map(k => h("th", {scope: "col", teks: k})))),
+        h("tbody", null, xs.map(x => h("tr", {title: x.langkah || ""}, h("td", {class: "dl-tgl", teks: jamWib(x.waktu)}), h("td", {teks: x.oleh_nama}),
+          h("td", null, label(ST_TL[x.status]?.[0] || x.status, ST_TL[x.status]?.[1] || "tunggu", x.status === "selesai" ? "hijau" : x.status === "proses" ? "kuning" : ""))))))));
       rw.replaceChildren(h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, h("table", {class: "ad-tabel dl-tabel"},
         h("thead", null, h("tr", null, ["Waktu", "Pengisi", "Status", "Catatan"].map(k => h("th", {scope: "col", teks: k})))),
         h("tbody", null, xs.map(x => h("tr", {title: x.langkah || ""}, h("td", {class: "dl-tgl", teks: jamWib(x.waktu)}), h("td", {teks: x.oleh_nama}),
@@ -1055,7 +1113,7 @@
   function render(d, st, posko, jenis = "banjir") {
     dataTerakhir[jenis] = [d, st, posko];
     J = JN[jenis];
-    window.MenuPusdalops?.kaki?.([["#2e8b57", "Logbook Pusdalops", H.tglPendek(d.hari)], ["#2f6fd6", "Dimuat", new Date().toLocaleTimeString("id-ID", {hour: "2-digit", minute: "2-digit"}).replace(".", ":") + " WIB"]]);
+    MP?.kaki?.([["#2e8b57", "Logbook Pusdalops", H.tglPendek(d.hari)], ["#2f6fd6", "Dimuat", new Date().toLocaleTimeString("id-ID", {hour: "2-digit", minute: "2-digit"}).replace(".", ":") + " WIB"]]);
     const hari = d.hari, kel = H.kelompok(d.kejadian, hari), pekan = kel.filter(x => dalamPeriode(x, hari)), prov = H.perProv(pekan);
     const sk = st ? H.statusKab(st, J.lv) : {}, sudah = new Set(pekan.map(x => x.kab_kode)), hariSt = st?.hari || [];
 
@@ -1063,8 +1121,9 @@
     const adaPra = J.pra !== false;
     if (st && adaPra) bagianPrakiraan(sk, sudah, hariSt, wadahPra, 1, pekan);   // Waspada ikut, bisa disaring (pemilik 12 Nov 2026)
 
+    const kosongBpbd = BPBD && !pekan.length;   // mode BPBD tanpa kejadian: satu baris abu, bukan peta, tabel, dan ubin berangka 0 (ALUR C.11)
     panel[jenis].replaceChildren(...[   // replaceChildren bawaan menulis 'null': saring dulu
-      ...bagianWilayah(pekan, prov, hari, sk, hariSt, angkaUtama(pekan, prov, sk, sudah)),
+      ...(kosongBpbd ? [bagian("kondisi", J.ik, "Kondisi terkini", "", kosongWil())] : bagianWilayah(pekan, prov, hari, sk, hariSt, angkaUtama(pekan, prov, sk, sudah))),
       ...bagianLintas(),
       bagianTren(),
       !adaPra ? null : st ? bagian("prakiraan", "peringatan", "Peringatan dini", siagaJudul(H.siaga(sk, sudah, 2)), wadahPra, J.tinggi ? bagianArti() : null)
@@ -1105,6 +1164,9 @@
      supaya pop-up peta dan tombol WA di panel itu memakai kata jenisnya. ---------- */
   const TAB = [["ringkasan", "Data Bencana", "data"], ["karhutla", "Karhutla", "karhutla"], ["banjir", "Banjir", "banjir"], ["longsor", "Longsor", "longsor"], ["gunungapi", "Gunung Api", "gunungapi"], ["gempa", "Gempa & Tsunami", "gempabumi"],
     ["cuaca", "Cuaca Ekstrem", "cuaca"], ["kekeringan", "Kekeringan", "kekeringan"], ["gelombang", "Gelombang & Abrasi", "gelombang_pasang"], ["permukiman", "Kebakaran Permukiman", "kebakaran_permukiman"], ["udara", "Kualitas Udara", "udara"], ["dampak", "Dampak peringatan", "peringatan"], ["laporan_masuk", "Laporan Masuk", "daftar"], ["laporan", "Laporan", "simpan"]];
+  /* mode BPBD: Laporan Masuk dan Laporan (rute staf) serta Kualitas Udara (belum dibuka, D12) tidak dirakit */
+  const TAB_STAF = new Set(["udara", "laporan_masuk", "laporan"]);
+  if (BPBD) for (let i = TAB.length - 1; i >= 0; i--) if (TAB_STAF.has(TAB[i][0])) TAB.splice(i, 1);
   const panel = Object.fromEntries(TAB.map(([k]) => [k, h("div", {class: "dl-panel", id: "tab-" + k, role: "tabpanel", hidden: true})]));
   const sudahBuka = new Set();
   let aktif = "banjir";   // tab yang tampil: J dikembalikan ke jenis ini sesudah tab lain selesai dimuat di latar
@@ -1136,10 +1198,13 @@
     /* model A (sistem desain dashboard, pemilik 11 Nov 2026): jenis pantauan jadi panel seksi kiri, nama jenis jadi kepala halaman navy */
     const tombol = TAB.map(([k, t, ik]) => h("button", {type: "button", role: "tab", class: "db-nav-b", "data-tab": k, "aria-selected": "false", "aria-controls": "tab-" + k},
       h("i", {class: "db-nav-ik"}, ikon(ik)), h("span", {class: "db-nav-t", teks: t})));
-    const grup = (teks, ik) => window.MenuPusdalops?.grup ? window.MenuPusdalops.grup(teks, ik) : h("p", {class: "db-nav-sub", teks});
-    const seg = h("nav", {class: "db-nav-isi dl-seg-a", role: "tablist", "aria-label": "Jenis pantauan"}, grup("Bencana", "banjir"), ...tombol.slice(0, -3), grup("Peringatan", "peringatan"), tombol.at(-3), grup("Laporan", "simpan"), ...tombol.slice(-2));
+    const grup = (teks, ik) => MP?.grup ? MP.grup(teks, ik) : h("p", {class: "db-nav-sub", teks});
+    /* grup panel kiri menurut kunci tab (mode BPBD tanpa tab Laporan): Bencana, Peringatan (Dampak peringatan), Laporan */
+    const PER = ["dampak"], LAP = ["laporan_masuk", "laporan"], dari = ks => tombol.filter(b => ks.includes(b.dataset.tab));
+    const seg = h("nav", {class: "db-nav-isi dl-seg-a", role: "tablist", "aria-label": "Jenis pantauan"}, grup("Bencana", "banjir"), ...tombol.filter(b => ![...PER, ...LAP].includes(b.dataset.tab)),
+      ...dari(PER).length ? [grup("Peringatan", "peringatan"), ...dari(PER)] : [], ...dari(LAP).length ? [grup("Laporan", "simpan"), ...dari(LAP)] : []);
     seg.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) pilihTab(b.dataset.tab, tombol); });
-    const judul = h("h1", {class: "dl-l1", id: "dlJudul", teks: "Pantau Dalops", hidden: true}), slot = window.MenuPusdalops ? h("div", {class: "dl-tampil", role: "tablist", "aria-label": "Tampilan Pantau Dalops"}) : null;   /* panel kiri Pusdalops tetap (pemilik 25 Nov 2026, pilihan A): tiga tampilan jadi tab bergaris bawah di puncak isi, seksi jadi pil di bawahnya */
+    const judul = h("h1", {class: "dl-l1", id: "dlJudul", teks: "Pantau Dalops", hidden: true}), slot = MP || BPBD ? h("div", {class: "dl-tampil", role: "tablist", "aria-label": "Tampilan Pantau Dalops"}) : null;   /* panel kiri Pusdalops tetap (pemilik 25 Nov 2026, pilihan A): tiga tampilan jadi tab bergaris bawah di puncak isi, seksi jadi pil di bawahnya */
     if (slot) {
       /* pemilik 11 Nov 2026: "pilihan bencananya ada di dalam maps": pil jenis bencana di pojok peta tiap panel (panel tanpa peta: di puncak panel);
          panel kiri berisi seksi panel yang tampil + grup Laporan */
@@ -1254,7 +1319,9 @@
       const pPer = h("div", {class: "dl-pilih dl-per-pilih", role: "group", "aria-label": "Periode"}, ikon("kalender"), hiasPilih(sPer), rTgl);
       const segarPer = () => { pPer.hidden = aktif === "gunungapi" || aktif === "ringkasan" || aktif === "dampak" || aktif.startsWith("laporan"); };
       const lamaSegar = dlSegar; dlSegar = () => { lamaSegar(); segarPer(); const al = panel[aktif]?.querySelector(".maplibregl-map .dl-peta-alat"); if (al && !al.contains(pPer)) al.insertBefore(pPer, al.querySelector(".dl-semua-peta")); }; segarPer();
-      app.replaceChildren(h("div", {class: "db-kanan"}, judul, pPer, ...Object.values(panel)));   // tanpa bilah tampilan (pilihan C): slot hanya pemegang tanda, pemilih ada di kepala kartu
+      /* mode BPBD: judul kecil "BPBD <nama>" di bawah kepala halaman (DESIGN-SYSTEM 2) */
+      const idBpbd = BPBD ? h("p", {class: "dl-bpbd-id"}, ikon("pin"), h("b", {teks: "Pantau Dalops"}), h("span", {teks: WB.label || "BPBD"})) : null;
+      app.replaceChildren(h("div", {class: "db-kanan"}, idBpbd, judul, pPer, ...Object.values(panel)));   // tanpa bilah tampilan (pilihan C): slot hanya pemegang tanda, pemilih ada di kepala kartu
     } else {
       const nav = h("aside", {class: "db-nav dl-nav"}, h("div", {class: "db-nav-id"}, h("b", {teks: "Pantau Dalops"}), h("small", {teks: "Kejadian aktif per jenis bencana"})), seg);
       app.classList.add("db-a");
@@ -1267,7 +1334,16 @@
     setTimeout(async () => { for (const [k] of TAB) { if (k.startsWith("laporan") || sudahBuka.has(k)) continue; sudahBuka.add(k); try { await muat(k); } catch (e) {} } }, 1500);
   }
 
-  const alat = () => ({tabelStd, ambilGeo, prakiraanKejadian: (jenis, kejadian) => window.DalopsPrakiraan?.seksi(alat(), {jenis, kejadian}), periode: () => periode ? {hari: periode} : {...rentang}, kataPeriode, kartuMini, lambangKab, bagian, hl, h, F, ikon, label, kosong, tdv, td, tbodyProv, tombolWA, tombolHistori, pasangUrut, pasangTip, namaProv, bukaSemua, kontak, muatKantor});
+  /* mode BPBD: gunung api publik (seluruh Indonesia) dipersempit ke gunung yang titik puncaknya di dalam batas wilayah akun; jumlah per level dihitung ulang */
+  async function gunungWilayah(ga) {
+    const g = await ambilGeo(`/geo/kabupaten/${WB.prov}.json`), batas = WBM.cariBatas(WB, g?.features, {prov: () => WB.prov, nama: f => f?.properties?.kab});
+    ga.gunung = (ga.gunung || []).filter(x => Number.isFinite(x.lon) && Number.isFinite(x.lat) && batas.some(f => WBM.dalamPoligon(WB, x.lon, x.lat, f)));
+    delete ga.jumlah_level;
+    return !batas.length;   // batas gagal dimuat atau tidak ketemu: daftar belum bisa disaring, bukan kosong (D10)
+  }
+  /* pembantu mode BPBD untuk modul tab (karhutla, gunung api, dampak): null di mode staf */
+  const alatBpbd = () => BPBD ? {w: WB, cocok: dalamWil, cocokKode: dalamKode, terbang: terbangBpbd, kosong: kosongWil} : null;
+  const alat = () => ({bpbd: alatBpbd(), tabelStd, ambilGeo, prakiraanKejadian: (jenis, kejadian) => window.DalopsPrakiraan?.seksi(alat(), {jenis, kejadian}), periode: () => periode ? {hari: periode} : {...rentang}, kataPeriode, kartuMini, lambangKab, bagian, hl, h, F, ikon, label, kosong, tdv, td, tbodyProv, tombolWA, tombolHistori, pasangUrut, pasangTip, namaProv, bukaSemua, kontak, muatKantor});
   let jawabAwal = null;   // jawaban /api/dalops/banjir dari pemeriksaan akses, dipakai sekali oleh panel Banjir
   let poskoJson = null;
   let ringkas = null;   // pengendali tab Data Bencana (segar = ukur ulang peta)
@@ -1286,6 +1362,7 @@
     const p = panel[jenis], tulis = teks => p.replaceChildren(h("div", {class: "bn-blok"}, h("p", {class: "lb-p", teks})));
     tulis("Memuat data " + jenis + "…");
     if (jenis === "ringkasan") { ringkas = await window.DataBencana.pasang(p, {aktif: aktifDalops, lapor: laporRekon});   // Data Bencana Indonesia, data publik DIBI (data_bencana.js)
+      /* mode BPBD: data_bencana.js mengirim event wilayah-bpbd, dibi_tren.js mengunci saringan ke wilayah akun */
       if (window.DibiTren) { const t = h("section", {class: "dt-wadah", "aria-labelledby": "dtJudul"}); p.append(t); window.DibiTren.pasang(t, {}); }   // tren, sebaran, tabel sejak 2008 (dibi_tren.js, sesi DIBI)
       return; }
     if (jenis === "dampak") return window.DalopsDampak.muat(p, alat());   // peta status dan tabel desa (dalops_dampak.js, DP-15)
@@ -1293,13 +1370,15 @@
     if (jenis === "gunungapi") {   // data publik tanpa rute baru: status PVMBG dari pipeline banjir
       let g; try { g = await fetch("/banjir/data/gunungapi_status.json"); } catch (e) { return tulis("Tidak ada sinyal. Muat ulang halaman ini."); }
       if (!g.ok) return tulis("Data gunung api gagal dimuat (" + g.status + "). Muat ulang halaman ini.");
-      return window.DalopsGunungApi.render(p, await g.json(), alat());
+      const ga = await g.json();
+      if (BPBD) { const gagal = await gunungWilayah(ga); if (!ga.gunung.length) return p.replaceChildren(bagian("gunungapi-ringkas", "gunungapi", "Peta gunung api", "", h("p", {class: "dl-redup dl-kosong-wil", teks: gagal ? WBM.belumTermuat(WB) : WBM.kosong(WB, "gunung api")}))); }
+      return window.DalopsGunungApi.render(p, ga, alat());
     }
     let r = jenis === "banjir" ? jawabAwal : null; if (jenis === "banjir") jawabAwal = null;
-    try { r = r || await fetch("/api/dalops/" + jenis, {credentials: "same-origin"}); } catch (e) { return tulis("Tidak ada sinyal. Muat ulang halaman ini."); }
-    if (r.status === 404) return tulis(JN[jenis].pra === false ? `Data ${JN[jenis].kata} belum tersedia.` : `Data ${jenis} belum diunggah. Jalankan python3 scripts/data/dalops_banjir.py --unggah di mesin Pusdalops.`);
+    try { r = r || await fetch(DASAR + "/" + jenis, {credentials: "same-origin"}); } catch (e) { return tulis("Tidak ada sinyal. Muat ulang halaman ini."); }
+    if (r.status === 404) return tulis(BPBD || JN[jenis]?.pra === false ? `Data ${JN[jenis]?.kata || jenis} belum tersedia.` : `Data ${jenis} belum diunggah. Jalankan python3 scripts/data/dalops_banjir.py --unggah di mesin Pusdalops.`);
     if (!r.ok) return tulis("Data gagal dimuat (" + r.status + "). Muat ulang halaman ini.");
-    const d = await r.json();
+    const d = namaiBaris(await r.json());
     if (jenis !== "karhutla") dataJenis[jenis] ||= Promise.resolve(d);   // tabel lintas memakai jawaban yang sama
     if (jenis === "karhutla") { dataKarhutla = d; return window.DalopsKarhutla.render(p, d, alat()); }
     const st = JN[jenis].pra === false ? null : await muatStatus();
@@ -1309,8 +1388,10 @@
   (async () => {
     /* akses dulu lewat data Banjir; jawabannya dipakai ulang panel Banjir supaya tidak diambil dua kali */
     let r;
-    try { r = await fetch("/api/dalops/banjir", {credentials: "same-origin"}); } catch (e) { return pesan("Tidak ada sinyal. Muat ulang halaman ini."); }
+    if (BPBD) { pagarFetch(); lepasMenuStaf(); }   // sebelum panggilan pertama halaman ini
+    try { r = await fetch(DASAR + "/banjir", {credentials: "same-origin"}); } catch (e) { return pesan("Tidak ada sinyal. Muat ulang halaman ini."); }
     if (r.status === 401 || r.status === 403) return kartuMasuk(r.status);
+    if (BPBD) { pasangMenuInstansi(); if (!await siapkanBpbd()) return kartuMasuk(401); }   // identitas dan wilayah dari /api/instansi/saya
     jawabAwal = r;
     kerangka();
   })();

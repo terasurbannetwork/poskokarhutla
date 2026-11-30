@@ -1,0 +1,11 @@
+{
+    "folder": "../../pemantauan-medsos/naskah-hemat",
+    "gbr": "../../pemantauan-medsos/gbr",
+    "keluaran": "../../pemantauan-medsos/keluaran/Opsi Biaya Rendah/Revisi 4",
+    "judul": "Kajian Sistem Pemantauan Kabar Kebencanaan Biaya Rendah",
+    "anak_judul": "Satu Mac mini, model bahasa murah, dan empat lapis cadangan dengan biaya sekitar Rp113 ribu per bulan",
+    "label": "KAJIAN SINGKAT BNPB",
+    "nama_keluaran": "Kajian Sistem Pemantauan Kabar Kebencanaan Biaya Rendah",
+    "berkas": ["00-ringkasan.md", "01-isi.md", "pustaka.md", "lampiran-a.md", "lampiran-b.md"],
+    "tata": {"toc_tingkat": 2, "tinggi_gambar_cm": 23}
+}

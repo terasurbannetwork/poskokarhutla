@@ -9,9 +9,10 @@ import {readFileSync, existsSync, statSync, writeFileSync, mkdirSync} from "node
 import path from "node:path";
 import {bukaPeramban, cariChrome} from "./_peramban.mjs";
 import {petaSitus} from "./_peta.mjs";
+import {fileURLToPath} from "node:url";
 
 const CSP = readFileSync(new URL("../../src/bnpb.js", import.meta.url), "utf8").match(/export const CSP = "([^"]+)"/)[1];
-const PUB = path.resolve(new URL("../../public", import.meta.url).pathname), CHROME = cariChrome();
+const PUB = fileURLToPath(new URL("../../public", import.meta.url)), CHROME = cariChrome();
 const TIPE = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png"};
 const bukanSisi = g => !/favicon\.ico|fonts\.g(oogleapis|static)\.com|ERR_(INTERNET|NAME|CONNECTION)|openfreemap|status of (401|404|500)|WebGL|maplibre/i.test(g);
 const TANGKAP = process.env.UJI_TANGKAP;

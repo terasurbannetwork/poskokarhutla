@@ -190,8 +190,8 @@ $("#crumb").addEventListener("click", e => { const b = e.target.closest("button"
 function renderPanel() {
   const q = ($("#cari").value || "").trim().toLowerCase(), rows = $("#rows"),
     pd = window.TanggalCuaca,   /* tanggal terpilih (tanggal.js, PB-79c): hanya peringatan yang berlaku pada tanggal itu */
-    nc = S.nc.map((a, i) => ({a, i})).filter(({a}) => (!q || (a.wilayah + " " + a.headline + " " + a.event).toLowerCase().includes(q)) && (!pd || pd.nc(a))),
-    gl = [...S.gl].sort((a, b) => b.lv - a.lv || b.total - a.total).filter(o => (!q || namaProv(o.prov).toLowerCase().includes(q)) && (!pd || pd.gl(o)));
+    nc = S.nc.map((a, i) => ({a, i})).filter(({a}) => (!q || (a.wilayah + " " + a.headline + " " + a.event).toLowerCase().includes(q)) && (!pd || pd.nc(a)) && (!window.CwSaring || (a.prov || []).some(window.CwSaring))),   /* CwSaring: akun BPBD (cakupan.js, CW-07) */
+    gl = [...S.gl].sort((a, b) => b.lv - a.lv || b.total - a.total).filter(o => (!q || namaProv(o.prov).toLowerCase().includes(q)) && (!pd || pd.gl(o)) && (!window.CwSaring || window.CwSaring(o.prov)));
   $("#panelMode").innerHTML = `<button data-m="nc" aria-pressed="${panelMode === "nc"}">Nowcast <b>${fmt(nc.length)}</b>${S.kec ? "" : " wilayah"}</button><button data-m="gl" aria-pressed="${panelMode === "gl"}">Gelombang <b>${fmt(gl.length)}</b>${S.kec ? "" : " provinsi"}</button>${Status.tabPanel()}`;
   if (panelMode === "st") return void (rows.innerHTML = Status.barisPanel(q));
   const isi = panelMode === "nc"
@@ -201,6 +201,7 @@ function renderPanel() {
   /* tanpa peringatan berlaku: sebut terbitan BMKG yang dipakai, supaya bukan terbaca "BMKG menyatakan aman" (berkasnya terbit berkala, nowcast hidup 2-3 jam) */
   const unduh = window.UnduhTabel?.tombol() || "";   /* hanya bila registri menyalakan kemampuan.layar.unduh_tabel (PB-79c) */
   if (isi) return void (rows.innerHTML = (unduh ? `<div style="display:flex;justify-content:flex-end;padding:0 2px 6px">${unduh}</div>` : "") + isi);
+  if (window.CwSaring && !q) return void (rows.innerHTML = window.CwKosong(`peringatan ${panelMode === "nc" ? "nowcast" : "gelombang"} BMKG yang berlaku`));
   rows.innerHTML = `<p class="kosong">${q ? "Tidak ada yang cocok." : S.tanggal ? `Tidak ada peringatan ${panelMode === "nc" ? "nowcast" : "gelombang"} BMKG yang berlaku pada tanggal itu.` : S.per ? `Tidak ada peringatan ${panelMode === "nc" ? "nowcast" : "gelombang"} yang berlaku pada data BMKG terbit ${jamWIB(panelMode === "nc" ? (S.ncDibuat ?? S.per.dibuat) : S.per.dibuat)}.` : "Data peringatan BMKG tidak terbaca."}</p>`;
 }
 $("#panelMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; panelMode = b.dataset.m; renderCrumb(); $("#panelMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); nanti(renderPanel); });

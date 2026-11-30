@@ -12,6 +12,9 @@
      bila sesi ini punya menu staf (pemilik 26 Nov 2026 "satukan sistem tampilan semua"); tanpa menu staf halaman tampil apa adanya */
   /* halaman di dalam bingkai (Ruang Laporan /admin/laporan) tidak memasang panel kedua: menunya milik halaman induk */
   try { if (window.self !== window.top) return; } catch (e) { return; }
+  /* halaman staf yang disajikan ulang untuk akun BPBD di bawah /instansi/ (cakupan-wilayah D5, D6; /instansi/dalops memakai dalops.html yang sama): menu staf
+     tidak dipasang dan /api/peta-situs tidak diminta di sini; halaman itu memakai menu pintu instansi dari /api/instansi/peta-situs */
+  if (location.pathname.startsWith("/instansi/")) return;
   const skrip = document.currentScript, opsional = !!skrip?.hasAttribute("data-opsional");
   /* peta situs diminta SEKALI per muat halaman: halaman opsional meminta di sini lalu memuat ulang skrip ini, yang memakai janji yang sama (window.__mpPeta) */
   const ambilPeta = () => window.__mpPeta ||= fetch("/api/peta-situs", {credentials: "same-origin", signal: AbortSignal.timeout(9000)}).then(r => ({status: r.status, m: r.ok ? r.json() : null})).catch(() => ({status: 0, m: null}));

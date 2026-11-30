@@ -1,0 +1,242 @@
+### perban-3-2018 :: ('Peraturan Badan Nasional Penanggulangan Bencana Nomor 3 Tahun 2018 tentang Penanganan Pengungsi Pada Keadaan Darurat Bencana', 'BERLAKU')
+
+@@ [Judul] jenis=judul bab=None hal=1
+Peraturan Badan Nasional Penanggulangan Bencana Nomor 3 Tahun 2018 tentang Penanganan Pengungsi Pada Keadaan Darurat Bencana
+
+@@ [Menimbang] jenis=menimbang bab=None hal=1
+a. bahwa tanggung jawab Pemerintah dalam Penyelenggaraan Penanggulangan Bencana antara lain perlindungan masyarakat dari dampak bencana dan penjaminan pemenuhan hak masyarakat dan pengungsi yang terkena bencana secara adil dan sesuai dengan standar pelayanan minimum;
+b. bahwa penanggulangan bencana menjadi kewajiban semua pihak dan setiap korban bencana berhak mendapatkan perlakuan bantuan pelayanan kemanusiaan yang sama tanpa adanya diskriminasi dalam penanganannya;
+c. bahwa untuk melaksanakan penanganan pengungsi yang efektif diperlukan pedoman dan standar yang baku di setiap instansi terkait, baik tingkat pusat maupun daerah sesuai dengan kewenangan kementerian/lembaga terkait;
+d. bahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a, huruf b dan huruf c, perlu menetapkan Peraturan Badan Nasional Penanggulangan 2018, No. 827 -2- Bencana tentang Penanganan Pengungsi pada Keadaan Darurat Bencana;
+
+@@ [Mengingat] jenis=mengingat bab=None hal=2
+1. Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2007 Nomor 66, Tambahan Lembaran Negara Republik Indonesia Nomor 4723);
+2. Undang-Undang Nomor 11 Tahun 2009 tentang Kesejahteraan Sosial (Lembaran Negara Republik Indonesia Tahun 2009 Nomor 12, Tambahan Lembaran Negara Republik Indonesia Nomor 4967);
+3. Undang-Undang Nomor 9 Tahun 2015 tentang Perubahan atas Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah (Lembaran Negara Republik Indonesia Tahun 2015 Nomor 58, Tambahan Lembaran Negara Republik Indonesia Nomor 5679);
+4. Undang-Undang Nomor 8 Tahun 2016 tentang Penyandang Disabilitas (Lembaran Negara Republik Indonesia Tahun 2016 Nomor 69, Tambahan Lembaran Negara Republik Indonesia Nomor 5871);
+5. Peraturan Pemerintah Nomor 21 Tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 42, Tambahan Lembaran Negara Republik Indonesia Nomor 4828);
+6. Peraturan Pemerintah Nomor 22 Tahun 2008 tentang Pendanaan dan Pengelolaan Bantuan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 43, Tambahan Lembaran Negara Republik Indonesia Nomor 4829);
+7. Peraturan Pemerintah Nomor 23 Tahun 2008 tentang Peran serta Lembaga Internasional dan Lembaga Asing Nonpemerintah Dalam Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 44, Tambahan Lembaran Republik Indonesia Nomor 4830);
+2018, No. 827
+8. Peraturan Pemerintah Nomor 18 Tahun 2016 tentang Perangkat Daerah (Lembaran Negara Republik Indonesia Tahun 2016 Nomor 114, Tambahan Lembaran Republik Indonesia Nomor 5887);
+9. Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 03 Tahun 2016 tentang Sistem Komando Penanganan Darurat Bencana (Berita Negara Republik Indonesia Tahun 2016 Nomor 1777);
+
+@@ [Menetapkan] jenis=menetapkan bab=None hal=3
+Menetapkan : PERATURAN BADAN NASIONAL PENANGGULANGAN BENCANA TENTANG PENANGANAN PENGUNGSI PADA KEADAAN DARURAT BENCANA.
+
+@@ [Pasal 1] jenis=pasal bab=BAB II PRINSIP, TUJUAN, DAN RUANG LINGKUP; Bagian Kesatu Prinsip hal=3
+Dalam Peraturan Badan ini yang dimaksud dengan:
+1. Bencana adalah peristiwa atau rangkaian peristiwa yang mengancam dan mengganggu kehidupan dan penghidupan masyarakat yang disebabkan, baik oleh faktor alam dan/atau faktor nonalam maupun faktor manusia sehingga mengakibatkan timbulnya korban jiwa manusia, kerusakan lingkungan, kerugian harta benda, dan dampak psikologis.
+2. Penyelenggaraan Penanggulangan Bencana adalah serangkaian upaya yang meliputi penetapan kebijakan pembangunan yang berisiko timbulnya bencana, kegiatan pencegahan bencana, tanggap darurat, dan rehabilitasi.
+3. Pengungsi adalah orang atau kelompok orang yang terpaksa atau dipaksa keluar dari tempat tinggalnya untuk jangka waktu yang belum pasti sebagai akibat dampak buruk bencana.
+4. Penanganan Pengungsi pada Keadaan Darurat Bencana adalah upaya yang meliputi pengelolaan data dan 2018, No. 827 -4- informasi, perlindungan dan pemberdayaan, penempatan, pemberian kompensasi dan pengembalian hak pengungsi.
+5. Pengelolaan Data dan Informasi Pengungsi adalah kegiatan yang meliputi pengumpulan, pengolahan, analisis, penyajian, diseminasi serta pelaporan data dan informasi pengungsi.
+6. Perlindungan Pengungsi adalah serangkaian kegiatan yang bertujuan untuk memberikan keselamatan, martabat dan hak asasi korban bencana dengan memperhatikan hak asasi paling dasar dalam layanan kemanusiaan.
+7. Pemberdayaan Pengungsi adalah serangkaian kegiatan yang melibatkan pengungsi untuk membangun diri dan lingkungannya secara mandiri melalui pemberian sumberdaya, kesempatan memberikan masukan dalam pengambilan keputusan, serta peningkatan pengetahuan dan keterampilan.
+8. Penempatan Pengungsi adalah serangkaian kegiatan memindahkan pengungsi ke tempat asal mereka, menempatkan pengungsi dari lokasi hunian sementara ke hunian tetap di lokasi yang sama atau ke tempat baru.
+9. Kompensasi Pengungsi adalah serangkaian kegiatan pemberian bantuan stimulan kepada pengungsi sesuai dengan ketentuan peraturan perundang-undangan.
+10. Pengembalian Hak Pengungsi adalah serangkaian kegiatan untuk mengembalikan sebagian atau seluruh hak pengungsi yang hilang sesuai dengan ketentuan peraturan perundang-undangan.
+11. Pendampingan Penanganan Pengungsi adalah upaya dan peran yang diperlukan, dapat diberikan oleh BNPB kepada Pemerintah Provinsi atau Pemerintah Kabupaten/Kota dan atau BPBD Provinsi kepada Pemerintah Kabupaten/Kota dalam penanggulangan bencana di bidang manajemen, teknis, administratif, peralatan dan pendanaan dalam kegiatan penanganan pengungsi.
+2018, No. 827
+12. Tempat Pengungsian adalah tempat tinggal sementara selama korban bencana mengungsi, baik berupa tempat penampungan massal maupun keluarga, atau individual sesuai standar pelayanan minimum dan dilengkapi dengan utilitas dasar yang dibutuhkan.
+13. Kelompok Rentan adalah bayi, anak usia di bawah lima tahun, anak-anak, ibu hamil atau menyusui, penyandang disabilitas dan orang lanjut usia.
+14. Penyandang Disabilitas adalah setiap orang yang mengalami keterbatasan fisik, intelektual, mental, dan/atau sensorik dalam jangka waktu lama yang dalam berinteraksi dengan lingkungan dapat mengalami hambatan dan kesulitan untuk berpartisipasi secara penuh dan efektif dengan warga negara lainnya berdasarkan kesamaan hak.
+15. Pemberi Bantuan adalah badan atau lembaga Pemerintah, lembaga internasional, lembaga non-pemerintah, lembaga usaha, masyarakat, dan perseorangan yang berpartisipasi dalam memberikan bantuan kepada pengungsi.
+16. Pemerintah adalah Presiden Republik Indonesia yang memegang kekuasaan pemerintahan negara Republik Indonesia yang dibantu oleh Wakil Presiden dan menteri sebagaimana dimaksud dalam Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.
+17. Pemerintah Daerah adalah kepala daerah sebagai unsur penyelenggara Pemerintahan Daerah yang memimpin pelaksanaan urusan pemerintahan yang menjadi kewenangan daerah otonom.
+18. Badan Nasional Penanggulangan Bencana yang selanjutnya disingkat dengan BNPB adalah lembaga pemerintah nonkementerian setingkat menteri sesuai dengan ketentuan peraturan perundang-undangan.
+19. Badan Penanggulangan Bencana Daerah yang selanjutnya disingkat dengan BPBD adalah badan pemerintah daerah yang melakukan penyelenggaraan penanggulangan bencana di daerah.
+2018, No. 827 -6-
+
+@@ [Pasal 2] jenis=pasal bab=BAB II PRINSIP, TUJUAN, DAN RUANG LINGKUP; Bagian Kedua Tujuan hal=6
+Penanganan Pengungsi pada Keadaan Darurat Bencana diselenggarakan berdasarkan prinsip kesetaraan gender, keberlanjutan, kearifan lokal, dan partisipatif dalam penanggulangan bencana.
+
+@@ [Pasal 3] jenis=pasal bab=BAB II PRINSIP, TUJUAN, DAN RUANG LINGKUP; Bagian Ketiga Ruang Lingkup hal=6
+Penanganan Pengungsi pada Keadaan Darurat Bencana bertujuan untuk:
+a. menjamin terselenggaranya Penanganan Pengungsi yang dilakukan secara tepat, terpadu dan efisien;
+b. menjamin terselenggaranya perlindungan dan Pemberdayaan Pengungsi secara optimal;
+c. menjamin terselenggaranya Penempatan Pengungsi sesuai dengan standar pelayanan minimum; dan
+d. menjamin terlaksananya pemberian kompensasi dan Pengembalian Hak Pengungsi sesuai dengan ketentuan peraturan perundang-undangan.
+
+@@ [Pasal 4] jenis=pasal bab=BAB III WEWENANG DAN TANGGUNG JAWAB; Bagian Kesatu Wewenang hal=6
+Ruang Lingkup Penanganan Pengungsi pada Keadaan Darurat Bencana meliputi:
+a. wewenang dan tanggung jawab;
+b. penanganan pengungsi; dan
+c. peran serta lembaga nonpemerintah, lembaga usaha dan 2018, No. 827 masyarakat.
+
+@@ [Pasal 5] jenis=pasal bab=BAB III WEWENANG DAN TANGGUNG JAWAB; Bagian Kesatu Wewenang hal=7
+Wewenang BNPB dalam Penanganan Pengungsi pada Keadaan Darurat Bencana meliputi:
+a. melakukan pendampingan terhadap Penanganan Pengungsi terintegrasi melalui Sistem Komando Penanganan Darurat Bencana; dan
+b. mengoordinasikan Penanganan Pengungsi di tingkat nasional serta dapat berpartisipasi di tingkat internasional atas dasar arahan dari Presiden.
+
+@@ [Pasal 6] jenis=pasal bab=BAB III WEWENANG DAN TANGGUNG JAWAB; Bagian Kesatu Wewenang hal=7
+Wewenang BPBD Provinsi dalam Penanganan Pengungsi pada Keadaan Darurat Bencana meliputi:
+a. mengoordinasikan Penanganan Pengungsi di tingkat daerah provinsi;
+b. mengalokasikan anggaran Penanganan Pengungsi melalui APBD daerah provinsi; dan
+c. melakukan pendampingan di tingkat daerah kabupaten/kota.
+
+@@ [Pasal 7] jenis=pasal bab=BAB III WEWENANG DAN TANGGUNG JAWAB; Bagian Kedua Tanggung Jawab hal=7
+Wewenang BPBD kabupaten/kota dalam Penanganan Pengungsi pada keadaan darurat bencana meliputi:
+a. menyelenggarakan Penanganan Pengungsi di tingkat daerah kabupaten/kota; dan
+b. mengalokasikan anggaran Penanganan Pengungsi melalui APBD daerah kabupaten/kota.
+2018, No. 827 -8-
+
+@@ [Pasal 8] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Kesatu Umum hal=8
+Tanggung jawab BNPB, BPBD provinsi, dan BPBD kabupaten/kota dalam Penanganan Pengungsi meliputi:
+a. pengelolaan data dan informasi pengungsi;
+b. perlindungan dan pemberdayaan pengungsi;
+c. penempatan pengungsi; dan
+d. pemberian kompensasi dan pengembalian hak pengungsi.
+
+@@ [Pasal 9] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Kedua Pengelolaan Data dan Informasi hal=8
+Penanganan Pengungsi dilaksanakan sesuai dengan kebutuhan pengungsi dan jenis bencana.
+
+@@ [Pasal 10] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Kedua Pengelolaan Data dan Informasi hal=8
+Pengelolaan data dan informasi dalam Penanganan Pengungsi terintegrasi ke dalam Sistem Komando Penanganan Darurat Bencana.
+
+@@ [Pasal 11] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Kedua Pengelolaan Data dan Informasi hal=8
+(1) Pengelolaan data dan informasi dalam Penanganan Pengungsi mencakup pengumpulan data, pengolahan data, dan diseminasi informasi.
+(2) Pengumpulan data sebagaimana dimaksud pada ayat (1) terdiri atas:
+a. penyiapan instrumen data; dan
+b. kegiatan pengumpulan data.
+2018, No. 827
+(3) Pengolahan data sebagaimana dimaksud pada ayat (1) terdiri atas:
+a. verifikasi dan validasi data; dan
+b. analisis dan interpretasi data.
+(4) Diseminasi informasi sebagaimana dimaksud pada ayat
+(1) terdiri atas:
+a. sosialisasi informasi; dan
+b. penyebaran informasi.
+(5) Pengelolaan data dan informasi sebagaimana dimaksud pada ayat (1) dapat dilakukan dengan aplikasi berbasis sistem operasi telepon seluler dan komputer.
+(6) Ketentuan lebih lanjut mengenai pengelolaan data dan informasi diatur dengan Petunjuk Pelaksanaan.
+
+@@ [Pasal 12] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Kedua Pengelolaan Data dan Informasi hal=9
+Pengelolaan data dan informasi dalam Penanganan Pengungsi sebagaimana dimaksud dalam Pasal 11 ayat (1) meliputi:
+a. pendataan Pengungsi dapat dilakukan dengan aplikasi berbasis sistem operasi telepon seluler dan komputer;
+b. verifikasi dan validasi data dilakukan oleh petugas pendataan di Tempat Pengungsian;
+c. penyebarluasan data dan informasi dilakukan oleh pos komando penanganan darurat bencana melalui media center dapat menggunakan media cetak, media elektronik, dan website;
+d. data sebagaimana dimaksud dalam Pasal 11 ayat (2) diprioritaskan mengenai jumlah Pengungsi berdasar nama dan alamat, usia, status, jenis kelamin, kelompok rentan, jumlah dan jenis kebutuhan dasar serta jumlah dan jenis barang bantuan; dan
+e. pengarsipan dan pemutakhiran data Penanganan Pengungsi dilakukan secara periodik.
+
+@@ [Pasal 13] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Ketiga Perlindungan dan Pemberdayaan Pengungsi hal=9
+(1) Data dan informasi mengenai jumlah dan jenis barang bantuan sebagaimana dimaksud dalam Pasal 12 huruf d meliputi:
+2018, No. 827 -10-
+a. jumlah dan jenis barang bantuan yang akan didistribusikan sesuai dengan kebutuhan Pengungsi;
+b. rencana kebutuhan distribusi barang bantuan dan penyimpanan barang; dan
+c. kualitas dan kuantitas dari barang bantuan yang didistribusikan.
+(2) penyebarluasan informasi distribusi barang bantuan yang berasal dari Pemberi Bantuan dilakukan oleh pos komando penanganan darurat bencana.
+(3) Pemberi Bantuan wajib memberikan informasi sebagaimana dimaksud pada ayat (1) kepada pos komando penanganan darurat bencana atau pos lapangan.
+(4) Pemberi Bantuan dapat memberikan bantuan secara langsung kepada Pengungsi setelah tercatat dan mendapat persetujuan dari pos komando penanganan darurat bencana atau pos lapangan.
+
+@@ [Pasal 14] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Ketiga Perlindungan dan Pemberdayaan Pengungsi hal=10
+Kegiatan Perlindungan Pengungsi pada Keadaan Darurat Bencana meliputi:
+a. penyelamatan dan evakuasi;
+b. penyediaan kebutuhan air bersih dan sanitasi;
+c. penyediaan kebutuhan sandang dan pangan;
+d. penyediaan layanan kesehatan dan psikososial;
+e. penyediaan dan pengelolaan tempat pengungsian;
+f. pengamanan dan ketertiban;
+g. perlindungan dengan prioritas terhadap kelompok rentan;
+h. pengarusutamaan gender; dan
+i. penyediaan layanan pendidikan darurat.
+
+@@ [Pasal 15] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Ketiga Perlindungan dan Pemberdayaan Pengungsi hal=10
+Pemberdayaan Pengungsi dilakukan untuk mengembalikan kehidupan Pengungsi yang lebih mandiri dan bermartabat.
+2018, No. 827
+
+@@ [Pasal 16] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Keempat Penempatan Pengungsi hal=11
+Kegiatan Pemberdayaan Pengungsi pada Keadaan Darurat Bencana meliputi:
+a. pelibatan Pengungsi dalam pemberian layanan dalam penanganan darurat bencana;
+b. pelibatan Pengungsi dalam pengelolaan bantuan dalam penanganan darurat bencana;
+c. pengembangan jejaring komunikasi antar Pengungsi; dan
+d. pemberdayaan ekonomi.
+
+@@ [Pasal 17] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Keempat Penempatan Pengungsi hal=11
+Penempatan Pengungsi pada Keadaan Darurat Bencana terdiri atas penyiapan hunian sementara, pemulangan, dan relokasi.
+Paragraf Kesatu Penyiapan Hunian Sementara
+
+@@ [Pasal 18] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Keempat Penempatan Pengungsi hal=11
+Kegiatan penyiapan hunian sementara pada Keadaan Darurat Bencana meliputi:
+a. mengidentifikasi lokasi potensial untuk tempat hunian sementara;
+b. mengidentifikasi ketersediaan fasilitas umum dan sosial untuk tempat hunian sementara;
+c. pembersihan lingkungan untuk tempat hunian sementara;
+d. penyiapan dan atau pendirian hunian sementara; dan
+e. mengidentifikasi karakteristik Pengungsi.
+2018, No. 827 -12- Paragraf Kedua Pemulangan
+
+@@ [Pasal 19] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Keempat Penempatan Pengungsi hal=12
+Kegiatan pemulangan Pengungsi meliputi:
+a. studi kelayakan untuk pemulangan;
+b. sosialisasi pemulangan;
+c. pembersihan permukiman lokasi asal; dan
+d. penyiapan sarana transportasi dan akomodasi.
+Paragraf Ketiga Relokasi
+
+@@ [Pasal 20] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Kelima Kompensasi dan Pengembalian Hak Pengungsi hal=12
+Kegiatan relokasi Pengungsi meliputi;
+a. studi kelayakan tempat relokasi;
+b. sosialisasi relokasi;
+c. penyiapan lahan dan pengurusan izin lahan untuk relokasi;
+d. pendirian tempat hunian untuk relokasi; dan
+e. penyiapan sarana transportasi dan akomodasi.
+
+@@ [Pasal 21] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Kelima Kompensasi dan Pengembalian Hak Pengungsi hal=12
+(1) Pemerintah dan/atau pemerintah daerah memberikan kompensasi dan Pengembalian Hak Pengungsi berdasarkan azas kemanusiaan dan keadilan sesuai dengan ketentuan peraturan perundang-undangan.
+(2) Pemberian kompensasi dan pengembalian hak dapat dilakukan oleh lembaga nonpemerintah, lembaga usaha, dan masyarakat.
+(3) Kompensasi dan Pengembalian Hak Pengungsi dilakukan sejak Pengungsi berada di Tempat Pengungsian sampai dengan pemulangan atau direlokasi.
+2018, No. 827
+
+@@ [Pasal 22] jenis=pasal bab=BAB IV PENANGANAN PENGUNGSI; Bagian Kelima Kompensasi dan Pengembalian Hak Pengungsi hal=13
+Kegiatan kompensasi dan Pengembalian Hak Pengungsi pada Keadaan Darurat Bencana meliputi:
+a. pemberian upah kerja bagi yang dipekerjakan;
+b. pemberian santunan;
+c. pengembalian hak status kependudukan dan politik;
+d. sosialisasi pemberian kompensasi dan pengembalian hak pengungsi;
+e. pengurusan dokumen yang hilang;
+f. pemberian bantuan dana stimulan perbaikan rumah;
+g. pemberian bantuan penggantian bibit tanaman dan ternak;
+h. pemberian bantuan biaya sewa rumah dan lahan usaha; dan
+i. pemantauan proses pemberian kompensasi dan pengembalian hak.
+
+@@ [Pasal 23] jenis=pasal bab=BAB V PERAN SERTA LEMBAGA NON-PEMERINTAH, LEMBAGA USAHA DAN MASYARAKAT hal=13
+Ketentuan lebih lanjut mengenai pelaksanaan Penanganan Pengungsi pada Keadaan Darurat Bencana diatur dengan Petunjuk Pelaksanaan.
+
+@@ [Pasal 24] jenis=pasal bab=BAB V PERAN SERTA LEMBAGA NON-PEMERINTAH, LEMBAGA USAHA DAN MASYARAKAT hal=13
+Dalam Penanganan Pengungsi, BNPB/BPBD melibatkan lembaga nonpemerintah, lembaga usaha dan masyarakat.
+
+@@ [Pasal 25] jenis=pasal bab=BAB VI MONITORING, EVALUASI DAN PELAPORAN hal=13
+Peran serta dalam Penanganan Pengungsi sebagaimana dimaksud dalam Pasal 24 meliputi:
+a. pembiayaan;
+b. bantuan teknis dan administrasi;
+c. bantuan tenaga dan keahlian; dan
+d. bantuan logistik dan peralatan.
+2018, No. 827 -14-
+
+@@ [Pasal 26] jenis=pasal bab=BAB VI MONITORING, EVALUASI DAN PELAPORAN hal=14
+(1) Monitoring, evaluasi, dan pelaporan dilakukan pada setiap kegiatan Penanganan Pengungsi.
+(2) Monitoring, evaluasi, dan pelaporan dilaksanakan oleh BNPB, BPBD provinsi, dan bekerja sama dengan kementerian/lembaga, dan organisasi perangkat daerah, lembaga nonpemerintah, lembaga usaha, dan masyarakat.
+
+@@ [Pasal 27] jenis=pasal bab=BAB VI MONITORING, EVALUASI DAN PELAPORAN hal=14
+Monitoring dan evaluasi sebagaimana dimaksud dalam Pasal 26 bertujuan untuk:
+a. peningkatan kualitas pelaksanaan penanganan pengungsi; dan
+b. pengukuran keberhasilan dari program yang sudah dilakukan.
+
+@@ [Pasal 28] jenis=pasal bab=BAB VI MONITORING, EVALUASI DAN PELAPORAN hal=14
+(1) Pelaporan sebagaimana dimaksud dalam Pasal 26 meliputi:
+a. laporan harian;
+b. laporan akhir; dan
+c. laporan terfokus.
+(2) Laporan harian sebagaimana dimaksud pada ayat (1) huruf a yaitu laporan hasil kegiatan Penanganan Pengungsi yang disampaikan secara rutin setiap harinya.
+(3) Laporan akhir sebagaimana dimaksud pada ayat (1) huruf b yaitu laporan akhir hasil pelaksanaan kegiatan Penanganan Pengungsi pada periode waktu tertentu.
+(4) Laporan terfokus sebagaimana dimaksud pada ayat (1) huruf c yaitu laporan khusus yang hanya menggambarkan kegiatan tertentu saja dari Penanganan Pengungsi pada periode waktu tertentu.
+2018, No. 827
+
+@@ [Pasal 29] jenis=pasal bab=BAB VII KETENTUAN PENUTUP hal=15
+Pelaksanaan monitoring, evaluasi, dan pelaporan kegiatan Penanganan Pengungsi diatur dengan Petunjuk Pelaksanaan.
+
+@@ [Pasal 30] jenis=pasal bab=BAB VII KETENTUAN PENUTUP hal=15
+Peraturan Badan ini mulai berlaku pada tanggal diundangkan.
+2018, No. 827 -16- Agar setiap orang mengetahuinya, memerintahkan pengundangan Peraturan Badan ini dengan penempatannya dalam Berita Negara Republik Indonesia.
+
+@@ [Penutup] jenis=lain bab=None hal=16
+Ditetapkan di Jakarta pada tanggal 27 Juni 2018 KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA REPUBLIK INDONESIA, ttd WILLEM RAMPANGILEI Diundangkan di Jakarta pada tanggal 29 Juni 2018 DIREKTUR JENDERAL PERATURAN PERUNDANG-UNDANGAN KEMENTERIAN HUKUM DAN HAK ASASI MANUSIA REPUBLIK INDONESIA, ttd WIDODO EKATJAHJANA

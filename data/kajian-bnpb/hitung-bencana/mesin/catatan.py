@@ -116,6 +116,8 @@ def _walk(b, f, kolom_kecuali=None):
         return ('tabel', d)
     if k == 'kartu':
         return ('kartu', [(v, f(l)) for v, l in b[1]])
+    if k == 'kontak':
+        return ('kontak', [(a, f(s), f(c)) for a, s, c in b[1]])
     if k in ('temuan', 'keputusan', 'aksi'):
         return (k, [(j, [_walk(x, f) for x in bl]) for j, bl in b[1]])
     if k in ('metode', 'tentang'):

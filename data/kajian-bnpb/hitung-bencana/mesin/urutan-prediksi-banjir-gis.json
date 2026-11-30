@@ -1,0 +1,11 @@
+{
+    "folder": "../../prediksi-banjir-gis/naskah",
+    "gbr": "../../prediksi-banjir-gis/gbr",
+    "keluaran": "../../prediksi-banjir-gis/keluaran",
+    "judul": "Kajian Prediksi Banjir Berbasis GIS di Indonesia",
+    "anak_judul": "Metode, parameter, dan cara menguji akurasi peta kerawanan dan prakiraan banjir",
+    "label": "KAJIAN SINGKAT BNPB",
+    "nama_keluaran": "Kajian Prediksi Banjir Berbasis GIS",
+    "berkas": ["00-abstrak.md", "00-ringkasan.md", "01-pendahuluan.md", "02-metode.md", "03-hasil.md", "04-pembahasan.md", "05-kesimpulan.md", "pustaka.md", "lampiran-a.md", "lampiran-b.md"],
+    "tata": {"toc_tingkat": 2, "tinggi_gambar_cm": 23}
+}

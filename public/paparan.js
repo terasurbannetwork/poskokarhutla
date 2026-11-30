@@ -25,6 +25,11 @@ const merek = "Centurisk97";
 
 const S = {bencana: BENC, namaB: "Karhutla", B: null, SB: null, draf: false, foto: null, D: null, prov: "62", tgl: null, templat: null, susunan: [], gambar: Object.create(null), logo: null, gen: 0, sibuk: false};
 const perusahaan = {};
+/* akun BPBD (cakupan-wilayah CW-11, ALGORITMA 8, Q15): provinsi terkunci ke wilayah akun BPBD provinsi; BPBD kab/kota tidak memakai Paparan
+   (gerbang Worker mengalihkannya; bila tetap sampai sini, halaman menulis alasannya). Tampilan, bukan penjaga hak. */
+const CWP = {w: null, M: null};
+const cwSiapP = document.documentElement.dataset.bpbdWilayah ? import("/inti/wilayah_bpbd.js").then(m => { CWP.M = m; CWP.w = m.baca(); if (CWP.w) m.pasangCss(); })
+  .catch(e => console.warn("wilayah BPBD:", e?.message || e)) : Promise.resolve();
 
 /* ---------------------------------------------------------------- templat: satu titik ganti sumber */
 const urlAman = PS.urlAman, cekTemplat = PS.cekTemplat;   // validasi templat tinggal di paparan_slide.js (murni, diuji node --test)
@@ -171,9 +176,14 @@ async function awal() {
     S.tgl = laporan.hari_pilihan.includes(laporan.hari_lengkap) ? laporan.hari_lengkap : laporan.hari_pilihan.at(-1);
   }
   await isiPilihanBencana();
-  $("#ppProv").innerHTML = Object.entries(laporan.prov).map(([k, v]) => `<option value="${esc(k)}"${k === S.prov ? " selected" : ""}>${esc(v.nama)}</option>`).join("");
+  await cwSiapP;
+  if (CWP.w?.tingkat === "kab") { $("#ppSt").textContent = "Paparan per daerah tersedia untuk BPBD provinsi. Untuk kabupaten/kota, buka Laporan karhutla harian."; $("#upd").textContent = "Belum tersedia"; return; }
+  if (CWP.w) { if (!laporan.prov[CWP.w.prov]) { $("#ppSt").textContent = `${CWP.M.kosong(CWP.w, "data " + S.namaB.toLowerCase())}.`; $("#upd").textContent = "Belum ada data"; return; } S.prov = CWP.w.prov; }
+  $("#ppProv").innerHTML = Object.entries(laporan.prov).filter(([k]) => !CWP.w || k === CWP.w.prov).map(([k, v]) => `<option value="${esc(k)}"${k === S.prov ? " selected" : ""}>${esc(v.nama)}</option>`).join("");
   $("#ppTgl").innerHTML = [...laporan.hari_pilihan].reverse().map(h => `<option value="${esc(h)}"${h === S.tgl ? " selected" : ""}>${PS.tglP(h)}</option>`).join("");
   PilihCantik.pasang(); isiSampul();
+  if (CWP.w) { const lb = $("#ppProv").closest("label"); lb?.classList.add("cw-kunci"); const wd = document.createElement("div"); wd.className = "pp-cw"; (lb || $("#ppTgl")).before(wd);
+    CWP.M.pil(wd, CWP.w)?.el.querySelector(".cw-tombol")?.classList.add("cw-kunci"); }
   $("#upd").textContent = "Data s.d. " + PS.tglP(S.tgl);
   await Promise.all([muatPerusahaan(S.prov), muatGambarTambahan()]);
   tandaiDraf(); gambarAtur(); await pratinjau();

@@ -62,7 +62,8 @@
       h("div", {class: "dd-bar"}, h("label", {for: "dd-bhy"}, "Bahaya"), mem, pilHip), wadahPeta, kartuKab, catat);
     const kartuTabel = bagian("dampak-desa", "daftar", "Penduduk dan fasilitas per desa", "",
       h("div", {class: "dd-bar"}, h("label", {for: "dd-kab"}, "Kabupaten/kota"), memKab, unduh), infoDesa, tabel);
-    const jaga = h("div", {class: "dd-kolom"}, kartuPeta, kartuTabel);
+    /* mode BPBD (cakupan-wilayah D6): rincian per desa hanya staf, kartu tabel desa tidak dirakit dan rutenya tidak dipanggil */
+    const jaga = h("div", {class: "dd-kolom"}, kartuPeta, U.bpbd ? null : kartuTabel);
     p.replaceChildren(jaga);
 
     /* peta: satu pasang per bahaya, dimatikan saat ganti (modul bersama menggambar ulang sendiri) */
@@ -70,6 +71,7 @@
       fitBoundsOptions: {padding: 16}, minZoom: 3, maxZoom: 13, dragRotate: false, pitchWithRotate: false, attributionControl: {compact: true}});
     peta.addControl(new g.maplibregl.NavigationControl({showCompass: false}), "top-right");
     wadahPeta._peta = peta;   // pilihTab di dalops.js mengukur ulang peta yang lahir di panel tersembunyi
+    U.bpbd?.terbang(peta);
     const pasangPeta = () => {
       pas?.matikan(); pas = null; kartuKab.hidden = true;
       const mulai = async () => { pas = DP.pasang(peta, {bahaya: kode, kartu: kartuKab}); const ok = await pas.nyalakan();
@@ -99,6 +101,7 @@
     }
 
     function isiKab() {
+      if (U.bpbd) return;
       const d = daftarKab(ringkas, kode);
       memKab.replaceChildren(...d.map(x => h("option", {value: x.k, teks: x.nama})));
       memKab.disabled = !d.length; isiTabel(d[0]?.k ?? null);

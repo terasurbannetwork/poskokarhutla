@@ -65,7 +65,7 @@ Admin mencabut profil lama (sesi profilnya mati saat itu juga). BPBD menambah pr
 
 ## 9. Alur H: pembukaan meja Lapor Bencana
 
-1. Sesudah PIN benar, peramban memegang kuki `sesi_profil` berjalur `/instansi`, `/api/instansi`, dan `/api/lapor`.
+1. Sesudah PIN benar, peramban memegang kuki `sesi_profil` berjalur `/` (diubah oleh KEPUTUSAN-CAKUPAN K7 (26 Nov 2026); semula `/instansi`, `/api/instansi`, dan `/api/lapor`, yang kini dihapus saat kuki terbit).
 2. Peramban membuka `/lapor/meja`; skrip memanggil `/api/lapor/meja`. `hakMeja` membaca sesi profil, mencari akun lewat id akun di sesi, dan menurunkan cakupan dari jenis dan wilayah akun.
 3. Balasan atau perubahan status di meja memakai pelaku "BPBD Provinsi Sumatera Barat, <nama profil>" dan menulis satu baris log profil.
 4. Tanpa sesi profil, meja menjawab 403 dan tautan masuknya membawa BPBD ke `/instansi`, bukan `/masuk`.

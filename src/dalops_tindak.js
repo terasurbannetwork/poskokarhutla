@@ -4,7 +4,9 @@
 import {json, gagal, bacaBody} from "./worker.js";
 import {modOK} from "./posko.js";
 import {stafPeran, modAtauStaf, dalamWilayahStaf} from "./staf.js";
-import {dlTindakTerkini, dlTindakRiwayat, dlTindakLaju, dlStmtTindak, dlStmtTindakLog, dlNamaStaf, batchTulis} from "./hak.js";
+import {dlTindakTerkini, dlTindakTerkiniProv, dlTindakRiwayat, dlTindakLaju, dlStmtTindak, dlStmtTindakLog, dlNamaStaf, batchTulis} from "./hak.js";
+import {akunAktif, wilayahBpbd} from "./instansi.js";
+import {cakupanBpbd, dalamCakupanDalops} from "./lapor_meja_hak.js";
 
 const PERAN_BACA = ["pusdalops", "koordalops", "pimpinan"], PERAN_TULIS = ["pusdalops", "koordalops"];
 const STATUS = ["belum", "proses", "selesai"], HARI = 864e5, MAKS_LAJU = 120, JENDELA_LAJU = 10 * 60e3;
@@ -56,9 +58,39 @@ async function simpan(env, req, url, kini) {
   return json({ok: true, kunci, status: o.status, waktu: kini}, 201, TANPA_CACHE);
 }
 
+/* ---------- BPBD (KEPUTUSAN-CAKUPAN CW-03, ALGORITMA 6): baca saja, tersaring wilayah, tanpa catatan (Q10), pengisi "Pusdalops BNPB" (Q5), tanpa POST ---------- */
+/* akun BPBD bersesi profil -> {akun, c (cakupan), w (wilayah tampil)} atau Response 401/403. Dipakai juga rute data BPBD di src/dalops.js. */
+export async function hakBpbd(env, req, kini) {
+  const a = await akunAktif(env, req, kini ?? Date.now()); if (a instanceof Response) return a;
+  const w = wilayahBpbd(a), c = w && cakupanBpbd({...a, prov: w.prov});   // prov akun provinsi dibaca wilayahBpbd dari kolom cakupan, tidak ditulis ulang di sini
+  return c ? {akun: a, c, w} : gagal(403, "Dalops BPBD hanya untuk akun BPBD provinsi, kabupaten, dan kota");
+}
+const PENGISI_BPBD = "Pusdalops BNPB";
+/* kunci "banjir|PP|Nama Kab|langkah": bagian ke-2 dan ke-3 dicocokkan seperti kab_kode baris Dalops */
+const kunciDalam = (c, kunci) => { const p = String(kunci).split("|"); return p.length === 4 && !!dalamCakupanDalops(c, p[1] + "|" + p[2]); };
+async function terkiniBpbd(env, req, url, kini) {
+  const h = await hakBpbd(env, req, kini); if (h instanceof Response) return h;
+  try {
+    if (!/^\d{2}$/.test(String(h.c.prov ?? ""))) return json({boleh_tulis: false, butir: []}, 200, {...TANPA_CACHE, vary: "cookie"});   // tanpa kode provinsi: tidak ada kunci yang bisa cocok
+    const butir = (await dlTindakTerkiniProv(env, kini - 60 * HARI, h.c.prov)).filter(r => RE_KUNCI.test(r.kunci) && kunciDalam(h.c, r.kunci))
+      .map(r => ({kunci: r.kunci, status: r.status, waktu: r.waktu, oleh_nama: PENGISI_BPBD}));
+    return json({boleh_tulis: false, butir}, 200, {...TANPA_CACHE, vary: "cookie"});
+  } catch (e) { if (tanpaTabel(e)) return belumAktif(); throw e; }
+}
+async function riwayatBpbd(env, req, url, kini) {
+  const h = await hakBpbd(env, req, kini); if (h instanceof Response) return h;
+  const kunci = url.searchParams.get("kunci") || "";
+  if (!RE_KUNCI.test(kunci)) return gagal(400, "kunci langkah tidak sah");
+  if (!kunciDalam(h.c, kunci)) return gagal(403, "kab/kota ini di luar wilayah akunmu");
+  try { return json((await dlTindakRiwayat(env, kunci)).map(r => ({waktu: r.waktu, status: r.status, oleh_nama: PENGISI_BPBD})), 200, {...TANPA_CACHE, vary: "cookie"}); }
+  catch (e) { if (tanpaTabel(e)) return belumAktif(); throw e; }
+}
+
 /* digabung ke RUTE_DALOPS (src/dalops.js) */
 export const RUTE_TINDAK = {
   "GET /api/dalops/tindak": (env, req, url, kini) => terkini(env, req, url, kini ?? Date.now()),
   "GET /api/dalops/tindak/riwayat": (env, req, url) => riwayat(env, req, url),
   "POST /api/dalops/tindak": (env, req, url, kini) => simpan(env, req, url, kini ?? Date.now()),
+  "GET /api/instansi/dalops/tindak": (env, req, url, kini) => terkiniBpbd(env, req, url, kini ?? Date.now()),   // BPBD baca saja, tanpa POST (CW-03)
+  "GET /api/instansi/dalops/tindak/riwayat": (env, req, url, kini) => riwayatBpbd(env, req, url, kini ?? Date.now()),
 };

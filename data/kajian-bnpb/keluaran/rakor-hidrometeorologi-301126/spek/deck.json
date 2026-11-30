@@ -1,0 +1,525 @@
+{
+  "_catatan": "Paparan Kepala BNPB untuk Rakor Antisipasi Bencana Hidrometeorologi Basah, 30 November 2026. Kesiapan per deputi dan provinsi belum terhimpun pada sumber publik.",
+  "pesan_kunci": "Prakiraan hujan lebat periode 30 November–3 Desember mencakup sembilan provinsi; pemerintah daerah perlu memastikan kesiapan per provinsi, sementara BNPB dan unsur terkait telah memulai langkah kesiapsiagaan dan respons.",
+  "judul_dokumen": "Kesiapsiagaan Menghadapi Bencana Hidrometeorologi Basah",
+  "subjek_dokumen": "Rakor bersama gubernur dan bupati/wali kota, 30 November 2026",
+  "kajian": "rakor",
+  "tanggal": "2026-11-30",
+  "cut_off": "29 Nov 2026, 10.37 WIB",
+  "format": "kajian",
+  "bagian": [
+    {
+      "judul": "Situasi dan tindak lanjut",
+      "label": "Situasi"
+    }
+  ],
+  "slide": [
+    {
+      "jenis": "sampul",
+      "layout": "putih",
+      "judul_penuh": true,
+      "subjudul": "Pukul delapan pagi WIB | Ruang Sasana Bhakti Praja, Gedung C, lantai tiga, Kemendagri",
+      "skala_subjudul": 0.9,
+      "kota": "Jakarta",
+      "penyaji": {
+        "nama": "Kepala Badan Nasional Penanggulangan Bencana",
+        "jabatan": "Kepala BNPB"
+      },
+      "kepada": "Pemerintah provinsi dan kabupaten/kota"
+    },
+    {
+      "jenis": "daftar-isi"
+    },
+    {
+      "jenis": "pembatas-seksi",
+      "bagian": 1
+    },
+    {
+      "jenis": "kesimpulan",
+      "jenis_slide": "navigasi",
+      "judul_bentuk": "deskriptif",
+      "pesan": "Ringkasan situasi dan hasil yang dibutuhkan",
+      "cut_off": true,
+      "judul": "Peringatan hujan meluas; kesiapan lapangan perlu dipastikan per provinsi",
+      "kartu": [
+        {
+          "label": "Prakiraan BMKG",
+          "ikon": "peringatan",
+          "warna": "merah",
+          "judul": "{{angka:bmkg.siaga}} provinsi Siaga hujan lebat",
+          "isi": "Berlaku pada awal Desember; {{angka:bmkg.sedang}} provinsi lain diprakirakan mengalami hujan sedang."
+        },
+        {
+          "label": "Kejadian terkini",
+          "ikon": "banjir",
+          "warna": "oranye",
+          "judul": "Operasi SAR longsor masih berjalan",
+          "isi": "Dalam pembaruan BNPB, {{angka:banjar.meninggal}} korban meninggal ditemukan, {{angka:banjar.hilang}} masih dicari, {{angka:banjar.luka}} luka dan {{angka:banjar.jiwa}} jiwa mengungsi."
+        },
+        {
+          "label": "Dampak daerah",
+          "ikon": "wilayah",
+          "warna": "navy",
+          "judul": "Dampak pada permukiman",
+          "isi": "Lihat tabel kejadian untuk rincian lokasi dan penanganan."
+        },
+        {
+          "label": "Langkah BNPB",
+          "ikon": "lembaga",
+          "warna": "navy",
+          "judul": "Edaran kesiapsiagaan telah disampaikan",
+          "isi": "Edaran BNPB meminta pemda memperkuat kesiapsiagaan; pelaksanaan perlu dikonfirmasi per provinsi."
+        },
+        {
+          "label": "Operasi BNPB",
+          "ikon": "cuaca-ekstrem",
+          "warna": "oranye",
+          "judul": "OMC Aceh tercatat berjalan",
+          "isi": "Rekap BNPB memuat {{angka:omc.sortie}} sortie kumulatif dan {{angka:omc.nacl|fmt=0}} kg NaCl."
+        },
+        {
+          "label": "Data deputi",
+          "ikon": "data",
+          "warna": "navy",
+          "judul": "Kesiapan per provinsi belum terhimpun",
+          "isi": "Sumber publik yang dihimpun belum memuat satu rekap lima deputi untuk seluruh provinsi."
+        },
+        {
+          "label": "Hasil rapat",
+          "ikon": "kapasitas",
+          "warna": "navy",
+          "judul": "Tiap pemda mengunci rencana dan narahubung",
+          "isi": "Uji rencana siaga kabupaten/kota dan laporkan kebutuhan logistik."
+        },
+        {
+          "label": "Siklus laporan",
+          "ikon": "kalender",
+          "warna": "navy",
+          "judul": "Pakai satu format pembaruan situasi",
+          "isi": "Kirim laporan harian BPBD ke Pusdalops BNPB sesuai format."
+        }
+      ],
+      "arahan": {
+        "label": "Arahan yang diminta",
+        "ikon": "peringatan",
+        "teks": "Gubernur mengoordinasikan validasi kesiapan seluruh kabupaten/kota dan menyampaikan kebutuhan lintas kementerian/lembaga."
+      }
+    },
+    {
+      "jenis": "temuan-grafik",
+      "jenis_slide": "grafik",
+      "judul_bentuk": "temuan",
+      "pesan": "Kondisi hujan teramati sebelum periode prakiraan rapat",
+      "cut_off": true,
+      "judul": "Curah hujan maksimum di Bali mencapai {{angka:hujan.h1|fmt=1}} mm dalam sehari pada akhir November",
+      "grafik": {
+        "judul_panel": "Curah hujan maksimum teramati",
+        "ikon": "cuaca-ekstrem",
+        "judul": "**Hujan maksimum**, mm, akhir November 2026",
+        "keluarga": "air",
+        "seragam": true,
+        "data": {
+          "csv": "data/curah-hujan.csv",
+          "kolom": [
+            {
+              "nama": "wilayah",
+              "kepala": "Provinsi"
+            },
+            {
+              "nama": "mm",
+              "kepala": "mm/24 jam",
+              "fmt": "0.0"
+            }
+          ],
+          "keyakinan": "resmi",
+          "sumber": "BMKG, 26 Nov 2026; curah hujan maksimum teramati 22–25 Nov 2026"
+        }
+      },
+      "panel": {
+        "judul": "Cara membaca untuk rapat",
+        "ikon": "ringkasan",
+        "temuan": [
+          {
+            "kode": "Temuan A.1",
+            "keyakinan": "resmi",
+            "ikon": "peringatan",
+            "teks": "Maksimum berikutnya tercatat di Sulawesi Tengah dan Jawa Timur."
+          },
+          {
+            "kode": "Temuan A.2",
+            "keyakinan": "resmi",
+            "ikon": "wilayah",
+            "teks": "Angka ini menunjukkan maksimum pengamatan yang dilaporkan BMKG."
+          },
+          {
+            "kode": "Temuan A.3",
+            "keyakinan": "penilaian-pakar",
+            "ikon": "kapasitas",
+            "teks": "Cocokkan dengan peta risiko dan laporan BPBD setempat."
+          },
+          {
+            "kode": "Temuan A.4",
+            "keyakinan": "resmi",
+            "ikon": "cuaca-ekstrem",
+            "teks": "BMKG menyusun prakiraan berbeda dari angka pengamatan; keduanya tidak dicampur dalam satu ukuran."
+          },
+          {
+            "kode": "Temuan A.5",
+            "keyakinan": "penilaian-pakar",
+            "ikon": "wilayah",
+            "teks": "Prioritaskan cek lapangan pada daerah dengan hujan teramati tinggi dan laporan kejadian baru."
+          },
+          {
+            "kode": "Temuan A.6",
+            "keyakinan": "penilaian-pakar",
+            "ikon": "data",
+            "teks": "Ikuti peringatan BMKG dan perbarui peta risiko setempat."
+          }
+        ]
+      },
+      "sumber": "BMKG, 26 Nov 2026; curah hujan maksimum teramati 22–25 Nov 2026"
+    },
+    {
+      "jenis": "tabel-peringkat",
+      "jenis_slide": "tabel",
+      "judul_bentuk": "deskriptif",
+      "pesan": "Kejadian dan respons yang tercantum pada ringkasan resmi terbaru",
+      "cut_off": true,
+      "judul": "Kejadian akhir November dan respons BPBD per lokasi",
+      "tabel": {
+        "judul_panel": "Lokasi dan penanganan yang dilaporkan",
+        "ikon": "banjir",
+        "peringkat": false,
+        "sel_dua_baris": true,
+        "baris_maks_pt": 42,
+        "data": {
+          "csv": "data/kejadian.csv",
+          "kolom": [
+            {
+              "nama": "lokasi",
+              "kepala": "Lokasi",
+              "bobot": 1.2
+            },
+            {
+              "nama": "kejadian",
+              "kepala": "Kejadian",
+              "rata": "l",
+              "bobot": 1.2
+            },
+            {
+              "nama": "dampak",
+              "kepala": "Dampak tercatat",
+              "rata": "l",
+              "bobot": 2.0
+            },
+            {
+              "nama": "tindak_lanjut",
+              "kepala": "Penanganan",
+              "rata": "l",
+              "bobot": 1.6
+            }
+          ],
+          "keyakinan": "resmi",
+          "sumber": "BNPB, Perkembangan Situasi 28 Nov 2026 dan pembaruan Banjarnegara 29 Nov 2026, 10.37 WIB"
+        }
+      },
+      "sumber": "BNPB, Perkembangan Situasi 28 Nov 2026 dan pembaruan Banjarnegara 29 Nov 2026, 10.37 WIB",
+      "pita": {
+        "label": "Pertanyaan konfirmasi pada tiap kejadian",
+        "nada": "hujan",
+        "kolom": [
+          {
+            "ikon": "peringatan",
+            "judul": "Paparan",
+            "isi": "Validasi dampak banjir atau longsor dan data warga rentan."
+          },
+          {
+            "ikon": "kapasitas",
+            "judul": "Respons",
+            "isi": "Pastikan komando aktif dan akses SAR terbuka."
+          },
+          {
+            "ikon": "data",
+            "judul": "Tindak lanjut",
+            "isi": "Tetapkan pejabat penanggung jawab pembaruan situasi."
+          },
+          {
+            "ikon": "wilayah",
+            "judul": "Prioritas",
+            "isi": "Perbarui daftar lokasi dan dampak sebelum laporan berikutnya."
+          }
+        ]
+      }
+    },
+    {
+      "jenis": "temuan-visual",
+      "jenis_slide": "grafik",
+      "judul_bentuk": "temuan",
+      "pesan": "Tindakan pusat yang sudah terdokumentasi dan konfirmasi yang perlu diminta",
+      "cut_off": true,
+      "judul": "Rekap BNPB memuat {{angka:omc.sortie}} sortie OMC Aceh; kesiapan daerah perlu dilaporkan per provinsi",
+      "utama": {
+        "judul": "Tindakan terkonfirmasi dan informasi yang dibutuhkan",
+        "ikon": "kapasitas",
+        "banding": {
+          "kiri": {
+            "judul": "Terdokumentasi"
+          },
+          "kanan": {
+            "judul": "Dikonfirmasi dalam rapat"
+          },
+          "baris": [
+            {
+              "label": "Prabencana",
+              "kiri": "Edaran kesiapsiagaan disampaikan kepada pemda. OMC Aceh mencatat {{angka:omc.sortie}} sortie dan {{angka:omc.nacl|fmt=0}} kg NaCl.",
+              "kanan": "Pastikan rencana kontinjensi daerah telah diuji."
+            },
+            {
+              "label": "Tanggap darurat",
+              "kiri": "Dukungan BNPB di Cilacap dan operasi SAR Banjarnegara tercatat dalam laporan.",
+              "kanan": "Konfirmasi status posko dan kapasitas respons tiap kabupaten/kota."
+            },
+            {
+              "label": "Pemulihan awal",
+              "kiri": "Dampak awal dimuat pada ringkasan kejadian BNPB.",
+              "kanan": "Perbarui dampak layanan dasar dan kebutuhan pemulihan."
+            }
+          ]
+        }
+      },
+      "pita": {
+        "label": "Kesiapan lintas fungsi",
+        "nada": "data",
+        "kolom": [
+          {
+            "ikon": "data",
+            "judul": "Gambaran risiko",
+            "isi": "Bandingkan prakiraan BMKG dengan laporan BPBD."
+          },
+          {
+            "ikon": "kapasitas",
+            "judul": "Penanggung jawab",
+            "isi": "Tentukan pejabat piket dan jalur eskalasi."
+          },
+          {
+            "ikon": "peringatan",
+            "judul": "Dukungan",
+            "isi": "Pastikan logistik dapat tiba di lokasi prioritas."
+          }
+        ]
+      }
+    },
+    {
+      "jenis": "tabel-peringkat",
+      "jenis_slide": "matriks",
+      "judul_bentuk": "temuan",
+      "pesan": "Data yang perlu dibawa tiap deputi untuk konfirmasi provinsi",
+      "judul": "Lima ({{angka:deputi.count}}) fungsi BNPB: data kesiapan per provinsi",
+      "tabel": {
+        "judul_panel": "Data ringkas untuk dibawa ke rapat",
+        "ikon": "data",
+        "peringkat": false,
+        "sel_dua_baris": true,
+        "baris_maks_pt": 42,
+        "data": {
+          "csv": "data/deputi.csv",
+          "kolom": [
+            {
+              "nama": "deputi",
+              "kepala": "Deputi",
+              "bobot": 1.2
+            },
+            {
+              "nama": "data",
+              "kepala": "Data per provinsi",
+              "rata": "l",
+              "bobot": 2.4
+            },
+            {
+              "nama": "bukti",
+              "kepala": "Keluaran ringkas",
+              "rata": "l",
+              "bobot": 1.5
+            }
+          ],
+          "keyakinan": "penilaian-pakar",
+          "sumber": "Struktur Organisasi BNPB; daftar data merupakan agenda konfirmasi rapat"
+        }
+      },
+      "sumber": "Struktur Organisasi BNPB; daftar data merupakan agenda konfirmasi rapat"
+    },
+    {
+      "jenis": "rekomendasi",
+      "jenis_slide": "rekomendasi",
+      "judul_bentuk": "temuan",
+      "seri": "arahan",
+      "pesan": "Arahan yang perlu disepakati pemerintah daerah",
+      "judul": "Enam ({{angka:arahan.count}}) arahan kesiapsiagaan perlu disepakati pemerintah daerah",
+      "rekomendasi": [
+        {
+          "kode": "A-1",
+          "jenis": "data",
+          "langkah": "Validasi wilayah prioritas",
+          "waktu": "segera",
+          "rincian": "Gunakan prakiraan BMKG untuk memperbarui prioritas risiko kabupaten/kota.",
+          "lembaga": [
+            "Gubernur",
+            "BPBD provinsi",
+            "BMKG"
+          ],
+          "tenggat": "Sebelum rapat ditutup",
+          "dasar": "slide 5",
+          "risiko": "Wilayah prioritas terlewat saat peringatan meningkat."
+        },
+        {
+          "kode": "A-2",
+          "jenis": "kapasitas",
+          "langkah": "Aktifkan komando dan piket",
+          "waktu": "segera",
+          "rincian": "Pastikan posko beserta rantai komando aktif; tetapkan satu narahubung tiap daerah.",
+          "lembaga": [
+            "Gubernur",
+            "Bupati/Wali Kota",
+            "BPBD"
+          ],
+          "tenggat": "Sebelum rapat ditutup",
+          "dasar": "slide 5",
+          "risiko": "Komando dan narahubung tidak terhubung saat kejadian."
+        },
+        {
+          "kode": "A-3",
+          "jenis": "regulasi",
+          "langkah": "Uji peringatan dan evakuasi",
+          "waktu": "segera",
+          "rincian": "Sebarkan peringatan sampai desa; uji prosedur evakuasi bagi warga rentan.",
+          "lembaga": [
+            "Bupati/Wali Kota",
+            "BPBD",
+            "Camat"
+          ],
+          "tenggat": "Sebelum rapat ditutup",
+          "dasar": "slide 5",
+          "risiko": "Warga rentan terlambat menerima peringatan dan evakuasi."
+        },
+        {
+          "kode": "A-4",
+          "jenis": "infrastruktur",
+          "langkah": "Periksa titik rawan dan saluran",
+          "waktu": "segera",
+          "rincian": "Periksa pengendali banjir dan akses kritis sebelum hujan lebat.",
+          "lembaga": [
+            "Pemda",
+            "PUPR",
+            "BPBD"
+          ],
+          "tenggat": "Sebelum rapat ditutup",
+          "dasar": "slide 5",
+          "risiko": "Akses layanan dasar terganggu lebih lama setelah banjir."
+        },
+        {
+          "kode": "A-5",
+          "jenis": "kapasitas",
+          "langkah": "Pastikan logistik dan alat dapat digerakkan",
+          "waktu": "segera",
+          "rincian": "Laporkan ketersediaan logistik dan waktu mobilisasinya per kabupaten/kota.",
+          "lembaga": [
+            "Pemda",
+            "BNPB",
+            "PUPR"
+          ],
+          "tenggat": "Sebelum rapat ditutup",
+          "dasar": "slide 5",
+          "risiko": "Alat tidak tiba tepat waktu karena lokasi dan kondisi tidak diketahui."
+        },
+        {
+          "kode": "A-6",
+          "jenis": "data",
+          "langkah": "Kirim pembaruan situasi",
+          "waktu": "segera",
+          "rincian": "Kirim laporan harian dengan penanggung jawab dan batas tindak lanjut yang jelas.",
+          "lembaga": [
+            "BPBD",
+            "Pusdalops BNPB"
+          ],
+          "tenggat": "Sebelum rapat ditutup",
+          "dasar": "slide 5",
+          "risiko": "Kebutuhan daerah terlambat ditindaklanjuti lintas instansi."
+        }
+      ],
+      "sumber": "Usulan arahan berdasarkan edaran kesiapsiagaan musim hujan BNPB"
+    },
+    {
+      "jenis": "lampiran-tabel",
+      "jenis_slide": "lampiran",
+      "judul_bentuk": "deskriptif",
+      "pesan": "Matriks provinsi dan status ringkasan data lima deputi",
+      "kode": "A1",
+      "judul": "Provinsi Aceh sampai NTT",
+      "judul_daftar": "Status lima deputi: BT berarti belum terhimpun",
+      "maks_baris": 19,
+      "data": {
+        "csv": "data/provinsi-deputi-1.csv",
+        "kolom": [
+          {
+            "nama": "provinsi",
+            "kepala": "Provinsi",
+            "bobot": 1.0
+          },
+          {
+            "nama": "bmkg",
+            "kepala": "Prakiraan BMKG",
+            "rata": "l",
+            "bobot": 1.25
+          },
+          {
+            "nama": "deputi",
+            "kepala": "Data lima deputi",
+            "rata": "l",
+            "bobot": 1.5
+          }
+        ],
+        "keyakinan": "resmi",
+        "sumber": "BMKG, 26 Nov 2026; BT berarti rekap data lima deputi per provinsi belum terhimpun"
+      }
+    },
+    {
+      "jenis": "lampiran-tabel",
+      "jenis_slide": "lampiran",
+      "judul_bentuk": "deskriptif",
+      "pesan": "Matriks provinsi dan status ringkasan data lima deputi",
+      "kode": "A2",
+      "judul": "Provinsi Kalimantan sampai Papua",
+      "judul_daftar": "Status lima deputi: BT berarti belum terhimpun",
+      "maks_baris": 19,
+      "data": {
+        "csv": "data/provinsi-deputi-2.csv",
+        "kolom": [
+          {
+            "nama": "provinsi",
+            "kepala": "Provinsi",
+            "bobot": 1.0
+          },
+          {
+            "nama": "bmkg",
+            "kepala": "Prakiraan BMKG",
+            "rata": "l",
+            "bobot": 1.25
+          },
+          {
+            "nama": "deputi",
+            "kepala": "Data lima deputi",
+            "rata": "l",
+            "bobot": 1.5
+          }
+        ],
+        "keyakinan": "resmi",
+        "sumber": "BMKG, 26 Nov 2026; BT berarti rekap data lima deputi per provinsi belum terhimpun"
+      }
+    },
+    {
+      "jenis": "penutup",
+      "teks": "Terima kasih"
+    }
+  ],
+  "data_harian": true
+}

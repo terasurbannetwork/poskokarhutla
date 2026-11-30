@@ -1,4 +1,4 @@
-/* Instansi: Tugas Api (/instansi). Wakil pemda, polisi, TNI masuk dengan username dan sandi dari admin, mengisi verifikasi, lalu mengerjakan tugas api:
+/* Instansi: Ruang Kerja (/instansi), dulu bernama Tugas Api. Wakil pemda, polisi, TNI masuk dengan username dan sandi dari admin, mengisi verifikasi, lalu mengerjakan tugas api:
    Konfirmasi (6 jam, GPS + foto + PIC lapangan) dan Kabar tindakan (tiap 24 jam sampai padam). Semua pemeriksaan wewenang ada di Worker (src/instansi.js).
    Konsesi dicocokkan DI SINI (point-in-polygon atas /data/konsesi2026/<prov>.json, dimuat hanya saat form dibuka).
    INP: tombol tab menandai chrome (aria-pressed) lebih dulu, isi digambar sesudah satu frame tercat. CSP: tanpa skrip/gaya inline; teks data lewat esc().
@@ -74,11 +74,12 @@
   /* ================= tampilan utama ================= */
   function tampil() {
     window.InstansiSaya = saya;   // dibaca instansi_laporan.js (satu panggilan /saya saja)
-    for (const v of ["vVerif", "vUtama", "vGanti", "vProfil", "vDaftarPic"]) $(v).hidden = true;
-    $("profilKepala").hidden = true;
+    for (const v of ["vVerif", "vUtama", "vGanti", "vProfil", "vDaftarPic", "vTamu"]) $(v).hidden = true;
+    $("profilKepala").hidden = true; $("memuat").hidden = true;
     $("keluar").hidden = !saya; $("akun").hidden = !saya;
-    /* satu pintu masuk untuk semua akun (pemilik 24 Nov 2026): tanpa sesi ke /masuk (K21); tanpa sinyal tetap di sini dengan pesan */
-    if (!saya) { undangAkun = null; if (statusSaya === 401) location.replace("/masuk?ke=" + encodeURIComponent(location.pathname + location.search)); else if (statusSaya !== -1) pesan("Belum bisa memeriksa akun. Periksa sambungan, lalu muat ulang halaman.", "galat"); return; }
+    /* tanpa sesi akun daerah: tetap di halaman ini dengan kartu pemberitahuan dan tombol masuk (pemilik 27 Nov 2026, KEPUTUSAN-MASUK K26; dulu dialihkan paksa ke /masuk, K21);
+       tanpa sinyal tetap di sini dengan pesan */
+    if (!saya) { undangAkun = null; if (statusSaya === 401 || statusSaya === 403) { $("tamuMasuk").href = "/masuk?ke=" + encodeURIComponent(location.pathname + location.search); $("vTamu").hidden = false; } else if (statusSaya !== -1) pesan("Belum bisa memeriksa akun. Periksa sambungan, lalu muat ulang halaman.", "galat"); return; }
     $("akun").textContent = saya.akun.wilayah;
     if (saya.akun.status === "aktif" && saya.akun.wajib_ganti) { $("vGanti").hidden = false; return; }
     if (saya.akun.wajib_ganti && saya.profil_mode) { $("vGanti").hidden = false; return; }   // akun BPBD: sandi lembaga baru lebih dulu, baru daftar PIC
@@ -175,7 +176,7 @@
     const a = saya.akun, v = a.verifikasi || {};
     $("verifBanner").className = "lp-banner " + (a.status === "menunggu" ? "menunggu" : a.status === "ditolak" ? "ditolak" : "");
     $("verifBanner").textContent = a.status === "menunggu" ? "Data sudah terkirim dan menunggu persetujuan admin. Kamu masih boleh memperbaiki dan mengirim ulang."
-      : a.status === "ditolak" ? `Verifikasi ditolak: ${a.alasan || "tanpa alasan"}. Perbaiki data lalu kirim ulang.` : "Akun belum diklaim. Isi data verifikasi di bawah. Tugas api baru terbuka setelah admin menyetujui.";
+      : a.status === "ditolak" ? `Verifikasi ditolak: ${a.alasan || "tanpa alasan"}. Perbaiki data lalu kirim ulang.` : "Akun belum diklaim. Isi data verifikasi di bawah. Ruang kerja baru terbuka setelah admin menyetujui.";
     for (const [id, k] of Object.entries(KOL)) if (!$(id).value && v[k]) $(id).value = v[k];
     $("vSuratInfo").textContent = v.surat ? "Surat tugas sudah terunggah. Pilih berkas lagi untuk menggantinya." : "Belum ada surat tugas.";
     $("vKartuInfo").textContent = v.kartu ? "Foto kartu sudah terunggah. Pilih foto lagi untuk menggantinya." : "Belum ada foto kartu.";
@@ -278,7 +279,7 @@
     const d = tampilan();
     if (muatStatus === "memuat") return skeleton(5);
     if (muatStatus.startsWith("galat:")) return kosongHtml(muatStatus.slice(6), "Coba lagi", "muat", true);
-    if (!tugas.length) return kosongHtml("Belum ada tugas api di wilayahmu. Tugas baru muncul otomatis tiap 3 jam bila ada titik api.", "Muat ulang", "muat");
+    if (!tugas.length) return kosongHtml("Belum ada tugas lapangan di wilayahmu. Tugas baru muncul otomatis bila ada kejadian atau titik panas di wilayahmu.", "Muat ulang", "muat");
     if (!d.length) return kosongHtml(filter.bencana ? `Tidak ada tugas ${window.KartuApi.KAMUS[filter.bencana].nama.toLowerCase()} yang cocok dengan penyaring.` : "Tidak ada tugas yang cocok dengan penyaring.", "Tampilkan semua tugas", "semua");
     return d.slice(0, 150).map(baris).join("");
   }
@@ -325,7 +326,7 @@
   function segarkanChip() {
     const w = $("fBencana"); if (!w) return;
     const n = new Map(); for (const t of tugas) n.set(bid(t), (n.get(bid(t)) || 0) + 1);
-    const tabT = document.querySelector('#tab [data-tab="tugas"]'); if (tabT) tabT.textContent = [...n.keys()].some(k => k !== "karhutla") ? "Tugas" : "Tugas api";
+    const tabT = document.querySelector('#tab [data-tab="tugas"]'); if (tabT) tabT.textContent = "Tugas lapangan";
     if (filter.bencana && !n.has(filter.bencana)) filter.bencana = "";
     w.hidden = n.size < 2; const sig = [...n].join("|") + "|" + Object.keys(bcMeta).length + "|" + filter.bencana;
     if (w.dataset.sig === sig) return;

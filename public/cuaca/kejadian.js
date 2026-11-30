@@ -31,10 +31,13 @@ const Kejadian = {
   nilai: (k, c) => c === "kab" ? k.n_kab : c === "aktif" ? +k.aktif : c === "mulai" ? Date.parse(k.mulai) : c === "tingkat" ? Kejadian.rank(k) : c === "sumber" ? Kejadian.sumber(k) : k[c],
   sel: (k, c) => c === "kode" ? `<b translate="no">${esc(k.kode)}</b>` : c === "nama" ? `<span translate="no">${esc(k.nama)}</span>` : c === "sumber" ? esc(Kejadian.sumber(k))
     : c === "tingkat" ? Kejadian.pilTingkat(k) : c === "kab" ? fmt(k.n_kab) : c === "mulai" ? Kejadian.tgl(k.mulai) : Kejadian.status(k),
+  /* akun BPBD (cakupan.js, CW-07): hanya kejadian yang menyebut daerahnya (window.CwKej); tanpa atribut semua kejadian */
+  KT() { return window.CwKej ? this.K.filter(window.CwKej.cocok) : this.K; },
   tabel() {
-    const st = this.st, s = st.turun ? -1 : 1, R = RentangKj.saring(this.K, st, k => k.mulai, k => k.aktif ? null : (k.terakhir || k.selesai || k.mulai)).sort((a, b) => { const x = this.nilai(a, st.urut), y = this.nilai(b, st.urut); return (typeof x === "string" ? x.localeCompare(y) : x - y) * s || Date.parse(b.mulai) - Date.parse(a.mulai); });
+    const st = this.st, s = st.turun ? -1 : 1, R = RentangKj.saring(this.KT(), st, k => k.mulai, k => k.aktif ? null : (k.terakhir || k.selesai || k.mulai)).sort((a, b) => { const x = this.nilai(a, st.urut), y = this.nilai(b, st.urut); return (typeof x === "string" ? x.localeCompare(y) : x - y) * s || Date.parse(b.mulai) - Date.parse(a.mulai); });
     st.hal = Math.min(st.hal, Math.max(0, Math.ceil(R.length / this.PER) - 1));
     const sb = `Sumber: BMKG (peringatan dini), Deteksi Centurisk97 dari prakiraan model (kecamatan Siaga dan Awas)${this.K.some(k => !this.cap(k)) ? ". " + AMBANG_PIL() : ""}. Diperbarui ${esc(jamWIB(this.D?.dibuat || Date.now()))}.`;
+    if (window.CwKej && !this.KT().length) return RentangKj.kartu(st, {nama: "Kejadian cuaca", sumber: sb, pil: null, isi: `<div class="kosong">${esc(window.CwKej.kosong)}.</div>`});
     if (!R.length) return RentangKj.kartu(st, {nama: "Kejadian cuaca", sumber: sb, pil: null, isi: `<div class="kosong">Tidak ada kejadian cuaca ${RentangKj.ket(st)}.</div>`});
     return RentangKj.kartu(st, {nama: "Kejadian cuaca", sumber: sb, pil: null, isi: `<div class="tw ex-tabel"><table><thead><tr>${this.KOL.map(([c, n, num]) => `<th class="${num ? "n" : ""}" aria-sort="${st.urut === c ? (st.turun ? "descending" : "ascending") : "none"}"><button data-k="${c}">${n}<i>${st.urut === c ? (st.turun ? "↓" : "↑") : ""}</i></button></th>`).join("")}</tr></thead>
       <tbody>${R.slice(st.hal * this.PER, (st.hal + 1) * this.PER).map(k => `<tr class="klik" data-kode="${esc(k.kode)}" tabindex="0">${this.KOL.map(([c, , num]) => `<td${num ? ' class="n"' : ""}>${this.sel(k, c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${paginasi(st.hal, R.length, this.PER, "kejadian")}`}); },
@@ -43,7 +46,7 @@ const Kejadian = {
     const el = $("#kejadian"); if (!el) return;
     if (!el.dataset.siap) { el.dataset.siap = 1;
       /* paginasi hanya untuk klik; baris untuk klik, Enter, atau Spasi */
-      const buka = e => { if (RentangKj.klik(e, this.st, {K: () => this.K, mulai: k => k.mulai, akhir: k => k.aktif ? null : (k.terakhir || k.selesai || k.mulai), gambar: () => this.gambarTabel(), ket: "Angka = jumlah kejadian cuaca yang berlangsung hari itu."})) return;
+      const buka = e => { if (RentangKj.klik(e, this.st, {K: () => this.KT(), mulai: k => k.mulai, akhir: k => k.aktif ? null : (k.terakhir || k.selesai || k.mulai), gambar: () => this.gambarTabel(), ket: "Angka = jumlah kejadian cuaca yang berlangsung hari itu."})) return;
         const h = e.type === "click" && e.target.closest("[data-h]");
         if (h) { if (h.disabled) return; const a = +h.dataset.h; this.st.hal = a; el.querySelectorAll(".pgn-b").forEach(b => { b.classList.toggle("on", /^\d+$/.test(b.textContent) && b === h); if (b !== h) b.removeAttribute("aria-current"); }); h.setAttribute("aria-current", "page");
           return nanti(() => { this.gambarTabel(); el.querySelector(`.pgn-b[data-h="${a}"]`)?.focus(); }); }

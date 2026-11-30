@@ -1,0 +1,372 @@
+{
+ "angka": {
+  "dibi.des25": {
+   "nilai": 375,
+   "satuan": "kejadian",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, Desember 2025",
+   "keyakinan": "resmi",
+   "tanggal_data": "2025-12-31"
+  },
+  "dibi.agu26": {
+   "nilai": 19,
+   "satuan": "kejadian",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, Agustus 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-08-31"
+  },
+  "inf.total": {
+   "nilai": 2498,
+   "satuan": "kejadian",
+   "pustaka": "infografis",
+   "sumber": "BNPB, Infografis Bencana Indonesia 2026, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "inf.basah": {
+   "nilai": 1253,
+   "satuan": "kejadian",
+   "pustaka": "infografis",
+   "sumber": "BNPB, Infografis Bencana Indonesia 2026, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "inf.basah_persen": {
+   "nilai": 50.2,
+   "satuan": "persen",
+   "pustaka": "infografis",
+   "sumber": "BNPB, Infografis Bencana Indonesia 2026, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "inf.jawa3_persen": {
+   "nilai": 39.1,
+   "satuan": "persen",
+   "pustaka": "infografis",
+   "sumber": "BNPB, Infografis Bencana Indonesia 2026, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "inf.hidro_persen": {
+   "nilai": 99.27,
+   "satuan": "persen",
+   "pustaka": "infografis",
+   "sumber": "BNPB, Infografis Bencana Indonesia 2026, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "sum.prov": {
+   "nilai": 3,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, banjir dan longsor Aceh, Sumatera Utara, dan Sumatera Barat, 22 November sampai 31 Desember 2025",
+   "keyakinan": "resmi",
+   "tanggal_data": "2025-12-31"
+  },
+  "bmkg.awas_kab": {
+   "nilai": 2,
+   "satuan": "kabupaten",
+   "pustaka": "bmkg-pd",
+   "sumber": "BMKG, Peringatan Dini Curah Hujan Tinggi Dasarian III November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-20"
+  },
+  "bmkg.siaga_prov": {
+   "nilai": 8,
+   "satuan": "provinsi",
+   "pustaka": "bmkg-pd",
+   "sumber": "BMKG, Peringatan Dini Curah Hujan Tinggi Dasarian III November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-20"
+  },
+  "bmkg.zom_puncak_des": {
+   "nilai": 155,
+   "satuan": "ZOM",
+   "pustaka": "bmkg-musim",
+   "sumber": "BMKG, Prediksi Musim Hujan 2026/2027",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-02"
+  },
+  "bmkg.zom_mundur": {
+   "nilai": 529,
+   "satuan": "ZOM",
+   "pustaka": "bmkg-musim",
+   "sumber": "BMKG, Prediksi Musim Hujan 2026/2027",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-02"
+  },
+  "bmkg.zom_mundur_persen": {
+   "nilai": 61.1,
+   "satuan": "persen luas daratan",
+   "pustaka": "bmkg-musim",
+   "sumber": "BMKG, Prediksi Musim Hujan 2026/2027",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-02"
+  },
+  "pusd.siaga_kab": {
+   "nilai": 21,
+   "satuan": "kabupaten/kota",
+   "pustaka": "pusdalops",
+   "sumber": "Pusdalops BNPB, status siaga darurat bencana hidrometeorologi basah, 29 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "pusd.siaga_prov": {
+   "nilai": 5,
+   "satuan": "provinsi",
+   "pustaka": "pusdalops",
+   "sumber": "Pusdalops BNPB, status siaga darurat bencana hidrometeorologi basah, 29 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "pusd.siaga_sebar": {
+   "nilai": 11,
+   "satuan": "provinsi",
+   "pustaka": "pusdalops",
+   "sumber": "Pusdalops BNPB, status siaga darurat bencana hidrometeorologi basah, 29 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "dsp.lapor_hari": {
+   "nilai": 3,
+   "satuan": "hari",
+   "pustaka": "perban-4-2020",
+   "sumber": "Peraturan BNPB Nomor 4 Tahun 2020, Pasal 4",
+   "keyakinan": "resmi",
+   "tanggal_data": "2020-05-15"
+  },
+  "dsp.dokumen": {
+   "nilai": 6,
+   "satuan": "dokumen",
+   "pustaka": "perban-4-2020",
+   "sumber": "Peraturan BNPB Nomor 4 Tahun 2020, Pasal 4",
+   "keyakinan": "resmi",
+   "tanggal_data": "2020-05-15"
+  },
+  "keg.sirene_kab": {
+   "nilai": 47,
+   "satuan": "kabupaten/kota",
+   "pustaka": "kegiatan",
+   "sumber": "BNPB, bahan kegiatan kesiapsiagaan hidrometeorologi basah, 29 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "keg.renkon_kab": {
+   "nilai": 7,
+   "satuan": "kabupaten/kota",
+   "pustaka": "kegiatan",
+   "sumber": "BNPB, bahan kegiatan kesiapsiagaan hidrometeorologi basah, 29 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "keg.destana": {
+   "nilai": 10,
+   "satuan": "desa/kelurahan",
+   "pustaka": "kegiatan",
+   "sumber": "BNPB, bahan kegiatan kesiapsiagaan hidrometeorologi basah, 29 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "keg.uld": {
+   "nilai": 58,
+   "satuan": "unit",
+   "pustaka": "kegiatan",
+   "sumber": "BNPB, bahan kegiatan kesiapsiagaan hidrometeorologi basah, 29 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "omc.kej_awal": {
+   "nilai": 55,
+   "satuan": "kejadian",
+   "pustaka": "omc",
+   "sumber": "BNPB, laporan pelaksanaan OMC dan prospek BMKG, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "omc.kej_akhir": {
+   "nilai": 27,
+   "satuan": "kejadian",
+   "pustaka": "omc",
+   "sumber": "BNPB, laporan pelaksanaan OMC dan prospek BMKG, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "dist.kabkota": {
+   "nilai": 504,
+   "satuan": "kabupaten/kota",
+   "pustaka": "kegiatan",
+   "sumber": "Data logistik BNPB, 29 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "ina.ikd_rendah": {
+   "nilai": 218,
+   "satuan": "kabupaten/kota",
+   "pustaka": "dibi",
+   "sumber": "InaRISK BNPB, jiwa terpapar dan Indeks Kapasitas Daerah",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-24"
+  },
+  "ina.ikd_n": {
+   "nilai": 503,
+   "satuan": "kabupaten/kota",
+   "pustaka": "dibi",
+   "sumber": "InaRISK BNPB, jiwa terpapar dan Indeks Kapasitas Daerah",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-24"
+  },
+  "ina.pap_banjir": {
+   "nilai": 109.6,
+   "satuan": "juta jiwa",
+   "pustaka": "dibi",
+   "sumber": "InaRISK BNPB, jiwa terpapar dan Indeks Kapasitas Daerah",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-24"
+  },
+  "dibi.n26": {
+   "nilai": 1188,
+   "satuan": "kejadian",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 1 Januari sampai 23 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23"
+  },
+  "dibi.komp_banjir_persen": {
+   "nilai": 56.9,
+   "satuan": "persen",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 1 Januari sampai 23 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23"
+  },
+  "dibi.top3_persen": {
+   "nilai": 45.5,
+   "satuan": "persen",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 1 Januari sampai 23 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-23"
+  },
+  "ina.prov_rawan": {
+   "nilai": 5,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "InaRISK BNPB, jiwa terpapar dan Indeks Kapasitas Daerah",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-24"
+  },
+  "stok.prov": {
+   "nilai": 8,
+   "satuan": "provinsi",
+   "pustaka": "kegiatan",
+   "sumber": "Rekap persediaan BPBD dan Poslog, 8 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-08"
+  },
+  "stok.belum": {
+   "nilai": 30,
+   "satuan": "provinsi",
+   "pustaka": "kegiatan",
+   "sumber": "Rekap persediaan BPBD dan Poslog, 8 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-08"
+  },
+  "iklim.roni": {
+   "nilai": 1.97,
+   "satuan": "derajat Celsius",
+   "pustaka": "bmkg-musim",
+   "sumber": "NOAA, RONI Agustus sampai Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-31"
+  },
+  "iklim.dmi": {
+   "nilai": 0.76,
+   "satuan": "derajat Celsius",
+   "pustaka": "bmkg-musim",
+   "sumber": "NOAA OISST, DMI rerata empat minggu",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-09-27"
+  },
+  "rr.kebutuhan": {
+   "nilai": 205.26,
+   "satuan": "triliun rupiah",
+   "pustaka": "kegiatan",
+   "sumber": "BNPB, Rencana Induk Percepatan Rehabilitasi dan Rekonstruksi V2, Aceh, Sumatera Utara, dan Sumatera Barat",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27"
+  },
+  "rr.hibah": {
+   "nilai": 564.57,
+   "satuan": "miliar rupiah",
+   "pustaka": "kegiatan",
+   "sumber": "BNPB, Hibah Rehabilitasi dan Rekonstruksi TA 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27"
+  },
+  "rr.hibah_pemda": {
+   "nilai": 36,
+   "satuan": "pemerintah daerah",
+   "pustaka": "kegiatan",
+   "sumber": "BNPB, Hibah Rehabilitasi dan Rekonstruksi TA 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-27"
+  },
+  "kita.rawan_des": {
+   "nilai": 120,
+   "satuan": "kabupaten/kota",
+   "pustaka": "dibi",
+   "sumber": "Pola kejadian DIBI 2008 sampai 2025, sistem prakiraan BNPB",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-29"
+  },
+  "bmkg.sepekan_prov": {
+   "nilai": 18,
+   "satuan": "provinsi",
+   "pustaka": "bmkg-pd",
+   "sumber": "BMKG, prakiraan sepekan 27 November sampai 3 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-26"
+  },
+  "bmkg.zom_puncak_p": {
+   "nilai": 36.9,
+   "satuan": "persen",
+   "pustaka": "bmkg-musim",
+   "sumber": "BMKG, Prediksi Musim Hujan 2026/2027",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-02"
+  },
+  "omc.sorti": {
+   "nilai": 23,
+   "satuan": "sorti",
+   "pustaka": "omc",
+   "sumber": "BNPB, laporan pelaksanaan OMC dan prospek BMKG, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "omc.ton": {
+   "nilai": 20.4,
+   "satuan": "ton",
+   "pustaka": "omc",
+   "sumber": "BNPB, laporan pelaksanaan OMC dan prospek BMKG, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "omc.hujan": {
+   "nilai": 26.97,
+   "satuan": "persen",
+   "pustaka": "omc",
+   "sumber": "BNPB, laporan pelaksanaan OMC dan prospek BMKG, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  },
+  "omc.kejadian": {
+   "nilai": 50.91,
+   "satuan": "persen",
+   "pustaka": "omc",
+   "sumber": "BNPB, laporan pelaksanaan OMC dan prospek BMKG, 28 November 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-11-28"
+  }
+ }
+}

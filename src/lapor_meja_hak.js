@@ -7,7 +7,17 @@ export const JENIS_LEMBAGA_BPBD = new Set(["pemkab", "pemkot", "pemprov"]);   //
 
 /* nama kab/kota baku untuk dicocokkan: instansi_akun.kab menyimpan nama ("Bogor", "Kota Bogor", "Kota Administrasi Jakarta Timur"),
    data wilayah laporan memakai pola yang sama; "Kabupaten" dibuang, "Kota Administrasi" disamakan dengan "Kota" ("Bogor" lawan "Kota Bogor" tetap beda). */
-export const bakuKab = t => String(t || "").toLowerCase().replace(/^kota administrasi\s+/, "kota ").replace(/^(kabupaten|kab\.)\s+/, "").replace(/\s+/g, " ").trim();
+/* Perluasan KEPUTUSAN-CAKUPAN ALGORITMA 2.1 (CW-01): "Administrasi " di depan nama dibuang (Kepulauan Seribu: akun "Administrasi Kepulauan Seribu" lawan logbook
+   "Kepulauan Seribu"), lalu alias salah ketik dan nama lama dipetakan ke nama di public/geo/kabupaten. ALIAS_KAB adalah cermin ALIAS_KAB di
+   scripts/data/logbook_bersih.py (sekitar baris 40, dalam bentuk baku: huruf kecil, tanpa "Kab."); daftar itu hanya ada di Python, jadi salinannya ditulis di sini.
+   Bila daftar Python bertambah, tambahkan di sini juga. */
+const ALIAS_KAB = {"lima puluh": "lima puluh kota", "limapuluh": "lima puluh kota", "maluku tenggara barat": "kepulauan tanimbar", "bireun": "bireuen",
+  "kutai kertanegara": "kutai kartanegara", "mamuju utara": "pasangkayu", "siau tagulandang biaro": "kepulauan siau tagulandang biaro", "sangihe": "kepulauan sangihe",
+  "grobongan": "grobogan", "toba samosir": "toba", "kota makasar": "kota makassar", "purwerejo": "purworejo", "puworejo": "purworejo"};
+export const bakuKab = t => {
+  const b = String(t || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/^kota administrasi\s+/, "kota ").replace(/^(kabupaten\s+|kab\.\s*)/, "").replace(/^administrasi\s+/, "").trim();
+  return Object.hasOwn(ALIAS_KAB, b) ? ALIAS_KAB[b] : b;
+};
 
 /* akun: {bnpb: true} untuk sesi admin/staf, atau akun lembaga {jenis, tingkat, prov, kab (kode "31.75" atau nama dari instansi_akun.kab), wilayah, nama anggota}.
    Hasil null = tidak berhak membuka meja. */
@@ -32,6 +42,25 @@ export function dalamWilayah(c, w) {
   if (!w?.provKode) return false;
   if (c.tingkat === "prov") return w.provKode === c.prov;
   return c.kab ? w.kabKode === c.kab : w.provKode === c.prov && bakuKab(w.kab) === c.kabNama;
+}
+
+/* KEPUTUSAN-CAKUPAN D3: satu fungsi cakupan untuk semua layar BPBD (meja, Dalops, halaman peta); nama lain, bukan salinan */
+export const cakupanBpbd = cakupanMeja;
+
+/* KEPUTUSAN-CAKUPAN ALGORITMA 2 (dipakai CW-02, CW-03): satu nilai kab_kode baris Dalops, "PP|Nama Kab" atau "PP|(provinsi)", dalam cakupan c?
+   Kembalian false (tolak), true (terima), atau "provinsi" (terima, baris tingkat provinsi untuk akun kab, Q2 bawaan; pemanggil memberi label).
+   Akun kab berkode "PP.KK" (bukan keluaran buat massal) ditolak: tidak ada tebakan kode ke nama. */
+export function dalamCakupanDalops(c, kabKode) {
+  if (!c) return false;
+  if (c.jenis === "bnpb") return true;
+  const s = String(kabKode ?? ""), i = s.indexOf("|"); if (i < 0) return false;
+  const p = s.slice(0, i), n = s.slice(i + 1);
+  if (!/^\d{2}$/.test(p) || p !== c.prov) return false;
+  if (c.tingkat === "prov") return true;
+  if (c.tingkat !== "kab") return false;
+  if (n === "(provinsi)") return "provinsi";
+  if (c.kab || !c.kabNama) return false;
+  return bakuKab(n) === c.kabNama;
 }
 
 /* aksi meja: lihat, balas, status, bukti, bukti-publik. BPBD tidak membuka kembali tiket Selesai atau Tidak valid (D96). */

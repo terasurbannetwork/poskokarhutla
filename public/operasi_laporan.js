@@ -9,7 +9,15 @@
 (() => {
   "use strict";
   const U = () => window.OpsUdara;
-  const ambil = u => fetch(u, {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null);
+  const ambil0 = u => fetch(u, {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null);
+  /* akun BPBD (cakupan-wilayah D23): op_temuan belum berkode kab/kota, jadi Worker mengirim temuan armada base provinsi ini; titik di luar poligon
+     kab/kota atau provinsi akun dibuang di sini, dan titik yang tidak bisa diperiksa (batas gagal dimuat) tidak ditampilkan. Tampilan, bukan penjaga hak. */
+  const ambil = async u => {
+    const d = await ambil0(u);
+    if (!d || !Array.isArray(d.temuan) || !/^\/api\/operasi\/peta/.test(u) || typeof document === "undefined" || !document.documentElement?.dataset?.bpbdWilayah) return d;
+    try { return await (window.WilayahBpbd || await import("/inti/wilayah_bpbd.js")).saringTemuan(d); }   /* satu penyaring di inti; batas gagal = batasGagal */
+    catch (e) { return {...d, temuan: [], batasGagal: true}; }
+  };
   const muatSkrip = src => new Promise(ok => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ok; document.head.append(s); });
   const sesudahFrame = fn => requestAnimationFrame(() => setTimeout(fn, 0));
   const hariWIB = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
@@ -60,14 +68,21 @@
       ["Kontrak", [["kontrak", "Kontrak 2026", "jam", ["kontrak-2026"]], ["omc", "Modifikasi cuaca", "awan", ["omc-resmi-bmkg-aktif", "modifikasi-cuaca"]]]]],
     darat: [["Hari ini", [["ringkasan", "Ringkasan", "tren", []], ["personel", "Personel", "peran", ["personel"]], ["lahan", "Penanganan lahan", "api", ["penanganan-lahan", "dipadamkan-2026"]], ["patroli", "Patroli regu", "vis", ["patroli-regu"]]]]]};
   const IK_GRUP = {"Hari ini": "kalender", Kinerja: "tren", Kontrak: "op"};
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-10, D21): rute peta, monitor, nilai, dan foto disaring Worker ke base provinsinya dan temuan kab/kotanya.
+     Bagian yang datanya nasional atau dari rute yang tidak dibuka untuk BPBD tidak dirakit (bukan disembunyikan sesudah dimuat): Operasi Darat (laporan
+     terkunci, rekap BNPB, patroli regu), Peluang semai, Kontrak 2026, Modifikasi cuaca, Sarana lintas bencana, titik panas nasional, jejak ADS-B. Ini tampilan; hak di Worker. */
+  const BPBD = typeof document !== "undefined" && !!document.documentElement?.dataset?.bpbdWilayah;
+  const SEKSI_NASIONAL = new Set(["semai", "kontrak", "omc"]);
+  if (BPBD) SEKSI.udara = SEKSI.udara.map(([g, xs]) => [g, xs.filter(x => !SEKSI_NASIONAL.has(x[0]))]).filter(([, xs]) => xs.length);
+  const kosongBpbd = () => Promise.resolve(null);
   const seksiDaftar = m => SEKSI[m].flatMap(g => g[1]);
   const seksiPilih = {udara: "ringkasan", darat: "ringkasan"};
   for (const m of Object.keys(seksiPilih)) try { const k = localStorage.getItem("ops_seksi_" + m); if (seksiDaftar(m).some(x => x[0] === k)) seksiPilih[m] = k; } catch (e) {}
-  if (typeof location !== "undefined" && /^#semai(\/|$)/.test(location.hash)) seksiPilih.udara = "semai";   // hash seksi Peluang semai (DESIGN-SYSTEM semai-awan §1)
+  if (!BPBD && typeof location !== "undefined" && /^#semai(\/|$)/.test(location.hash)) seksiPilih.udara = "semai";   // hash seksi Peluang semai (DESIGN-SYSTEM semai-awan §1)
   const seksiKartu = (m, id) => seksiDaftar(m).find(x => x[3].includes(id))?.[0];
   /* PB-17 sarana dan fasilitas lintas bencana: seksi muncul hanya bila registri menyalakan kemampuan.operasi untuk bencana selain karhutla (kini semuanya mati: tampilan karhutla tidak berubah) */
   let pbBencana = [];
-  fetch("/bencana.json").then(r => r.ok ? r.json() : null).then(j => { pbKatalog = j?.tindakan || {}; pbBencana = (j?.bencana || []).filter(b => b.id !== "karhutla" && b.kemampuan?.operasi === true); if (!pbBencana.length) return;
+  fetch("/bencana.json").then(r => r.ok ? r.json() : null).then(j => { pbKatalog = j?.tindakan || {}; pbBencana = BPBD ? [] : (j?.bencana || []).filter(b => b.id !== "karhutla" && b.kemampuan?.operasi === true); if (!pbBencana.length) return;
     SEKSI.udara[0][1].push(["sarana", "Sarana dan fasilitas", "base", []]); const nv = $("#opsLaporan .ops-nav-isi"); if (nv) nv.innerHTML = navSeksi(st._d || null); }).catch(() => {});
   let pbMuat = null, pbKatalog = {};
   const muatPb = () => pbMuat ||= (() => { if (!document.querySelector('link[href^="/inti/pb_titik.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/inti/pb_titik.css?v=1"; document.head.append(l); } return Promise.all([window.PbTitik ? 0 : muatSkrip("/inti/pb_titik.js?v=1").catch(() => 0), (() => { if (!document.querySelector('link[href^="/inti/renlap.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/inti/renlap.css?v=2"; document.head.append(l); } return window.PbRenlap ? 0 : muatSkrip("/inti/renlap.js?v=2").catch(() => 0); })()]).catch(() => 0).then(() => { if (!window.PbTitik || !window.PbRenlap) pbMuat = null; }); })();   // gagal muat tidak di-cache; renlap gagal tidak menahan sarana   // PB-18: renlap dipasang bersama sarana
@@ -140,6 +155,7 @@
 
   const st = {mode: "udara", pm: "hari", rDari: "", rSampai: "", tanggal: hariWIB(), reg: "", cache: {}, statis: null};
   try { const m = localStorage.getItem("ops_mode"); if (m === "darat" || m === "udara") st.mode = m; } catch (e) {}
+  if (BPBD) st.mode = "udara";
 
   /* ---------------- data per tanggal ---------------- */
   /* periode (pemilik 11 Nov 2026, K9/UD-18): hari, minggu, bulan, rentang, 12 bulan. Kartu keadaan memakai hari terakhir periode,
@@ -170,11 +186,11 @@
     for (let b = t; b >= awal; b = geser(b, -31)) { const a = geser(b, -30); potongan.push([a < awal ? awal : a, b]); }
     const [peta, mons, nilai, jejak, omc, snap, patroli] = await Promise.all([
       ambil(`/api/operasi/peta?tanggal=${t}`), Promise.all(potongan.map(([a, b]) => ambil(`/api/operasi/monitor?dari=${a}&sampai=${b}`))), ambil(`/api/operasi/nilai?dari=${geser(t, -6)}&sampai=${t}`),
-      ambil(`/api/operasi/jejak?tanggal=${t}`), ambil(`/api/omc/sortie?sejak=${dari}`), ambil(`/api/laporan-karhutla/snapshot/${t}`), ambil("/api/ops/patroli")]);
+      BPBD ? kosongBpbd() : ambil(`/api/operasi/jejak?tanggal=${t}`), BPBD ? kosongBpbd() : ambil(`/api/omc/sortie?sejak=${dari}`), BPBD ? kosongBpbd() : ambil(`/api/laporan-karhutla/snapshot/${t}`), BPBD ? kosongBpbd() : ambil("/api/ops/patroli")]);
     const mon = mons.some(Boolean) ? {...mons[0], aksi: mons.flatMap(m => m?.aksi || [])} : null;
     return {t, dari, dariP, peta, mon, nilai, jejak, omc: (omc?.sortie || []).filter(x => (x.mulai || "").slice(0, 10) <= t || !x.mulai), snap, patroli: patroli?.patroli || null};
   })();
-  const muatStatis = () => st.statis ||= Promise.all([ambil("/data/harian30.json"), ambil("/udara/data/omc_hasil.json"), ambil("/data/bnpb.json"), ambil("/data/operasi_resmi.json"), ambil("/udara/data/omc_bmkg.json"), ambil("/data/operasi/sumber_air.json")])
+  const muatStatis = () => st.statis ||= Promise.all([...(BPBD ? [0, 0, 0, 0, 0].map(kosongBpbd) : [ambil("/data/harian30.json"), ambil("/udara/data/omc_hasil.json"), ambil("/data/bnpb.json"), ambil("/data/operasi_resmi.json"), ambil("/udara/data/omc_bmkg.json")]), ambil("/data/operasi/sumber_air.json")])
     .then(([h30, omcHasil, bnpb, resmi, omcBmkg, air]) => ({h30, omcHasil, bnpb, resmi, omcBmkg, air}));
 
   /* ---------------- kerangka: tab Udara/Darat, tanggal, salin teks ---------------- */
@@ -190,7 +206,7 @@
   }
   function kerangka(box) {
     box.innerHTML = `<div class="ops-a"><aside class="ops-nav" aria-label="Seksi operasi">
-      <div class="seg ops-mode" role="group" aria-label="Bagian operasi">${[["udara", "Udara"], ["darat", "Darat"]].map(([k, t]) => `<button type="button" data-mode="${k}" aria-pressed="${st.mode === k}">${ik(k)}${t}</button>`).join("")}</div>
+      <div class="seg ops-mode" role="group" aria-label="Bagian operasi"${BPBD ? " hidden" : ""}>${[["udara", "Udara"], ["darat", "Darat"]].map(([k, t]) => `<button type="button" data-mode="${k}" aria-pressed="${st.mode === k}">${ik(k)}${t}</button>`).join("")}</div>
       <nav class="ops-nav-isi">${navSeksi(null)}</nav><span class="ops-nav-tarik" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Tarik lebar panel"></span></aside>
       <div class="ops-kanan"><h2 id="opsJudul" class="ops-judul"></h2><div class="ops-utama" role="region" aria-label="Isi seksi"><div class="ops-alat" role="toolbar" aria-label="Laporan operasi">
 
@@ -767,7 +783,7 @@ ${pts.map(p => `<Placemark><name>${xml(p.nama)}</name><description>${xml(p.ket)}
       kartuRencana(D), kartuPengkinian(D), kartuPapan(D), kartuPeta(D), kartuSerok(D), kartuBase(D), kartuRenlap(D), kartuAksi(D), kartuTemuan(D),
       kartuTren(D), kartuNilai(D), kartuHistori(D), kartuGaleri(D),   // Jejak ADS-B disembunyikan (pemilik 11 Nov 2026 "hilangkan ini")
      
-      kartuOperator(D), kartuKontrak(D), kartuOmcResmi(D), kartuOmc(D)].join("")}</section>`].join("");
+      kartuOperator(D), ...(BPBD ? [] : [kartuKontrak(D), kartuOmcResmi(D), kartuOmc(D)])].join("")}</section>`].join("");
   }
 
   function kartuBase(D) {
@@ -881,7 +897,7 @@ ${pts.map(p => `<Placemark><name>${xml(p.nama)}</name><description>${xml(p.ket)}
     const aktif = ph.filter(p => p.sortie).length, tot = ph.reduce((s, p) => s + p.sortie, 0);
     return bagian("Tren 30 hari", aktif ? `${hl(fmt(tot))} sortie dalam ${hl(fmt(aktif))} hari beroperasi, ${esc(tglPendek(D.dari))} sampai ${esc(tglPendek(D.t))}` : "Belum ada sortie tercatat dalam 30 hari terakhir",
       `<div class="ops-tren-grid">${batang(ph.map(p => p.sortie), "Sortie", "#1d4e89", "peran")}${batang(ph.map(p => p.wb), "Aksi water bombing", "#4f8fc4", "air")}
-        ${batang(ph.map(p => p.padam), "Aksi padam ≥ 24 jam", "#3f8a5d", "padam")}${batang(titik, "Titik panas nasional", "#c9503a", "api")}</div>`);
+        ${batang(ph.map(p => p.padam), "Aksi padam ≥ 24 jam", "#3f8a5d", "padam")}${BPBD ? "" : batang(titik, "Titik panas nasional", "#c9503a", "api")}</div>`);
   }
 
   /* fitur 2: histori satu armada 30 hari */
@@ -967,8 +983,8 @@ ${pts.map(p => `<Placemark><name>${xml(p.nama)}</name><description>${xml(p.ket)}
         ${sek("Tren 30 hari", [["peran", `${fmt(tot30)} sortie`]], grafik, "sortie")}
         ${sek("Per base, 30 hari", [["base", `${fmt(base.length)} base`]], `<ul class="ops-rp-bilah">${perB.map((x, i) => bilah(esc(x.b.nama.split(" / ")[0]), x.n, mB, "", 0, i + 1, `hari ini ${fmt(x.hari)}`)).join("")}</ul>`, "base")}</div>`; }
     else if (k === "temuan") { const tm = (P.temuan || []).slice().sort((x, y) => (y.jam_utc || 0) - (x.jam_utc || 0)), NT = {fs: ["Titik api", "l3"], berasap: ["Berasap", "l2"], berasap_tipis: ["Berasap tipis", "l1"], clear: ["Bersih", "l0"]};
-      isi = kepala("temuan", "Temuan api pilot", esc(tglPanjang(D.t)), fmt(tm.filter(x => x.status !== "clear").length)) + `<div class="ops-pa-badan">${sek("Daftar temuan", [["temuan", `${fmt(tm.length)} temuan`]],
-        tm.length ? `<ul class="ops-rp-base">${tm.map(t => `<li><div><b>${esc(t.lokasi || "Lokasi tidak tercatat")}</b><small>${esc(t.registrasi || "")}${t.jam_utc ? `, ${u.jamWIB(t.jam_utc)} WIB` : ""}</small></div><span class="pill ${(NT[t.status] || ["", "ops-abu"])[1]}">${(NT[t.status] || [t.status])[0]}</span>${t.lat != null ? `<a href="${u.gmaps(t.lat, t.lon)}" target="_blank" rel="noopener noreferrer">${lbl("base", "Peta")}</a>` : ""}</li>`).join("")}</ul>` : `<div class="ops-rp-kosong">${lbl("temuan", "")}<div><b>Belum ada temuan pilot untuk ${esc(tglPanjang(D.t))}</b><p>Temuan masuk dari laporan WA satgas udara: titik api, berasap, berasap tipis, atau bersih, lengkap dengan koordinat. Begitu pilot melapor, daftarnya muncul di sini.</p></div></div>`, "temuan")}</div>`; }
+      isi = kepala("temuan", "Temuan api pilot", esc(tglPanjang(D.t)), P.batasGagal ? "–" : fmt(tm.filter(x => x.status !== "clear").length)) + `<div class="ops-pa-badan">${sek("Daftar temuan", P.batasGagal ? [] : [["temuan", `${fmt(tm.length)} temuan`]],
+        tm.length ? `<ul class="ops-rp-base">${tm.map(t => `<li><div><b>${esc(t.lokasi || "Lokasi tidak tercatat")}</b><small>${esc(t.registrasi || "")}${t.jam_utc ? `, ${u.jamWIB(t.jam_utc)} WIB` : ""}</small></div><span class="pill ${(NT[t.status] || ["", "ops-abu"])[1]}">${(NT[t.status] || [t.status])[0]}</span>${t.lat != null ? `<a href="${u.gmaps(t.lat, t.lon)}" target="_blank" rel="noopener noreferrer">${lbl("base", "Peta")}</a>` : ""}</li>`).join("")}</ul>` : P.batasGagal ? `<div class="ops-rp-kosong">${lbl("temuan", "")}<div><b>${esc(window.WilayahBpbd?.belumTermuat(window.WilayahBpbd.baca()) || "")}</b></div></div>` : `<div class="ops-rp-kosong">${lbl("temuan", "")}<div><b>Belum ada temuan pilot untuk ${esc(tglPanjang(D.t))}</b><p>Temuan masuk dari laporan WA satgas udara: titik api, berasap, berasap tipis, atau bersih, lengkap dengan koordinat. Begitu pilot melapor, daftarnya muncul di sini.</p></div></div>`, "temuan")}</div>`; }
     else if (k === "padam") isi = kepala("padam", "Padam ≥ 24 jam", `${fmt(H.padam)} dari ${fmt(H.dinilai)} aksi dinilai`, u.persen(H.persen)) + `<div class="ops-pa-badan">${sek("Aksi water bombing hari ini", [], `<ul class="ops-rp-base">${D.aksi.filter(a => a.guna === "wb").map(a => { const h = u.HASIL[a.hasil] || u.HASIL.tak_dinilai;
       return `<li><div><b>${esc(a.lokasi || "Lokasi tidak tercatat")}</b><small>${esc(a.registrasi)}, ${u.jamWIB(a.jam_utc)} WIB</small></div><span class="pill ${h[1]}">${h[0]}</span></li>`; }).join("")}</ul>`, "air")}</div>`;
     /* pita pembanding di kepala pop-up (pola pangantara): periode ini lawan pembanding, perubahan di bawah */
@@ -1186,7 +1202,7 @@ ${pts.map(p => `<Placemark><name>${xml(p.nama)}</name><description>${xml(p.ket)}
     const isi = rows.length ? `<ol class="ops-nl2-daftar">${rows.map(x => `<li><span>${lbl("base", esc(namaBase(D, x.id)))}</span><i><em style="width:${Math.round((x.raw.nilai || 0) / mx * 100)}%"></em></i><b>${esc(x.t.angka)}</b><small>${esc(x.t.rincian || "")}</small></li>`).join("")}</ol>`
       : `<p class="ops-kosong">Belum ada nilai per base untuk metrik ini.</p>`;
     bukaDialog(`<article class="ex ex-std ops-pa ops-rp"><header class="ops-rp-hd"><i>${lbl(IK_NILAI[k] || "tren", "")}</i><div><h3>${esc(m.nama)}</h3><small>${lbl("kalender", `${esc(O.tanggalIndo(v.dari))} sampai ${esc(O.tanggalIndo(v.sampai))}`)}</small>${m.baik ? `<small>${lbl("tren", m.baik === "tinggi" ? "Makin tinggi makin baik" : "Makin rendah makin baik")}</small>` : ""}</div>
-      <span class="ops-rp-angka"><b>${esc(t.kosong ? "–" : t.angka)}</b><small>nasional</small></span><button type="button" class="ops-dlg-x" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <span class="ops-rp-angka"><b>${esc(t.kosong ? "–" : t.angka)}</b><small>${BPBD ? "daerah ini" : "nasional"}</small></span><button type="button" class="ops-dlg-x" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
       <div class="ops-pa-badan">${t.rincian ? `<p class="ops-nl2-pil">${t.rincian.split(", ").map(x => `<small>${lbl("catat", esc(x))}</small>`).join("")}</p>` : ""}${sek("Per base", [["base", `${fmt(rows.length)} base`]], isi, "base")}</div></article>`);
   }
 

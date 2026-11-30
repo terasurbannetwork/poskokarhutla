@@ -1,0 +1,191 @@
+[
+ {
+  "id": "dibi",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Nasional Penanggulangan Bencana",
+    "singkatan": "BNPB"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "title": "Data dan Informasi Bencana Indonesia",
+  "URL": "https://dibi.bnpb.go.id/",
+  "verifikasi": "primer",
+  "note": ""
+ },
+ {
+  "id": "infografis",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Nasional Penanggulangan Bencana",
+    "singkatan": "BNPB"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "title": "Infografis Bencana Indonesia 2026, pemutakhiran 28 November 2026",
+  "URL": "https://bnpb.go.id/infografis",
+  "verifikasi": "primer",
+  "note": ""
+ },
+ {
+  "id": "bmkg-musim",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Meteorologi, Klimatologi, dan Geofisika",
+    "singkatan": "BMKG"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "title": "Prediksi Musim Hujan 2026/2027 di Indonesia",
+  "URL": "https://www.bmkg.go.id/iklim/prediksi-musim-hujan-2026-2027-di-indonesia",
+  "verifikasi": "primer",
+  "note": ""
+ },
+ {
+  "id": "bmkg-pd",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Meteorologi, Klimatologi, dan Geofisika",
+    "singkatan": "BMKG"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "title": "Peringatan Dini Curah Hujan Tinggi Dasarian III November 2026",
+  "URL": "https://www.bmkg.go.id/iklim/peringatan-dini-curah-hujan",
+  "verifikasi": "primer",
+  "note": ""
+ },
+ {
+  "id": "pusdalops",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Nasional Penanggulangan Bencana",
+    "singkatan": "BNPB"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "title": "Peta sebaran status siaga darurat bencana hidrometeorologi basah, Pusdalops BNPB",
+  "URL": "https://bnpb.go.id/",
+  "verifikasi": "primer",
+  "note": ""
+ },
+ {
+  "id": "perban-4-2020",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Nasional Penanggulangan Bencana",
+    "singkatan": "BNPB"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "title": "Peraturan BNPB Nomor 4 Tahun 2020 tentang Penggunaan Dana Siap Pakai",
+  "URL": "https://jdih.bnpb.go.id/dokumen/Peraturan/perban-nomor-4-tahun-2020",
+  "verifikasi": "primer",
+  "note": ""
+ },
+ {
+  "id": "perpres-17-2018",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Pemerintah Republik Indonesia",
+    "singkatan": "Perpres"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "title": "Peraturan Presiden Nomor 17 Tahun 2018 tentang Penyelenggaraan Penanggulangan Bencana dalam Keadaan Tertentu",
+  "URL": "https://jdih.bnpb.go.id/dokumen/Peraturan/perpres-nomor-17-tahun-2018",
+  "verifikasi": "primer",
+  "note": ""
+ },
+ {
+  "id": "kegiatan",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Nasional Penanggulangan Bencana",
+    "singkatan": "BNPB"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "title": "Bahan kegiatan pencegahan, penanganan darurat, logistik dan peralatan BNPB, 29 November 2026",
+  "URL": "https://bnpb.go.id/",
+  "verifikasi": "primer",
+  "note": ""
+ },
+ {
+  "id": "omc",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Nasional Penanggulangan Bencana",
+    "singkatan": "BNPB"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "title": "Laporan pelaksanaan Operasi Modifikasi Cuaca dan prospek BMKG, 28 November 2026",
+  "URL": "https://bnpb.go.id/",
+  "verifikasi": "primer",
+  "note": ""
+ }
+]

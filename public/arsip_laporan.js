@@ -16,6 +16,8 @@
                  bukan berarti kosong, jadi kolomnya mengatakan "perlu masuk", tidak diam-diam "-". */
 (() => {
 const $ = s => document.querySelector(s);
+/* akun BPBD (cakupan-wilayah CW-11, D20): laporan bencana harian BNPB bukan untuk BPBD; kolomnya tidak dirakit dan rute stafnya tidak dipanggil */
+const BPBD = !!document.documentElement?.dataset?.bpbdTab;
 const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 const BULAN_PJG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -123,7 +125,7 @@ function gambar() {
   const labelPekan = s => `${tglPendek(senin(s))} - ${tglPendek(geser(senin(s), 6))}`;
   w.innerHTML = `
   <h3 class="ar-jd">Arsip laporan harian</h3>
-  <p class="ar-sub">Laporan bencana harian dan laporan karhutla harian untuk hari-hari sebelumnya. Pilih tanggalnya, lalu buka atau unduh.</p>
+  <p class="ar-sub">${BPBD ? "Laporan karhutla harian" : "Laporan bencana harian dan laporan karhutla harian"} untuk hari-hari sebelumnya. Pilih tanggalnya, lalu buka atau unduh.</p>
   <div class="ar-periode" data-anatomi="kartu-periode-hari">
     <div class="ar-p1">
       <button type="button" class="ar-langkah" data-h="${kemarin}"><b>&lsaquo; Kemarin</b><span class="ar-len">${esc(tglLencana(kemarin))}</span></button>
@@ -144,8 +146,8 @@ function gambar() {
       <button type="button" class="ar-ujung" data-h="${geser(h, 7)}" title="${esc(labelPekan(geser(h, 7)))}" ${geser(h, 7) > ini ? "disabled" : ""}>${esc(labelPekan(geser(h, 7)))} &rsaquo;</button>
     </div>
   </div>
-  <div class="ar-tabel"><table><thead><tr><th>Tanggal</th>${S.admin ? "<th>Bahan masuk</th>" : ""}<th>Laporan bencana harian</th><th>Laporan karhutla harian</th></tr></thead><tbody>
-    ${baris.map(d => `<tr class="${d === h ? "ar-on" : ""}"><td>${esc(tglPanjang(d))}</td>${S.admin ? selBahan(d) : ""}<td>${selBencana(d)}</td><td>${selKarhutla(d)}</td></tr>${S.admin ? rincian(d) : ""}`).join("")}
+  <div class="ar-tabel"><table><thead><tr><th>Tanggal</th>${S.admin ? "<th>Bahan masuk</th>" : ""}${BPBD ? "" : "<th>Laporan bencana harian</th>"}<th>Laporan karhutla harian</th></tr></thead><tbody>
+    ${baris.map(d => `<tr class="${d === h ? "ar-on" : ""}"><td>${esc(tglPanjang(d))}</td>${S.admin ? selBahan(d) : ""}${BPBD ? "" : `<td>${selBencana(d)}</td>`}<td>${selKarhutla(d)}</td></tr>${S.admin ? rincian(d) : ""}`).join("")}
   </tbody></table></div>`;
   const inp = $("#arTgl");
   inp.onchange = e => { if (e.target.value) pilih(e.target.value); };
@@ -168,6 +170,7 @@ $("#arsipLaporan")?.addEventListener("click", e => {
 /* Bahan WA dan hasil otomatis, sekali per periode (14 hari berakhir di S.hari). 403 atau galat = bukan
    admin: tampilan tetap persis seperti untuk pengunjung. */
 async function muatBahan() {
+  if (BPBD) return;
   const no = ++S.no, h = S.hari, dari = geser(h, -(MAKS_BARIS - 1));
   if (S.admin) { S.rekap = S.hasil = null; gambar(); }   // status "memuat…" dulu, data menyusul
   try {
@@ -194,7 +197,7 @@ async function muat() {
     const L = await fetch("/data/laporan.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null);
     if (L?.hari) S.karhutla = new Set(L.hari);
   } catch (e) {}
-  try {
+  if (!BPBD) try {
     const r = await fetch("/api/laporan-bnpb?jenis=harian", {credentials: "same-origin"});
     if (r.status === 403 || r.status === 401) S.akses = "tolak";
     else if (!r.ok) S.akses = "gagal";

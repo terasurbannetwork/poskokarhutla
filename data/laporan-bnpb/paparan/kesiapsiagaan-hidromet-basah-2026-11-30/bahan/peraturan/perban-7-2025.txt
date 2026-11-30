@@ -1,0 +1,227 @@
+### perban-7-2025 :: ('Peraturan Badan Nasional Penanggulangan Bencana Nomor 7 Tahun 2025 tentang Desa dan Kelurahan Tangguh Bencana', 'BERLAKU')
+
+@@ [Judul] jenis=judul bab=None hal=1
+Peraturan Badan Nasional Penanggulangan Bencana Nomor 7 Tahun 2025 tentang Desa dan Kelurahan Tangguh Bencana
+
+@@ [Menimbang] jenis=menimbang bab=None hal=1
+a. bahwa untuk membangun ketangguhan masyarakat desa dan kelurahan dalam mengelola risiko bencana secara mandiri dan berkelanjutan, diperlukan desa dan kelurahan tangguh bencana;
+b. bahwa Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 1 Tahun 2012 tentang Pedoman Umum Desa/Kelurahan Tangguh Bencana sudah tidak sesuai dengan perkembangan kebutuhan hukum, sehingga perlu diganti;
+c. bahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a dan huruf b, perlu menetapkan Peraturan Badan Nasional Penanggulangan Bencana tentang Desa dan Kelurahan Tangguh Bencana;
+
+@@ [Mengingat] jenis=mengingat bab=None hal=1
+1. Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2007 Nomor 66, Tambahan Lembaran Negara Republik Indonesia Nomor 4723);
+2. Peraturan Presiden Nomor 1 Tahun 2019 tentang Badan Nasional Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2019 Nomor 1) sebagaimana telah diubah dengan Peraturan Presiden Nomor 29 Tahun 2021 tentang Perubahan atas Peraturan Presiden Nomor 1 Tahun 2019 tentang Badan Nasional Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2021 Nomor 103);
+3. Peraturan Badan Nasional Penanggulangan Bencana Nomor 6 Tahun 2025 tentang Organisasi dan Tata Kerja Badan Nasional Penanggulangan Bencana (Berita Negara Republik Indonesia Tahun 2025 Nomor 769);
+
+@@ [Menetapkan] jenis=menetapkan bab=None hal=2
+Menetapkan : PERATURAN BADAN NASIONAL PENANGGULANGAN BENCANA TENTANG DESA DAN KELURAHAN TANGGUH BENCANA.
+
+@@ [Pasal 1] jenis=pasal bab=BAB I KETENTUAN UMUM hal=2
+Dalam Peraturan Badan ini yang dimaksud dengan:
+1. Desa adalah desa dan desa adat atau yang disebut dengan nama lain, selanjunya disebut Desa adalah kesatuan masyarakat hukum yang memiliki batas wilayah yang berwenang untuk mengatur dan mengurus urusan pemerintahan, kepentingan masyarakat setempat berdasarkan prakarsa masyarakat, hak asal usul, dan/atau hak tradisional yang diakui dan dihormati dalam sistem pemerintahan Negara Kesatuan Republik Indonesia.
+2. Kelurahan adalah wilayah kerja lurah sebagai perangkat daerah kabupaten/kota dalam wilayah kerja kecamatan.
+3. Desa dan Kelurahan Tangguh Bencana yang selanjutnya disebut Destana adalah Desa dan Kelurahan yang memiliki kemampuan mandiri untuk beradaptasi dan menghadapi ancaman bencana serta memulihkan diri dengan segera dari dampak bencana yang merugikan.
+4. Program Destana adalah program ketangguhan bencana berbasis Desa dan Kelurahan.
+5. Forum Pengurangan Risiko Bencana yang selanjutnya disingkat FPRB adalah wadah yang menyatukan unsur organisasi pemangku kepentingan di tingkat provinsi, kabupaten/kota, Desa dan Kelurahan untuk mendukung upaya pengurangan risiko bencana terutama melalui koordinasi antarpihak dan perencanaan kebijakan.
+6. Tim Relawan Penanggulangan Bencana Tingkat Desa dan Kelurahan yang selanjutnya disebut Tim Relawan Penanggulangan Bencana adalah wadah yang menyatukan unsur individu yang memiliki kemampuan untuk menjadi pelopor dan penggerak kegiatan penanggulangan bencana di tingkat Desa dan Kelurahan.
+7. Pengelolaan Risiko Bencana adalah penerapan kebijakan dan strategi pengurangan risiko bencana untuk mencegah risiko bencana baru, mengurangi risiko bencana yang ada, dan mengelola risiko sisa, sehingga berkontribusi pada penguatan ketangguhan dan pengurangan kerugian akibat bencana.
+8. Penilaian Ketangguhan Desa dan Kelurahan adalah instrumen untuk mengukur tingkat ketangguhan di Desa dan Kelurahan yang berkaitan dengan kebencanaan.
+9. Badan Nasional Penanggulangan Bencana yang selanjutnya disebut BNPB adalah lembaga pemerintah nonkementerian sebagaimana dimaksud dalam undang-undang tentang penanggulangan bencana.
+10. Badan Penanggulangan Bencana Daerah yang selanjutnya disebut BPBD adalah badan pemerintah daerah yang melakukan penyelenggaraan penanggulangan bencana di daerah.
+
+@@ [Pasal 2] jenis=pasal bab=BAB II PENYELENGGARA hal=3
+Tujuan Destana, meliputi:
+a. terlindunginya hak masyarakat yang tinggal dan berpenghidupan di kawasan rawan bencana;
+b. terciptanya pengarusutamaan keadilan, pembangunan berkelanjutan, dan kesetaraan gender, disabilitas, dan inklusi sosial dalam setiap komponen penyelenggaraan penanggulangan bencana;
+c. terbentuknya resiliensi masyarakat secara berkelanjutan terutama pada masyarakat yang menghadapi bencana dan perubahan iklim dalam kapasitas respon, adaptasi, dan transformasi sosial khususnya pada kelompok rentan;
+d. terbentuknya kapasitas kelembagaan masyarakat dalam pengelolaan sumber daya dan pemeliharaan kearifan lokal bagi Pengelolaan Risiko Bencana;
+e. terbangunnya resiliensi dengan pendekatan berbasis masyarakat sebagai pelaku utama dalam Pengelolaan Risiko Bencana;
+f. meningkatnya sumber daya, praktik baik dalam upaya Pengelolaan Risiko Bencana, dan adaptasi perubahan iklim berbasis kawasan;
+g. meningkatnya kapasitas kelembagaan masyarakat dan pemerintah dalam memberikan dukungan sumber daya dan teknis bagi Pengelolaan Risiko Bencana terutama pada kawasan paling rawan;
+h. memberikan perlindungan masyarakat melalui perlindungan sosial adaptif pada masyarakat yang tinggal di kawasan rawan bahaya dari dampak-dampak merugikan;
+i. terbangunnya resiliensi berbasis Desa atau Kelurahan sebagai induk dari resiliensi pada individu, keluarga, pemukiman, sarana pendidikan, tempat ibadah, layanan kesehatan, perkantoran, pusat perniagaan, dan objek vital lainnya;
+j. mendorong kemampuan mandiri untuk beradaptasi dan menghadapi ancaman bencana;
+k. mendorong penerapan aksi merespon peringatan dini pada tingkat Desa atau Kelurahan;
+l. mendorong kemampuan memulihkan diri dengan segera; dan
+m. membangun kolaborasi antara masyarakat, Desa atau Kelurahan, dan badan usaha di lingkungan Desa atau Kelurahan dengan pelaku pendukung lain dari luar Desa atau Kelurahan.
+
+@@ [Pasal 3] jenis=pasal bab=BAB II PENYELENGGARA hal=4
+Penyelenggara Program Destana terdiri atas:
+a. pelaksana; dan
+b. pendukung.
+
+@@ [Pasal 4] jenis=pasal bab=BAB II PENYELENGGARA hal=4
+(1) Pelaksana sebagaimana dimaksud dalam Pasal 3 huruf a merupakan pihak dalam Desa dan Kelurahan sebagai pelaku utama pelaksanaan kegiatan untuk mencapai tujuan Destana.
+(2) Pelaksana sebagaimana dimaksud pada ayat (1) terdiri atas:
+a. masyarakat;
+b. pemerintah Desa dan Kelurahan; dan
+c. organisasi di tingkat Desa dan Kelurahan.
+(3) Pelaksana sebagaimana dimaksud pada ayat (2) huruf c terdiri atas:
+a. FPRB;
+b. Tim Relawan Penanggulangan Bencana; dan/atau
+c. organisasi lainnya.
+(4) Organisasi sebagaimana dimaksud pada ayat (3) huruf c merupakan organisasi yang berada di wilayah Desa dan Kelurahan yang melaksanakan program dan pengelolaan sumber daya secara harmonis dan tersinkronisasi.
+(5) Pelaksana sebagaimana dimaksud pada ayat (2) melakukan pengelolaan sumber daya, harmonisasi, dan sinkronisasi meliputi:
+a. fasilitasi dukungan inisiatif Pengelolaan Risiko Bencana;
+b. dorongan pengembangan keberlanjutan dan kualitas ketangguhan masyarakat;
+c. dorongan upaya pembelajaran kolektif para pemangku kepentingan dalam Pengelolaan Risiko Bencana;
+d. dorongan peningkatan kerja sama dan koordinasi para pemangku kepentingan dalam kegiatan Pengelolaan Risiko Bencana berkelanjutan di semua tahapan penanggulangan bencana; dan
+e. koordinasi dengan pendukung Program Destana.
+
+@@ [Pasal 5] jenis=pasal bab=BAB III PENYELENGGARAAN hal=4
+(1) Pendukung sebagaimana dimaksud dalam Pasal 3 huruf b merupakan pihak yang membantu pelaksanaan kegiatan untuk mencapai tujuan Destana.
+(2) Pendukung sebagaimana dimaksud pada ayat (1) terdiri atas:
+a. kementerian/lembaga pemerintah nonkementerian;
+b. pemerintah daerah;
+c. lembaga usaha;
+d. perguruan tinggi serta lembaga pendidikan dan pelatihan lainnya; dan
+e. organisasi nonpemerintah, organisasi non-pemerintah internasional, dan organisasi internasional.
+(3) Pendukung Program Destana sebagaimana dimaksud pada ayat (2) mempunyai tugas:
+a. memfasilitasi;
+b. menginisiasi; dan/atau
+c. mengakselerasi, tercapainya tujuan Destana melalui dukungan teknis, peralatan, teknologi, pendampingan, pembiayaan, dan/atau dukungan lainnya.
+
+@@ [Pasal 6] jenis=pasal bab=BAB III PENYELENGGARAAN hal=5
+(1) Untuk mencapai tujuan Destana sebagaimana dimaksud dalam Pasal 2 diselenggarakan Program Destana.
+(2) Penyelenggaraan Program Destana sebagaimana dimaksud pada ayat (1) melalui tahapan:
+a. persiapan;
+b. pelaksanaan; dan
+c. pendampingan.
+
+@@ [Pasal 7] jenis=pasal bab=BAB III PENYELENGGARAAN hal=5
+Persiapan sebagaimana dimaksud dalam Pasal 6 ayat (2) huruf a dilaksanakan melalui tahapan:
+a. perencanaan;
+b. analisis kebutuhan;
+c. orientasi wilayah kerja; dan
+d. identifikasi pemangku kepentingan.
+
+@@ [Pasal 8] jenis=pasal bab=BAB III PENYELENGGARAAN hal=5
+(1) Pelaksanaan sebagaimana dimaksud dalam Pasal 6 ayat (2) huruf b berupa aktivitas Program Destana terdiri atas:
+a. pengintegrasian layanan dasar sektor pembangunan Desa dan Kelurahan dengan upaya Pengelolaan Risiko Bencana;
+b. penyusunan peraturan dan kebijakan penanggulangan bencana tingkat Desa dan Kelurahan;
+c. pengembangan tata kelola lokal pada pelaku lokal;
+d. pengembangan kapasitas masyarakat Desa dan Kelurahan;
+e. Penilaian Ketangguhan Desa dan Kelurahan;
+f. identifikasi jenis dan karakteristik ancaman;
+g. identifikasi kerentanan dan kapasitas aset berisiko;
+h. pembentukan FPRB Desa dan Kelurahan;
+i. pembentukan Tim Relawan Penanggulangan Bencana;
+j. identifikasi sumber daya dan pengetahuan lokal;
+k. penilaian risiko bencana;
+l. membangun jejaring kemitraan;
+m. perencanaan penanggulangan bencana berbasis masyarakat;
+n. pelaksanaan rencana penanggulangan bencana berbasis masyarakat;
+o. pengintegrasian rencana penanggulangan bencana dalam perencanaan pembangunan lokal;
+p. perencanaan penanggulangan kedaruratan bencana berbasis masyarakat; dan
+q. peningkatan kapasitas akses sumber daya, pembiayaan, teknologi, dan informasi penanggulangan bencana berbasis masyarakat.
+(2) Aktivitas Program Destana sebagaimana dimaksud pada ayat (1) dapat dilaksanakan pada tingkat:
+a. individu;
+b. keluarga;
+c. pemukiman;
+d. sarana pendidikan;
+e. tempat ibadah;
+f. layanan kesehatan;
+g. perkantoran;
+h. pusat perniagaan; dan
+i. objek vital lainnya.
+
+@@ [Pasal 9] jenis=pasal bab=BAB III PENYELENGGARAAN hal=6
+Pelaksanaan Program Destana sebagaimana dimaksud dalam Pasal 8 ayat (1) dapat dilaksanakan secara kolaboratif bersama dengan pendukung.
+
+@@ [Pasal 10] jenis=pasal bab=BAB III PENYELENGGARAAN hal=6
+Pelaksanaan Program Destana sebagaimana dimaksud dalam Pasal 8 ayat (1) dan Pasal 9 dilaksanakan sesuai dengan muatan lokal, entitas adat, dan/atau desa adat.
+
+@@ [Pasal 11] jenis=pasal bab=BAB III PENYELENGGARAAN hal=6
+Pendampingan sebagaimana dimaksud dalam Pasal 6 ayat
+(2) huruf c dilaksanakan melalui:
+a. pemantauan keberlanjutan program;
+b. peningkatan kapasitas lanjutan;
+c. bantuan teknis dan konsultasi;
+d. penyebaran hasil dan pembelajaran;
+e. evaluasi dampak jangka panjang; dan/atau
+f. peningkatan kolaborasi antar pihak.
+
+@@ [Pasal 12] jenis=pasal bab=BAB III PENYELENGGARAAN hal=6
+Pedoman penyelenggaraan Program Destana sebagaimana dimaksud dalam Pasal 7, Pasal 8, dan Pasal 10 ditetapkan oleh Kepala BNPB.
+
+@@ [Pasal 13] jenis=pasal bab=BAB IV PENILAIAN hal=6
+(1) Dalam rangka menjaga kualitas, pelaksanaan Destana dan Program Destana berdasarkan indikator dasar dan indikator capaian.
+(2) Pelaksanaan Destana dan Program Destana sebagaimana dimaksud pada ayat (1) sesuai dengan Standar Nasional Indonesia.
+(3) Standar Nasional Indonesia sebagaimana dimaksud pada ayat (1) menjadi indikator Destana.
+
+@@ [Pasal 14] jenis=pasal bab=BAB IV PENILAIAN hal=7
+(1) Untuk mengukur tingkat ketangguhan Desa dan Kelurahan yang dilaksanakan sesuai tahapan penyelenggaraan Program Destana sebagaimana dimaksud dalam Pasal 6 ayat (2) huruf b, dapat dilakukan Penilaian Ketangguhan Desa dan Kelurahan.
+(2) Penilaian Ketangguhan Desa dan Kelurahan sebagaimana dimaksud pada ayat (1) menjadi acuan penetapan tingkat ketangguhan.
+(3) Penilaian sebagaimana dimaksud pada ayat (1) menghasilkan rekomendasi.
+(4) Penilaian sebagaimana dimaksud pada ayat (1) dilakukan secara mandiri oleh Desa dan Kelurahan.
+(5) Penilaian sebagaimana dimaksud pada ayat (1) dilakukan paling sedikit setiap 3 (tiga) tahun.
+(6) Penetapan tingkat ketangguhan sebagaimana dimaksud pada ayat (2), meliputi:
+a. Desa dan Kelurahan tangguh utama;
+b. Desa dan Kelurahan tangguh madya; dan
+c. Desa dan Kelurahan tangguh pratama.
+(7) Rekomendasi sebagaimana dimaksud pada ayat (3) ditindaklanjuti oleh Desa dan Kelurahan.
+
+@@ [Pasal 15] jenis=pasal bab=BAB IV PENILAIAN hal=7
+Rekomendasi sebagaimana dimaksud dalam Pasal 14 ayat
+(7) digunakan untuk perencanaan pembangunan secara berkelanjutan.
+
+@@ [Pasal 16] jenis=pasal bab=BAB V PEMANTAUAN DAN EVALUASI hal=7
+Pedoman Penilaian Ketangguhan Desa dan Kelurahan ditetapkan oleh Kepala BNPB.
+
+@@ [Pasal 17] jenis=pasal bab=BAB V PEMANTAUAN DAN EVALUASI hal=7
+(1) Terhadap penyelenggaraan Program Destana dilakukan:
+a. pemantauan; dan
+b. evaluasi.
+(2) Pemantauan dan evaluasi sebagaimana dimaksud pada ayat (1) dilakukan oleh:
+a. Desa dan Kelurahan;
+b. kecamatan;
+c. BPBD kabupaten/kota;
+d. BPBD provinsi; dan
+e. BNPB.
+
+@@ [Pasal 18] jenis=pasal bab=BAB V PEMANTAUAN DAN EVALUASI hal=8
+(1) Pemantauan sebagaimana dimaksud dalam Pasal 17 ayat (1) huruf a dapat dilakukan melalui kunjungan dan/atau melalui rapat koordinasi pemantauan penyelenggaraan sesuai dengan kewenangannya.
+(2) Pemantauan sebagaimana dimaksud pada ayat (1) dilakukan secara berkala dan/atau sewaktu-waktu apabila diperlukan.
+
+@@ [Pasal 19] jenis=pasal bab=BAB VI SISTEM INFORMASI hal=8
+(1) Evaluasi sebagaimana dimaksud dalam Pasal 17 ayat
+(1) huruf b dapat dilakukan berdasarkan hasil Penilaian Ketangguhan Desa dan Kelurahan dan/atau hasil pemantauan.
+(2) Evaluasi sebagaimana dimaksud pada ayat (1) dilakukan minimal 1 (satu) kali dalam kurun waktu 1 (satu) tahun.
+(3) Hasil evaluasi sebagaimana dimaksud ayat (1) berupa laporan penyelenggaraan Program Destana.
+(4) Laporan penyelenggaraan Program Destana disampaikan oleh pejabat pimpinan tinggi madya di bidang pencegahan kepada Kepala BNPB.
+
+@@ [Pasal 20] jenis=pasal bab=BAB VII PENDANAAN hal=8
+(1) Dalam rangka mendukung pelaksanaan Program Destana, pemantauan, dan evaluasi capaian Program Destana menggunakan Sistem Informasi.
+(2) Sistem informasi sebagaimana dimaksud pada ayat (1) dilaksanakan sesuai prinsip satu data.
+(3) Sistem informasi sebagaimana dimaksud pada ayat (1) memuat:
+a. informasi umum terkait Destana;
+b. sebaran lokasi pelaksanaan program Destana;
+c. Penilaian Ketangguhan Desa dan Kelurahan;
+d. sumber daya fasilitator; dan
+e. referensi pembelajaran ketangguhan secara umum.
+(4) Sistem informasi sebagaimana dimaksud pada ayat (2) dimanfaatkan oleh:
+a. kementerian/lembaga pemerintah nonkementerian;
+b. pemerintah daerah;
+c. pemerintah Desa dan Kelurahan;
+d. lembaga usaha;
+e. perguruan tinggi serta lembaga pendidikan dan pelatihan;
+f. organisasi masyarakat;
+g. organisasi nonpemerintah; dan/atau
+h. pihak lain yang melaksanakan atau mendukung Program Destana.
+
+@@ [Pasal 21] jenis=pasal bab=BAB VIII KETENTUAN PENUTUP hal=9
+Pendanaan penyelenggaraan Program Destana bersumber dari:
+a. Anggaran Pendapatan dan Belanja Negara;
+b. Anggaran Pendapatan dan Belanja Daerah;
+c. Anggaran Pendapatan dan Belanja Desa; dan
+d. sumber pendanaan lainnya yang sah sesuai dengan ketentuan peraturan perundang-undangan.
+
+@@ [Pasal 22] jenis=pasal bab=BAB VIII KETENTUAN PENUTUP hal=9
+Pada saat Peraturan Badan ini mulai berlaku, Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 1 Tahun 2012 tentang Pedoman Umum Desa/Kelurahan Tangguh Bencana (Berita Negara Republik Indonesia Tahun 2014 Nomor 1095), dicabut dan dinyatakan tidak berlaku.
+
+@@ [Pasal 23] jenis=pasal bab=BAB VIII KETENTUAN PENUTUP hal=9
+Peraturan Badan ini mulai berlaku pada tanggal diundangkan.
+Agar setiap orang mengetahuinya, memerintahkan pengundangan Peraturan Badan ini dengan penempatannya dalam Berita Negara Republik Indonesia.
+
+@@ [Penutup] jenis=lain bab=None hal=10
+Ditetapkan di Jakarta pada tanggal 24 Oktober 2025 KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA REPUBLIK INDONESIA, Œ SUHARYANTO Diundangkan di Jakarta pada tanggal Д DIREKTUR JENDERAL PERATURAN PERUNDANG-UNDANGAN KEMENTERIAN HUKUM REPUBLIK INDONESIA, Ѽ DHAHANA PUTRA BERITA NEGARA REPUBLIK INDONESIA TAHUN 2025 NOMOR Ж

@@ -341,7 +341,7 @@ Aturan berhentinya sama dengan §2.1. Usulan, bukan perintah terbang, dan tidak 
 Sebelum menyentuh status layanan dasar per kejadian dan kab, baca dokumen di
 `data/kajian-bnpb/lifeline/` dengan urutan otoritas ini (kode di `src/lifeline.js` dan bagian Lifeline `src/hak.js` milik `warga-api`; `public/siklus/lifeline.js` milik `siklus`; ringkasan `/bnpb/dalops` milik `ruang-bnpb`; jalur VNP46A2 `scripts/umum/lampu_malam.py` milik `pipa-umum`):
 
-1. `KEPUTUSAN-LIFELINE.md`: keputusan pemilik K1-K2, rancangan D1-D9, pertanyaan terbuka Q1-Q7 dengan bawaan sementara; menang atas semuanya.
+1. `KEPUTUSAN-LIFELINE.md`: keputusan pemilik K1-K2, rancangan D1-D9, pertanyaan terbuka Q1-Q11 dengan bawaan sementara; menang atas semuanya.
 2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md` (ambang HIPOTESIS), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`LF-*`), `GLOSARIUM.md`.
 
@@ -352,7 +352,7 @@ Aturan berhentinya sama dengan §2.1. Mesin tidak pernah menetapkan status resmi
 Sebelum menyentuh register organisasi luar, baris 3W per kejadian dan kab per klaster, tautan bertoken organisasi, atau tawaran bantuan dan pencocokannya ke kebutuhan, baca dokumen di
 `data/kajian-bnpb/tiga-w/` dengan urutan otoritas ini (kode di `src/tiga_w.js`, bagian TigaW `src/hak.js`, gabungan rute di `src/siklus.js`, pendaftaran `/bantu` di `src/worker.js` milik `warga-api`; `public/siklus/tiga_w.js` milik `siklus`; `public/bantu.*` milik `layar-peta`; `public/inti/klaster.js` milik `inti-layar`):
 
-1. `KEPUTUSAN-TIGA-W.md`: keputusan pemilik K1-K4, rancangan D1-D8, pertanyaan terbuka Q1-Q7 dengan bawaan sementara; menang atas semuanya.
+1. `KEPUTUSAN-TIGA-W.md`: keputusan pemilik K1-K4, rancangan D1-D8, pertanyaan terbuka Q1-Q11 dengan bawaan sementara; menang atas semuanya.
 2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md`, 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`TW-*`), `GLOSARIUM.md`.
 
@@ -595,7 +595,7 @@ Sebelum menyentuh arsip deteksi per insiden, waktu tiba dan garis depan harian, 
 `data/kajian-bnpb/insiden-kaya/` dengan urutan otoritas ini (kode di `scripts/data/insiden.py`, `scripts/data/arsip_insiden.py`, `scripts/data/progresi.py` milik `pipa-data`; `scripts/umum/paparan_insiden.py` dan perluasan grid di `scripts/umum/bangunan.py` milik `pipa-umum`; langkah di `titik.yml` dan `bangunan.yml` milik `mekanik-mesin`; kartu di pop-up insiden milik `layar-peta`; `tests/insiden/**` dan `public/data/progresi/**` didaftarkan di IK-00):
 
 1. `KEPUTUSAN-INSIDEN.md`: keputusan pemilik K1-K7 (K6: tarik mundur deteksi dari `titik_hari` sejak 1 Jul 2026; K7: unduh Open Buildings semua provinsi), rancangan D1-D19, pertanyaan terbuka Q2-Q4 dan Q6-Q11 dengan bawaan sementara; menang atas semuanya.
-2. `RISET.md`, 3. `PRD.md` (F-1..F-13), 4. `ALUR.md`, 5. `ALGORITMA.md` (waktu tiba, garis depan 14.00 WIB, laju p90, lompatan, titik awal, bangunan 500 m), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+2. `RISET.md`, 3. `PRD.md` (F-1..F-15), 4. `ALUR.md`, 5. `ALGORITMA.md` (waktu tiba, garis depan 14.00 WIB, laju p90, lompatan, titik awal, bangunan 500 m), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`IK-*`), `GLOSARIUM.md`.
 
 Aturan berhentinya sama dengan §2.1. Metode progresi diambil dari repo pembanding berlisensi MIT dan ditulis ulang di stdlib dengan pemberitahuan lisensi di kepala berkas; angka perkembangan berpil hipotesis sampai uji tahan punya vonis; "belum terukur" dan "belum tercakup" tidak pernah 0; luas dijangkau bukan luas terbakar; titik awal hanya lingkaran galat tanpa sebab atau pelaku; bangunan hanya angka dibulatkan per insiden (Open Buildings, tanpa penjumlahan dengan sumber lain), tanpa koordinat sel atau bangunan di `public/` maupun lewat Worker; arsip deteksi tidak boleh terbit; tidak pernah menulis "padam" atau "aman"; tinjau di `http://localhost:8800/`.
@@ -671,7 +671,7 @@ Aturan berhentinya sama dengan §2.1. Tiket hanya dikerjakan bila berguna menuru
 Sebelum menambah halaman baru, menyentuh menu atau kepala halaman mana pun, atau mengubah arah sesudah masuk, baca dokumen di
 `data/kajian-bnpb/peta-situs/` dengan urutan otoritas ini (registri `src/peta_situs.js` dan rute `/api/peta-situs` milik `warga-api`; hasil generator `public/inti/peta_situs_publik.json` dan `public/inti/kepala.js` milik `inti-layar`; `public/bnpb/menu_pusdalops.js`, `public/bnpb/pintu.js` milik `ruang-bnpb`; `src/admin_halaman.js`, `src/masuk.js` juga milik `warga-api`; gerbang `tests/agen/gerbang-peta-situs.test.mjs` milik `penulis-gerbang`):
 
-1. `KEPUTUSAN-PETA-SITUS.md`: keputusan pemilik K1-K5 (25 Nov 2026), rancangan D1-D11, pertanyaan terbuka Q1-Q5 dengan bawaan sementara; menang atas semuanya.
+1. `KEPUTUSAN-PETA-SITUS.md`: keputusan pemilik K1-K5 (25 Nov 2026), rancangan D1-D12, pertanyaan terbuka Q1-Q5 dengan bawaan sementara; menang atas semuanya.
 2. `RISET.md` (inventaris 150 rute, 24 yatim), 3. `PRD.md` (peta pintu dan grup), 4. `ALUR.md`, 5. `ALGORITMA.md`, 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PS-*`), `GLOSARIUM.md`.
 
@@ -693,7 +693,7 @@ Aturan berhentinya sama dengan §2.1. Satu pemindai, tanpa pembaca HSD atau GFM 
 Sebelum menyentuh kabar resmi harian di Alun-alun, penempel berita atau laporan warga ke kejadian, pita media sosial, atau berkas `public/data/alun/kabar.json`, baca dokumen di
 `data/kajian-bnpb/kabar-alun/` dengan urutan otoritas ini (pengekspor `scripts/data/alun_kabar.py` milik `pipa-data`; layar dan `public/lapor/alun_kabar.js` milik `layar-peta`; `tests/alun-kabar/**` milik `penulis-gerbang`; pencocok berita tetap `scripts/data/dalops_kabar.py` `cocok()`):
 
-1. `KEPUTUSAN-KABAR-ALUN.md`: keputusan pemilik K1-K4, rancangan D1-D15, pertanyaan terbuka Q1-Q7 dengan bawaan sementara; menang atas semuanya. Menggantikan `lapor-kejadian` D5 dan Q15 untuk tab ini.
+1. `KEPUTUSAN-KABAR-ALUN.md`: keputusan pemilik K1-K4, rancangan D1-D15, pertanyaan terbuka Q1-Q11 dengan bawaan sementara; menang atas semuanya. Menggantikan `lapor-kejadian` D5 dan Q15 untuk tab ini.
 2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md`, 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`KA-*`), `GLOSARIUM.md`.
 
@@ -705,7 +705,7 @@ Sebelum menyentuh sumber isi Docs, generator halamannya, tampilan `/docs`, indek
 `data/kajian-bnpb/docs-situs/` dengan urutan otoritas ini (kode di `scripts/docs/**`, `public/docs/**`, `tests/docs/**`, `docs/centurisk97/**` milik `docs-situs`; `src/docs_rute.js` dan penyesuaian `src/worker.js` milik `warga-api`; langkah `bangun.py --cek` di `terbit.yml` milik `mekanik-mesin`):
 
 1. `KEPUTUSAN-DOCS.md`: keputusan pemilik K1-K4, rancangan D1-D10, pertanyaan terbuka Q1-Q8 dengan bawaan sementara; menang atas semuanya.
-2. `RISET.md`, 3. `PRD.md` (F-1..F-13), 4. `ALUR.md`, 5. `ALGORITMA.md` (subset Markdown, pemeriksaan sumber, indeks cari), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+2. `RISET.md`, 3. `PRD.md` (F-1..F-15), 4. `ALUR.md`, 5. `ALGORITMA.md` (subset Markdown, pemeriksaan sumber, indeks cari), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`DC-*`), `GLOSARIUM.md`.
 
 Aturan berhentinya sama dengan §2.1. Sumber isi satu (Markdown di `docs/centurisk97/`), halaman HTML adalah keluaran yang tidak disunting tangan dan harus segar (`python3 -I scripts/docs/bangun.py --cek`). Struktur halaman dari `docs/centurisk97/peta.json` (dua bagian Panduan dan Pengembang, satu metode satu halaman; Panduan tanpa nama berkas atau kode, K6-K8); angka, rumus, ambang, jadwal, rute, dan hak akses hanya dari kode atau dokumen repo dengan rujukan `berkas:baris`, bila tidak ketemu ditulis "belum terdokumentasi di kode". Model yang belum lulus uji balik ditulis hipotesis; kosong tidak ditulis nol. Tanpa nama orang, nomor, surel, kunci, atau data nyata (repo publik); angka pengaman penyalahgunaan tidak ditulis (Q2). Pertanyaan pemilik yang terbuka ditulis "belum diputuskan (bawaan sementara: ...)". Tampilan memakai token `tema.css` dan kartu standar, tanpa palet sendiri; tidak ada rute API baru; tidak ada salinan docs di modul lain; tinjau di `http://localhost:8800/docs`.
@@ -732,6 +732,27 @@ Sebelum menyentuh status prakiraan per kab per bahaya, keterpaparan per desa dar
 
 Aturan berhentinya sama dengan §2.1. Pakai cara kita, bukan angka InaRISK (K8); satu mesin paparan (`paparan.py`); status berpil hipotesis sampai uji balik lulus, hijau Normal hanya bila semua sumber masuk dan segar, selain itu abu "belum terukur"; tidak pernah menulis "aman" atau "terdampak" sebagai fakta; angka dibulatkan di keluaran; angka antarsumber tidak dijumlah; rincian per desa hanya untuk staf (R2); tinjau tiap layar di `http://localhost:8800`.
 
+### 2.54 Pantau Kabar (`/bnpb/pantau-kabar`: kabar kebencanaan dari portal berita, Instagram, Threads, TikTok, halaman Facebook menjadi sinyal kejadian untuk piket Pusdalops): baca dulu, baru bangun
+
+Sebelum menyentuh penarik kabar media sosial dan portal berita di Mac mini, penggolongan oleh model bahasa murah lewat OpenRouter, sinyal kejadian, tabel `pmk_*`, rute `/api/pmk/*`, notifikasi kandidat kejadian baru, atau dashboard Pantau Kabar, baca dokumen di
+`data/kajian-bnpb/pantau-kabar/` dengan urutan otoritas ini (penarik dan pengolah `scripts/pantau_kabar/**` milik `pipa-data`; `src/pantau_kabar.js` dan migrasi `pmk_*` milik `warga-api`; `public/bnpb/pantau_kabar*` milik `ruang-bnpb`; jenis pesan notifikasi di `scripts/wa/**` milik `wa-bot`; `tests/pantau-kabar/**` milik `penulis-gerbang`; bahan kajian di `data/kajian-bnpb/pemantauan-medsos/`):
+
+1. `KEPUTUSAN-PANTAU-KABAR.md`: keputusan pemilik K1-K10, rancangan D1-D16, pertanyaan terbuka Q1-Q8 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md` (saringan, penggolongan, sinyal, ambang hipotesis, notifikasi), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`KB-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Semua berjalan di Mac mini kantor tanpa server sewaan atau Cloudflare berbayar; kabar per butir tidak pernah masuk D1 atau repositori publik (hanya Mac mini dan salinan kabar bersih per jam di R2 privat); nama akun tidak keluar dari Mac mini; X ditunda; grup Facebook dan apa pun yang memerlukan login tidak dipantau, halaman BPBD dan pemda tidak dipantau; dashboard berdiri sendiri seperti `/bnpb/data-bencana`, tanpa menu Pusdalops dan belum masuk `/bnpb/dalops` (K10); modul ini tidak pernah membuat, mengubah fase, atau menutup kejadian, pencocok tetap `scripts/siklus/pasang.py`; tidak pernah menulis "aman"; sumber putus tidak pernah 0; prototipe data contoh ditahan lewat `public/.assetsignore` sampai rute dan hak Worker siap (KB-05); tinjau di `http://localhost:8800/bnpb/pantau_kabar.html`.
+
+### 2.55 Cakupan Wilayah BPBD (akun BPBD hanya melihat daerahnya: Dalops `/instansi/dalops` tersaring, halaman peta dibuka untuk BPBD seperti akun pemirsa dan terbang ke daerah, kejadian dan lapor warga disaring, tab tak relevan seperti Saham disembunyikan, Data Bencana terkunci wilayah): baca dulu, baru bangun
+
+Sebelum menyentuh cakupan wilayah akun BPBD di layar mana pun (Path kuki `sesi_profil`, `akunDariProfil`, `HALAMAN_BPBD` di gerbang halaman, atribut `data-bpbd-wilayah` dan `data-bpbd-tab`, Dalops untuk BPBD, rute `/api/instansi/dalops/*`, `wilayah_bpbd` di `GET /api/instansi/saya`, pil wilayah, terbang ke daerah), baca dokumen di
+`data/kajian-bnpb/cakupan-wilayah/` dengan urutan otoritas ini (kode di `src/profil_konst.js`, `src/profil_sesi.js`, `src/instansi.js`, `src/gerbang_halaman.js`, `src/worker.js`, `src/monitor.js`, `src/lapor_meja_hak.js`, `src/dalops.js`, `src/dalops_tindak.js`, `src/peta_situs.js`, `tests/warga/cakupan_*.test.mjs` milik `warga-api`; `public/bnpb/dalops*.js`, `public/bnpb/data_bencana.js`, `public/bnpb/data_bencana_halaman.js` milik `ruang-bnpb`; `public/inti/wilayah_bpbd.*` milik `inti-layar`; `public/index.html` dan `public/lapor/**` milik `layar-peta`; halaman peta bencana milik pengerja bencananya (cek `ilmu.mjs pemilik`); `tests/agen/gerbang-cakupan-wilayah.test.mjs` milik `penulis-gerbang`). Paket induk `data/kajian-bnpb/profil-bpbd/` tetap berlaku:
+
+1. `KEPUTUSAN-CAKUPAN.md`: keputusan pemilik K1-K11 (26 Nov 2026), rancangan D1-D24, pertanyaan terbuka Q1-Q15 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-15), 4. `ALUR.md`, 5. `ALGORITMA.md` (cakupan, saring baris Dalops, atribut wilayah, tab), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md` (matriks hak, daftar izin kolom),
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`CW-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Alur masuk profil-bpbd tidak diubah (sandi lembaga di `/masuk`, pilih profil, PIN, beranda `/instansi`); tanpa sesi profil tidak ada cakupan dan tidak ada halaman peta; tidak ada sesi, tabel, atau jenis akun baru, dan satu-satunya perubahan kuki adalah `sesi_profil` berjalur `/` (K7), `sesi_instansi` tetap sempit; halaman peta dibuka untuk BPBD lewat gerbang server seperti akun pemirsa, jalur pemirsa tidak berubah; tab yang disembunyikan pemilik (`TAB_SEMBUNYI`) tetap tersembunyi; aturan wilayah satu (`cakupanMeja` di `src/lapor_meja_hak.js`), tidak disalin; Dalops BPBD baca saja dan hanya kolom daftar izin; `/bnpb/dalops` staf tidak berubah; saringan peta adalah tampilan dan tidak pernah disebut pengaman; atribut halaman tanpa nama, id, atau token; butir tanpa wilayah lengkap tidak ditebak; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/instansi/dalops` dan `http://localhost:8800/`.
 ### 2.54 Potensi Bencana Hidromet (mode Peringatan Alun-alun `/lapor`, K7; modul `public/potensi/**`: tab Status, Dampak, Iklim, Analisis, Lapisan, Ringkasan, Sumber, Rekomendasi staf; kelas bahaya desa BNPB, status banjir bandang, ONI dan IOD, debit GloFAS per kab, prakiraan BMKG per desa): baca dulu, baru bangun
 
 Sebelum menyentuh mode Peringatan `/lapor` atau modul `public/potensi/**`, kelas bahaya per desa dari berkas BNPB, kode status `BDG`, analisis wilayah, rute `/api/potensi/*` atau `/api/bmkg/desa`, atau katalog rekomendasi per pihak, baca dokumen di

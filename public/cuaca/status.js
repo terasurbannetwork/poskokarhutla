@@ -106,7 +106,7 @@ const Status = (() => {
   }
 
   /* ---------- panel kiri: ringkasan provinsi ---------- */
-  function tabPanel() { return ada.kec() ? `<button data-m="st" aria-pressed="${panelMode === "st"}">Status <b>${fmt(Object.keys(S.kec.prov).filter(p => S.kec.prov[p].t[k()] > 0).length)}</b> provinsi</button>` : ""; }
+  function tabPanel() { return ada.kec() ? `<button data-m="st" aria-pressed="${panelMode === "st"}">Status${window.CwSaring ? "" : ` <b>${fmt(Object.keys(S.kec.prov).filter(p => S.kec.prov[p].t[k()] > 0).length)}</b> provinsi`}</button>` : ""; }   /* akun BPBD (cakupan.js, CW-07): hitungan nasional disembunyikan */
   const urutProv = j => Object.entries(S.kec.prov).filter(([, o]) => o.t[j] > 0).sort((a, b) => b[1].t[j] - a[1].t[j] || b[1].n[j][2] - a[1].n[j][2] || b[1].n[j][1] - a[1].n[j][1] || b[1].n[j][0] - a[1].n[j][0]);
   const ringkasN = n => [[n[2], 3], [n[1], 2], [n[0], 1]].filter(x => x[0]).map(([c, t]) => `${fmt(c)} kecamatan ${namaT(t).toLowerCase()}`).join(", ");
   /* ---------- tabel bertingkat provinsi > kab/kota > kecamatan (seperti banjir), hari terpilih ---------- */

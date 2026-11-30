@@ -693,6 +693,26 @@ class Dok:
             self.sel_para(c, l, size=8, color=TEKS2, first=False)
         self.spasi(4)
 
+    def b_kontak(self, b):
+        item = b[1]
+        t = self.doc.add_table(rows=(len(item) + 1) // 2, cols=2)
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        tbl_borders(t, sisi=('insideV', 'insideH'), warna='FFFFFF', ukur=36)
+        margin_sel(t, 90, 130)
+        tetap(t, [1, 1])
+        for i, (a, s, c_) in enumerate(item):
+            c = t.cell(i // 2, i % 2)
+            w = KARTU_WARNA[i % 6]
+            cell_shade(c, TINT)
+            cell_border(c, 'left', w, 32)
+            p = self.sel_para(c, '', after=1)
+            self.runs(p, a.upper(), 7.5, w, True)
+            p = self.sel_para(c, '', after=1, first=False)
+            self.runs(p, s, 11, NAVY, True)
+            self.sel_para(c, c_, size=8.5, color=TEKS2, first=False)
+            row_flag(t.rows[i // 2], 'cantSplit')
+        self.spasi(4)
+
     def b_temuan(self, b):
         g = b[1]
         t = self.doc.add_table(rows=(len(g) + 1) // 2, cols=2)

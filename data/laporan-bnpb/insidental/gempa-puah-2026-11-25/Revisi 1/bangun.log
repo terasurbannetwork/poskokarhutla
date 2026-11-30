@@ -1,0 +1,37 @@
+gempa: 2026-11-25 19:08 WIB M5.5 Pusat gempa berada di laut 56 km timur laut Pulau Puah
+laphar: 1 berkas, 0 kab dengan laporan gempa
+laporan QA deck: C:\Users\USER\AppData\Local\Temp\lewat-deck-bz7zf1hg\qa\deck-Laporan Khusus Gempa M5,5 Teluk Tomini 251126.md (GAGAL)
+MMI maks: {'Banggai': 4.63, 'Tojo Una Una': 3.73, 'Banggai Kepulauan': 3.7, 'Bone Bolango': 3.66, 'Kota Gorontalo': 3.53, 'Gorontalo': 3.52, 'Bolaang Mongondow Selatan': 3.44, 'Boalemo': 3.34, 'Banggai Laut': 3.23, 'Bolaang Mongondow': 3.21}
+titik label: {'Pohuwato': (162, 178), 'Gorontalo Utara': (219, 164), 'Gorontalo': (223, 178), 'Boalemo': (195, 181), 'Bone Bolango': (265, 190), 'Banggai': (214, 303), 'Tojo Una Una': (136, 319), 'Banggai Kepulauan': (254, 329)} pusat: (250, 260)
+Laporan dibuat 25 Nov 2026, pukul 22.36 WIB
+strip: nilai 8 pt, jeda 10.1
+tabel kondisi: 3 baris, berakhir 283 ; jiwa MMI VI+ 0 ; kotak MMI 434
+blok susulan halaman 1: 293 sampai 426
+Traceback (most recent call last):
+  File "C:\Python314\Lib\shutil.py", line 918, in move
+    os.rename(src, real_dst)
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+OSError: [WinError 17] The system cannot move the file to a different disk drive: 'C:\\Users\\USER\\AppData\\Local\\Temp\\lewat-deck-bz7zf1hg\\Laporan Khusus Gempa M5,5 Teluk Tomini 251126.pdf' -> 'D:\\Project\\Work\\BNPB\\poskokarhutla\\data\\laporan-bnpb\\insidental\\gempa-puah-2026-11-25\\Revisi 1\\Laporan Khusus Gempa M5,5 Teluk Tomini 251126.pdf'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Project\Work\BNPB\poskokarhutla\data\laporan-bnpb\insidental\gempa-puah-2026-11-25\buat.py", line 46, in <module>
+    gempa_khusus.bangun(c)
+    ~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\Project\Work\BNPB\poskokarhutla\data\laporan-bnpb\insidental\gempa_khusus.py", line 438, in bangun
+    keluar = lewat_deck.bingkai(
+        isi, 'kajian', c['judul_dokumen'], c['subjudul'], c['tanggal'], sampul=False,
+        susun=[{'halaman': 1, 'sumber': c['sumber']}] + ([{'halaman': 2, 'sumber': sumber2}] if sumber2 else []),
+        spek_tambah={'subjek_dokumen': c['judul_dokumen'],
+                     'tanpa_alur': 'laporan khusus satu halaman' if satu or hal1 else 'laporan khusus dua halaman'})
+  File "D:\Project\Work\BNPB\poskokarhutla\data\laporan-bnpb\generator\lewat_deck.py", line 111, in bingkai
+    if f.startswith(akar_k): shutil.move(os.path.join(kerja, f), os.path.join(os.path.dirname(keluar), f))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 938, in move
+    copy_function(src, real_dst)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 514, in copy2
+    _winapi.CopyFile2(src_, dst_, flags)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process

@@ -1,0 +1,5 @@
+dampak,nilai,ikon,keterangan
+Siaga darurat,21,peringatan,kabupaten/kota berstatus siaga darurat
+Provinsi,5,wilayah,provinsi berstatus siaga darurat
+Peringatan Siaga BMKG,8,cuaca-ekstrem,provinsi dengan peringatan Siaga hujan BMKG
+Peringatan Awas BMKG,2,banjir,kabupaten dengan peringatan Awas hujan BMKG

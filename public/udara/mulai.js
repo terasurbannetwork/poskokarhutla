@@ -13,9 +13,14 @@ PilihCantik.pasang();   /* <select> jadi pil, seperti karhutla */
   renderHari(); renderDaftar(); renderCrumb(); await Peta.init(); Prak.kontrol(); renderLegenda();
   $("#muat").classList.add("hilang");
   const t = location.pathname.replace(/\/$/, "").split("/").pop(), kj = location.pathname.match(/^\/udara\/k\/(U\d+)\/?$/);
+  /* akun BPBD bersesi profil (cakupan-wilayah CW-07): modul hanya dimuat bila Worker menulis data-bpbd-wilayah, dan dimuat sebelum tab pertama dibuka supaya
+     tab di luar daftar BPBD jatuh ke Peta; tanpa atribut tidak ada yang berubah */
+  const cw = document.documentElement.dataset.bpbdWilayah ? await import("/udara/cakupan.js").catch(e => { console.warn("wilayah BPBD:", e?.message || e); return null; }) : null;
+  cw?.saringTab();
   if (kj) Kejadian.buka(kj[1], false);
   else { const ok = TABS.some(x => x[0] === t) && (t !== "kejadian" || Kejadian.ada()); bukaTab(ok ? t : "peta", false);
     if (!ok && t === "kejadian") history.replaceState(null, "", "/udara/peta" + location.search); }   /* tab Kejadian dibuang (tanpa kejadian segar): jangan tinggalkan URL mati */
+  cw?.pasang({lewatiTerbang: !!kj}).catch(e => console.warn("wilayah BPBD:", e?.message || e));
 })();
 
 /* panel kiri & kanan bisa ditarik untuk dilebarkan; lebar diingat per perangkat (sama dengan karhutla dan banjir) */

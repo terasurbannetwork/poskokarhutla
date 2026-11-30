@@ -103,7 +103,7 @@ token       = acak(32)                                  // 64 heks seperti sesi 
 token_sha   = sha256(token)
 baris       = (token_sha, profil_id, akun_id, dibuat = kini, kedaluwarsa = kini + SESI_PROFIL_JAM)
 kuki        = sesi_profil=<token>; HttpOnly; Secure; SameSite=Lax; Max-Age=43200;
-              satu Set-Cookie per Path: /instansi, /api/instansi, /api/lapor
+              satu Set-Cookie berjalur / ditambah penghapus Max-Age=0 untuk /instansi, /api/instansi, /api/lapor (diubah oleh KEPUTUSAN-CAKUPAN K7 (26 Nov 2026))
 ```
 
 Baca (`sesiProfilDari`): token 64 heks dari kuki, lalu
@@ -119,7 +119,7 @@ SELECT p.id profil_id, p.nama, p.jabatan, a.* FROM instansi_sesi_profil s
 
 Karena `status` profil dan akun dibaca tiap permintaan, mencabut profil atau akun berlaku seketika tanpa menghapus sesi lebih dulu; penghapusan baris sesi tetap dilakukan supaya tabel bersih.
 
-Penerbitan satu sesi profil menghapus sesi profil lain milik profil yang sama yang kedaluwarsa, dan tidak menghapus yang masih berlaku (dua perangkat boleh sekaligus). Ganti profil di perangkat yang sama: rute keluar-profil menghapus baris sesi dari kuki itu dan menghapus kuki di ketiga Path.
+Penerbitan satu sesi profil menghapus sesi profil lain milik profil yang sama yang kedaluwarsa, dan tidak menghapus yang masih berlaku (dua perangkat boleh sekaligus). Ganti profil di perangkat yang sama: rute keluar-profil menghapus baris sesi dari kuki itu dan menghapus kuki di Path `/` dan tiga Path lama (diubah oleh KEPUTUSAN-CAKUPAN K7 (26 Nov 2026)).
 
 ## 5. `akunAktif` untuk pemda
 

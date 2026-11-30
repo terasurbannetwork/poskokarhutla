@@ -123,3 +123,6 @@
 /* tombol profil kab/kota selebar laci */
 .laci .kk-profil{justify-content:center;width:100%}
 @media (max-width:900px){.laci .kk-bd{padding-bottom:76px}}
+
+/* pil wilayah akun BPBD di bawah kotak cari (cakupan-wilayah, cakupan.js) */
+.cari + .cw-wadah { margin-top: var(--jr-2); }

@@ -1,0 +1,971 @@
+{
+ "_catatan": "Dibangun dari spek/bangun_spek.py.",
+ "arah": "Pemilik 29 Nov 2026: buat baru tanpa mengacu deck Antigravity; penekanan arahan Kepala BNPB kepada kepala daerah (SE Kepala BNPB 4/2026), mekanisme status siaga dan tanggap darurat beserta dukungannya, data kegiatan BNPB sebagai pelengkap tanpa nama deputi, tanpa nama perusahaan OMC, slide KRIS dan rope analogy, data sistem.",
+ "pesan_kunci": "Puncak musim hujan pada Desember menuntut kepala daerah menetapkan status siaga darurat lebih awal agar dukungan pusat segera masuk.",
+ "judul_dokumen": "Rapat Koordinasi Antisipasi Bencana Hidrometeorologi Basah",
+ "subjek_dokumen": "Paparan Kepala BNPB dalam Rapat Koordinasi Antisipasi Bencana Hidrometeorologi Basah bersama Menteri Dalam Negeri",
+ "basi_boleh": {
+  "sum.*": "pelajaran kejadian banjir dan longsor Sumatra akhir 2025, dikutip sebagai rujukan",
+  "dibi.des25": "pembanding musim hujan lalu",
+  "dsp.*": "pasal peraturan yang berlaku, bukan data berkala"
+ },
+ "tanpa_alur": "pemilik 30 Nov 2026: arahan ditampilkan sebagai tabel diagram, tanpa lampiran",
+ "format": "kajian",
+ "kajian": "hidromet",
+ "tanggal": "2026-11-30",
+ "cut_off": "29 Nov 2026",
+ "bagian": [
+  {
+   "judul": "Kondisi dan Ancaman Bencana Hidrometeorologi Basah",
+   "label": "Kondisi dan Ancaman"
+  },
+  {
+   "judul": "Status Siaga Darurat sebagai Jembatan Dukungan Pusat",
+   "label": "Status Siaga Darurat"
+  },
+  {
+   "judul": "Kesiapan dan Upaya BNPB",
+   "label": "Kesiapan BNPB"
+  },
+  {
+   "judul": "Arahan kepada Kepala Daerah",
+   "label": "Arahan"
+  }
+ ],
+ "slide": [
+  {
+   "jenis": "sampul",
+   "layout": "putih",
+   "judul_penuh": true,
+   "skala_subjudul": 0.9,
+   "foto": "foto/kepala-rakor-medan.jpg",
+   "kredit": "Foto: Komunikasi Kebencanaan BNPB, Ratna Riadhini Darmawan, Medan, 16 November 2026",
+   "kota": "Jakarta",
+   "penyaji": {
+    "nama": "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "jabatan": "Kepala Badan Nasional Penanggulangan Bencana"
+   },
+   "tanpa_kepada": "pemilik 29 Nov 2026: pil Disampaikan kepada gausah"
+  },
+  {
+   "jenis": "daftar-isi"
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "KRIS: kekuatan ada pada pilinan pusat dan daerah",
+   "judul": "Kekuatan penanggulangan bencana terletak pada {{sorot:pilinan pusat dan daerah}}, seperti empat untai yang dipilin menjadi satu tali",
+   "sumber": "Prinsip kerja KRIS BNPB; BNPB, 17 November 2026",
+   "keterangan": "KRIS adalah Kolaborasi, Responsif, Integratif, dan Sinkronisasi, cara kerja BNPB dalam setiap penanganan bencana. BNPB adalah Badan Nasional Penanggulangan Bencana. BPBD adalah Badan Penanggulangan Bencana Daerah.",
+   "foto_sisi": {
+    "foto": "foto/kris-rakor-jatim.jpg",
+    "sisi": "kanan",
+    "lebar": 0.33,
+    "keterangan": "Rapat koordinasi lintas lembaga, Jawa Timur, 23 Oktober 2026",
+    "kredit": "Foto: BNPB, rapat koordinasi lintas lembaga di Jawa Timur, 23 Oktober 2026"
+   },
+   "susun": "vertikal",
+   "tinggi": [
+    0.5,
+    0.5
+   ],
+   "rasio": 1.0,
+   "utama": [
+    {
+     "judul": "Empat untai KRIS",
+     "ikon": "lembaga",
+     "kolom_teks": {
+      "mode": "kartu",
+      "huruf_maks": 15,
+      "kolom": [
+       {
+        "judul": "Kolaborasi",
+        "ikon": "lembaga",
+        "isi": "Pemerintah pusat dan daerah bersama TNI dan Polri bekerja untuk satu tujuan."
+       },
+       {
+        "judul": "Responsif",
+        "ikon": "peringatan",
+        "isi": "Peringatan dini segera diubah menjadi penetapan status dan tindakan di lapangan."
+       },
+       {
+        "judul": "Integratif",
+        "ikon": "satu-data",
+        "isi": "Data dan sumber daya pusat dan daerah dipadukan di bawah satu komando."
+       },
+       {
+        "judul": "Sinkronisasi",
+        "ikon": "kalender",
+        "isi": "Waktu dan peran setiap lembaga diselaraskan agar tidak tumpang tindih."
+       }
+      ]
+     }
+    },
+    {
+     "judul": "Rope analogy: untai yang dipilin lebih kuat daripada untai yang lepas",
+     "ikon": "ringkasan",
+     "foto": [
+      {
+       "berkas": "foto/g-kris.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kris"
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 1
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "navigasi",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Ringkasan: ancaman memuncak, siaga darurat sebagai jembatan, dukungan pusat siap",
+   "judul": "Puncak musim hujan pada Desember menuntut daerah {{sorot:menetapkan status siaga darurat lebih awal}} agar dukungan pusat segera masuk",
+   "sumber": "BMKG, November 2026; Pusdalops BNPB, 29 November 2026; DIBI BNPB; Perban BNPB Nomor 4 Tahun 2020",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-ringkas.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kondisi"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "pesan": "Desember adalah bulan dengan kejadian hidrometeorologi basah terbanyak",
+   "judul": "Desember 2025 mencatat {{angka:dibi.des25}} kejadian hidrometeorologi basah, {{sorot:terbanyak dalam dua belas bulan terakhir}}",
+   "sumber": "DIBI BNPB, Desember 2025 sampai 23 November 2026; Infografis BNPB, 28 November 2026",
+   "keterangan": "Hidrometeorologi basah mencakup banjir dan tanah longsor, termasuk cuaca ekstrem dan gelombang pasang. Bulan November 2026 dihitung sampai 23 November. DIBI adalah Data dan Informasi Bencana Indonesia milik BNPB.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-bulan.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kondisi"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "pesan": "Sebaran kejadian bencana 2026 per provinsi dan porsi hidrometeorologi basah",
+   "judul": "Sebanyak {{angka:inf.basah}} dari {{angka:inf.total}} kejadian bencana 2026 adalah hidrometeorologi basah, dan {{sorot:laporan daerah yang lengkap}} menjadi dasar keputusan",
+   "sumber": "Infografis BNPB, 28 November 2026; DIBI BNPB per 23 November 2026; InaRISK; media daring; Perban BNPB 4/2020, Pasal 4",
+   "keterangan": "Angka per provinsi pada peta mencakup semua jenis bencana, termasuk karhutla. Kab/kota yang belum tercatat dihitung dari catatan banjir, longsor, cuaca ekstrem, dan gelombang pasang DIBI sejak 1 Januari sampai 23 November 2026; penduduk terpapar banjir dari InaRISK. Contoh banjir dari berita Bisnis, Suara, Kompas, RRI, Antara, dan Hallobanua. Batas laporan tiga hari mengikuti Peraturan BNPB tentang Penggunaan Dana Siap Pakai. Batas provinsi untuk ilustrasi.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kondisi"
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "panel",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Pelajaran banjir dan longsor Sumatra akhir 2025",
+   "judul": "Banjir dan longsor di {{angka:sum.prov}} provinsi Sumatra pada akhir November 2025 menjadi {{sorot:pelajaran mahal}} untuk bersiap lebih awal",
+   "sumber": "DIBI BNPB, 15 November sampai 31 Desember 2025",
+   "keterangan": "Angka dari dasbor DIBI untuk tiga provinsi terdampak di Sumatra, termasuk laporan susulan. Sebagian wilayah masih berstatus transisi darurat ke pemulihan.",
+   "foto_sisi": {
+    "foto": "foto/banjir-aceh-tamiang-potong.jpg",
+    "sisi": "kanan",
+    "lebar": 0.34,
+    "keterangan": "Banjir Aceh Tamiang, Desember 2025",
+    "kredit": "Foto: BNPB, banjir Aceh Tamiang 6 Desember 2025, domain publik, Wikimedia Commons"
+   },
+   "susun": "vertikal",
+   "tinggi": [
+    0.55,
+    0.45
+   ],
+   "utama": [
+    {
+     "judul": "Dampak banjir dan longsor Sumatra, akhir 2025",
+     "ikon": "jiwa",
+     "kisi_ikon": {
+      "kolom": 4,
+      "sorot": 0,
+      "data": {
+       "csv": "data/hb/sumatra25.csv",
+       "kolom": [
+        {
+         "nama": "dampak"
+        },
+        {
+         "nama": "nilai",
+         "fmt": "0"
+        },
+        {
+         "nama": "ikon"
+        },
+        {
+         "nama": "keterangan"
+        }
+       ],
+       "keyakinan": "resmi",
+       "sumber": "DIBI BNPB, banjir dan longsor Aceh, Sumatera Utara, dan Sumatera Barat, 22 November sampai 31 Desember 2025"
+      }
+     }
+    },
+    {
+     "judul": "Yang perlu dilakukan lebih awal",
+     "ikon": "peringatan",
+     "daftar_ikon": {
+      "mode": "baris",
+      "baris": [
+       {
+        "ikon": "peringatan",
+        "judul": "Tindak lanjuti peringatan dini",
+        "isi": "Peringatan BMKG segera diikuti penetapan status dan kesiapan evakuasi."
+       },
+       {
+        "ikon": "pengungsi",
+        "judul": "Siapkan evakuasi dan pengungsian",
+        "isi": "Jalur evakuasi dan tempat pengungsian disiapkan sebelum hujan memuncak."
+       },
+       {
+        "ikon": "lembaga",
+        "judul": "Pastikan komando dan logistik",
+        "isi": "Posko beserta logistik dan peralatan siap di daerah rawan sejak awal musim."
+       }
+      ]
+     }
+    }
+   ],
+   "seri": "kondisi"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "pesan": "Ongkos pemulihan Sumatra sesudah bencana akhir 2025",
+   "judul": "Pemulihan banjir dan longsor akhir 2025 di tiga provinsi Sumatra {{sorot:membutuhkan biaya}} Rp{{angka:rr.kebutuhan|fmt=2}} triliun",
+   "sumber": "Laporan RR BNPB per 27 November 2026; Rencana Induk Percepatan RR V2",
+   "keterangan": "Kebutuhan adalah pagu maksimal dari kajian kebutuhan pascabencana (Jitupasna) provinsi; tiap program masih memerlukan desain teknis dan verifikasi. Jumlah rumah yang dibantu per 27 November 2026 menurut laporan daerah. APIP adalah Aparat Pengawasan Intern Pemerintah.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulsum.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kondisi"
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "peta",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "rasio": 0.56,
+   "pesan": "Ancaman ke depan menurut BMKG",
+   "judul": "BMKG memperingatkan hujan lebat di {{angka:bmkg.sepekan_prov}} provinsi pada awal Desember, saat {{sorot:puncak musim hujan tiba}}",
+   "sumber": "BMKG, peringatan dini dasarian III November, prakiraan sepekan, prediksi musim hujan 2026/2027; DIBI BNPB 2008 sampai 2025",
+   "keterangan": "Persentase daratan dihitung BMKG dari wilayah yang pola musimnya sama (zona musim). El Nino diukur dengan indeks RONI (+{{angka:iklim.roni|fmt=2}}); IOD adalah selisih suhu muka laut Samudra Hindia barat dan timur (+{{angka:iklim.dmi|fmt=2}}). Bulan rawan dihitung dari bulan puncak kejadian hidrometeorologi basah tiap kab/kota di DIBI.",
+   "utama": {
+    "judul": "Peringatan dini curah hujan tinggi BMKG, dasarian III November",
+    "ikon": "cuaca-ekstrem",
+    "foto": [
+     {
+      "berkas": "foto/bmkg-pd-dasarian3-nov.jpg",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   },
+   "panel": {
+    "judul": "Yang perlu diwaspadai pada Desember",
+    "ikon": "peringatan",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "banjir",
+       "judul": "Peringatan Awas dan Siaga",
+       "isi": "Awas di Lebak dan Sukabumi; Siaga di {{angka:bmkg.siaga_prov}} provinsi."
+      },
+      {
+       "ikon": "cuaca-ekstrem",
+       "judul": "Hujan lebat awal Desember",
+       "isi": "Siaga hujan lebat BMKG sampai 3 Desember."
+      },
+      {
+       "ikon": "kalender",
+       "judul": "Puncak musim hujan",
+       "isi": "Desember, di {{angka:bmkg.zom_puncak_p|persen}} wilayah daratan."
+      },
+      {
+       "ikon": "wilayah",
+       "judul": "Bulan rawan Desember",
+       "isi": "{{angka:kita.rawan_des}} kab/kota punya pola puncak kejadian pada Desember."
+      },
+      {
+       "ikon": "naik",
+       "judul": "Musim hujan datang terlambat",
+       "isi": "Di {{angka:bmkg.zom_mundur_persen|persen}} wilayah daratan akibat El Nino dan IOD positif."
+      }
+     ]
+    }
+   },
+   "seri": "kondisi"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "matriks",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "pesan": "Paparan banjir tinggi bertemu kapasitas daerah rendah",
+   "judul": "Sebanyak {{angka:ina.prov_rawan}} provinsi berpaparan banjir tinggi masih berkapasitas di bawah rata-rata, dan {{angka:ina.ikd_rendah}} kab/kota {{sorot:berkapasitas rendah}}",
+   "sumber": "InaRISK BNPB, pemutakhiran 24 November 2026",
+   "keterangan": "Indeks Kapasitas Daerah (IKD) memakai nilai terbaru tiap kab/kota, lalu dirata-rata per provinsi. Penduduk terpapar adalah penduduk di zona bahaya banjir InaRISK. Nama provinsi disingkat, misalnya Sumut untuk Sumatera Utara dan Sulsel untuk Sulawesi Selatan. Garis putus adalah rata-rata seluruh provinsi; Kalimantan Barat berada tepat di sekitar garis rata-rata kapasitas.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-matriks.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kondisi"
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "rasio": 0.64,
+   "pesan": "Status siaga darurat baru ditetapkan sebagian daerah",
+   "judul": "Peringatan Awas dan Siaga BMKG berlaku di {{angka:bmkg.siaga_prov}} provinsi, tetapi baru {{angka:pusd.siaga_prov}} provinsi dan {{angka:pusd.siaga_kab}} kab/kota yang {{sorot:berstatus siaga darurat}}",
+   "sumber": "Pusdalops BNPB, 29 November 2026; BMKG, peringatan dini hujan dasarian III November 2026",
+   "keterangan": "Total menurut Pusdalops; tabel memuat wilayah yang tertera pada peta. Lampung menetapkan status di tingkat provinsi. Banten dan Bengkulu serta Jawa Tengah berperingatan Siaga BMKG tanpa wilayah berstatus siaga darurat. Pusdalops adalah Pusat Pengendalian Operasi BNPB.",
+   "utama": {
+    "judul": "Wilayah berstatus siaga darurat hidrometeorologi basah",
+    "ikon": "wilayah",
+    "data": {
+     "csv": "data/hb/siaga.csv",
+     "kolom": [
+      {
+       "nama": "provinsi",
+       "kepala": "Provinsi"
+      },
+      {
+       "nama": "wilayah",
+       "kepala": "Kabupaten/kota"
+      },
+      {
+       "nama": "jumlah",
+       "kepala": "Jumlah",
+       "fmt": "0"
+      }
+     ],
+     "keyakinan": "resmi",
+     "sumber": "Pusdalops BNPB, status siaga darurat bencana hidrometeorologi basah, 29 November 2026"
+    }
+   },
+   "panel": {
+    "judul": "Status dan peringatan",
+    "ikon": "peringatan",
+    "kisi_ikon": {
+     "kolom": 2,
+     "sorot": 0,
+     "data": {
+      "csv": "data/hb/status_ringkas.csv",
+      "kolom": [
+       {
+        "nama": "dampak"
+       },
+       {
+        "nama": "nilai",
+        "fmt": "0"
+       },
+       {
+        "nama": "ikon"
+       },
+       {
+        "nama": "keterangan"
+       }
+      ],
+      "keyakinan": "resmi",
+      "sumber": "Pusdalops BNPB, status siaga darurat bencana hidrometeorologi basah, 29 November 2026; BMKG, dasarian III November 2026"
+     }
+    }
+   },
+   "seri": "kondisi"
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 2
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "panel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Siaga darurat adalah jembatan antara kesiapsiagaan dan tanggap darurat",
+   "judul": "Status siaga darurat menjadi {{sorot:jembatan}} antara kesiapsiagaan dan tanggap darurat, sehingga dukungan pusat dapat masuk sebelum bencana terjadi",
+   "sumber": "BNPB, Pedoman Penetapan Status Keadaan Darurat (2016); PP 21/2008, Pasal 23; Juklak BNPB 3/2022",
+   "keterangan": "Siaga darurat hanya untuk ancaman yang perkembangannya dapat dipantau sistem peringatan dini dan tidak mendadak. Status naik ke provinsi bila bupati atau wali kota menyatakan tidak mampu, dikuatkan rapid assessment BPBD provinsi; kenaikan ke nasional mengikuti cara yang sama. Perpanjangan ditetapkan dengan keputusan perpanjangan. BNPB adalah Badan Nasional Penanggulangan Bencana. BPBD adalah Badan Penanggulangan Bencana Daerah.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-status.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "status"
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "rasio": 0.76,
+   "pesan": "Mekanisme penetapan status dan permohonan dukungan",
+   "judul": "Dukungan Dana Siap Pakai dapat dimohonkan {{sorot:sejak status ditetapkan}} melalui surat kepala daerah yang dilampiri {{angka:dsp.dokumen}} dokumen pokok",
+   "sumber": "Perban BNPB Nomor 4 Tahun 2020, Pasal 4; Pedoman Penetapan Status Keadaan Darurat Bencana (2016)",
+   "keterangan": "Daftar dokumen berlaku untuk bupati atau wali kota; permohonan gubernur melampirkan lima dokumen tanpa laporan ancaman terpisah. Dana Siap Pakai adalah dana yang selalu tersedia di BNPB untuk keadaan darurat bencana. Posko adalah Pos Komando Penanganan Darurat Bencana. BNPB adalah Badan Nasional Penanggulangan Bencana. BPBD adalah Badan Penanggulangan Bencana Daerah.",
+   "utama": {
+    "judul": "Alur dari ancaman sampai dukungan pusat",
+    "ikon": "regulasi",
+    "foto": [
+     {
+      "berkas": "foto/g-mekanisme.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   },
+   "panel": {
+    "judul": "Dokumen pokok",
+    "ikon": "regulasi",
+    "daftar_ikon": {
+     "mode": "baris",
+     "baris": [
+      {
+       "ikon": "regulasi",
+       "judul": "Keputusan status",
+       "isi": "Keputusan kepala daerah."
+      },
+      {
+       "ikon": "lembaga",
+       "judul": "Keputusan posko",
+       "isi": "Pos komando darurat."
+      },
+      {
+       "ikon": "kalender",
+       "judul": "Rencana operasi",
+       "isi": "Kegiatan dan batas waktu."
+      },
+      {
+       "ikon": "pembiayaan",
+       "judul": "Rincian kebutuhan",
+       "isi": "Anggaran yang diminta."
+      },
+      {
+       "ikon": "data",
+       "judul": "Kajian kebutuhan",
+       "isi": "Dari instansi teknis."
+      },
+      {
+       "ikon": "peringatan",
+       "judul": "Laporan ancaman",
+       "isi": "Ancaman atau kejadian."
+      }
+     ]
+    }
+   },
+   "seri": "status"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "panel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Dukungan yang bisa diminta saat siaga dan saat tanggap darurat",
+   "judul": "Dukungan pusat saat siaga darurat {{sorot:mencegah korban}}, sedangkan saat tanggap darurat menyelamatkan warga dan memenuhi kebutuhan dasar",
+   "sumber": "Perban BNPB Nomor 4 Tahun 2020; UU Penanggulangan Bencana (2007), Pasal 50",
+   "keterangan": "Kemudahan akses berlaku selama status keadaan darurat, antara lain untuk pengerahan sumber daya dan pengadaan barang dan jasa. OMC adalah Operasi Modifikasi Cuaca. BNPB adalah Badan Nasional Penanggulangan Bencana. BPBD adalah Badan Penanggulangan Bencana Daerah.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-dukungan.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "status"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "panel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Dukungan pusat berlanjut sampai pemulihan",
+   "judul": "Dukungan pusat berlanjut sampai pemulihan, dan {{sorot:data penerima yang rapi sejak tanggap darurat}} mempercepat cairnya bantuan rumah",
+   "sumber": "Perban BNPB 4/2024; Juklak BNPB 9/2024; Kepka BNPB 393/2026 tentang bantuan rumah rusak",
+   "keterangan": "Nilai rusak sedang dan rusak ringan adalah nilai transfer per unit pada bantuan stimulan tahap I Sumatra. Rencana rehab-rekon disusun dari hasil kajian kebutuhan pascabencana (Jitupasna). RKA adalah Rencana Kegiatan dan Anggaran. DAK adalah Dana Alokasi Khusus; SBSN adalah Surat Berharga Syariah Negara; PHLN adalah Pinjaman dan Hibah Luar Negeri.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulalur.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "status"
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 3
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "peta",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sistem peringatan dini dan kesiapsiagaan daerah diperkuat",
+   "judul": "Sirene peringatan dini terpasang di {{angka:keg.sirene_kab}} kabupaten/kota, dan SOP {{sorot:peringatan ke aksi dini}} banjir sedang diperkuat bersama Kementerian PU dan BMKG",
+   "sumber": "BNPB, bahan kegiatan kesiapsiagaan hidrometeorologi basah, 29 November 2026",
+   "keterangan": "IDRIP adalah program sirene peringatan dini hasil kerja sama Indonesia dengan Bank Dunia. BPBD adalah Badan Penanggulangan Bencana Daerah.",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "ikon": "ringkasan",
+    "foto": [
+     {
+      "berkas": "foto/g-sirene.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   },
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Apel kesiapsiagaan dan penguatan sistem komando",
+   "judul": "Apel kesiapsiagaan dan penguatan sistem komando memastikan {{sorot:peringatan dini langsung menjadi penugasan}} di lapangan",
+   "sumber": "BNPB, bahan kegiatan 29 November 2026; Perka BNPB Nomor 3 Tahun 2016 tentang SKPDB",
+   "keterangan": "Pusdalops adalah Pusat Pengendalian Operasi. TRC adalah Tim Reaksi Cepat. BNPB adalah Badan Nasional Penanggulangan Bencana. BPBD adalah Badan Penanggulangan Bencana Daerah.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-komando.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "panel",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "pesan": "Operasi Modifikasi Cuaca di Aceh dan Sumatra",
+   "judul": "Kejadian bencana di Aceh turun dari {{angka:omc.kej_awal}} menjadi {{angka:omc.kej_akhir}} {{sorot:selama Operasi Modifikasi Cuaca}}",
+   "sumber": "BNPB, laporan OMC, 28 November 2026",
+   "keterangan": "Angka membandingkan periode sebelum dan selama operasi. Bahan semai adalah garam dan kapur tohor. OMC dilaksanakan BNPB bersama BMKG dan BRIN serta TNI AU.",
+   "rasio": 0.62,
+   "panel": {
+    "judul": "Dokumentasi operasi",
+    "ikon": "cuaca-ekstrem",
+    "foto": [
+     {
+      "berkas": "foto/g-omcfoto.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   },
+   "susun": "vertikal",
+   "tinggi": [
+    0.5,
+    0.5
+   ],
+   "utama": [
+    {
+     "judul": "Hasil OMC di Aceh",
+     "ikon": "cuaca-ekstrem",
+     "kisi_ikon": {
+      "kolom": 4,
+      "sorot": 3,
+      "kartu": [
+       {
+        "ikon": "kalender",
+        "nilai": "{{angka:omc.sorti}}",
+        "label": "sorti penerbangan semai awan"
+       },
+       {
+        "ikon": "cuaca-ekstrem",
+        "nilai": "{{angka:omc.ton}}",
+        "label": "ton bahan semai garam dan kapur tohor"
+       },
+       {
+        "ikon": "turun",
+        "nilai": "{{angka:omc.hujan|fmt=2|persen}}",
+        "label": "penurunan rata-rata hujan harian"
+       },
+       {
+        "ikon": "turun",
+        "nilai": "{{angka:omc.kejadian|fmt=2|persen}}",
+        "label": "penurunan kejadian bencana"
+       }
+      ]
+     }
+    },
+    {
+     "judul": "Rencana tindak lanjut",
+     "ikon": "kalender",
+     "daftar_ikon": {
+      "mode": "baris",
+      "baris": [
+       {
+        "ikon": "wilayah",
+        "judul": "Aceh",
+        "isi": "Operasi diusulkan diperpanjang sampai awal Desember."
+       },
+       {
+        "ikon": "banjir",
+        "judul": "Sumatera Utara",
+        "isi": "Dukungan darurat banjir dan longsor dengan prioritas Tapanuli."
+       },
+       {
+        "ikon": "cuaca-ekstrem",
+        "judul": "Sumatera Barat",
+        "isi": "Rencana tambahan satu pesawat CASA TNI AU."
+       }
+      ]
+     }
+    }
+   ],
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Pengadaan logistik dan peralatan 2026 untuk BPBD",
+   "judul": "Logistik pengadaan 2026 dikirim ke BPBD di {{angka:dist.kabkota}} kabupaten/kota untuk {{sorot:memperkuat penanganan awal}} pada puncak musim hujan",
+   "sumber": "Data logistik BNPB, 29 November 2026",
+   "keterangan": "Sebagian barang pengadaan menjadi stok penyangga di gudang BNPB, jadi jumlah yang dikirim ke regional lebih kecil dari jumlah pengadaan. BNPB adalah Badan Nasional Penanggulangan Bencana. BPBD adalah Badan Penanggulangan Bencana Daerah.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-logistik.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "panel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Stok penyangga gudang BNPB",
+   "judul": "Stok penyangga di gudang Jatiasih dan UPT Sumatera Barat {{sorot:siap dikirim}} bila daerah membutuhkan tambahan logistik dan peralatan",
+   "sumber": "BNPB, buffer stock gudang Jatiasih dan UPT Sumatera Barat, 29 November 2026",
+   "keterangan": "Hanya barang berkondisi baik. Angka Jatiasih menggabungkan stok gudang dengan barang pengadaan 2026 yang belum didistribusikan. UPT adalah Unit Pelaksana Teknis.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-stok.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Bantuan logistik dan peralatan per provinsi, Sumatra sampai Nusa Tenggara",
+   "judul": "Setiap BPBD provinsi dan kab/kota menerima logistik dan peralatan, dengan pengiriman ke wilayah barat {{sorot:tuntas pertengahan Desember}}",
+   "sumber": "BNPB, daftar penerima bantuan logistik dan peralatan 2026, 29 November 2026",
+   "keterangan": "Pada kolom BPBD, angka pertama adalah BPBD provinsi dan angka kedua adalah jumlah BPBD kab/kota penerima. DKI Jakarta hanya tingkat provinsi karena kota administrasi belum memiliki BPBD. Jumlah per kab/kota mengikuti kelas Indeks Risiko Bencana Indonesia (IRBI). Peralatan termasuk tambahan 2025 tahap II; tenda dan lampu dihitung dari jumlah penerima.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-lprov1.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Bantuan logistik dan peralatan per provinsi, Kalimantan sampai Papua",
+   "judul": "Pengiriman ke Kalimantan, Sulawesi, Maluku, dan Papua {{sorot:dimulai lebih awal}} karena jarak tempuhnya lebih jauh",
+   "sumber": "BNPB, daftar penerima bantuan logistik dan peralatan 2026, 29 November 2026",
+   "keterangan": "Baris terakhir adalah total seluruh provinsi. Total distribusi lebih kecil dari jumlah pengadaan karena sebagian barang menjadi stok penyangga di gudang BNPB. Mobil rescue dari rencana induk pemulihan tiga provinsi Sumatra tidak termasuk.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-lprov2.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "cut_off": false,
+   "pesan": "Hibah rehabilitasi dan rekonstruksi 2026",
+   "judul": "Hibah rehabilitasi dan rekonstruksi Rp{{angka:rr.hibah|fmt=2}} miliar untuk {{angka:rr.hibah_pemda}} pemerintah daerah, dengan {{sorot:tenggat permintaan penyaluran}} pada pekan pertama Desember 2026",
+   "sumber": "Laporan RR BNPB per 27 November 2026; Perban BNPB 4/2024",
+   "keterangan": "SPPH adalah Surat Penetapan Pemberian Hibah. RKA adalah Rencana Kegiatan dan Anggaran. Hibah difokuskan pada sektor tertentu sesuai kajian kebutuhan pascabencana daerah penerima.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-hibah.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "panel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Peran lintas instansi",
+   "judul": "Penanganan bencana hidrometeorologi basah menuntut {{sorot:peran yang jelas}} dari kementerian, lembaga, TNI, Polri, dan pemerintah daerah",
+   "sumber": "BNPB, bahan kegiatan 29 November 2026; UU Penanggulangan Bencana (2007)",
+   "keterangan": "Basarnas adalah Badan Nasional Pencarian dan Pertolongan. Kemenko PMK adalah Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan. BNPB adalah Badan Nasional Penanggulangan Bencana. BPBD adalah Badan Penanggulangan Bencana Daerah.",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-peran.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "kesiapan"
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 4
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Arahan kepada kepala daerah",
+   "judul": "Delapan arahan kepada gubernur dan bupati/wali kota untuk {{sorot:bertindak sebelum puncak musim hujan}}",
+   "sumber": "Perban BNPB 4/2020 dan 4/2024; Pedoman Penetapan Status Keadaan Darurat (2016); InaRISK BNPB",
+   "keterangan": "Bila status belum ditetapkan, Dana Siap Pakai juga dapat diberikan melalui penetapan Status Keadaan Tertentu oleh Kepala BNPB (Perban BNPB Nomor 4 Tahun 2020, Pasal 7).",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "ikon": "lembaga",
+    "foto": [
+     {
+      "berkas": "foto/g-arahan.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   },
+   "seri": "arahan"
+  },
+  {
+   "jenis": "bebas",
+   "tanpa_kepala_slide": true,
+   "pembatas": true,
+   "cut_off": false,
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pesan.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ],
+   "seri": "arahan"
+  },
+  {
+   "jenis": "penutup",
+   "foto": "foto/banjir-aceh-tamiang.jpg",
+   "kredit": "Foto: BNPB, banjir Aceh Tamiang 6 Desember 2025, domain publik, Wikimedia Commons",
+   "laporan": "Kesiapsiagaan Menghadapi Bencana Hidrometeorologi Basah, paparan Kepala BNPB dalam rapat koordinasi bersama Menteri Dalam Negeri"
+  }
+ ]
+}

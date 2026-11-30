@@ -7,7 +7,20 @@
 .in-ikon svg,.in-mata svg,.in-ik{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .in-ik{width:20px;height:20px;flex:none}
 .in-akun{--pil:var(--c5)}
-.in-keluar{margin-left:auto;min-height:36px}
+.in-top-aksi{margin-left:auto;display:flex;align-items:center;gap:var(--jr-2)}
+.in-keluar{min-height:36px}
+/* tombol tema: ikon polos tanpa garis luar; bulan di mode terang, matahari di mode gelap */
+.in-tema{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--r-sm);background:none;color:var(--on-head);cursor:pointer}
+.in-tema:hover{background:color-mix(in srgb,var(--on-head) 12%,transparent)}
+.in-tema:focus-visible{outline:2px solid var(--on-head);outline-offset:2px}
+.in-tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.in-tema-surya{display:none}
+:root[data-theme="dark"] .in-tema-bulan{display:none}:root[data-theme="dark"] .in-tema-surya{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .in-tema-bulan{display:none}:root:not([data-theme="light"]) .in-tema-surya{display:block}}
+/* penanda mode pratinjau lokal (instansi_pratinjau.js, hanya localhost) */
+.in-pratinjau{display:flex;flex-wrap:wrap;align-items:center;gap:var(--jr-2) var(--jr-4);margin:0 0 var(--jr-4);padding:var(--jr-2) var(--jr-4);border-radius:var(--r-sm);background:color-mix(in srgb,var(--warn) 18%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 45%,transparent);font-size:var(--fs-3);color:var(--ink)}
+.in-pratinjau span{flex:1 1 260px}
+.in-pratinjau a,.in-pratinjau button{font:600 var(--fs-3)/1 var(--font);color:var(--ink);background:none;border:0;padding:var(--jr-1) 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* ---- formulir dasar: label di atas, jarak lega, target >= 44 px, 16 px agar iOS tidak memperbesar ---- */
 .in-wrap label{display:grid;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink2)}
@@ -72,10 +85,15 @@
 .in-banner button{font:inherit;font-weight:800;min-height:44px;padding:0 14px;margin-left:6px;border-radius:10px;border:0;background:var(--card);color:var(--ink);box-shadow:var(--ring);cursor:pointer}
 
 /* ---- tab dan kerangka isi ---- */
-.in-tab{margin-bottom:14px;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:1fr}
-@media (max-width:560px){.in-tab button{padding:0 6px;font-size:12.5px}}
-.in-tab button{min-height:48px}
-.in-tab .in-tab-tautan{display:grid;place-items:center;min-height:48px;padding:0 10px;border-radius:10px;font-weight:700;color:inherit;text-decoration:none;box-shadow:var(--ring)}
+/* tab: baris lentur yang membungkus (tanpa isi tersembunyi di kanan); tautan halaman lain tampil seperti tab dengan panah keluar */
+.in-tab{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:var(--jr-5)}
+.in-tab>*{flex:1 1 auto}
+.in-tab button{min-height:44px}
+.in-tab .in-tab-tautan{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:700;font-size:var(--fs-3);color:var(--ink2);text-decoration:none;white-space:nowrap}
+.in-tab .in-tab-tautan::after{content:"\2197";font-size:var(--fs-2);opacity:.7}
+@media (hover:hover) and (pointer:fine){.in-tab .in-tab-tautan:hover{background:var(--surface);color:var(--ink)}}
+.in-tab .in-tab-tautan:focus-visible{outline:2px solid var(--c5);outline-offset:2px}
+@media (max-width:560px){.in-tab>*{flex:0 1 calc(50% - 2px)}.in-tab button,.in-tab .in-tab-tautan{padding:0 8px;font-size:12.5px}}
 .in-isi{display:grid;gap:14px;min-width:0}
 .in-app{display:grid;gap:14px;min-width:0}
 .in-kiri,.in-kanan{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0}
@@ -207,7 +225,7 @@
 @media (min-width:1024px){
   .in-wrap{padding:20px 28px 48px}
   .lp-pesan{top:64px}
-  .in-tab{max-width:520px}
+  .in-tab{width:fit-content;max-width:100%}.in-tab>*{flex:0 0 auto}
   .in-app{grid-template-columns:minmax(380px,.9fr) minmax(300px,1.1fr) minmax(420px,1fr);align-items:start}
   .in-app.tanpa-peta{grid-template-columns:minmax(400px,.9fr) minmax(460px,1.1fr)}
   .in-app[data-pilih] .in-kiri,.in-app[data-pilih] .in-kanan{display:grid}
@@ -239,3 +257,12 @@
 .in-bc{display:inline-flex!important;align-items:center;gap:5px;font-weight:700}
 .in-bc .in-bc-ik{width:15px;height:15px}
 .in-undang{margin:20px 0}   /* Pintu Masuk PM-11: jarak 20px dari kartu tetangga */
+
+/* menunggu jawaban akun dan kartu tamu tanpa akun daerah (KEPUTUSAN-MASUK K26) */
+.in-memuat{display:flex;align-items:center;justify-content:center;gap:var(--jr-3);margin:var(--jr-7) 0;color:var(--ink2);font-size:var(--fs-4)}
+.in-putar{width:18px;height:18px;border-radius:var(--r-pill);border:2px solid var(--line);border-top-color:var(--brand2);animation:in-putar 0.8s linear infinite}
+@keyframes in-putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.in-putar{animation:none}}
+.in-tamu-aksi{display:grid;gap:var(--jr-3)}
+.in-tamu-aksi .lp-tombol{text-decoration:none}
+.in-tamu-catatan{text-align:center}

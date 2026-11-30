@@ -6,7 +6,8 @@
   const JAM = 36e5, ISPU_TS = 55.4, ISPU_PM10 = 150, {hariIni, sudah, ik, kartu} = SapaInti;
   /* muncul di halaman depan dan /peta (pemilik, 15 Okt 2026); tautan khusus (?wil=…, /k/…) tetap dilewati */
   /* gerbang ini hanya untuk tampil otomatis; tombol "!" di header tetap membuka pop-up */
-  const otomatis = !(sudah() || /[?&](wil|k|kl|f)=/.test(location.search) || !["", "/peta"].includes(location.pathname.replace(/\/+$/, "")));
+  /* akun BPBD (cakupan-wilayah, temuan QA #2): isi pop-up agregat nasional, jadi tidak dibuka otomatis bila data-bpbd-wilayah ada; tombol tetap */
+  const otomatis = !(sudah() || document.documentElement.dataset.bpbdWilayah || /[?&](wil|k|kl|f)=/.test(location.search) || !["", "/peta"].includes(location.pathname.replace(/\/+$/, "")));
 
   const R_API = /angin|asap|kabut|kebakaran|kering|panas|debu|jarak pandang/i;
   const topKab = (xs, n = 4) => { const m = new Map(); for (const p of xs) { const k = `${p.kab}|${p.prov}`; m.set(k, (m.get(k) || 0) + 1); }

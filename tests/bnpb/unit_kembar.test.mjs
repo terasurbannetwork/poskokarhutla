@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { ATURAN, SATUAN, aturan, hariKerja, nilai, periksa, standar, tenggat, neraca, neracaBarang, kebutuhanDasar, rekap, selisih, stokPenyangga, prRisiko, rumah, estimasiRb, AMBANG_SELISIH, MIN_PEMBANDING } from "../../public/inti/jam_aturan.js";
+import {fileURLToPath} from "node:url";
 
 const h = (k, m) => tenggat(k, m).hasil;
 
@@ -185,7 +186,7 @@ test("kunci ALGORITMA 3.1 lengkap; asumsi wajib bertanda, bersitasi wajib berpas
 // ---- RU-016: uji kembar JS lawan Python atas acuan.json ----
 
 const ACUAN = JSON.parse(readFileSync(new URL("./fixtures/unit/acuan.json", import.meta.url), "utf8"));
-const PY = new URL("../../scripts/bnpb/unit/aturan.py", import.meta.url).pathname;
+const PY = fileURLToPath(new URL("../../scripts/bnpb/unit/aturan.py", import.meta.url));
 const py = (...a) => JSON.parse(execFileSync("python3", ["-I", PY, ...a], { encoding: "utf8" }));
 
 test("acuan.json: minimal 20 kasus Jam Aturan, id unik", () => {
@@ -216,7 +217,7 @@ test("SATUAN Python sama dengan JS", () => {
 
 // ---- RU-029: MB-5 neraca kebutuhan, JS lawan harapan lawan Python neraca.py ----
 
-const NERACA_PY = new URL("../../scripts/bnpb/unit/neraca.py", import.meta.url).pathname;
+const NERACA_PY = fileURLToPath(new URL("../../scripts/bnpb/unit/neraca.py", import.meta.url));
 const pyNeraca = (id) => JSON.parse(execFileSync("python3", ["-I", NERACA_PY, "--kembar", id], { encoding: "utf8" }));
 const JS_FUNGSI = {
   neraca: (m) => neraca(m.butuh, m.ada),

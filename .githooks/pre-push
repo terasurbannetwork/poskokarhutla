@@ -83,7 +83,12 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OB
 # node_modules terlacak git sebagai symlink relatif ke node_modules.nosync (trik iCloud). Jangan sentuh symlink terlacak itu
 # (gerbang jalur mutlak membacanya); sediakan node_modules.nosync di salinan uji yang menunjuk ke modul nyata checkout utama.
 modul=$(cd "$utama/node_modules" && pwd -P) || { echo "pre-push: node_modules tidak terbaca." >&2; exit 1; }
-if [ -L "$tmp/node_modules" ]; then ln -s "$modul" "$tmp/$(readlink "$tmp/node_modules")"; else ln -s "$modul" "$tmp/node_modules"; fi
+if [ -L "$tmp/node_modules" ]; then ln -s "$modul" "$tmp/$(readlink "$tmp/node_modules")"
+elif [ -f "$tmp/node_modules" ] && command -v cygpath >/dev/null 2>&1; then
+  # Windows (core.symlinks=false): symlink terlacak jadi berkas teks biasa, node tidak bisa memuat modul darinya;
+  # ganti di salinan uji saja dengan junction ke modul nyata (ln -s Git Bash menyalin seluruh folder)
+  rm -f "$tmp/node_modules" && MSYS2_ARG_CONV_EXCL='*' cmd /c mklink /J "$(cygpath -w "$tmp/node_modules")" "$(cygpath -w "$modul")" >/dev/null
+else ln -s "$modul" "$tmp/node_modules"; fi
 echo "pre-push: uji di commit $(echo "$sha_dorong" | cut -c1-9) ..." >&2
 # uji:agen dan uji:warga bersamaan (tidak saling bergantung); keluaran ke berkas supaya tidak bertumpuk, dicetak bila gagal
 echo "pre-push: uji:agen dan uji:warga jalan bersamaan${sippa:+, lalu uji:sippa}${layar:+, lalu uji:layar}" >&2

@@ -10,8 +10,9 @@ import {bukaPeramban, cariChrome} from "./_peramban.mjs";
 import {petaSitus} from "./_peta.mjs";
 import {kodeKab, susun} from "../../public/bnpb/meja_draf.js";
 import {spekPublik} from "../../src/meja_spek.js";
+import {fileURLToPath} from "node:url";
 
-const AKAR = path.resolve(new URL("../..", import.meta.url).pathname), PUB = path.join(AKAR, "public"), CHROME = cariChrome();
+const AKAR = fileURLToPath(new URL("../..", import.meta.url)), PUB = path.join(AKAR, "public"), CHROME = cariChrome();
 const baca = p => readFileSync(path.join(AKAR, p), "utf8");
 const WIL = JSON.parse(baca("public/data/bnpb/wilayah.json")).kab;
 const CSP = baca("src/bnpb.js").match(/export const CSP = "([^"]+)"/)[1];

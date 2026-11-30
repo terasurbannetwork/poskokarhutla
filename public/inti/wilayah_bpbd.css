@@ -1,0 +1,11 @@
+/* Pil wilayah akun BPBD (cakupan-wilayah, DESIGN-SYSTEM 1). Token dari tema.css saja. */
+.cw-pil { display: inline-flex; align-items: center; gap: var(--jr-2); max-width: 100%; padding: var(--jr-1) var(--jr-3); border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--card); color: var(--ink); font-size: var(--fs-3); font-weight: 600; }
+.cw-ikon { flex: none; color: var(--brand2); }
+.cw-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cw-cat { color: var(--ink2); font-weight: 500; font-size: var(--fs-2); }
+.cw-tombol { flex: none; padding: 0; border: 0; background: none; color: var(--brand2); font: inherit; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.cw-tombol:hover { color: var(--ink); }
+.cw-tombol:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-xs); }
+.cw-pil[data-keadaan="nasional"] { background: var(--surface); }
+.cw-kunci { display: none !important; }
+.cw-wadah { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jr-2); max-width: 100%; }

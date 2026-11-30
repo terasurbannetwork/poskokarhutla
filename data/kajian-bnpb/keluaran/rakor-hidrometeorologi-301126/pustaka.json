@@ -1,0 +1,122 @@
+[
+  {
+    "id": "bmkg",
+    "title": "Prakiraan cuaca Indonesia sepekan 27 November–3 Desember 2026",
+    "publisher": "BMKG",
+    "author": [
+      {
+        "literal": "BMKG"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          26
+        ]
+      ]
+    },
+    "URL": "https://www.bmkg.go.id/cuaca/potensi-hujan-sepekan/prakiraan-cuaca-indonesia-sepekan-periode-27-november-03-desember-2026-musim-hujan-mulai-mendominasi-sejumlah-wilayah-kondisi-kering-masih-bertahan-di-sebagian-wilayah-indonesia-timur"
+  },
+  {
+    "id": "bnpb28",
+    "title": "Perkembangan situasi dan penanganan bencana di Tanah Air, 28 November 2026",
+    "publisher": "BNPB",
+    "author": [
+      {
+        "literal": "BNPB"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          28
+        ]
+      ]
+    },
+    "URL": "https://www.bnpb.go.id/index.php/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-28-november-2026"
+  },
+  {
+    "id": "bnpb29",
+    "title": "Update operasi SAR hari kedua longsor Banjarnegara, 29 November 2026",
+    "publisher": "BNPB",
+    "author": [
+      {
+        "literal": "BNPB"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          29
+        ]
+      ]
+    },
+    "URL": "https://bnpb.go.id/berita/update-operasi-sar-hari-kedua-longsor-banjarnegara-temukan-empat-korban-dua-warga-masih-dicari"
+  },
+  {
+    "id": "omc",
+    "title": "BNPB intensifkan OMC tekan potensi hujan di Aceh",
+    "publisher": "BNPB",
+    "author": [
+      {
+        "literal": "BNPB"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          25
+        ]
+      ]
+    },
+    "URL": "https://www.bnpb.go.id/berita/bnpb-intensifkan-operasi-modifikasi-cuaca-tekan-potensi-hujan-di-aceh"
+  },
+  {
+    "id": "se",
+    "title": "BNPB terbitkan delapan langkah kesiapsiagaan hadapi musim hujan 2026/2027",
+    "publisher": "BNPB",
+    "author": [
+      {
+        "literal": "BNPB"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          30
+        ]
+      ]
+    },
+    "URL": "https://bnpb.go.id/berita/bnpb-terbitkan-delapan-langkah-kesiapsiagaan-hadapi-musim-hujan-2026-2027"
+  },
+  {
+    "id": "org",
+    "title": "Struktur organisasi BNPB",
+    "publisher": "BNPB",
+    "author": [
+      {
+        "literal": "BNPB"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          28
+        ]
+      ]
+    },
+    "URL": "https://bnpb.go.id/index.php/struktur-organisasi-bnpb"
+  }
+]

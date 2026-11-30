@@ -73,6 +73,10 @@ SG = 'Satelit NASA FIRMS (VIIRS dan MODIS), 25 Nov 2026 18.00 WIB; luas terbakar
 bagian = [{'judul': 'Situasi Hotspot dan Firespot', 'label': 'Situasi', 'halaman_tetap': [1, 2]}]
 susun = [{'halaman': 1, 'bagian': 1, 'sumber': SG},
          {'halaman': 2, 'bagian': 1, 'sumber': 'NASA FIRMS 25 Nov 18.00 WIB; luas terbakar hari utuh 24 Nov; PM2,5 CAMS 24 Nov; hujan model Open-Meteo, kelas BMKG'}]
+# pemilik 25 Nov 2026: slide Peralatan Operasi Darat (peralatan.py) sebagai halaman 3, dari bagian Peralatan WA Satgas 25 Nov
+_PIL = [3, 4, 5] if os.environ.get('PILIHAN') else [3]   # PILIHAN=1: deck pilihan tiga desain slide peralatan (pemilik 25 Nov)
+bagian.append({'judul': 'Peralatan Operasi Darat', 'label': 'Peralatan', 'halaman_tetap': _PIL})
+for _h in _PIL: susun.append({'halaman': _h, 'bagian': 2, 'sumber': 'Laporan Upaya Pemadaman Karhutla oleh Satgas, 25 Nov 2026'})
 if ADA_OPERASI:
     bagian.append({'judul': 'Operasi Penanganan', 'label': 'Operasi', 'halaman_tetap': [3]})
     susun.append({'halaman': 3, 'bagian': 2, 'sumber': 'Laporan Penanganan Karhutla Satgas, 25 Nov 2026 (kegiatan 24 Nov 2026)'})

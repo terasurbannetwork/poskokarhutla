@@ -141,6 +141,12 @@ class Penyaji:
             for i, (v, l) in enumerate(b[1]))
         return f'<div class="kartu k{kol}">{isi}</div>'
 
+    def b_kontak(self, b):
+        isi = ''.join(
+            f'<div class="kk" style="border-left-color:#{KARTU_WARNA[i % 6]}"><div class="kkn" style="color:#{KARTU_WARNA[i % 6]}">{ih(a)}</div><div class="kks">{ih(s)}</div><div class="kkc">{ih(c)}</div></div>'
+            for i, (a, s, c) in enumerate(b[1]))
+        return f'<div class="kontak">{isi}</div>'
+
     def b_temuan(self, b):
         isi = ''.join(
             f'<div class="tm"><div class="tmk" style="background:#{KARTU_WARNA[i % 6]}">{i + 1}</div><div><b class="th">{ih(j)}</b>{self.blok_semua(bl)}</div></div>'

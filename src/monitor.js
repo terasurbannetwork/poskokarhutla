@@ -6,7 +6,7 @@ import {pemirsaSesi} from "./pemirsa.js";
 import {modOK} from "./posko.js";
 import {stafSesi} from "./staf.js";
 import {sqlDaftar, AGREGAT} from "./monitor_sql.js";
-import {akunAktif, lingkupSql, dalamLingkup, KECUALI_LAIN, kecualiLain, SARING_JENIS, tanpaBencana, tanpaTabel, kirimMedia, jsonAman, PROV} from "./instansi.js";
+import {akunAktif, akunDariProfil, lingkupSql, dalamLingkup, KECUALI_LAIN, kecualiLain, SARING_JENIS, tanpaBencana, tanpaTabel, kirimMedia, jsonAman, PROV} from "./instansi.js";
 import {laju} from "./bnpb.js";
 
 const JAM = 36e5, RE_ID = /^[0-9A-Za-z]{16}$/;
@@ -30,7 +30,11 @@ async function pelaku(env, req, kini) {
       boleh: t => (luas || s.wilayah.includes(t.prov)) && (s.dummy || !t.dummy)};
   }
   /* akun instansi BPBD didahulukan; akun pemirsa (0036/0077) jadi cadangan: hanya BACA, nasional, tanpa data contoh */
-  const a = await akunAktif(env, req, kini), bpbd = !(a instanceof Response) && JENIS_BPBD.includes(a.jenis);
+  /* KEPUTUSAN-CAKUPAN D18, K8: kuki akun sesi_instansi (Path /instansi, /api/instansi) tidak sampai ke /api/monitor, jadi sesi profil BPBD (Path "/") cukup;
+     akunDariProfil memeriksa akun aktif, jenis pemda, dan PIN tidak wajib ganti, serta mengisi PROFIL_REQ (tulisan tercatat catatKerja) */
+  let a = await akunAktif(env, req, kini);
+  if (a instanceof Response && /(?:^|;\s*)sesi_profil=/.test(req.headers.get("cookie") || "")) { const b = await akunDariProfil(env, req, kini); if (!(b instanceof Response)) a = b; }
+  const bpbd = !(a instanceof Response) && JENIS_BPBD.includes(a.jenis);
   if (!bpbd) {
     const pm = await pemirsaSesi(env, req, kini);
     if (pm?.tab.includes("monitor")) return {pihak: "pemirsa", pembaca: "pemirsa:" + pm.id, nama: pm.nama, unit: null, dummy: false, sql: ["t.dummy = 0", []], boleh: t => !t.dummy};

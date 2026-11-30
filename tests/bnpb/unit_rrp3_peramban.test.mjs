@@ -8,10 +8,11 @@ import http from "node:http";
 import {readFileSync, existsSync, statSync} from "node:fs";
 import {spawnSync} from "node:child_process";
 import path from "node:path";
+import {fileURLToPath} from "node:url";
 import {bukaPeramban, cariChrome} from "./_peramban.mjs";
 import {petaSitus} from "./_peta.mjs";
 
-const AKAR = path.resolve(new URL("../..", import.meta.url).pathname);
+const AKAR = fileURLToPath(new URL("../..", import.meta.url));   // fileURLToPath: pathname "/D:/..." merusak jalur di Windows
 const CSP = readFileSync(path.join(AKAR, "src/bnpb.js"), "utf8").match(/export const CSP = "([^"]+)"/)[1];
 const PUB = path.join(AKAR, "public"), CHROME = cariChrome();
 const TIPE = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml"};

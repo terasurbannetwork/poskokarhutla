@@ -26,6 +26,8 @@ import {tandaInstansi} from "./masuk_tanda.js";
 import {rutePofil, profilTanpaTabel, profilLengkap} from "./profil.js";
 import {sesiProfilDari, tokenProfil, kukiProfil} from "./profil_sesi.js";
 import {adaPemda, K as KP} from "./profil_konst.js";
+import {cakupanBpbd} from "./lapor_meja_hak.js";
+import {PERAN_DALOPS as PERAN_DALOPS_HALAMAN} from "./gerbang_halaman.js";
 import {pfLog, pfStmtSesiCabutAkun, pfStmtSetujuAkun, pfStmtTolakAkun, pfSesiCabut, pfBersih, pfFotoDibuang, pfProfilAkun, pfStmtLog, sandiPeranTulis, mkSesiPeran, mkCabutSesiPeran, mkCabutSesiAkun, tugasBencanaPer, tugasBencanaAda, stmtTugasBencanaBaru, tanpaTabelPb, tugasBukaJenis, tugasTungguVerifJenis, tugasRedaCukupJenis, stmtRedaTugas} from "./hak.js";
 import {BENCANA, BENCANA_X, DAFTAR_BENCANA, bencanaId, labelBencana, tutupBencana, bacaBencana, butirReda, pasKartuBencana} from "./tugas_bencana.js";
 import {bacaUji, ujiAda, GALAT_BELUM, stmtUji, stmtUjiTugasBaru} from "./uji_lapangan.js";
@@ -136,6 +138,40 @@ export async function akunAktif(env, req, kini) {
   const kerja = {...a, profil_id: p.profil_id, profil_nama: p.profil_nama}; PROFIL_REQ.set(req, kerja);
   return kerja;
 }
+/* KEPUTUSAN-CAKUPAN D18: akun BPBD dari sesi PROFIL saja (kuki sesi_profil berjalur "/", K7), untuk halaman peta (gerbang, layaniHTML), menu kepala, dan Monitor,
+   tempat kuki akun sesi_instansi (Path /instansi, /api/instansi) tidak sampai. Syarat sama dengan akunAktif: akun aktif, jenis pemda, profil tidak wajib ganti PIN.
+   Tanpa kuki sesi_profil: tanpa kueri. Dua baca D1 (sesi profil, lalu baris akun) sekali per permintaan (memo). Mengisi PROFIL_REQ, jadi tulisan lewat jalur ini
+   tercatat catatKerja (profil-bpbd K5). Kembalian: baris akun {...KOLOM_AKUN, profil_id, profil_nama} atau Response 401. */
+const DARI_PROFIL = new WeakMap();
+export async function akunDariProfil(env, req, kini = Date.now()) {
+  if (!DARI_PROFIL.has(req)) DARI_PROFIL.set(req, bacaDariProfil(env, req, kini));
+  const h = await DARI_PROFIL.get(req);
+  return h.akun ?? json(h.galat, 401);   // Response baru tiap panggilan: badan Response tidak bisa dibaca dua kali
+}
+async function bacaDariProfil(env, req, kini) {
+  const tolak = {galat: {galat: "pilih profil dan isi PIN dulu", profil_perlu: true}};
+  if (!tokenProfil(req)) return tolak;
+  let p; try { p = await sesiProfilDari(env, req, kini); } catch (e) { if (profilTanpaTabel(e)) return tolak; throw e; }
+  if (!p) return {...tolak, basi: true};   // token tidak ada di D1, kedaluwarsa, dicabut, atau profil/akun tidak aktif: kuki boleh dihapus (kukiProfilBasi)
+  if (!adaPemda(p.jenis)) return tolak;
+  if (p.pin_wajib_ganti) return {galat: {galat: "ganti PIN dulu", pin_wajib_ganti: true}};   // sesi sah yang masih dipakai /instansi untuk ganti PIN: kuki TIDAK dihapus
+  /* x-akun (tab basi di ponsel bersama) seperti akunMasuk: sesi profil akun lain tidak dipakai atas nama akun yang dikira klien */
+  const x = req.headers.get("x-akun"); if (x && x !== p.akun_id) return {galat: {galat: "isian ini dibuat akun lain di ponsel ini; masuk dengan akun itu untuk mengirimnya"}};
+  const a = await akunAktifId(env, p.akun_id);
+  if (!a || !adaPemda(a.jenis) || a.wajib_ganti) return tolak;
+  const kerja = {...a, profil_id: p.profil_id, profil_nama: p.profil_nama}; PROFIL_REQ.set(req, kerja);
+  return {akun: kerja};
+}
+/* true bila permintaan ini membawa kuki sesi_profil yang tidak lagi sah di D1 (sesudah akunDariProfil dipanggil; tanpa baca D1 tambahan). Pemanggil (halaman, gerbang)
+   mengirim kukiHapusProfil() supaya peramban berhenti membawa kuki mati yang memicu baca D1 di tiap halaman. */
+export const kukiProfilBasi = async req => !!(DARI_PROFIL.has(req) && (await DARI_PROFIL.get(req)).basi);
+export const kukiHapusProfil = () => kukiProfil("", 0);
+const akunAktifId = (env, id) => env.DB.prepare(`SELECT ${KOLOM_AKUN} FROM instansi_akun WHERE id = ? AND status = 'aktif'`).bind(id).first();
+/* wilayah BPBD untuk halaman (D7, D8): hanya tingkat, kode provinsi, nama kab baku, label lembaga; tanpa nama PIC, id, atau token. null bila akun tanpa wilayah BPBD. */
+export function wilayahBpbd(a) {
+  const c = a && cakupanBpbd({jenis: a.jenis, tingkat: a.tingkat, prov: a.prov ?? (a.tingkat === "prov" ? jsonAman(a.cakupan)?.[0] : null), kab: a.kab, wilayah: a.wilayah, status: a.status});
+  return c ? {tingkat: c.tingkat, prov: c.prov, kab: c.tingkat === "kab" ? c.kabNama ?? c.kab : null, label: c.label} : null;
+}
 /* Log kerja per profil (K5): satu titik untuk SEMUA modul, dipanggil rute() di worker.js sesudah penangan sukses. Hanya tulisan (bukan GET) oleh sesi profil pemda
    (akunAktif mengisi PROFIL_REQ); isi: rute dan id objek, tanpa badan. */
 export async function catatKerja(env, req, kunci, r, kini, objek) {
@@ -225,8 +261,10 @@ async function keluar(env, req, kini) {
 async function saya(env, req, kini) {
   const a = await akunMasuk(env, req, kini); if (a instanceof Response) return a;
   const pm = adaPemda(a.jenis), sp = pm ? await sesiProfilDari(env, req, kini).catch(() => null) : null;   // akun BPBD: layar memilih antara pilih profil, daftar PIC, dan layar kerja
+  const wb = sp && sp.akun_id === a.id && a.status === "aktif" ? wilayahBpbd({...a, prov: a.prov ?? sp.prov}) : null;   // KEPUTUSAN-CAKUPAN D7: wilayah hanya saat sesi profil aktif
   return json({akun: ringkas(a), cakupan: jsonAman(a.cakupan), kab: a.kab, bantuan: BANTUAN, kendala: KENDALA, hasil: HASIL, lahan: LAHAN,
-    profil_mode: pm, ...(sp && sp.akun_id === a.id ? {profil: {id: sp.profil_id, nama: sp.profil_nama, jabatan: sp.profil_jabatan}} : {})});
+    profil_mode: pm, ...(sp && sp.akun_id === a.id ? {profil: {id: sp.profil_id, nama: sp.profil_nama, jabatan: sp.profil_jabatan}} : {}),
+    ...(wb ? {wilayah_bpbd: wb} : {})});
 }
 
 /* ================================================================ verifikasi */
@@ -820,7 +858,7 @@ const KONDISI_PETUGAS = {menyala: {nama: "Api masih menyala", hasil: "api_ada", 
   padam: {nama: "Sudah padam", hasil: "sudah_padam"}, bukan_api: {nama: "Bukan api", hasil: "bukan_api"}};
 async function akunTugasPetugas(env, p) {
   if (!await lapanganAda(env)) return gagal(503, GALAT_LAPANGAN);
-  const a = await env.DB.prepare(`SELECT ${KOLOM_AKUN} FROM instansi_akun WHERE id = ? AND status = 'aktif'`).bind(p.akun_id).first();
+  const a = await akunAktifId(env, p.akun_id);
   const t = a ? await tugasDalam(env, a, p.tugas_id) : gagal(410, "akun yang menugaskan tidak aktif lagi"); if (t instanceof Response) return t;
   return ((await bencanaPer(env, [t])).get(t.id) ?? "karhutla") === "karhutla" ? {a, t} : gagal(409, "laporan lewat tautan petugas baru untuk tugas karhutla; kirim lewat akun instansi yang menugaskanmu");
 }
@@ -1767,6 +1805,15 @@ const RUTE_ASLI = {
       if (a instanceof Response) return a.status === 401 ? new Response(null, {status: 303, headers: {location: "/instansi", "cache-control": "no-store"}}) : a;
     }
     return halamanBnpbPublik(env, url, "data-bencana", {pribadi: true});
+  },
+  /* Dalops untuk BPBD (KEPUTUSAN-CAKUPAN K2, D5): berkas halaman yang SAMA dengan /bnpb/dalops, data lewat /api/instansi/dalops/* tersaring di Worker (CW-02).
+     Staf Dalops dialihkan ke /bnpb/dalops; tanpa sesi akun atau tanpa sesi profil 303 ke /instansi (pola /instansi/data-bencana); akun bukan pemda (Polri, TNI) 403. */
+  "GET /instansi/dalops": async (env, req, url, kini) => {
+    if (await modAtauStaf(env, req, PERAN_DALOPS_HALAMAN)) return new Response(null, {status: 303, headers: {location: "/bnpb/dalops", "cache-control": "no-store"}});
+    const a = await akunAktif(env, req, kini);
+    if (a instanceof Response) return a.status === 401 ? new Response(null, {status: 303, headers: {location: "/instansi", "cache-control": "no-store"}}) : a;
+    if (!adaPemda(a.jenis)) return gagal(403, "Dalops di bawah /instansi hanya untuk akun BPBD (pemerintah provinsi, kabupaten, dan kota)");
+    return halamanBnpbPublik(env, url, "dalops", {pribadi: true});
   },
   "GET /admin/instansi": (env, req, url, kini) => halamanAdmin(env, req, kini, halamanInstansi, HALAMAN_STAF.instansi),
   "POST /api/instansi/masuk": (env, req, url, kini) => masuk(env, req, kini),

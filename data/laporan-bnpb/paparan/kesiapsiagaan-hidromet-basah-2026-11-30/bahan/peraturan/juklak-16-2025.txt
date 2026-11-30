@@ -1,0 +1,502 @@
+### juklak-16-2025 :: ('Petunjuk Pelaksanaan Penyelenggaraan Klaster Logistik Penanggulangan Bencana Nomor 16 Tahun 2025', 'BERLAKU')
+
+@@ [Judul] jenis=judul bab=None hal=1
+Petunjuk Pelaksanaan Penyelenggaraan Klaster Logistik Penanggulangan Bencana Nomor 16 Tahun 2025
+
+@@ [Isi hal. 1] jenis=lain bab=None hal=1
+SALINAN KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA PETUNJUK PELAKSANAAN PENYELENGGARAAN KLASTER LOGISTIK PENANGGULANGAN BENCANA NOMOR 16 TAHUN 2025
+
+@@ [BAB I] jenis=lain bab=None hal=1
+PENDAHULUAN A. Latar Belakang Badan Nasional Penanggulangan Bencana telah menetapkan Peraturan Badan Nomor 6 Tahun 2022 tentang Klaster Logistik Penanggulangan Bencana, berdasarkan peraturan badan ini yang menjadi landasan pokok pikiran adalah penyelenggaraan manajemen logistik penanggulangan bencana yang efektif dan efisien melalui mekanisme klaster logistik dengan pelibatan multi pihak, sejalan dengan pelaksanaan tersebut, Badan Nasional Penanggulangan Bencana juga telah menetapkan Surat Keputusan Nomor 308 Tahun 2024 tentang Klaster Penanggulangan Bencana, melalui Surat Keputusan ini ditetapkan 6 (enam) klaster penanggulangan bencana, sebagai berikut:
+1. Klaster Pencarian dan Pertolongan dengan koordinator Badan Nasional Pencarian dan Pertolongan,
+2. Klaster Pengungsian dan Perlindungan dengan koordinator Kementerian Sosial,
+3. Klaster Logistik dengan koordinator Badan Nasional Penanggulangan Bencana,
+4. Klaster Kesehatan dengan koordinator Kementerian Kesehatan,
+5. Klaster Pendidikan dengan koordinator Kementerian Pendidikan dan Kebudayaan, dan
+6. Klaster Pemulihan dengan koordinator Kementerian Dalam Negeri.
+Salah satu tujuan penyelenggaraan klaster logistik penanggulangan bencana adalah untuk memastikan pelaksanaan koordinasi antara instansi pemerintah, lembaga usaha, dan masyarakat serta meningkatkan respon penanggulangan bencana khusunya pada bidang logistik saat pra bencana, darurat bencana, dan pasca bencana.
+
+@@ [BAB I (lanjutan 1)] jenis=lain bab=None hal=1
+Mempertimbangkan hal tersebut diatas, maka perlu disusun Petunjuk Pelaksanaan Penyelenggaraan Klaster Logistik Penanggulangan Bencana.
+2 B. Maksud dan Tujuan
+1. Maksud petunjuk pelaksanaan ini adalah memberikan panduan dan tata laksana bagi pihak-pihak yang terlibat dalam penyelenggaraan klaster logistik penanggulangan bencana.
+2. Tujuan dari petunjuk pelaksanaan ini adalah:
+a. Tersedianya panduan penyelenggaraan klaster logistik penanggulangan bencana;
+b. Meningkatkan kolaborasi instansi pemerintah, lembaga usaha, dan masyarakat dalam penyelenggaraan klaster logistik penanggulangan bencana; dan
+c. Penyelenggaraan klaster logistik penanggulangan bencana dapat dilaksanakan secara terpadu, efektif dan akuntabel.
+C. Ruang Lingkup Ruang lingkup Petunjuk Pelaksanaan Penyelenggaraan Klaster Logistik Penanggulangan Bencana meliputi:
+1. Pengorganisasian Klaster Logistik;
+2. Penyelenggaraan Klaster Logistik;
+3. Pelaporan.
+D. Pengertian Umum
+1. Klaster Logistik adalah merupakan wadah sekumpulan organisasi yang terdiri atas Instansi Pemerintah, Lembaga Usaha dan Masyarakat, dan yang bekerja bersama-sama untuk meningkatkan respon penanggulangan bencana pada bidang logistik dan bersifat sukarela.
+
+@@ [BAB I (lanjutan 2)] jenis=lain bab=None hal=2
+2. Pos Komando Penanganan Darurat Bencana yang selanjutnya disebut Posko PDB adalah institusi yang berfungsi sebagai pusat komando operasi penanganan darurat bencana yang merupakan posko utama di dalam Sistem Komando Penanganan Darurat Bencana, untuk mengoordinasikan, mengendalikan, memantau dan mengevaluasi pelaksanaan penanganan darurat bencana.
+3. Sistem Komando Penanganan Darurat Bencana yang selanjutnya disingkat SKPDB adalah satu kesatuan upaya terstruktur dalam satu komando yang digunakan untuk mengintegrasikan kegiatan penanganan darurat secara efektif dan efisien dalam mengendalikan ancaman/penyebab bencana dan menanggulangi dampak pada saat keadaan darurat bencana.
+4. Organisasi Perangkat Daerah yang selanjutnya disingkat OPD adalah organisasi pembantu Kepala Daerah dan Dewan Perwakilan Rakyat Daerah dalam penyelenggaraan urusan Pemerintahan yang menjadi kewenangan Daerah.
+5. Masyarakat adalah perseorangan, kelompok orang dan/atau badan hukum.
+6. Lembaga Usaha adalah setiap badan hukum yang dapat berbentuk Badan Usaha Milik Negara, Badan Usaha Milik Daerah, koperasi, atau swasta yang didirikan sesuai dengan ketentuan peraturan perundang-undangan yang menjalankan jenis usaha tetap dan terus-menerus yang bekerja dan berkedudukan dalam wilayah Negara Kesatuan Republik Indonesia
+
+@@ [BAB I (lanjutan 3)] jenis=lain bab=None hal=2
+7. TNI adalah Tentara Nasional Indonesia komponen utama sistem pertahanan negara yang memiliki tugas pokok menegakkan 3 kedaulatan negara, mempertahankan keutuhan wilayah NKRI, dan melindungi segenap bangsa dari ancaman
+8. Kepolisian Negara Republik Indonesia yang selanjutnya disebut Polri adalah alat negara yang berperan dalam memelihara keamanan dan ketertiban masyarakat, menegakkan hukum, serta memberikan perlindungan, pengayoman dan pelayanan kepada masyarakat dalam rangka terpeliharanya keamanan dalam negeri.
+9. Badan Nasional Penanggulangan Bencana yang selanjutnya disingkat BNPB adalah Lembaga Pemerintah Non Kementerian yang melakukan penyelenggaraan penanggulangan bencana sesuai dengan ketentuan peraturan perundang-undangan.
+10. Badan Penanggulangan Bencana Daerah yang selanjutnya disingkat BPBD adalah Badan Pemerintah Daerah yang melakukan penyelenggaraan penanggulangan bencana di daerah.
+11. Pemerintah Pusat yang selanjutnya disebut Pemerintah adalah Presiden Republik Indonesia yang memegang kekuasaan pemerintahan Negara Kesatuan Republik Indonesia sebagaimana dimaksud dalam Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.
+12. Pemerintah Daerah adalah Gubernur, Bupati/Walikota, atau perangkat daerah sebagai unsur penyelenggara Pemerintahan Daerah.
+4
+
+@@ [BAB II] jenis=lain bab=None hal=4
+PENGORGANISASIAN KLASTER LOGISTIK Pengorganisasian Klaster Logistik memiliki peran penting dalam meningkatkan koordinasi antar pemangku kepentingan, memperlancar arus barang dan jasa, serta mendukung ketahanan ekonomi nasional maupun daerah, selanjutnya pengorganisasian Klaster Logistik juga memperkuat sistem logistik nasional dan daerah yang efisien, terintegrasi, dan berdaya saing sehingga diperlukan pengorganisasian Klaster Logistik yang terdiri dari Klaster Logistik Nasional dan Klaster Logistik Daerah.
+A. Klaster Logistik Nasional
+1. Struktur Organisasi Klaster Logistik Nasional (gambar 1): struktur organisasi Klaster Logistik nasional Klaster Logistik Nasional dijalankan dengan elemen koordinasi sebagai berikut:
+a. Koordinator dijabat oleh pihak/ lembaga yang memiliki tugas dan tanggungjawab dalam bidang logistik dan peralatan penanggulangan bencana yaitu Deputi Bidang Logistik dan Peralatan.
+b. Wakil Koordinator dapat dijabat oleh pihak/lembaga dan/atau unsur nonpemerintah lainnya yang mendukung dalam penanggulangan bencana di bidang logistik.
+c. Sekretariat berasal dari unit eselon 2 (dua) di lingkungan BNPB yang memiliki tugas fungsi dibidang kemitraan logistik dan peralatan.
+
+@@ [BAB II (lanjutan 1)] jenis=lain bab=None hal=4
+d. Kepala Bidang Perencanaan dan Pemenuhan Kebutuhan dapat dijabat oleh unsur yang berasal dari BNPB, kementerian/lembaga, lembaga nonpemerintah, lembaga usaha, dan/atau organisasi kemasyarakatan lainnya yang memiliki kapasitas serta kompetensi dibidang perencanaan dan pemenuhan kebutuhan dalam mendukung penanggulangan bencana.
+5
+e. Kepala Bidang Penyimpanan dapat dijabat oleh unsur yang berasal dari BNPB, kementerian/lembaga, lembaga nonpemerintah, lembaga usaha dan/atau organisasi kemasyarakatan lainnya yang memiliki kapasitas serta kompetensi dibidang penyimpanan dalam mendukung penanggulangan bencana.
+f. Kepala Bidang Pendistribusian dapat dijabat oleh unsur yang berasal dari BNPB, kementerian/lembaga, lembaga nonpemerintah, lembaga usaha, dan/atau organisasi kemasyarakatan lainnya yang memiliki kapasitas serta kompetensi dibidang pendistribusian dalam mendukung penanggulangan bencana.
+g. Keanggotaan Klaster Logistik didasarkan atas kapasitas dan kompetensi yang dimiliki oleh masing-masing organisasi yang dapat mencakup 4 (empat) hal terdiri dari:
+1) penyediaan/penyiapan sumber daya logistik dan peralatan;
+2) penyediaan sarana transportasi/angkutan;
+3) penyediaan fasilitas penyimpanan/pergudangan; dan 4) penyediaan personil tenaga kerja bongkar muat dan Keamanan.
+Keanggotaan klaster berasal dari:
+a. Kementrian/lembaga, TNI, dan Polri yang mendukung dalam penanggulangan bencana di bidang logistik.
+b. Unsur Lembaga nonpemerintah, lembaga usaha dan organisasi kemasyarakatan.
+
+@@ [BAB II (lanjutan 2)] jenis=lain bab=None hal=5
+2. Tugas dan Tanggung Jawab Tugas dan tanggung jawab merupakan langkah awal dalam rangka optimalisasi pelaksanaan Klaster Logistik Nasional, selanjutnya tugas dan tanggung jawab juga menciptakan struktur yang jelas dalam mencapai tujuan organisasi Klaster Logistik Nasional.
+Berikut tugas dan tanggung jawab Klaster Logistik Nasional:
+a. Koordinator memiliki tugas dan tanggung jawab mengkoordinasikan pelaksanaan tugas sekretariat dan bidang-bidang pada Klaster Logistik Nasional penanggulangan bencana.
+b. Wakil Koordinator memiliki tugas dan tanggung jawab membantu pelaksanaan tugas dan fungsi Koordinator Klaster Logistik Nasional penanggulangan bencana.
+c. Sekretaris memiliki tugas pelaksanaan admnistrasi persuratan dan administrasi keuangan, dalam meenajalankan tugasnya Sekretaris bertanggung jawab langsung kepada koordinator Klaster Logistik Nasional penanggulangan bencana.
+d. Kepala Bidang Perencanaan dan Pemenuhan Kebutuhan bertugas dan bertanggung jawab langsung kepada koordinator Klaster Logistik Nasional penanggulangan bencana.
+e. Kepala Bidang Penyimpanan bertugas memimpin dan mengkoordinasikan pelaksanaan tugas teknis atau operasional bidang penyimpanan, dalam melaksanakan tugasnya Kepala Bidang Penyimpanan bertanggung jawab langsung kepada koordinator Klaster Logistik Nasional penanggulangan bencana.
+
+@@ [BAB II (lanjutan 3)] jenis=lain bab=None hal=5
+f. Kepala Bidang Pendistribusian bertugas memimpin dan mengkoordinasikan pelaksanaan tugas teknis atau operasional bidang pendistribusian, dalam melaksanakan tugasnya Kepala 6 bidang pendistribusian bertanggung jawab langsung kepada koordinator Klaster Logistik Nasional penanggulangan bencana.
+B. Klaster Logistik Daerah
+1. Struktur Organisasi Klaster Logistik Daerah Klaster Logistik Daerah dibentuk oleh Pemerintah Daerah sesuai kewenangannya serta dalam pembentukannya struktur organisasi dapat disesuaikan dengan kebutuhan.
+(gambar 2): Struktur Organisasi Klaster Logistik Daerah Klaster Logistik Daerah dijalankan dengan elemen koordinasi sebagai berikut:
+a. Pengarah dijabat oleh Kepala Daerah yang memiliki tugas dan fungsi dalam penyelenggaraan penanggulangan bencana di wilayahnya.
+b. Koordinator dijabat oleh Kepala Pelaksana BPBD yang merupakan pejabat yang memiliki tugas dan tanggungjawab dalam pelaksanaan penanggulangan bencana daerah.
+c. Wakil Koordinator dapat dijabat oleh pihak/lembaga dan unsur nonpemerintah lainnya yang mendukung dalam penanggulangan bencana di bidang logistik.
+d. Sekretariat dapat dijabat oleh pihak/lembaga yang memiliki tugas dan tanggungjawab pada pengadministrasian dan pengelolaan informasi dalam penanggulangan bencana.
+
+@@ [BAB II (lanjutan 4)] jenis=lain bab=None hal=6
+e. Kepala Bidang Perencanaan dan Pemenuhan Kebutuhan dapat dijabat oleh unsur yang berasal dari BPBD, OPD atau lembaga nonpemerintah, lembaga usaha dan/atau organisasi kemasyarakatan lainnya yang memiliki kapasitas dan kompetensi dibidang perencanaan dan pemenuhan kebutuhan dalam mendukung penanggulangan bencana.
+f. Kepala Bidang Penyimpanan dapat dijabat oleh OPD, instansi vertikal di daerah, TNI, Polri atau lembaga nonpemerintah, lembaga usaha dan/atau organisasi kemasyarakatan lainnya 7 yang memiliki kapasitas dan kompetensi dibidang penyimpanan dalam mendukung penanggulangan bencana.
+g. Kepala Bidang Pendistribusian dapat dijabat oleh OPD, instansi vertikal di daerah, TNI, Polri atau lembaga nonpemerintah, lembaga usaha dan/atau organisasi kemasyarakatan lainnya yang memiliki kapasitas dan kompetensi dibidang pendistribusian dalam mendukung penanggulangan bencana.
+h. Keanggotaan Klaster Logistik Daerah didasarkan atas kapasitas dan kompetensi yang dimiliki oleh masing-masing organisasi yang dapat mencakup 4 (empat) hal terdiri dari:
+1) penyediaan/penyiapan sumber daya logistik dan peralatan;
+2) penyediaan sarana transportasi/angkutan;
+3) penyediaan fasilitas penyimpanan/pergudangan; dan 4) penyediaan personil tenaga kerja bongkar muat dan Keamanan.
+Anggota Klaster Logistik Daerah dapat berasal dari:
+a. OPD, instansi vertikal di daerah, TNI dan POLRI yang mendukung dalam penanggulangan bencana di bidang logistik; dan
+
+@@ [BAB II (lanjutan 5)] jenis=lain bab=None hal=7
+b. Unsur lembaga nonpemerintah, lembaga usaha, dan organisasi kemasyarakatan.
+2. Tugas dan Tanggung Jawab Tugas dan tanggung jawab Klaster Logistik Daerah adalah:
+a. Pengarah memliki tugas dan tanggung jawab memberikan arahan dan bimbingan kepada Tim Klaster Logistik Daerah sesuai peraturan perundang-undangan.
+b. Koordinator memiliki tugas dan tanggung jawab mengkoordinasikan pelaksanaan tugas sekretariat dan bidang-bidang pada Klaster Logistik Daerah Penanggulangan Bencana.
+c. Wakil Koordinator memiliki tugas dan tanggung jawab membantu pelaksanaan tugas dan fungsi Koordinator Klaster Logistik Daerah Penanggulangan Bencana.
+d. Sekretaris bertugas dan bertanggung jawab langsung kepada Koordinator Klaster Logistik Daerah Penanggulangan Bencana.
+Dalam pelaksanaan tugasnya dibantu oleh beberapa Kepala Sub Bagian, antara lain sebagai berikut:
+1) Sub Bagian Administrasi dan Keuangan bertugas dan bertanggung jawab dalam urusan administrasi dan keuangan.
+2) Sub Bagian Pengelolaan Data dan Informasi bertugas dan bertanggung jawab dalam urusan Pengelolaan Data dan Informasi.
+3) Sub Bagian Monitoring dan Evaluasi bertugas dan bertanggung jawab dalam urusan Monitoring dan Evaluasi
+e. Kepala Bidang Perencanaan dan Pemenuhan Kebutuhan bertanggung jawab langsung kepada Koordinator Klaster Logistik Daerah Penanggulangan Bencana. Dalam pelaksanaan tugasnya dibantu oleh beberapa Kepala Sub Bagian, antara lain sebagai berikut:
+
+@@ [BAB II (lanjutan 6)] jenis=lain bab=None hal=7
+1) Sub Bidang Perencanaan Kebutuhan bertugas dan bertanggung jawab dalam urusan Perencanaan Kebutuhan.
+2) Sub Bidang Pemenuhan Kebutuhan bertugas dan bertanggung jawab dalam urusan Pemenuhan Kebutuhan.
+8
+f. Kepala Bidang Penyimpanan bertanggung jawab langsung kepada Koordinator Klaster Logistik Daerah Penanggulangan Bencana, dengan tugas memimpin dan mengkoordinasikan pelaksanaan tugas teknis atau operasional Bidang Penyimpanan. Dalam pelaksanaan tugasnya dibantu oleh beberapa Kepala Sub Bagian, antara lain sebagai berikut:
+1) Sub Bidang Penyimpanan Umum bertugas dan bertanggung jawab dalam urusan penyimpanan umum.
+2) Sub Bidang Penyimpanan Khusus (cold storage, bahan beracun dan berbahaya (b3), dan lainnya) bertugas dan bertanggung jawab dalam urusan penyimpanan khusus.
+g. Kepala Bidang Pendistribusian bertugas memimpin dan mengkoordinasikan pelaksanaan tugas teknis atau operasional Bidang Pendistribusian. Dalam pelaksanaan tugasnya Kepala Bidang Pendistribusian dibantu oleh beberapa Kepala Sub Bagian, antara lain sebagai berikut:
+1) Sub Bidang Pengerahan Angkutan/Transportasi bertugas dan bertanggung jawab dalam urusan Bidang Pengerahan Angkutan/Transportasi;
+2) Sub Bidang Pengerahan Personel bertugas; dan bertanggung jawab dalam urusan Pengerahan Personel; dan 3) Sub Bidang Keamanan bertugas dan bertanggung jawab dalam urusan Keamanan.
+
+@@ [BAB II (lanjutan 7)] jenis=lain bab=None hal=8
+Kepala Bidang Pendistribusian dalam melaksanakan tugasnya bertanggung jawab langsung kepada koordinator Klaster Logistik Daerah Penanggulangan Bencana.
+Penyelenggaraan manajemen Klaster Logistik Daerah ditetapkan melalui surat keputusan dimana tugas dan tanggung jawab juga tertuang pada keputusan tersebut, penetapan ini menjadi dasar penyelenggaran. Format-1 Surat keputusan sesuai lampiran.
+9
+
+@@ [BAB III] jenis=lain bab=None hal=9
+PENYELENGGARAAN KLASTER LOGISTIK A. Penyelenggaraan Klaster Logistik Nasional
+1. Prabencana Pada tahap prabencana berfokus pada pencegahan, persiapan, dan peningkatan kapasitas, pelaksanaan ini bertujuan memastikan terselengaranya Klaster Logistik Nasional yang efektif dan efisen dalam pelibatan multipihak.
+Klaster Logistik Nasional pada tahap prabencana melakukan kegiatan, meliputi: a) Membangun mekanisme koordinasi, kolaborasi, dan sinergi di antara seluruh anggota Klaster Logistik Nasional, mitra, dan jejaring dengan melakukan pertemuan/konsultasi rutin baik secara daring maupun luring dengan tujuan sebagai berikut:
+1) Menyusun rencana kerja tahunan Klaster Logistik Nasional Penanggulangan Bencana. Format-2 Rencana kerja tahunan sesuai dengan lampiran.
+2) Menyusun standar operasional prosedur dan/atau petunjuk teknis Klaster Logistik Nasional.
+3) Menyusun mekanisme dan prosedur pembinaan serta pendampingan Klaster Logistik Nasional di tingkat daerah. b) Menjalin komunikasi, membangun koordinasi, serta hubungan yang efektif dengan Klaster penanggulangan bencana lainnya melalui kegiatan rapat koordinasi dengan pembahasan:
+1) Sinkronisasi tugas masing – masing klaster penanggulangan bencana agar tidak terjadi duplikasi tugas dan fungsi.
+2) Memastikan setiap anggota berkomitmen dan bertanggung jawab sesuai dengan tugas pokok dan fungsi penanggulangan bencana. Format-3 lembar komitmen sesuai dengan lampiran.
+
+@@ [BAB III (lanjutan 1)] jenis=lain bab=None hal=9
+3) Berbagi pengetahuan/sharing knowledge tentang pengelolaan logistik kebencanaan. c) Melaksanakan peningkatan kapasitas sumber daya manusia paling sedikit 1 (satu) kali dalam setahun, melalui kegiatan:
+1) Pelatihan, seminar, lokakarya, dan ceramah baik di tingkat nasional maupun daerah; dan 2) Simulasi (TTX/gladi ruang, gladi posko/CPX, dan Gladi Lapangan/ FTX). d) Menyusun kajian di bidang logistik dan peralatan melalui kegiatan penyiapan materi pendukung untuk rencana kesiapsiagaan logistik dan peralatan. e) Pemetaan sumberdaya dan pemanfaatan sistem peringatan dini melaui kegiatan menyusun inventarisasi kapasitas sumber daya dengan memanfaatkan sistem informasi. f) Kegiatan lain yang diperlukan dan relevan dalam rangka mendukung tahap prabencana.
+2. Darurat Bencana Klaster Logistik Nasional pada saat darurat bencana akan terintegrasi dalam SKPDB untuk dukungan teknis dan operasional logistik.
+
+@@ [BAB III (lanjutan 2)] jenis=lain bab=None hal=10
+10 Mekanisme integrasi pelaksanaan dukungan layanan Klaster Logistik Nasional pada darurat bencana kedalam SKPDB meliputi: a) Pada status keadaan darurat bencana Provinsi maupun Kabupaten/Kota, Klaster Logistik Nasional berperan melakukan pendampingan penanganan darurat bencana kepada Pemerintah Daerah terdampak. Pendampingan Klaster Logistik Nasional terintegrasi kedalam pos pendamping nasional. b) Untuk anggota Klaster Logistik Nasional dapat bergabung pada pos pendamping nasional penanganan darurat bencana yang diaktivasi atau pada kelompok Perwakilan Instansi/Lembaga yang ada pada struktur organisasi Posko PDB jika pos pendamping nasional penanganan darurat bencana tidak diaktivasi. c) Pada saat integrasi Klaster Logistik Nasional kedalam SKPDB, Klaster Logistik melaksanakan dukungan sebagai berikut:
+1) Perencanaan logistik berdasarkan hasil kaji cepat logistik.
+Perencanaan logistik yang dimaksud meliputi identifikasi jenis dan jumlah kebutuhan korban terdampak, identifikasi sarana prasarana logistik, penentuan pintu masuk bantuan, akses bantuan, dan sarana angkutan.
+2) Logistik dan peralatan sesuai dengan kemampuan atau kapasitas yang dimiliki Klaster Logistik Nasional.
+3) Sarana dan prasarana pergudangan meliputi pergudangan serta pemeliharaan pelaksanaan bertujuan memastikan barang bantuan yang diterima dalam kondisi baik.
+
+@@ [BAB III (lanjutan 3)] jenis=lain bab=None hal=10
+4) Sumber daya manusia dalam aktivitas pergudangan yang meliputi pencatatan jenis dan jumlah barang bantuan, pengelompokan barang bantuan, dan bongkar muat;
+5) SKPDB dalam melakukan perencanaan distribusi logistik dan peralatan;
+6) Distribusi logistik dan peralatan sesuai dengan kapasitas dan keahlian masing-masing, antara lain armada angkutan baik laut, sungai, darat, dan udara;
+7) Penyediaan personil untuk bongkar muat barang dan pengamanan; dan 8) Pengoordinasian kemudahan akses dalam distribusi logistik dan peralatan. d) Melaksanakan evaluasi berkala sebagai bahan perbaikan dalam praktik penanganan kedaruratan di masa yang akan datang; e) Mendukung SKPDB dalam melaksanakan evaluasi penanganan darurat bencana; dan f) Pada darurat bencana seluruh pelaksanaan terintegrasi Klaster Logistik Nasional ke SKPDB dilaksanakan sesuai dengan peraturan perundang-undangan yang berlaku.
+Mekanisme integrasi pelaksanaan dukungan layanan Klaster Logistik Nasional pada keadaan darurat bencana ke dalam SKPDB dilaksanakan sesuai dengan Format-4 lampiran.
+
+@@ [BAB III (lanjutan 4)] jenis=lain bab=None hal=10
+3. Pasca Bencana Pada tahap pasca bencana, Klaster Logistik Nasional melakukan kegiatan sebagai berikut: a) Saat pasca bencana anggota Klaster Logistik Nasional melakukan kesepakatan mengenai apa saja pelaksanaan kegiatan yang akan dilaksanakan, hasil kesepakatan akan dituangkan pada surat 11 rekomendasi pelaksanaan kegiatan pasca bencana. salah satu pelaksanaan kegiatan pasca bencana yang dapat dilaksanakan adalah berkontribusi dalam penyusunan dokumen Rencana Rehabilitasi dan Rekonstruksi Pasca Bencana (R3P); b) Melakukan evaluasi sebagai upaya perbaikan sistem Klaster Logistik meliputi:
+1) pemahaman anggota Klaster Logistik terhadap perannya di dalam struktur organisasi;
+2) kelancaran koordinasi dalam struktur organisasi Klaster Logistik; dan 3) keakuratan perencanaan logistik dan kesesuaian pencatatan masuk dengan distribusi bantuan.
+
+@@ [BAB III (lanjutan 5)] jenis=lain bab=None hal=11
+B. Penyelenggaraan Klaster Logistik Daerah Penyelenggaraan Klaster Logistik Daerah merupakan bagian penting dalam upaya mendukung sistem logistik daerah yang efisien dan terintegrasi. Klaster Logistik Daerah dilaksanakan berdasarkan wewenang Pemerintah Daerah, yaitu Klaster Logistik Provinsi dan Klaster Logistik Kabupaten/Kota. Pembagian ini dimaksudkan untuk mengoptimalkan peran masing-masing wilayah dalam mendukung kelancaran secara umum mengenai penanggulangan bencana dan secara khusus tentang penyelenggaraan Klaster Logistik Daerah, serta memperkuat konektivitas antar wilayah lebih efektif. Dalam hal Klaster Logistik Daerah melakukan penyelenggaraannya terbagi pada 3 (tiga) tahapan yaitu sebagai berikut:
+1. Prabencana Pada tahap prabencana berfokus pada pencegahan, persiapan, dan peningkatan kapasitas, pelaksanaan ini bertujuan memastikan terselengaranya Klaster Logistik Daerah yang efektif dan efisen dalam pelibatan multipihak.
+Klaster Logistik Daerah pada tahap prabencana melakukan kegiatan meliputi: a) Membangun mekanisme koordinasi, kolaborasi, serta sinergi antara mitra, dan jejaring dengan seluruh anggota Klaster Logistik Daerah.
+Mekanisme sebagaimana dimaksud dilaksanakan melalui pertemuan/konsultasi rutin yang dapat dilaksanakan paling sedikit 3 (tiga) bulan sekali secara daring maupun luring dengan tujuan sebagai berikut:
+
+@@ [BAB III (lanjutan 6)] jenis=lain bab=None hal=11
+1) Menyusun rencana kerja tahunan Klaster Logistik Daerah Penanggulangan Bencana. Format-2 Rencana kerja tahunan sesuai dengan lampiran 2) Berbagi pengetahuan/sharing knowledge tentang pengelolaan logistik kebencanaan;
+3) Melakukan pengkajian kebutuhan tentang pengaturan yang mendukung pelaksanaan Klaster Logistik Daerah antara lain Petunjuk Pelaksanaan, Petunjuk Teknis, Standar Operasional Prosedur, dan dokumen pendukung Klaster Logistik lainnya, yang selanjutnya diusulkan untuk ditetapkan.
+4) Melakukan pemutakhiran data setiap tiga (3) bulan sekali terkait sumber daya manusia, logistik, dan peralatan;
+12 b) Menjalin komunikasi dan hubungan yang efektif dengan klaster penanggulangan bencana lainnya, melalui kegiatan rapat koordinasi dengan pembahasan antara lain:
+1) Sinkronisasi tugas masing–masing klaster penanggulangan bencana agar tidak terjadi duplikasi tugas dan fungsi;
+2) Memastikan setiap anggota berkomitmen dan bertanggung jawab sesuai dengan tugas pokok dan fungsi penanggulangan bencana.
+Format-3 lembar komitmen sesuai dengan lampiran;
+3) Berbagi pengetahuan/sharing knowledge tentang pengelolaan logistik kebencanaan; c) Melaksanakan peningkatan kapasitas sumber daya manusia paling sedikit 1 (satu) kali dalam setahun, melalui kegiatan:
+
+@@ [BAB III (lanjutan 7)] jenis=lain bab=None hal=12
+1) Pelatihan baik secara daring maupun luring seminar, lokakarya, dan ceramah; dan 2) Simulasi (TTX/gladi ruang, permainan, drill, gladi posko/CPX, dan Gladi Lapangan/ FTX). d) Menyusun Kajian di bidang logistik dan peralatan melalui kegiatan:
+1) Menyusun rencana kesiapsiagaan logistik dan peralatan;
+2) Mengembangkan rencana, tujuan, dan indikator kegiatan dukungan logistik secara langsung untuk mendukung realisasi prioritas strategi posko;
+3) Menerapkan dan mematuhi standar serta pedoman yang telah ditetapkan;
+4) Melakukan pengkajian mengenai pendanaan, spesifikasi bantuan, dan prioritas kebutuhan. Pengkajian ini dilaksanakan bertujuan agar penyelenggaraan penanggulangan bencana khususnya untuk pertimbangan kebutuhan pendanaan saat penyelenggaraan penanggulangan darurat bencana yang sedang terjadi lebih efektif;
+5) Pemetaan sumberdaya dan pemanfaatan sistem peringatan dini melalui kegiatan menyusun inventarisasi kapasitas sumber daya dengan memanfaatkan sistem informasi; dan 6) Kegiatan lain yang diperlukan dan relevan dalam rangka mendukung tahap prabencana.
+
+@@ [BAB III (lanjutan 8)] jenis=lain bab=None hal=12
+2. Darurat Bencana Klaster Logistik Daerah pada saat darurat bencana akan memberikan dukungan layanan yang terintegrasi dalam SKPDB. Integrasi pada saat darurat bencana dilaksanakan berdasarkan wewenang Pemerintah Daerah yang terbagi atas Klaster Logistik Provinsi dan Klaster Logistik Kabupaten/Kota. Mekanisme integrasi pelaksanaan dukungan layanan Klaster Logistik Daerah pada saat darurat bencana kedalam SKPDB, sebagai berikut: a) Klaster Logistik Provinsi 1) Jika anggota Klaster Logistik Provinsi hanya berperan untuk memberikan dukungan teknis maka dapat bergabung ke dalam kelompok perwakilan instansi/lembaga yang ada pada struktur organisasi Posko PDB;
+2) Jika anggota Klaster Logistik Provinsi memiliki kapasitas dalam pengendalian operasi maka dapat bergabung ke dalam bidang operasi logistik yang ada pada struktur organisasi Posko PDB;
+3) Jika anggota Klaster Logistik Provinsi memiliki kapasitas personil yang dapat digerakkan ditingkat lapangan maka dapat 13 menempatkan personil di pos-pos lapangan penanganan darurat bencana;
+4) Klaster Logistik Provinsi terintegrasi ke dalam SKPDB dilaksanakan sesuai dengan peraturan perundang-undangan yang berlaku. b) Klaster Logistik Kabupaten/Kota 1) Jika anggota Klaster Logistik Kabupaten/Kota hanya berperan untuk memberikan dukungan teknis maka dapat bergabung ke dalam kelompok perwakilan instansi/lembaga yang ada pada struktur organisasi Posko PDB.
+
+@@ [BAB III (lanjutan 9)] jenis=lain bab=None hal=13
+2) Jika anggota Klaster Logistik Kabupaten/Kota memiliki kapasitas dalam pengendalian operasi maka dapat bergabung ke dalam bidang operasi logistik yang ada pada struktur organisasi Posko PDB.
+3) Jika anggota Klaster Logistik Kabupaten/Kota memiliki kapasitas personil yang dapat digerakkan ditingkat lapangan maka dapat menempatkan personil di pos-pos lapangan penanganan darurat bencana.
+4) Untuk anggota Klaster Logistik tingkat Kabupaten/Kota dapat bergabung pada Pos Pendamping Penanganan Darurat Bencana Provinsi yang diaktivasi atau pada kelompok perwakilan instansi/lembaga yang ada pada struktur organisasi Posko PDB jika Pos Pendamping Penanganan Darurat Bencana Provinsi tidak diaktivasi.
+5) Pada status keadaan darurat bencana Provinsi anggota Klaster Logistik Kabupaten/Kota dapat bergabung ke struktur organisasi Posko PDB sesuai mekanime SKPDB yang berlaku.
+6) Klaster Logistik Kabupaten/Kota terintegrasi ke dalam mekanisme SKPDB dilaksanakan sesuai dengan peraturan perundang-undangan yang berlaku.
+
+@@ [BAB III (lanjutan 10)] jenis=lain bab=None hal=13
+Pada saat darurat bencana, Klaster Logistik Daerah yang telah terintegrasi ke dalam SKPDB dapat melaksanakan kegiatan, antara lain sebagai berikut: a) Pengkajian cepat kebutuhan logistik dan peralatan; b) Pencatatan penerimaan bantuan logistik dan peralatan; c) Pengelolaan penyimpanan sementara bantuan logistik dan peralatan; d) Pengelolaan pendistribusian bantuan logistik dan peralatan; e) pengerahan personil; f) Dukungan pengamanan bantuan logistik dan peralatan; dan g) Pengelolaan data dan informasi logistik dan peralatan.
+Mekanisme integrasi pelaksanaan dukungan layanan Klaster Logistik Dearah pada keadaan darurat bencana ke dalam SKPDB dilaksanakan sesuai dengan Format-4 lampiran.
+3. Pasca Bencana Pada tahap pasca bencana, Klaster Logistik Daerah memiliki peran penting dalam mendukung upaya penanggulangan bencana, pelaksanaan ini merupakan bentuk implementasi dari peraturan perundang-undangan yang telah ditetapkan. Anggota Klaster Logistik Daerah pada tahap pasca bencana melakukan kegiatan yang meliputi:
+14 a) Seluruh anggota Klaster Logistik Daerah melakukan kesepakatan yang dituangkan dalam surat rekomendasi pelaksanaan kegiatan pasca bencana antara lain dapat berkontribusi dalam penyusunan dokumen Rencana Rehabilitasi dan Rekonstruksi Pasca Bencana (R3P); b) Melakukan evaluasi sebagai upaya perbaikan sistem Klaster Logistik Daerah, meliputi:
+1) pemahaman anggota Klaster Logistik terhadap perannya di dalam struktur organisasi;
+
+@@ [BAB III (lanjutan 11)] jenis=lain bab=None hal=14
+2) kelancaran koordinasi dalam struktur organisasi Klaster Logistik;
+3) keakuratan perencanaan logistik; dan 4) kesesuaian pencatatan masuk dengan distribusi bantuan.
+15
+
+@@ [BAB V] jenis=lain bab=None hal=15
+PELAPORAN Dalam mendukung pelaksanaan Klaster Logistik yang transparan, akuntabel, dan efektif, pelaksanaan koordinasi antar Klaster Logistik perlu dilakukan kegiatan pelaporan, secara konsisten dan berkala. Pelaporan menjadi bagian penting antara lain memonitoring capaian, identifikasi tantangan di lapangan, serta evaluasi berkelanjutan terhadap upaya distribusi dan manajemen logistik.
+Klaster Logistik melaksanakan pelaporan kegiatan secara berkala dengan mekanisme sebagai berikut:
+1. Klaster Logistik Nasional
+a. Sekretariat Klaster Logistik Nasional menyusun laporan kegiatan penyelenggaraan Klaster Logistik Nasional per triwulan/ 3 (tiga) bulan kepada Koordinator Klaster Logistik Nasional dengan tembusan kepada Deputi Bidang Penanganan Darurat selaku Koordinator antar klaster.
+Format-5 laporan kegiatan penyelenggaraan Klaster Logistik Nasional per triwulan/ 3 (tiga) bulan.
+b. Sekretariat menyusun laporan seluruh penyelenggaraan Klaster Logistik Nasional serta menganalisa dan memberikan rekomendasi untuk perbaikan. Laporan disusun paling sedikit 1 (satu) kali setahun.
+Format- 6 laporan penyelenggaraan Klaster Logistik.
+c. Pelaporan kegiatan Klaster Logistik Nasional pada saat kondisi darurat bencana disampikan kepada Kepala BNPB melalui Posko PDB. Format- 7 laporan kegiatan Klaster Logistik Nasional pada saat kondisi darurat
+
+@@ [BAB V (lanjutan 1)] jenis=lain bab=None hal=15
+d. Anggota Klaster Logistik Nasional memberikan laporan kegiatan seluruh penyelenggaraan Klaster Logistik dan pertanggungjawaban seluruh pelaksanaan yang telah dilaksanakan melalui sistem informasi logistik yang berlaku. Format- 8 laporan penyelenggaraan Klaster Logistik melalui sistem informasi logistik
+2. Klaster Logistik Daerah
+a. Sekretariat Klaster Logistik Daerah menyusun laporan kegiatan penyelenggaraan Klaster Logistik Daerah per triwulan/ 3 (tiga) bulan Koordinator Klaster Logistik Daerah dengan tembusan kepada Deputi Bidang Penanganan Darurat selaku Koordinator antar klaster. Format- 5 laporan kegiatan penyelenggaraan Klaster Logistik Nasional per triwulan/ 3 (tiga) bulan.
+b. Sekretariat menyusun laporan seluruh penyelenggaraan Klaster Logistik Logistik Daerah serta menganalisa dan memberikan rekomendasi untuk perbaikan. Laporan disusun paling sedikit 1 (satu) kali setahun. Format- 6 laporan penyelenggaraan Klaster Logistik.
+c. Pelaporan kegiatan Klaster Logistik Daerah pada saat kondisi darurat bencana disampikan kepada Kepala BNPB melalui Posko PDB. Format- 7 Pelaporan kegiatan Klaster Logistik Daerah pada saat kondisi darurat
+d. Anggota Klaster Logistik Daerah memberikan laporan kegiatan seluruh penyelenggaraan Klaster Logistik dan pertanggungjawaban seluruh pelaksanaan yang telah dilaksanakan melalui sistem informasi logistik yang berlaku. Format- 8 laporan anggota Klaster Logistik melalui sistem informasi logistik
+
+@@ [BAB V (lanjutan 2)] jenis=lain bab=None hal=15
+e. Seluruh kegiatan Klaster Logistik Kabupaten/kota disampaikan kepada Pemerintah Provinsi melalui pelaporan, laporan disampaikan paling sedikit 1 (satu) kali setahun.
+16
+
+@@ [BAB VII] jenis=lain bab=None hal=16
+PENUTUP Petunjuk Pelaksanaan Penyelenggaraan Klaster Logistik Penanggulangan Bencana digunakan sebagai acuan dalam penyelenggaraan Klaster Logistik.
+Untuk implementasi yang baik diperlukan komitmen dan peran serta para pihak yang terlibat.
+Ditetapkan di Jakarta Pada tanggal 18 Desember 2025 KEPALA BADAN NASIONAL PENANGGULANGAN BENCANA ttd.
+SUHARYANTO Salinan sesuai dengan aslinya BADAN NASIONAL PENANGGULANGAN BENCANA Kepala Biro HukugaOrganisasi dan Kerja Sama, 17
+
+@@ [LAMPIRAN] jenis=lampiran bab=None hal=17
+PETUNJUK PELAKSANAAN PENYELENGGARAAN KLASTER LOGISTIK PENANGGULANGAN BENCANA NOMOR 16 TAHUN 2025 FORMAT DOKUMEN PENYELENGGARAAN KLASTER LOGISTIK PENANGGULANGAN BENCANA Format 1- Surat keputusan Logo Povinsi/Kabupaten/Kota KEPUTUSAN GUBERNUR/ WALIKOTA/BUPATI NOMOR TAHUN …… TENTANG PEMBENTUKAN KLASTER LOGISTIK PENANGGULANGAN BENCANA PROVINSI/ KABUPATEN/KOTA GUBERNUR/BUPATI/WALIKOTA, Menimbang : a. bahwa berdasarkan ketentuan Pasal 2 ayat (4) Peraturan Badan Nasional Penanggulangan Bencana Nomor 6 Tahun 2022 tentang Klaster Logistik Penanggulangan Bencana, Klaster Logistik Provinsi dibentuk oleh Pemerintah Daerah sesuai dengan kewenangannya;
+b. bahwa dalam rangka menyelenggarakan manajemen logistik penanggulangan bencana yang efektif dan efisien, perlu pelibatan multipihak yang dilaksanakan melalui mekanisme klaster logistik;
+C. bahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a dan huruf b, perlu menetapkan Keputusan Gubernur/Bupati/Walikota tentang Pembentukan Klaster Logistik Penanggulangan Bencana Provinsi/ Kabupaten/Kota;
+Mengingat : 1. Undang-Undang Nomor 24 Tahun 2007 tentang Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2007 Nomor 18 66, Tambahan Lembaran Negara Republik Indonesia Nomor 4723);
+
+@@ [LAMPIRAN (lanjutan 1)] jenis=lampiran bab=None hal=18
+2. Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah (Lembaran Negara Republik Indonesia Tahun 2014 Nomor 244, Tambahan Lembaran Negara Republik Indonesia Nomor 5587), sebagaimana telah diubah beberapa kali terakhir dengan Undang-Undang Nomor 6 Tahun 2023 tentang Penetapan Peraturan Pemerintah Pengganti Undang-Undang Nomor 2 Tahun 2022 tentang Cipta Kerja menjadi Undang-Undang (Lembaran Negara Republik Indonesia Tahun 2023 Nomor 41, Tambahan Lembaran Negara Republik Indonesia Nomor 6841);
+6. Peraturan Pemerintah Nomor 21 Tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 42, Tambahan Lembaran Negara Republik Indonesia Nomor 4828);
+7. Peraturan Pemerintah Nomor 22 Tahun 2008 tentang Pendanaan dan Pengelolaan Bantuan Bencana (Lembaran Negara Republik Indonesia tahun 2008 Nomor 43, Tambahan Lembaran negara Republik Indonesia Nomor 4829);
+8. Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 23 Tahun 2014 tentang Standarisasi Bantuan Logistik Penanggulangan Bencana;
+9. Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 25 Tahun 2014 tentang Pengelolaan Pertanggungjawaban Bantuan Logistik Penanggulangan Bencana;
+10. Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 3 Tahun 2016 tentang Sistem Komando Penanganan Darurat Bencana;
+11. Peraturan Badan Nasional Penanggulangan Bencana Nomor 6 Tahun 2022 tentang Klaster Logistik Penanggulangan Bencana;
+
+@@ [LAMPIRAN (lanjutan 2)] jenis=lampiran bab=None hal=18
+12. Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 4 Tahun 2020 tentang Dana Siap Pakai;
+19 Memperhatikan : Keputusan Kepala Badan Nasional Penanggulangan Bencana Nomor 308 Tahun 2024 tentang Klaster Nasional Penanggulangan Bencana.
+MEMUTUSKAN :
+Menetapkan : KEPUTUSAN GUBERNUR/BUPATI/WALIKOTA TENTANG PEMBENTUKAN KLASTER LOGISTIK PENANGGULANGAN BENCANA PROVINSI/ KABUPATEN/KOTA;
+
+@@ [KESATU : Membentuk Klaster Logistik Penanggulangan] jenis=lain bab=None hal=19
+Bencana Provinsi/Kabupaten/Kota dengan Susunan Keanggotaan sebagaimana tercantum dalam Lampiran I Keputusan ini.
+
+@@ [KEDUA : Klaster Logistik sebagaimana dimaksud pada Diktum] jenis=lain bab=None hal=19
+KEDUA : Klaster Logistik sebagaimana dimaksud pada Diktum
+
+@@ [KESATU teridiri dari:] jenis=lain bab=None hal=19
+1. Pengarah;
+2. Koordinator;
+3. Wakil Koordinator;
+4. Sekretariat;
+5. Bidang Pemenuhan Kebutuhan;
+6. Bidang Penyimpanan; dan
+7. Bidang Pendistribusian.
+
+@@ [KETIGA : Tugas dan Tanggung Jawab Bidang pada Klaster] jenis=lain bab=None hal=19
+Logistik sebagaimana dimaksud pada Diktum KEDUA tercantum dalam Lampiran II Keputusan ini.
+
+@@ [KEEMPAT : Keputusan Gubernur/Wali Kota/Bupati ini mulai] jenis=lain bab=None hal=19
+berlaku pada tanggal ditetapkan.
+Ditetapkan di xxxxx Pada Tanggal, bulan tahun GUBERNUR/WALIKOTA/BUPATI,……… ………………, (XXXXXXX) 20
+
+@@ [LAMPIRAN I] jenis=lampiran bab=None hal=20
+KEPUTUSAN GUBERNUR/WALIKOTA/BUPATI NOMOR: TAHUN XXXX TENTANG: KLASTER LOGISTIK PENANGGULANGAN BENCANA PROVINSI/KABUPATEN/KOTA SUSUNAN KEANGGOTAAN KLASTER LOGISTIK PENANGGULANGAN BENCANA PROVINSI NUSA TENGGARA BARAT Pengarah : 1. xxx Koordinator : Kepala Pelaksana Badan Penanggulangan Bencana Daerah Provinsi/Kabupaten/Kota Wakil Koordinator : xxx A. Sekretariat Sekretaris : xxx Subbagian : 1. xxx Administrasi dan 2. dst.
+Keuangan Subbagian : 1. xxx Pengelola Data dan 2. dst.
+Informasi Subbagian : 1. xxx Monitoring dan 2. dst.
+Evaluasi B. Bidang Pemenuhan Kebutuhan Ketua : xxx Subbidang : 1. xxx perencanaan 2. dst.
+Subbidang : 1. xxx Pemenuhan 2. dst.
+Kebutuhan C. Bidang Penyimpanan Ketua : xxx Subbidang : 1. xxx Penyimpanan 2. dst.
+Umum Subbidang : 1. xxx Penyimpanan 2. dst.
+Khusus D. Bidang Pendistribusian Ketua : xxx 21 Subbidang : 1. xxx Pengerahan 2. dst.
+Angkutan/ Transportasi Subbidang : 1. xxx Pengerahan Personil 2. dst.
+Subbidang : 1. xxx Keamanan 2. dst.
+GUBERNUR/WALIKOTA/BUPATI............, …………………………….
+(xxxxxxx) 22
+
+@@ [LAMPIRAN II] jenis=lampiran bab=None hal=22
+KEPUTUSAN GUBERNUR/WALIKOTA/BUPATI NOMOR: TAHUN XXXX TENTANG: KLASTER LOGISTIK PENANGGULANGAN BENCANA PROVINSI/KABUPATEN/KOTA TUGAS DAN TANGGUNG JAWAB KEANGGOTAAN KLASTER LOGISTIK PENANGGULANGAN BENCANA PROVINSI/KABUPATEN/KOTA NO Kedudukan dalam Rincian tugas satuan tugas
+1. Pengarah a. Memimpin penyelenggaraan, pembinaan, keberlangsungan, dan keberlanjutan Klaster Logistik Provinsi sesuai peraturan perundang-undangan.
+b. Memberikan arahan dan bimbingan kepada Tim Klaster Logistik Provinsi sesuai peraturan perundang-undangan.
+c. Memberikan saran, masukan, atau pertimbangan terkait pengembangan organisasi, program kerja, dan kebijakan sesuai peraturan perundang-undangan.
+d. Bertanggung jawab atas pelaksanaan Klaster Logistik Provinsi sesuai peraturan perundang-undangan.
+e. Mengkoordinasikan sinergi lintas sektor, lintas OPD, lembaga, dunia usaha, akademisi, dan masyarakat dalam mendukung penyelenggaraan logistik bencana di provinsi.
+f. Melakukan pengawasan, monitoring, dan evaluasi terhadap pelaksanaan Klaster Logistik Provinsi serta memberikan rekomendasi perbaikan.
+g. Menetapkan langkah-langkah strategis dalam mengatasi hambatan dan tantangan penyelenggaraan dukungan logistik di daerah.
+h. Mendorong inovasi, digitalisasi, dan optimalisasi sumber daya logistik 23 untuk meningkatkan ketahanan logistik bencana di tingkat provinsi.
+2. Koordinator a. Mengoordinasikan pelaksanaan tugas sekretariat dan bidang-bidang pada Klaster Logistik Penanggulangan Bencana;
+
+@@ [LAMPIRAN II (lanjutan 1)] jenis=lampiran bab=None hal=23
+b. Mengoordinasikan dukungan logistik dengan klaster lainnya serta pemangku kepentingan penanggulangan bencana terkait;
+c. Mengoordinasikan Klaster Logistik Penanggulangan Bencana dan anggotanya terintegrasi dalam Sistem Komando Penanganan Darurat Bencana untuk dukungan teknis dan operasional logistik;
+d. Memastikan terlaksananya pengendalian, pengawasan, evaluasi dan pembelajaran terkait pelaksanaan kegiatan Klaster Logistik Penanggulangan Bencana;
+e. Melaporkan hasil pelaksanaan kegiatan Klaster Logistik kepada Kepala Daerah dengan tembusan kepada Kepala BNPB dan pimpinan institusi yang menjadi anggota klaster logistik terkait.
+2. Wakil Koordinator a. Membantu pelaksanaan tugas dan fungsi Koordinator Klaster Logistik;
+b. Membantu membangun kemitraan multipihak di luar keanggotaan klaster logistik daerah yang bergerak dalam logistik kebencanaan;
+c. Bertanggungjawab menggantikan tugas Koordinator apabila yang bersangkutan tidak hadir atau berhalangan sementara;
+d. Menjembatani komunikasi antar bidang, antar klaster dan integrasi dengan Sistem Komando Penanganan Darurat Bencana serta menyampaikan kebijakan/arahan dari Koordinator;
+e. Membantu mengoordinasikan penyusunan Rencana Rehabilitasi dan Rekonstruksi Pasca Bencana 24
+2. Sekretariat a. Sekretariat dikoordinasikan oleh Sekretaris;
+b. Melaksanakan pengendalian, pengawasan, evaluasi dan pembelajaran terkait pelaksanaan kegiatan Klaster Logistik Penanggulangan Bencana;
+
+@@ [LAMPIRAN II (lanjutan 2)] jenis=lampiran bab=None hal=24
+c. Sekretaris bertugas dan bertanggung jawab dalam kegiatan:
+1. Penyelenggaraan administrasi dan keuangan;
+2. Penyelenggaraan data dan informasi;
+3. Penyelenggaraan monitoring dan evaluasi;
+d. Sekretaris bertanggung jawab langsung kepada Koordinator Klaster Logistik;
+e. Dalam pelaksanaan tugasnya dibantu oleh beberapa Kepala Sub Bagian:
+1. Sub Bagian Administrasi dan Keuangan;
+2. Sub Bagian Pengelolaan Data dan Informasi;
+3. Sub Bagian Monitoring dan Evaluasi;
+f. Sub Bagian Administrasi dan Keuangan dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan administrasi dan keuangan, bertugas dan bertanggung jawab dalam kegiatan:
+1. Menyiapkan, mengelola dan mengarsipkan dokumen administrasi dan persuratan dalam pelaksanaan kegiatan Klaster Logistik Penanggulangan Bencana;
+2. Menyusun kebutuhan anggaran untuk penyelenggaraan kegiatan Klaster Logistik;
+3. Menyelenggarakan pertanggungjawaban keuangan;
+4. Mengkompilasi rencana kerja Klaster Logistik dari masing-masing bidang;
+25
+5. Mengoordinasikan jadwal pertemuan dan kegiatan koordinasi lainnya baik kepada anggota Klaster Logistik maupun kegiatan koordinasi antar klaster;
+6. Menyusun rencana peningkatan kapasitas Sumber Daya Manusia;
+7. Mengumpulkan dan menyiapkan bahan rapat koordinasi;
+8. Menyiapkan dokumen administrasi penyelenggaraan klaster;
+9. Mengarsipkan segala dokumen penyelenggaraan kegiatan Klaster Logistik;
+
+@@ [LAMPIRAN II (lanjutan 3)] jenis=lampiran bab=None hal=25
+g. Sub Bagian Pengelolaan Data dan Informasi dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan data dan informasi, bertugas dan bertanggungjawab dalam kegiatan:
+1. Mengumpulkan dan mengelola data terkait logistik;
+2. Menyiapkan dan memutakhirkan data informasi terkait logistik;
+3. Menyusun pesan kunci dan Menyebarluaskan informasi terkait logistik yang dibutuhkan dan direncanakan dalam bentuk produk informasi;
+h. Sub Bagian Monitoring dan Evaluasi dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan monitoring dan evaluasi, bertugas dan bertanggungjawab dalam kegiatan:
+1. Melakukan monitoring atas pelaksanaan kegiatan masing-masing bidang Klaster Logistik;
+2. Melakukan evaluasi atas pelaksanaan semua bidang klaster logistik;
+3. Menyusun rekomendasi untuk perbaikan atau pembaharuan 26 pelaksanaan kegiatan Klaster Logistik;
+4. Menyusun dan mengkompilasi laporan akhir dari masing-masing bidang Klaster Logistik.
+3. Bidang Perencanaan
+a. Bidang Perencanaan dan dan Pemenuhan Pemenuhan Kebutuhan Kebutuhan dikoordinasikan oleh Kepala Bidang dengan tugas memimpin dan mengoordinasi pelaksanaan tugas teknis atau operasional Bidang Perencanaan dan Pemenuhan Kebutuhan
+b. Kepala Bidang bertugas dan bertanggung jawab dalam kegiatan:
+1. Penyelenggaraan perencanaan dan pemenuhan kebutuhan logistik dan peralatan;
+2. Menyusun bahan laporan kegiatan bidang perencanaan dan Pemenuhan Kebutuhan;
+
+@@ [LAMPIRAN II (lanjutan 4)] jenis=lampiran bab=None hal=26
+3. Menyusun laporan pemantauan dan evaluasi bidang Perencanaan dan Pemenuhan Kebutuhan.
+c. Kepala Bidang Perencanaan dan Pemenuhan Kebutuhan bertanggung jawab langsung kepada Koordinator Klaster Logistik;
+d. Dalam pelaksanaan tugasnya dibantu oleh Kepala Sub Bidang:
+1. Sub Bidang Perencanaan Kebutuhan;
+2. Sub Bidang Pemenuhan Kebutuhan.
+e. Sub Bidang Perencanaan Kebutuhan dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan perencanaan kebutuhan logistik dan peralatan, bertugas dan bertanggung jawab dalam kegiatan:
+1. Melakukan inventarisasi atau pemetaan dukungan sumber daya logistik dan peralatan serta sarana dan prasarana yang dimiliki oleh anggota 27 klaster dan dapat dikerahkan pada saat penanganan darurat bencana melalui sistem informasi logistik yang berlaku;
+2. Melakukan identifikasi kebutuhan logistik dan peralatan untuk penyelamatan dan evakuasi korban, pemenuhan kebutuhan dasar dan, pemulihan segera sarana dan prasarana vital;
+3. Menyusun standar operasional prosedur dan rencana kerja Bidang perencanaan dan Pemenuhan Kebutuhan.
+f. Sub Bidang Pemenuhan Kebutuhan dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan pemenuhan kebutuhan logistik dan peralatan, bertugas dan bertanggung jawab dalam kegiatan:
+1. Melakukan pemenuhan kebutuhan melalui pengadaan, hibah, pinjam pakai dan/atau alih status;
+2. Melakukan koordinasi dengan Bidang Penyimpanan dan Pendistribusian;
+
+@@ [LAMPIRAN II (lanjutan 5)] jenis=lampiran bab=None hal=27
+3. Melakukan koordinasi dengan Lembaga Usaha, Unsur Non Pemerintah, dan Lembaga Internasional.
+4. Bidang Penyimpanan
+a. Bidang Penyimpanan dikoordinasikan oleh Kepala Bidang dengan tugas memimpin dan mengoordinasi pelaksanaan tugas teknis atau operasional Bidang Penyimpanan
+b. Kepala Bidang bertugas dan bertanggung jawab dalam kegiatan:
+1. Memastikan kebutuhan dan ketersediaan sarana dan prasarana penyimpanan serta kebutuhan operasional gudang;
+2. Memimpin dan mengoordinasikan pelaksanaan tugas teknis atau operasional Bidang Penyimpanan yang meliputi proses penerimaan, 28 penyimpanan, pemeliharaan, pengeluaran, pembuatan laporan dan pengelolaan sumber daya manusia;
+3. Menyampaikan data ketersediaan logistik kepada Koordinator Klaster Logistik;
+4. Menyusun laporan pemantauan dan evaluasi bidang penyimpanan.
+c. Kepala Bidang Penyimpanan bertanggung jawab langsung kepada Koordinator Klaster Logistik.
+d. Dalam pelaksanaan tugasnya dibantu oleh kepala sub bidang:
+1. Sub Bidang Penyimpanan Umum;
+2. Sub Bidang Penyimpanan Khusus (cold storage, bahan beracun dan berbahaya (b3), dan lainnya)
+e. Sub Bidang Penyimpanan Umum dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan pengelolaan logistik dan peralatan, bertugas dan bertanggung jawab dalam kegiatan:
+1. Menerima, memeriksa, mencatat, menyimpan, dan mengeluarkan bantuan logistik dan peralatan;
+2. Melakukan pemutakhiran data stok akhir harian;
+
+@@ [LAMPIRAN II (lanjutan 6)] jenis=lampiran bab=None hal=28
+3. Menyampaikan data ketersediaan logistik dan peralatan kepada Kepala Bidang Penyimpanan;
+4. Melaksanakan stock opname secara berkala untuk logistik dan peralatan;
+5. Memastikan kondisi barang bantuan logistik dan peralatan dalam keadan baik dan siap pakai.
+f. Sub Bidang Penyimpanan Khusus dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan pengelolaan cold storage, bahan beracun dan berbahaya (b3), dan lainnya yang bertugas dan bertanggung jawab dalam kegiatan:
+29
+1. Menerima, memeriksa, mencatat, menyimpan dan mengeluarkan bantuan logistik khusus;
+2. Melakukan pemutakhiran data stok akhir harian;
+3. Menyampaikan data ketersediaan logistik khusus kepada Kepala Bidang Penyimpanan;
+4. Melaksanakan stock opname secara berkala untuk logistik khusus;
+5. Memastikan kondisi barang bantuan logistik khusus dalam keadaan baik dan siap pakai.
+5. Bidang
+a. Bidang Pendistribusian Pendistribusian dikoordinasikan oleh Kepala Bidang dengan tugas memimpin dan mengoordinasi pelaksanaan tugas teknis atau operasional Bidang Pendistribusian;
+b. Kepala Bidang bertugas dan bertanggung jawab dalam kegiatan:
+1. Memimpin dan mengoordinasi pelaksanaan tugas teknis atau operasional bidang Pendistribusian;
+2. Melaporkan hasil pelaksanaan kegiatan kepada Koordinator;
+3. Menyusun laporan pemantauan dan evaluasi Bidang Pendistribusian;
+4. Melakukan koordinasi dengan Bidang Pemenuhan Kebutuhan dan Bidang Penyimpanan.
+
+@@ [LAMPIRAN II (lanjutan 7)] jenis=lampiran bab=None hal=29
+c. Kepala Bidang Pendistribusian bertanggung jawab langsung kepada Koordinator Klaster Logistik;
+d. Dalam pelaksanaan tugasnya dibantu oleh beberapa Kepala Sub Bidang:
+1. Sub Bidang Pengerahan Angkutan/Transportasi
+2. Sub Bidang Pengerahan Personel;
+3. Sub Bidang Keamanan;
+e. Sub Bidang Pengerahan Angkutan/Transportasi dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan angkutan/ 30 transportasi, bertugas dan bertanggung jawab dalam kegiatan:
+1. Melakukan perencanaan di Sub Bidang Pengerahan Angkutan/Transportasi dan pemetaan jalur distribusi.
+2. Memastikan kesiapan dan ketersediaan moda transportasi dan infrastruktur di titik asal sesuai dengan jadwal pendistribusian yang telah disusun.
+3. Menentukan moda transportasi sesuai dengan perhitungan berat dan volume barang bantuan yang akan didistribusikan.
+4. Memastikan kesesuaian barang bantuan yang akan didistribusikan dengan dokumen pengiriman.
+5. Mengoordinasikan dengan penerima barang terkait proses pendistribusian (waktu, jumlah, jenis barang)
+6. Penyelenggaraan pendistribusian dari titik asal ke titik distribusi dengan memperhatikan aspek: ● aksesibilitas ● keamanan ● keselamatan ● tepat waktu ● tepat sasaran
+7. Melaporkan hasil pelaksanaan dan evaluasi kegiatan ke Kepala Bidang Pendistribusian;
+f. Sub Bidang Pengerahan Personel dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan pengerahan personel, bertugas dan bertanggung jawab dalam kegiatan:
+
+@@ [LAMPIRAN II (lanjutan 8)] jenis=lampiran bab=None hal=30
+1. Melakukan perencanaan pada Sub Bidang Pengerahan Personel yang dibutuhkan;
+2. Memastikan ketersediaan personel bongkar muat di titik asal dan titik distribusi;
+3. Melakukan koordinasi dan pendampingan pendistribusian dari titik asal sampai titik distribusi dan memastikan 31 kesesuaian dokumen pendistribusian barang bantuan;
+4. Melaporkan hasil pelaksanaan dan evaluasi kegiatan ke Kepala Bidang Pendistribusian;
+g. Sub Bidang Keamanan dikoordinasikan dan dilaksanakan oleh anggota Klaster Logistik yang membidangi urusan keamanan, bertugas dan bertanggung jawab dalam kegiatan:
+1. Berkoordinasi dengan tim di daerah/lokasi bencana untuk keamanan bantuan;
+2. Melaksanakan pembekalan teknis terkait prosedur keamanan dan keselamatan selama proses distribusi dukungan logistik;
+3. Menjaga keamanan dan pengawalan barang bantuan logistik dan peralatan dari titik asal sampai titik distribusi;
+4. Menjaga jalur distribusi aman dari gangguan;
+5. Menjaga ketertiban masyarakat pada saat proses pendistribusian;
+6. Mendukung pengamanan operasional penyimpanan.
+GUBERNUR/WALIKOTA/BUPATI, XXXX 32 Format 2- Rencana kerja tahunan RENCANA KERJA KLASTER LOGISTIK NASIONAL/PROVINSI/ KAB/ KOTA ………..
+TAHUN ……..
+JUDUL KATA PENGANTAR DAFTAR ISI BAB 1 PENDAHULUAN 1.1 LATAR BELAKANG
+a. Potensi risiko bencana.
+b. Historis kejadian bencana.
+c. Kapasitas sumberdaya yang dimiliki.
+d. Kesenjangan sumberdaya di daerah.
+e. Strategi pemenuhan sumberdaya.
+1.2 MAKSUD DAN TUJUAN
+
+@@ [LAMPIRAN II (lanjutan 9)] jenis=lampiran bab=None hal=32
+a. Membangun koordinasi di antara pelaku-pelaku logistik tingkat Provinsi dan antar Kabupaten/Kota.
+b. Terbangunnya manajemen data dan informasi logistik.
+c. Tersalurnya bantuan secara tepat jumlah, tepat sasaran dan tepat waktu.
+d. Terciptanya kemudahan akses dalam pemberian pelayanan logistik.
+e. Memobilisasi kapasitas dan sumberdaya logistik secara mandiri.
+1.3 DASAR HUKUM Mengacu pada peraturan:
+1. Undang-Undang Nomor 24 tahun 2007 tentang Penanggulangan Bencana
+2. Peraturan Pemerintah Nomor 21 tahun 2008 tentang Penyelenggaraan Penanggulangan Bencana
+3. Peraturan Badan Nasional Penanggulangan Bencana Nomor 3 tahun 2016 tentang Sistem Komando Penanggulangan Bencana
+4. Peraturan Badan Nasional Penanggulangan Bencana Nomor 6 tahun 2022 tentang Klaster Logistik Penanggulangan Bencana
+5. Surat Keputusan Kepala Badan Nasional Penanggulangan Bencana nomor 308 tahun 2024 tentang Klaster Penanggulangan Bencana
+6. Petunjuk Pelaksanaan nomor 2 tahun 2023 tentang Pembentukan Klaster Logistik Daerah
+7. Peraturan Daerah yang di rasa perlu di jadikan dasar acuan
+8. Surat Keputusan Kepala Daerah Nomor …….. tentang Pembentukan Klaster Logistik 1.4 STRUKTUR ORGANISASI KLASTER LOGISTIK BAB 2 RENCANA KERJA KLASTER LOGISTIK TAHUN ……
+1. Rapat koordinasi antar Klaster Penanggulangan Bencana a) Sinkronisasi tugas masing-masing Klaster Penanggulangan Bencana agar tidak terjadi duplikasi tugas dan fungsi; b) Berbagi pengetahuan/sharing knowledge tentang pengelolaan logistik kebencanaan
+
+@@ [LAMPIRAN II (lanjutan 10)] jenis=lampiran bab=None hal=32
+2. Pertemuan rutin antar seluruh anggota Klaster Logistik dengan tujuan: a) Membangun mekanisme koordinasi, kolaborasi dan sinergi, serta memastikan adanya komitmen dan tanggung jawab sesuai dengan tugas pokok dan fungsi masing–masing anggota klaster;
+33 b) Tersusunnya rencana kerja tahunan Klaster Logistik Penanggulangan Bencana; c) Tersusunnya rencana kerja per bidang Klaster Logistik Penanggulangan Bencana; d) Tersusunnya regulasi pendukung Klaster Logistik; e) Berbagi pengetahuan/sharing knowledge tentang logistik kebencanaan.
+3. Peningkatan kapasitas sumber daya manusia (contoh kegiatan yang dapat dilaksanakan) a) Bimbingan teknis peningkatan kapasitas sumber daya manusia. b) Simulasi Penanggulangan Bencana berupa: ● Table Top Exercise (TTX). ● Command Post Exercise (CPX). ● Field Training Exercise (FTX). a) Gelar dan uji peralatan penanggulangan bencana
+4. Menyusun kajian dan pemetaan sumber daya di bidang logistik dan peralatan: a) Inventarisasi kapasitas sumber daya. b) Menyusun analisis ketersediaan logistik dan peralatan. c) Menyusun analisis sarana dan prasarana pendukung. d) Menyusun analisis aksesibilitas dan moda transportasi. e) Penyusunan rencana kesiapsiagaan logistik dan peralatan.
+5. Sosialisasi pembentukan Klaster Logistik ke Kabupaten/Kota a) Regulasi/landasan hukum. b) Tahapan pembentukan Klaster Logistik
+6. Monitoring dan evaluasi pelaksanaan kegiatan Klaster Logistik a) Monitoring. b) Evaluasi. c) Laporan.
+BAB 3 PENUTUP
+
+@@ [LAMPIRAN] jenis=lampiran bab=None hal=34
+34
+
+@@ [LAMPIRAN MATRIKS RENCANA KERJA] jenis=lampiran bab=None hal=34
+KLASTER LOGISTIK NASIONAL/PROVINSI/ KAB/ KOTA ………..
+TAHUN ……..
+Maksud Waktu Penanggun Uraian dan Tempat No Jenis Kegiatan Pelaksanaan gjawab Kegiatan Tujuan Kegiatan Kegiatan Kegiatan Kegiatan 1 Rapat koordinasi antar Klaster Penanggulang an Bencana 2 Pertemuan rutin antar seluruh anggota Klaster Logistik 3 Peningkatan kapasitas sumber daya manusia dst 35 Format 3- lembar komitme LEMBAR KOMITMEN KEANGGOTAAN KLASTER LOGISTIK PENANGGULANGAN BENCANA DAERAH Dengan ini menyatakan berkomitmen untuk bergabung dalam keanggotaan Klaster Logistik Penanggulangan Bencana Daerah dan berpartisipasi aktif dalam pelaksanaan dan penyusunan Surat Keputusan Klaster Logistik Penanggulangan Bencana Daerah. Demikian lembar komitmen ini dibuat dengan sadar dan tanpa paksaan dari pihak manapun.
+Tanda No Nama Jabatan Instansi Nomor Hp tangan 1 2 3 4 5 6 dst.
+36 FORMAT LEMBAR KOMITMEN KLASTER LOGISTIK NASIONAL/PROVINIS/KABUPATEN/KOTA (KOP INSTANSI/LEMBAGA) SURAT PERNYATAAN KOMITMEN Yang bertanda tangan di bawah ini Nama :
+Jabatan :
+Instansi :
+Dengan ini menyatakan berkomitmen untuk bergabung dan berpartisipasi aktif dalam pelaksanaan Klaster Logistik Nasional/Provinis/Kabupaten/Kota sesuai dengan tugas dan tanggung jawab yang tertuang dalam Surat Keputusan……, SK No….Tahun… Tentang Klaster Logistik Nasional/Provinis/Kabupaten/Kota ………...
+Selanjutnya melimpahkan wewenang dan tanggung jawab terkait Klaster Logistik Nasional/Provinis/Kabupaten/Kota…….kepada:
+Nama :
+Jabatan :
+Nomor Hp :
+
+@@ [LAMPIRAN MATRIKS RENCANA KERJA (lanjutan 1)] jenis=lampiran bab=None hal=36
+Demikian lembar komitmen ini saya buat agar dapat digunakan sebagaimana mestinya. …………………………. 2025 Pembuat Komitmen, (Jabatan dalam instansi) TTD dan Cap Basah (Nama Lengkap) NIP/NRP/dll 37 Format 4- Mekanisme integrasi pelaksanaan dukungan layanan Klaster Nasional/Provinsi/Kabupaten/Kota pada keadaan darurat MEKANISME INTEGRASI PELAKSANAAN DUKUNGAN LAYANAN KLASTER PADA KEADAAN DARURAT BENCANA KE DALAM SKPDB A. Integrasi pelaksanaan dukungan layanan klaster ke Pos Komando Tanggap Darurat Bencana sesuai dengan Surat Keputusan Kepala Badan Nasional Penanggulangan Bencana nomor 308 tahun 2024 B. Integrasi pelaksanaan dukungan layanan klaster ke Pos Pendamping Penanganan Darurat Bencana sesuai dengan Surat Keputusan Kepala Badan Nasional Penanggulangan Bencana nomor 308 tahun 2024 38 Format 5- Laporan kegiatan penyelenggaraan Klaster Logistik Nasional/Provinsi/Kabupaten/Kota per triwulan/ 3 (tiga) bulan.
+
+@@ [LAMPIRAN MATRIKS RENCANA KERJA (lanjutan 2)] jenis=lampiran bab=None hal=38
+Judul Kata Pengantar Daftar Isi Bab 1 Pendahuluan 1.1 Latar Belakang 1.2 Ruang Lingkup 1.3 Maksud Dan Tujuan 1.4 Dasar Hukum Bab 2 Pelaksanaan Kegiatan Klaster Logistik 2.1 Kegiatan Klaster Logistik Saat Pra Bencana 2.2 Kegiatan Klaster Logistik Saat Keadaan Darurat Bencana 2.3 Kegiatan Klaster Logistik Saat Pasca Bencana Bab 3 Penutupan 3.1 Kesimpulan 3.2 Saran Lampiran 39 Format 6- Laporan Klaster Logistik Nasional/Provinsi/Kabupaten/Kota Tahunan Judul Kata Pengantar Daftar Isi Bab 1 Pendahuluan 1.1 Latar Belakang 1.2 Ruang Lingkup 1.3 Maksud Dan Tujuan 1.4 Dasar Hukum Bab 2 Pelaksanaan Kegiatan Klaster Logistik 2.1 Kegiatan Klaster Logistik Saat Pra Bencana 2.2 Kegiatan Klaster Logistik Saat Keadaan Darurat Bencana 2.3 Kegiatan Klaster Logistik Saat Pasca Bencana Bab 3 Monitoring Dan Evaluasi Klaster Logistik 3.1 Analisis Hasil Monitoring Dan Evaluasi Klaster Logistik 3.2 Rekomendasi Perbaikan/Rencana Tindak Lanjut Bab 4 Penutupan 4.1 Kesimpulan 4.2 Saran Lampiran 40 Format 7- laporan kegiatan Klaster Logistik Nasional/Provinsi/Kabupaten/Kota pada saat kondisi darurat Judul Bab 1 Kondisi Umum 1.1 Laporan Kejadian 1.2 Jumlah Korban Terdampak Bab 2 Pelaksanaan Kegiatan Klaster Logistik 2.1 Laporan Pencatatan Barang Masuk dan Keluar 2.2 Daftar Pemberi Bantuan 2.3 Daftar Penyaluran Bantuan Bab 3 Penutupan 3.1 Permasalahan dan Solusi 3.2 Kesimpulan Lampiran 41 Format 8- laporan anggota Klaster Logistik Nasional/Provinsi/ Kabupaten/Kota melalui sistem informasi logistik — Home
+
+@@ [LAMPIRAN MATRIKS RENCANA KERJA (lanjutan 3)] jenis=lampiran bab=None hal=38
+« Lapor Kegiatan Judul Kegiatan Mulai Kegiatan:
+Lapor Klaster 2025-10-28 Tentang Lapor Klaster Sampai:
+Lapor Klaster berkaitan dengan proses pelaporan data 2025-10-28 logistik klaster yang dilakukan oleh Badan Nasional Penanggulangan Bencana (BNPB) di Indonesia. BNPB adalah lembaga pemerintah yang bertanggung jawab Jenis Kegiatan dalam penanggulangan bencana dan pengelolaan H Pra Bencana risiko bencana di negara ini ko) Pelaporan ini merupakan bagian kritis dari upaya penanggulangan bencana, karena membantu dalam koordinasi dan pengelolaan sumber daya yang diperlukan untuk membantu korban bencana dengan O Pasca Bencana 5) Darurat Bencana cepat dan efisien Jumlah klaster logistik yang sudah terbentuk Kegiatan Klaster Provinsi Kabupaten 13 10 rn Mulai Petakan Sumber Daya Mulai Laporan Kegiatan KEPALA ' BADAN NASIONAL PENANGGULANGAN BENCANA ttd.
+SUHARYANTO Salinan sesuai dengan aslinya

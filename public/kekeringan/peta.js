@@ -181,18 +181,19 @@ function renderDaftar() {
   const hr = window.KekTanggal?.html(); if (hr != null) { $("#rows").innerHTML = hr; return; }   /* tanggal dipilih: daftar harian dari tanggal.js */
   const j = S.jalur, g = "grid-template-columns:20px minmax(0,1fr) 46px 54px 78px", T = j.length ? S.wil.kab : S.wil.prov;
   const item = [...new Map(S.fiturWil.map(f => [f.properties.kunci, f.properties])).values()].map(p => ({kunci: p.kunci, nama: p.nama, a: T[p.kunci]}))
-    .filter(i => i.a).sort((a, b) => b.a.lv - a.a.lv || b.a.jiwa[0] - a.a.jiwa[0] || a.nama.localeCompare(b.nama));
+    .filter(i => i.a && (!window.CwSaring || window.CwSaring(i, j))).sort((a, b) => b.a.lv - a.a.lv || b.a.jiwa[0] - a.a.jiwa[0] || a.nama.localeCompare(b.nama));   /* CwSaring: akun BPBD kab/kota (cakupan.js, CW-07) */
   /* kepala bisa diurut (seperti karhutla); tanpa pilihan = tingkat lalu jiwa. SPI paling kering = paling negatif */
   const U = S.urut, K = {nm: i => i.nama, spi: i => i.a.spi3 ?? 99, jiwa: i => i.a.jiwa[0], lv: i => i.a.lv};
   if (U) item.sort((a, b) => { const x = K[U.k](a), y = K[U.k](b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * U.d || a.nama.localeCompare(b.nama); });
   const u = k => U?.k === k ? ' class="urut"' + (U.d > 0 ? ' data-arah="1"' : "") : "";
-  const n = tepat(j.length ? S.wil.prov[j[0]]?.kab_n || [0, 0, 0] : S.meta.nasional.kab_n);
+  const cw = window.CwRingkas?.(item, j);   /* akun BPBD di daerahnya (cakupan.js): hitungan daerahnya, null = belum terukur; undefined = seperti biasa */
+  const n = cw !== undefined ? cw : tepat(j.length ? S.wil.prov[j[0]]?.kab_n || [0, 0, 0] : S.meta.nasional.kab_n);
   const pn = t => `<span class="pill" style="background:oklch(25.5% .075 256);color:#fff">${t}</span>`;   /* pil netral: bulan SPI dan ambang belum teruji (A17) */
-  const ringkas = `<div class="ringkas"><div class="lbl">Kabupaten/kota</div><div class="kk-ka">${[2, 1, 0].map(i => kot(LEVEL[i + 1], `<span style="color:${WARNA_LV[i + 1]}">${fmt(n[i])}</span>`, "kabupaten/kota", "peringatan")).join("")}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${S.meta.spi ? pn("SPI " + spiBulan()) : ""}${pn(AMBANG_PIL())}</div></div>${barAlat()}`;
+  const ringkas = `<div class="ringkas"><div class="lbl">Kabupaten/kota</div><div class="kk-ka">${n ? [2, 1, 0].map(i => kot(LEVEL[i + 1], `<span style="color:${WARNA_LV[i + 1]}">${fmt(n[i])}</span>`, "kabupaten/kota", "peringatan")).join("") : "Belum terukur"}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${S.meta.spi ? pn("SPI " + spiBulan()) : ""}${pn(AMBANG_PIL())}</div></div>${barAlat()}`;
   const kepala = `<div class="tb kepala" style="${g}"><span></span><span data-s="nm"${u("nm")}>${j.length ? "Kabupaten / kota" : "Provinsi"}</span><span class="n" data-s="spi"${u("spi")}>SPI</span><span class="n" data-s="jiwa"${u("jiwa")}>Jiwa</span><span data-s="lv"${u("lv")} style="text-align:right">Status</span></div>`;
   $("#rows").innerHTML = ringkas + kepala + (item.map((i, k) => `<button class="tb" data-k="${esc(i.kunci)}" style="${g}"><span class="rk">${k + 1}</span><span style="font-weight:600" translate="no">${esc(i.nama)}</span>
     <span class="n">${i.a.spi3 != null ? F2(i.a.spi3) : "–"}</span><span class="n">${i.a.jiwa[0] ? rb(i.a.jiwa[0]) : "–"}</span>
-    <span style="text-align:right">${i.a.lv ? pill(i.a.lv) : `<span style="color:var(--ink2);font-size:11.5px">Normal</span>`}</span></button>`).join("") || `<div class="kosong">Tidak ada wilayah.</div>`);
+    <span style="text-align:right">${i.a.lv ? pill(i.a.lv) : `<span style="color:var(--ink2);font-size:11.5px">Normal</span>`}</span></button>`).join("") || (window.CwKosong?.() || `<div class="kosong">Tidak ada wilayah.</div>`));   /* CwKosong: akun BPBD di daerahnya (cakupan.js, CW-07) */
 }
 $("#rows").addEventListener("click", e => { const uk = e.target.closest("[data-ukuran-k]"); if (uk) return void pilihUkuran(uk.dataset.ukuranK);
   const kol = e.target.closest(".kepala span[data-s]");

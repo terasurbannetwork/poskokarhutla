@@ -105,8 +105,13 @@ dialog.pr .sp-eyh{font-size:15px}
     try {
       cache ||= await muatJSON("data/harian_panjang.json");
       await new Promise(r => setTimeout(r, 0));   /* beri napas sebelum hitungan */
-      const rows = hitung(cache, SapaInti.hariIni());
+      let rows = hitung(cache, SapaInti.hariIni());
+      /* akun BPBD (cakupan-wilayah, temuan QA #2): daftar disaring ke provinsi akun; tanpa atribut tidak berubah */
+      let cwKosong = "";
+      if (document.documentElement.dataset.bpbdWilayah) { const WB = window.WilayahBpbd || await import("/inti/wilayah_bpbd.js"), w = WB.baca();
+        rows = w ? rows.filter(r => WB.cocokProv(w, r.kode)) : []; cwKosong = WB.kosong(w, "hotspot provinsi"); }
       if (!d.isConnected) return;
+      if (!rows.length && cwKosong) { d.querySelector(".sp-isi").innerHTML = `<p>${esc(cwKosong)}.</p>`; return; }
       if (!rows.length) throw 0;
       d.innerHTML = isi(rows, k => (typeof namaProv === "function" ? namaProv(k) : k));
     } catch (e) { if (d.isConnected) d.querySelector(".sp-isi").innerHTML = "<p>Data belum bisa dimuat.</p>"; }

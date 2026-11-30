@@ -121,6 +121,14 @@ def _kotak(nama, inner, galat):
                 a, b = s.split('|', 1)
                 item.append((a.strip(), b.strip()))
         return ('kartu', item)
+    if nama == 'kontak':
+        # baris: Lembaga | Saluran | Keterangan  -> kartu kontak tanpa nomor
+        item = []
+        for s in inner:
+            if '|' in s:
+                p = [x.strip() for x in s.split('|')] + ['', '']
+                item.append((p[0], p[1], p[2]))
+        return ('kontak', item)
     if nama in ('temuan', 'keputusan', 'aksi'):
         grup, judul, buf = [], None, []
         for s in inner + ['#### \x00akhir']:
