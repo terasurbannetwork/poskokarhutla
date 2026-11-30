@@ -2,7 +2,7 @@
 dari berkas nyata repo poskokarhutla, lalu susun angka.json, CSV, dan spek deck.py.
 
 Jalankan dari akar repo:
-  C:/Users/USER/.claude/skills/ppt-konsultan/bnpb/.venv/Scripts/python.exe \
+  ~/.claude/skills/ppt-konsultan/bnpb/.venv/Scripts/python.exe \
     data/laporan-bnpb/paparan/rakor-hidrometeorologi-2026-11-30/bangun_bahan.py
 """
 import csv
