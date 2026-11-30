@@ -146,13 +146,14 @@ _y1, _y2, _h = 102.0, 274.0, 166.0
 SUSUN = [   # (judul panel, kode provinsi, x, y, w, h, kelompok skala)
     ('Aceh', ['11'], 43.2, _y1, 196.0, _h, 'sum'),
     ('Sumatera Utara', ['12'], 245.2, _y1, 194.0, _h, 'sum'),
-    # 30 Nov 2026 (pemilik: panel Jawa "kepenuhan", 21 kab/kota di panel 158 pt): panel Sumatera baris bawah dirampingkan
-    # (Sumatera Barat 5, Riau 3, Bengkulu dan Sumatera Selatan 3 kab/kota), Jawa, Bali, dan NTB dapat panel lebar sendiri di
-    # bawah kanan dengan skala sendiri; Kalimantan pindah ke kanan atas.
-    ('Sumatera Barat', ['13'], 43.2, _y2, 96.0, _h, 'sum'),
-    ('Riau', ['14'], 145.2, _y2, 92.0, _h, 'sum'),
-    ('Bengkulu dan Sumsel', ['16', '17'], 243.2, _y2, 112.0, _h, 'sum'),
-    ('Jawa, Bali, NTB', ['31', '32', '33', '34', '35', '36', '51', '52', '53'], 361.2, _y2, 242.0, _h, 'jawa'),
+    # 30 Nov 2026 (pemilik: panel Jawa "kepenuhan", lalu "untuk jawa bikin panel sendiri aja"): panel Sumatera baris bawah
+    # dirampingkan (5, 3, dan 3 kab/kota, skala sendiri supaya Aceh dan Sumatera Utara tidak ikut mengecil), Jawa dapat panel
+    # sendiri, Bali dan NTB panel kecil di sebelahnya; Kalimantan pindah ke kanan atas.
+    # Sumatera Barat dan Riau bertetangga (8 kab/kota) digabung satu panel supaya Jawa (17 kab/kota) dapat 220 pt.
+    ('Sumatera Barat dan Riau', ['13', '14'], 43.2, _y2, 140.0, _h, 'sbr'),
+    ('Bengkulu dan Sumsel', ['16', '17'], 189.2, _y2, 100.0, _h, 'bks'),
+    ('Jawa', ['31', '32', '33', '34', '35', '36'], 295.2, _y2, 220.0, _h, 'jawa'),
+    ('Bali dan NTB', ['51', '52', '53'], 521.2, _y2, 82.0, _h, 'bali'),
     ('Kalimantan', ['61', '64', '65'], 445.2, _y1, 158.0, _h, 'lain'),
 ]
 _pts = {r[1]: M.pusat(M.KODE[r[0]], r[1]) for r in M.BANJIR}
@@ -164,7 +165,7 @@ for nm, kode, x, y, w, h, g in SUSUN:
     xs, ys = [_pts[r[1]][0] for r in _isi[nm]], [_pts[r[1]][1] for r in _isi[nm]]
     bw, bh = max(max(xs) - min(xs) + 2 * _PAD, 1.2), max(max(ys) - min(ys) + 2 * _PAD, 1.2)
     _batas[nm] = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, min(w / bw, (h - 14 - 16) / bh))   # 16 pt bawah: skala 100 km
-SKALA = {g: min(60.0, *[_batas[nm][2] for nm, *_, g_ in SUSUN if g_ == g]) for g in ('sum', 'lain', 'jawa')}
+SKALA = {g: min(60.0, *[_batas[nm][2] for nm, *_, g_ in SUSUN if g_ == g]) for g in dict.fromkeys(g_ for *_, g_ in SUSUN)}
 KODE_PANEL = {nm: set(kode) for nm, kode, *_ in SUSUN}   # pemilik 23 Nov 2026: panel provinsi hanya mewarnai kab/kota provinsinya sendiri
 SEMUA = sorted(M.SEMUA_PROV)
 M.PANEL_BANJIR, SKALA_PANEL, _titik = [], {}, {}
@@ -206,28 +207,72 @@ def tata_label(rows, panel, titik):
     larang.append((PETA[0], _y1 + _h - 30, PETA[0] + 16, _y1 + _h))                         # panah utara (panel Aceh)
     titik_kotak = [(tx - 3, ty - 3, tx + 3, ty + 3) for tx, ty in titik.values()]   # menutup titik kab/kota lain: dihindari, tidak dilarang
     tumbuk = lambda a, b: a[0] < b[2] + 1.5 and b[0] < a[2] + 1.5 and a[1] < b[3] + 1.5 and b[1] < a[3] + 1.5
-    pos, taruh = {}, []
-    for r in sorted(rows, key=lambda r: (r[4] is not None, titik[r[1]][1])):   # belum surut dulu
+    def jangkar(x, y, lw, tx, ty):   # titik pangkal garis penunjuk, sama dengan pil()
+        if x <= tx <= x + lw and y <= ty <= y + T_PIL:
+            return None
+        if tx < x or tx > x + lw:
+            return (x if tx < x else x + lw), y + T_PIL / 2
+        return tx, (y if ty < y else y + T_PIL)
+
+    def silang(a, b, c, d):   # ruas ab dan cd berpotongan (ujung bersama tidak dihitung)
+        o = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+        return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+
+    def tembus(a, b, k):   # ruas ab melewati kotak k (diperkecil 1 pt)
+        x1, y1, x2, y2 = k[0] + 1, k[1] + 1, k[2] - 1, k[3] - 1
+        if x1 <= a[0] <= x2 and y1 <= a[1] <= y2:
+            return True
+        tepi = [((x1, y1), (x2, y1)), ((x2, y1), (x2, y2)), ((x2, y2), (x1, y2)), ((x1, y2), (x1, y1))]
+        return any(silang(a, b, c, d) for c, d in tepi)
+
+    def ruas(kab, x, y):
+        tx, ty = titik[kab]
+        j = jangkar(x, y, lebar(kab), tx, ty)
+        return (j, (tx, ty)) if j and abs(j[0] - tx) + abs(j[1] - ty) > 4 else None
+
+    def taruh_satu(r, pos):
         kab, (tx, ty) = r[1], titik[r[1]]
         lw = lebar(kab)
         p = next(p for p in panel if p[1] <= tx <= p[1] + p[3] and p[2] <= ty <= p[2] + p[4])
+        lain = [(k, *v) for k, v in pos.items() if k != kab]
+        kotak_lain = [(x, y, x + lebar(k), y + T_PIL) for k, x, y in lain]
+        ruas_lain = [g for g in (ruas(k, x, y) for k, x, y in lain) if g]
         terbaik = None
         # baris tetap berjarak seragam (bukan sembarang y): celah sempit di antara label tidak terbuang, label rapi sebaris
         for y in [p[2] + 15 + i * (T_PIL + 2.5) for i in range(int((p[4] - 15 - 4 - T_PIL) // (T_PIL + 2.5)) + 1)]:
             for x in range(int(p[1] + 3), int(p[1] + p[3] - lw - 3) + 1, 3):
                 kt = (x, y, x + lw, y + T_PIL)
-                if any(tumbuk(kt, b) for b in taruh + larang):
+                if any(tumbuk(kt, b) for b in kotak_lain + larang):
                     continue
                 tutup = masker.crop((int(x - x0), int(y - y0), int(kt[2] - x0), int(kt[3] - y0))).getbbox() is not None
                 dx = 0 if x <= tx <= kt[2] else min(abs(x - tx), abs(kt[2] - tx))
-                skor = dx + abs(y + T_PIL / 2 - ty) * 0.8 + (40 if tutup else 0) + 120 * sum(tumbuk(kt, b) for b in titik_kotak)
+                skor = 1.5 * dx + 1.2 * abs(y + T_PIL / 2 - ty) + (40 if tutup else 0) + 120 * sum(tumbuk(kt, b) for b in titik_kotak)
+                g = ruas(kab, x, y)
+                if g:   # garis sendiri menyilang garis lain atau menembus pil lain
+                    skor += 70 * sum(silang(*g, *h) for h in ruas_lain) + 50 * sum(tembus(*g, k) for k in kotak_lain)
+                skor += 50 * sum(tembus(*h, kt) for h in ruas_lain)   # pil sendiri menutup garis label lain
                 if terbaik is None or skor < terbaik[0]:
                     terbaik = (skor, x, y)
         if terbaik is None:
             raise SystemExit(f'label {kab} tidak mendapat tempat di panel {p[0]}')
-        _, x, y = terbaik
-        pos[kab] = (round(x, 1), round(y, 1))
-        taruh.append((x, y, x + lw, y + T_PIL))
+        return round(terbaik[1], 1), round(terbaik[2], 1)
+
+    urut = sorted(rows, key=lambda r: (r[4] is not None, titik[r[1]][1]))   # belum surut dulu
+    pos = {}
+    for r in urut:
+        pos[r[1]] = taruh_satu(r, pos)
+    for _ in range(6):   # perbaikan: tiap label ditaruh ulang dengan label lain tetap, sampai tidak berubah
+        ubah = False
+        for r in urut:
+            baru = taruh_satu(r, pos)
+            if baru != pos[r[1]]:
+                pos[r[1]], ubah = baru, True
+        if not ubah:
+            break
+    g_ = {k: ruas(k, *v) for k, v in pos.items()}
+    n = sum(silang(*g_[a], *g_[b]) for i, a in enumerate(pos) for b in list(pos)[i + 1:] if g_[a] and g_[b])
+    if n:
+        print(f'PERINGATAN {n} garis penunjuk peta banjir masih menyilang', file=sys.stderr)
     return pos
 
 
