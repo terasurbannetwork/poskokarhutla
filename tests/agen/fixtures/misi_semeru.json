@@ -1,0 +1,5 @@
+{
+ "catatan": "FIXTURE uji, bukan data layar. Semeru Level IV, radius 8 km (rekomendasi PVMBG 19 Nov 2025, RISET misi-udara bagian 3); sektor tenggara 20 km (Besuk Kobokan) diuji sebagai zona manual poligon.",
+ "gunungapi_status": {"dibuat": "2026-11-19T10:00:00+07:00", "gunung": [{"nama": "Semeru", "level": 4, "lat": -8.108, "lon": 112.92, "radius_km": 8.0}]},
+ "sektor_tenggara": {"nama": "Sektor tenggara Semeru 20 km (Besuk Kobokan)", "alasan": "rekomendasi PVMBG untuk sektor tenggara sampai 20 km", "sumber": "fixture uji dari RISET misi-udara", "arah_dari": 120, "arah_ke": 150, "jarak_km": 20}
+}
