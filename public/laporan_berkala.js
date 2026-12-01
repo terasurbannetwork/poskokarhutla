@@ -17,7 +17,7 @@ const SURUT = {sudah: "Sudah surut", belum: "Belum surut", belum_dilaporkan: "Be
 const ALAMAT = "Graha BNPB, Jl. Pramuka Kav. 38, Jakarta Timur 13120";
 const NAMA_SUMBER = {dibi: "DIBI BNPB", dibi_tahun_lalu: "DIBI tahun lalu (lapis Siklus)", karhutla: "Sistem karhutla Centurisk97", dalops_banjir: "Laporan banjir harian Pusdalops",
   gunungapi: "MAGMA Indonesia (PVMBG)", gempa: "Katalog gempa BMKG", prakiraan_hujan: "Model statistik GIS BNPB", peluang: "Logbook Pusdalops",
-  prakiraan_besok: "Prediksi model Centurisk97 (/prediksi)", prakiraan_sepekan: "Tangga Peringatan (/prediksi)",
+  prakiraan_besok: "Prediksi model Centurisk97 (/prediksi)", prakiraan_sepekan: "Tangga Peringatan (/prediksi)", bmkg_besok: "Pernyataan BMKG di Tangga Peringatan",
   lifeline: "Status layanan dasar (Siklus, ditetapkan staf)", kaji_ulang: "Rekomendasi kaji ulang pasca-kejadian (Siklus)", kegiatan: "Siaran pers bnpb.go.id", beku_bulanan: "Versi beku laporan bulanan",
   dibi_tren: "DIBI BNPB resmi per tahun (riwayat 10 tahun)", luas_resmi: "KLHK SiPongi (luas indikasi)", luas_satelit: "GWIS, MODIS MCD64A1 (luas satelit)"};
 const MUTU = {hipotesis: "hipotesis", uji_balik_lulus: "lulus uji balik"};
@@ -611,6 +611,19 @@ function blokRingkas(A, I, ctx) {
     t((kt.ringkas || []).length ? tabel(No.tabel(), "Prediksi model, banyak kabupaten/kota per keadaan", ["Prediksi", "Keadaan", "Kab/kota", "Mutu"], kt.ringkas.map(e => [e.nama_sumber || e.sumber || "", e.label || "", e.kab_n, e.mutu || ""]),
       {sumber: kt.label}) : `<p>${kosong("prediksi model sepekan belum ada")}</p>`);
     if ((p.catatan || []).length) t(`<div class="lbk-catat">${p.catatan.map(x => `<p>${esc(x)}</p>`).join("")}</div>`);
+  }
+
+  /* harian (K10): pernyataan resmi BMKG bertingkat yang masanya mencakup tanggal sasaran, dari tangga.json; terpisah dari prediksi model */
+  if (harian) {
+    const bk = p.bmkg || {};
+    t(sub("Pernyataan BMKG"));
+    if (bk.status !== "ok") t(`<p>${kosong(bk.status === "basi" ? "pernyataan BMKG yang terbit bukan untuk tanggal ini" : "pernyataan BMKG belum tersedia")}</p>`);
+    else if (!(bk.sumber || []).length) t(`<p>Berkas terbit ${esc(tgl(bk.terbit))} tidak memuat pernyataan BMKG bertingkat yang masanya mencakup ${esc(tgl(bk.untuk))}.</p>`);
+    else for (const g of bk.sumber) t(tabel(No.tabel(), `${g.nama || "Pernyataan BMKG"}, masanya mencakup ${tgl(bk.untuk)}`, ["Wilayah", "Tingkat", "Masa", "Pernyataan"],
+      (g.pernyataan || []).map(x => [x.nama || (x.wilayah === "prov" ? prov(x.kode) : `kab/kota ${x.kode}`), x.label || "", x.masa || "", x.kalimat || ""]),
+      {sumber: `${g.lembaga || "BMKG"}${g.terbit ? `, terbit ${tgl(g.terbit)}` : ""}`}));
+    if (bk.status === "ok" && (bk.sumber || []).length) t(`<div class="lbk-catat"><p>Tingkat berlaku untuk seluruh masa pernyataan, bukan khusus ${esc(tgl(bk.untuk))}.</p></div>`);
+    if (bk.status === "ok" && bk.tak_terbaca) t(`<div class="lbk-catat"><p>${n(bk.tak_terbaca)} pernyataan dilewati karena masanya tidak terbaca.</p></div>`);
   }
 
   if (harian) { t = B(null, "Action plan", "data"); t(actionPlan(I, "bab1")); t(catatanStaf(I, "bab1")); return bab; }

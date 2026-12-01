@@ -167,6 +167,9 @@ else {
         assert.match(teks, /Rerata 7 hari sebelumnya/); assert.match(teks, /bukan pernyataan BMKG/); assert.match(teks, /masih bertambah/, "Q26");
         assert.match(teks, /1\.123\.348|Kota Pekanbaru/);
         assert.match(teks, /Prakiraan untuk 2 November 2026/); assert.match(teks, /sementara, angka DIBI hari itu masih bertambah/, "Q26 banding sementara");
+        /* K10: pernyataan BMKG bertingkat yang masanya mencakup besok, dari tangga.json; prediksi model dan masa lain tidak ikut */
+        assert.match(teks, /Pernyataan BMKG/); assert.match(teks, /Peringatan Dini Cuaca Tiga Harian, masanya mencakup 2 November 2026/); assert.match(teks, /Tingkat berlaku untuk seluruh masa pernyataan/); assert.match(teks, /Siaga \(hujan lebat\)/);
+        assert.doesNotMatch(teks, /angin kencang|sampai 1 Nov\b/, "masa tak terbaca dan masa yang tidak mencakup besok tidak tampil"); assert.match(teks, /1 pernyataan dilewati karena masanya tidak terbaca/);
       } else {
         assert.match(teks, /Prediksi model Centurisk97/); assert.match(teks, /Daftar isi/);
         assert.match(teks, /Factsheet monitoring dan potensi karhutla/); assert.match(teks, /Masa/); assert.doesNotMatch(teks, /Awan dingin/, "analisis bukan prediksi kita");

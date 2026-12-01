@@ -925,6 +925,64 @@ def prakiraan_besok(kode, pr):
             "label": LABEL_KITA}, s
 
 
+_BLN = {n: i + 1 for i, n in enumerate(("Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"))}
+
+
+def _masa(p, hari):
+    """masa pernyataan tangga.json ("26 Okt sampai 28 Okt", "sampai 3 Des", "3 Des") -> (awal, akhir) date; None bila tak terbaca.
+    Tahun tidak tertulis: dipilih yang paling dekat dengan hari terbit tangga (masa lintas tahun baru tetap benar)."""
+    def tgl_(t):
+        m_ = re.fullmatch(r"(\d{1,2}) ([A-Z][a-z]{2})", t.strip())
+        if not m_ or m_.group(2) not in _BLN:
+            return None
+        c = []
+        for th in (hari.year - 1, hari.year, hari.year + 1):
+            try:
+                c.append(dt.date(th, _BLN[m_.group(2)], int(m_.group(1))))
+            except ValueError:
+                pass
+        return min(c, key=lambda d: abs((d - hari).days)) if c else None
+    bag = str(p or "").split("sampai")
+    if len(bag) > 2:
+        return None
+    akhir = tgl_(bag[-1])
+    awal = hari if len(bag) == 2 and not bag[0].strip() else tgl_(bag[0])
+    return (awal, akhir) if awal and akhir and awal <= akhir else None
+
+
+def bmkg_besok(kode, tg, untuk=None, nama_kab=None):
+    """harian (K10, 1 Des 2026): pernyataan resmi BMKG dari tangga.json yang BERTINGKAT (tk >= 1, jadi prakiraan kondisi tanpa tingkat
+    tidak ikut) dan masanya mencakup tanggal sasaran (untuk prakiraan_besok bila ada, selain itu sehari sesudah tanggal laporan).
+    tangga.json harus terbit pada tanggal laporan atau sehari sesudahnya; di luar itu basi. Tanpa berkas = belum_tersedia. Masa yang
+    tak terbaca tidak ditebak: pernyataannya dilewati dan dihitung di tak_terbaca. Dibaca apa adanya, terpisah dari prediksi kita."""
+    a, _ = rentang("harian", kode)
+    if not tg:
+        return {"status": "belum_tersedia"}, {"tarik": None, "status": "belum_ada"}
+    hari = _wib(tg.get("hari") or tg.get("dibuat"))
+    s = {"tarik": hari, "terbit": hari, "status": "ok"}
+    if hari not in (a.isoformat(), (a + dt.timedelta(days=1)).isoformat()):
+        s["status"] = "basi"
+        return {"status": "basi", "terbit": hari, "catatan": f"tangga.json untuk {hari}, bukan {a.isoformat()} atau sehari sesudahnya"}, s
+    h, sasaran = dt.date.fromisoformat(hari), dt.date.fromisoformat(untuk) if untuk else a + dt.timedelta(days=1)
+    sumber, resmi, lewat = tg.get("sumber") or {}, {}, 0
+    for lvl, isi in (("prov", tg.get("prov") or {}), ("kab", tg.get("kab") or {})):
+        for kd, x in sorted(isi.items()):
+            for ps in (x or {}).values():
+                for q in ps if isinstance(ps, list) else []:
+                    sk = q.get("s")
+                    if (sumber.get(sk) or {}).get("jenis") != "resmi" or not (q.get("tk") or 0) >= 1:
+                        continue
+                    ms = _masa(q.get("p"), h)
+                    if not ms:
+                        lewat += 1
+                        continue
+                    if ms[0] <= sasaran <= ms[1]:
+                        resmi.setdefault(sk, {"sumber": sk, **{k: (sumber.get(sk) or {}).get(k) for k in ("lembaga", "nama", "terbit", "cakupan")}, "pernyataan": []})["pernyataan"].append(
+                            {"wilayah": lvl, "kode": kd, "nama": PROVINSI.get(kd) if lvl == "prov" else (nama_kab or {}).get(kd), "tingkat": q.get("tk"), "label": q.get("t"), "kalimat": q.get("x"), "masa": q.get("p")})
+    return {"status": "ok", "terbit": hari, "untuk": sasaran.isoformat(), "asal": "tangga.json", "tak_terbaca": lewat,
+            "sumber": sorted(resmi.values(), key=lambda e: str(e["sumber"]))}, s
+
+
 def prakiraan_sepekan(kode, tg):
     """mingguan: tangga.json anak tangga sepekan. Tanpa berkas = belum_tersedia (H18); berkas yang tidak terbit Senin sampai Rabu
     sesudah minggu itu = basi. Pernyataan BMKG (resmi) dan prediksi kita dipisah per sumber, dibaca apa adanya."""
@@ -1116,6 +1174,8 @@ def berkas_angka(periode, kode, m, hari_ini=None, dirakit=None):
             turunan["enso"] = {k: b7["enso"][k] for k in ("nilai", "golongan", "musim", "tahun")}
     elif periode == "harian":
         pk, s_pr["prakiraan_besok"] = prakiraan_besok(kode, m.get("prediksi"))
+        pk["bmkg"], s_pr["bmkg_besok"] = bmkg_besok(kode, m.get("tangga"), pk.get("untuk") if pk.get("status") == "ok" else None,
+                                                    {k.get("id"): k.get("nama") for k in (m.get("prediksi") or {}).get("kab") or []})
     elif periode == "mingguan":
         pk, s_pr["prakiraan_sepekan"] = prakiraan_sepekan(kode, m.get("tangga"))
     out = {
@@ -1383,6 +1443,16 @@ def uji():
        and asap["kab_n"] == 2 and [k["jiwa"] for k in asap["kab"]] == [1123348, 692793] and pk["aturan"][0]["aturan"] == "asap", f"H17 {pk}")
     ok(not any(e["aturan"] == "longsor" for e in pk["aturan"]) and ba["sumber"]["prakiraan_besok"]["status"] == "ok" and pk["label"] == LABEL_KITA, "H17 tenggang +1 saja")
     ok(prakiraan_besok("2026-10-20", mx["prediksi"])[0]["status"] == "basi" and prakiraan_besok("2026-10-31", None)[0] == {"status": "belum_tersedia"}, "H17 basi, tanpa berkas")
+    # K10 pernyataan BMKG untuk besok dari tangga.json: resmi, bertingkat, masa mencakup tanggal sasaran; kita, tanpa tingkat, dan masa lain tidak ikut
+    bk = pk["bmkg"]
+    ok(bk["status"] == "ok" and bk["untuk"] == "2026-11-02" and bk["terbit"] == "2026-10-31" and bk["tak_terbaca"] == 1 and [g["sumber"] for g in bk["sumber"]] == ["dini"]
+       and [(x["wilayah"], x["kode"], x["tingkat"]) for x in bk["sumber"][0]["pernyataan"]] == [("prov", "14", 2), ("kab", "1471", 1)]
+       and bk["sumber"][0]["pernyataan"][1]["nama"] == "Kota Pekanbaru" and ba["sumber"]["bmkg_besok"]["status"] == "ok", f"K10 {bk}")
+    ok(bmkg_besok("2026-10-31", None)[0] == {"status": "belum_tersedia"} and bmkg_besok("2026-11-05", mx["tangga"])[0]["status"] == "basi"
+       and bmkg_besok("2026-10-30", mx["tangga"])[0]["status"] == "ok" and bmkg_besok("2026-10-29", mx["tangga"])[0]["status"] == "basi", "K10 tanpa berkas, basi, terbit a atau a+1")
+    h_ = dt.date(2026, 12, 30)
+    ok(_masa("29 Des sampai 2 Jan", h_) == (dt.date(2026, 12, 29), dt.date(2027, 1, 2)) and _masa("sampai 3 Jan", h_) == (h_, dt.date(2027, 1, 3))
+       and _masa("31 Des", h_) == (dt.date(2026, 12, 31),) * 2 and _masa("awal Januari", h_) is None and _masa(None, h_) is None and _masa("31 Feb", h_) is None, "K10 masa lintas tahun, tak terbaca = None")
     # H17 tanggal target: hari[0] = a+1 atau a+2 ok; a+3 dan a basi (berkas yang sama untuk 2026-11-02)
     ok([prakiraan_besok(k, mx["prediksi"])[0]["status"] for k in ("2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02")] == ["basi", "ok", "ok", "basi"], "H17 tanggal target")
     ok(prakiraan_besok("2026-11-01", mx["prediksi"])[0]["untuk"] == "2026-11-02", "H17 untuk = hari[0]")
@@ -1503,7 +1573,7 @@ def masukan(periode):
         return json.load(open(os.path.join(FIX, "masukan_tahunan.json"))) | {k: m[k] for k in ("riwayat", "iklim")}
     if periode != "bulanan":
         r = json.load(open(os.path.join(FIX, "masukan_ringkas.json")))
-        m |= {"periode": periode, **r[periode], **{k: r[k] for k in ("perubahan_level", "prediksi", "tangga")}}
+        m |= {"periode": periode, **{k: r[k] for k in ("perubahan_level", "prediksi", "tangga")}, **r[periode]}   # r[periode] menang: harian membawa tangga sendiri (K10)
     return m
 
 

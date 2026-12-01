@@ -1622,6 +1622,42 @@
   "batasan": [
    "Semua peluang di halaman ini mentah sampai rapornya cukup (>= 30 pasangan) dan kalibrasinya lolos uji tahan 14 hari."
   ],
+  "bmkg": {
+   "asal": "tangga.json",
+   "status": "ok",
+   "sumber": [
+    {
+     "cakupan": "provinsi",
+     "lembaga": "BMKG",
+     "nama": "Peringatan Dini Cuaca Tiga Harian",
+     "pernyataan": [
+      {
+       "kalimat": "Peringatan dini BMKG: hujan lebat 1 Nov sampai 3 Nov, Siaga.",
+       "kode": "14",
+       "label": "Siaga (hujan lebat)",
+       "masa": "1 Nov sampai 3 Nov",
+       "nama": "Riau",
+       "tingkat": 2,
+       "wilayah": "prov"
+      },
+      {
+       "kalimat": "Peringatan dini BMKG: hujan lebat 2 Nov, Waspada.",
+       "kode": "1471",
+       "label": "Waspada (hujan lebat)",
+       "masa": "2 Nov",
+       "nama": "Kota Pekanbaru",
+       "tingkat": 1,
+       "wilayah": "kab"
+      }
+     ],
+     "sumber": "dini",
+     "terbit": "2026-10-31"
+    }
+   ],
+   "tak_terbaca": 1,
+   "terbit": "2026-10-31",
+   "untuk": "2026-11-02"
+  },
   "label": "Prediksi model Centurisk97 (/prediksi), bukan pernyataan BMKG",
   "status": "ok",
   "tenggang": 1,
@@ -1633,6 +1669,11 @@
   "2026-10-31"
  ],
  "sumber": {
+  "bmkg_besok": {
+   "status": "ok",
+   "tarik": "2026-10-31",
+   "terbit": "2026-10-31"
+  },
   "dalops_banjir": {
    "asal": "potong",
    "hari": 1,
