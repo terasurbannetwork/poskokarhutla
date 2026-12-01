@@ -25,7 +25,7 @@ import {buatInfo} from "../../src/lapor_info.js";
 import {kontakBpbd, kalimatBpbd} from "../../src/lapor_kontak.js";
 import {hitungGugus, kandidatKejadian, kodeKejadian, tglKejadian} from "../../src/lapor_gugus.js";
 import {jenisBerkas, durasiMP4, waktuMP4, lokasiMP4} from "../../src/media_berkas.js";
-import {HALAMAN_TUNGGU_DOK, tempatRusak, daruratRingkas} from "../../src/lapor_tampil.js";
+import {HALAMAN_TUNGGU_DOK, tempatRusak, daruratRingkas, isianPanel, lengkapTampil} from "../../src/lapor_tampil.js";
 import {jalanOsm} from "../../src/lapor_jalan.js";
 import {JENIS_PW, MAKS_KEC, endpointSah, titikTerdekat, NAMA_HARI, label as labelPw} from "../../src/pw_inti.js";
 
@@ -85,7 +85,7 @@ function isianTampil(sesi) {
   });
 }
 const keluaran = (h, sesi) => ({balasan: h.inti, pilihan: h.pilihan, ket: h.pilihanKet || null, minta: h.minta || null, isiAwal: h.isiAwal || null, form: h.form || null,
-  banyak: !!h.banyak, grup: h.grup || null, kunci: h.kunci || null, saran: h.saran || 0, status: sesi.status, lengkap: lengkap(sesi), isian: isianTampil(sesi), foto: (sesi.foto || []).length, bisaKembali: !!sesi.jejak?.length, kembali: !!h.kembali});
+  banyak: !!h.banyak, grup: h.grup || null, kunci: h.kunci || null, saran: h.saran || 0, status: sesi.status, lengkap: lengkapTampil(sesi), isian: isianPanel(sesi), foto: (sesi.foto || []).length, bisaKembali: !!sesi.jejak?.length, kembali: !!h.kembali});
 
 /* ---------- dokumen PDF dan Word (KEPUTUSAN K8, D21) ---------- */
 function bahanDokumen(s, p) {
@@ -228,7 +228,7 @@ async function pesan(body) {
     const lanjut = sesiAktif && !["terkirim", "batal"].includes(sesiAktif.status) ? sesiAktif : null;
     return [200, {balasan, unduhan: milik.map(s => ({label: `Lacak ${s.nomor}`, url: `/lapor/lacak.html?t=${s.token}`, lacak: true})),
       ...(lanjut ? {pilihan: lanjut.pilihan, ket: lanjut.pilihanKet, minta: lanjut.minta, form: lanjut.form, banyak: lanjut.banyak, grup: lanjut.grup, kunci: lanjut.kunci, saran: lanjut.saran, isiAwal: lanjut.isiAwal,
-        lengkap: lengkap(lanjut), isian: isianTampil(lanjut)} : {})}];
+        lengkap: lengkapTampil(lanjut), isian: isianPanel(lanjut)} : {})}];
   }
 
   let lokasi = body.lokasi || null;
@@ -388,7 +388,7 @@ function sesiAktif(wa) {
   const d = baca(), id = d.aktif[nomorWa(wa)], s = id && d.sesi[id];
   if (!s) return [200, {transkrip: []}];
   return [200, {transkrip: s.transkrip, nomor: s.nomor || null, pilihan: s.pilihan || null, ket: s.pilihanKet || null, minta: s.minta || null, isiAwal: s.isiAwal || null,
-    form: s.form || null, banyak: !!s.banyak, grup: s.grup || null, kunci: s.kunci || null, saran: s.saran || 0, status: s.status, lengkap: lengkap(s), isian: isianTampil(s), foto: (s.foto || []).length,
+    form: s.form || null, banyak: !!s.banyak, grup: s.grup || null, kunci: s.kunci || null, saran: s.saran || 0, status: s.status, lengkap: lengkapTampil(s), isian: isianPanel(s), foto: (s.foto || []).length,
     balasan: s.akhir?.inti || [...(s.transkrip || [])].reverse().find(t => t.dari === "bot")?.teks || null, bisaKembali: !!s.jejak?.length}];
 }
 

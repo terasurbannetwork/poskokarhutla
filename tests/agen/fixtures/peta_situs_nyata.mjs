@@ -27,11 +27,15 @@ const BERKAS_KHUSUS = {"bnpb/kinerja": "/kinerja-bnpb", "pipa/uji_pilot": "/uji-
   "warga/index": null, "kemitraan": "/kemitraan", "tentang": "/tentang", "kejadian": "/kejadian.html", "lapor/poster": "/lapor/poster.html",
   "bnpb/unit/unit": "/bnpb/unit/:kode"};   // cangkang satu berkas untuk 22 halaman unit (src/unit.js), bukan halaman /bnpb/unit/unit
 const targetHtmlRute = new Set(HTML_RUTE.map(([, b]) => b));
+/* berkas yang ditahan dari terbit lewat public/.assetsignore (mis. prototipe Pantau Kabar, KB-01 sampai KB-05) tidak disajikan, jadi bukan halaman nyata.
+   Hanya entri jalur persis dan folder berakhiran "/" yang dibaca; pola glob (_uji_*) tidak menyentuh berkas .html halaman. */
+const DITAHAN = readFileSync(join(AKAR, "public", ".assetsignore"), "utf8").split("\n").map(x => x.trim()).filter(x => x && !x.startsWith("#") && !x.includes("*"));
+const ditahan = rel => DITAHAN.some(x => x.endsWith("/") ? rel.startsWith(x) : rel === x);
 (function jelajah(d) {
   for (const n of readdirSync(join(AKAR, "public", d))) {
     const rel = join(d, n);
     if (statSync(join(AKAR, "public", rel)).isDirectory()) { if (!/^(inti|og|data|img|admin)$/.test(n)) jelajah(rel); continue; }
-    if (!n.endsWith(".html") || / 2\./.test(n)) continue;
+    if (!n.endsWith(".html") || / 2\./.test(n) || ditahan(rel)) continue;
     const base = rel.replace(/\.html$/, "");
     if (targetHtmlRute.has("/" + rel)) continue;   // sudah dicakup kunci HTML_RUTE
     if (Object.hasOwn(BERKAS_KHUSUS, base)) { if (BERKAS_KHUSUS[base]) nyata.add(BERKAS_KHUSUS[base]); continue; }

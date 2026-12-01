@@ -48,3 +48,9 @@ test('wrangler.jsonc punya jadwal tiap menit; jadwal lain dilayani dari dalam sc
   for (const c of lain) assert.ok(c === '15 */3 * * *' && /getUTCMinutes\(\)[\s\S]{0,200}m === 15 && w\.getUTCHours\(\) % 3 === 0/.test(src),
     `cron ${c} tidak ada di wrangler.jsonc dan tidak dilayani dari scheduled()`)
 })
+
+// 1 Des 2026: wrangler.warga.jsonc (npm run dev:warga) dulu tanpa run_worker_first dan berpesan "salin ke wrangler.jsonc";
+// menyalinnya akan membuka gerbang .html, /logpal/* dan /siklus/* tanpa sesi. Blok assets keduanya wajib sama.
+test('wrangler.warga.jsonc memakai blok assets yang sama dengan produksi', () => {
+  assert.deepEqual(usulan.assets, prod.assets, 'blok "assets" wrangler.warga.jsonc berbeda dari wrangler.jsonc: samakan (run_worker_first menjaga gerbang halaman)')
+})
