@@ -3,11 +3,12 @@
 // Pilih varian akhir: node render.mjs --pilih b   -> salin ke sampul.png dan sampul.pdf
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const DI = path.dirname(fileURLToPath(import.meta.url));
-const GEN = 'D:/Project/Work/BNPB/poskokarhutla/data/laporan-bnpb/generator/';
-const SK = 'C:/Users/USER/.claude/skills/ppt-konsultan/bnpb/assets/';
+const GEN = path.resolve(DI, '../../../../generator') + '/';
+const SK = path.join(os.homedir(), '.claude/skills/ppt-konsultan/bnpb/assets') + '/';
 const LOGO = { bnpb: SK + 'proyek-hidromet-basah-301126/gambar/logo/bnpb.png', kris: SK + 'logo-bersama/kris-logo.png' };
 const arg = process.argv.slice(2);
 
