@@ -146,3 +146,12 @@
 .km-catat.ya{color:var(--ok)}
 .km-salin{width:100%;min-height:44px;padding:0 14px;font:inherit}
 .km-kmp-lembar{display:grid;gap:20px}
+/* KM-C04: tampilan Masalah */
+.km-ms-saring{margin-bottom:20px}
+.km-ms-aksi{margin:0 0 20px}
+.km-ms-daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.km-ms{display:grid;gap:8px;justify-items:start;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.km-ms small{color:var(--ink2);font-size:.8125rem}
+.km-ms-skor{font-size:.8125rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.km-lebar{grid-column:1/-1}
+.km-cekbox{display:flex;align-items:center;gap:8px;min-height:44px}

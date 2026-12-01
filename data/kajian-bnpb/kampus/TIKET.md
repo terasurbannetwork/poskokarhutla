@@ -63,7 +63,7 @@ Singkatan: KP, PRD, AL (ALUR), ALG, PD, DS, DT, KM, RU. Versi 1.0, 30 Okt 2026.
 | KM-C01 | Bank templat pertanyaan | kampus | P | L | selesai |
 | KM-C02 | Generator pertanyaan + halaman panduan | kampus | P + L | M | selesai |
 | KM-C03 | Rute masalah, kunjungan, jawaban, koreksi | warga-api | W | L | selesai |
-| KM-C04 | Tampilan Masalah | kampus | L | L | belum (`public/kemitraan/masalah.js` masih kerangka KM-A10) |
+| KM-C04 | Tampilan Masalah | kampus | L | L | sebagian: daftar+saring, lembar, ajukan, nilai/validasi/tolak/gabung selesai di `masalah.js` dan uji layar hijau; tab Pakar (C11), Pertanyaan, Donor (E06), Jejak, lampiran menunggu rute |
 | KM-C05 | Formulir pendataan luring (halaman saya BP) | kampus | L | M | belum |
 | KM-C06 | Korpus OpenAlex `korpus.py` | kampus | P | M | selesai |
 | KM-C07 | Indeks BM25 + cocok pakar + solusi | kampus | P | L | selesai |

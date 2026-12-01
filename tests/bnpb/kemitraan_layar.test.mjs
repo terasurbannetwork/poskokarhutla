@@ -411,6 +411,35 @@ if (!CHROME) {
     assert.equal(k.status, "aktif");
   });
 
+  test("cangkang KM C4 masalah: ST mengajukan, menyaring, membuka lembar, memvalidasi dengan nilai; 390 tanpa gulir mendatar", async () => {
+    await staf();
+    const judul = "Peta rawan banjir kecamatan belum diperbarui sejak 2019";
+    const a = await dunia.api("POST", "/api/kemitraan/masalah", {kab4: "6211", bahaya: "banjir", aspek: "A5", judul, uraian: "Peta rawan banjir tingkat kecamatan yang dipakai BPBD masih memakai data 2019 dan belum memuat perubahan alur sungai serta permukiman baru sesudahnya."});
+    assert.equal(a.s, 201, a.t);
+    for (const uk of [...UKURAN].reverse()) {
+      tab.kosongkanGalat();
+      await buka("/kemitraan?tampil=masalah", uk);
+      await tab.tungguFungsi("!!document.querySelector('#kmv-masalah button[data-id]')", 8000);
+      await tab.eval("(() => { const s = document.getElementById('kmmStatus'); s.value = 'diajukan'; s.dispatchEvent(new Event('change', {bubbles: true})); })()");
+      await tab.tungguFungsi("/sesuai saringan/.test(document.getElementById('kmmKet').textContent)", 6000);
+      assert.match(await tab.eval("document.querySelector('#kmv-masalah').textContent"), /Peta rawan banjir kecamatan/, `${uk[0]}: masalah diajukan tidak tampil`);
+      const lb = await tab.lebihLebar(); assert.ok(lb.sw <= uk[0] + 1, `${uk[0]}: scroll horizontal ${lb.sw}`);
+      assert.ok(!TERLARANG.test(await tab.teks()), `${uk[0]}: teks terlarang`);
+      if (uk[0] !== 1440) continue;
+      await tab.eval("document.querySelector('#kmv-masalah button[data-id]').click()");
+      await tab.tungguFungsi("!!document.querySelector('#kmSIsi [data-ke=\"tervalidasi\"]')", 6000);
+      await tab.eval("document.querySelector('#kmSIsi [data-ke=\"tervalidasi\"]').click()");
+      assert.match(await tab.eval("document.getElementById('kmmCatat').textContent"), /Pilih nilai/, "nilai kosong harus ditolak");
+      await tab.eval("document.querySelectorAll('#kmSIsi select[data-n]').forEach(x => { x.value = '2'; })");
+      await tab.eval("document.querySelector('#kmSIsi [data-ke=\"tervalidasi\"]').click()");
+      await tab.tungguFungsi("!document.getElementById('kmSheet') || document.getElementById('kmSheet').hidden", 8000);
+      assert.deepEqual(galatD2(), [], "galat konsol/CSP di tampilan masalah");
+    }
+    const m = await dunia.DB.prepare("SELECT status, kelas FROM km_masalah WHERE judul = ?").bind(judul).first();
+    assert.equal(m.status, "tervalidasi");
+    assert.ok(m.kelas, "kelas harus terisi setelah validasi");
+  });
+
   /* kontras WCAG dari computed style: warna apa pun yang diterima canvas (oklch, color-mix) diubah ke sRGB lewat piksel */
   const KONTRAS = `(sel) => { const cv = document.createElement("canvas").getContext("2d", {willReadFrequently: true});
     const rgb = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); };
