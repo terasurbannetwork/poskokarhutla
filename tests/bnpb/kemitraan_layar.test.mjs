@@ -390,7 +390,7 @@ if (!CHROME) {
     const f = new FormData(); f.append("data", JSON.stringify(d)); f.append("surat", new File([PDF], "surat.pdf", {type: "application/pdf"}));
     const {body, headers} = await badanPanjang(f);
     const r = await dunia.mf.dispatchFetch(dunia.base + "/api/kemitraan/daftar/kampus", {method: "POST", headers, body}); assert.equal(r.status, 201, await r.text());
-    for (const uk of UKURAN) {
+    for (const uk of [...UKURAN].reverse()) {   // 390 dulu: 1440 menyetujui kampus sehingga tidak lagi Menunggu
       tab.kosongkanGalat();
       await buka("/kemitraan?tampil=kampus", uk);
       await tab.tungguFungsi("!!document.querySelector('#kmv-kampus button[data-s=\"menunggu\"]')", 8000);
@@ -400,7 +400,7 @@ if (!CHROME) {
       const lb = await tab.lebihLebar(); assert.ok(lb.sw <= uk[0] + 1, `${uk[0]}: scroll horizontal ${lb.sw}`);
       assert.ok(!TERLARANG.test(await tab.teks()), `${uk[0]}: teks terlarang`);
       if (uk[0] !== 1440) continue;
-      await tab.eval("document.querySelector('#kmv-kampus button[data-id]').click()");
+      await tab.eval("[...document.querySelectorAll('#kmv-kampus button[data-id]')].find(b => /Menunggu Layar/.test(b.textContent)).click()");
       await tab.tungguFungsi("!!document.querySelector('#kmSIsi [data-kp=\"setujui\"]')", 6000);
       await tab.eval("document.querySelector('#kmSIsi [data-kp=\"setujui\"]').click()");
       await tab.tungguFungsi("!!document.querySelector('#kmTautan input')", 8000);

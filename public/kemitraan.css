@@ -138,10 +138,11 @@
 .km-kmp-seg{margin-bottom:20px}
 .km-kmp-daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
 .km-kmp{display:grid;gap:6px;justify-items:start;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
-.km-kmp span{color:var(--ink2);font-size:13px}
+.km-kmp span{color:var(--ink2);font-size:.8125rem}
 .km-kmp-ag{display:grid;gap:12px}
 .km-kmp-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .km-kmp-a b{flex:1 1 200px}
-.km-catat{margin:8px 0 0;font-size:14px;color:var(--bad)}
+.km-catat{margin:8px 0 0;font-size:.875rem;color:var(--bad)}
 .km-catat.ya{color:var(--ok)}
 .km-salin{width:100%;min-height:44px;padding:0 14px;font:inherit}
+.km-kmp-lembar{display:grid;gap:20px}

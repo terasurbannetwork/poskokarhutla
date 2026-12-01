@@ -12,7 +12,7 @@
     "js:panduan.js": "cangkang KM L2b",
     "js:buku.js": "cangkang KM L3",
     "js:data.js": "cangkang KM tampilan: tiap berkas mendaftar",
-    "js:menu.js": "menu kampus: cadangan sama dengan butir non-token",
+    "js:menu.js": "menu kampus: tanpa daftar tulisan tangan",
     "py:konst.py": "uji:konst",
     "py:kode.py": "uji:kode",
     "js:konst.js": "konst.py dan konst.js identik",
