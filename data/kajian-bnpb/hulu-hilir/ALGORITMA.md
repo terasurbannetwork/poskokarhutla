@@ -22,7 +22,7 @@ DAS gabungan memakai `hulu`, `larutkan`, `sederhana`, dan `validasi` Bukti DAS t
 
 Titik cuplik Hansen: kolom `k*S`, baris kelipatan S (S=4, 120 m) pada ubin 10 derajat; pusat piksel `(kiri + (k*S + 0,5)*PX, atas - (y + 0,5)*PX)`, `PX = 0,00025`. Bobot luas `ha_sel(lat)` seperti sekarang. Hutan awal = tutupan 2000 paling sedikit 30 persen (`T30`); hanya piksel hutan awal yang boleh punya tahun hilang (`tally`).
 
-Penanda tiap titik hutan awal (D1, `penanda`):
+Penanda tiap titik cuplik di dalam DAS, bukan hanya hutan awal (D1, `penanda`; hutan awal dan hilang tetap hanya pada tutupan >= 30; amandemen 1 Des 2026):
 
 ```
 z       = tinggi GLO-30 di pusat piksel DEM yang memuat titik (terdekat), meter; NaN bila nodata

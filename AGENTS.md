@@ -823,6 +823,16 @@ Sebelum menyentuh jejak penanganan per rumah dan per KK sesudah verifikasi (tabe
 
 Aturan berhentinya sama dengan §2.1. Tidak ada tabel rumah rusak kedua dan tidak ada buku kejadian kedua; rumah tidak pernah dicocokkan dari nama atau NIK; data pribadi KK dan koordinat rumah tidak pernah di `public/`, URL, WA, atau halaman verifikasi; uang hanya di `rd_dana` untuk peran berhak; foto hanya dari kamera; riwayat append-only; segel menempel titik beku serah terima dan bukan tanda tangan elektronik; angka tarif stimulan berlabel asumsi-kebijakan sampai teks Juklak 5/2024 ada; kosong tidak pernah jadi nol; tidak pernah menulis "aman" atau "layak huni" sebagai vonis mesin; hibah RR (Perban 4/2024) bukan bagian modul ini; tinjau di `http://localhost:8800/siklus/kejadian`.
 
+### 2.60 Hulu ke hilir per kejadian (Kaji Cepat banjir: hutan hilang menurut lereng, zona, sempadan; hujan per DAS; genangan resmi; bekas longsor): baca dulu, baru bangun
+
+Sebelum menyentuh analisis hulu ke hilir per kejadian, baca dokumen di `data/kajian-bnpb/hulu-hilir/` dengan urutan otoritas ini (kode di `scripts/banjir/hulu_hilir_*.py`, `tests/banjir/hulu_hilir_*`, `hitung_hansen` di `scripts/banjir/bukti_das.py` milik `banjir`; `scripts/siklus/hulu_hilir*.py` dan `public/siklus/hulu_hilir*` milik `siklus`; `scripts/longsor/lereng_kejadian.py` milik `longsor`; `src/siklus_kaji.js` dan migrasinya milik `warga-api`):
+
+1. `KEPUTUSAN-HULU-HILIR.md`: keputusan pemilik, rancangan, dan pertanyaan terbuka dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md`, 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`HH-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Berkas beku sidik J4 dan nowcast tidak disunting; `imerg.py`, `nowcast_jkt.py`, `hulu.py`, `bahaya.py`, `model_lhasa2.py` tidak diubah; GFM satu sumber; angka antarsumber tidak dijumlah; kosong bukan nol; tanpa kalimat sebab dan tanpa "aman"; `hitung_hansen` tanpa penanda wajib identik dengan golden; unduhan data besar hanya sesudah izin pemilik.
+
 ## 3. Bentuk kerja
 
 ### 3.2 Verifier wajib konteks bersih
