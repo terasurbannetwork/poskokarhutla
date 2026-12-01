@@ -132,3 +132,7 @@ public/udara/data/stasiun_asing.json
 public/data/desa_waspada/
 
 _to_delete/
+
+# Pantau Kabar: basis SQLite dan berkas kunci lokal Mac mini tidak pernah masuk repo publik
+*.sqlite*
+*.kunci

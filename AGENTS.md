@@ -117,6 +117,8 @@ ulang yang berubah.
 | Docs Centurisk97 `/docs` | `docs/centurisk97/**`, `scripts/docs/**`, `public/docs/**`, `tests/docs/**` (docs-situs); `src/docs_rute.js` (warga-api) | `public/docs/*.html` dan `cari.json` di-commit; langkah `bangun.py --cek` di `terbit.yml` | `docs-situs` |
 | Pos Komando `/siklus/posko` | `public/siklus/posko*` (siklus); `src/pos_komando*.js`, `src/po_*.js`, migrasi `po_*`, `tests/warga/pos_komando*` (warga-api) | D1 `po_*`, R2 `posko/` | `siklus` |
 | Pengungsian Terpadu `/lapor/data/` | `public/lapor/data/kartu*`, `posko*` (layar-peta); `src/pengungsian*.js`, migrasi `pg_*`, `tests/lapor/pengungsian_*` (warga-api) | D1 `pg_*` | `warga-api` |
+| Surveilans Penyakit `/siklus` | `public/siklus/surveilans*` (siklus); `src/surveilans*.js` (warga-api); `public/inti/surveilans_konst.js` (inti-layar) | D1 `sv_*` | `warga-api` |
+| Rumah Dihuni `/siklus` tab Rumah | `public/siklus/rumah*`, `tests/siklus/rumah_*` (siklus); `src/rumah_dihuni*.js`, migrasi `rd_*`, `tests/warga/rd_*` (warga-api) | D1 `rd_*`, R2 foto | `siklus` |
 
 ### 2.1 SIPPA (pipa portabel karhutla dan banjir): baca dulu, baru bangun
 
@@ -798,6 +800,28 @@ Sebelum menyentuh kartu QR pengungsi, riwayat penempatan `pg_tempat`, kebutuhan 
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PG-*`), `GLOSARIUM.md`.
 
 Aturan berhentinya sama dengan §2.1. QR hanya memuat kode acak, tanpa nama, NIK, HP, umur, atau posko; satu orang tetap satu objek jiwa saat pindah posko, tanpa pencocokan dari nama dan tanpa pindah antarkab (K8); angka standar hanya dari sumber yang dikutip, butir tanpa angka ditulis "angka standar belum ada"; kosong tidak pernah jadi nol dan tidak pernah ditulis "terpenuhi" atau "aman"; distribusi append-only dan tanpa tulis ke stok LogPal; tanpa versi publik; tinjau di `http://localhost:8800/lapor/data/`.
+
+### 2.58 Surveilans Penyakit Pascabencana (diare, ISPA, DBD, leptospirosis di pengungsian dan faskes sekitar kejadian, sinyal ambang, tautan ke Lifeline faskes): baca dulu, baru bangun
+
+Sebelum menyentuh hitungan kasus penyakit per pos pengungsian dan faskes, sinyal waspada, tabel `sv_*`, atau tautan ke status faskes Lifeline, baca dokumen di
+`data/kajian-bnpb/surveilans-penyakit/` dengan urutan otoritas ini (kode di `src/surveilans*.js` dan bagian Surveilans `src/hak.js` milik `warga-api`; `public/inti/surveilans_konst.js` milik `inti-layar`; `public/siklus/surveilans*` milik `siklus`; ringkasan `/bnpb/dalops` milik `ruang-bnpb`; `scripts/umum/surveilans_uji.py` milik `pipa-umum`; `scripts/data/skdr_impor.py` milik `pipa-data`):
+
+1. `KEPUTUSAN-SURVEILANS.md`: keputusan pemilik K1-K2, rancangan D1-D15, pertanyaan terbuka Q1-Q14 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-13), 4. `ALUR.md`, 5. `ALGORITMA.md` (sinyal, data cukup, penyamaran, gerbang), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`SV-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Tiga sumber (pos, faskes, SKDR) tidak pernah dijumlah; tanpa data perorangan; belum lapor tidak pernah nol; sinyal tidak pernah status KLB (penetapan milik dinas kesehatan) dan tidak pernah menulis "aman" atau "bebas penyakit"; ambang berpil hipotesis sampai bersumber dan lolos gerbang; tidak menulis ke Lifeline; tidak ada data di `public/`; tinjau di `http://localhost:8800/siklus`.
+
+### 2.59 Pelacak Rumah Rusak sampai Dihuni (`/siklus` tab Rumah, layar fasilitator `/siklus/rumah-foto`: verifikasi, SK penerima, dana stimulan per tahap, foto progres bergeotag, serah terima bersegel, dihuni, per KK): baca dulu, baru bangun
+
+Sebelum menyentuh jejak penanganan per rumah dan per KK sesudah verifikasi (tabel `rd_*`, tahap terverifikasi sampai dihuni, dana per tahap pencairan, foto progres, titik beku serah terima, segel jenis `rd`, papan per kab dan selisih terhadap meja `rehab` dan Jitupasna), baca dokumen di
+`data/kajian-bnpb/rumah-dihuni/` dengan urutan otoritas ini (kode di `src/rumah_dihuni*.js`, bagian Rumah Dihuni `src/hak.js`, migrasi `rd_*`, `tests/warga/rd_*` milik `warga-api`; `public/siklus/rumah*`, `tests/siklus/rumah_*` milik `siklus`; sambungan segel di `src/segel.js` milik `warga-api`):
+
+1. `KEPUTUSAN-RUMAH.md`: keputusan pemilik K1-K2, rancangan D1-D20, pertanyaan terbuka Q1-Q16 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-15), 4. `ALUR.md`, 5. `ALGORITMA.md` (mesin tahap, impor CSV, tanda, papan, isi beku), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`RD-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Tidak ada tabel rumah rusak kedua dan tidak ada buku kejadian kedua; rumah tidak pernah dicocokkan dari nama atau NIK; data pribadi KK dan koordinat rumah tidak pernah di `public/`, URL, WA, atau halaman verifikasi; uang hanya di `rd_dana` untuk peran berhak; foto hanya dari kamera; riwayat append-only; segel menempel titik beku serah terima dan bukan tanda tangan elektronik; angka tarif stimulan berlabel asumsi-kebijakan sampai teks Juklak 5/2024 ada; kosong tidak pernah jadi nol; tidak pernah menulis "aman" atau "layak huni" sebagai vonis mesin; hibah RR (Perban 4/2024) bukan bagian modul ini; tinjau di `http://localhost:8800/siklus/kejadian`.
 
 ## 3. Bentuk kerja
 
