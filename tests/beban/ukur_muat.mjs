@@ -30,6 +30,7 @@ async function ukur(url) {
   const kirim = (method, params = {}, sessionId) => new Promise(r => { const i = ++id; tunggu.set(i, r); sock.send(JSON.stringify({id: i, method, params, ...(sessionId ? {sessionId} : {})})); });
   const {targetId} = await kirim("Target.createTarget", {url: "about:blank"});
   sesi = (await kirim("Target.attachToTarget", {targetId, flatten: true})).sessionId;
+  await kirim("Browser.setDownloadBehavior", {behavior: "deny"});   // uji beban tidak pernah menaruh berkas di ~/Downloads pemilik
   await kirim("Network.enable", {}, sesi); await kirim("Network.setCacheDisabled", {cacheDisabled: true}, sesi);
   const t0 = Date.now(); terakhir = t0;
   await kirim("Page.navigate", {url}, sesi);
