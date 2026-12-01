@@ -6,7 +6,7 @@ public/data/dibi_kejadian.json (365 hari), meja rehab di D1 (SATU kueri `wrangle
   - sisa = 90 - (hari ini - hari-0); kelas: selesai (tgl_r3p tercatat di meja untuk salah satu nomor SK), hijau sisa > 30, kuning 1 sampai 30, merah sisa <= 0
   - dampak = DIBI kab itu pada rentang [hari-0, berakhir terakhir], jenis sama (RB, RS, RR, jembatan); di luar jendela DIBI = "belum ada data", bukan 0
   - layak bila RB + RS >= 100 atau jembatan >= 1; beban (juta) = RB x 60 + RS x 30 + RR x 15; urut: merah, kuning, hijau, selesai, lalu beban menurun
-  - hanya kejadian ber-hari-0 dalam 365 hari terakhir dibuat baris (selaras jendela DIBI); yang lebih tua hanya dihitung jumlahnya
+  - semua kejadian jadi baris; rentang yang keluar dari jendela DIBI (mulai sebelum dari, atau berakhir sesudah sampai) berdampak None, berlabel "dampak di luar jendela DIBI"
 Gagal membaca D1 = galat jelas, keluaran kemarin tetap di R2.
 
   python3 -I scripts/bnpb/unit/rrx1.py --cek
@@ -24,7 +24,6 @@ import wil1  # noqa: E402
 
 AKAR = rapor.AKAR
 D = os.path.join(AKAR, "public", "data")
-LATAR_HARI = 365
 URUT = {"merah": 0, "kuning": 1, "hijau": 2, "selesai": 3}
 NAMA_KELAS = {"merah": "Merah, lewat 90 hari", "kuning": "Kuning, sisa 1 sampai 30 hari", "hijau": "Hijau, sisa lebih dari 30 hari", "selesai": "Selesai, R3P tercatat"}
 SQL = "SELECT prov, kab, data, status FROM meja_catatan WHERE meja = 'rehab' AND dummy = 0"
@@ -69,8 +68,8 @@ def kelas(sisa, selesai):
 
 
 def dampak(dibi, kab, jenis, dari, sampai):
-    """RB, RS, RR, jembatan dari baris DIBI resmi; None bila rentang di luar jendela DIBI (kosong bukan 0)."""
-    if dari < _tgl(dibi["dari"]):
+    """RB, RS, RR, jembatan dari baris DIBI resmi; None bila rentang keluar dari jendela DIBI di salah satu ujung (parsial = tidak lengkap, bukan 0)."""
+    if dari < _tgl(dibi["dari"]) or sampai > _tgl(dibi["sampai"]):
         return None
     t = {"rb": 0, "rs": 0, "rr": 0, "jembatan": 0}
     for r in dibi["kejadian"]:
@@ -82,11 +81,8 @@ def dampak(dibi, kab, jenis, dari, sampai):
 
 def bangun(sk, dibi, r3p_ref, hari_ini):
     batas, layak_rumah, tarif = jam.nilai("r3p"), jam.nilai("r3p_layak_rumah"), jam.nilai("tarif_stimulan_juta")
-    rows, lama = [], 0
+    rows = []
     for e in gabung(sk, hari_ini):
-        if (hari_ini - e["hari0"]).days > LATAR_HARI:
-            lama += 1
-            continue
         sisa = batas - (hari_ini - e["hari0"]).days
         dm = dampak(dibi, e["kab"], e["jenis"], e["hari0"], e["akhir"])
         beban = layak = None
@@ -99,8 +95,9 @@ def bangun(sk, dibi, r3p_ref, hari_ini):
     jn = lambda r, k: None if r["dampak"] is None else r["dampak"][k]
     tabel = [{"kab": r["nama_kab"], "jenis": wil1.label_jenis(r["jenis"]), "hari0": r["hari0"].isoformat(), "sisa": r["sisa"], "kelas": NAMA_KELAS[r["kelas"]],
               "rb": jn(r, "rb"), "rs": jn(r, "rs"), "rr": jn(r, "rr"), "jembatan": jn(r, "jembatan"), "beban": r["beban"],
-              "layak": "belum ada data" if r["layak"] is None else "ya" if r["layak"] else "tidak", "sk": "; ".join(x for x in r["sk"] if x) or "nomor SK tidak tercatat"} for r in rows]
-    ka = [{"k": "kejadian", "label": "Kejadian tanggap darurat setahun terakhir", "nilai": len(rows)},
+              "layak": "belum ada data" if r["layak"] is None else "ya" if r["layak"] else "tidak",
+              "ket": "dampak di luar jendela DIBI" if r["dampak"] is None else "dampak dari DIBI", "sk": "; ".join(x for x in r["sk"] if x) or "nomor SK tidak tercatat"} for r in rows]
+    ka = [{"k": "kejadian", "label": "Kejadian tanggap darurat tercatat", "nilai": len(rows)},
           {"k": "merah", "label": "Lewat 90 hari tanpa R3P tercatat", "nilai": n("merah")},
           {"k": "kuning", "label": "Sisa 1 sampai 30 hari", "nilai": n("kuning")},
           {"k": "selesai", "label": "R3P tercatat", "nilai": n("selesai")}]
@@ -110,6 +107,7 @@ def bangun(sk, dibi, r3p_ref, hari_ini):
              {"k": "rs", "label": "Rusak sedang", "angka": True}, {"k": "rr", "label": "Rusak ringan", "angka": True}, {"k": "jembatan", "label": "Jembatan", "angka": True},
              {"k": "beban", "label": "Beban stimulan kasar (juta Rp)", "angka": True, "title": "RB x 60 + RS x 30 + RR x 15"},
              {"k": "layak", "label": "Layak didampingi", "title": f"RB + RS minimal {layak_rumah} rumah atau minimal 1 jembatan"},
+             {"k": "ket", "label": "Keterangan dampak", "title": "kosong bukan nol: rentang yang keluar dari jendela DIBI tidak dihitung"},
              {"k": "sk", "label": "Nomor SK sumber", "title": "semua SK tanggap darurat yang digabung"}]
     k1 = rapor.kartu(
         id="rrx1-jam", sistem="RRX-1", pil="Jam pascabencana", ikon="kalender", judul="Jam 90 hari R3P per kab/kota", angka=ka, kolom=kolom, baris=tabel,
@@ -119,7 +117,7 @@ def bangun(sk, dibi, r3p_ref, hari_ini):
     sumber = [{"nama": "Status keadaan darurat bencana (BNPB)", "url": "repo:public/data/status_darurat.json", "diambil": hari_ini.isoformat(), "lisensi": "data publik BNPB"},
               {"nama": "DIBI BNPB (dibi.bnpb.go.id)", "url": "repo:public/data/dibi_kejadian.json", "diambil": dibi["sampai"], "lisensi": "data publik DIBI"}]
     b = rapor.berkas([k1], sumber)
-    b["data"] = {"hari": hari_ini.isoformat(), "kejadian": len(rows), "lebih_tua_dari_setahun": lama, "dibi_dari": dibi["dari"], "dibi_sampai": dibi["sampai"]}
+    b["data"] = {"hari": hari_ini.isoformat(), "kejadian": len(rows), "di_luar_jendela_dibi": sum(r["dampak"] is None for r in rows), "dibi_dari": dibi["dari"], "dibi_sampai": dibi["sampai"]}
     return b
 
 
@@ -179,11 +177,17 @@ def cek():
     sks = [sk("N1", "11.01", "2026-10-22", "2026-10-30"), sk("N2", "11.02", "2026-10-22", "2026-10-30"), sk("N3", "11.03", "2026-10-22", "2026-10-30"),
            sk("TUA", "11.04", "2025-01-01", "2025-01-10"), sk("LUAR", "11.05", "2025-12-01", "2025-12-05")]
     b = bangun(sks, dibi, set(), H)
-    assert b["data"]["kejadian"] == 4 and b["data"]["lebih_tua_dari_setahun"] == 1, b["data"]
+    assert b["data"]["kejadian"] == 5 and b["data"]["di_luar_jendela_dibi"] == 1, b["data"]   # TUA 2025-01 tetap baris, dampak None
     t = {r["kab"]: r for r in b["kartu"][0]["baris"]}
     assert t["Kab 11.01"]["beban"] == 40 * 60 + 70 * 30 + 200 * 15 == 7500 and t["Kab 11.01"]["layak"] == "ya" and t["Kab 11.01"]["rb"] == 40
     assert t["Kab 11.02"]["layak"] == "ya" and t["Kab 11.03"]["layak"] == "tidak" and t["Kab 11.01"]["sk"] == "N1"
     assert t["Kab 11.05"]["rb"] == 0, "di dalam jendela DIBI tanpa baris = 0 yang dihitung"
+    tt = t["Kab 11.04"]
+    assert tt["kelas"] == "Merah, lewat 90 hari" and tt["rb"] is None and tt["layak"] == "belum ada data" and tt["ket"] == "dampak di luar jendela DIBI", tt
+    assert b["kartu"][0]["baris"][0]["kab"] in ("Kab 11.04", "Kab 11.05"), "merah tampil di atas"
+    # rentang melewati dibi.sampai (berakhir sesudah 2026-11-23): parsial = None, bukan 0 dan bukan "tidak layak"
+    par = bangun([sk("P", "11.06", "2026-11-20", "2026-12-05")], dibi, set(), H)["kartu"][0]["baris"][0]
+    assert par["rb"] is None and par["layak"] == "belum ada data" and par["beban"] is None, par
     luar = bangun(sks, {**dibi, "dari": "2026-01-01"}, set(), H)
     tl = {r["kab"]: r for r in luar["kartu"][0]["baris"]}
     assert tl["Kab 11.05"]["rb"] is None and tl["Kab 11.05"]["layak"] == "belum ada data", "di luar jendela DIBI bukan 0"
@@ -204,7 +208,7 @@ def cek():
     rapor.periksa_berkas({"dibuat": "2026-11-26T03:00:00Z", "basi_jam": 48, **nyata})
     teks = json.dumps(nyata, ensure_ascii=False)
     assert "·" not in teks and not re.search(r"\baman\b", teks, re.I)
-    print(f"rrx1.py --cek: lulus (data nyata {nyata['data']['kejadian']} kejadian setahun terakhir, {nyata['data']['lebih_tua_dari_setahun']} lebih tua tidak dibuat baris)")
+    print(f"rrx1.py --cek: lulus (data nyata {nyata['data']['kejadian']} kejadian, {nyata['data']['di_luar_jendela_dibi']} dampak di luar jendela DIBI)")
 
 
 if __name__ == "__main__":

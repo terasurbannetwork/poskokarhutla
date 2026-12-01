@@ -75,7 +75,7 @@ Singkatan: KP, PRD, AL (ALUR), ALG, PD, DS, DT, KM, RU. Versi 1.0, 30 Okt 2026.
 | KM-D01 | Rute daftar, masuk, atur sandi, kode anggota | warga-api | W | L | selesai |
 | KM-D02 | Halaman daftar + masuk | kampus | L | M | selesai (c9eb3596e; `public/kemitraan/daftar.*`, `masuk.*`) |
 | KM-D03 | Halaman saya (anggota) | kampus | L | M | belum |
-| KM-D04 | Tampilan Kampus + perjanjian | kampus | L | M | belum |
+| KM-D04 | Tampilan Kampus + perjanjian | kampus | L | M | selesai (tanpa bar pakar dan skor keaktifan) |
 | KM-D05 | Rute kampus, perjanjian, kode BPBD | warga-api | W | M | selesai |
 | KM-D06 | Skor keaktifan kampus | warga-api | W | S | belum |
 | KM-E01 | Rute donor + panggilan donor | warga-api | W | S | belum |

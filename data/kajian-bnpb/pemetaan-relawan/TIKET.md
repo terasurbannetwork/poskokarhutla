@@ -49,3 +49,19 @@ Catatan baca (bukan vonis): tiga dari empat kota jatuh tepat di bawah 0,6 (0,58 
 2. Perkirakan persen bangunan di citra yang sudah punya poligon OSM, tulis `persen_osm_perkiraan` dan `kelas_manual` (`tipis` di bawah 60 persen, `sedang` 60 sampai 85 persen, `memadai` di atas 85 persen). Petak tak terbaca: pindah ke petak 2 lalu 3 dan tulis nomornya di `petak_dipakai`; bila ketiganya tak terbaca tulis `tak terbaca`.
 3. Jangan membuka `kunci_mesin.json` sebelum kesepuluh baris terisi.
 4. Jalankan `python3 -I scripts/pemetaan/uji_jujur.py --vonis`. Cocok 7 dari 10 ke atas = `lulus`; di bawahnya = `gagal`, dan ambang baru diuji dengan undian baru (benih 20261127), tidak dengan lembar ini. Vonis diulang pemeriksa bersih `validasi-model` sebelum pil dilepas.
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| HR-01, HR-02, HR-03 | selesai | f6b8c298b |
+| HR-04 | selesai | 34b1f791e |
+| HR-05 | tertahan | a974941c7: mesin dan kriteria T10 selesai; kelas manual diisi pemilik, lalu `python3 -I scripts/pemetaan/uji_jujur.py --vonis` |
+| HR-06 | selesai | ce11af723 (migrasi 0149) |
+| HR-07 | selesai | 092617d89 |
+| HR-08 | belum | rute `src/pemetaan.js` belum ada; menunggu Q1 dan Q2 |
+| HR-09 | belum | menunggu HR-08 |
+| HR-10 | tertahan | keputusan pemilik (Q5) |
+| HR-11 | selesai | b4e6e90fc (`.github/workflows/pemetaan.yml`) |
+| HR-12 | tertahan | pemilik menerapkan migrasi 0149 di D1 produksi |
+| HR-13 | belum | menunggu HR-08 |

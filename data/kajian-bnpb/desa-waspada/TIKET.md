@@ -34,3 +34,13 @@ Subagen tidak commit dan tidak push; sesi induk yang melakukannya (AGENTS §9). 
 - Jangan menyebut peluang kab/kota sebagai peluang desa.
 - Jangan menjumlah titik dari dua definisi (VIIRS n/h dan angka utama).
 - Jangan menyalahkan desa: tidak ada kata sebab atau pelaku.
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| DW-00 | selesai | 477dc99be |
+| DW-01 sampai DW-05, DW-07, DW-09, DW-10 | selesai | 7fe81a577 |
+| DW-06 | belum | tidak dikerjakan sebelum diminta |
+| DW-08 | selesai | tautan publik (4c06d54f7, menu di 06d9abc68) |
+| DW-11 | belum terverifikasi | terbit dan pemantauan berkas langsung tidak dicek |

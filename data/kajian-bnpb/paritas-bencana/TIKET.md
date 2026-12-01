@@ -242,3 +242,108 @@ Pengecualian dan baris tertahan:
 | PB-61.19 NOAA ISD, PB-61.22 Pasut BIG | ditunda sampai ada bukti perlu |
 | PB-65.3 ukur 375 px `/laporan-konsesi` dan `/statistik` | butuh pemilik masuk dulu di `http://localhost:8800` (`docs/OUTSTANDING.md`) |
 | PB-65.4 kolom Lisensi kredit data `/tentang` | lisensi tiap sumber belum tercatat di `docs/multi-bencana/DATA-PUBLIK.md` bagian C (116 baris) |
+
+## Status 1 Des 2026
+
+Diperiksa dari pesan commit bertanda ID (subjek commit). Tiket anak PB-61.n, PB-68.n, PB-81.n mengikuti induknya; PB-68 punya belasan commit (PB-68.5, PB-68.7, PB-68.8, PB-68.10 dan lainnya). Pemeriksa bersih per tiket tidak dicek ulang di sini.
+
+| Tiket | Status |
+| --- | --- |
+| PB-01 | selesai (8f0179871, 1d9ac048f) |
+| PB-02 | selesai (25df27ff9) |
+| PB-03 | selesai (cca3fc179) |
+| PB-04 | selesai (d9425ae1d, 97a25c40b) |
+| PB-05 | selesai (0b23a9932) |
+| PB-06 | selesai (e6c89c3d0) |
+| PB-07 | selesai (0904b1ceb) |
+| PB-08 | selesai (0e6748792) |
+| PB-09 | selesai (c8ddaa3ec) |
+| PB-10 | selesai (c58a43f9a) |
+| PB-11 | selesai (0c1d1d26f, e6b84a46a) |
+| PB-12 | selesai (26e0bc463, 0c1d1d26f) |
+| PB-13 | selesai (3451b407b) |
+| PB-14 | selesai (a6f5b509c) |
+| PB-15 | selesai (8ef2a74fe) |
+| PB-16 | selesai (cecaf3b18) |
+| PB-17 | selesai (8a73795da) |
+| PB-18 | selesai (cbf185b2e) |
+| PB-19 | selesai (45e899a1f) |
+| PB-20 | selesai (26e0bc463) |
+| PB-21 | selesai (e46e616af) |
+| PB-22 | selesai (8fba90849) |
+| PB-23 | selesai (4e408528f) |
+| PB-24 | selesai (5c2d5accd, 29fb58a17) |
+| PB-25 | selesai (4f2278206) |
+| PB-26 | selesai (617a1c988) |
+| PB-27 | selesai (9a303d7df, 1c8cede56) |
+| PB-28 | selesai (b3090e1aa) |
+| PB-29 | selesai (aa6f169e9, 0f800ec35) |
+| PB-30 | selesai (1ee930133) |
+| PB-31 | selesai (7077acf2a) |
+| PB-32 | selesai (7d7c76ad1) |
+| PB-33-0 | selesai (6b9751be5, 1fe149752) |
+| PB-33 | selesai (6b9751be5, 1fe149752) |
+| PB-34a | selesai (94163fe87) |
+| PB-34b | belum terverifikasi |
+| PB-35 | selesai (3d1f4fa87, 928ec268e) |
+| PB-36a | selesai (5aa2dd4a3, 0dcd58e2e) |
+| PB-36b | selesai (5aa2dd4a3, 0dcd58e2e) |
+| PB-36c | selesai (5aa2dd4a3, 0dcd58e2e) |
+| PB-37 | selesai (3f97eb81c, 9c92f8bf7) |
+| PB-38a | selesai (f67cb1c0b, 5aa2dd4a3) |
+| PB-38b | selesai (f67cb1c0b, 5aa2dd4a3) |
+| PB-38c | selesai (f67cb1c0b, 5aa2dd4a3) |
+| PB-39 | selesai (3f97eb81c, 9c92f8bf7) |
+| PB-40 | selesai (0dcd58e2e, e76543dd9) |
+| PB-41 | selesai (3f97eb81c, 9c92f8bf7) |
+| PB-42 | selesai (1da09fcf0) |
+| PB-43 | selesai (3f97eb81c, 9c92f8bf7) |
+| PB-44 | selesai (76d2bc501) |
+| PB-45 | selesai (3f97eb81c, 9c92f8bf7) |
+| PB-46a | selesai (5aa2dd4a3, 0dcd58e2e) |
+| PB-46b | selesai (5aa2dd4a3, 0dcd58e2e) |
+| PB-46c | selesai (5aa2dd4a3, 0dcd58e2e) |
+| PB-47 | selesai (f3e164bda, 3aa3632e9) |
+| PB-48 | selesai (54d592839) |
+| PB-49 | selesai (e963ab514) |
+| PB-50 | selesai (e628c1314) |
+| PB-51 | selesai (05fc6ca76, cfb73c8b9) |
+| PB-52 | selesai (0d50b943c, 5b7bbb479) |
+| PB-53 | selesai (6b4a64c15) |
+| PB-54a | selesai (14e278c19, 94ade9f9a) |
+| PB-54b | selesai (14e278c19, 94ade9f9a) |
+| PB-55 | selesai (698d7e20b) |
+| PB-56 | selesai (a91b4cbb1) |
+| PB-57 | selesai (96391c8c2) |
+| PB-58 | selesai (2c6d5b547) |
+| PB-59 | selesai (073af270f) |
+| PB-60 | selesai (08631714c) |
+| PB-61 | selesai (8e32d59e7) |
+| PB-62 | selesai (ffbb1ca9c) |
+| PB-63 | selesai (b2fbc310d, ff293838d) |
+| PB-64 | selesai (77b4ce72d) |
+| PB-65 | selesai (82111b77f) |
+| PB-66 | selesai (c8b6959c7) |
+| PB-67 | selesai (d6df57bd4) |
+| PB-69 | selesai (a5f28d77d) |
+| PB-70 | selesai (997f46673) |
+| PB-71 | selesai (8cc1c14ea) |
+| PB-72 | selesai (abeb8edf7) |
+| PB-73 | selesai (b587eb203, 7280c6567) |
+| PB-74 | selesai (0b2079bfa) |
+| PB-75 | selesai (f75abe2f8) |
+| PB-76 | selesai (ed1d0aec8) |
+| PB-77 | selesai (d5be8bc91) |
+| PB-78 | selesai (c9a04acb1) |
+| PB-79a | selesai (27b5dc3bd, c9a04acb1) |
+| PB-79b | selesai (27b5dc3bd, c9a04acb1) |
+| PB-79c | selesai (27b5dc3bd, c9a04acb1) |
+| PB-80 | belum terverifikasi |
+| PB-82 | diputuskan pemilik 16 Nov 2026: dibiarkan dobel, tanpa perubahan berkas |
+| PB-81 | selesai (90a1642f0, 8acc9060f) |
+| PB-83 | selesai (c10b4a01a, d3b0d0736) |
+| PB-84 | selesai (8e0348173) |
+| PB-85 | selesai (b9a7b0b30) |
+| PB-86 | selesai (b9a7b0b30) |
+
+Tertahan pada pemilik: pertanyaan terbuka Q lain di `KEPUTUSAN-PARITAS.md`, antara lain Q23 (ambang aktivasi Pusdalops); migrasi paket ini (0130, 0131, 0137 dan seterusnya) diterapkan pemilik di D1 produksi (belum terverifikasi sudah diterapkan).

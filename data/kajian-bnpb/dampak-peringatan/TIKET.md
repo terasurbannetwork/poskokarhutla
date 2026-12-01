@@ -41,3 +41,33 @@ Kerjakan urut menurut kolom Menunggu. Tiap tiket hanya cakupannya. Bukti siap = 
 - Kandidat paket berikutnya, bukan tiket di sini: kartu ONI dan IOD, debit GloFAS, rekomendasi per audiens (Q7), status asap dan gelombang, Laporan Berkala (Q14).
 - Selama DP-07 belum lulus (n kurang dari 30 atau selang menyentuh nol), semua layar tampil dengan pil hipotesis; layar tidak dihambat menunggu uji. Karhutla tetap hipotesis sampai `ujibalik_status.json` lulus.
 - Subagen tidak commit dan tidak push; sesi induk yang melakukannya.
+
+## Status 1 Des 2026
+
+Diperiksa dari commit; semua tiket yang tidak digabung atau ditutup sudah ada commit-nya.
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| DP-00, DP-01 | selesai | 5a4f2930a |
+| DP-02, DP-02b | selesai | 13b04f88e, eadf83cfd, 70c89b5c2 |
+| DP-03, DP-04, DP-25 | selesai | 81b3ad2f0, 107c77aba |
+| DP-05 | selesai | ec9ae9a72 |
+| DP-06 | selesai | 7705bffc8 |
+| DP-07 | selesai (tetap hipotesis) | daa895c73; uji balik jalan, pil hipotesis berlaku sampai lulus |
+| DP-08 | selesai | 19c17289b, 52bc98fda |
+| DP-09 | selesai | 0f8791fdd, 184fdea2b |
+| DP-10, DP-23 | selesai | fbe9af232 |
+| DP-11 | selesai | c0b73319a |
+| DP-12, DP-15, DP-16 | selesai | a68e40806 |
+| DP-13 | selesai di kode | 89f51cea7; migrasi 0184 menunggu diterapkan pemilik di D1 produksi (pemicu lama tetap jalan tanpa migrasi) |
+| DP-14 | selesai | af2b6041d |
+| DP-17 | selesai | 7de19f468, 9f988ee95 |
+| DP-18 | selesai | 9290867d4 |
+| DP-19 | digabung ke DP-18 | |
+| DP-20 | selesai | 2b964d440 |
+| DP-21 | selesai | 366d7a755 |
+| DP-22 | selesai | 117c1698a |
+| DP-24 | ditutup (K16) | hanya CAP BMKG |
+| DP-26 | selesai | 8295322c0, 1d09bf453 |
+| DP-27 | selesai | 84793f0c5 |
+| DP-28 | selesai | ef0a48f4e |

@@ -92,3 +92,25 @@ Tahap A sampai C sudah tayang di centurisk97.id (deploy b02f6632). Sisa di bawah
 | OS-4 | LP-048: gabung `/relawan/saya`, `/lacak`, regu `/lapangan` ke `/petugas` | menunggu keputusan lingkup pemilik | belum setara; daftar yang kurang di KEPUTUSAN-LAPANGAN.md bagian D |
 | OS-5 | Rute langsung ringkasan logbook petugas untuk sitrep hari berjalan | `warga-api` | sekarang kartu sitrep hanya tampil di arsip 07.00 WIB |
 | OS-6 | Gateway WA masih dijalankan dari salinan iCloud `~/Documents/GitHub/poskokarhutla/scripts/wa/gateway`; pindahkan ke `~/Developer/poskokarhutla` | pemilik + agent `wa-bot` | iCloud sempat mengosongkan 1.111 berkas pustakanya |
+
+## Status 1 Des 2026
+
+Tahap A sampai C tayang 3 Nov 2026 (deploy b02f6632, lihat Outstanding). Tiket di repo ini jarang ditandai ID di pesan commit, jadi status memakai bukti berkas: `src/lapangan*.js`, `src/foto_lapangan.js`, `public/petugas/**`, `scripts/lapangan/**`, `tests/lapangan/**`, migrasi 0095, 0097, 0101, 0105.
+
+| Tiket | Status | Keterangan |
+| --- | --- | --- |
+| LP-001 sampai LP-006 | selesai | |
+| LP-007 | tertahan | CSV pegawai dari Biro SDM dan teks persetujuan final (pemilik) |
+| LP-008, LP-018, LP-026 | belum terverifikasi | penerapan 0095, 0097, 0098 ke D1 produksi; deploy 3 Nov menyiratkan sudah, tidak dicek ke produksi |
+| LP-010 sampai LP-016 | selesai | |
+| LP-017 | tertahan | uji perangkat tanda yaw dan pitch di HP Android (OS-3, pemilik) |
+| LP-020 sampai LP-024 | selesai | |
+| LP-025 | tertahan | kalibrasi ambang dari 200 pasang sah (OS-3); `scripts/lapangan/kalibrasi.py` ada |
+| LP-030 sampai LP-033 | selesai | |
+| LP-040 sampai LP-046 | selesai | `kitTugas`, `pengingat`, `konfirmasiGenangan` ada di kode |
+| LP-047 | sebagian | kartu sitrep hanya di arsip 07.00 WIB; rute ringkasan langsung belum (OS-5) |
+| LP-048 | tertahan | OS-4, menunggu keputusan lingkup pemilik |
+| LP-049 | selesai | `RETENSI_FOTO_MS` di `src/lapangan_konst.js`, `bersihkanLapangan` di `src/lapangan_panel.js` |
+| OS-1, OS-2, OS-3, OS-6 | tertahan | pemilik (kunci `WA_KUNCI`, secret `LAPANGAN_TOKEN`, uji HP, pindah gateway dari iCloud) |
+| OS-4 | tertahan | keputusan pemilik |
+| OS-5 | belum | `warga-api` |

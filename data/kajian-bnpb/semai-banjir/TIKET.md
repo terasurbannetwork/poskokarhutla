@@ -76,3 +76,25 @@ SB-00 → SB-01 → SB-02 → SB-03 → SB-04 → SB-05 → SB-06 → SB-07 → 
 Fase 5: SB-30 dan SB-31 dulu (boleh bersamaan bila berkas tidak beririsan, keduanya di `semai.py` jadi berurutan), SB-32 bersamaan, lalu SB-33, SB-34, SB-35.
 SB-11 boleh berjalan bersamaan dengan Fase 2 dan 3 (berkas tidak beririsan). SB-12 dan SB-13 baru boleh mulai sesudah commit PRAREG
 SB-11 ada di `main`, karena SB-12 sudah menyentuh data baseline. SB-02 dan SB-06 boleh bersamaan. SB-01 selalu pertama di antara tiket mesin.
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| SB-00 | belum terverifikasi | gerbang paket modul; paket dokumen ada |
+| SB-01 | selesai | ce80ba9ba |
+| SB-02 | selesai | e052c802d |
+| SB-03 | selesai | 959c05995 |
+| SB-04 | selesai | f229d0f20, 3f41619e3 |
+| SB-05 | selesai | 862139ced (`semai.yml`, langkah Semai banjir) |
+| SB-06 | selesai | b590479c2 (migrasi `op_semai_sasaran`; penerapan 0181 dan 0182 di D1 produksi oleh pemilik, belum terverifikasi) |
+| SB-07 | selesai | e87490654, 22b42c0ec, 38bc6d2a3 |
+| SB-08 | selesai | a38a98d67 (tinjauan pemilik menunggu) |
+| SB-09 | selesai | fdae07ae4 |
+| SB-10, SB-14 | selesai | 265954ed1, 1e271473d |
+| SB-11 | selesai | ba76f7b3f (PRAREG-A dikunci sebelum data hujan) |
+| SB-12 | selesai | 6e5c7fbc7 |
+| SB-13 | sebagian | b25654397; HASIL-A menunggu server CHIRPS |
+| SB-15 | selesai | f43c39fa6 |
+| SB-30 sampai SB-35 | selesai | 090ec5ce0, 78ac23dc7, ac2852536, b78310a23, 9c35898c0, d9c6f713d |
+| SB-20 sampai SB-25 | tertahan | Q11, Q9, Q10, Q4, akun JAXA (Q1), jawaban BMKG |

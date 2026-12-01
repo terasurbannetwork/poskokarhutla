@@ -21,3 +21,23 @@ Kerjakan urut; tiap tiket hanya cakupannya.
 | PH-14 | `/docs` metode dan sumber | `docs-situs` | `python3 -I scripts/docs/bangun.py --cek` |
 | PH-15 | Gerbang U9 | `penulis-gerbang` | U9 |
 | PH-16 | Pemeriksaan bersih: `validasi-model` (K baru, BDG), `security-reviewer` dan `guard-api` (rute), `inp-reviewer` dan `selera-angka` (layar) | pemeriksa | laporan |
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| PH-00 | selesai | 8ad795311 |
+| PH-01, PH-04, PH-07, PH-09 | selesai | 797e2fae9 |
+| PH-02 | selesai | 574cf999d |
+| PH-03 | selesai dengan simpangan | `scripts/data/iklim.py` memakai DMI dari OISST; cadangan BoM sengaja tidak dipakai karena situsnya memblokir akses otomatis (403) |
+| PH-05 | selesai | 32c37c44f |
+| PH-06 | selesai | 1543ad885 |
+| PH-08 | selesai | 83a338e19 |
+| PH-10, PH-13 | selesai | fc9371f35 |
+| PH-11 | selesai | b2929c49e |
+| PH-12 | selesai | b3d2fbd13 |
+| PH-14 | selesai | fadbab5fb, fc9371f35 |
+| PH-15 | selesai | 2e03fea61 |
+| PH-16 | selesai | 70d6fb5c7, f43611636 |
+
+Catatan: pemasangan layar sudah dialihkan ke mode Peringatan `/lapor` (K7).
