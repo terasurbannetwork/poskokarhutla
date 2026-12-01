@@ -873,7 +873,10 @@ def bab7(periode, kode, m):
     rw = m.get("riwayat")
     s = {"asal": "logbook_riwayat", "tarik": _tarik(rw or {}), "status": "belum_ada"}
     pel = {"status": "belum_ada"}
-    if rw and rw.get("tahun_penuh") and rw.get("kab"):
+    # Riwayat yang memuat tahun bulan sasaran B+1 (rakit ulang periode lama) = in-sample: tidak dipakai, bukan dihitung diam-diam.
+    if rw and rw.get("tahun_penuh") and rw.get("kab") and max(int(t) for t in rw["tahun_penuh"]) >= int(geser("bulanan", kode, 1)[:4]):
+        s["catatan"] = "riwayat memuat tahun bulan sasaran, peluang tidak dihitung"
+    elif rw and rw.get("tahun_penuh") and rw.get("kab"):
         s.update(status="ok", tahun_penuh=[int(t) for t in rw["tahun_penuh"]])
         pel = {"status": "ok", "asal": "logbook_riwayat", "tahun_penuh": s["tahun_penuh"], "mutu": "hipotesis",
                "aturan": f"paling sedikit separuh dari {len(rw['tahun_penuh'])} tahun penuh logbook Pusdalops mencatat kejadian di bulan itu",
@@ -1313,6 +1316,8 @@ def uji():
     ok(des["bulan"] == "2026-12" and des["banjir"]["kab_n"] == 1 and des["banjir"]["kab"][0]["nama"] == "Nias" and des["longsor"]["kab_n"] == 0, "H14 Desember")
     ok(peluang_bulan(rw, "2027-01")["gabung_n"] == 0 and bab7("bulanan", "2026-12", {"riwayat": rw})[0]["peluang"]["bulan"][0]["bulan"] == "2027-01", "B+1 lintas tahun")
     ok(b7["peluang"]["mutu"] == "hipotesis" and s7["status"] == "ok" and s7["tahun_penuh"][0] == 2014 and s7["tarik"] == "2026-11-01", "peluang hipotesis")
+    bL, sL = bab7("bulanan", "2025-10", {"riwayat": rw})
+    ok(bL["peluang"] == {"status": "belum_ada"} and sL["status"] == "belum_ada" and "catatan" in sL, "rakit ulang 2025 dengan riwayat memuat 2025: peluang tidak dihitung")
     b7, s7 = bab7("bulanan", "2026-10", {})
     ok(b7["peluang"] == {"status": "belum_ada"} and b7["enso"] == {"status": "belum_ada"} and s7["status"] == "belum_ada" and BUKAN_BMKG in b7["catatan"], "tanpa riwayat bukan 0")
     # ALGORITMA 6 hujan B+1: hanya tampil, fit tidak lulus = hipotesis; tanpa butir = belum_ada

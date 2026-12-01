@@ -539,8 +539,10 @@ function blokRingkas(A, I, ctx) {
     harian ? {w: "data", v: n(b2.sebelumnya?.hot), ket: "hotspot kemarin"} : {w: "karhutla", v: n(b2.puncak?.hot), ket: `puncak harian, ${tgl(b2.puncak?.tanggal)}`},
     harian ? {w: "data", v: H.angka(b2.rerata_7?.hot, 1), ket: "rerata hotspot per hari, 7 hari sebelumnya"} : {w: "data", v: n(b2.sebelumnya?.hot), ket: "hotspot minggu sebelumnya"},
     {w: "erupsi", v: ha(b2.belum), ket: `belum padam pada ${tgl(b2.akhir?.tanggal)}`}]));
-  if (!harian) t(gambar(No.gambar(), `Hotspot harian, ${nama}`, batang((b2.harian || []).map(h => ({x: String(+h.tanggal.slice(8)), judul: tgl(h.tanggal), v: h.hot ?? null, kosong: "-",
+  if (!harian) t(gambar(No.gambar(), `Hotspot harian, ${nama}`, batang((b2.harian || []).map(h => ({x: String(+h.tanggal.slice(8)), judul: tgl(h.tanggal), v: h.hot ?? null, kosong: "tanpa data",
     warna: h.tanggal === b2.puncak?.tanggal ? "--lb-merah" : "--lb-oranye"}))), {sumber: SKAR}));
+  /* peta ringkas mingguan (PRD 2, sisa LB-11): kelas hotspot per provinsi dari berkas angka yang sama dengan bulanan */
+  if (!harian && (b2.prov || []).some(p => p.kelas != null)) t(gambar(No.gambar(), `Sebaran hotspot per provinsi, ${nama}`, peta(ctx.geo, A), {legenda: legendaKelas(A), sumber: SKAR}));
   const pk = (b2.prov || []).filter(p => p.hot > 0).slice(0, harian ? 8 : 10);
   if (pk.length) t(tabel(No.tabel(), `Hotspot, belum padam, dan laporan karhutla DIBI per provinsi, ${nama}`, ["Provinsi", "Hotspot", "Belum padam (ha)", "Laporan karhutla DIBI"],
     pk.map(p => [p.nama, p.hot, {v: H.luas(p.belum), n: true}, p.dibi_karhutla]), {sumber: `${SKAR}; ${SDIBI}. Dua sumber berdampingan, tidak dijumlah; luas adalah perkiraan sistem`}));
