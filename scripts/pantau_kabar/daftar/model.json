@@ -1,0 +1,7 @@
+{
+  "catatan": "Model penggolong. utama dan kedua sengaja KOSONG: dipilih lewat uji balik lima kandidat (KB-07, butuh kunci OpenRouter, Q2). Selama kosong lapis 1 dan 2 dilewati dan dilaporkan 'belum tersedia'. nalar_mati hanya untuk model yang punya mode nalar. lokal diisi lewat env PMK_LOKAL_URL dan PMK_LOKAL_MODEL.",
+  "utama": null,
+  "kedua": null,
+  "batas_detik": 60,
+  "percobaan_ulang_per_lapis": 1
+}

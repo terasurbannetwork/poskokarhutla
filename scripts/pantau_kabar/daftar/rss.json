@@ -1,0 +1,12 @@
+{
+  "catatan": "Portal berita publik dengan umpan RSS terbuka; satu permintaan per portal per siklus. Tambah portal lewat commit; tanpa akun pribadi.",
+  "portal": [
+    {"domain": "antaranews.com", "url": "https://www.antaranews.com/rss/terkini.xml"},
+    {"domain": "cnnindonesia.com", "url": "https://www.cnnindonesia.com/nasional/rss"},
+    {"domain": "liputan6.com", "url": "https://feed.liputan6.com/rss/news"},
+    {"domain": "republika.co.id", "url": "https://www.republika.co.id/rss"},
+    {"domain": "tempo.co", "url": "https://rss.tempo.co/nasional"},
+    {"domain": "tribunnews.com", "url": "https://www.tribunnews.com/rss"},
+    {"domain": "sindonews.com", "url": "https://sindonews.com/feed"}
+  ]
+}

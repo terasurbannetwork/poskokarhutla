@@ -1,0 +1,14 @@
+{
+  "catatan": "Satu kueri per jenis bencana (kode registri public/bencana.json) untuk Google News RSS dan GDELT. Kueri per kabupaten aktif ditambah pemanggil saat siklus.",
+  "jenis": {
+    "banjir": ["banjir", "banjir bandang"],
+    "longsor": ["tanah longsor"],
+    "karhutla": ["kebakaran hutan lahan", "karhutla"],
+    "gempa": ["gempa bumi"],
+    "gunungapi": ["erupsi gunung api"],
+    "cuaca": ["puting beliung", "angin kencang"],
+    "pesisir": ["banjir rob", "gelombang tinggi"],
+    "kekeringan": ["kekeringan", "krisis air bersih"],
+    "udara": ["kabut asap"]
+  }
+}
