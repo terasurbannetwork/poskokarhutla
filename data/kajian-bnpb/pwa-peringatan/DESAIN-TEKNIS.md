@@ -75,7 +75,7 @@ Semua di bawah `/api/lapor/peringatan/`, JSON, POST wajib `x-pb: 1`, batas laju 
 | `status` | POST | `{endpoint}` -> baris miliknya (kecamatan, jenis, ambang); tidak membocorkan keberadaan endpoint orang lain karena endpoint adalah rahasia pemegangnya | publik, laju |
 | `arah` | GET | `?kec=<kode>&lat=&lon=` opsional -> hari 1 sampai 3 dan tiga titik evakuasi (ALGORITMA 7) | publik, cache 5 menit; `lat`/`lon` tidak dicatat di log |
 | `staf/ringkas` | GET | jumlah langganan per kab, riwayat peristiwa 7 hari, status jeda | staf Pusdalops atau admin |
-| `staf/jeda` | POST | menyalakan atau mematikan jeda global | admin |
+| `staf/jeda` | POST | menyalakan atau mematikan jeda global; tiap nyala dan mati dicatat di `pw_jeda_log` (migrasi 0192: waktu, arah, penanda sesi admin; hanya bisa ditambah) | admin |
 
 Jawaban galat memakai bentuk yang sama dengan rute lapor (`{galat}`) dan kode 4xx/5xx yang sama dengan `push.js`; tanpa menyebut endpoint dalam pesan.
 

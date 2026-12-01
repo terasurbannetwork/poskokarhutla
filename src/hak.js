@@ -1845,6 +1845,7 @@ Object.assign(MATRIKS, {
   pw_peristiwa: {pw_cron: ["baca", "tambah", "ubah", "hapus"], lp_staf: ["baca"]},
   pw_kendali:   {pw_cron: ["baca", "tambah", "ubah"], lp_staf: ["baca", "tambah", "ubah"]},
   pw_kendali_status: {pw_cron: ["baca", "tambah", "ubah"]},   // migrasi 0184 (DP-13)
+  pw_jeda_log:  {lp_staf: ["baca", "tambah"]},   // migrasi 0192: jejak jeda global, append-only (trigger menolak ubah dan hapus)
   pw_kirim_harian:   {pw_cron: ["baca", "tambah", "hapus"]},
 });
 export const pelakuPwPublik = {peran: "pw_publik"}, pelakuPwCron = {peran: "pw_cron"};
@@ -1886,6 +1887,9 @@ export const pwBersih = (env, p, kini, tglBatas) => env.DB.batch([
   sedia(env, p, "pw_status", "hapus", "DELETE FROM pw_status WHERE tanggal < ?1").bind(tglBatas),
   sedia(env, p, "pw_langganan", "hapus", "DELETE FROM pw_langganan WHERE terakhir_aktif < ?1").bind(kini - 180 * 864e5)]);
 export const pwBersihHarian = (env, p, tglBatas) => sedia(env, p, "pw_kirim_harian", "hapus", "DELETE FROM pw_kirim_harian WHERE tanggal < ?1").bind(tglBatas).run();
+export const pwJedaLogStmt = (env, p, nyala, oleh, kini) => sedia(env, p, "pw_jeda_log", "tambah",
+  "INSERT INTO pw_jeda_log (waktu, nyala, oleh) VALUES (?1, ?2, ?3)").bind(kini, nyala ? 1 : 0, String(oleh));
+export const pwJedaTerakhir = async (env, p) => (await sedia(env, p, "pw_jeda_log", "baca", "SELECT waktu, nyala, oleh FROM pw_jeda_log ORDER BY id DESC LIMIT 1").first()) || null;
 export const pwRingkasStaf = async (env, p, kini) => ({
   langganan: (await sedia(env, p, "pw_langganan", "baca", "SELECT kab_kode, count(*) n FROM pw_langganan GROUP BY kab_kode ORDER BY n DESC LIMIT 50").all()).results,
   peristiwa: (await sedia(env, p, "pw_peristiwa", "baca", "SELECT id, kab_kode, ringkas, dibuat, selesai, ok, gagal, mati FROM pw_peristiwa WHERE dibuat >= ?1 ORDER BY id DESC LIMIT 100").bind(kini - 7 * 864e5).all()).results});

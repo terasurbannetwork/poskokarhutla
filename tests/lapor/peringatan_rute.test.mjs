@@ -133,7 +133,19 @@ uji("PW-07 staf: tamu 401/403, Pusdalops boleh ringkas tapi bukan jeda, admin ke
   assert.equal((await api("GET", R, undefined, pus)).j.jeda, true);
   const env = {DB, ...VAPID}; assert.equal((await jalankanPeringatan(env, Date.now() + 9e5, () => async () => null)).lewat, "jeda", "jeda menahan cron");
   assert.equal((await api("POST", J, {nyala: false}, AD)).s, 200);
-  assert.equal((await api("GET", R, undefined, pus)).j.jeda, false);
+  const mati = await api("GET", R, undefined, pus); assert.equal(mati.j.jeda, false);
+  // jejak jeda (migrasi 0192): tiap nyala dan mati tercatat siapa dan kapan, hanya bisa ditambah
+  const log = (await DB.prepare("SELECT nyala, oleh, waktu FROM pw_jeda_log ORDER BY id").all()).results;
+  assert.deepEqual(log.map(x => x.nyala), [1, 0], "dua baris: nyala lalu mati; kiriman yang ditolak tidak tercatat");
+  assert.ok(log.every(x => /^[0-9a-f]{12}$/.test(x.oleh) && x.waktu > 0), "pelaku = penanda sesi admin, bukan token");
+  assert.equal(mati.j.jeda_terakhir.nyala, false); assert.equal(mati.j.jeda_terakhir.oleh, log[1].oleh); assert.match(mati.j.jeda_terakhir.waktu, /^\d{4}-\d\d-\d\dT/);
+  await assert.rejects(DB.prepare("UPDATE pw_jeda_log SET nyala = 1").run(), /hanya bisa ditambah/);
+  await assert.rejects(DB.prepare("DELETE FROM pw_jeda_log").run(), /hanya bisa ditambah/);
+  // migrasi 0192 belum diterapkan: jeda (rem darurat) tetap jalan, jawabannya mengaku tidak tercatat, ringkas menulis belum tersedia
+  await DB.batch([DB.prepare("DROP TRIGGER pw_jeda_log_tetap_hapus"), DB.prepare("DROP TRIGGER pw_jeda_log_tetap_ubah"), DB.prepare("DROP TABLE pw_jeda_log")]);
+  const tj = await api("POST", J, {nyala: true}, AD); assert.equal(tj.s, 200, tj.t); assert.equal(tj.j.tercatat, false);
+  const tr = await api("GET", R, undefined, pus); assert.equal(tr.j.jeda, true); assert.deepEqual(tr.j.jeda_terakhir, {tersedia: false});
+  assert.equal((await api("POST", J, {nyala: false}, AD)).j.tercatat, false);
   // migrasi 0163 belum diterapkan: jawaban jelas, bukan 500 dan bukan nol
   await DB.prepare("DROP TABLE pw_langganan").run();
   const b = await api("GET", R, undefined, pus); assert.equal(b.s, 200); assert.equal(b.j.tersedia, false); assert.equal(b.j.langganan, undefined);

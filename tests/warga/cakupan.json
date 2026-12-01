@@ -1493,7 +1493,7 @@
     "GET /api/pb/ringkas": "hitungan operasi: renlap terbit, versi lama tersingkir",
     "GET /api/pb/tindakan": "baca: daftar butir dari kamus digabung keadaan",
     "POST /api/pb/tindakan": "upsert: baris pertama 201 dengan batas bawaan Q20",
-    "table pb_tindakan": "kedua menimpa 200, log tanpa nama",
+    "table pb_tindakan": "pb_skema pb_tindakan CHECK",
     "table op_isian": "hapus lunak: alasan wajib",
     "table op_isian_log": "riwayat: hak baca, per butir dan per tanggal",
     "table op_isian_kejadian": "sortie: isi, kembar 409, ubah",
@@ -1516,7 +1516,6 @@
     "table bl_detak": "bl_pola, bl_daftar, bl_biaya, bl_detak CHECK",
     "table pb_log": "pb_skema pb_log menolak JSON",
     "table pb_dokumen": "pb_skema pb_dokumen CHECK",
-    "table pb_tindakan": "pb_skema pb_tindakan CHECK",
     "GET /api/operasi/semai/berkas/:nama": "berkas: pembaca 200 dengan tipe dan cache benar",
     "GET /api/operasi/semai/target": "GET target: pembaca 200 tanpa baris terhapus",
     "POST /api/operasi/semai/target": "pusdalops zona sah: 201, lat/lon/skor/jendela dari arsip",
@@ -1643,13 +1642,25 @@
     "table pw_status": "cron: peristiwa naik tingkat tercatat sekali per terbitan",
     "table pw_peristiwa": "cron: peristiwa naik tingkat tercatat sekali per terbitan",
     "table pw_kendali": "cron: peristiwa naik tingkat tercatat sekali per terbitan",
+    "table pw_jeda_log": "PW-07 staf: tamu 401/403",
+    "trigger pw_jeda_log_tetap_ubah": "PW-07 staf: tamu 401/403",
+    "trigger pw_jeda_log_tetap_hapus": "PW-07 staf: tamu 401/403",
     "table pw_kendali_status": "DP-13: status.json hilang = tanpa push",
     "table pw_kirim_harian": "DP-13: status.json hilang = tanpa push",
     "table lapor_tindakan": "pengecekan lapangan dan tindakan",
     "GET /api/peta-situs": "peta situs API: tiap sesi (tamu, admin, staf pusdalops",
     "HEAD /api/peta-situs": "peta situs API: HEAD tanpa badan, POST 405",
     "GET /api/instansi/peta-situs": "peta situs API alias instansi: akun BPBD",
-    "HEAD /api/instansi/peta-situs": "peta situs API alias instansi: akun BPBD dengan dan tanpa sesi profil"
+    "HEAD /api/instansi/peta-situs": "peta situs API alias instansi: akun BPBD dengan dan tanpa sesi profil",
+    "GET /api/lapor/peringatan/staf/ringkas": "PW-07 staf: tamu 401/403",
+    "POST /api/lapor/peringatan/staf/jeda": "PW-07 staf: tamu 401/403",
+    "GET /api/lapor/peringatan/cari": "kunci publik tersedia bila VAPID",
+    "GET /api/lapor/peringatan/kunci": "kunci publik tersedia bila VAPID",
+    "POST /api/lapor/peringatan/langganan": "langganan: x-pb wajib",
+    "POST /api/lapor/peringatan/ubah": "ubah daftar kecamatan menghapus",
+    "POST /api/lapor/peringatan/status": "ubah daftar kecamatan menghapus",
+    "POST /api/lapor/peringatan/berhenti": "ubah daftar kecamatan menghapus",
+    "GET /api/lapor/s/:x": "GET token publik: hanya nama panggilan"
   },
   "dikecualikan": {
     "table lj_tanya": "16.00 WIB: satu pesan bernomor per ketua",
@@ -1676,6 +1687,7 @@
     "table op_foto_unggah": "dibuat migrasi 0126 untuk tiket isian Operasi Udara berikutnya; belum ada kode di src/ yang membaca atau menulisnya, uji integrasi menyusul bersama rutenya"
   },
   "antre": {
-    "batas global 600 laporan/jam": "butuh 600 baris jejak; tambahkan uji yang menyemai jejak langsung"
+    "batas global 600 laporan/jam": "butuh 600 baris jejak; tambahkan uji yang menyemai jejak langsung",
+    "GET /api/lapor/peringatan/arah": "belum ada uji rute arahan titik evakuasi (src/pw_peringatan.js arah); warga-api menulis uji di tests/lapor/peringatan_rute.test.mjs lalu pindahkan ke diuji"
   }
 }

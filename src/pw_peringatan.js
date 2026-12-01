@@ -83,13 +83,15 @@ export function buatRutePeringatan({wilayah, muat}) {
     const lj = await lajuIP(env, req, "pw.staf.ringkas", [[JAM, 120]], kini); if (lj) return lj;
     try {
       const S = H.pelakuLpStaf, r = await H.pwRingkasStaf(env, S, kini), ken = await H.pwKendali(env, S);
+      /* jejak jeda (migrasi 0192): belum diterapkan = "belum tersedia", bukan "tidak pernah dijeda" */
+      let jejak; try { const j = await H.pwJedaTerakhir(env, S); jejak = j ? {nyala: j.nyala === 1, oleh: j.oleh, waktu: new Date(j.waktu).toISOString()} : null; } catch (e) { if (!belum(e)) throw e; jejak = {tersedia: false}; }
       const per = new Map(); let ok = 0, gagal = 0, mati = 0;
       for (const e of r.peristiwa) {
         ok += e.ok; gagal += e.gagal; mati += e.mati;
         let daftar = []; try { daftar = JSON.parse(e.ringkas).daftar || []; } catch {}
         for (const j of new Set(daftar.map(x => x.jenis))) { const k = `${tglWib(e.dibuat)}|${j}`; per.set(k, (per.get(k) || 0) + 1); }
       }
-      return json(200, {tersedia: true, jeda: ken.jeda === "1", langganan: r.langganan, peristiwa_7_hari: {total: r.peristiwa.length, ok, gagal, mati,
+      return json(200, {tersedia: true, jeda: ken.jeda === "1", jeda_terakhir: jejak, langganan: r.langganan, peristiwa_7_hari: {total: r.peristiwa.length, ok, gagal, mati,
         per_hari_jenis: [...per].map(([k, n]) => { const [tanggal, jenis] = k.split("|"); return {tanggal, jenis, n}; }).sort((a, b) => a.tanggal < b.tanggal ? 1 : a.tanggal > b.tanggal ? -1 : a.jenis < b.jenis ? -1 : 1)}});
     } catch (e) { if (belum(e)) return json(200, BELUM); throw e; }
   }
@@ -98,11 +100,18 @@ export function buatRutePeringatan({wilayah, muat}) {
     const lj = await lajuIP(env, req, "pw.staf.jeda", [[JAM, 20]], kini); if (lj) return lj;
     const pelaku = await adminOK(env, req); if (!pelaku) return galat(403, "hanya admin");
     const b = await badan(req); if (!b || typeof b.nyala !== "boolean") return galat(400, "Isi {nyala: true|false}.");
-    try { await H.pwKendaliStmt(env, H.pelakuLpStaf, "jeda", b.nyala ? "1" : "0").run(); } catch (e) { if (belum(e)) return json(503, {...BELUM, galat: BELUM.catatan}); throw e; }
-    /* jejak sementara di log Worker (pw_kendali hanya mengizinkan dua kunci, CHECK 0163); pelaku = penanda sesi dari adminOK, bukan token.
-       ponytail: log Worker tidak permanen; tabel append-only pw_jeda_log butuh migrasi dan keputusan pemilik */
-    console.log("jeda peringatan dini", JSON.stringify({pelaku: typeof pelaku === "string" ? pelaku : "admin", nyala: b.nyala, waktu: new Date().toISOString()}));
-    return json(200, {ok: true, jeda: b.nyala});
+    /* jeda dan jejaknya satu batch (migrasi 0192). Jeda adalah rem darurat: bila tabel jejak belum ada, jeda TETAP jalan dan jejaknya jatuh ke log Worker. */
+    const S = H.pelakuLpStaf, oleh = typeof pelaku === "string" ? pelaku : "admin", set = () => H.pwKendaliStmt(env, S, "jeda", b.nyala ? "1" : "0");
+    let tercatat = true;
+    try { await H.batchTulis(env, [set(), H.pwJedaLogStmt(env, S, b.nyala, oleh, kini)]); }
+    catch (e) {
+      if (!belum(e)) throw e;
+      if (!/pw_jeda_log/.test(String(e?.message))) return json(503, {...BELUM, galat: BELUM.catatan});
+      tercatat = false;
+      try { await set().run(); } catch (e2) { if (belum(e2)) return json(503, {...BELUM, galat: BELUM.catatan}); throw e2; }
+      console.log("jeda peringatan dini (migrasi 0192 belum diterapkan)", JSON.stringify({pelaku: oleh, nyala: b.nyala, waktu: new Date(kini).toISOString()}));
+    }
+    return json(200, {ok: true, jeda: b.nyala, tercatat});
   }
   return {
     "GET /api/lapor/peringatan/staf/ringkas": (env, req) => ringkas(env, req, Date.now()),
