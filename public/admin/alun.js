@@ -11,6 +11,7 @@
   const svg = n => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "ax-ikon"); s.setAttribute("aria-hidden", "true");
     for (const d of IKON[n].split("|")) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); s.appendChild(p); } return s; };
   const JENIS = {tanya: "Tanya", butuh_bantuan: "Butuh bantuan", info_lapangan: "Info lapangan", pengumuman: "Pengumuman resmi"};
+  const TUTUP = {bantuan_tiba: "Bantuan sudah tiba", instansi_lain: "Ditangani instansi lain", tidak_ditemukan: "Tidak ditemukan di lokasi", ganda: "Kiriman ganda", lainnya: "Lainnya"};
   const BANTUAN = {terbuka: "Terbuka", ditangani: "Ditangani", selesai: "Selesai"}, MOD = {tampil: "Tampil", dilaporkan: "Dilaporkan", tersembunyi: "Tersembunyi"};
   const ALASAN = {spam: "Spam", kasar: "Kasar", hoaks: "Hoaks", data_pribadi: "Data pribadi", lainnya: "Lainnya"};
   const angka = n => Number(n ?? 0).toLocaleString("id-ID");
@@ -30,11 +31,14 @@
   const cuplik = (a, b) => h("div", {class: "ax-cuplik"}, h("b", {teks: a}), b ? h("small", {teks: b.length > 160 ? b.slice(0, 160) + "..." : b}) : null);
 
   /* ---------- tampilan ---------- */
+  /* AT-09c: angka dari rekap pipeline (R2), bukan pindai tabel; tanpa rekap hanya antrean yang tampil */
   function kartuStat(s) {
     const k = (ik, n, l, kls) => h("div", {class: "ax-kartu " + (kls || "")}, h("b", {teks: n}), h("span", null, ik ? svg(ik) : null, l));
-    return h("div", {class: "ax-stat"}, ...Object.entries(JENIS).map(([j, l]) => k(j, angka(s.per_jenis[j]), l)),
-      k("centang", durasi(s.rata_terjawab_ms), `Rata-rata sampai terjawab (${angka(s.terjawab)} utas)`), k("jam", angka(s.bantuan_terbuka_24j), "Butuh bantuan terbuka lebih dari 24 jam", s.bantuan_terbuka_24j ? "peringatan" : ""),
-      k("antrean", angka(s.antrean), "Menunggu moderasi", s.antrean ? "peringatan" : ""));
+    const n = s.rekap?.nasional || {}, v = x => x == null ? "belum ada" : angka(x);   // kosong tampil "belum ada", bukan 0
+    return h("div", {class: "ax-stat"}, k("antrean", angka(s.antrean), "Menunggu moderasi", s.antrean ? "peringatan" : ""),
+      k("bendera", v(n.kebutuhan_terbuka), "Kebutuhan terbuka", ""), k("jam", v(n.lama_tak_terjawab), "Terbuka lebih dari 24 jam tanpa balasan resmi", n.lama_tak_terjawab ? "peringatan" : ""),
+      k("centang", v(n.belum_di_buku_besar), "Belum ada di Buku Besar", ""),
+      h("p", {class: "ax-kosong", teks: !s.rekap ? "Rekap belum tersedia." : s.rekap.lama ? "Rekap sudah lama, dihitung " + jam(Date.parse(s.rekap.dihitung)) : "Rekap dihitung " + jam(Date.parse(s.rekap.dihitung))}));
   }
   function barisAntrean(x) {
     return h("tr", {"data-id": x.id},
@@ -45,7 +49,10 @@
       h("td", {class: "a"}, h("div", {class: "ax-aksi"}, x.moderasi !== "tampil" ? tombol("Tampilkan", {"data-aksi": "tampilkan"}, "utama") : null, x.moderasi !== "tersembunyi" ? tombol("Sembunyikan", {"data-aksi": "sembunyikan"}) : null,
         tombol("Hapus", {"data-aksi": "hapus"}, "bahaya"))));
   }
-  const tAntrean = () => tabel(["Jenis", "Isi", "Aduan", "Waktu", ""], D.antrean.map(barisAntrean), "Tidak ada konten yang menunggu moderasi.");
+  const TANDA = {bukan_kebutuhan: "Bukan kebutuhan", ganda: "Kiriman ganda", luar_wilayah: "Di luar wilayah", lainnya: "Lainnya"};
+  const tAntrean = () => h("div", {class: "ax-isi"}, tabel(["Jenis", "Isi", "Aduan", "Waktu", ""], D.antrean.map(barisAntrean), "Tidak ada konten yang menunggu moderasi."),
+    h("h3", {teks: "Ditandai tidak valid oleh lembaga"}), tabel(["Utas", "Alasan", "Waktu", ""], (D.tanda_antrean || []).map(x => h("tr", {"data-id": x.id},
+      h("td", null, cuplik(x.judul, "")), h("td", {teks: TANDA[x.alasan] || x.alasan}), h("td", {class: "w", teks: jam(x.waktu)}), h("td", {class: "a"}, tombol("Cabut tanda", {"data-aksi": "cabut_tanda"}, "utama")))), "Tidak ada utas yang ditandai."));
   const tUtas = () => h("div", {class: "ax-isi"}, tabel(["Utas", "Jenis", "Status", "Balasan", "Upvote", "Waktu", ""], D.utas.map(u => h("tr", {"data-id": u.id},
     h("td", null, cuplik(u.judul, [u.kab, D.prov[u.prov]].filter(Boolean).join(", "))),
     h("td", null, pilJenis(u.jenis)), h("td", null, h("div", {class: "ax-aksi"}, pil(u.moderasi, MOD[u.moderasi]), u.bantuan ? pil(u.bantuan, BANTUAN[u.bantuan]) : null, u.terjawab ? pil("selesai", "Terjawab", "centang") : null, u.sematan ? pil("pengumuman", "Tersemat") : null)),
@@ -70,10 +77,12 @@
   function tabelBantuan() {
     return tabel(["Utas", "Umur", "Status", "Teruskan", "Catatan", ""], D.bantuan.map(u => {
       const sel = h("select", {class: "ax-sel", "data-f": "status"}, ...Object.entries(BANTUAN).map(([k, v]) => h("option", {value: k, teks: v, selected: u.bantuan === k})));
+      sel.dataset.lama = u.bantuan;
+      const alasan = h("select", {class: "ax-sel", "data-f": "alasan", title: "Alasan baku bila ditutup"}, ...Object.entries(TUTUP).map(([k, v]) => h("option", {value: k, teks: v})));
       const ke = h("select", {class: "ax-sel", "data-f": "ke"}, h("option", {value: "", teks: "Tidak diteruskan"}), h("option", {value: "relawan", teks: "Relawan", selected: u.teruskan_ke === "relawan"}), h("option", {value: "logistik", teks: "Logistik", selected: u.teruskan_ke === "logistik"}));
       const cat = h("input", {class: "ax-sel", "data-f": "catatan", maxlength: "300", value: u.teruskan_catatan || "", placeholder: "Catatan untuk tim"});
       return h("tr", {"data-id": u.id, class: u.bantuan === "terbuka" && umur(u.dibuat) >= 24 ? "ax-tua" : ""},
-        h("td", null, cuplik(u.judul, [u.kab, D.prov[u.prov]].filter(Boolean).join(", "))), h("td", {class: "n", teks: `${angka(umur(u.dibuat))} jam`}), h("td", null, sel), h("td", null, ke, h("div", {class: "ax-aksi"}, ...u.tautan.map(t => pil(t.tahap === "terpenuhi" || t.tahap === "diterima" ? "selesai" : "ditangani", t.label)))), h("td", null, cat),
+        h("td", null, cuplik(u.judul, [u.kab, D.prov[u.prov]].filter(Boolean).join(", "))), h("td", {class: "n", teks: `${angka(umur(u.dibuat))} jam`}), h("td", null, sel, alasan), h("td", null, ke, h("div", {class: "ax-aksi"}, ...u.tautan.map(t => pil(t.tahap === "terpenuhi" || t.tahap === "diterima" ? "selesai" : "ditangani", t.label)))), h("td", null, cat),
         h("td", {class: "a"}, h("div", {class: "ax-aksi"}, tombol("Simpan", {"data-aksi": "simpan_bantuan"}, "utama"), tombol("Relawan", {"data-aksi": "form_relawan"}), tombol("Logistik", {"data-aksi": "form_logistik"}))));
     }), "Tidak ada permintaan bantuan yang masih berjalan.");
   }
@@ -124,18 +133,19 @@
     if (a === "buka") { buka = buka === id ? null : id; gambar(); return; }
     if (a === "form_relawan" || a === "form_logistik") { teruskan = {id, jenis: a.slice(5)}; gambar(); return; }
     if (a === "batal_teruskan") { teruskan = null; gambar(); return; }
+    if (a === "hapus" && b.dataset.yakin !== "1") { b.dataset.yakin = "1"; b.textContent = "Klik lagi: hapus permanen"; return; }   // konfirmasi inline, bukan confirm() yang menahan layar
+    const asal = b.textContent; b.disabled = true; b.textContent = "Memproses…";
     let r;
     if (a === "simpan_bantuan") {
       const f = n => baris.querySelector(`[data-f=${n}]`).value;
-      r = await kirim(`${API}/admin/${id}`, {aksi: "status", status: f("status")});
+      r = f("status") === baris.querySelector("[data-f=status]").dataset.lama ? {ok: true} : await kirim(`${API}/admin/${id}`, {aksi: "status", status: f("status"), ...(f("status") === "selesai" ? {alasan: f("alasan")} : {})});   // status dikirim hanya bila berubah (riwayat satu baris per transisi)
       if (r.ok) r = await kirim(`${API}/admin/${id}`, {aksi: "teruskan", ke: f("ke") || null, catatan: f("catatan") || null});
     } else if (a === "terjawab") r = await kirim(`${API}/terjawab/${buka}`, {balasan_id: b.dataset.bid || null});
     else {
-      if (a === "hapus" && !confirm("Hapus permanen? Balasan dan suaranya ikut terhapus.")) return;
       r = await kirim(`${API}/admin/${id}`, {aksi: a});
     }
     pesan(r.ok ? "Tersimpan." : r.j.galat || `Gagal (${r.status})`, r.ok);
-    if (r.ok) await muat();
+    if (r.ok) await muat(); else { b.disabled = false; b.textContent = asal; delete b.dataset.yakin; }
   });
   app.addEventListener("submit", async e => {
     e.preventDefault();

@@ -34,6 +34,7 @@ import {RUTE_BANGUNAN} from "./bangunan.js";
 import {RUTE_RISIKO7} from "./risiko7.js";
 import {RUTE_PENDATAAN} from "./pendataan.js";
 import {RUTE_ALUN} from "./alun.js";
+import {RUTE_ALUN_INSTANSI} from "./alun_instansi.js";
 import {RUTE_MASUK} from "./masuk.js";
 import {RUTE_MASUK_UNDANG} from "./masuk_undang.js";
 import {RUTE_RISET} from "./riset.js";
@@ -626,6 +627,7 @@ const RUTE = {
   ...RUTE_RELAWAN,
   ...RUTE_LAPANGAN,   // modul Pegawai dan Relawan Lapangan: petugas + panel (src/lapangan.js, migrasi 0095)
   ...RUTE_ALUN,
+  ...RUTE_ALUN_INSTANSI,   // Alun-alun Terpadu: kotak masuk, balasan lembaga, status, tanda akun instansi (src/alun_instansi.js, migrasi 0150)
   ...RUTE_MASUK,   // Satu Pintu Masuk: kode WA, sesi akun umum (src/masuk.js, paket data/kajian-bnpb/pintu-masuk/)
   ...RUTE_MASUK_UNDANG,   // Pintu Masuk PM-09 sampai PM-12: anggota, email dinas, undangan berantai, papan aktivasi (src/masuk_undang.js)
   ...RUTE_RISET,

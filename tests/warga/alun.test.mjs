@@ -324,7 +324,7 @@ uji("C1 teruskan ke relawan: membuat permintaan relawan SUNGGUHAN (wilayah dan j
   const r = await teruskan(id, FORM_R); assert.equal(r.s, 201, r.t);
   assert.match(r.j.tujuan_id, ID); assert.equal(r.j.jenis, "relawan");
   const p = await U.DB.prepare("SELECT * FROM relawan_permintaan WHERE id = ?").bind(r.j.tujuan_id).first();
-  assert.equal(p.judul, "Butuh tenaga medis dan beras"); assert.equal(p.prov, "33"); assert.equal(p.kab, "Kabupaten Demak"); assert.equal(p.bencana, "banjir"); assert.equal(p.status, "buka");
+  assert.equal(p.judul, "Butuh tenaga medis dan beras"); assert.equal(p.prov, "33"); assert.equal(p.kab, "Demak"); assert.equal(p.bencana, "banjir"); assert.equal(p.status, "buka");
   assert.deepEqual(JSON.parse(p.butuh), [{keahlian: "medis", jumlah: 5}]); assert.equal(p.mulai, hari(0)); assert.equal(p.selesai, hari(3)); assert.equal(p.lat, -6.91); assert.equal(p.dummy, 0);
   assert.match(p.catatan, new RegExp(id));
   const t = await U.DB.prepare("SELECT utas_id, jenis, tujuan_id FROM alun_tautan").first(); assert.deepEqual({...t}, {utas_id: id, jenis: "relawan", tujuan_id: r.j.tujuan_id});
@@ -354,10 +354,10 @@ uji("C1 status relawan tampil di utas publik sebagai pil TANPA data pribadi: dit
 });
 
 uji("C1 teruskan ke logistik: membuat catatan Meja Logistik berstatus diminta, pil mengikuti diminta, disetujui, dikirim, diterima", async () => {
-  const id = await bantuan(202, {kab: "Kabupaten Lebak"});
+  const id = await bantuan(202, {kab: "Kabupaten Kudus"});
   const r = await teruskan(id, FORM_L); assert.equal(r.s, 201, r.t);
   const c = await U.DB.prepare("SELECT meja, prov, kab, status, data, dummy FROM meja_catatan WHERE id = ?").bind(r.j.tujuan_id).first();
-  assert.deepEqual({meja: c.meja, prov: c.prov, kab: c.kab, status: c.status, dummy: c.dummy}, {meja: "logistik", prov: "33", kab: "Kabupaten Lebak", status: "diminta", dummy: 0});
+  assert.deepEqual({meja: c.meja, prov: c.prov, kab: c.kab, status: c.status, dummy: c.dummy}, {meja: "logistik", prov: "33", kab: "Kudus", status: "diminta", dummy: 0});
   assert.deepEqual(JSON.parse(c.data), {barang: "beras", jumlah_diminta: 500, satuan: "kg", posko: "Posko Balai Desa", kebutuhan_untuk: 120});
   assert.equal(await U.n("meja_jejak", `catatan_id = '${r.j.tujuan_id}'`), 1, "jejak status awal ikut tercatat");
   assert.ok((await U.adm("GET", "/api/meja/catatan?meja=logistik")).j.catatan.some(x => x.id === r.j.tujuan_id), "tampil di Meja Kerja");
@@ -371,7 +371,7 @@ uji("C1 teruskan ke logistik: membuat catatan Meja Logistik berstatus diminta, p
 });
 
 uji("C1 satu utas boleh banyak tautan (relawan dua kali, logistik sekali); semua tampil berurutan", async () => {
-  const id = await bantuan(203, {kab: "Kota Padang"});
+  const id = await bantuan(203, {kab: "Kota Semarang"});
   for (const f of [FORM_R, {...FORM_R, keahlian: "sar", jumlah: 2}, FORM_L]) assert.equal((await teruskan(id, f)).s, 201);
   assert.equal(await U.n("alun_tautan", `utas_id = '${id}'`), 3);
   assert.deepEqual((await pil(id)).map(x => x.jenis), ["relawan", "relawan", "logistik"]);

@@ -179,19 +179,19 @@ uji("tahap3 U-33: kiriman alun-alun dari akun yang masuk menulis alun_penulis da
   assert.equal((await DB.prepare("SELECT nama FROM alun_utas WHERE id = ?").bind((await api("POST", "/api/alun", {...isi, nama: "Nama Ketik"}, dari(j))).j.id).first()).nama, "Nama Ketik");
   const rb = await api("POST", "/api/alun/balas/" + a.j.id, {teks: "Balasan saya", turnstile: "ok"}, dari(j)); assert.equal(rb.s, 201, rb.t); assert.equal(await n("alun_penulis", `pos_id = '${rb.j.id}'`), 1);
   const lg = await api("GET", "/api/alun?jenis=tanya"), pa = lg.j.utas.find(x => x.id === a.j.id), pt = lg.j.utas.find(x => x.id === tamu.j.id);
-  assert.equal(pa.terverifikasi, true); assert.equal(pa.label, null); assert.ok(!("terverifikasi" in pt), "tamu tanpa tanda");
+  assert.equal(pa.terverifikasi, true); assert.ok(!("label" in pa), "D7 alun-terpadu: tanpa label lembaga pada kiriman pribadi"); assert.ok(!("terverifikasi" in pt), "tamu tanpa tanda");
   assert.ok(!lg.t.includes(await mkId(70)) && !lg.t.includes(nomor(70)) && !lg.t.includes(lokal(70)), "tanpa mk_id dan nomor"); assert.ok(!lg.t.includes("Sari Warga") && pa.nama === null, "nama akun tidak ada di jawaban publik kecuali dikirim lewat isian");
   const rinci = await api("GET", "/api/alun/" + a.j.id); assert.equal(rinci.j.terverifikasi, true); assert.equal(rinci.j.balasan_daftar[0].terverifikasi, true);
-  /* label: pemilik nomor satu akun lembaga aktif */
+  /* D7 alun-terpadu (15 Nov 2026): label lembaga TIDAK lagi menempel pada kiriman pribadi, termasuk pemilik nomor akun lembaga dan anggotanya; hanya balasan lembaga (alun_lembaga) */
   const ia = await instansi({wa: nomor(71), wilayah: "BPBD Kabupaten Demak"}), j1 = await login(71);
   const b1 = await api("POST", "/api/alun", {...isi, nama: "Kepala Pelaksana"}, dari(j1)); assert.equal(b1.s, 201, b1.t);
-  assert.equal((await DB.prepare("SELECT label FROM alun_penulis WHERE pos_id = ?").bind(b1.j.id).first()).label, "BPBD Kabupaten Demak");
-  assert.equal((await api("GET", "/api/alun/" + b1.j.id)).j.label, "BPBD Kabupaten Demak");
+  assert.equal((await DB.prepare("SELECT label FROM alun_penulis WHERE pos_id = ?").bind(b1.j.id).first()).label, null);
+  const g1 = (await api("GET", "/api/alun/" + b1.j.id)).j; assert.equal(g1.terverifikasi, true); assert.ok(!("label" in g1));
   /* anggota aktif dua akun: tanpa label; satu akun: label; anggota yang menunggu: tanpa label */
   const m72 = await akunMk(72, {nama: "Anggota Dua"}); await anggotaMk(m72, ia); await anggotaMk(m72, await instansi({wilayah: "BPBD Lain"}));
   assert.equal((await DB.prepare("SELECT label FROM alun_penulis WHERE pos_id = ?").bind((await api("POST", "/api/alun", isi, dari(await login(72)))).j.id).first()).label, null);
   const m73 = await akunMk(73, {nama: "Anggota Satu"}); await anggotaMk(m73, ia);
-  assert.equal((await DB.prepare("SELECT label FROM alun_penulis WHERE pos_id = ?").bind((await api("POST", "/api/alun", isi, dari(await login(73)))).j.id).first()).label, "BPBD Kabupaten Demak");
+  assert.equal((await DB.prepare("SELECT label FROM alun_penulis WHERE pos_id = ?").bind((await api("POST", "/api/alun", isi, dari(await login(73)))).j.id).first()).label, null);
   const m74 = await akunMk(74, {nama: "Anggota Tunggu"}); await anggotaMk(m74, ia, {status: "menunggu"});
   assert.equal((await DB.prepare("SELECT label FROM alun_penulis WHERE pos_id = ?").bind((await api("POST", "/api/alun", isi, dari(await login(74)))).j.id).first()).label, null);
   /* diblokir: tidak menulis sebagai akun; tamu tetap bisa */

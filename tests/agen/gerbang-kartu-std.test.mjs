@@ -16,6 +16,7 @@ const ROOT = fileURLToPath(new URL('../..', import.meta.url))   /* .pathname rus
 const baca = p => readFileSync(ROOT + p, 'utf8')
 
 const LAYAR = [
+  {skrip: 'public/instansi_alun.js', html: 'public/instansi.html', lama: []},
   {skrip: 'public/bnpb/dalops.js', html: 'public/bnpb/dalops.html', lama: [/dl-kepala/, /class:\s*"bn-blok",\s*id/]},
   {skrip: 'public/bnpb/katalog-dokumen.js', html: 'public/bnpb/katalog-dokumen.html', lama: []},
   {skrip: 'public/bnpb/silang.js', html: 'public/bnpb/silang.html', lama: []},

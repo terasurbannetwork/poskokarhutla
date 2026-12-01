@@ -38,7 +38,7 @@ function temukan() {
   if (/buatPengingat\(env/.test(w)) out.add("cron buatPengingat");
   if (/buatPengingat\(env/.test(w)) out.add("cron buatPengingat");
   if (/buatDrafLaporanKarhutla\(env/.test(w)) out.add("cron buatDrafLaporanKarhutla");
-  for (const [, x] of (w + "\n" + f + "\n" + e + "\n" + bn).matchAll(/^\s*"((?:GET|POST|PUT) \/[\w\/:]+)":/gm)) out.add(x);   // tabel RUTE (statistik, admin, pesan, foto)
+  for (const [, x] of (w + "\n" + f + "\n" + e + "\n" + bn + "\n" + readFileSync(path.join(AKAR, "src/alun_instansi.js"), "utf8") + "\n" + readFileSync(path.join(AKAR, "src/kejadian_tautan.js"), "utf8")).matchAll(/^\s*"((?:GET|POST|PUT) \/[\w\/:]+)":/gm)) out.add(x);   // tabel RUTE (statistik, admin, pesan, foto)
   const gm = readFileSync(path.join(AKAR, "src/gempa.js"), "utf8");   // katalog gempa: rute baca + cron
   for (const [, x] of gm.matchAll(/j === "(\/api\/gempa\/\w+)"/g)) out.add("GET " + x);
   if (/perbaruiGempa\(env/.test(w)) out.add("cron gempa");

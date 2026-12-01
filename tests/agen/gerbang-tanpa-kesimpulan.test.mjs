@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 
-const LAYAR = ["public/operasi_laporan.js"];
+const LAYAR = ["public/operasi_laporan.js", "public/instansi_alun.js"];
 
 test("layar dirombak: kepala kartu = nama seksi, tanpa baris kesimpulan di isi", () => {
   for (const f of LAYAR) {
