@@ -3,7 +3,7 @@
    langganan uji ada di kab yang tidak punya peristiwa, jadi pengirim tidak memanggil layanan push.
    Jalankan: node --test tests/lapor/peringatan_rute.test.mjs */
 import assert from "node:assert/strict";
-import {siapkan, berantai} from "../warga/_bnpb.mjs";
+import {siapkan, berantai, ADMIN, sha256} from "../warga/_bnpb.mjs";
 import "../../src/worker.js";   // worker dulu: modul saling impor (siklus)
 import {jalankanPeringatan} from "../../src/pw_peringatan.js";
 import {idLangganan} from "../../src/pw_inti.js";
@@ -107,4 +107,36 @@ uji("DP-13 tanpa migrasi 0184: pemicu status dilewati, jalur prediksi tetap meng
   assert.ok(e && !/no such table/i.test(String(e.message)), "jalur kirim tercapai tanpa galat tabel: " + e);
   assert.equal(await n("pw_peristiwa", "kab_kode = '3173'"), 1, "peristiwa prediksi tercatat");
   assert.equal(await n("pw_kendali", `kunci = 'dibuat_terakhir' AND nilai = '${dibuat}'`), 1);
+});
+
+uji("PW-07 staf: tamu 401/403, Pusdalops boleh ringkas tapi bukan jeda, admin keduanya; jeda menahan cron; ringkas hanya angka", async () => {
+  const sesiStaf = async (id, peran) => { const tok = (id.slice(0, 2) + "7d").repeat(32).slice(0, 64);
+    await DB.batch([DB.prepare(`INSERT INTO staf (id, username, nama, nip, unit, email, wa, peran, wilayah, garam, sandi_sha, wajib_ganti, dibuat, dibuat_oleh, dummy)
+      VALUES (?, ?, 'Nama', ?, 'Unit', ?, ?, ?, '[]', 'gggggggggggggggggggggggggggggggg', ?, 0, 1, 'tes', 0)`).bind(id, "uji" + id.slice(0, 6), "200" + id.slice(0, 4), id.slice(0, 4) + "@b.id", "6281200" + id.slice(0, 4) + id.slice(-1), JSON.stringify([peran]), "a".repeat(64)),
+      DB.prepare("INSERT INTO staf_sesi (token_sha, staf_id, dibuat, kedaluwarsa) VALUES (?, ?, 1, ?)").bind(sha256(tok), id, Date.now() + 3600e3)]);
+    return {cookie: `sesi_staf=${tok}`, origin: "http://bnpb.lokal", "x-pb": "1"}; };
+  const pus = await sesiStaf("1111aaaa22220001", "pusdalops"), lain = await sesiStaf("3333aaaa44440002", "tmc");
+  const R = "/api/lapor/peringatan/staf/ringkas", J = "/api/lapor/peringatan/staf/jeda", AD = {...ADMIN, ...PB};
+  await DB.prepare("DELETE FROM pw_kendali WHERE kunci = 'jeda'").run();
+  assert.equal((await api("GET", R)).s, 403, "tamu"); assert.equal((await api("GET", R, undefined, lain)).s, 403, "staf peran lain");
+  const r = await api("GET", R, undefined, pus); assert.equal(r.s, 200, r.t);
+  assert.equal(r.j.tersedia, true); assert.equal(r.j.jeda, false);
+  assert.ok(r.j.langganan.every(x => Object.keys(x).sort().join() === "kab_kode,n"), "hanya kab dan jumlah");
+  assert.ok(r.j.peristiwa_7_hari.total >= 1); assert.ok(r.j.peristiwa_7_hari.per_hari_jenis.some(x => x.jenis === "BNJ" && x.n >= 1));
+  assert.ok(!/endpoint|p256dh|auth|fcm\.googleapis|apple/i.test(r.t), "tanpa endpoint atau kunci");
+  assert.equal((await api("GET", R, undefined, ADMIN)).s, 200, "admin boleh ringkas");
+  assert.equal((await api("POST", J, {nyala: true}, PB)).s, 403, "tamu"); assert.equal((await api("POST", J, {nyala: true}, pus)).s, 403, "Pusdalops bukan admin");
+  assert.equal((await api("POST", J, {nyala: true}, ADMIN)).s, 403, "tanpa x-pb");
+  assert.equal((await api("POST", J, {nyala: "ya"}, AD)).s, 400);
+  assert.equal((await api("POST", J, {nyala: true}, {...AD, origin: "http://jahat.example"})).s, 403, "lintas asal");
+  assert.equal((await api("POST", J, {nyala: true}, AD)).s, 200);
+  assert.equal((await api("GET", R, undefined, pus)).j.jeda, true);
+  const env = {DB, ...VAPID}; assert.equal((await jalankanPeringatan(env, Date.now() + 9e5, () => async () => null)).lewat, "jeda", "jeda menahan cron");
+  assert.equal((await api("POST", J, {nyala: false}, AD)).s, 200);
+  assert.equal((await api("GET", R, undefined, pus)).j.jeda, false);
+  // migrasi 0163 belum diterapkan: jawaban jelas, bukan 500 dan bukan nol
+  await DB.prepare("DROP TABLE pw_langganan").run();
+  const b = await api("GET", R, undefined, pus); assert.equal(b.s, 200); assert.equal(b.j.tersedia, false); assert.equal(b.j.langganan, undefined);
+  await DB.prepare("DROP TABLE pw_kendali").run();
+  const bj = await api("POST", J, {nyala: true}, AD); assert.equal(bj.s, 503); assert.equal(bj.j.tersedia, false);
 });
