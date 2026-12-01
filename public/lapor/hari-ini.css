@@ -7,6 +7,10 @@
 .hi-stempel{margin-top:6px!important;font-size:.8125rem;font-weight:600}
 .hi-saring{display:flex;gap:8px;margin:20px 0 0}
 .hi-saring[hidden]{display:none}
+.hi-prov{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:16px 0 0}
+.hi-prov[hidden]{display:none}
+.hi-prov label{font:700 .8125rem/1.2 inherit;color:var(--ink)}
+.hi-prov select{min-height:44px;max-width:100%;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-2,10px);background:var(--card);color:var(--ink);font:inherit}
 .hi-chip{flex:1 1 0;min-width:max-content;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:700 .8125rem var(--font);cursor:pointer}
 .hi-saring{overflow-x:auto;scrollbar-width:thin}
 .hi-chip[aria-pressed="true"]{background:var(--head-bg);border-color:var(--head-bg);color:var(--on-head)}
@@ -64,7 +68,7 @@ header.top .mark{display:flex;align-items:center;gap:12px;min-width:0}
 .hi-metode p{text-align:justify;margin:0 0 6px;color:var(--ink2);line-height:1.6;font-size:.875rem}
 @media (prefers-reduced-motion:reduce){.hi-kartu.sorot,.hi-rangka i{animation:none}}
 @media print{
-  header.top,.hi-saring,.hi-peta,.hi-aksi,.hi-metode,.hi-judul p:not(.hi-stempel){display:none!important}
+  header.top,.hi-saring,.hi-prov,.hi-peta,.hi-aksi,.hi-metode,.hi-judul p:not(.hi-stempel){display:none!important}
   body{padding-top:0}.hi-grid{display:block}
   .hi-kartu{box-shadow:none;break-inside:avoid;margin-bottom:12px;content-visibility:visible}
   body[data-cetak] .hi-kartu:not(.cetak-ini){display:none}

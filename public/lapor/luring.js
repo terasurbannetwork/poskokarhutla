@@ -5,7 +5,7 @@
    Hanya untuk perangkat yang sudah pernah melapor (nomor tersimpan, Q2).
    LR-06: sampai 3 foto kamera ikut disimpan di butir (data URL yang sudah dikecilkan, batas 5 butir dan 20 MB dari spek) dan dikirim di langkah foto Lapor darurat.
    LR-09: waktu simpan di HP ikut tiap pesan sebagai `luring`; Worker hanya memakainya sebagai keterangan meja dan penilai foto (Q1), tidak pernah sebagai waktu kejadian. */
-import {JENIS as JENIS_SPEK, KORBAN, BATAS, bolehSimpan} from "../inti/luring_spek.js";
+import {JENIS as JENIS_SPEK, WAKTU, KORBAN, BATAS, bolehSimpan} from "../inti/luring_spek.js";
 const $ = id => document.getElementById(id);
 const el = (tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; };
 const ikon = id => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), u = document.createElementNS("http://www.w3.org/2000/svg", "use"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", `#${id}`); s.append(u); return s; };
@@ -101,6 +101,10 @@ function bukaFormulir() {
   ambil.addEventListener("click", () => { lokT.textContent = "Mengambil lokasi dari GPS..."; navigator.geolocation?.getCurrentPosition(p => { pos = p.coords; lokT.textContent = `Lokasi tercatat, ketelitian sekitar ${Math.round(p.coords.accuracy).toLocaleString("id-ID")} m.`; },
     () => { lokT.textContent = "Lokasi belum terbaca. Nyalakan GPS atau izin lokasi, lalu coba lagi."; }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 120000}); });
   lok.append(ambil, lokT); ambil.click();
+  // waktu kejadian (DL3, wajib): pilihan, bukan jam; disimpan di butir sebagai keterangan, Worker tetap memakai jam simpan di HP sebagai waktu laporan (DL5)
+  const wg = el("fieldset", "lp-lr-korban"); wg.append(el("legend", null, "Kapan kejadiannya?"));
+  let waktu = null;
+  for (const [k, t] of WAKTU) { const b = el("button", "lp-lr-pil", t); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => { waktu = k; wg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }); wg.append(b); }
   // korban
   const kg = el("fieldset", "lp-lr-korban"); kg.append(el("legend", null, "Ada korban?"));
   let korban = null;
@@ -121,11 +125,17 @@ function bukaFormulir() {
     foto.push(h.v); gambarKisi(); fotoT.textContent = `${foto.length} dari ${BATAS.fotoPerButir} foto. Ketuk foto untuk menghapusnya.`;
   });
   fg.append(potret, kisi, fotoT, masukan);
+  // ringkasan opsional (DL3): teks apa adanya sampai 500 huruf, tidak diurai jadi angka (DL4)
+  const rg = el("div", "lp-lr-ringkasan"), rIsi = el("textarea", "lp-isian"), rHit = el("small", null, `Boleh dilewati. Paling banyak ${BATAS.ringkasan} huruf.`);
+  rIsi.id = "lrRingkasan"; rIsi.maxLength = BATAS.ringkasan; rIsi.rows = 3; rIsi.setAttribute("aria-label", "Ringkasan kejadian"); rIsi.placeholder = "Ceritakan singkat apa yang terjadi";
+  rIsi.addEventListener("input", () => { rHit.textContent = `${rIsi.value.length.toLocaleString("id-ID")} dari ${BATAS.ringkasan} huruf.`; });
+  rg.append(rIsi, rHit);
   const setuju = el("p", "lp-redup lp-kecil", "Dengan menyimpan, Anda menyetujui pemakaian data laporan seperti pada kebijakan privasi Pantau Bencana. Data hanya diterima petugas BNPB dan BPBD.");
   const simpan = el("button", "lp-utama"); simpan.type = "button"; simpan.append(ikon("i-centang"), "Simpan laporan");
   simpan.addEventListener("click", async () => {
     if (!jenis) { status.textContent = "Pilih jenis kejadian."; return; }
     if (!pos) { status.textContent = "Lokasi belum terbaca. Ambil lokasi dulu."; return; }
+    if (!waktu) { status.textContent = "Pilih kapan kejadiannya."; return; }
     if (!korban) { status.textContent = "Pilih ada korban atau tidak."; return; }
     const a = siapkanAntrean(); if (!a) { status.textContent = "Penyimpanan di HP ini tidak tersedia."; return; }
     const kini = Date.now(), tua = foto.filter(x => kini - x.diambil > BATAS.fotoSegarMs);   // Q1: 5 menit dihitung sampai saat simpan
@@ -136,12 +146,12 @@ function bukaFormulir() {
     const boleh = bolehSimpan({butirMenunggu: ada.length, foto: foto.length, byteTersimpan: ada.reduce((n, x) => n + ukur(x.data?.foto || []), 0), byteBaru: ukur(foto), sisaKuota});
     if (!boleh.ok) { status.textContent = boleh.pesan; return; }
     navigator.storage?.persist?.().catch(() => {});   // minta simpanan bertahan (DL10); ditolak pun butir tetap tersimpan
-    try { await a.tambah({jenis, korban, lat: Number(pos.latitude.toFixed(6)), lon: Number(pos.longitude.toFixed(6)), akurasi: Math.round(pos.accuracy), waktu_simpan: kini,
+    try { await a.tambah({jenis, waktu, korban, ...(rIsi.value.trim() ? {ringkasan: rIsi.value.trim().slice(0, BATAS.ringkasan)} : {}), lat: Number(pos.latitude.toFixed(6)), lon: Number(pos.longitude.toFixed(6)), akurasi: Math.round(pos.accuracy), waktu_simpan: kini,
       ...(foto.length ? {foto: foto.map(({data, exif, gps}) => ({data, exif, gps}))} : {})}); }
     catch { status.textContent = "Penyimpanan HP penuh, laporan belum tersimpan. Kirim yang menunggu dulu atau kosongkan ruang."; return; }
     d.close(); gambarPita();
   });
-  f.append(jg, el("p", "lp-pw-label", "Lokasi kejadian"), lok, kg, el("p", "lp-pw-label", "Foto kejadian"), fg, setuju, simpan, status);
+  f.append(jg, el("p", "lp-pw-label", "Lokasi kejadian"), lok, wg, kg, el("p", "lp-pw-label", "Foto kejadian"), fg, el("p", "lp-pw-label", "Ringkasan"), rg, setuju, simpan, status);
   d.append(kep, pengantar, f); document.body.append(d); d.showModal();
 }
 /* foto kamera: EXIF wajib punya Make/Model, umur paling 5 menit menurut jam HP (aturan bukanKamera di lapor.js); dikecilkan lalu jadi data URL; GPS dibaca saat itu */

@@ -53,3 +53,9 @@ Semua bawaan sementara Q1 sampai Q11 diterima pemilik (25 Nov 2026) dan dipakai 
 - LR-11 selesai: `tests/lapor/luring_gerbang.test.mjs` (SW dijalankan di vm: hanya GET, tanpa `/api/` selain nomor penting, semua aset `index.html` dan impor luring dilayani tanpa sinyal, pasang tanpa `/api/`; batas antrean dari spek; foto hanya kamera; `tandaLuring` tidak menyentuh isian waktu; teks tanpa "aman", titik tengah, kapital semua), `tests/lapor/luring_rute.test.mjs` (klien `putarUlang` asli ke Worker di Miniflare dengan D1 dan R2), dan tambahan di `tests/lapor/luring_putar.test.mjs`. Uji peramban Playwright bagian 4 belum ditulis.
 - Service worker `pb-lapor-3`; `luring.js?v=4`, `lapor.css?v=205`, `meja.js?v=79`, `meja.css?v=84`.
 - **Belum:** LR-12 (pemilik meninjau di `http://localhost:8800/lapor/`, uji perangkat nyata bagian 6, paragraf privasi luring dan tinjauan hukum K23), LR-13 (Background Sync, fase 2: ditunda sampai LR-12 menunjukkan perlunya, Q8), LR-14 (video luring, Q5 tidak), uji peramban bagian 4, isian waktu kejadian dan ringkasan di formulir luring (DL3; formulir masih jalur Lapor darurat "sedang berlangsung"), pengalihan `/lapor` ke `/lapor/` (milik `warga-api`, temuan LR-01).
+
+Catatan 1 Des 2026 (sisa LR-04 dan LR-09):
+- DL3 dikerjakan di `public/lapor/luring.js`: pilihan waktu kejadian (wajib) dan ringkasan opsional sampai 500 huruf; keduanya tersimpan di butir antrean.
+- Belum sampai ke Worker: putar ulang butir memakai alur Lapor darurat yang tidak punya langkah waktu dan ringkasan; penerimaannya di `src/lapor_mesin.js` (`warga-api`).
+- LR-09 lencana di halaman lacak dan PDF tertahan `warga-api`: `lacakTampil` di `src/lapor_tampil.js` dan bahan dokumen belum membawa penanda `luring` dan `terlambat`.
+- `scripts/lapor/tr_kumpul.mjs` belum mengumpulkan teks `luring.js`, jadi uji kamus tidak menuntut padanannya (`wa-bot`).

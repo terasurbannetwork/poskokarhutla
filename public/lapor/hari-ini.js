@@ -1,5 +1,5 @@
-/* Halaman publik /lapor/hari-ini (LK-06). Satu fetch tanpa parameter; saring jenis di klien (kartu hanya punya label jenis).
-   Saring provinsi dilewati: kartu tidak membawa kode provinsi dan tidak ada daftar kode yang diekspor di public/. */
+/* Halaman publik /lapor/hari-ini (LK-06). Satu fetch tanpa parameter; saring jenis dan provinsi di klien.
+   Pilihan provinsi diambil dari nama provinsi di kartu yang sedang tampil (lokasi.prov), jadi tanpa kode provinsi dan tanpa daftar tambahan. */
 import {kartuPublik, el, ikon, jam} from "/lapor/kartu_publik.js";
 import {IKON as IKON_BENCANA} from "/inti/kepala.js";
 
@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const ikonJenis = j => { const t = j.toLowerCase();
   const k = t.includes("banjir") ? "banjir" : t.includes("gempa") ? "gempa" : t.includes("cuaca") ? "cuaca" : t.includes("kering") ? "kekeringan" : t.includes("gunung") ? "gunungapi" : t.includes("gelombang") || t.includes("abrasi") ? "pesisir" : t.includes("kebakaran") || t.includes("karhutla") ? "karhutla" : null;
   return k ? ikon("x", IKON_BENCANA[k]) : ikon("titik"); };
-const state = {baris: [], jenis: ""};
+const state = {baris: [], jenis: "", prov: ""};
 let peta = null, petaSiap = null;
 /* mode BPBD (cakupan-wilayah CW-09, D9, D16): atribut data-bpbd-wilayah hanya ditulis Worker untuk PIC BPBD bersesi profil; tanpa atribut halaman tetap seperti untuk warga.
    Provinsi disaring server (?prov=), kab/kota dicocokkan di klien. "Seluruh Indonesia" melepas saringan dan zoom sampai halaman dimuat ulang.
@@ -50,6 +50,7 @@ function keadaan(teks, ulang) {
 function gambarSaring() {
   const w = $("saring"), jenis = [...new Set(state.baris.map(b => b.jenis))].sort((a, b) => a.localeCompare(b, "id"));
   $("kolomPeta").hidden = false;
+  gambarProv();
   if (jenis.length < 2) { w.hidden = true; state.jenis = ""; return; }
   const buat = (nilai, label, ik) => { const b = el("button", "hi-chip"); b.type = "button"; b.dataset.jenis = nilai; b.setAttribute("aria-pressed", String(state.jenis === nilai));
     if (ik) b.append(ik); b.append(el("span", null, label)); return b; };
@@ -61,7 +62,17 @@ $("saring").addEventListener("click", e => {
   for (const c of $("saring").children) c.setAttribute("aria-pressed", String(c === b));   // chrome kontrol: langsung
   requestAnimationFrame(() => setTimeout(gambarDaftar));                                    // isi berat: ditunda
 });
-function tampil() { return state.jenis ? state.baris.filter(b => b.jenis === state.jenis) : state.baris; }
+/* saring provinsi: <select> asli berlabel; tampil hanya bila kartu berasal dari dua provinsi atau lebih */
+const provKartu = b => b.lokasi?.prov || "";
+function gambarProv() {
+  const prov = [...new Set(state.baris.map(provKartu).filter(Boolean))].sort((a, b) => a.localeCompare(b, "id")), s = $("saringProv");
+  if (!prov.includes(state.prov)) state.prov = "";
+  if (prov.length < 2) { $("kotakProv").hidden = true; state.prov = ""; return; }
+  const op = (nilai, label) => { const o = el("option", null, label); o.value = nilai; return o; };
+  s.replaceChildren(op("", "Semua provinsi"), ...prov.map(p => op(p, p))); s.value = state.prov; $("kotakProv").hidden = false;
+}
+$("saringProv").addEventListener("change", e => { state.prov = e.target.value; requestAnimationFrame(() => setTimeout(gambarDaftar)); });   // pilihan tampil langsung, daftar dan peta ditunda
+function tampil() { return state.baris.filter(b => (!state.jenis || b.jenis === state.jenis) && (!state.prov || provKartu(b) === state.prov)); }
 function gambarDaftar() {
   const w = $("daftar"), t = tampil(); w.setAttribute("aria-label", "Daftar kejadian");
   if (!t.length) { const b = el("div", "hi-keadaan"); b.setAttribute("role", "status");

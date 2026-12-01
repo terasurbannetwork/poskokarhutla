@@ -31,3 +31,5 @@ LK-00, LK-01 (bawaan), LK-02 (bawaan Q4), LK-03, LK-04, LK-05, LK-06 di balik sa
 - Tidak mengubah Alun-alun, `public/siklus/**` selain yang tertulis, atau aturan sumber lain di `pasang.py`.
 - Tidak menyentuh `public/prediksi/**` dan `scripts/prediksi/**`.
 - Tidak membuat buku kejadian kedua dan tidak menaikkan fase kejadian resmi.
+
+Sisa LK-06 ditutup 1 Des 2026: saring provinsi untuk pengunjung publik di `/lapor/hari-ini`. Pilihannya diambil dari nama provinsi di kartu yang sedang tampil (`lokasi.prov`), jadi tanpa kolom baru di kartu dan tanpa perubahan Worker; `<select>` asli berlabel di dalam `<search>`, tampil hanya bila kartu berasal dari dua provinsi atau lebih, berlaku bersama saring jenis. Uji peramban: `tests/lapor/hari_ini_layar.test.mjs`.
