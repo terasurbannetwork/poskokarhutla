@@ -12,8 +12,8 @@
       el.innerHTML = '<div class="ak-hantu"></div>';
       try { const r = await fetch("/api/lapor/agregat?format=json", {credentials: "same-origin"}); if (!r.ok) throw 0; data = await r.json(); }
       catch { el.innerHTML = KM.kosongHtml("Data lapor", "Data agregat belum bisa dimuat. Coba lagi nanti."); return; }
-      const kepala = data.kolom.map(([k, t]) => `<th scope="col" title="${esc(t)}">${esc(k)}</th>`).join("");
-      const contoh = data.baris.slice(-20).reverse().map(b => `<tr>${data.kolom.map(([k]) => `<td>${esc(b[k] ?? "")}</td>`).join("")}</tr>`).join("");
+      const kepalaHtml = data.kolom.map(([k, t]) => `<th scope="col" title="${esc(t)}">${esc(k)}</th>`).join("");
+      const contohHtml = data.baris.slice(-20).reverse().map(b => `<tr>${data.kolom.map(([k]) => `<td>${esc(b[k] ?? "")}</td>`).join("")}</tr>`).join("");
       el.innerHTML = `<section class="ak-panel km-data">
         <h2>Laporan warga Lapor Bencana, agregat mingguan</h2>
         <p>Jumlah laporan per kab/kota, jenis bencana, dan minggu ISO (WIB). Tanpa nomor tiket, desa, koordinat, teks, foto, atau identitas pelapor.
@@ -22,7 +22,7 @@
         <h3>Kamus kolom</h3>
         <dl class="km-data-kamus">${data.kolom.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl>
         <h3>Baris terbaru</h3>
-        ${contoh ? `<div class="km-data-gulung"><table class="ex-tabel"><thead><tr>${kepala}</tr></thead><tbody>${contoh}</tbody></table></div>` : "<p>Belum ada laporan terkirim.</p>"}
+        ${contohHtml ? `<div class="km-data-gulung"><table class="ex-tabel"><thead><tr>${kepalaHtml}</tr></thead><tbody>${contohHtml}</tbody></table></div>` : "<p>Belum ada laporan terkirim.</p>"}
       </section>`;
       KM.segarPita();
     },

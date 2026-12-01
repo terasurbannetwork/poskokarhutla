@@ -84,7 +84,7 @@
     ["OJL-2", "ojl", "F2", "Penempatan stok musiman dan menjelang kejadian dari /prediksi", "Penempatan stok", "prepositioning", "A", "MB-4", S + "ojl2.py"],
     ["OJL-3", "ojl", "F2", "Rapor Klaster Logistik dari API INALOGPAL", "Klaster Logistik", "klaster_logistik", "D", "MB-6, MB-8", S + "ojl3.py"],
     ["OJL-4", "ojl", "F3", "Standar peralatan lintas bencana di inventaris /instansi", "Standar peralatan", null, null, null, null],
-    ["RRX-1", "rrx", "F1", "Jam pascabencana per kab (R3P 90 hari dan tahapan hibah)", "Jam pascabencana", "jam_pascabencana", "C", "MB-2", null],
+    ["RRX-1", "rrx", "F1", "Jam pascabencana per kab (R3P 90 hari dan tahapan hibah)", "Jam pascabencana", "jam_pascabencana", "C", "MB-2", S + "rrx1.py"],
     ["RRP-1", "rrp", "F2", "Neraca rumah rusak per kab: lapor, verifikasi, tersalur", "Neraca rumah", "neraca_rumah", "B", "MB-5, MB-8", S + "rrp1.py"],
     ["RRP-2", "rrp", "F2", "Panen angka pemulihan dari rilis resmi", "Angka pemulihan", "usulan_pemulihan", "E", "MB-7", S + "rrp2.py"],
     ["RRP-3", "rrp", "F1", "Kalkulator Jitupasna permukiman (Perka 15/2011)", "Kalkulator Jitupasna", "ikk", "G", "MB-5", S + "ikk.py"],

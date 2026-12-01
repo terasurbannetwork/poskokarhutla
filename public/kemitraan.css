@@ -134,3 +134,14 @@
 .km-menu.km-menu-lepas{border-width:0 0 1px;border-radius:0;box-shadow:none}
 @media (max-width:600px){.km-menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.km-menu a{flex:none}}
 @media print{.km-menu{display:none}}
+/* KM-D04: tampilan Kampus */
+.km-kmp-seg{margin-bottom:20px}
+.km-kmp-daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.km-kmp{display:grid;gap:6px;justify-items:start;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.km-kmp span{color:var(--ink2);font-size:13px}
+.km-kmp-ag{display:grid;gap:12px}
+.km-kmp-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.km-kmp-a b{flex:1 1 200px}
+.km-catat{margin:8px 0 0;font-size:14px;color:var(--bad)}
+.km-catat.ya{color:var(--ok)}
+.km-salin{width:100%;min-height:44px;padding:0 14px;font:inherit}

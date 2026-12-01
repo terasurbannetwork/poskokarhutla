@@ -102,7 +102,7 @@ export function bahanDokumen(s, p, fotoUrl) {
         `Pengungsi: ${angka("mengungsi_jiwa") ? `${angka("mengungsi_jiwa").toLocaleString("id-ID")} jiwa${angka("mengungsi_kk") ? ` (${angka("mengungsi_kk").toLocaleString("id-ID")} KK)` : ""}${ada("titik_pengungsian") ? ` di ${v("titik_pengungsian").nilai}` : ""}` : v("mengungsi_jiwa")?.nihil ? "nihil" : "belum didata"}.`,
         `Kerusakan rumah: ${rumah.length ? rumah.join(", ") : "belum didata atau nihil"}.`, `Fasilitas umum: ${fas.length ? fas.join("; ") : "belum didata atau nihil"}.`, ...khusus.map(k => `${k}.`)]],
       ["Kebutuhan mendesak", ada("kebutuhan") ? v("kebutuhan").nilai : "belum didata"],
-      ["Sumber", `Laporan ${s.tingkat === "bpbd" ? "petugas BPBD" : "warga"} melalui Pantau Bencana BNPB, ${waktuLapor(s.terkirim, prov)}${s.tingkat === "bpbd" ? "" : ", belum terverifikasi"}.`]]};
+      ["Sumber", `Laporan ${s.tingkat === "bpbd" ? "petugas BPBD" : "warga"} melalui Pantau Bencana BNPB, ${waktuLapor(s.terkirim, prov)}${s.tingkat === "bpbd" ? "" : ", belum terverifikasi"}${ketLuring(s, prov)}.`]]};
   // foto: url bertoken (mesin mengunduh sendiri), bukan berkas lokal
   const foto = (s.foto || []).map(f => ({url: fotoUrl(f), ket: `${f.jenis === "video" ? `Video ${f.durasi ?? "?"} detik, ` : ""}${f.lencanaTeks}${f.waktuAmbil ? `, ${waktuLapor(f.waktuAmbil, prov)}` : ""}`}));
   return {narasi, foto, nomor: s.nomor, tingkat_label: s.tingkat === "bpbd" ? "" : "Laporan warga, belum terverifikasi",
@@ -122,6 +122,7 @@ export function lacakTampil(s, p, t) {
       : URUTAN.filter(k => k !== "diteruskan" || sudah.has(k)).map(k => ({kunci: k, label: STATUS[k], selesai: sudah.has(k), waktu: sudah.has(k) ? waktuLapor(sudah.get(k).waktu, prov) : null, catatan: sudah.get(k)?.catatan || null})),
     balasan: (s.balasan || []).map(b => ({teks: b.teks, waktu: waktuLapor(b.waktu, prov)})),
     bukti: (s.bukti || []).map(b => ({url: `/api/lapor/bukti/${b.id}?t=${t}`, waktu: waktuLapor(b.waktu, prov)})),   // foto penanganan petugas (K60, D88)
+    ...tandaLuringLacak(s),
     unduhan: [{label: "Unduh PDF", url: `/api/lapor/unduh/${s.nomor}.pdf?t=${t}`}, {label: "Unduh Word", url: `/api/lapor/unduh/${s.nomor}.docx?t=${t}`}]};
 }
 
@@ -141,6 +142,10 @@ export const tempatRusak = s => { const o = {};
 /* tanda darurat untuk meja (K68, K90). luring: Lapor tanpa sinyal, simpan = jam simpan di HP atau null bila jam HP tidak sah; terlambat = tiba > 2 jam sesudah disimpan, tanpa pita (LR-09, Q3) */
 export const daruratRingkas = d => d ? {korban: d.korban || null, ...(d.cara ? {cara: d.cara} : {}), ...(d.tertunda ? {tertunda: true} : {}),
   ...(d.luring ? {luring: {simpan: Number.isFinite(d.luring.simpan) ? d.luring.simpan : null}} : {}), ...(d.terlambat ? {terlambat: true} : {})} : null;
+/* penanda luring untuk halaman lacak dan dokumen: bentuk sama dengan meja (daruratRingkas), hanya penanda dan jam simpan, tanpa data perangkat (KEAMANAN-PRIVASI) */
+export const tandaLuringLacak = s => { const d = daruratRingkas(s.darurat) || {}; return {...(d.luring ? {luring: d.luring} : {}), ...(d.terlambat ? {terlambat: true} : {})}; };
+export const ketLuring = (s, prov) => { const t = tandaLuringLacak(s); if (!t.luring) return "";
+  return `, dikirim dari luring${t.luring.simpan != null ? ` (disimpan di HP ${waktuLapor(t.luring.simpan, prov)})` : ""}${t.terlambat ? ", terlambat" : ""}`; };
 /* ---------- ringkasan beku saat terkirim (kolom lapor_sesi.ringkas): meja dan alun-alun tidak perlu mengurai sesi utuh ---------- */
 export function ringkasSesi(s) {
   const w = s.isian.lokasi?.nilai?.wilayah, angka = n => { const x = s.isian[n]; return x && !x.belum && !x.nihil ? x.nilai : 0; };
@@ -150,13 +155,16 @@ export function ringkasSesi(s) {
     dampak: {meninggal: angka("meninggal"), hilang: angka("hilang"), luka: angka("luka"), mengungsi: angka("mengungsi_jiwa"),
       rumah: ["rumah_berat", "rumah_sedang", "rumah_ringan"].reduce((t, n) => t + angka(n), 0), terendam: angka("rumah_terendam")}};
 }
+/* waktu tanggap (D68), sama dengan tanggap() di scripts/lapor/lokal.mjs: menit dari terkirim, null = belum terjadi (bukan 0), tidak pernah negatif */
+const menitTanggap = (w, t) => Number.isFinite(w) && Number.isFinite(t) ? Math.max(0, Math.round((w - t) / 6e4)) : null;
 export function barisMeja(r) {
   const k = r.ringkas ? JSON.parse(r.ringkas) : {}, prov = k.wilayah?.provKode;
   return {nomor: r.nomor, status: r.status, statusLabel: STATUS[r.status], waktuLapor: waktuLapor(r.terkirim, prov), terkirim: r.terkirim,
     waktuKejadian: k.waktuKejadian || null, wa: r.wa, nama: r.nama || null, peran: PERAN[r.peran] || null, instansi: r.pkab ? `BPBD ${r.pkab}` : null,
     jenis: labelJenis(r.jenis), jenisId: r.jenis || null, subjenis: k.subjenis || null, lat: r.lat ?? null, lon: r.lon ?? null, wilayah: k.wilayah || null,
     lengkap: k.lengkap ?? 0, foto: k.foto || 0, darurat: k.darurat || null, balasan: r.balasan || 0, versi: r.versi || 1, adaSusulan: !!r.ada_susulan, dampak: k.dampakMeja || null, tempat: k.tempat || null,
-    bahasa: k.bahasa ? BAHASA.find(([kd]) => kd === k.bahasa)?.[1] || null : null};
+    bahasa: k.bahasa ? BAHASA.find(([kd]) => kd === k.bahasa)?.[1] || null : null,
+    tanggap: {dibuka: menitTanggap(r.t_dibuka, r.terkirim), tindak: menitTanggap(r.t_tindak, r.terkirim)}};
 }
 /* pembentuk bersama kartu publik (Alun-alun dan halaman hari ini, lapor-kejadian LK-04): jenis, subjenis, dan nama wilayah dari ringkasan
    yang sudah di-parse (k), dibangun dari nol supaya kolom baru di ringkas tidak ikut keluar. Tidak mengembalikan k. */

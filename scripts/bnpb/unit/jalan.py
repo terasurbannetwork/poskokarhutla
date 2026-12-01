@@ -59,6 +59,7 @@ LANGKAH = [
     ("MT-3", "mt3", "bulanan"),    # RU-095 unit/kampanye.json (siaga x terpapar x ews_tindakan.js lewat node)
     ("DIK-4", "dik4", "bulanan"),    # RU-106 unit/pengajar.json (pencocok BM25 kemitraan; tanpa daftar mata pelatihan Pusdiklat atau data/raw/unit/pakar = 'belum ada data')
     ("RRP-2", "rrp2", "harian"),    # RU-104 unit/usulan_pemulihan.json (arsip berita repo x leksikon pemulihan; kartu dan antrean MB-7 satu berkas; tanpa arsip = belum ada data)
+    ("RRX-1", "rrx1", "harian"),    # RU-040 unit/jam_pascabencana.json (status_darurat x DIBI; centang tgl_r3p dari D1 meja rehab lewat wrangler; D1 gagal = langkah gagal)
     ("JF-2", "jf2", "bulanan"),    # RU-107 unit/formasi_jf.json (DIBI, terpapar, status_darurat x norma_waktu.json bawaan; volume penyuluhan belum ada data)
 ]
 

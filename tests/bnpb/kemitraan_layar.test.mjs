@@ -384,6 +384,33 @@ if (!CHROME) {
     assert.deepEqual(galatD2().filter(g => !/status of 40[13]/.test(g)), [], "galat konsol/CSP di alur masuk");
   });
 
+  test("cangkang KM D4 kampus: ST menyaring Menunggu, membuka lembar, menyetujui dan menerima tautan atur sandi; 390 tanpa gulir mendatar", async () => {
+    await staf();
+    const d = {nama: "Universitas Menunggu Layar Nusantara", singkatan: "UML", jenis: "ptn", prov: "62", pic_nama: "Koordinator Menunggu", pic_jabatan: "Dosen", pic_email: "menunggu@layar.ac.id", pic_wa: "081270009999", setuju: true};
+    const f = new FormData(); f.append("data", JSON.stringify(d)); f.append("surat", new File([PDF], "surat.pdf", {type: "application/pdf"}));
+    const {body, headers} = await badanPanjang(f);
+    const r = await dunia.mf.dispatchFetch(dunia.base + "/api/kemitraan/daftar/kampus", {method: "POST", headers, body}); assert.equal(r.status, 201, await r.text());
+    for (const uk of UKURAN) {
+      tab.kosongkanGalat();
+      await buka("/kemitraan?tampil=kampus", uk);
+      await tab.tungguFungsi("!!document.querySelector('#kmv-kampus button[data-s=\"menunggu\"]')", 8000);
+      await tab.eval("document.querySelector('#kmv-kampus button[data-s=\"menunggu\"]').click()");
+      await tab.tungguFungsi("!!document.querySelector('#kmv-kampus button[data-id]')", 6000);
+      assert.match(await tab.eval("document.querySelector('#kmv-kampus').textContent"), /Menunggu Layar/, `${uk[0]}: kampus menunggu tidak tampil`);
+      const lb = await tab.lebihLebar(); assert.ok(lb.sw <= uk[0] + 1, `${uk[0]}: scroll horizontal ${lb.sw}`);
+      assert.ok(!TERLARANG.test(await tab.teks()), `${uk[0]}: teks terlarang`);
+      if (uk[0] !== 1440) continue;
+      await tab.eval("document.querySelector('#kmv-kampus button[data-id]').click()");
+      await tab.tungguFungsi("!!document.querySelector('#kmSIsi [data-kp=\"setujui\"]')", 6000);
+      await tab.eval("document.querySelector('#kmSIsi [data-kp=\"setujui\"]').click()");
+      await tab.tungguFungsi("!!document.querySelector('#kmTautan input')", 8000);
+      assert.match(await tab.eval("document.querySelector('#kmTautan input').value"), /\/kemitraan\/masuk\?atur=/);
+      assert.deepEqual(galatD2(), [], "galat konsol/CSP di tampilan kampus");
+    }
+    const k = await dunia.DB.prepare("SELECT k.status FROM km_kampus k JOIN institusi i ON i.id = k.institusi_id WHERE i.nama = ?").bind(d.nama).first();
+    assert.equal(k.status, "aktif");
+  });
+
   /* kontras WCAG dari computed style: warna apa pun yang diterima canvas (oklch, color-mix) diubah ke sRGB lewat piksel */
   const KONTRAS = `(sel) => { const cv = document.createElement("canvas").getContext("2d", {willReadFrequently: true});
     const rgb = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); };

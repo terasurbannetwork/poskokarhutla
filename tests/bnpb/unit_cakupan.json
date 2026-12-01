@@ -42,15 +42,15 @@
   "WIL-3": "tests/bnpb/meja_draf.test.mjs",
   "DIK-4": "dik4.py --cek",
   "JF-2": "jf2.py --cek; tests/bnpb/unit_jf2.test.mjs",
-  "RRP-2": "rrp2.py --cek; tests/bnpb/unit_ketuk.test.mjs"
+  "RRP-2": "rrp2.py --cek; tests/bnpb/unit_ketuk.test.mjs",
+  "RRX-1": "rrx1.py --cek"
  },
  "dikecualikan": {
   "KEU-1": "berjalan di mesin pemilik atas data internal (U9); keu1.py --cek menguji aturannya atas selisih 5-lakip.md",
   "IRT-1": "skrip lokal pemilik atas ekspor TLHP internal (U9), keluaran HTML di luar repo; irt1.py --cek menguji aturannya atas CSV buatan"
  },
  "antre": [
-  "PLP-3",
-  "RRX-1"
+  "PLP-3"
  ],
- "antre_maks": 2
+ "antre_maks": 1
 }

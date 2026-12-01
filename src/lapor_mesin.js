@@ -7,7 +7,7 @@
 import {JENIS, KELOMPOK, ISIAN, isianNama, berlaku, berlakuSesi, KRONOLOGI, rangkaiKronologi, opsiBerlaku, langkahKronologi, nomorSeluler} from "./lapor_spek.js";
 import {samarkan} from "./samarkan.js";
 import {SETUJU_VERSI, kelasUmur} from "./orang_hilang_murni.js";
-import {waktuKlienSah, BATAS as BATAS_LURING} from "../public/inti/luring_spek.js";   // Lapor tanpa sinyal (LR-09)
+import {waktuKlienSah, WAKTU as WAKTU_LURING, BATAS as BATAS_LURING} from "../public/inti/luring_spek.js";   // Lapor tanpa sinyal (LR-09)
 /* pilihan jenis tanpa "Lainnya" (pemilik 21 Nov 2026: "Hilangkan lainnya"); id lainnya tetap di JENIS untuk laporan lama */
 const JENIS_PILIH = JENIS.filter(j => j.id !== "lainnya"), JENIS_DARURAT = JENIS_PILIH;
 
@@ -447,6 +447,17 @@ export function tandaLuring(darurat, w, kini, kirim = null) {
   return darurat;
 }
 
+/* Isian formulir luring DL3: waktu kejadian (pilihan, keterangan saja; DL5 waktu laporan tetap jam server) dan ringkasan (apa adanya, DL4: tidak diurai jadi angka).
+   Kunci waktu di luar spek bersama dibuang (butir dari HP versi lain tidak menggagalkan laporan); ringkasan disamarkan, dipangkas, kosong tidak disimpan.
+   Butir lama tanpa keduanya tidak berubah. Ringkasan masuk isian kronologi (kolom uraian bebas yang sudah dipakai meja, lacak, dan dokumen). */
+export function isianLuring(sesi, w, ringkasan, kini) {
+  const nama = typeof w === "string" ? WAKTU_LURING.find(x => x[0] === w)?.[1] : null;
+  if (nama) sesi.darurat.waktuKej = nama;
+  const r = typeof ringkasan === "string" ? samarkan(ringkasan).replace(/\s+/g, " ").trim().slice(0, BATAS_LURING.ringkasan) : "";
+  if (r) sesi.isian.kronologi = {nilai: r, asal: {sumber: "luring", waktu: kini}};
+  return sesi;
+}
+
 /* Foto Lapor tanpa sinyal (LR-06, Q1 bawaan): aturan 5 menit K75 dihitung dari waktu simpan di HP (w), bukan waktu kirim; GPS perangkat dinilai terhadap w juga.
    null = bukan foto luring (w kosong atau tidak lolos waktuKlienSah): aturan biasa terhadap jam server berlaku. Jam HP tidak diukur, jadi lencananya bertanda. */
 export function nilaiFotoLuring(w, kini, exifWaktu = null) {
@@ -490,6 +501,7 @@ async function putaranInti({sesi, pelapor, pesan, model = null, wilayah = null, 
   if (KATA_DARURAT.test(teks) && !sesi.darurat) {
     if (sesi.status !== "identitas") sesi = {status: "identitas", langkah: pelapor ? "kenal" : "setuju", isian: {}, ditanya: [], dibuat: kini, transkrip: []};
     sesi.darurat = tandaLuring({}, pesan?.luring ?? null, kini, pesan?.luringKirim ?? null); delete sesi.tunda;
+    if (pesan?.luring != null) isianLuring(sesi, pesan.luringWaktu, pesan.luringRingkasan, kini);
   }
   /* Lapor orang hilang lewat obrolan (pemilik 25 Nov 2026: "kaya Lapor kejadian nanyanya", tanpa kode WA): identitas, lokasi terakhir terlihat, nama, hubungan,
      ciri, foto (boleh dari galeri), waktu, nomor orang itu bila tahu, ringkasan, kirim. Hasilnya baris lapor_cari (pemanggil menulis lewat h.kirimCari), bukan laporan atau tiket. */
@@ -915,7 +927,7 @@ async function putaranInti({sesi, pelapor, pesan, model = null, wilayah = null, 
     const p = pilih(); if (p < 0) return tanyaDarurat();
     setIsian(sesi, "jenis", {nilai: JENIS_DARURAT[p].id}, {sumber: "pilihan", waktu: kini});
     const prov = sesi.isian.lokasi?.nilai?.wilayah?.provKode;
-    sesi.isian.waktu = {nilai: `Sedang berlangsung saat dilaporkan, ${waktuLapor(kini, prov)}`, ms: kini, sumber: "darurat", waktu: kini};
+    sesi.isian.waktu = {nilai: sesi.darurat.waktuKej ? `${sesi.darurat.waktuKej}, dilaporkan ${waktuLapor(kini, prov)}` : `Sedang berlangsung saat dilaporkan, ${waktuLapor(kini, prov)}`, ms: kini, sumber: "darurat", waktu: kini};
     sesi.status = "darurat_korban"; return tanyaKorban();
   }
   if (sesi.status === "darurat_korban") {

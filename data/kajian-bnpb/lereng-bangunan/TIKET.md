@@ -5,7 +5,7 @@ Status per 23 Nov 2026. Ambil satu tiket, kerjakan hanya cakupannya. Pengulas di
 | ID | Tiket | Cakupan | Pengerja | Pengulas | Status |
 | --- | --- | --- | --- | --- | --- |
 | LT-00 | Paket dokumen `data/kajian-bnpb/lereng-bangunan/` | folder ini | longsor | pemeriksa bersih | selesai (tulis), menunggu pemeriksa |
-| LT-01 | Bagian "baca dulu, baru bangun" di AGENTS.md dan penunjuk di ilmu `longsor` | `AGENTS.md`, ilmu agent | sesi induk | higiene-repo | belum dimulai; di luar wilayah longsor |
+| LT-01 | Bagian "baca dulu, baru bangun" di AGENTS.md dan penunjuk di ilmu `longsor` | `AGENTS.md`, ilmu agent | sesi induk | higiene-repo | selesai (AGENTS.md bagian 2.41 ada; diperiksa 1 Des 2026) |
 | LT-02 | Riset sumber: bunyi ambang 40 persen (nama peraturan), lisensi DEMNAS, ODbL untuk agregat, atribusi GLO-30, datum vertikal tiap DEM | `RISET.md` (perbarui) | longsor | validasi-model | selesai 24 Nov 2026: RISET.md bagian 7 (Keppres 32/1990 Ps 8 "40% atau lebih", Permen PU 22/2007 "lebih dari 40%", ODbL, atribusi GLO-30); lisensi DEMNAS dan garis ODbL agregat tetap tidak terverifikasi; diperiksa validasi-model 26 Nov (lulus) |
 | LT-03 | Batas: asal dan nama desa pada `public/geo/desa`, tally desa dengan kecamatan BIG longsor, status grid Open Buildings (kini hanya 13, 33, 63; Jawa Barat 32 tidak ada) dan usulan membuatnya lewat `bangunan.yml` (usulan ke mekanik-mesin dan pipa-umum) | `scripts/longsor/lereng_bangunan.py` (bagian batas), catatan | longsor | validasi-model | selesai 24 Nov 2026: `lereng_bangunan.py batas` 611 desa, 0 tanpa kecamatan; RISET.md bagian 8; grid Jawa Barat belum ada (usulan ke mekanik-mesin/pipa-umum); diperiksa validasi-model 26 Nov (lulus) |
 | LT-04 | Pembaca DEM dan lereng persen Horn, uji sintetis, pemuatan `tiff_mini.py` lewat importlib | `scripts/longsor/lereng_dem.py` | longsor | validasi-model | selesai 24 Nov 2026: `python3 -I scripts/longsor/lereng_dem.py uji` ok (bidang miring 40 persen, tepi, nodata NaN bukan 0; `tiff_mini` via importlib); diperiksa validasi-model 26 Nov (lulus) |
@@ -16,7 +16,7 @@ Status per 23 Nov 2026. Ambil satu tiket, kerjakan hanya cakupannya. Pengulas di
 | LT-09 | Agregat desa dan kecamatan, kerapatan, cakupan, kelengkapan (hanya Open Buildings; ambang kelas diuji dari sampel, bukan dari konst.py), `<kab4>.json`, `indeks.json`, anggaran ukuran | `lereng_bangunan.py`, `public/longsor/data/lereng/**` | longsor | validasi-model, selera-angka | setelah LT-08 dan LT-12 (daftar desa dan sidik sudah di-commit sebelum agregat dihitung); Q9 |
 | LT-10 | Audit DSM: sampel bangunan, perbandingan atap dan cincin, audit FABDEM internal | catatan di `RISET.md` | longsor | validasi-model | setelah LT-08; Q12 |
 | LT-11 | Kepekaan: ambang 30, 45, 60 di samping hitungan utama 40; varian jejak, cincin saja tanpa jejak, titik, maksimum, skala sama, DEMNAS dihaluskan ke sekitar 24 m, buang desa bertetangga positif, rilis Overture lebih awal bila ada | `lereng_bangunan.py` (mode kepekaan) | longsor | validasi-model | setelah LT-09; Q1 dan Q3 |
-| LT-12 | Daftar desa longsor 2025 sampai Januari 2026 menurut aturan inklusi tertulis (ALGORITMA 8), bertanggal dan bersumber; jumlah tidak dipaksa 21; desa gagal cocok ke `kd` dicatat; commit daftar dan sidik SEBELUM LT-09 | `scripts/longsor/data_kejadian_desa.json`, sidik | longsor | validasi-model | menunggu Q7; pemilik meninjau; sebelum LT-09 |
+| LT-12 | Daftar desa longsor 2025 sampai Januari 2026 menurut aturan inklusi tertulis (ALGORITMA 8), bertanggal dan bersumber; jumlah tidak dipaksa 21; desa gagal cocok ke `kd` dicatat; commit daftar dan sidik SEBELUM LT-09 | `scripts/longsor/data_kejadian_desa.json`, sidik | longsor | validasi-model | selesai (bb2efd3f0, daftar 16 desa dikunci sebelum agregat); tinjauan pemilik dan jawaban Q7 menunggu |
 | LT-13 | Bekukan kriteria uji, lima pembanding, vonis berbasis selang selisih berpasangan, dan skor utama, sidik, commit sebelum label dibuka | `lereng_param.json`, `lereng_sidik.json` | longsor | validasi-model | setelah LT-09 dan LT-12; Q8 |
 | LT-14 | Uji desa awal: AUC dalam strata, pembanding, bootstrap, permutasi, dengan dan tanpa kasus perintis; tulis `uji.json` | `lereng_uji.py`, `public/longsor/data/lereng/uji.json` | longsor | validasi-model | setelah LT-13 |
 | LT-15 | Citra Sentinel-2 sebelum dan sesudah di atas DEMNAS untuk kejadian perintis, perubahan tutupan, uji klaim "awal lereng 45 sampai 60 persen" | `lereng_kejadian.py`, `kejadian/**` | longsor | validasi-model | setelah LT-05; Q16; unduhan citra butuh izin |
@@ -37,3 +37,16 @@ Status per 23 Nov 2026. Ambil satu tiket, kerjakan hanya cakupannya. Pengulas di
 Fase 1: LT-02 sampai LT-22 untuk Bandung Raya. Fase 2: LT-23 dan LT-24. Fase 3: LT-25 dan LT-26. Fase lanjut: LT-27.
 
 Jumlah: 29 tiket (LT-00 sampai LT-28; LT-00 selesai tulis, sisanya belum dimulai atau menunggu pemilik).
+
+## Status 1 Des 2026
+
+| Tiket | Status | Keterangan |
+| --- | --- | --- |
+| LT-00 sampai LT-04, LT-12 | selesai | LT-00 d8bb26152; LT-02 dan LT-03 d80933e02; LT-04 d80933e02 dan baba7b2e6; LT-12 bb2efd3f0; LT-01 lewat AGENTS.md bagian 2.41 |
+| LT-05, LT-06, LT-07 | tertahan | unduhan DEMNAS (Q2, sandi portal diketik pemilik), GLO-30 dan Overture butuh izin unduh pemilik; Q17 untuk Overture |
+| LT-08 | belum | menunggu LT-05 sampai LT-07; Q3 |
+| LT-09, LT-10, LT-11, LT-13, LT-14 | belum | berurutan sesudah LT-08 dan LT-12; Q1, Q3, Q8, Q9, Q12 |
+| LT-15, LT-16 | tertahan | butuh LT-05 dan izin unduh citra (Q16) |
+| LT-17 sampai LT-20, LT-22 | belum | layar (`public/longsor/lereng.*` belum ada), menunggu LT-09 dan LT-14; Q13 sampai Q15 |
+| LT-21 | sebagian | self-check `uji` skrip LT-03, LT-04, LT-07 hijau; `tests/longsor/lereng.test.mjs` belum |
+| LT-23 sampai LT-28 | belum | fase 2 dan 3, berulang; Q4, Q5, Q10, Q17 |

@@ -47,3 +47,24 @@ CW-00 dahulu. CW-01 (kuki, gerbang halaman, atribut) sebelum semua tiket layar. 
 | Sesudah CW-01 terbit: PIC BPBD yang sedang masuk perlu memasukkan PIN sekali lagi supaya kuki profil berjalur `/` terbit (kuki lama dihapus otomatis saat itu) | CW-01 |
 
 Tidak ada migrasi D1 dan tidak ada secret baru.
+
+## Status 1 Des 2026
+
+Seluruh paket masuk dalam satu commit, 4719f2c37 (118 berkas, termasuk `public/inti/wilayah_bpbd.*`, `tests/agen/gerbang-cakupan-wilayah.test.mjs`, `tests/warga/cakupan_*.test.mjs`, `tests/bnpb/dalops_bpbd.test.mjs`, `tests/inti/wilayah_bpbd.test.mjs`, `tests/lapor/cakupan_lapor.test.mjs`).
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| CW-00 | selesai | AGENTS.md bagian 2.55, gerbang cakupan wilayah |
+| CW-01 | selesai | `src/profil_sesi.js`, `src/gerbang_halaman.js`, `src/worker.js` |
+| CW-02 | selesai | `src/dalops.js`, `tests/warga/cakupan_dalops.test.mjs` |
+| CW-03 | selesai | `src/dalops_tindak.js` |
+| CW-04 | selesai | `public/bnpb/dalops.js`, `tests/bnpb/dalops_bpbd.test.mjs` |
+| CW-05 | selesai | `public/inti/wilayah_bpbd.js` dan `.css` |
+| CW-06 | selesai | `public/index.html` |
+| CW-07 | selesai | `cakupan.js` di `public/banjir`, `pesisir`, `cuaca`, `udara`, `gempa`, `gunungapi`, `kekeringan`, `prediksi` |
+| CW-08 | selesai | `src/gerbang_halaman.js` (daftar tab per halaman), `public/index.html` |
+| CW-09 | selesai | `public/lapor/cakupan.js`, `tests/lapor/cakupan_lapor.test.mjs` |
+| CW-10 | selesai | `src/operasi_udara.js`, `tests/warga/cakupan_operasi.test.mjs` |
+| CW-11 | selesai | `public/laporan.js`, `public/paparan.js` |
+
+Tertahan pada pemilik: tinjauan layar di `http://localhost:8800`, jawaban Q1 sampai Q12 (bawaan sementara berlaku), 3 PIC aktif pada akun uji BPBD. Setelah CW-01 terbit, PIC yang sedang masuk memasukkan PIN sekali lagi.

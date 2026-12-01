@@ -25,7 +25,7 @@ import {buatInfo} from "../../src/lapor_info.js";
 import {kontakBpbd, kalimatBpbd} from "../../src/lapor_kontak.js";
 import {hitungGugus, kandidatKejadian, kodeKejadian, tglKejadian} from "../../src/lapor_gugus.js";
 import {jenisBerkas, durasiMP4, waktuMP4, lokasiMP4} from "../../src/media_berkas.js";
-import {HALAMAN_TUNGGU_DOK, tempatRusak, daruratRingkas, isianPanel, lengkapTampil} from "../../src/lapor_tampil.js";
+import {HALAMAN_TUNGGU_DOK, tempatRusak, daruratRingkas, tandaLuringLacak, ketLuring, isianPanel, lengkapTampil} from "../../src/lapor_tampil.js";
 import {jalanOsm} from "../../src/lapor_jalan.js";
 import {JENIS_PW, MAKS_KEC, endpointSah, titikTerdekat, NAMA_HARI, label as labelPw} from "../../src/pw_inti.js";
 
@@ -108,7 +108,7 @@ function bahanDokumen(s, p) {
         `Pengungsi: ${angka("mengungsi_jiwa") ? `${angka("mengungsi_jiwa").toLocaleString("id-ID")} jiwa${angka("mengungsi_kk") ? ` (${angka("mengungsi_kk").toLocaleString("id-ID")} KK)` : ""}${ada("titik_pengungsian") ? ` di ${v("titik_pengungsian").nilai}` : ""}` : v("mengungsi_jiwa")?.nihil ? "nihil" : "belum didata"}.`,
         `Kerusakan rumah: ${rumah.length ? rumah.join(", ") : "belum didata atau nihil"}.`, `Fasilitas umum: ${fas.length ? fas.join("; ") : "belum didata atau nihil"}.`, ...khusus.map(k => `${k}.`)]],
       ["Kebutuhan mendesak", ada("kebutuhan") ? v("kebutuhan").nilai : "belum didata"],
-      ["Sumber", `Laporan ${s.tingkat === "bpbd" ? "petugas BPBD" : "warga"} melalui Lapor Bencana BNPB, ${waktuLapor(s.terkirim, prov)}${s.tingkat === "bpbd" ? "" : ", belum terverifikasi"}.`]]};
+      ["Sumber", `Laporan ${s.tingkat === "bpbd" ? "petugas BPBD" : "warga"} melalui Lapor Bencana BNPB, ${waktuLapor(s.terkirim, prov)}${s.tingkat === "bpbd" ? "" : ", belum terverifikasi"}${ketLuring(s, prov)}.`]]};
   const foto = (s.foto || []).filter(f => fs.existsSync(path.join(FOTO, `${f.id}.jpg`))) // video: sampul bingkai pertama
     .map(f => ({berkas: path.join(FOTO, `${f.id}.jpg`), ket: `${f.jenis === "video" ? `Video ${f.durasi ?? "?"} detik, ` : ""}${f.lencanaTeks}${f.waktuAmbil ? `, ${waktuLapor(f.waktuAmbil, prov)}` : ""}`}));
   return {narasi, foto, nomor: s.nomor, tingkat_label: s.tingkat === "bpbd" ? "" : "Laporan warga, belum terverifikasi",
@@ -238,7 +238,8 @@ async function pesan(body) {
     lokasi = {lat: c.lat, lon: c.lon, sumber: lokasi.poster === true ? "poster" : "cari", wilayah: c.wilayah};   // poster: K92, D131
   }
   const h = await putaran({sesi: sesiAktif, pelapor: d.pelapor[wa] || null, model, wilayah, kandidat: ({kecKode, kini: k}) => kandidatLokal(d, kecKode, k),
-    pesan: {wa, teks, lokasi, form: body.form || null, pilih: Array.isArray(body.pilih) ? body.pilih.slice(0, 20) : null, foto: body.foto || null, lain: typeof body.lain === "string" ? body.lain.slice(0, 120) : null, kembali: body.kembali === true, saluran: "web", luring: Number.isFinite(body.luring) ? body.luring : null, luringKirim: Number.isFinite(body.luring_kirim) ? body.luring_kirim : null}, kini}); // rute ini hanya dipakai layar web; luring = waktu simpan Lapor tanpa sinyal, sama dengan Worker
+    pesan: {wa, teks, lokasi, form: body.form || null, pilih: Array.isArray(body.pilih) ? body.pilih.slice(0, 20) : null, foto: body.foto || null, lain: typeof body.lain === "string" ? body.lain.slice(0, 120) : null, kembali: body.kembali === true, saluran: "web", luring: Number.isFinite(body.luring) ? body.luring : null, luringKirim: Number.isFinite(body.luring_kirim) ? body.luring_kirim : null,
+      luringWaktu: typeof body.luring_waktu === "string" ? body.luring_waktu.slice(0, 30) : null, luringRingkasan: typeof body.luring_ringkasan === "string" ? body.luring_ringkasan.slice(0, 2000) : null}, kini}); // rute ini hanya dipakai layar web; luring = waktu simpan Lapor tanpa sinyal, sama dengan Worker
   h.sesi.id ||= `${kini.toString(36)}${crypto.randomBytes(3).toString("hex")}`;
   h.sesi.wa = wa; h.sesi.bahasa = bahasa;
   if (terj.diterjemahkan) { const t = [...h.sesi.transkrip].reverse().find(x => x.dari === "pelapor"); if (t) Object.assign(t, {asli: samarkan(terj.asli), bahasa}); } // teks asli disamarkan sama dengan terjemahannya
@@ -405,6 +406,7 @@ function lacak(t) { // halaman lacak tanpa login: tanpa nomor WA, nama depan saj
       : URUTAN.filter(k => k !== "diteruskan" || sudah.has(k)).map(k => ({kunci: k, label: STATUS[k], selesai: sudah.has(k), waktu: sudah.has(k) ? waktuLapor(sudah.get(k).waktu, prov) : null, catatan: sudah.get(k)?.catatan || null})),
     balasan: (s.balasan || []).map(b => ({teks: b.teks, waktu: waktuLapor(b.waktu, prov)})),
     bukti: (s.bukti || []).map(b => ({url: `/api/lapor/bukti/${b.id}?t=${t}`, waktu: waktuLapor(b.waktu, prov)})), // foto penanganan petugas (K60, D88)
+    ...tandaLuringLacak(s),
     unduhan: [{label: "Unduh PDF", url: `/api/lapor/unduh/${s.nomor}.pdf?t=${t}`}, {label: "Unduh Word", url: `/api/lapor/unduh/${s.nomor}.docx?t=${t}`}]}];
 }
 

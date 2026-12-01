@@ -60,3 +60,22 @@ PF-00 dahulu. PF-01 lalu PF-02. Sesudah PF-02: PF-03, PF-04, PF-05, dan PF-06 bo
 ## Paket lanjutan (bukan tiket di sini)
 
 Akun Polda, Polres, Kodam, Kodim (Q6), papan aktivasi kab/kota yang memakai jumlah profil lengkap, tombol hapus data PIC atas permintaan (N6), jejak "lihat data pribadi" di layar admin, dan tautan isian lama ke profil pembuatnya mendapat keputusan dan paket tersendiri bila pemilik memintanya.
+
+## Status 1 Des 2026
+
+Diperiksa dari commit a23cb0af9 (berkas `src/profil.js`, `public/instansi_profil.*`, `public/admin/instansi_profil.js`, `tests/agen/gerbang-profil.test.mjs`) dan commit lanjutan afeb25695, ff974e0d3, d438f3cc2, 08c331018, b8e743828. Baris "belum ada tiket yang dikerjakan (23 Nov 2026)" di atas sudah tidak berlaku.
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| PF-00 | selesai | AGENTS.md bagian 2.38 ada; berkas `src/profil*.js` dan `public/instansi_profil.*` sudah dipegang `warga-api` lewat glob roster (tanpa entri baru) |
+| PF-01 | selesai | `migrations/0166_profil_bpbd.sql`, `src/hak.js` |
+| PF-02 | selesai | `src/profil.js`, `src/profil_sesi.js`, `src/profil_konst.js` |
+| PF-03 | selesai | `public/instansi_profil.js`, `public/instansi_profil.css` |
+| PF-04 | selesai | a23cb0af9, ff974e0d3 (log kerja per profil) |
+| PF-05 | selesai | afeb25695 (buat massal pemda dan pemprov) |
+| PF-06 | selesai | `public/admin/instansi_profil.js` |
+| PF-07 | selesai | `public/admin/aktivasi.js`, `src/masuk_undang.js` |
+| PF-08 | selesai | `migrations/0167_lapor_ambil.sql`, 08c331018 |
+| PF-09 | selesai | `src/kontak.js`, `public/admin/kontak.js` |
+
+Tertahan pada pemilik: migrasi 0166 dan 0167 di D1 produksi, rahasia `PROFIL_KUNCI`, menjalankan buat massal di produksi, pertanyaan N dan Q yang masih bawaan sementara.

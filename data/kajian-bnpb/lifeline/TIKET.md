@@ -27,3 +27,15 @@ Penahan: laporan dirakit `rakit.py` di CI tanpa D1 dan tanpa sesi staf. Status h
 Kode siap, tertahan di akun Earthdata. Kriteria U-L1 sampai U-L4 dikunci di `ALGORITMA.md` bagian 6 sebelum data diunduh. Pembaca VNP46A2 v002 asli (CMR untuk granul, OPeNDAP ASCII, mutu wajib 0 atau 1, masker awan) ada di `scripts/umum/lampu_malam.py` dan lolos swa-uji luring. Uji baliknya jalan lewat `.github/workflows/lab-lampu-malam.yml` (dispatch manual, `tugas=laads_cek` lalu `tugas=validasi`), karena token hanya ada sebagai secret GitHub.
 
 Penahan: probe 26 Nov (run 45762288006) ditolak LAADS untuk arsip maupun OPeNDAP. Token Bearer tidak diterima, LAADS mengalihkan ke OAuth URS, dan URS menjawab 401 "HTTP Basic: Access denied". Yang perlu dilakukan pemilik di urs.earthdata.nasa.gov: setujui aplikasi LAADS DAAC (Applications, Authorized Apps), lalu buat token baru dan ganti secret `EARTHDATA_TOKEN` bila token lama tetap ditolak. Sesudahnya jalankan `gh workflow run lab-lampu-malam.yml -f tugas=laads_cek`; bila DDS terbaca, lanjut `-f tugas=validasi`. Vonis tidak boleh dibaca sebelum `validasi-model` memeriksanya.
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| LF-01 sampai LF-04 | selesai | 57d15044d (migrasi 0141 dan 0142, `src/lifeline.js`, `src/lifeline_usulan.js`) |
+| LF-05, LF-06 | selesai | 98f46c619 (rute baca dan tetapkan, kartu kisi di `/siklus`) |
+| LF-07 | selesai | b7ee99a2f |
+| LF-08 | selesai | ec28933fe |
+| LF-09 | sebagian | tabel di `scripts/berkala/hitung.py` selesai (cf97a1861); masukan `lifeline` tidak pernah terisi di CI, menunggu pemilik memilih jalur data (lihat bagian Status LF-09) |
+| LF-10 | tertahan | pembaca VNP46A2 siap (6f2912a53); LAADS menolak token Earthdata (bd4080e16), langkah di akun Earthdata oleh pemilik |
+| LF-11 | tertahan | pemilik menerapkan migrasi 0141 dan 0142 di D1 produksi (belum terverifikasi sudah diterapkan) |

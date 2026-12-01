@@ -5,7 +5,7 @@ Status per 23 Nov 2026. Ambil satu tiket, kerjakan hanya cakupannya. Pengulas di
 | ID | Tiket | Cakupan | Pengerja | Pengulas | Status |
 | --- | --- | --- | --- | --- | --- |
 | TS-00 | Paket dokumen `data/kajian-bnpb/tsunami-genangan/` | folder ini | gempa | pemeriksa bersih | selesai (tulis), menunggu pemeriksa |
-| TS-01 | Bagian "baca dulu, baru bangun" di AGENTS.md dan penunjuk di ilmu `gempa` | `AGENTS.md`, ilmu agent | sesi induk | higiene-repo | belum dimulai; di luar wilayah gempa |
+| TS-01 | Bagian "baca dulu, baru bangun" di AGENTS.md dan penunjuk di ilmu `gempa` | `AGENTS.md`, ilmu agent | sesi induk | higiene-repo | selesai (AGENTS.md bagian 2.40 ada; diperiksa 1 Des 2026) |
 | TS-02 | Riset mesin: periksa lisensi, cara pasang, tolok ukur tiap mesin di RISET bagian 4, sebut sumbernya | `RISET.md` bagian 4 (perbarui) | gempa | validasi-model | selesai 24 Nov 2026, menunggu pemeriksa; GeoClaw BSD-3 terkonfirmasi; terpasang lokal 24 Nov sesudah pemilik mengizinkan gcc (P-TS14-1), contoh bowl-slosh jalan (RISET 4.1) |
 | TS-03 | Tarik run-up historis NOAA NCEI: periksa alamat dan kolom, saring Indonesia, simpan dengan atribusi; verifikasi Banyuwangi 1994 Rajegwesi 13,9 m | `scripts/gempa/tsunami_runup.py`, `public/gempa/data/tsunami_runup.json` | gempa | validasi-model | selesai 24 Nov 2026, menunggu pemeriksa; 2.775 butir Indonesia (2.384 bertinggi), Rajekwesi 1994 = 13,9 m terverifikasi; `tsunami_runup.py uji` hijau |
 | TS-04 | Sumber Okada dan padanan Python `layak`, `ukuran`, `rupture`; segmentasi untuk M besar; uji kesetaraan Python-JS | `scripts/gempa/tsunami_sumber.py`, `scripts/gempa/uji_js_tsunami.py` | gempa | validasi-model | selesai 24 Nov 2026, menunggu pemeriksa; dip-slip Okada cocok integrasi sumber titik < 0,5 persen, kesetaraan Python-JS 90 gempa hijau; suku strike-slip I4 BELUM divalidasi independen |
@@ -38,3 +38,17 @@ Fase 1: TS-02 sampai TS-23 untuk tiga kotak pertama dan skenario pustaka. Fase 2
 Nomor TS-08 dan TS-09 sengaja kosong: nomor dikelompokkan per tahap (00 sampai 07 persiapan, 10 sampai 19 mesin dan uji, 20 sampai 29 layar, gerbang, dan lanjutan), dan celahnya tidak menyembunyikan tiket.
 
 Jumlah: 28 tiket (1 selesai tulis, sisanya belum dimulai atau menunggu pemilik).
+
+## Status 1 Des 2026
+
+| Tiket | Status | Keterangan |
+| --- | --- | --- |
+| TS-00 sampai TS-06 | selesai | TS-01 lewat AGENTS.md bagian 2.40; TS-02 a3493d47e; TS-03 sampai TS-05 2b3b2bbef; TS-06 f966fa325 dan 6d4a72d3b. Kotak uji kelas A (Q17) belum ditambah di TS-05 |
+| TS-07 | dibatalkan | K12, 26 Nov 2026: hitungan pantai tanpa Manning |
+| TS-10 sampai TS-14 | selesai | dengan batas tertulis (TS-10 bdb137c01 dan 4ef78ce97; TS-11 192234803; TS-12 e2e7889cd; TS-13 d95d9b89a; TS-14 941d57efc, kriteria beku) |
+| TS-21 | sebagian | bagian Okada selesai (941d57efc); `tsunami_genangan.test.mjs` menunggu TS-17 |
+| TS-15, TS-16 | belum | uji balik kelas A dan B; kriteria sudah beku di TS-14 |
+| TS-17 | belum | `public/gempa/genangan.js` belum ada |
+| TS-18 | belum | 99000a413 hanya pengecualian bertanggal untuk keluaran lab, bukan lapisan di tab Simulasi |
+| TS-19, TS-20, TS-22, TS-23 | belum | urut sesudah TS-17, TS-16, TS-15 |
+| TS-24 sampai TS-29 | belum | fase 2, 3, dan lanjut; Q4, Q5, Q9, Q13, Q16 |

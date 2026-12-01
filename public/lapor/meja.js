@@ -4,6 +4,7 @@
    INP (aturan pemilik 2): tombol saring berganti keadaan seketika, peta dan tabel digambar ulang sesudah cat berikutnya.
    Angka dampak antarlaporan tidak dijumlah (laporan warga bisa ganda untuk satu kejadian): ringkasan menghitung LAPORAN, bukan korban. */
 import {labelKode} from "./kode.js";
+import {penanda as penandaPerhatian, bandingPerhatian} from "./perhatian.js";   // LA-48: penanda perhatian (fungsi murni)
 import {bukaOrangDicari} from "./meja_cari.js?v=5";   // LA-82: orang dicari (K91)
 import {bukaHilangPublik} from "./meja_hilang.js?v=1";   // OH-07, OH-11: profil orang hilang untuk halaman publik
 import {pasangDataLanjutan, bukaDaftarData} from "./meja_data.js";   // LJ-16: data lanjutan BPBD (rincian tiket dan daftar lintas kab)
@@ -41,11 +42,13 @@ const adaKj = g => String(g?.kode || "").startsWith("KJ-");   // nomor kejadian 
 const chipGugus = g => { if (adaKj(g)) { const k = el("span", "mj-gugus kuat"); k.append(ikon("m-gugus"), labelKode(g.kode)); k.title = `${labelKode(g.kode)}: ${F(g.n_laporan)} laporan dari ${F(g.n_pelapor)} warga yang mengonfirmasi kejadian yang sama.`; return k; }
   const c = el("span", `mj-gugus${g.label === "gugus kuat" ? " kuat" : ""}`); c.append(ikon("m-gugus"), `${g.label === "gugus kuat" ? "Gugus kuat" : "Gugus"}, ${F(g.n_laporan)} laporan`);
   c.title = `${labelKode(g.kode)}: ${F(g.n_laporan)} laporan dari ${F(g.n_pelapor)} pelapor berbeda, berdekatan waktu dan tempat${g.satu_desa ? ", tersambung karena desanya sama" : ""}. Bukan verifikasi.`; return c; };
+/* chip penanda perhatian: ikon polos tanpa garis luar, title berisi sebab; tanpa penanda = sel kosong (laporan tetap tampil) */
+const chipPerhatian = (b, kini) => { const w = el("div", "mj-ph"); for (const p of penandaPerhatian(b, kini)) { const c = el("span", `mj-ph-${p.id}`); c.title = `${p.label}: ${p.sebab}`; c.setAttribute("role", "img"); c.setAttribute("aria-label", c.title); c.append(ikon(p.ikon)); w.append(c); } return w; };
 const adaKorban = b => (b.dampak?.meninggal || 0) + (b.dampak?.hilang || 0) + (b.dampak?.luka || 0) > 0;
 
 const provTutup = new Set(), gugusTutup = new Set();
 const JEDA_GABUNG = 72 * 3600e3;   // HIPOTESIS (Q62): sama dengan jendela jenis tanpa aturan di src/lapor_gugus.js
-let semua = [], saringStatus = null, saringJenis = new Set(), saringKab = "", cepat = new Set(), urut = {k: "waktu", arah: -1}, pilih = null, peta = null, penanda = [], popup = null, petaMini = null;
+let semua = [], saringStatus = null, saringJenis = new Set(), saringKab = "", cepat = new Set(), urut = {k: "perhatian", arah: -1}, pilih = null, peta = null, penanda = [], popup = null, petaMini = null;
 const fotoCache = new Map(), dlg = $("rinci");
 
 /* meja BPBD (K63, D94-D98): halaman sama, isinya disaring server menurut wilayah akun lembaga. Tinjau lokal: ?sebagai=kab:31.75 atau prov:31
@@ -513,21 +516,22 @@ function korbanSel(b, kunci = MANUSIA) {
 const KOLOM = [["waktu", "Waktu lapor", b => b.terkirim], ["tiket", "Tiket", b => b.nomor], ["jenis", "Jenis", b => b.jenis || ""], ["lokasi", "Lokasi", b => b.wilayah?.kab || ""],
   ["korban", "Korban", b => (b.dampak?.meninggal || 0) * 1e9 + (b.dampak?.hilang || 0) * 1e6 + (b.dampak?.luka || 0) * 1e3 + (b.dampak?.mengungsi || 0)],
   ["rusak", "Kerusakan", b => (b.dampak?.rumah || 0) + (b.dampak?.fasilitas || 0) + (b.dampak?.jalan || 0)],
-  ["lengkap", "Lengkap", b => b.lengkap], ["foto", "Foto", b => b.foto], ["status", "Status", b => b.status === "tidak_valid" ? -1 : TAHAP.indexOf(b.status)], ["aksi", "Aksi", null]];
+  ["lengkap", "Lengkap", b => b.lengkap], ["foto", "Foto", b => b.foto], ["status", "Status", b => b.status === "tidak_valid" ? -1 : TAHAP.indexOf(b.status)], ["perhatian", "Perhatian", b => b.terkirim], ["aksi", "Aksi", null]];
 function gambarKepala() {
   $("kepalaTabel").replaceChildren(...KOLOM.map(([k, t, f]) => {
     const th = el("th"); if (!f) { th.textContent = t; return th; }
-    if (k === "korban") th.title = "Meninggal, hilang, luka-luka, mengungsi"; if (k === "rusak") th.title = "Rumah, fasilitas (sekolah, faskes, tempat ibadah), jalan atau jembatan";
+    if (k === "perhatian") th.title = "Urutan menurut jumlah penanda yang menyala, lalu laporan tertua dulu. Bukan nilai kebenaran laporan."; if (k === "korban") th.title = "Meninggal, hilang, luka-luka, mengungsi"; if (k === "rusak") th.title = "Rumah, fasilitas (sekolah, faskes, tempat ibadah), jalan atau jembatan";
     th.setAttribute("aria-sort", urut.k === k ? (urut.arah > 0 ? "ascending" : "descending") : "none");
     const b = el("button", "mj-urut"); b.type = "button"; b.append(el("span", null, t), ikon("m-urut"));
-    b.addEventListener("click", () => { urut = urut.k === k ? {k, arah: -urut.arah} : {k, arah: k === "waktu" || k === "korban" || k === "lengkap" || k === "foto" ? -1 : 1}; gambarKepala(); nanti(() => gambarTabel(tersaringSekarang())); });
+    b.addEventListener("click", () => { urut = urut.k === k ? {k, arah: -urut.arah} : {k, arah: k === "waktu" || k === "perhatian" || k === "korban" || k === "lengkap" || k === "foto" ? -1 : 1}; gambarKepala(); nanti(() => gambarTabel(tersaringSekarang())); });
     th.append(b); return th;
   }));
 }
 gambarKepala();
 function gambarTabel(daftar) {
   const f = KOLOM.find(x => x[0] === urut.k)[2];
-  daftar = [...daftar].sort((a, b) => { const x = f(a), y = f(b); return (typeof x === "string" ? x.localeCompare(y, "id") : x - y) * urut.arah || b.terkirim - a.terkirim; });
+  const kini = Date.now(), bp = bandingPerhatian(kini);
+  daftar = urut.k === "perhatian" ? [...daftar].sort((a, b) => bp(a, b) * -urut.arah) : [...daftar].sort((a, b) => { const x = f(a), y = f(b); return (typeof x === "string" ? x.localeCompare(y, "id") : x - y) * urut.arah || b.terkirim - a.terkirim; });
   $("nTabel").textContent = `${F(daftar.length)} dari ${F(semua.length)}`;
   // dikelompokkan per provinsi, kepala bisa dilipat (pemilik 19 Nov 2026 "ada collapsible provinsinya"); urutan provinsi = urutan baris pertamanya
   const per = new Map(); for (const b of daftar) { const p = b.wilayah?.prov || "Tanpa provinsi"; per.set(p, [...(per.get(p) || []), b]); }
@@ -558,7 +562,7 @@ function gambarTabel(daftar) {
     if (b.wa) aksi.append(tombolAksi("m-wa", `Chat WhatsApp ${b.nama || ""}`, {href: `https://wa.me/${b.wa}`, target: "_blank", rel: "noopener"}));
     if (b.lat != null) aksi.append(tombolAksi("m-lokasi", "Lihat di peta", () => { peta?.flyTo({center: [b.lon, b.lat], zoom: 13}); pindahTampil("peta"); requestAnimationFrame(() => bukaPopup(b)); }));
     tr.append(sel("", el("b", null, tglRingkas(b.waktuLapor))), sel("", el("span", "mj-nomor", b.nomor)),
-      sel("", jn), sel("", lok), sel("angka", korbanSel(b)), sel("angka", korbanSel(b, BANGUNAN)), sel("angka", cincin(b.lengkap)), sel("angka", ft), sel("angka", pil(b.status), ...(b.periksa ? [el("small", `mj-cek ${b.periksa}`, ({valid: "Dicek: valid", sebagian: "Dicek: sebagian benar", tidak_valid: "Dicek: tidak valid"})[b.periksa])] : []), ...(b.tanggap?.dibuka != null ? [el("small", "mj-tanggap", `dibuka ${durasi(b.tanggap.dibuka)}`)] : b.status === "baru" ? [el("small", "mj-tanggap belum", `belum dibuka, ${durasi(Math.round((Date.now() - b.terkirim) / 60000))}`)] : [])), sel("angka", aksi));
+      sel("", jn), sel("", lok), sel("angka", korbanSel(b)), sel("angka", korbanSel(b, BANGUNAN)), sel("angka", cincin(b.lengkap)), sel("angka", ft), sel("angka", pil(b.status), ...(b.periksa ? [el("small", `mj-cek ${b.periksa}`, ({valid: "Dicek: valid", sebagian: "Dicek: sebagian benar", tidak_valid: "Dicek: tidak valid"})[b.periksa])] : []), ...(b.tanggap?.dibuka != null ? [el("small", "mj-tanggap", `dibuka ${durasi(b.tanggap.dibuka)}`)] : b.status === "baru" ? [el("small", "mj-tanggap belum", `belum dibuka, ${durasi(Math.round((Date.now() - b.terkirim) / 60000))}`)] : [])), sel("", chipPerhatian(b, kini)), sel("angka", aksi));
     tr.addEventListener("click", () => bukaRinci(b.nomor));
     return tr;
   };

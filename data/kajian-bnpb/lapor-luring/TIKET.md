@@ -59,3 +59,9 @@ Catatan 1 Des 2026 (sisa LR-04 dan LR-09):
 - Belum sampai ke Worker: putar ulang butir memakai alur Lapor darurat yang tidak punya langkah waktu dan ringkasan; penerimaannya di `src/lapor_mesin.js` (`warga-api`).
 - LR-09 lencana di halaman lacak dan PDF tertahan `warga-api`: `lacakTampil` di `src/lapor_tampil.js` dan bahan dokumen belum membawa penanda `luring` dan `terlambat`.
 - `scripts/lapor/tr_kumpul.mjs` belum mengumpulkan teks `luring.js`, jadi uji kamus tidak menuntut padanannya (`wa-bot`).
+
+Catatan 1 Des 2026 (sisi Worker DL3, DL4, LR-09):
+- `waktu` dan `ringkasan` butir luring diterima lewat dua kolom pesan pertama `luring_waktu` dan `luring_ringkasan` (`src/lapor_ai.js`, `isianLuring` di `src/lapor_mesin.js`). Kunci waktu hanya dari `WAKTU` spek bersama (tak sah dibuang), jadi keterangan "kapan kejadiannya" di isian waktu; waktu laporan tetap jam terima (DL5). Ringkasan disamarkan, dipangkas ke `BATAS.ringkasan`, masuk isian kronologi apa adanya, tanpa angka diurai (DL4); kosong tidak disimpan. Butir lama tanpa keduanya tetap diterima.
+- Lacak dan bahan dokumen membawa `luring` dan `terlambat` (`tandaLuringLacak`, `ketLuring` di `src/lapor_tampil.js`); hanya penanda dan jam simpan. Sumber di PDF dan Word memuat ", dikirim dari luring (...)".
+- Uji: `tests/lapor/luring_isian.test.mjs`, tambahan di `tests/lapor/luring_rute.test.mjs`.
+- Menunggu `layar-peta`: `public/lapor/luring.js` `putarUlang` (baris 19-20 `kirimJson` / baris 27 pesan pertama) harus mengirim `luring_waktu: d.waktu` dan `luring_ringkasan: d.ringkasan` pada pesan `teks: "darurat"`.

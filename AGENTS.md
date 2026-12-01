@@ -35,20 +35,20 @@ Daftar lengkap berikut bisa/tidak bisa: **`.claude/ilmu-agent/KATALOG.md`** (gen
 
 ### 1.3 Kebijakan model
 
-Opus MERENCANAKAN, model murah MENGERJAKAN. Yang menentukan tingkatnya bentuk
+Model perencana (Fable atau Opus) MERENCANAKAN, model murah MENGERJAKAN. Yang menentukan tingkatnya bentuk
 kerjanya, bukan pentingnya modul:
 
 | Bentuk kerja                                                     | Model    | Contoh                                                         |
 | ---------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
 | Cocokkan pola, hitung, lapor: aturannya tertulis rapi            | `haiku`  | `guard-api`, `migrasi-idempoten`, `higiene-repo`, `selera-angka` |
 | Baca beberapa berkas, simpulkan, usulkan atau kerjakan perbaikan | `sonnet` | semua pengerja, `validasi-model`, `security-reviewer`          |
-| Rancang arah, putuskan trade-off, pegang kontrak                 | `opus`   | sesi induk sendiri                                             |
+| Rancang arah, putuskan trade-off, pegang kontrak                 | `fable` atau `opus` | sesi induk sendiri                                  |
 
 - Tiap `.claude/agents/*.md` WAJIB punya `model:`; generator menolak entri roster tanpa model.
 - Agent bawaan (`general-purpose`, `Explore`, `Plan`) tanpa berkas diturunkan ke
   Sonnet oleh `env.CLAUDE_CODE_SUBAGENT_MODEL` di `.claude/settings.json`.
   Gerbangnya `tests/agen/gerbang-model-agent.test.mjs`.
-- Naik tingkat butuh alasan: isi `model: "opus"` per panggilan HANYA untuk
+- Naik tingkat butuh alasan: isi `model: "opus"` atau `"fable"` per panggilan HANYA untuk
   rancangan model risiko baru atau perubahan skema D1 berisiko.
 - Prompt agent menyebut BERKAS/glob-nya, bukan domainnya.
 - Langkah yang bebas satu sama lain dikirim PARALEL dalam satu pesan.

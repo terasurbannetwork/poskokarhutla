@@ -11,6 +11,7 @@
     "hitung.UJI_BAHAYA": "hitung statusModel dan UJI_BAHAYA",
     "js:panduan.js": "cangkang KM L2b",
     "js:buku.js": "cangkang KM L3",
+    "js:data.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:menu.js": "menu kampus: cadangan sama dengan butir non-token",
     "py:konst.py": "uji:konst",
     "py:kode.py": "uji:kode",
@@ -40,7 +41,7 @@
     "js:dana.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:satgas.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:talenta.js": "cangkang KM tampilan: tiap berkas mendaftar",
-    "js:kampus.js": "cangkang KM tampilan: tiap berkas mendaftar",
+    "js:kampus.js": "cangkang KM D4 kampus",
     "js:dasbor.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:daftar.js": "cangkang KM D2 daftar",
     "js:masuk.js": "cangkang KM D2 masuk"

@@ -41,7 +41,7 @@ Singkatan: KP, PRD, AL (ALUR), ALG, PD, DS, DT, KM, RU. Versi 1.0, 30 Okt 2026.
 ## 2. Indeks dan papan status
 | ID | Judul | Pengerja | Jalur (§5) | Ukuran | Status |
 | --- | --- | --- | --- | --- | --- |
-| KM-A01 | Agent `kampus` + AGENTS.md §2.2 [induk] | mekanik-mesin | I | S | belum |
+| KM-A01 | Agent `kampus` + AGENTS.md §2.2 [induk] | mekanik-mesin | I | S | selesai (`.claude/agents/kampus.md`, AGENTS.md §2.2, 10562cafe) |
 | KM-A02 | Konstanta, kamus, kasus acuan | kampus | P | M | selesai |
 | KM-A03 | Crosswalk kode wilayah `kode.py` | kampus | P | M | selesai |
 | KM-A04 | Migrasi 0080 dasar | warga-api | M | M | selesai |
@@ -56,24 +56,24 @@ Singkatan: KP, PRD, AL (ALUR), ALG, PD, DS, DT, KM, RU. Versi 1.0, 30 Okt 2026.
 | KM-B02 | Profil daerah: blok per bahaya + model | kampus | P | L | selesai |
 | KM-B03 | Masalah otomatis `masalah.py` | kampus | P | M | selesai |
 | KM-B04 | Ringkas + profil provinsi | kampus | P | S | selesai |
-| KM-B05 | Workflow `kemitraan.yml` | mekanik-mesin | I | S | belum |
+| KM-B05 | Workflow `kemitraan.yml` | mekanik-mesin | I | S | selesai (060ccbd7f) |
 | KM-B06 | Tampilan Daerah + lembar profil | kampus | L | L | selesai |
 | KM-B07 | Komponen peta SVG `.km-peta-wil` | kampus | L | M | selesai |
 | KM-B08 | Buku profil daerah | kampus | L | L | selesai |
 | KM-C01 | Bank templat pertanyaan | kampus | P | L | selesai |
 | KM-C02 | Generator pertanyaan + halaman panduan | kampus | P + L | M | selesai |
 | KM-C03 | Rute masalah, kunjungan, jawaban, koreksi | warga-api | W | L | selesai |
-| KM-C04 | Tampilan Masalah | kampus | L | L | belum |
+| KM-C04 | Tampilan Masalah | kampus | L | L | belum (`public/kemitraan/masalah.js` masih kerangka KM-A10) |
 | KM-C05 | Formulir pendataan luring (halaman saya BP) | kampus | L | M | belum |
 | KM-C06 | Korpus OpenAlex `korpus.py` | kampus | P | M | selesai |
 | KM-C07 | Indeks BM25 + cocok pakar + solusi | kampus | P | L | selesai |
-| KM-C08 | Pakar di worker + ekspor pipeline | warga-api | W | M | belum |
-| KM-C09 | Label relevansi 60 masalah [manusia] | – | P (manusia) | M | belum |
+| KM-C08 | Pakar di worker + ekspor pipeline | warga-api | W | M | belum (rute pakar di `src/kemitraan.js` masih `belumAda`) |
+| KM-C09 | Label relevansi 60 masalah [manusia] | – | P (manusia) | M | tertahan (label manusia dari pemilik) |
 | KM-C10 | Uji relevansi `uji_cocok.py` | kampus | P | S | selesai |
 | KM-C11 | Kartu pakar + daftar pendek di masalah | kampus | L | M | belum |
-| KM-C12 | Workflow `kemitraan-pakar.yml` | mekanik-mesin | I | S | belum |
+| KM-C12 | Workflow `kemitraan-pakar.yml` | mekanik-mesin | I | S | selesai (060ccbd7f) |
 | KM-D01 | Rute daftar, masuk, atur sandi, kode anggota | warga-api | W | L | selesai |
-| KM-D02 | Halaman daftar + masuk | kampus | L | M | belum |
+| KM-D02 | Halaman daftar + masuk | kampus | L | M | selesai (c9eb3596e; `public/kemitraan/daftar.*`, `masuk.*`) |
 | KM-D03 | Halaman saya (anggota) | kampus | L | M | belum |
 | KM-D04 | Tampilan Kampus + perjanjian | kampus | L | M | belum |
 | KM-D05 | Rute kampus, perjanjian, kode BPBD | warga-api | W | M | selesai |
@@ -96,12 +96,12 @@ Singkatan: KP, PRD, AL (ALUR), ALG, PD, DS, DT, KM, RU. Versi 1.0, 30 Okt 2026.
 | KM-G03 | Tampilan Talenta + peta binaan | kampus | L | L | belum |
 | KM-H01 | Dasbor indikator + ekspor | warga-api + kampus | W + L | M | belum |
 | KM-H02 | Detektor pengingat km | warga-api | W | S | belum |
-| KM-H03 | Dummy isi/hapus | warga-api | W | M | belum |
+| KM-H03 | Dummy isi/hapus | warga-api | W | M | tidak dikerjakan (aturan tanpa data dummy 11 Nov 2026; perlu keputusan pemilik bila tiket dicabut) |
 | KM-I01 | Masalah dari prioritas IKD terlemah (K6 InaRISK) | kampus | P | M | selesai |
 | KM-H04 | Uji alur ujung ke ujung E1–E9 | penulis-gerbang | G | L | belum |
 | KM-H05 | Uji layar 1440/390 | kampus | L | M | belum |
 | KM-H06 | Penyelarasan konteks bersih | Explore/sonnet | G | M | belum |
-| KM-H07 | Commit, migrasi produksi, terbit [induk] | sesi induk | I | S | belum |
+| KM-H07 | Commit, migrasi produksi, terbit [induk] | sesi induk | I | S | tertahan (migrasi 0080 sampai 0084 di D1 produksi oleh pemilik; belum terverifikasi sudah diterapkan) |
 
 ## 3. Tiket
 

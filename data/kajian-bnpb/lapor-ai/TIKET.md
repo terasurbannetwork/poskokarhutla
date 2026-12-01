@@ -93,6 +93,7 @@ Ambil berurutan menurut kolom Tergantung; kerjakan hanya cakupannya; tutup denga
 | --- | --- | --- | --- |
 | LA-24a | `src/lapor_gugus.js` murni + uji, gugus di jawaban meja lokal (D71) | sesi induk | selesai lokal; rute Worker menyusul di LA-24 |
 | LA-25a | Chip gugus, saring Bergugus, kartu gugus rincian (D71) | sesi induk | selesai lokal; Buku Besar tetap LA-25 (F1) |
+| LA-48a | `public/lapor/perhatian.js` murni + `tests/lapor/perhatian.test.mjs`, kolom Perhatian (urutan bawaan, skor menurun lalu tertua) dan chip di `meja.js` (1 Des 2026) | `layar-peta` | selesai lokal; Foto sah dan GPS belum menyala sampai Worker mengirim lencana foto dan ketelitian lokasi di barisMeja, Dari BPBD baru lewat hasil pengecekan sampai kolom tingkat dikirim; LA-48 tetap terbuka untuk tiga kolom itu |
 | LA-49a | Kartu Teruskan ke BPBD di rincian, kirim WA oleh staf, tandai diteruskan (D72) | sesi induk | selesai lokal; otomatis tetap LA-49 (F1) |
 | LA-56 | Batas waktu respons per status: warna lewat batas dan hitungan di Antrean kerja | `layar-peta` | menunggu Q40 |
 | LA-56a | K56 isian warga: rentan, layanan terganggu, Lainnya, lahan per jenis (D74, D75) | sesi induk | selesai, uji `tests/lapor/mesin.test.mjs` |

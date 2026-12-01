@@ -371,7 +371,8 @@ async function pesan(env, req, url, kini, ctx) {
   }
   const sesiPesan = {teks, lokasi, form: o.form && typeof o.form === "object" && !Array.isArray(o.form) ? o.form : null,
     pilih: Array.isArray(o.pilih) ? o.pilih.slice(0, 20).map(Number).filter(Number.isInteger) : null, lain: typeof o.lain === "string" ? o.lain.slice(0, 120) : null, kembali: o.kembali === true,
-    luring: angka(o.luring) ? o.luring : null, luringKirim: angka(o.luring_kirim) ? o.luring_kirim : null};   // Lapor tanpa sinyal: waktu simpan di HP, hanya keterangan (tandaLuring), bukan waktu kejadian
+    luring: angka(o.luring) ? o.luring : null, luringKirim: angka(o.luring_kirim) ? o.luring_kirim : null,
+    luringWaktu: typeof o.luring_waktu === "string" ? o.luring_waktu.slice(0, 30) : null, luringRingkasan: typeof o.luring_ringkasan === "string" ? o.luring_ringkasan.slice(0, 2000) : null};   // Lapor tanpa sinyal: waktu simpan di HP, hanya keterangan (tandaLuring), bukan waktu kejadian
   const r = await putar(env, ctx, url, {...id, saluran}, sesiPesan, kini);
   if (r.batas) return kirim(200, {balasan: BATAS_KIRIM_TEKS, teksWa: BATAS_KIRIM_TEKS, status: "ringkasan"});
   r.h.sesi.bahasa = bahasa;

@@ -2155,7 +2155,9 @@ export async function lpMejaDaftar(env, p, f) {
   if (Number.isFinite(f.sampai)) { where.push("s.terkirim <= ?"); ikat.push(f.sampai); }
   for (const k of Object.keys(LP_KOLOM_FILTER)) if (f[k]) { where.push(LP_KOLOM_FILTER[k]); ikat.push(f[k]); }
   const sql = susulan => `SELECT s.nomor, s.wa, s.terkirim, s.jenis, s.lat, s.lon, s.ringkas, t.status, pl.nama, pl.peran, pl.kab pkab,
-       (SELECT count(*) FROM lapor_balasan b WHERE b.nomor = s.nomor) balasan${susulan ? `,
+       (SELECT count(*) FROM lapor_balasan b WHERE b.nomor = s.nomor) balasan,
+       (SELECT min(r.waktu) FROM lapor_tiket_riwayat r WHERE r.nomor = s.nomor AND r.ke != 'baru') t_dibuka,
+       (SELECT min(r.waktu) FROM lapor_tiket_riwayat r WHERE r.nomor = s.nomor AND r.ke = 'ditindaklanjuti') t_tindak${susulan ? `,
        COALESCE((SELECT max(v.versi) FROM lapor_versi v WHERE v.nomor = s.nomor), 1) versi,
        (SELECT count(*) FROM lapor_versi w WHERE w.nomor = s.nomor AND w.waktu > COALESCE((SELECT max(r.waktu) FROM lapor_tiket_riwayat r WHERE r.nomor = s.nomor AND r.pelaku != 'Pelapor'), 0)) ada_susulan` : ""}
      FROM lapor_sesi s JOIN lapor_tiket t ON t.nomor = s.nomor LEFT JOIN lapor_pelapor pl ON pl.wa = s.wa
