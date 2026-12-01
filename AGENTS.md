@@ -115,6 +115,8 @@ ulang yang berubah.
 | Laporan Berkala `/laporan-bnpb` | `scripts/berkala/**`, `tests/berkala/kontrak.test.mjs`, `tests/berkala/fixtures/**` (pipa-data); `public/laporan_berkala*`, `tests/berkala/**` (layar-peta); `src/laporan_berkala.js` dan migrasinya (warga-api) | R2 privat `berkala/`, D1 `laporan_berkala*`; `npm run uji:berkala`; `berkala.yml` belum ada (LB-10) | `pipa-data` |
 | Alat gambar wilayah | `public/alat_gambar*.js`, `tests/gambar/**`, `data/kajian-bnpb/alat-gambar/**` | hitung di peramban dari JSON publik | `layar-peta` |
 | Docs Centurisk97 `/docs` | `docs/centurisk97/**`, `scripts/docs/**`, `public/docs/**`, `tests/docs/**` (docs-situs); `src/docs_rute.js` (warga-api) | `public/docs/*.html` dan `cari.json` di-commit; langkah `bangun.py --cek` di `terbit.yml` | `docs-situs` |
+| Pos Komando `/siklus/posko` | `public/siklus/posko*` (siklus); `src/pos_komando*.js`, `src/po_*.js`, migrasi `po_*`, `tests/warga/pos_komando*` (warga-api) | D1 `po_*`, R2 `posko/` | `siklus` |
+| Pengungsian Terpadu `/lapor/data/` | `public/lapor/data/kartu*`, `posko*` (layar-peta); `src/pengungsian*.js`, migrasi `pg_*`, `tests/lapor/pengungsian_*` (warga-api) | D1 `pg_*` | `warga-api` |
 
 ### 2.1 SIPPA (pipa portabel karhutla dan banjir): baca dulu, baru bangun
 
@@ -774,6 +776,28 @@ Sebelum menyentuh profil publik orang hilang, persetujuan tayang, verifikasi pet
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`OH-*`), `GLOSARIUM.md`.
 
 Aturan berhentinya sama dengan §2.1. Hanya orang yang hilang karena bencana (K116), lewat pencocok kejadian yang ada, tanpa buku kejadian kedua; semua profil diverifikasi petugas sebelum tayang (K113); nomor kontak tidak pernah publik (K112); profil turun saat dicabut, ditemukan, atau ditutup; tanpa vektor wajah dan tanpa vonis identitas dari foto; tayang publik dan cari lewat foto di belakang bendera `OH_PUBLIK` dan `OH_FOTO` yang mati sampai pemilik menjawab Q yang menahan; tidak pernah menulis "aman".
+
+### 2.56 Pos Komando Digital (`/siklus/posko`: struktur komando per kejadian, periode operasi dan ROP, rapat dan notulen, tugas per seksi dengan tenggat): baca dulu, baru bangun
+
+Sebelum menyentuh jabatan komando per kejadian, rencana operasi periode, rapat koordinasi dan notulen, tugas per seksi, pengingat tenggat WA, atau versi beku dan cetaknya, baca dokumen di
+`data/kajian-bnpb/pos-komando/` dengan urutan otoritas ini (kode di `src/pos_komando*.js`, `src/po_*.js`, bagian Pos komando `src/hak.js`, migrasi `po_*`, `tests/warga/pos_komando*` milik `warga-api`; `public/siklus/posko*` milik `siklus`; sitrep dan renops tetap `src/pb_dokumen.js`):
+
+1. `KEPUTUSAN-POSKO.md`: keputusan pemilik K1-K3, rancangan D1-D16, pertanyaan terbuka Q1-Q14 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-12), 4. `ALUR.md`, 5. `ALGORITMA.md` (periode, tenggat, hitungan papan, sidik, pengingat), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PO-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Tidak ada buku kejadian kedua dan pos tidak mengubah fase kejadian; status tugas hanya lewat mesin `dl_tindak` (awalan `komando|`); beku tulis-sekali tanpa menyunting `pb_dokumen`; WA hanya lewat `wa_antre`, tanpa router bersama dan tanpa membaca WA masuk; tanpa nama atau nomor di repo, log, atau pesan; susunan jabatan hipotesis sampai Q2; kosong tidak pernah 0; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/siklus/posko`.
+
+### 2.57 Pengungsian Terpadu (kartu QR keluarga, kebutuhan per posko, distribusi tercatat, pindah posko dalam satu data; `/lapor/data/` tab Posko dan Kartu): baca dulu, baru bangun
+
+Sebelum menyentuh kartu QR pengungsi, riwayat penempatan `pg_tempat`, kebutuhan dasar per posko dari jumlah jiwa, catatan distribusi bantuan `pg_distribusi`, atau pindah posko, baca dokumen di
+`data/kajian-bnpb/pengungsian-terpadu/` dengan urutan otoritas ini (kode di `src/pengungsian*.js`, bagian `pg_*` `src/hak.js`, migrasi `pg_*`, perintah WA di `src/lapor_lanjut_mesin.js`, `tests/lapor/pengungsian_*` milik `warga-api`; `public/lapor/data/kartu*`, `posko*` milik `layar-peta`; `tests/agen/gerbang-kartu-tanpa-pribadi.test.mjs` milik `penulis-gerbang`). Paket induk `data/kajian-bnpb/lapor-lanjutan/` tetap berlaku:
+
+1. `KEPUTUSAN-PENGUNGSIAN.md`: keputusan pemilik K1-K2, rancangan D1-D16, pertanyaan terbuka Q1-Q15 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-15), 4. `ALUR.md`, 5. `ALGORITMA.md` (penempatan, kebutuhan bersumber Perka BNPB 7/2008, kartu, distribusi), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PG-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. QR hanya memuat kode acak, tanpa nama, NIK, HP, umur, atau posko; satu orang tetap satu objek jiwa saat pindah posko, tanpa pencocokan dari nama dan tanpa pindah antarkab (K8); angka standar hanya dari sumber yang dikutip, butir tanpa angka ditulis "angka standar belum ada"; kosong tidak pernah jadi nol dan tidak pernah ditulis "terpenuhi" atau "aman"; distribusi append-only dan tanpa tulis ke stok LogPal; tanpa versi publik; tinjau di `http://localhost:8800/lapor/data/`.
 
 ## 3. Bentuk kerja
 
