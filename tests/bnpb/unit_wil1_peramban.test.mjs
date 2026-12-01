@@ -1,4 +1,5 @@
-/* RU-079 Meja Wilayah di Chrome nyata: halaman /bnpb/unit/wil memuat unit.html + wil1.js asli, berkas dari wil1.py (data repo hari ini, dibekukan lewat python),
+/* RU-079 Meja Wilayah di Chrome nyata: halaman /bnpb/unit/wil memuat unit.html + wil1.js asli, berkas dari wil1.bangun atas data contoh _mini() bertanggal tetap 26 Nov 2026
+   (laporan harian dan saran dibuat basi, jadi tipe 1 sampai 3 "belum ada data" dan tipe 5 tetap dihitung; data repo hari ini tidak dipakai karena umurnya berubah tiap hari),
    stub /api/unit/*. Pemilih direktorat dan tipe berganti seketika; tipe tanpa sumber segar tampil "belum ada data" dengan alasan, bukan nol. 1440 dan 390 px.
    Tanpa Chrome: dilewati. Jalan: node --test tests/bnpb/unit_wil1_peramban.test.mjs */
 import {test} from "node:test";
@@ -18,7 +19,7 @@ const TIPE = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".c
 const bukanSisi = g => !/favicon\.ico|fonts\.g(oogleapis|static)\.com|ERR_(INTERNET|NAME|CONNECTION)|status of (401|404|500)/.test(g);
 
 test("Meja Wilayah: pemilih direktorat dan tipe, tipe tanpa data beralasan, tanpa galat konsol", {skip: CHROME ? false : "Chrome tidak ada"}, async () => {
-  const p = spawnSync("python3", ["-I", "-c", "import sys,json,datetime;sys.path.insert(0,'scripts/bnpb/unit');import wil1;b=wil1.jalan(datetime.datetime(2026,11,26,3,0,tzinfo=datetime.timezone.utc))['meja_wilayah'];print(json.dumps({'dibuat':'2026-11-26T03:00:00Z','basi_jam':48,**b}))"], {cwd: AKAR, encoding: "utf8", maxBuffer: 1 << 26});
+  const p = spawnSync("python3", ["-I", "-c", "import sys,json,datetime;sys.path.insert(0,'scripts/bnpb/unit');import wil1;s=wil1._mini();s['laphar']['cakupan']['sampai']='2026-11-10';s['saran']['dibuat']='2026-11-10T10:00+07:00';b=wil1.bangun(s,datetime.date(2026,11,26),'2026-11-26T03:00:00Z');print(json.dumps({'dibuat':'2026-11-26T03:00:00Z','basi_jam':48,**b}))"], {cwd: AKAR, encoding: "utf8", maxBuffer: 1 << 26});
   assert.equal(p.status, 0, p.stderr);
   const berkas = JSON.parse(p.stdout), kini = new Date().toISOString();
   berkas.dibuat = kini;   // pil basi tidak ikut diuji di sini
@@ -43,7 +44,8 @@ test("Meja Wilayah: pemilih direktorat dan tipe, tipe tanpa data beralasan, tanp
       assert.equal(await t.eval("document.querySelectorAll('.un-wil-pemilih .ad-tabs')[1].children.length"), 5);
       assert.ok(await t.eval("!!document.querySelector('#wil1-ringkas')"), "kartu ringkas");
       const t5 = berkas.data.tipe["5"].tersedia, n5 = berkas.data.direktorat.wil1.butir.concat(berkas.data.direktorat.wil2.butir, berkas.data.direktorat.wil3.butir).filter(b => b.tipe === 5).length;
-      assert.equal(t5, true, "tipe 5 dihitung dari data repo hari ini");
+      assert.equal(t5, true, "tipe 5 dihitung dari data contoh");
+      assert.ok(n5 > 0, "data contoh punya butir tipe 5");
       assert.equal(await t.eval("document.querySelector('[data-tipe=\"5\"]').getAttribute('aria-pressed')"), "true", "tipe pertama yang punya butir dipilih");
       assert.equal(await t.eval("document.querySelectorAll('#wil1-antrean tbody tr').length"), n5);
       /* klik direktorat: pil berganti seketika, kartu tersusun ulang tanpa ambil data */
