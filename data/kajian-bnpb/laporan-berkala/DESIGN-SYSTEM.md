@@ -40,7 +40,7 @@ Nilai heksa diambil dari contoh dan dikunci di satu berkas CSS; warna jenis benc
 | Kaki halaman | alamat Graha BNPB dan nomor halaman |
 | Pembuka bab | kotak abu muda dengan bilah kiri berwarna jenis, "Bab n" kecil di atas judul bab (tanpa kapital, Q5) |
 | Kartu angka | bilah atas 3px berwarna, angka besar berwarna, keterangan dua baris |
-| Tabel | kepala navy, tulisan putih, **semua kepala kolom rata tengah** (aturan pemilik 30 Okt 2026), kolom label rata kiri, angka rata kanan; baris jumlah navy; sel panas (Tabel 1 dan 7) bernada abu berjenjang |
+| Tabel | kepala navy, tulisan putih, **semua kepala kolom rata tengah** (aturan pemilik 30 Okt 2026), kolom label rata kiri, angka rata tengah (gerbang `tests/agen/gerbang-tabel-rata.test.mjs`); baris jumlah navy; sel panas (Tabel 1 dan 7) bernada abu berjenjang |
 | Gambar | nomor "Gambar n." oranye tebal lalu judul; grafik SVG; baris "Sumber:" miring abu di bawahnya |
 | Action plan | tiga kolom: "Sudah dilakukan" (kepala abu biru), "Sedang berjalan" (kepala biru tua), "Akan dilakukan" (kepala oranye, bingkai oranye) |
 | Dokumentasi | kisi foto 3 atau 4 kolom, rasio 4:3, keterangan dan kredit di bawah foto |
