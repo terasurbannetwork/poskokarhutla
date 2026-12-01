@@ -113,6 +113,16 @@ else {
     assert.ok(lanjut.length >= 1 && lanjut.every(x => x > 0), "tabel panjang dipecah dengan kepala kolom diulang");
   });
 
+  test("Lampiran: daftar 200 kegiatan dipecah antarhalaman, tanpa luapan, tidak ada butir hilang", async () => {
+    const kegiatan = Array.from({length: 200}, (_, i) => ({tanggal: "2026-10-05", kegiatan: `Kegiatan contoh nomor ${i + 1} dengan uraian agak panjang supaya memakan lebih dari satu baris di daftar`, lokasi: "Riau", pelaksana: "Pusdatinkom", tautan: `https://bnpb.go.id/berita/contoh-${i + 1}`}));
+    mode = {angka: ANGKA, baris: {versi: 0, isian: {kegiatan}}}; await buka();
+    const jml = await tab.eval("document.querySelectorAll('.lbk-kertas').length");
+    assert.deepEqual(await luap(), [], "kertas meluap pada daftar kegiatan panjang");
+    assert.equal((await halamanPdf("daftar.pdf")).n, jml);
+    const [butir, daftar] = await tab.eval(`(() => { const a = [...document.querySelectorAll('.lbk-badan > ul > li a[href^="https://bnpb.go.id/berita/contoh-"]')]; return [a.length, new Set(a.map(x => x.closest('.lbk-kertas'))).size]; })()`);
+    assert.equal(butir, 200, "semua butir tetap ada"); assert.ok(daftar >= 2, "daftar terbagi ke beberapa kertas");
+  });
+
   test("LB-08 mingguan: Dokumentasi per bab dengan kredit di bawah foto, 4 foto tanpa luapan, halaman dalam batas", async () => {
     const id = n => String(n).repeat(64), foto = [["bab2", "1", "Kompas"], ["bab3", "2", "BNPB"], ["bab4", "3", "BNPB"], ["bab5", "4", "Antara"]].map(([bab, d, kredit]) => ({bab, id: id(d), ket: "Keterangan " + bab, kredit}));
     mode = {angka: fxR("mingguan"), baris: {versi: 0, isian: {foto}}}; await buka(1440, "/laporan-bnpb?jenis=berkala&periode=mingguan&kode=2026-W43");

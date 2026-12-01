@@ -14,7 +14,7 @@ Laporan ini ditujukan kepada Presiden dan memuat permohonan dukungan yang belum 
 | Simpan draf, unggah foto, Bekukan | ya | tidak | tidak | tidak |
 | Ubah atau hapus versi beku | tidak (trigger D1) | tidak | tidak | tidak |
 
-Rute GET modul ini dimasukkan ke `IZIN_PEMIRSA_PUSDALOPS` (`src/staf.js`); rute tulis tidak. Tiap buka, simpan, bekukan, cetak, dan unggah foto dicatat di `laporan_berkala_jejak` (siapa, kapan).
+Rute GET modul ini dimasukkan ke `IZIN_PEMIRSA_PUSDALOPS` (`src/staf.js`); rute tulis tidak. Tiap simpan, bekukan, cetak, dan unggah foto dicatat di `laporan_berkala_jejak` (siapa, kapan). Buka dicatat sampai 600 kali per jam per pelaku; buka sesudah itu tetap dilayani tanpa baris jejak (pemilik 1 Des 2026, K9).
 
 ## 3. Data pribadi
 

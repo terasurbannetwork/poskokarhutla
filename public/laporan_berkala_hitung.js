@@ -20,7 +20,9 @@ const ada = v => typeof v === "number" && Number.isFinite(v);
 /* 183316 -> "183.316"; kosong (null/undefined) tidak pernah jadi 0 */
 export function angka(v, des = 0, kosong = "tidak diketahui") {
   if (!ada(v)) return kosong;
-  return v.toLocaleString("id-ID", {minimumFractionDigits: 0, maximumFractionDigits: des});
+  if (v > 0 && des > 0 && v < 10 ** -des / 2) return "kurang dari " + (10 ** -des).toLocaleString("id-ID", {minimumFractionDigits: des});   // jangan membulat ke "0"
+  const t = v.toLocaleString("id-ID", {minimumFractionDigits: 0, maximumFractionDigits: des});
+  return t === "-0" ? "0" : t;
 }
 /* 68.5 -> "68,5%" */
 export const persen = (v, kosong = "tidak diketahui") => ada(v) ? angka(v, 1) + "%" : kosong;
@@ -30,7 +32,7 @@ export const luas = (v, kosong = "tidak diketahui") => angka(ada(v) ? Math.round
 /* "2026-10-06" -> "6 Oktober 2026"; "2026-10" -> "Oktober 2026" */
 export function tanggal(s) {
   const m = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(s || "");
-  if (!m) return "";
+  if (!m) return "tidak diketahui";
   return (m[3] ? +m[3] + " " : "") + BULAN[+m[2] - 1] + " " + m[1];
 }
 
