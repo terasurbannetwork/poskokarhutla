@@ -34,7 +34,7 @@ Syarat semuanya (hipotesis): sedikitnya 5 dari 7 hari dasar punya laporan dari s
 - Melewati ambang, perlu dicek segera: `B3 >= 10` dan `B3 / max(D3, 1) >= 3`.
 - Selainnya, data cukup: "tidak terdeteksi peningkatan".
 
-Penyebut `max(D3, 1)` mencegah pembagian nol dan sengaja hati-hati (condong menaikkan sinyal bila dasar nol). Rasio dua sebagai titik awal meniru bentuk kriteria KLB "peningkatan dua kali lipat dibanding periode sebelumnya" (RISET: [INGATAN], dicek SV-00).
+Penyebut `max(D3, 1)` mencegah pembagian nol dan sengaja hati-hati (condong menaikkan sinyal bila dasar nol). Rasio dua sebagai titik awal meniru bentuk kriteria KLB "peningkatan dua kali lipat dibanding periode sebelumnya" (Permenkes 1501/2010 Pasal 6 huruf c, TERVERIFIKASI di RISET bagian 3; SKDR 2021 memakai rasio dua kali tanpa minimal kasus untuk diare dan DBD, berbeda dari bawaan di atas: rasio tiga kali untuk "melewati ambang" dan minimal kasus. Q3 perlu keputusan pemilik; bawaan tetap HIPOTESIS).
 
 ### 4.3 Penyakit jarang (dbd, lepto)
 
