@@ -42,6 +42,7 @@ import {RUTE_MEJA, segarkanRingkas} from "./meja.js";
 import {RUTE_PENGUNGSIAN_TITIK} from "./pengungsian_titik.js";
 import {RUTE_ORANG_TINJAU} from "./orang_tinjau.js";
 import {RUTE_PENGINGAT, buatPengingat, buatPengingatPrioritas} from "./pengingat.js";
+import {pengingatPosko} from "./pos_komando_ingat.js";
 import {RUTE_OPS, nilaiDropTertunda} from "./operasi_lapangan.js";
 import {RUTE_INSTANSI, catatKerja, tugasBaruDariBerkas, bersihkanInstansi, akunMenu, akunDariProfil, wilayahBpbd, kukiProfilBasi, kukiHapusProfil} from "./instansi.js";
 import {RUTE_PENUGASAN, halamanLacak} from "./penugasan.js";
@@ -1062,6 +1063,7 @@ const W = {
       if (m === 46) try { console.log("adsb", JSON.stringify(await panenAdsb(env, sekarang))); } catch (e) { console.error("adsb", e?.message); }   // tiap jam menit 46; 7 permintaan berjeda 1,1 dtk (adsb.fi); migrasi 0086 belum jalan = dilewati
       /* peringatan dini warga Pantau Bencana (PW-07): menit 29 tiap jam; murah saat diam (satu baca pw_kendali + prediksi.json bertembolok); tanpa kunci VAPID warga langsung lewat */
       if (m === 29) try { const h = await peringatanTiapMenit(env, sekarang); if (h.peristiwa || h.kirim) console.log("peringatan warga", JSON.stringify(h)); } catch (e) { console.error("peringatan warga", e?.message); }   // sekali per jam (anggaran cron akun Free); paling banyak 40 notifikasi per putaran
+      if (m === 10) try { const h = await pengingatPosko(env, sekarang); if (h.kirim) console.log("pengingat posko", JSON.stringify(h)); } catch (e) { if (!/no such (table|column)/i.test(e?.message || "")) console.error("pengingat posko", e?.message); }   // PO-09: 07.10 dan 15.10 WIB (jam di luar itu pulang tanpa kueri); migrasi 0194 belum jalan = dilewati
       if (m === 17) try { await bersihPeringatanLapor(env, sekarang); } catch (e) { console.error("bersih peringatan", e?.message); }
       if (m === 17) try { await bersihSemua(env, sekarang); } catch (e) { console.error("bersih", e?.message); }
     }

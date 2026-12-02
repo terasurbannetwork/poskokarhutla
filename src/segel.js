@@ -5,7 +5,7 @@ import {halamanAdmin} from "./statistik.js";
 import {halamanSegel} from "./admin_halaman.js";
 import {stafPeran} from "./staf.js";
 import {laju} from "./bnpb.js";
-import {adaTabelSegel, segelCari, segelDaftar, segelCabut, segelUntuk, segelIsiLk, segelIsiLkb, segelIsiLj, segelIsiBerkala, pbDokById, pelakuPbBaca, stmtSegel, batchTulis} from "./hak.js";
+import {adaTabelSegel, segelCari, segelDaftar, segelCabut, segelUntuk, segelIsiLk, segelIsiLkb, segelIsiLj, segelIsiBerkala, pbDokById, pelakuPbBaca, stmtSegel, batchTulis, poBekuKunci} from "./hak.js";
 import {kunciBeku} from "./pb_dokumen.js";
 
 export const ABJAD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";   // Crockford base32: tanpa I, L, O, U
@@ -65,6 +65,8 @@ async function isiSumber(env, s) {
   if (s.jenis === "lk") return m && !m[1] ? (await segelIsiLk(env, m[2], Number(m[3])))?.isi ?? null : null;
   if (s.jenis === "lkb") return m && m[1] ? (await segelIsiLkb(env, m[1], m[2], Number(m[3])))?.isi ?? null : null;
   if (s.jenis === "pb") {
+    const po = s.rujukan.match(/^po:(rop|notulen|struktur):([0-9a-f]{16})#(\d+)$/);   // Pos Komando (PO-08): po_beku lewat UNIQUE (jenis, ref_id, versi); isi = teks R2 yang disidik
+    if (po) { const r = await poBekuKunci(env, po[1], po[2], Number(po[3])), o = r ? await env.MEDIA?.get(r.kunci_r2) : null; return o ? o.text() : null; }
     const d = await pbDokById(env, pelakuPbBaca, s.rujukan);
     const o = d?.status === "beku" ? await env.MEDIA?.get(kunciBeku(d, "json")) : null;
     return o ? o.text() : null;

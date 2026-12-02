@@ -4,7 +4,7 @@
 
 | Berkas | Isi | Pengerja |
 | --- | --- | --- |
-| `migrations/0194_pos_komando.sql` | tabel `po_*`, indeks, pemicu append-only; hanya `CREATE ... IF NOT EXISTS`. Nomor diambil saat PO-01 (terakhir yang ada 0192). | warga-api |
+| `migrations/0194_pos_komando.sql` | tabel `po_*`, indeks, pemicu append-only; hanya `CREATE ... IF NOT EXISTS`. Nomor 0194 dipakai paket ini (0193 = pb_misi). | warga-api |
 | `tests/warga/migrasi_beku.json` | sidik migrasi beku | warga-api |
 | `src/po_konst.js` | katalog jabatan, seksi, jenis rapat, jenis butir, status, batas | warga-api |
 | `src/po_hitung.js` | fungsi murni: periode, tumpang tindih, lewat tenggat, hitungan papan, kanonik, sidik, kunci tugas | warga-api |

@@ -463,7 +463,7 @@ export const opRiwayat = async (env, {tabel, kunci, tanggal}) => (tabel != null
 /* ======================================================================================================================================================
    Dalops tindak lanjut Usulan langkah (migrasi 0128_dl_tindak; src/dalops_tindak.js; data/kajian-bnpb/tindak-langkah/DESAIN-TEKNIS.md).
    Hak dicek di rute (modAtauStaf untuk baca; modOK atau staf pusdalops/koordalops untuk tulis). dl_tindak_log append-only: tidak ada fungsi ubah/hapus. */
-export const dlTindakTerkini = async (env, sejak) => (await env.DB.prepare("SELECT kunci, status, catatan, oleh, waktu FROM dl_tindak WHERE waktu > ? AND (kunci < 'kaji|' OR kunci >= 'kaji}') ORDER BY waktu DESC LIMIT 2000").bind(sejak).all()).results;
+export const dlTindakTerkini = async (env, sejak) => (await env.DB.prepare("SELECT kunci, status, catatan, oleh, waktu FROM dl_tindak WHERE waktu > ? AND (kunci < 'kaji|' OR kunci >= 'kaji}') AND (kunci < 'komando|' OR kunci >= 'komando}') ORDER BY waktu DESC LIMIT 2000").bind(sejak).all()).results;
 /* BPBD (KEPUTUSAN-CAKUPAN D16, CW-03): hanya kunci "banjir|PP|..." provinsi akun, disaring di SQL sebelum LIMIT (rentang kunci, bukan LIKE: '_' bukan wildcard),
    tanpa catatan dan id pengisi; ketepatan kab tetap dicek pemanggil (kunciDalam). '}' = karakter sesudah '|'. */
 export const dlTindakTerkiniProv = async (env, sejak, prov) => (await env.DB.prepare("SELECT kunci, status, waktu FROM dl_tindak WHERE waktu > ?1 AND kunci >= ?2 AND kunci < ?3 ORDER BY waktu DESC LIMIT 2000")
@@ -3224,3 +3224,229 @@ export const kmPakarTulis = (env, t) => env.DB.batch([
   env.DB.prepare("INSERT INTO km_jejak (tabel, baris, dari, ke, aksi, oleh, catatan, waktu) VALUES ('km_masalah_pakar', ?, ?, ?, 'status', ?, NULL, ?)").bind(`${t.masalah}:${t.aid}`, t.dari, t.ke, t.oleh, t.kini),
   ...(t.naik ? [env.DB.prepare("UPDATE km_masalah SET status = 'dicocokkan', diubah = ? WHERE id = ? AND status = 'tervalidasi'").bind(t.kini, t.masalah),
     env.DB.prepare("INSERT INTO km_jejak (tabel, baris, dari, ke, aksi, oleh, catatan, waktu) SELECT 'km_masalah', ?, 'tervalidasi', 'dicocokkan', 'cocok', ?, NULL, ? WHERE changes() > 0").bind(t.masalah, t.oleh, t.kini)] : [])]);
+
+/* ======================================================================================================================================================
+   Pos Komando Digital (migrasi 0194_pos_komando; src/pos_komando*.js; data/kajian-bnpb/pos-komando/DESAIN-TEKNIS.md). Semua SQL po_* ada di sini (gerbang-d1).
+   Pelaku po_baca (Pimpinan dan penulis), po_tulis (Pusdalops, Koordalops, moderator, Super Admin), po_sahkan (Koordalops, Super Admin: sahkan ROP, tutup pos); rute memetakan sesi ke pelaku.
+   Jejak objek lewat sk_jejak (obyek pos_komando) dengan pelakuSkStaf. Status tugas hanya di dl_tindak (kunci komando|<kejadian>|<tugas>) lewat dlStmtTindak, bukan mesin kedua.
+   po_penugasan, po_notulen, po_beku append-only (pemicu): tidak ada UPDATE atau DELETE di sini. Tanpa nama atau nomor orang di jejak; nama hanya dibaca dari orang saat tampil untuk staf. */
+const PO_B = ["baca"], PO_T = ["baca", "tambah"], PO_U = ["baca", "tambah", "ubah"];
+export const MATRIKS_PO = {
+  po_posko:     {po_baca: PO_B, po_tulis: PO_T, po_sahkan: PO_U},
+  po_penugasan: {po_baca: PO_B, po_tulis: PO_T, po_sahkan: PO_T},
+  po_periode:   {po_baca: PO_B, po_tulis: PO_U, po_sahkan: PO_U},
+  po_rencana:   {po_baca: PO_B, po_tulis: PO_U, po_sahkan: PO_U},
+  po_rapat:     {po_baca: PO_B, po_tulis: PO_U, po_sahkan: PO_U},
+  po_peserta:   {po_baca: PO_B, po_tulis: PO_U, po_sahkan: PO_U},
+  po_notulen:   {po_baca: PO_B, po_tulis: PO_T, po_sahkan: PO_T},
+  po_tugas:     {po_baca: PO_B, po_tulis: PO_U, po_sahkan: PO_U},
+  po_beku:      {po_baca: PO_B, po_tulis: PO_T, po_sahkan: PO_T},
+};
+Object.assign(MATRIKS, MATRIKS_PO);
+Object.assign(MATRIKS.dl_tindak, {po_baca: PO_B, po_tulis: PO_B, po_sahkan: PO_B});
+export const pelakuPoBaca = {peran: "po_baca"}, pelakuPoTulis = {peran: "po_tulis"}, pelakuPoSahkan = {peran: "po_sahkan"};
+const poGalat = async f => {
+  try { return await f(); } catch (e) {
+    if (e instanceof Galat) throw e;
+    const m = String(e?.message ?? e);
+    if (/append-only/.test(m)) throw new Galat(409, "data ini hanya bisa ditambah, tidak diubah atau ditimpa");
+    if (/UNIQUE/i.test(m)) throw new Galat(409, "bentrok dengan data yang baru saja ditulis; muat ulang lalu ulangi");
+    if (/FOREIGN KEY/i.test(m)) throw new Galat(400, "rujukan tidak ada");
+    throw e;
+  }
+};
+const PO_JEJAK = (env, o, aksi, dari, ke, kini) => skStmtJejakJikaBerubah(env, pelakuSkStaf, o.oleh, "pos_komando", o.id, aksi, dari, ke, o.catatan ?? null, kini, o.dummy);
+const PO_KOL_POS = "id, kejadian_id, tingkat, prov, kab4, nama, status, dibuka, ditutup, catatan_tutup, dibuat";
+export const PO_SQL = {
+  posBaru: `INSERT INTO po_posko (id, kejadian_id, tingkat, prov, kab4, nama, status, dibuka, oleh, dibuat, diubah)
+    SELECT ?1, id, ?3, ?4, ?5, ?6, 'buka', ?7, ?8, ?7, ?7 FROM sk_kejadian WHERE id = ?2 AND fase IN ('terverifikasi', 'tanggap', 'transisi')
+    AND (SELECT count(*) FROM po_posko WHERE kejadian_id = ?2) < 20`,
+  posTutup: "UPDATE po_posko SET status = 'tutup', ditutup = ?2, catatan_tutup = ?3, diubah = ?2 WHERE id = ?1 AND status = 'buka'",
+  posById: `SELECT ${PO_KOL_POS} FROM po_posko WHERE id = ?`,
+  posKejadian: `SELECT ${PO_KOL_POS} FROM po_posko WHERE kejadian_id = ?1 AND (?2 = '[]' OR prov IS NULL OR prov IN (SELECT value FROM json_each(?2))) ORDER BY dibuka DESC LIMIT 50`,
+  posAktif: `SELECT ${PO_KOL_POS} FROM po_posko WHERE status = 'buka' AND (?1 = '[]' OR prov IS NULL OR prov IN (SELECT value FROM json_each(?1))) ORDER BY dibuka DESC LIMIT 100`,
+  terbuka: "SELECT count(*) n FROM po_tugas t LEFT JOIN dl_tindak d ON d.kunci = t.kunci WHERE t.posko_id = ? AND coalesce(d.status, 'belum') != 'selesai'",
+  orang: "SELECT id FROM orang WHERE id = ? AND status = 'aktif'",
+  jabatanBaru: `INSERT INTO po_penugasan (posko_id, jabatan, orang_id, unit_teks, mulai, oleh)
+    SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE EXISTS (SELECT 1 FROM po_posko WHERE id = ?1 AND status = 'buka') AND (?3 IS NULL OR EXISTS (SELECT 1 FROM orang WHERE id = ?3 AND status = 'aktif'))`,
+  jabatanTerkini: `SELECT j.id, j.jabatan, j.orang_id, j.unit_teks, j.mulai, o.nama FROM po_penugasan j LEFT JOIN orang o ON o.id = j.orang_id
+    WHERE j.posko_id = ?1 AND j.id IN (SELECT max(id) FROM po_penugasan WHERE posko_id = ?1 GROUP BY jabatan)`,
+  jabatanRiwayat: `SELECT j.id, j.jabatan, j.orang_id, j.unit_teks, j.mulai, o.nama FROM po_penugasan j LEFT JOIN orang o ON o.id = j.orang_id WHERE j.posko_id = ? ORDER BY j.id DESC LIMIT 100`,
+  periodeBaru: `INSERT INTO po_periode (id, posko_id, nomor, mulai, akhir, status, sitrep_ref, dibuat, oleh)
+    SELECT ?1, ?2, v, ?3, ?4, 'draf', ?5, ?6, ?7 FROM (SELECT coalesce(max(nomor), 0) + 1 v FROM po_periode WHERE posko_id = ?2)
+    WHERE v <= 99 AND EXISTS (SELECT 1 FROM po_posko WHERE id = ?2 AND status = 'buka')
+    AND NOT EXISTS (SELECT 1 FROM po_periode WHERE posko_id = ?2 AND mulai < ?4 AND akhir > ?3)`,
+  periodeById: "SELECT id, posko_id, nomor, mulai, akhir, status, sitrep_ref, dibuat FROM po_periode WHERE id = ?",
+  periodeDaftar: "SELECT id, posko_id, nomor, mulai, akhir, status, sitrep_ref, dibuat FROM po_periode WHERE posko_id = ? ORDER BY mulai DESC LIMIT 100",
+  periodeTutup: "UPDATE po_periode SET status = 'ditutup' WHERE id = ?1 AND status != 'ditutup'",
+  periodeSah: "UPDATE po_periode SET status = 'disahkan' WHERE id = ?1 AND status IN ('draf', 'disahkan')",
+  rencanaSimpan: `INSERT INTO po_rencana (periode_id, sasaran, strategi, keselamatan, sumber_daya, diubah, oleh)
+    SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7 WHERE EXISTS (SELECT 1 FROM po_periode pr JOIN po_posko p ON p.id = pr.posko_id WHERE pr.id = ?1 AND pr.status IN ('draf', 'disahkan') AND p.status = 'buka')
+    ON CONFLICT (periode_id) DO UPDATE SET sasaran = excluded.sasaran, strategi = excluded.strategi, keselamatan = excluded.keselamatan, sumber_daya = excluded.sumber_daya, diubah = excluded.diubah, oleh = excluded.oleh`,
+  rencanaPeriode: "SELECT sasaran, strategi, keselamatan, sumber_daya, diubah FROM po_rencana WHERE periode_id = ?",
+  rencanaPos: "SELECT r.periode_id, r.sasaran, r.strategi, r.keselamatan, r.sumber_daya, r.diubah FROM po_rencana r JOIN po_periode pr ON pr.id = r.periode_id WHERE pr.posko_id = ? LIMIT 100",
+  rapatBaru: `INSERT INTO po_rapat (id, posko_id, periode_id, jenis, judul, jadwal, tempat, status, dibuat, oleh)
+    SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, 'terjadwal', ?8, ?9 WHERE EXISTS (SELECT 1 FROM po_posko WHERE id = ?2 AND status = 'buka')
+    AND (?3 IS NULL OR EXISTS (SELECT 1 FROM po_periode WHERE id = ?3 AND posko_id = ?2)) AND (SELECT count(*) FROM po_rapat WHERE posko_id = ?2) < 200`,
+  rapatById: `SELECT r.id, r.posko_id, r.periode_id, r.jenis, r.judul, r.jadwal, r.tempat, r.status, r.dibuat,
+    (SELECT max(versi) FROM po_beku WHERE jenis = 'notulen' AND ref_id = r.id) notulen_beku FROM po_rapat r WHERE r.id = ?`,
+  rapatDaftar: `SELECT r.id, r.posko_id, r.periode_id, r.jenis, r.judul, r.jadwal, r.tempat, r.status, r.dibuat,
+    (SELECT max(versi) FROM po_beku WHERE jenis = 'notulen' AND ref_id = r.id) notulen_beku FROM po_rapat r WHERE r.posko_id = ? ORDER BY r.jadwal DESC LIMIT 100`,
+  rapatGeser: "UPDATE po_rapat SET status = ?3 WHERE id = ?1 AND status = ?2",
+  hadir: "UPDATE po_peserta SET hadir = CASE WHEN id IN (SELECT value FROM json_each(?2)) THEN 1 ELSE 0 END WHERE rapat_id = ?1",
+  pesertaBaru: `INSERT INTO po_peserta (rapat_id, orang_id, unit_teks) SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT 1 FROM po_rapat r JOIN po_posko p ON p.id = r.posko_id WHERE r.id = ?1 AND r.status != 'batal' AND p.status = 'buka')
+    AND (?2 IS NULL OR (EXISTS (SELECT 1 FROM orang WHERE id = ?2 AND status = 'aktif') AND NOT EXISTS (SELECT 1 FROM po_peserta WHERE rapat_id = ?1 AND orang_id = ?2)))
+    AND (SELECT count(*) FROM po_peserta WHERE rapat_id = ?1) < 100`,
+  pesertaDaftar: "SELECT s.id, s.rapat_id, s.orang_id, s.unit_teks, s.hadir, o.nama FROM po_peserta s LEFT JOIN orang o ON o.id = s.orang_id WHERE s.rapat_id = ? ORDER BY s.id LIMIT 100",
+  notulenBaru: `INSERT INTO po_notulen (rapat_id, jenis, teks, mengganti, tugas_id, oleh, waktu)
+    SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7 WHERE EXISTS (SELECT 1 FROM po_rapat r JOIN po_posko p ON p.id = r.posko_id WHERE r.id = ?1 AND r.status != 'batal' AND p.status = 'buka')
+    AND (?4 IS NULL OR EXISTS (SELECT 1 FROM po_notulen WHERE id = ?4 AND rapat_id = ?1)) AND (?5 IS NULL OR EXISTS (SELECT 1 FROM po_tugas WHERE id = ?5))
+    AND (SELECT count(*) FROM po_notulen WHERE rapat_id = ?1) < 200`,
+  notulenDaftar: "SELECT id, rapat_id, jenis, teks, mengganti, tugas_id, waktu FROM po_notulen WHERE rapat_id = ? ORDER BY id LIMIT 200",
+  tugasBaru: `INSERT INTO po_tugas (id, posko_id, kejadian_id, periode_id, rapat_id, seksi, judul, tenggat, orang_id, unit_teks, kunci, dibuat, oleh)
+    SELECT ?1, p.id, p.kejadian_id, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12 FROM po_posko p WHERE p.id = ?2 AND p.status = 'buka'
+    AND (?3 IS NULL OR EXISTS (SELECT 1 FROM po_periode WHERE id = ?3 AND posko_id = ?2 AND status != 'ditutup')) AND (?4 IS NULL OR EXISTS (SELECT 1 FROM po_rapat WHERE id = ?4 AND posko_id = ?2))
+    AND (?8 IS NULL OR EXISTS (SELECT 1 FROM orang WHERE id = ?8 AND status = 'aktif')) AND (SELECT count(*) FROM po_tugas WHERE posko_id = ?2) < 500`,
+  tugasTindak: "INSERT INTO dl_tindak (kunci, status, catatan, oleh, waktu) SELECT kunci, 'belum', NULL, ?2, ?3 FROM po_tugas WHERE id = ?1",
+  tugasTindakLog: "INSERT INTO dl_tindak_log (kunci, status, catatan, langkah, oleh, waktu) SELECT kunci, 'belum', NULL, judul, ?2, ?3 FROM po_tugas WHERE id = ?1",
+  tugasById: "SELECT t.id, t.posko_id, t.periode_id, t.seksi, t.judul, t.tenggat, t.kunci, coalesce(d.status, 'belum') status FROM po_tugas t LEFT JOIN dl_tindak d ON d.kunci = t.kunci WHERE t.id = ?",
+  tugasDaftar: `SELECT t.id, t.periode_id, t.rapat_id, t.seksi, t.judul, t.tenggat, t.orang_id, t.unit_teks, t.ingat_n, t.dibuat, coalesce(d.status, 'belum') status, d.catatan, d.waktu status_waktu, o.nama,
+    CASE WHEN t.orang_id IS NULL OR o.wa IS NULL THEN 1 WHEN coalesce((SELECT s.setuju FROM orang_setuju s WHERE s.orang_id = o.id ORDER BY s.waktu DESC LIMIT 1), 0) = 1 THEN 0 ELSE 1 END tanpa_ingat
+    FROM po_tugas t LEFT JOIN dl_tindak d ON d.kunci = t.kunci LEFT JOIN orang o ON o.id = t.orang_id WHERE t.posko_id = ? ORDER BY t.tenggat LIMIT 501`,
+  bekuVersi: "SELECT coalesce(max(versi), 0) v FROM po_beku WHERE jenis = ?1 AND ref_id = ?2",
+  bekuBaru: "INSERT INTO po_beku (jenis, ref_id, versi, sidik, kunci_r2, dibuat, oleh) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+  bekuById: `SELECT b.id, b.jenis, b.ref_id, b.versi, b.sidik, b.kunci_r2, b.dibuat,
+    CASE b.jenis WHEN 'rop' THEN (SELECT posko_id FROM po_periode WHERE id = b.ref_id) WHEN 'notulen' THEN (SELECT posko_id FROM po_rapat WHERE id = b.ref_id) ELSE b.ref_id END posko_id FROM po_beku b WHERE b.id = ?`,
+  bekuKunci: "SELECT kunci_r2 FROM po_beku WHERE jenis = ?1 AND ref_id = ?2 AND versi = ?3",
+  bekuDaftar: `SELECT id, jenis, ref_id, versi, sidik, dibuat FROM po_beku WHERE jenis = 'rop' AND ref_id IN (SELECT id FROM po_periode WHERE posko_id = ?1)
+    UNION ALL SELECT id, jenis, ref_id, versi, sidik, dibuat FROM po_beku WHERE jenis = 'notulen' AND ref_id IN (SELECT id FROM po_rapat WHERE posko_id = ?1) ORDER BY id DESC LIMIT 100`,
+  /* pengingat: pos buka (indeks po_posko_buka) -> tugas lewat po_tugas_tenggat (rentang tenggat) -> orang; dipaksa CROSS JOIN supaya planner tanpa statistik tidak memindai po_tugas */
+  ingatKandidat: `SELECT t.id tugas_id, o.wa tujuan, t.judul, t.tenggat, t.ingat_n, t.ingat_waktu
+    FROM po_posko p CROSS JOIN po_tugas t INDEXED BY po_tugas_tenggat ON t.posko_id = p.id AND t.tenggat < ?1 AND t.tenggat > ?2
+    JOIN orang o ON o.id = t.orang_id LEFT JOIN dl_tindak d ON d.kunci = t.kunci
+    WHERE p.status = 'buka' AND coalesce(d.status, 'belum') != 'selesai' AND o.status = 'aktif' AND o.dummy = 0 AND o.wa IS NOT NULL AND t.ingat_n < 3
+    AND (SELECT s.setuju FROM orang_setuju s WHERE s.orang_id = o.id ORDER BY s.waktu DESC LIMIT 1) = 1 ORDER BY t.tenggat LIMIT 300`,
+  ingatJamLalu: "SELECT DISTINCT tujuan FROM wa_antre WHERE status IN ('antre', 'dikirim', 'gagal') AND dibuat > ? AND jenis = 'posko_tenggat' LIMIT 500"   /* indeks wa_antre_status (status, dibuat) */,
+  ingatKlaim: "UPDATE po_tugas SET ingat_n = ingat_n + 1, ingat_waktu = ?2 WHERE id = ?1 AND ingat_n < 3 AND (ingat_waktu IS NULL OR ingat_waktu <= ?3) RETURNING id",
+  ingatGagal: "SELECT rujukan FROM wa_antre WHERE jenis = 'posko_tenggat' AND status = 'gagal' LIMIT 500",
+};
+const poSedia = (env, p, tabel, aksi, kunci) => sedia(env, p, tabel, aksi, PO_SQL[kunci]);
+const poSemua = async (env, p, tabel, kunci, ...b) => (await poSedia(env, p, tabel, "baca", kunci).bind(...b).all()).results;
+
+/* ---------- pos ---------- */
+/* true = pos terbuka; false = fase kejadian tidak boleh (409) atau pos sudah 20 */
+export const poPosBaru = (env, p, o, kini) => poGalat(async () => {
+  const [r] = await skBatch(env, pelakuSkStaf, [poSedia(env, p, "po_posko", "tambah", "posBaru").bind(o.id, o.kejadianId, o.tingkat, o.prov, o.kab4, o.nama, kini, o.oleh), PO_JEJAK(env, {...o, catatan: null}, "buka", null, o.tingkat, kini)]);
+  return r.meta.changes === 1;
+});
+export const poPosTutup = (env, p, o, kini) => poGalat(async () => {
+  const [r] = await skBatch(env, pelakuSkStaf, [poSedia(env, p, "po_posko", "ubah", "posTutup").bind(o.id, kini, o.catatan ?? null), PO_JEJAK(env, o, "tutup", "buka", "tutup", kini)]);
+  return r.meta.changes === 1;
+});
+export const poPosById = (env, p, id) => poSedia(env, p, "po_posko", "baca", "posById").bind(id).first();
+export const poPosKejadian = (env, p, kejadianId, wilayah) => poSemua(env, p, "po_posko", "posKejadian", kejadianId, JSON.stringify(wilayah ?? []));
+export const poPosAktif = (env, p, wilayah) => poSemua(env, p, "po_posko", "posAktif", JSON.stringify(wilayah ?? []));
+export const poTugasTerbukaN = async (env, p, poskoId) => (await poSedia(env, p, "po_tugas", "baca", "terbuka").bind(poskoId).first())?.n ?? 0;
+export const poOrangAda = async (env, p, id) => !!(await poSedia(env, p, "po_penugasan", "baca", "orang").bind(id).first());
+
+/* ---------- jabatan ---------- */
+export const poJabatanBaru = (env, p, o, kini) => poGalat(async () => {
+  const [r] = await skBatch(env, pelakuSkStaf, [poSedia(env, p, "po_penugasan", "tambah", "jabatanBaru").bind(o.id, o.jabatan, o.orangId ?? null, o.unitTeks ?? null, kini, o.oleh), PO_JEJAK(env, {...o, catatan: o.jabatan}, "jabatan", null, o.orangId ? "orang" : "unit", kini)]);
+  return r.meta.changes === 1;
+});
+export const poJabatanTerkini = (env, p, poskoId) => poSemua(env, p, "po_penugasan", "jabatanTerkini", poskoId);
+export const poJabatanRiwayat = (env, p, poskoId) => poSemua(env, p, "po_penugasan", "jabatanRiwayat", poskoId);
+
+/* ---------- periode dan rencana ---------- */
+export const poPeriodeBaru = (env, p, o, kini) => poGalat(async () => {
+  const [r] = await skBatch(env, pelakuSkStaf, [poSedia(env, p, "po_periode", "tambah", "periodeBaru").bind(o.periodeId, o.id, o.mulai, o.akhir, o.sitrepRef ?? null, kini, o.oleh), PO_JEJAK(env, {...o, catatan: null}, "periode", null, "draf", kini)]);
+  return r.meta.changes === 1;
+});
+export const poPeriodeById = (env, p, id) => poSedia(env, p, "po_periode", "baca", "periodeById").bind(id).first();
+export const poPeriodeDaftar = (env, p, poskoId) => poSemua(env, p, "po_periode", "periodeDaftar", poskoId);
+export const poPeriodeTutup = (env, p, o, kini) => poGalat(async () => {
+  const [r] = await skBatch(env, pelakuSkStaf, [poSedia(env, p, "po_periode", "ubah", "periodeTutup").bind(o.periodeId), PO_JEJAK(env, {...o, catatan: null}, "periode_tutup", null, "ditutup", kini)]);
+  return r.meta.changes === 1;
+});
+export const poRencanaSimpan = (env, p, o, kini) => poGalat(async () => {
+  const [r] = await skBatch(env, pelakuSkStaf, [poSedia(env, p, "po_rencana", "tambah", "rencanaSimpan").bind(o.periodeId, o.sasaran, o.strategi, o.keselamatan, o.sumber_daya, kini, o.oleh), PO_JEJAK(env, {...o, catatan: null}, "rencana", null, null, kini)]);
+  return r.meta.changes > 0;
+});
+export const poRencanaPeriode = (env, p, periodeId) => poSedia(env, p, "po_rencana", "baca", "rencanaPeriode").bind(periodeId).first();
+export const poRencanaPos = (env, p, poskoId) => poSemua(env, p, "po_rencana", "rencanaPos", poskoId);
+
+/* ---------- rapat, peserta, notulen ---------- */
+export const poRapatBaru = (env, p, o, kini) => poGalat(async () => {
+  const [r] = await skBatch(env, pelakuSkStaf, [poSedia(env, p, "po_rapat", "tambah", "rapatBaru").bind(o.rapatId, o.id, o.periodeId ?? null, o.jenis, o.judul, o.jadwal, o.tempat ?? null, kini, o.oleh), PO_JEJAK(env, {...o, catatan: o.jenis}, "rapat", null, "terjadwal", kini)]);
+  return r.meta.changes === 1;
+});
+export const poRapatById = (env, p, id) => poSedia(env, p, "po_rapat", "baca", "rapatById").bind(id).first();
+export const poRapatDaftar = (env, p, poskoId) => poSemua(env, p, "po_rapat", "rapatDaftar", poskoId);
+/* geser status; selesai ikut mengisi hadir (id peserta yang hadir, sisanya 0) dalam satu batch */
+export const poRapatGeser = (env, p, o, kini) => poGalat(async () => {
+  const st = [poSedia(env, p, "po_rapat", "ubah", "rapatGeser").bind(o.rapatId, o.dari, o.ke), PO_JEJAK(env, {...o, catatan: null}, "rapat_status", o.dari, o.ke, kini)];
+  if (o.hadir) st.push(poSedia(env, p, "po_peserta", "ubah", "hadir").bind(o.rapatId, JSON.stringify(o.hadir)));
+  const [r] = await skBatch(env, pelakuSkStaf, st);
+  return r.meta.changes === 1;
+});
+export const poPesertaBaru = (env, p, o, kini) => poGalat(async () => {
+  const [r] = await skBatch(env, pelakuSkStaf, [poSedia(env, p, "po_peserta", "tambah", "pesertaBaru").bind(o.rapatId, o.orangId ?? null, o.unitTeks ?? null), PO_JEJAK(env, {...o, catatan: null}, "peserta", null, o.orangId ? "orang" : "unit", kini)]);
+  return r.meta.changes === 1;
+});
+export const poPesertaDaftar = (env, p, rapatId) => poSemua(env, p, "po_peserta", "pesertaDaftar", rapatId);
+export const poNotulenDaftar = (env, p, rapatId) => poSemua(env, p, "po_notulen", "notulenDaftar", rapatId);
+/* butir notulen; o.tugas (opsional) = tugas yang dibuat bersamaan (jenis tugas): tugas dulu, butir menyusul hanya bila tugasnya tertulis */
+export const poNotulenBaru = (env, p, o, kini) => poGalat(async () => {
+  const st = [];
+  if (o.tugas) st.push(...poStmtTugas(env, p, o.tugas, kini));
+  st.push(poSedia(env, p, "po_notulen", "tambah", "notulenBaru").bind(o.rapatId, o.jenis, o.teks, o.mengganti ?? null, o.tugas?.id ?? null, o.oleh, kini), PO_JEJAK(env, {...o, id: o.poskoId, catatan: o.jenis}, "notulen", null, o.jenis, kini));
+  const r = await skBatch(env, pelakuSkStaf, st);
+  return r[r.length - 2].meta.changes === 1;
+});
+
+/* ---------- tugas ---------- */
+const poStmtTugas = (env, p, t, kini) => [
+  poSedia(env, p, "po_tugas", "tambah", "tugasBaru").bind(t.id, t.poskoId, t.periodeId ?? null, t.rapatId ?? null, t.seksi, t.judul, t.tenggat, t.orangId ?? null, t.unitTeks ?? null, t.kunci, kini, t.oleh),
+  env.DB.prepare(PO_SQL.tugasTindak).bind(t.id, t.oleh, kini), env.DB.prepare(PO_SQL.tugasTindakLog).bind(t.id, t.oleh, kini)];   // sama hak dengan tambah po_tugas (sedia di atas); dl_tindak hanya terisi bila baris tugas tertulis
+export const poTugasBaru = (env, p, t, kini) => poGalat(async () => {
+  const r = await skBatch(env, pelakuSkStaf, [...poStmtTugas(env, p, t, kini), skStmtJejakJikaBerubah(env, pelakuSkStaf, t.oleh, "pos_komando", t.poskoId, "tugas", null, t.seksi, null, kini, t.dummy)]);
+  return r[0].meta.changes === 1;
+});
+export const poTugasById = (env, p, id) => poSedia(env, p, "po_tugas", "baca", "tugasById").bind(id).first();
+export const poTugasDaftar = (env, p, poskoId) => poSemua(env, p, "po_tugas", "tugasDaftar", poskoId);
+/* status tugas: dl_tindak + dl_tindak_log dalam satu batch (T9); dlStmtTindak* tidak lewat sedia(), jadi hak dicek di sini */
+export const poTugasStatus = (env, p, t, kini) => poGalat(async () => {
+  if (!boleh(p, "po_tugas", "ubah")) throw new Galat(403, `pelaku ${p?.peran ?? "-"} tidak berhak ubah status tugas`);
+  await env.DB.batch([dlStmtTindak(env, t.kunci, t.status, t.catatan ?? null, t.oleh, kini), dlStmtTindakLog(env, t.kunci, t.status, t.catatan ?? null, t.judul, t.oleh, kini)]);
+});
+export const poTugasRiwayat = async (env, p, kunci) => { if (!boleh(p, "po_tugas", "baca")) throw new Galat(403, "pelaku tidak berhak membaca riwayat tugas"); return dlTindakRiwayat(env, kunci); };
+
+/* ---------- papan: satu panggilan, tujuh bacaan paralel ---------- */
+export const poPapan = async (env, p, poskoId) => {
+  const [jabatan, riwayat, periode, rencana, rapat, tugas, beku] = await Promise.all([poJabatanTerkini(env, p, poskoId), poJabatanRiwayat(env, p, poskoId), poPeriodeDaftar(env, p, poskoId),
+    poRencanaPos(env, p, poskoId), poRapatDaftar(env, p, poskoId), poTugasDaftar(env, p, poskoId), poSemua(env, p, "po_beku", "bekuDaftar", poskoId)]);
+  return {jabatan, riwayat, periode, rencana, rapat, tugas, beku};
+};
+
+/* ---------- beku (tulis sekali; R2 di src/pos_komando_beku.js) ---------- */
+export const poBekuVersiTerakhir = async (env, p, jenis, refId) => (await poSedia(env, p, "po_beku", "baca", "bekuVersi").bind(jenis, refId).first())?.v ?? 0;
+export const poStmtBeku = (env, p, b, kini) => poSedia(env, p, "po_beku", "tambah", "bekuBaru").bind(b.jenis, b.refId, b.versi, b.sidik, b.kunci, kini, b.oleh);
+export const poBekuById = (env, p, id) => poSedia(env, p, "po_beku", "baca", "bekuById").bind(id).first();
+/* untuk halaman verifikasi publik (segel.js): hanya kunci R2 lewat UNIQUE (jenis, ref_id, versi); isi dibaca dan disidik ulang oleh pemanggil */
+export const poBekuKunci = (env, jenis, refId, versi) => env.DB.prepare(PO_SQL.bekuKunci).bind(jenis, refId, versi).first();
+export const poStmtPeriodeSah = (env, p, periodeId) => poSedia(env, p, "po_periode", "ubah", "periodeSah").bind(periodeId);
+export const poStmtJejak = (env, o, aksi, dari, ke, kini) => PO_JEJAK(env, o, aksi, dari, ke, kini);
+export const poBatchSk = (env, st) => skBatch(env, pelakuSkStaf, st);
+
+/* ---------- pengingat tenggat (cron, PO-09) ---------- */
+export const poIngatKandidat = async (env, kini, belakang) => (await env.DB.prepare(PO_SQL.ingatKandidat).bind(kini + 24 * 36e5, belakang).all()).results;
+export const poIngatJamLalu = async (env, sejak) => new Set((await env.DB.prepare(PO_SQL.ingatJamLalu).bind(sejak).all()).results.map(r => r.tujuan));
+/* klaim sekaligus dalam SATU batch (anggaran subrequest 50): hanya tugas yang pencacahnya naik (ingat_n < 3 dan sudah sejam sejak pengingat terakhir) yang dikirimi pesan.
+   ponytail: klaim lalu antre tidak atomik; bila antre gagal sesudah klaim, satu pengingat hilang dari jatah 3 (tidak pernah terkirim dobel). */
+export const poIngatKlaim = async (env, ids, kini) => {
+  if (!ids.length) return new Set();
+  const r = await env.DB.batch(ids.map(id => env.DB.prepare(PO_SQL.ingatKlaim).bind(id, kini, kini - 36e5)));
+  return new Set(r.flatMap(x => x.results.map(y => y.id)));
+};
+export const poIngatAntre = (env, daftar, kini) => daftar.length ? env.DB.batch(daftar.map(a => stmtAntreWa(env, {id: a.id, tujuan: a.tujuan, pesan: a.pesan, jenis: a.jenis, rujukan: a.rujukan, kini}))) : null;
+export const poIngatGagal = async env => (await env.DB.prepare(PO_SQL.ingatGagal).all()).results.map(r => r.rujukan);
