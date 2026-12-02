@@ -102,6 +102,8 @@ for x in D['kejadian']:
 print('dibuang:', lama, '| tampil:', len(D['kejadian']))
 
 json.dump({**D, 'kejadian': [{**x, 'perhatian': False} for x in D['kejadian']]}, open(os.path.join(ke, 'data.json'), 'w'), ensure_ascii=False, indent=1)
+if os.environ.get('UNGGAH_DALOPS') == '1':
+    subprocess.run([sys.executable, 'scripts/data/dalops_banjir.py', '--unggah'], cwd=os.path.normpath(os.path.join(S, '..', '..', '..', '..', '..')))
 
 tpl = os.path.join(G, 'cache', 'templat', 'harian-221026.pptx')
 if os.path.isdir(os.path.join(ke, 'tpl')):
