@@ -34,7 +34,7 @@
   /* ---------- kerangka kartu ---------- */
   const KARTU = [
     ["sit", "Situasi per bencana", "api", "/bnpb/sitrep", "pm-penuh"], ["pri", "Prioritas dampak hari ini", "peta", "/bnpb/risiko", "pm-4"], ["rap", "Rapor BPBD: skor terendah", "rapor", "/admin/meja", "pm-5"],
-    ["bhy", "Tanda bahaya lintas meja", "bahaya", "/admin/meja", "pm-3"], ["rel", "Relawan", "orang", "/admin/relawan", "pm-b3"], ["aln", "Alun-alun: butuh bantuan", "pesan", "/admin/alun", "pm-b3"],
+    ["bhy", "Tanda bahaya lintas meja", "bahaya", "/admin/meja", "pm-3"], ["rel", "Relawan", "orang", "/admin/relawan", "pm-b3"], ["aln", "Alun-alun", "pesan", "/admin/alun", "pm-b3 pm-lebar"],
     ["keb", "Kebutuhan 30 hari", "uang", "/bnpb/kebutuhan", "pm-b3"], ["png", "Pengingat terbuka", "lonceng", "/admin/pengingat", "pm-b3"], ["rsp", "Respons laporan warga", "pesan", "/lapor/meja", "pm-5"], ["dmp", "Dampak peringatan", "lonceng", "/bnpb/dalops#dampak", "pm-b3"]];
   const kartuHtml = ([id, judul, ik, href, kls]) => `<section class="ex ex-std db-std pm-k ${kls}" id="k_${id}" aria-label="${esc(judul)}"><header class="ex-hd"><div class="ex-jd"><h3>${IK[ik]}${esc(judul)}</h3><a class="pm-buka" href="${esc(href)}" aria-label="Buka ${esc(judul)}">Rincian${IK.buka}</a></div></header><div class="ex-bd pm-isi"><p class="pm-kosong">Memuat…</p></div></section>`;
   const isi = (id, html) => { const e = document.querySelector(`#k_${id} .pm-isi`); if (!e) return; e.innerHTML = html; e.querySelectorAll("[data-w]").forEach(x => x.style.setProperty("--w", x.dataset.w)); };
@@ -133,13 +133,31 @@
       ${pm.j && buka.length ? `<p class="pm-catat">${IK.info}Masih kurang ${N0.format(kurang)} orang dari kebutuhan permintaan terbuka.</p><ul class="pm-daftar">${buka.slice(0, 2).map(p => `<li><b>${esc(p.judul)}</b><small>${esc(p.kab)}</small></li>`).join("")}</ul>` : ""}`);
   }
 
-  /* ---------- 6. alun-alun ---------- */
+  /* ---------- 6. alun-alun (AT-12): dari rekap berkas R2 lewat GET /api/alun/rekap; angka tidak dihitung ulang di sini ---------- */
+  const ALUN_KOLOM = [["prov", "Provinsi"], ["kebutuhan_terbuka", "Terbuka"], ["lama_tak_terjawab", "Lama tak terjawab"], ["terjawab", "Terjawab"], ["belum_di_buku_besar", "Belum ada di Buku Besar"]];
+  const hitung = v => v == null ? "–" : typeof v === "number" ? N0.format(v) : String(v);   // kosong tetap "–", bukan 0
+  const median = v => typeof v === "number" ? (v < 1 ? `${N0.format(Math.round(v * 60))} menit` : jam(v * 36e5)) : v == null ? "–" : String(v);   // "belum cukup data" tampil apa adanya
+  const bagian = t => !t || t.bagian == null ? "–" : typeof t.bagian === "number" ? ID.format(t.bagian) + " persen" : String(t.bagian);
+  const tglWib = t => new Date(t).toLocaleString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false}).replace(".", ":") + " WIB";
+  const alunTabel = (prov, urut, arah) => {
+    const PV = RingkasBencana.PROV, nilai = (r, k) => k === "prov" ? (PV[r.k] || r.k) : k === "terjawab" ? (typeof r.u.terjawab?.bagian === "number" ? r.u.terjawab.bagian : -1) : (typeof r.u[k] === "number" ? r.u[k] : -1);
+    const baris = Object.entries(prov).map(([k, u]) => ({k, u})).sort((x, y) => { const a = nilai(x, urut), b = nilai(y, urut); return (typeof a === "string" ? a.localeCompare(b, "id") : a - b) * arah; });
+    return `<div class="db-tabel-wadah"><table class="ex-tabel db-tabel"><thead><tr>${ALUN_KOLOM.map(([k, n]) => `<th scope="col" aria-sort="${k === urut ? (arah > 0 ? "ascending" : "descending") : "none"}"><button type="button" class="pm-urut" data-urut="${k}">${esc(n)}</button></th>`).join("")}</tr></thead><tbody>${baris.map(r =>
+      `<tr><td data-label="Provinsi"><b>${esc(PV[r.k] || r.k)}</b></td><td data-label="Terbuka" class="n">${hitung(r.u.kebutuhan_terbuka)}</td><td data-label="Lama tak terjawab" class="n">${hitung(r.u.lama_tak_terjawab)}</td><td data-label="Terjawab" class="n">${esc(bagian(r.u.terjawab))}</td><td data-label="Belum ada di Buku Besar" class="n">${hitung(r.u.belum_di_buku_besar)}</td></tr>`).join("")}</tbody></table></div>`;
+  };
   async function alun() {
-    const {j, g} = await api("/api/alun/admin" + dq(), "Alun-alun");
-    if (g || !j) return isi("aln", kosong(g?.includes("belum diaktifkan") ? "Alun-alun belum diaktifkan." : "Belum ada data."));
-    const t = (j.bantuan || []).filter(u => u.bantuan === "terbuka"), lama = j.stat?.bantuan_terbuka_24j ?? 0, kini = Date.now();
-    isi("aln", `<div class="db-ubin-grid db-ubin-baris">${ukur(N0.format(t.length), "terbuka", "", "lonceng")}${ukur(N0.format(lama), "lebih dari 24 jam", lama ? "bahaya" : "ok", "jam")}</div>
-      ${t.length ? `<ul class="pm-daftar">${t.slice(0, 2).map(u => `<li><b>${esc(u.judul)}</b><small>${esc([u.kab, u.prov_nama].filter(Boolean).join(", "))}, ${esc(jam(kini - u.dibuat))} lalu</small></li>`).join("")}</ul>` : `<p class="pm-pils">${pil("Tidak ada yang menunggu", "ok", "ok")}</p>`}`);
+    const {j, g} = await api("/api/alun/rekap?tingkat=ringkas", "Rekap alun-alun");
+    if (g || !j?.tersedia || !j.nasional) return isi("aln", kosong("Rekap belum tersedia."));
+    const n = j.nasional, t = n.tamu || {}, lama = j.lama || !(Date.parse(j.dihitung) > 0);
+    const tamu = `<p class="pm-catat">${IK.info}Kiriman tanpa akun: ${hitung(t.kebutuhan_terbuka)} terbuka, ${hitung(t.lama_tak_terjawab)} lama tak terjawab, waktu respons ${esc(median(t.respons_median_jam))}, terjawab ${esc(bagian(t.terjawab))}.</p>`;
+    let urut = "prov", arah = 1;
+    const gambar = () => {
+      isi("aln", `<div class="db-ubin-grid db-ubin-baris">${ukur(hitung(n.kebutuhan_terbuka), "kebutuhan terbuka", "", "lonceng")}${ukur(hitung(n.lama_tak_terjawab), "lama tak terjawab", n.lama_tak_terjawab ? "bahaya" : "", "jam")}${ukur(median(n.respons_median_jam), "waktu respons, median 7 hari", "", "waktu")}${ukur(bagian(n.terjawab), "terjawab, 7 hari", "", "orang")}</div>
+        ${tamu}${alunTabel(j.prov || {}, urut, arah)}
+        <div class="pm-pils">${pil("Rekap " + tglWib(j.dihitung), "waktu", lama ? "tunggu" : "info")}${lama ? pil("rekap lebih dari 36 jam", "waktu", "bahaya") : ""}</div>`);
+      document.querySelector("#k_aln .pm-isi").onclick = e => { const b = e.target.closest("[data-urut]"); if (!b) return; arah = b.dataset.urut === urut ? -arah : 1; urut = b.dataset.urut; gambar(); };
+    };
+    gambar();
   }
 
   /* ---------- 7. kebutuhan 30 hari ---------- */
@@ -163,24 +181,9 @@
       ${t.length ? `<ul class="pm-daftar">${t.slice(0, 2).map(x => `<li><b>${esc(x.judul || x.pesan || x.jenis || "Pengingat")}</b><small>${esc([x.kab, x.jenis].filter(Boolean).join(", "))}</small></li>`).join("")}</ul>` : `<p class="pm-pils">${pil("Tidak ada yang menunggu", "ok", "ok")}</p>`}`);
   }
 
-  /* ---------- dummy (DUMMY.md): 🧪 isi semua modul berurutan, 🧹 hapus; lalu muat ulang penuh ---------- */
-  const MODUL = ["relawan", "meja", "riset"];
-  aksiJudul.innerHTML = `<button class="ad-tombol" data-cetak="1" title="Cetak satu halaman A4 lanskap" aria-label="Cetak">${IK.cetak}Cetak</button>`;   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: tambahkan dua tombol data-dummy isi/hapus (🧪/🧹) setelah tombol Cetak
-  aksiJudul.addEventListener("click", async e => {
-    if (e.target.closest("[data-cetak]")) return window.print();
-    const b = e.target.closest("[data-dummy]"); if (!b) return;
-    const aksi = b.dataset.dummy, ps = document.getElementById("pmPesan");
-    if (aksi === "hapus" && !confirm("Hapus SEMUA data dummy relawan, riset, dan meja kerja? Data asli tidak tersentuh.")) return;
-    aksiJudul.querySelectorAll("button").forEach(x => { x.disabled = true; });
-    const gagal = [];
-    for (const m of MODUL) {
-      ps.textContent = `${aksi === "isi" ? "Mengisi" : "Menghapus"} dummy ${m}…`; ps.className = "pm-pesan";
-      try { const r = await Admin.kirim(`/api/${m}/dummy`, {aksi}); if (!r.ok && !(aksi === "isi" && r.status === 409)) gagal.push(`${m}: ${r.j.galat || r.status}`); } catch (er) { gagal.push(`${m}: ${er.message}`); }
-    }
-    if (gagal.length) { ps.textContent = "Sebagian gagal. " + gagal.join("; "); ps.className = "pm-pesan galat"; aksiJudul.querySelectorAll("button").forEach(x => { x.disabled = false; }); return; }
-    if (aksi === "isi") localStorage.setItem("pm_dummy", "1"); else localStorage.removeItem("pm_dummy");
-    location.reload();
-  });
+  /* tanpa data dummy dan tanpa tombol 🧪/🧹 (pemilik 11 Nov 2026) */
+  aksiJudul.innerHTML = `<button class="ad-tombol" data-cetak="1" title="Cetak satu halaman A4 lanskap" aria-label="Cetak">${IK.cetak}Cetak</button>`;
+  aksiJudul.addEventListener("click", e => { if (e.target.closest("[data-cetak]")) window.print(); });
 
   /* ---------- mulai ---------- */
   app.className = "ad-isi pm";

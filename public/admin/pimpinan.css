@@ -87,3 +87,6 @@
 
 .pm-daftar .sebaris{grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:center}
 .pm-daftar .sebaris small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-urut{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.pm-baris3 .pm-lebar{grid-column:1/-1}
+.pm-urut:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
