@@ -4,7 +4,7 @@
 
 | Berkas | Isi | Pengerja |
 | --- | --- | --- |
-| `migrations/0193_pos_komando.sql` | tabel `po_*`, indeks, pemicu append-only; hanya `CREATE ... IF NOT EXISTS`. Nomor diambil saat PO-01 (terakhir yang ada 0192). | warga-api |
+| `migrations/0194_pos_komando.sql` | tabel `po_*`, indeks, pemicu append-only; hanya `CREATE ... IF NOT EXISTS`. Nomor diambil saat PO-01 (terakhir yang ada 0192). | warga-api |
 | `tests/warga/migrasi_beku.json` | sidik migrasi beku | warga-api |
 | `src/po_konst.js` | katalog jabatan, seksi, jenis rapat, jenis butir, status, batas | warga-api |
 | `src/po_hitung.js` | fungsi murni: periode, tumpang tindih, lewat tenggat, hitungan papan, kanonik, sidik, kunci tugas | warga-api |
@@ -21,7 +21,7 @@
 
 Tidak ada berkas di `public/data`, tidak ada folder baru di `public/` atau `scripts/`.
 
-## Skema (0193), ringkas
+## Skema (0194), ringkas
 
 ```sql
 po_posko     (id TEXT PK 16, kejadian_id TEXT NOT NULL REFERENCES sk_kejadian(id), tingkat CHECK IN ('pusat','provinsi','kabkota','lapangan'),

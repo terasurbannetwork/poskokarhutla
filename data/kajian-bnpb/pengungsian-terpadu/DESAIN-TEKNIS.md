@@ -11,7 +11,7 @@
 | `src/lapor_lanjut_mesin.js` | perintah WA `kartu`, `pindah`, `bagi` (tanpa AI, D24 induk) | `warga-api` |
 | `src/hak.js` | entri `MATRIKS` untuk `pg_*`; pernyataan SQL | `warga-api` |
 | `src/worker.js` | daftar rute; `/kartu/<kode>` halaman tetap tanpa data | `warga-api` |
-| `migrations/0193_pengungsian_terpadu.sql` | tabel `pg_*`. Paket pos-komando juga mengklaim 0193: yang membuat migrasi lebih dulu mengambil 0193, yang lain memakai nomor bebas berikutnya (periksa `ls migrations` sebelum membuat) | `warga-api` |
+| `migrations/0195_pengungsian_terpadu.sql` | tabel `pg_*`. Paket pos-komando juga mengklaim 0193: yang membuat migrasi lebih dulu mengambil 0193, yang lain memakai nomor bebas berikutnya (periksa `ls migrations` sebelum membuat) | `warga-api` |
 | `public/lapor/data/kartu.js`, `posko.js`, `kartu.css` | tab Kartu dan Posko, blok QR, pindai | `layar-peta` |
 | `public/inti/antre.js` | tidak diubah; tiga nama saluran baru dari pemanggil | `inti-layar` |
 | `public/lapor/meja*` (rincian) | seksi Posko dan Distribusi untuk staf | `layar-peta` |
