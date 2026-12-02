@@ -90,6 +90,7 @@ export function teksNotif(namaKab, daftar, kecNama) {
 export function penerima(baris, daftar) {
   const per = new Map();
   for (const r of baris) {
+    if (r.prakiraan === 0) continue;   // PI-11 (D13): langganan hanya-resmi tidak menerima prakiraan; kolom jenis lama tetap terisi demi CHECK 0163
     const cocok = daftar.filter(x => (r.jenis & (JENIS_PW.find(j => j[0] === x.jenis)?.[1] || 0)) && x.lv >= r.ambang);
     if (!cocok.length) continue;
     const ada = per.get(r.endpoint) || {sub: {id: r.id, endpoint: r.endpoint, p256dh: r.p256dh, auth: r.auth}, kec: [], daftar: new Map()};

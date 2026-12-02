@@ -1,0 +1,11 @@
+{
+  "sumber": "BAWAAN SEMENTARA, menunggu daftar InaRISK (Q7)",
+  "catatan": "KEPUTUSAN-PRABENCANA D25: kategori = 20 kategori Lapor Kegiatan resmi InaRISK (get-nama-kegiatan-posgagah) dengan arah naik atau turun, ditambah Lainnya. Daftar nama itu belum ada di repo (data/kajian-bnpb/inarisk dan cermin src/inarisk.js hanya memuat id kegiatan 20 dan 4, bukan nama kategorinya). Sampai daftar ditarik dan ditinjau pemilik (Q7), hanya Lainnya; pelapor menjelaskan kegiatannya di uraian. Jangan menambah nama kategori karangan di sini.",
+  "arah": {
+    "naik": "Menaikkan risiko",
+    "turun": "Menurunkan risiko"
+  },
+  "kategori": [
+    {"nama": "Lainnya", "arah": null}
+  ]
+}

@@ -358,3 +358,31 @@ export const langkahKronologi = jenis => (KRONOLOGI[jenis] || []).map(l => {
 /* nomor seluler Indonesia yang masuk akal: 62 8x lalu 7 sampai 10 angka (08xx 10 sampai 13 angka); angka sama 7 kali beruntun
    atau deret naik/turun 7 angka (nomor contoh 0812 3456 7890) dianggap aneh dan diminta ulang (pemilik 26 Nov 2026) */
 export const nomorSeluler = n => /^628[1-9]\d{6,9}$/.test(String(n || "")) && !/(\d)\1{6}/.test(n) && !/0123456|1234567|2345678|3456789|9876543|8765432|7654321|6543210/.test(String(n).slice(2));
+
+/* ---------- Lapor Kegiatan (data/kajian-bnpb/lapor-prabencana: KEPUTUSAN D24-D28, ALGORITMA 7) ----------
+   Mode sesi sendiri, bukan jenis baru di JENIS: tanpa isian korban, rumah, atau pengungsian. Urutan isian tetap; isian berikutnya = isian pertama yang masih kosong.
+   Kategori dari berkas beku src/lapor_kegiatan_kategori.json (D25, Q7); selama berkas itu bawaan sementara hanya "Lainnya". */
+import KG_BERKAS from "./lapor_kegiatan_kategori.js";   // cermin JS dari berkas beku .json (Miniflare uji Worker hanya memuat ESModule)
+export const KG_URUTAN = ["arah", "kategori", "lokasi", "waktu", "uraian", "foto", "dihubungi"];
+export const KG_ARAH = [["naik", KG_BERKAS.arah?.naik || "Menaikkan risiko", "Kegiatan atau kondisi yang membuat bencana lebih mungkin atau lebih parah"],
+  ["turun", KG_BERKAS.arah?.turun || "Menurunkan risiko", "Kegiatan atau kondisi yang membuat bencana lebih kecil kemungkinannya atau dampaknya"]];
+export const KG_SUMBER_KATEGORI = KG_BERKAS.sumber || null;
+/* kategori untuk satu arah: yang arahnya sama, lalu "Lainnya" (arah null) selalu di akhir */
+export const kategoriKegiatan = arah => {
+  const semua = Array.isArray(KG_BERKAS.kategori) ? KG_BERKAS.kategori.filter(k => k && typeof k.nama === "string" && k.nama.length <= 60) : [];
+  const milik = semua.filter(k => k.arah === arah && k.nama !== "Lainnya").map(k => k.nama);
+  return [...new Set([...milik, "Lainnya"])];
+};
+export const KG_WAKTU = ["Hari ini", "Minggu ini", "Sudah lama berlangsung", "Tanggal tertentu"];
+/* "Sudah melapor ke siapa?" (ALUR C.8) */
+export const KG_DIHUBUNGI = ["Belum ke siapa pun", "RT/RW atau desa", "BPBD", "Dinas lain", "Lainnya"];
+/* saringan luar topik selama mode kegiatan (ALGORITMA 7): kata yang menandai cerita kegiatan atau kondisi lingkungan, ditambah kata dari nama kategori berkas beku.
+   ponytail: daftar dasar ini sementara selama berkas kategori hanya "Lainnya"; kata nama 20 kategori InaRISK ikut otomatis saat berkas diisi (Q7). */
+const KG_KATA_DASAR = ["tebang", "ditebang", "penebangan", "gundul", "penggundulan", "hutan", "tambang", "galian", "menggali", "pasir", "batu", "bakar", "membakar", "pembakaran",
+  "sampah", "selokan", "saluran", "drainase", "sungai", "kali", "tanggul", "bendungan", "waduk", "embung", "talud", "tebing", "lereng", "retak", "longsor", "banjir", "bangunan",
+  "membangun", "pembangunan", "urug", "timbun", "reklamasi", "mangrove", "bakau", "tanam", "menanam", "penanaman", "reboisasi", "penghijauan", "sumur", "resapan", "biopori",
+  "jalur", "evakuasi", "rambu", "sirene", "latihan", "simulasi", "gotong", "royong", "kerja bakti", "normalisasi", "pengerukan", "lahan", "kebun", "sawit", "gambut", "kanal",
+  "sekat", "pantai", "abrasi", "jembatan", "jalan", "kegiatan", "proyek", "alat berat", "ekskavator"];
+const kataKategori = () => (Array.isArray(KG_BERKAS.kategori) ? KG_BERKAS.kategori : []).flatMap(k => String(k?.nama || "").toLowerCase().split(/[^\p{L}]+/u)).filter(w => w.length > 3 && w !== "lainnya");
+const lolosRegex = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+export const RE_KEGIATAN = new RegExp(`\\b(${[...new Set([...KG_KATA_DASAR, ...kataKategori()])].map(lolosRegex).join("|")})`, "i");

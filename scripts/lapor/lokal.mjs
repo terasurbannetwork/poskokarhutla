@@ -17,7 +17,7 @@ import crypto from "node:crypto";
 import vm from "node:vm";
 import {execFile} from "node:child_process";
 import {fileURLToPath, pathToFileURL} from "node:url";
-import {putaran, sesiSekaliKetuk, mulaiDiJenisDarurat, nilaiFotoLuring, lengkap, nilaiTampil, waktuLapor, T, KELOMPOK} from "../../src/lapor_mesin.js";
+import {putaran, sesiSekaliKetuk, mulaiDiJenisDarurat, nilaiFotoLuring, lengkap, nilaiTampil, waktuLapor, T, KELOMPOK, teksKegiatanTerkirim} from "../../src/lapor_mesin.js";
 import {berlakuSesi, JENIS} from "../../src/lapor_spek.js";
 import {buatModel} from "../../src/lapor_model.js";
 import {buatWilayah} from "../../src/lapor_wilayah.js";
@@ -25,14 +25,15 @@ import {buatInfo} from "../../src/lapor_info.js";
 import {kontakBpbd, kalimatBpbd} from "../../src/lapor_kontak.js";
 import {hitungGugus, kandidatKejadian, kodeKejadian, tglKejadian} from "../../src/lapor_gugus.js";
 import {jenisBerkas, durasiMP4, waktuMP4, lokasiMP4} from "../../src/media_berkas.js";
-import {HALAMAN_TUNGGU_DOK, tempatRusak, daruratRingkas} from "../../src/lapor_tampil.js";
+import {HALAMAN_TUNGGU_DOK, tempatRusak, daruratRingkas, isianTampil as isianTampilSrc, keluaran as keluaranSrc, barisMejaKegiatan, mejaRinciKegiatan, wilayahKegiatan, PINDAH_KG} from "../../src/lapor_tampil.js";   // kegiatan: bentuk sama dengan Worker
 import {jalanOsm} from "../../src/lapor_jalan.js";
+import {hitungRisiko, cariDesa} from "../../src/lapor_risiko.js";   // Risiko di Lokasi Saya (lapor-prabencana PI-01): mesin yang sama dengan Worker
 import {JENIS_PW, MAKS_KEC, endpointSah, titikTerdekat, NAMA_HARI, label as labelPw} from "../../src/pw_inti.js";
 
 import {BAHASA, bahasaSah, keIndonesia, dariIndonesia, terjemahUi} from "../../src/lapor_bahasa.js";
 const kamusTr = b => { try { return JSON.parse(fs.readFileSync(path.join(AKAR, `public/lapor/tr/${b}.json`), "utf8")); } catch { return null; } };   // kamus statis, sama dengan Worker
 import {samarkan} from "../../src/samarkan.js";
-import {cakupanMeja, dalamWilayah, bolehAksi, pindahUntuk} from "../../src/lapor_meja_hak.js";
+import {cakupanMeja, dalamWilayah, bolehAksi, pindahUntuk, lihatKegiatan} from "../../src/lapor_meja_hak.js";
 import {agregat, keCsv, KOLOM as KOLOM_AGREGAT, BATAS_SEL} from "../../src/lapor_agregat.js";
 import {penandaPemeriksa, kejadianTerverifikasi, kartuPublik, terakhir, syaratPublik, usulanDari, usulanTerakhir, statusUsulan} from "../../src/lapor_kejadian.js";
 import {HASIL_PERIKSA, revisiTampil, tindakanUntuk, sahkanTindakan, sahkanPeriksa, terapkanRevisi, statusDariHasil} from "../../src/lapor_periksa.js";
@@ -78,13 +79,14 @@ const PINDAH = {baru: ["dilihat"], dilihat: ["ditelaah", "tidak_valid"], ditelaa
   ditindaklanjuti: ["selesai", "tidak_valid"], selesai: ["ditelaah"], tidak_valid: ["ditelaah"]}; // ALGORITMA A8 + "dilihat" otomatis saat petugas membuka
 
 function isianTampil(sesi) {
+  if (sesi.kegiatan) return isianTampilSrc(sesi);   // Lapor Kegiatan: panel isian kegiatan, sama dengan Worker
   return berlakuSesi(sesi).map(i => {
     const x = sesi.isian[i.nama];
     return {nama: i.nama, label: i.label, kelompok: KELOMPOK.find(k => k.id === i.kelompok).label, wajib: !!i.wajib,
       status: !x ? "kosong" : x.nihil ? "nihil" : x.belum ? (x.tidakTahu ? "tidaktahu" : "belum") : "isi", tampil: x ? nilaiTampil(i, x) : "", asal: x?.asal?.sumber || null};
   });
 }
-const keluaran = (h, sesi) => ({balasan: h.inti, pilihan: h.pilihan, ket: h.pilihanKet || null, minta: h.minta || null, isiAwal: h.isiAwal || null, form: h.form || null,
+const keluaran = (h, sesi) => sesi.kegiatan ? keluaranSrc(h, sesi) : ({balasan: h.inti, pilihan: h.pilihan, ket: h.pilihanKet || null, minta: h.minta || null, isiAwal: h.isiAwal || null, form: h.form || null,
   banyak: !!h.banyak, grup: h.grup || null, kunci: h.kunci || null, saran: h.saran || 0, status: sesi.status, lengkap: lengkap(sesi), isian: isianTampil(sesi), foto: (sesi.foto || []).length, bisaKembali: !!sesi.jejak?.length, kembali: !!h.kembali});
 
 /* ---------- dokumen PDF dan Word (KEPUTUSAN K8, D21) ---------- */
@@ -200,6 +202,47 @@ function terbitBaru(d, h, kini) {
   buatDokumen(h.sesi, h.pelapor || {});   // sekali ketuk tanpa profil: dokumen tanpa nama, sama dengan Worker (lengkapi)
   return tambahan;
 }
+/* Lapor Kegiatan terkirim (lapor-prabencana D26): nomor KG-DDMMYY-NN urut harian, baris di d.kegiatan (bentuk kolom sama dengan lapor_kegiatan di Worker); tidak publik, tanpa PDF */
+function terbitKegiatan(d, h, wa, kini) {
+  const tgl = tglWib(kini), kunci = `KG${tgl.replace(/-/g, "")}`, n = ((d.urut ||= {})[kunci] || 0) + 1; d.urut[kunci] = n;
+  const nomor = `KG-${tgl.slice(8, 10)}${tgl.slice(5, 7)}${tgl.slice(2, 4)}-${String(n).padStart(2, "0")}`, k = h.kirimKegiatan;
+  (d.kegiatan ||= []).push({nomor, sesi_id: h.sesi.id, wa, arah: k.arah, kategori: k.kategori, desa_kode: k.desa_kode, kab_kode: k.kab_kode, kab_nama: k.kab_nama, lokasi_teks: k.lokasi_teks,
+    lat: k.lat, lon: k.lon, waktu: k.waktu, uraian: k.uraian, dihubungi: k.dihubungi, foto: k.foto || [], status: "baru", dibuat: kini, riwayat: [{dari: null, ke: "baru", catatan: null, pelaku: "Sistem", waktu: kini}]});
+  h.sesi.kegiatan = {...h.sesi.kegiatan, nomor};
+  h.inti = teksKegiatanTerkirim(nomor);
+  const akhir = h.sesi.transkrip.at(-1); if (akhir?.dari === "bot") akhir.teks = h.inti;
+  return {kegiatan: {nomor, status: "baru"}};
+}
+/* baris kegiatan lokal + identitas pelapor (lokal tanpa login = BNPB; ?sebagai=kab:.. meniru BPBD yang hanya melihat terusan ke wilayahnya) */
+const barisKgLokal = (d, r) => ({...r, foto: r.foto || [], nama: d.pelapor[r.wa]?.nama || null, peran: d.pelapor[r.wa]?.peran || null});
+function mejaKegiatanLokal(d, c) {
+  return (d.kegiatan || []).filter(r => lihatKegiatan(c, wilayahKegiatan(r), r.status)).map(r => barisMejaKegiatan(barisKgLokal(d, r)))
+    .map(b => c.jenis === "bnpb" ? {...b, dikenal: !!b.nama} : {...b, wa: null, nama: null, dikenal: !!b.nama});
+}
+function mejaKgLokal(c, nomor, aksi, body, url) {
+  const d = baca(), r = (d.kegiatan || []).find(x => x.nomor === nomor), kini = Date.now();
+  if (!r || !lihatKegiatan(c, wilayahKegiatan(r), r.status)) return [404, {galat: "Laporan tidak ditemukan."}];
+  const rinci = () => { const o = mejaRinciKegiatan(barisKgLokal(d, r), {riwayat: r.riwayat || [], fotoUrl: id => `/api/lapor/meja/${nomor}/foto/${id}`, pindah: pindahUntuk(c, r.status, PINDAH_KG[r.status])});
+    if (c.jenis !== "bnpb") o.pelapor = {peran: o.pelapor.peran, tersembunyi: true}; return {...o, akun: {jenis: c.jenis, label: c.label}}; };
+  if (!aksi) return [200, rinci()];
+  const ke = typeof body?.ke === "string" ? body.ke : null, catatan = String(body?.catatan || "").replace(/\s+/g, " ").trim().slice(0, 1000);
+  if (!bolehAksi(c, aksi, r.status, ke)) return [403, {galat: "Aksi ini hanya untuk BNPB (membuka kembali tiket, meneruskan ke BPBD)."}];
+  const pindah = (tujuan, cat) => { r.riwayat.push({dari: r.status, ke: tujuan, catatan: cat || null, pelaku: c.pelaku, waktu: kini}); r.status = tujuan; r.diubah = kini;
+    (d.kotak[r.wa] ||= []).push({nomor, teks: `Status laporan kegiatan ${nomor}: ${STATUS[tujuan]}.`, waktu: kini, status: true}); };
+  let tambahan = {};
+  if (aksi === "lihat") { if (r.status === "baru") { r.riwayat.push({dari: "baru", ke: "dilihat", catatan: null, pelaku: c.pelaku, waktu: kini}); r.status = "dilihat"; } }
+  else if (aksi === "status") {
+    if (!PINDAH_KG[r.status]?.includes(ke)) return [409, {galat: "Perpindahan status tidak sah."}];
+    if (ke === "tidak_valid" && catatan.length < 5) return [400, {galat: "Tulis alasan laporan tidak valid di kotak catatan."}];
+    if (["selesai", "tidak_valid"].includes(r.status) && !catatan) return [400, {galat: "Membuka kembali wajib dengan catatan."}];
+    pindah(ke, catatan);
+  } else if (aksi === "teruskan") {   // lokal hanya mengubah status; pemberitahuan BPBD butuh Worker dan bot (sama dengan laporan kejadian lokal)
+    if (!PINDAH_KG[r.status]?.includes("diteruskan")) return [409, {galat: "Perpindahan status tidak sah."}];
+    pindah("diteruskan", "Diteruskan ke meja BPBD (pemberitahuan menunggu Worker)"); tambahan = {bpbdTerdaftar: false, antre: 0};
+  } else return [404, {galat: "aksi"}];
+  simpan(d);
+  return [200, {...(lihatKegiatan(c, wilayahKegiatan(r), r.status) ? rinci() : {ok: true}), ...tambahan}];
+}
 const KUOTA_JAM = 120, KUOTA_MENIT = 20, kuota = {};   // K104 (25 Nov 2026): 120 per jam, sama dengan Worker; // ponytail: hitungan di memori proses; Worker memakai tabel laju D1
 async function pesan(body) {
   const wa = nomorWa(body.wa);
@@ -237,7 +280,7 @@ async function pesan(body) {
     if (!c) return [400, {galat: "Desa tidak ditemukan."}];
     lokasi = {lat: c.lat, lon: c.lon, sumber: lokasi.poster === true ? "poster" : "cari", wilayah: c.wilayah};   // poster: K92, D131
   }
-  const h = await putaran({sesi: sesiAktif, pelapor: d.pelapor[wa] || null, model, wilayah, kandidat: ({kecKode, kini: k}) => kandidatLokal(d, kecKode, k),
+  const h = await putaran({sesi: sesiAktif, pelapor: d.pelapor[wa] || null, model, wilayah, kegiatanBuka: true, kandidat: ({kecKode, kini: k}) => kandidatLokal(d, kecKode, k),
     pesan: {wa, teks, lokasi, form: body.form || null, pilih: Array.isArray(body.pilih) ? body.pilih.slice(0, 20) : null, foto: body.foto || null, lain: typeof body.lain === "string" ? body.lain.slice(0, 120) : null, kembali: body.kembali === true, saluran: "web", luring: Number.isFinite(body.luring) ? body.luring : null, luringKirim: Number.isFinite(body.luring_kirim) ? body.luring_kirim : null}, kini}); // rute ini hanya dipakai layar web; luring = waktu simpan Lapor tanpa sinyal, sama dengan Worker
   h.sesi.id ||= `${kini.toString(36)}${crypto.randomBytes(3).toString("hex")}`;
   h.sesi.wa = wa; h.sesi.bahasa = bahasa;
@@ -268,6 +311,7 @@ async function pesan(body) {
     for (const x of ["pdf", "docx"]) fs.rmSync(path.join(DOK, `${asal.nomor}.${x}`), {force: true});
     buatDokumen(asal, d.pelapor[asal.wa]);
   } else if (h.kirim) tambahan = terbitBaru(d, h, kini);
+  else if (h.kirimKegiatan) tambahan = terbitKegiatan(d, h, wa, kini);
   d.sesi[h.sesi.id] = h.sesi; d.aktif[wa] = h.sesi.id;
   if (h.pelapor) d.pelapor[wa] = h.pelapor;
   simpan(d);
@@ -388,7 +432,7 @@ function sesiAktif(wa) {
   const d = baca(), id = d.aktif[nomorWa(wa)], s = id && d.sesi[id];
   if (!s) return [200, {transkrip: []}];
   return [200, {transkrip: s.transkrip, nomor: s.nomor || null, pilihan: s.pilihan || null, ket: s.pilihanKet || null, minta: s.minta || null, isiAwal: s.isiAwal || null,
-    form: s.form || null, banyak: !!s.banyak, grup: s.grup || null, kunci: s.kunci || null, saran: s.saran || 0, status: s.status, lengkap: lengkap(s), isian: isianTampil(s), foto: (s.foto || []).length,
+    form: s.form || null, banyak: !!s.banyak, grup: s.grup || null, kunci: s.kunci || null, saran: s.saran || 0, status: s.status, lengkap: s.kegiatan ? keluaranSrc({}, s).lengkap : lengkap(s), isian: isianTampil(s), foto: (s.foto || []).length,
     balasan: s.akhir?.inti || [...(s.transkrip || [])].reverse().find(t => t.dari === "bot")?.teks || null, bisaKembali: !!s.jejak?.length}];
 }
 
@@ -459,7 +503,7 @@ async function daerah(q) {
 /* ---------- peringatan dini warga, tiruan lokal (paket pwa-peringatan PW-11) ----------
    Sama bentuknya dengan rute Worker (src/pw_peringatan.js); langganan disimpan di memori proses dan tidak ada notifikasi sungguhan.
    Kunci VAPID lokal dibuat sekali per proses supaya peramban bisa berlangganan dan alurnya bisa dicoba di localhost:8800. */
-const PW_LOKAL = new Map();   // endpoint -> {kec, jenis, ambang}
+const PW_LOKAL = new Map();   // endpoint -> {kec, jenis, ambang, jenis_resmi, prakiraan} (jenis_resmi dan prakiraan: lapor-prabencana PI-11)
 let PW_KUNCI = null;
 const pwKunci = () => { if (!PW_KUNCI) { const {publicKey} = crypto.generateKeyPairSync("ec", {namedCurve: "P-256"}); PW_KUNCI = publicKey.export({format: "jwk"}); } const raw = Buffer.concat([Buffer.from([4]), Buffer.from(PW_KUNCI.x, "base64url"), Buffer.from(PW_KUNCI.y, "base64url")]); return raw.toString("base64url"); };
 async function peringatanLokal(rute, req, url) {
@@ -478,14 +522,18 @@ async function peringatanLokal(rute, req, url) {
   if (req.method !== "POST") return [404, {galat: "rute peringatan tidak ada"}];
   const b = await badan(req);
   if (!endpointSah(b?.endpoint)) return [400, {galat: "Langganan peramban tidak sah."}];
-  if (rute === "status") { const a = PW_LOKAL.get(b.endpoint); return [200, {aktif: !!a, kec: a?.kec || [], jenis: a?.jenis ?? null, ambang: a?.ambang ?? null}]; }
+  if (rute === "status") { const a = PW_LOKAL.get(b.endpoint); return [200, {aktif: !!a, kec: a?.kec || [], jenis: a?.jenis ?? null, ambang: a?.ambang ?? null, resmi_tersedia: true, jenis_resmi: a ? a.jenis_resmi : null, prakiraan: a ? a.prakiraan : null}]; }
   if (rute === "berhenti") { PW_LOKAL.delete(b.endpoint); return [200, {ok: true}]; }
   if (rute === "langganan" || rute === "ubah") {
     const kodes = [...new Set((b.kec || []).map(String))]; if (!kodes.length || kodes.length > MAKS_KEC) return [400, {galat: `Pilih 1 sampai ${MAKS_KEC} kecamatan.`}];
     const info = []; for (const kd of kodes) { const x = await kec(kd); if (!x) return [400, {galat: `Kecamatan ${kd} tidak dikenal.`}]; info.push({kode: x.kode, nama: x.nama}); }
-    const jenis = Number.isInteger(b.jenis) && b.jenis >= 1 && b.jenis <= 15 ? b.jenis : 15, ambang = [1, 2, 3].includes(b.ambang) ? b.ambang : 1;
-    PW_LOKAL.set(b.endpoint, {kec: info, jenis, ambang}); console.log("peringatan lokal: langganan", info.map(x => x.nama).join(", "));
-    return [200, {ok: true, kec: info, jenis, ambang}];
+    const lama = PW_LOKAL.get(b.endpoint), ambang = [1, 2, 3].includes(b.ambang) ? b.ambang : 1;
+    const jenis_resmi = Number.isInteger(b.jenis_resmi) && b.jenis_resmi >= 0 && b.jenis_resmi <= 7 ? b.jenis_resmi : lama ? lama.jenis_resmi : 3;   // sama dengan Worker: pelanggan baru gempa dan erupsi
+    const prakiraan = b.prakiraan === 0 || b.prakiraan === 1 ? b.prakiraan : lama?.prakiraan ?? 1;
+    if (!prakiraan && !jenis_resmi) return [400, {galat: "Pilih paling sedikit satu jenis peringatan."}];
+    const jenis = Number.isInteger(b.jenis) && b.jenis >= 1 && b.jenis <= 15 ? b.jenis : prakiraan ? 15 : lama?.jenis ?? 15;
+    PW_LOKAL.set(b.endpoint, {kec: info, jenis, ambang, jenis_resmi, prakiraan}); console.log("peringatan lokal: langganan", info.map(x => x.nama).join(", "));
+    return [200, {ok: true, kec: info, jenis, ambang, jenis_resmi, prakiraan}];
   }
   return [404, {galat: "rute peringatan tidak ada"}];
 }
@@ -890,6 +938,17 @@ export async function tanganiLapor(req, res, url) {
       if (url.searchParams.get("format") === "csv") { res.writeHead(200, {"content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="lapor-agregat.csv"', "cache-control": "no-store"}); res.end(keCsv(baris)); return true; }
       return kirim([200, {dibuat: new Date().toLocaleString("id-ID", {dateStyle: "long", timeStyle: "short", timeZone: "Asia/Jakarta"}), batas: BATAS_SEL, kolom: KOLOM_AGREGAT, baris}]);
     }
+    if (j === "/api/lapor/risiko" && req.method === "POST") {   // F-A: koordinat hanya di badan, dipakai sekali, tidak dicatat (KEAMANAN-PRIVASI)
+      if (req.headers["x-pb"] !== "1") return kirim([403, {galat: "kiriman wajib membawa header x-pb: 1"}]);
+      const b = await badan(req).catch(() => null);
+      if (b && typeof b.cari === "string") return kirim(await cariDesa(wilayah, b.cari));
+      if (!b) return kirim([400, {galat: "badan_tidak_sah", pesan: "Isi permintaan tidak terbaca."}]);
+      const muat = async p => JSON.parse(await fs.promises.readFile(path.join(PUBLIK, p), "utf8"));
+      /* level gunung api: data publik PVMBG dari produksi (server tinjau memang mengambil data dari centurisk97.id); gagal = "tidak terbaca" */
+      const levelGunung = async () => { try { const r = await fetch("https://centurisk97.id/api/gunungapi/terbaru", {signal: AbortSignal.timeout(5000)}); if (!r.ok) return null; const x = await r.json(); return {dibuat: x.dibuat ? Date.parse(x.dibuat) : null, basi: x.basi, gunung: (x.gunung || []).map(g => ({nama: g.nama, level: g.level}))}; } catch { return null; } };
+      const badanR = typeof b.desa === "string" ? {desa: b.desa.slice(0, 20)} : {lat: b.lat, lon: b.lon};
+      return kirim(await hitungRisiko({muat, wilayah, levelGunung, tindakan: process.env.PI_TINDAKAN === "1"}, badanR, Date.now()));
+    }
     if (j.startsWith("/api/lapor/peringatan/")) return kirim(await peringatanLokal(j.slice("/api/lapor/peringatan/".length), req, url));
     /* kabar selamat dan orang dicari (LA-80): rute yang sama dengan Worker (src/lapor_selamat.js). Lokal tanpa kode sekali pakai: nomor dari badan atau ?wa= (loopback). */
     if (j === "/api/lapor/selamat" || j === "/api/lapor/selamat/saya" || j === "/api/lapor/cari" && req.method === "POST" || j.startsWith("/api/lapor/s/")) {
@@ -931,7 +990,11 @@ export async function tanganiLapor(req, res, url) {
         if (!["buka", "ditemukan_selamat", "ditemukan_meninggal", "ke_sar", "tutup"].includes(b.status)) return kirim([400, {galat: "Status tidak sah."}]);
         r.status = b.status; r.ditutup = b.status === "buka" ? null : Date.now(); r.ditutup_oleh = b.status === "buka" ? null : c.pelaku; r.riwayat.push({status: b.status, catatan: String(b.catatan || "").slice(0, 300) || null, oleh: c.pelaku, waktu: Date.now()}); simpan(d);
         return kirim([200, {id: r.id, status: r.status}]); }
-      if (j === "/api/lapor/meja") return kirim(meja(c));
+      if (j === "/api/lapor/meja") { const [kode, isi] = meja(c); return kirim([kode, {...isi, baris: [...isi.baris, ...mejaKegiatanLokal(baca(), c)]}]); }   // Lapor Kegiatan ikut daftar (PI-07)
+      const mkg = /^\/api\/lapor\/meja\/(KG-\d{6}-\d{2,3})(?:\/(lihat|status|teruskan|foto\/[0-9a-f]{16}))?$/.exec(j);
+      if (mkg && mkg[2]?.startsWith("foto/")) { const [kode, o] = mejaKgLokal(c, mkg[1], null); const id = mkg[2].slice(5);
+        if (kode !== 200 || !o.foto.some(f => f.id === id)) return kirim([404, {galat: "tidak ada"}]); sajikanMedia(req, res, path.join(FOTO, `${id}.jpg`), "image/jpeg"); return true; }
+      if (mkg && (!mkg[2] || req.method === "POST")) return kirim(mejaKgLokal(c, mkg[1], mkg[2] || null, req.method === "POST" ? await badan(req) : null, url));
       const mj = /^\/api\/lapor\/meja\/(LA-\d{6}-\d{2,3})\/jalan$/.exec(j);   // ruas jalan rusak untuk peta meja (K83), sama dengan Worker
       if (mj) { const s = Object.values(baca().sesi).find(x => x.nomor === mj[1]), w = s?.isian.lokasi?.nilai;
         if (!s || !dalamWilayah(c, w?.wilayah)) return kirim([404, {galat: "Laporan tidak ditemukan."}]);

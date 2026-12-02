@@ -18,10 +18,12 @@
 <script src="/halaman_awal.js" data-tema></script>
 <link href="/bnpb/bnpb.css" rel="stylesheet">
 <link href="/inti/kartu.css?v=2" rel="stylesheet">
-<link href="/lapor/lapor.css?v=265" rel="stylesheet">
+<link href="/lapor/lapor.css?v=271" rel="stylesheet">
 <link href="/lapor/selamat.css?v=3" rel="stylesheet">
 <link href="/lapor/lacak.css?v=11" rel="stylesheet">
 <link href="/lapor/hilang.css?v=1" rel="stylesheet">
+<link href="/lapor/risiko.css?v=6" rel="stylesheet">
+<link href="/lapor/gempa_kartu.css?v=4" rel="stylesheet">
 </head>
 <body data-tanpa-keluar>
 <svg width="0" height="0" class="lp-sr" aria-hidden="true">
@@ -220,6 +222,8 @@
           <span class="lp-baris-teks"><b id="kTerbaruJudul"></b><small id="kTerbaruSub"></small></span><span class="lp-pil" id="kTerbaruPil"></span></span>
       </a>
 
+      <!-- pra-bencana (paket lapor-prabencana): kartu gempa terbaru BMKG (F-D, tampil bila syarat terpenuhi) dan risiko di lokasi saya (F-A) -->
+      <div id="lp-gempa" hidden></div>
       <section class="lp-kompartemen" aria-labelledby="hLayanan">
       <h2 class="lp-kompartemen-kepala" id="hLayanan"><svg aria-hidden="true"><use href="#i-daftar"/></svg>Apa yang ingin Anda lakukan?</h2>
       <!-- Lapor darurat masuk kisi layanan, Darurat sekali ketuk dihapus dari beranda (pemilik 25 Nov 2026) -->
@@ -233,6 +237,10 @@
         <button class="lp-layanan-kartu hilang" type="button" data-aksi="hilang" style="--foto:url(/img/foto-pasca.jpg)">
           <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#i-cari"/></svg></span>
           <b>Lapor orang hilang</b><small>Kabarkan keluarga atau kerabat yang belum ditemukan sesudah bencana.</small></button>
+        <!-- Lapor Kegiatan (paket lapor-prabencana F-C, PI-07): obrolan mode kegiatan, hanya dibaca petugas -->
+        <button class="lp-layanan-kartu" type="button" data-aksi="kegiatan" style="--foto:url(/img/foto-sekat.jpg)">
+          <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#k-daun"/></svg></span>
+          <b>Lapor kegiatan</b><small>Kegiatan yang menaikkan atau menurunkan risiko</small></button>
         <!-- baris bawah tiga kartu informasi, sejajar tiga kartu lapor di atas (pemilik 26 Nov 2026) -->
         <button class="lp-layanan-kartu" type="button" data-aksi="alun" style="--foto:url(/img/foto-heli.jpg)">
           <span class="lp-lk-ikon"><svg aria-hidden="true"><use href="#i-pengungsian"/></svg></span>
@@ -247,6 +255,7 @@
       <!-- Kabar selamat dan kartu ajakan darurat dihapus dari beranda (pemilik 25 Nov 2026: "hilangkan") -->
 
       </section>
+      <div id="lp-risiko"></div>
       <!-- aplikasi dan peringatan dini (paket pwa-peringatan): diisi public/lapor/peringatan.js -->
       <section class="lp-kompartemen lp-pw" id="pwKartu" aria-labelledby="hPw" hidden>
       <h2 class="lp-kompartemen-kepala" id="hPw"><svg aria-hidden="true"><use href="#i-unduh"/></svg>Pasang aplikasi</h2>
@@ -507,8 +516,10 @@
 <script src="/inti/antre.js" defer></script>
 <script src="/inti/tarik_lebar.js?v=1" defer></script>
 <script src="/bagi.js" defer></script>
-<script type="module" src="/lapor/lapor.js?v=214"></script>
-<script type="module" src="/lapor/peringatan.js?v=8"></script>
+<script type="module" src="/lapor/lapor.js?v=218"></script>
+<script type="module" src="/lapor/peringatan.js?v=12"></script>
+<script type="module" src="/lapor/risiko.js?v=5"></script>
+<script type="module" src="/lapor/gempa_kartu.js?v=5"></script>
 <script type="module" src="/lapor/luring.js?v=4"></script>
 <script src="/bnpb/turnstile.js" defer></script>
 <script type="module" src="/lapor/selamat.js?v=4"></script>

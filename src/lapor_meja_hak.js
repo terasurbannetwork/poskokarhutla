@@ -44,6 +44,11 @@ export function dalamWilayah(c, w) {
   return c.kab ? w.kabKode === c.kab : w.provKode === c.prov && bakuKab(w.kab) === c.kabNama;
 }
 
+/* Lapor Kegiatan (lapor-prabencana KEAMANAN-PRIVASI, matriks hak): BNPB melihat semua; BPBD hanya laporan kegiatan yang sudah diteruskan BNPB ke wilayahnya.
+   Aturan wilayah tetap dalamWilayah di atas (tidak disalin); w = wilayah laporan kegiatan {provKode, kabKode, kab}. */
+export const TERUSAN_KG = new Set(["diteruskan", "ditindaklanjuti", "selesai"]);
+export const lihatKegiatan = (c, w, status) => dalamWilayah(c, w) && (c?.jenis === "bnpb" || TERUSAN_KG.has(status));
+
 /* KEPUTUSAN-CAKUPAN D3: satu fungsi cakupan untuk semua layar BPBD (meja, Dalops, halaman peta); nama lain, bukan salinan */
 export const cakupanBpbd = cakupanMeja;
 

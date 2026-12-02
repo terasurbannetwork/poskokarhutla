@@ -2,7 +2,7 @@
    Port dari scripts/lapor/lokal.mjs (acuan perilaku yang disetujui pemilik 19 Nov 2026); src/lapor_ai.js memuat sesi lalu memanggil fungsi di sini.
    Objek sesi yang masuk = sesi mesin (isian, foto, transkrip) + s.tiket {status, riwayat}, s.balasan [{teks, waktu, oleh}], s.token (tautan lacak) bila perlu. */
 import {lengkap, nilaiTampil, waktuLapor, KELOMPOK} from "./lapor_mesin.js";
-import {berlakuSesi, JENIS} from "./lapor_spek.js";
+import {berlakuSesi, JENIS, KG_ARAH} from "./lapor_spek.js";
 import {BAHASA} from "./lapor_bahasa.js";
 
 /* alamat berkas foto atau video: video memuat ekstensi (D77), foto dan sampul video tanpa ekstensi */
@@ -40,8 +40,21 @@ const isianCari = sesi => { const c = sesi.cari || {}, cr = c.cr || {};
     else if (nama === "foto") { const n = c.fotoIds?.length || (c.foto ? 1 : 0); ada = "foto" in c || n > 0; v = n ? `${n} foto` : null; }
     else { const o = dari ? cr : c; ada = nama in o; v = o[nama]; }
     return {nama: `cari_${nama}`, label, kelompok, wajib, status: !ada ? "kosong" : v == null || v === "" ? "tidaktahu" : "isi", tampil: v == null || v === "" ? (ada ? "Tidak tahu" : "") : `${v}${satuan}`, asal: null}; }); };
-const lengkapTampil = s => { if (!s.cari) return lengkap(s); const d = isianCari(s); return Math.round(100 * d.filter(x => x.status !== "kosong").length / d.length); };
+/* panel Isian laporan untuk Lapor Kegiatan (lapor-prabencana F-C): isian kegiatan, bukan isian kejadian; nama berawalan kg_ (layar memakainya untuk label jalur) */
+const KG_ISIAN = [["arah", "Arah risiko", "Kegiatan", true], ["kategori", "Kategori", "Kegiatan", true], ["lokasi", "Lokasi", "Lokasi", true], ["waktu", "Mulai terlihat", "Kegiatan", true],
+  ["uraian", "Uraian", "Kegiatan", true], ["foto", "Foto", "Bukti", false], ["dihubungi", "Sudah melapor ke", "Kegiatan", false]];
+const isianKegiatan = sesi => { const k = sesi.kegiatan || {};
+  if (sesi.status === "kg_terkirim") return [];   // rincian sudah dihapus dari sesi sesudah terkirim (hanya di lapor_kegiatan untuk petugas); panel tidak menampilkan isian kosong lagi
+  return KG_ISIAN.map(([nama, label, kelompok, wajib]) => {
+    let v = null;
+    if (nama === "lokasi") { const l = sesi.isian.lokasi?.nilai; v = l?.wilayah ? `Desa/Kel. ${l.wilayah.desa}, Kec. ${l.wilayah.kec}, ${l.wilayah.kab}` : l?.lat != null ? "Titik lokasi tercatat" : null; }
+    else if (nama === "foto") { const n = (sesi.foto || []).length; v = n ? `${n} foto` : k.fotoSelesai ? "Tidak ada" : null; }
+    else if (nama === "arah") v = KG_ARAH.find(a => a[0] === k.arah)?.[1] || null;
+    else v = k[nama] || null;
+    return {nama: `kg_${nama}`, label, kelompok, wajib, status: v == null ? "kosong" : "isi", tampil: v ?? "", asal: null}; }); };
+const lengkapTampil = s => { if (!s.cari && !s.kegiatan) return lengkap(s); const d = s.kegiatan ? isianKegiatan(s) : isianCari(s); return Math.round(100 * d.filter(x => x.status !== "kosong").length / d.length); };
 export function isianTampil(sesi) {
+  if (sesi.kegiatan) return isianKegiatan(sesi);
   if (sesi.cari) return isianCari(sesi);
   return berlakuSesi(sesi).map(i => {
     const x = sesi.isian[i.nama];
@@ -174,6 +187,37 @@ export function mejaRinciTampil(s, p, t) {
 }
 /* kode pelaku di D1 ("admin:<awalan>", "staf:<id>", "Sistem") tidak ditampilkan ke layar */
 export const pelakuLabel = k => String(k || "").startsWith("staf:") ? "Staf BNPB" : String(k || "").startsWith("admin:") ? "Admin BNPB" : k || "Sistem";
+
+/* ---------- Lapor Kegiatan di meja (lapor-prabencana D26, D28): baris daftar dan rincian dari baris lapor_kegiatan (Worker) atau salinan lokal yang sama bentuknya ----------
+   r = {nomor, status, arah, kategori, desa_kode, kab_kode (4 angka), kab_nama, lokasi_teks, lat, lon, waktu, uraian, dihubungi, foto (JSON atau larik id), dibuat, wa?, nama?, peran?}.
+   Tidak publik: dipakai hanya rute meja. Tanpa kalimat "pelaku" atau "penyebab"; laporan warga belum terverifikasi. */
+export const RE_NOMOR_KG = /^KG-\d{6}-\d{2,3}$/;
+/* tahap sama dengan tiket laporan kejadian, tanpa syarat tindakan dan foto penanganan (keduanya khusus kejadian) */
+export const PINDAH_KG = PINDAH;
+export const arahLabel = a => KG_ARAH.find(x => x[0] === a)?.[1] || null;
+const fotoKg = f => { try { const a = Array.isArray(f) ? f : JSON.parse(f || "[]"); return Array.isArray(a) ? a.filter(x => /^[0-9a-f]{16}$/.test(x)) : []; } catch { return []; } };
+export function wilayahKegiatan(r) {
+  const kab4 = /^\d{4}$/.test(r.kab_kode || "") ? r.kab_kode : null, m = /^Desa\/Kel\. (.*?), Kec\. (.*?), (.*?), (.*)$/.exec(r.lokasi_teks || "");
+  if (!kab4 && !r.desa_kode) return null;
+  return {kode: r.desa_kode || null, desa: m?.[1] || null, kec: m?.[2] || null, kab: r.kab_nama || m?.[3] || null, prov: m?.[4] || null,
+    kabKode: kab4 ? `${kab4.slice(0, 2)}.${kab4.slice(2)}` : null, provKode: (kab4 || r.desa_kode || "").slice(0, 2) || null};
+}
+export function barisMejaKegiatan(r) {
+  const w = wilayahKegiatan(r), foto = fotoKg(r.foto);
+  return {nomor: r.nomor, status: r.status, statusLabel: STATUS[r.status], waktuLapor: waktuLapor(r.dibuat, w?.provKode), terkirim: r.dibuat, waktuKejadian: r.waktu || null,
+    wa: r.wa || null, nama: r.nama || null, peran: PERAN[r.peran] || null, instansi: null, jenis: "Kegiatan", jenisId: "kegiatan", subjenis: [arahLabel(r.arah), r.kategori].filter(Boolean).join(", ") || null,
+    lat: r.lat ?? null, lon: r.lon ?? null, wilayah: w, lengkap: null, foto: foto.length, darurat: null, balasan: 0, versi: 1, adaSusulan: false, dampak: null, tempat: null,
+    kegiatan: {arah: r.arah, kategori: r.kategori}};
+}
+/* rincian: fotoUrl(id) dari pemanggil (rute meja ber-hak, bukan token lacak); riwayat = baris lapor_kegiatan_riwayat */
+export function mejaRinciKegiatan(r, {riwayat = [], fotoUrl = id => id, pindah = PINDAH_KG[r.status] || []} = {}) {
+  const w = wilayahKegiatan(r), prov = w?.provKode;
+  return {nomor: r.nomor, jenisId: "kegiatan", status: r.status, statusLabel: STATUS, pindah, waktuLapor: waktuLapor(r.dibuat, prov), wilayah: w, lat: r.lat ?? null, lon: r.lon ?? null,
+    lokasiTeks: r.lokasi_teks || null, kegiatan: {arah: r.arah, arahLabel: arahLabel(r.arah), kategori: r.kategori, waktu: r.waktu || null, uraian: r.uraian || null, dihubungi: r.dihubungi || null},
+    foto: fotoKg(r.foto).map(id => ({id, url: fotoUrl(id)})), pelapor: {nama: r.nama || null, wa: r.wa || null, peran: PERAN[r.peran] || null},
+    riwayat: riwayat.map(x => ({dari: x.dari ?? null, ke: x.ke, label: STATUS[x.ke], catatan: x.catatan || null, pelaku: pelakuLabel(x.pelaku), waktu: waktuLapor(x.waktu, prov)})),
+    catatan: "Laporan warga belum terverifikasi. Tidak tampil publik dan tidak membuat kejadian."};
+}
 
 /* PDF dibuat mesin di Mac mini, biasanya dalam 3 menit (antrean diambil tiap menit); halaman ini memuat ulang tiap 10 detik sampai berkasnya ada */
 export const HALAMAN_TUNGGU_DOK = `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="10"><title>Dokumen sedang dibuat</title>

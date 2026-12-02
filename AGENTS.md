@@ -775,6 +775,17 @@ Sebelum menyentuh profil publik orang hilang, persetujuan tayang, verifikasi pet
 
 Aturan berhentinya sama dengan §2.1. Hanya orang yang hilang karena bencana (K116), lewat pencocok kejadian yang ada, tanpa buku kejadian kedua; semua profil diverifikasi petugas sebelum tayang (K113); nomor kontak tidak pernah publik (K112); profil turun saat dicabut, ditemukan, atau ditutup; tanpa vektor wajah dan tanpa vonis identitas dari foto; tayang publik dan cari lewat foto di belakang bendera `OH_PUBLIK` dan `OH_FOTO` yang mati sampai pemilik menjawab Q yang menahan; tidak pernah menulis "aman".
 
+### 2.56 Lapor Bencana pra-bencana (`/lapor`: Risiko di Lokasi Saya, notifikasi gempa dan erupsi, Lapor Kegiatan, kartu gempa terbaru, kabar resmi harian sebagai notifikasi): baca dulu, baru bangun
+
+Sebelum menyentuh kelas bahaya di titik lokasi pengguna, jenis langganan `jenis_resmi`, peristiwa gempa, erupsi, atau kabar harian untuk Web Push, mode Lapor Kegiatan dan tiket `KG-`, atau kartu gempa terbaru di beranda `/lapor`, baca dokumen di
+`data/kajian-bnpb/lapor-prabencana/` dengan urutan otoritas ini (`src/lapor_risiko.js`, `src/pw_resmi.js`, TTL opsional `src/push.js`, mode kegiatan di `src/lapor_mesin.js` dan `src/lapor_spek.js`, migrasi `pw_langganan_resmi`, `pw_resmi_*`, dan `lapor_kegiatan` milik `warga-api`; `public/lapor/**` milik `layar-peta`; gerbang milik `penulis-gerbang`). Paket induk `data/kajian-bnpb/lapor-ai/` dan `data/kajian-bnpb/pwa-peringatan/` tetap berlaku:
+
+1. `KEPUTUSAN-PRABENCANA.md`: keputusan pemilik K1-K3 (2 Des 2026), rancangan D1-D37, pertanyaan terbuka Q1-Q14 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md`, 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PI-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Satu mesin per kemampuan, tanpa salinan: pemicu gempa dan tsunami `src/peringatan.js`, radius `src/ews.js` `nilaiGempa`, kenaikan gunung api `src/gunungapi.js`, kelas IRBI `public/bnpb/inarisk_hitung.js`, pencari desa, kelas desa, pengirim push, mesin percakapan; model guncangan hanya di peramban dan berpil hipotesis; status gempa dan tsunami hanya BMKG, gunung api hanya PVMBG, diteruskan apa adanya dan terpisah dari perkiraan model; tindakan hanya dari butir bersumber, tanpa kalimat buatan AI; GPS tidak disimpan, tidak dicatat, tidak di URL; kelas kosong "belum terukur", tidak pernah rendah atau 0; laporan kegiatan tidak publik, tidak membuat kejadian, tanpa "pelaku" atau "penyebab"; tanpa jadwal cron baru; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/lapor/`.
+
 ## 3. Bentuk kerja
 
 ### 3.2 Verifier wajib konteks bersih

@@ -22,7 +22,9 @@ const IKON_TAHAP = {baru: "m-masuk", dilihat: "m-buka", ditelaah: "m-telaah", di
 const JENIS = {banjir: ["Banjir", "b-banjir", "banjir"], longsor: ["Longsor", "b-longsor", "longsor"], cuaca: ["Cuaca ekstrem", "b-angin", "cuaca"],
   karhutla: ["Karhutla", "b-api", "karhutla"], gempa: ["Gempa", "b-gempa", "gempa"], tsunami: ["Tsunami", "b-gelombang", "pesisir"],
   erupsi: ["Erupsi", "b-gunung", "gunungapi"], abrasi: ["Abrasi", "b-gelombang", "pesisir"], kekeringan: ["Kekeringan", "b-matahari", "kekeringan"],
-  kebakaran_gedung: ["Kebakaran", "b-gedung", null], lainnya: ["Lainnya", "m-kejadian", null]};
+  kebakaran_gedung: ["Kebakaran", "b-gedung", null], lainnya: ["Lainnya", "m-kejadian", null],
+  kegiatan: ["Kegiatan", "m-kegiatan", null]};   // Lapor Kegiatan (lapor-prabencana F-C, PI-07): tiket KG-, bukan jenis bencana; pil saring dan ikon sendiri
+const adalahKg = b => b?.jenisId === "kegiatan";
 const warnaReg = {};
 fetch("/bencana.json").then(r => r.json()).then(j => { for (const b of j.bencana || []) warnaReg[b.id] = b.warna; gambar(); }).catch(() => {});
 const warnaJenis = id => warnaReg[JENIS[id]?.[2]] || (id === "kebakaran_gedung" ? "var(--bad)" : "var(--brand2)");
@@ -373,7 +375,8 @@ function bukaPopup(b) {
     for (const [k, lb, ik] of ada) { const c = el("div", `mj-pop-sel ${k}${d[k] > 0 ? " isi" : ""}`), a = el("span", "mj-pop-angka"); a.append(ikon(ik), el("b", null, F(d[k]))); c.append(a, el("small", null, lb)); g.append(c); }
     dp.append(el("p", "mj-pop-judul", judul), g);
   }
-  if (!dp.childElementCount) dp.append(el("p", "mj-pop-kosong", "Dampak belum didata"));
+  if (adalahKg(b)) dp.replaceChildren(el("p", "mj-pop-kosong", "Laporan kegiatan, tanpa isian dampak. Belum terverifikasi."));
+  else if (!dp.childElementCount) dp.append(el("p", "mj-pop-kosong", "Dampak belum didata"));
   isi.append(dp);
   const buka = el("button", "mj-pop-buka"); buka.type = "button"; buka.append(el("span", null, "Buka rincian"), ikon("m-panah")); buka.addEventListener("click", () => { popup?.remove(); bukaRinci(b.nomor); });
   // Arah: Google Maps menuntun ke titik; Bagikan: ringkasan tanpa nomor WA pelapor (D12), lewat lembar bagikan perangkat atau salin
@@ -553,12 +556,13 @@ function gambarTabel(daftar) {
     const lok = el("div"); lok.append(el("b", null, b.wilayah?.kab || "Tanpa lokasi"), el("small", null, [b.wilayah?.desa && `Desa/Kel. ${b.wilayah.desa}`, b.wilayah?.prov].filter(Boolean).join(", "))); if (b.ditangani) lok.append(el("small", "mj-ditangani-kecil", b.ditangani));   // PF-08
     const aksi = el("div", "mj-aksi-baris");
     // verifikasi (pemilik 20 Nov 2026: "di kanan ada aksinya untuk memverifikasi"): membuka rincian langsung di kartu Pengecekan lapangan
-    if (!["selesai", "tidak_valid"].includes(b.status)) { const v = tombolAksi("m-telaah", `Verifikasi ${b.nomor}`, () => bukaRinci(b.nomor, true, "periksa")); v.classList.add("mj-verif"); if (b.periksa) v.dataset.hasil = b.periksa; aksi.append(v); }
+    if (!adalahKg(b) && !["selesai", "tidak_valid"].includes(b.status)) { const v = tombolAksi("m-telaah", `Verifikasi ${b.nomor}`, () => bukaRinci(b.nomor, true, "periksa")); v.classList.add("mj-verif"); if (b.periksa) v.dataset.hasil = b.periksa; aksi.append(v); }
     aksi.append(tombolAksi("m-buka", `Buka ${b.nomor}`, () => bukaRinci(b.nomor)));
     if (b.wa) aksi.append(tombolAksi("m-wa", `Chat WhatsApp ${b.nama || ""}`, {href: `https://wa.me/${b.wa}`, target: "_blank", rel: "noopener"}));
     if (b.lat != null) aksi.append(tombolAksi("m-lokasi", "Lihat di peta", () => { peta?.flyTo({center: [b.lon, b.lat], zoom: 13}); pindahTampil("peta"); requestAnimationFrame(() => bukaPopup(b)); }));
     tr.append(sel("", el("b", null, tglRingkas(b.waktuLapor))), sel("", el("span", "mj-nomor", b.nomor)),
-      sel("", jn), sel("", lok), sel("angka", korbanSel(b)), sel("angka", korbanSel(b, BANGUNAN)), sel("angka", cincin(b.lengkap)), sel("angka", ft), sel("angka", pil(b.status), ...(b.periksa ? [el("small", `mj-cek ${b.periksa}`, ({valid: "Dicek: valid", sebagian: "Dicek: sebagian benar", tidak_valid: "Dicek: tidak valid"})[b.periksa])] : []), ...(b.tanggap?.dibuka != null ? [el("small", "mj-tanggap", `dibuka ${durasi(b.tanggap.dibuka)}`)] : b.status === "baru" ? [el("small", "mj-tanggap belum", `belum dibuka, ${durasi(Math.round((Date.now() - b.terkirim) / 60000))}`)] : [])), sel("angka", aksi));
+      sel("", jn), sel("", lok), ...(adalahKg(b) ? [sel("angka", el("small", null, "–")), sel("angka", el("small", null, "–")), sel("angka", el("small", null, "–"))]   // kegiatan: tanpa isian korban, kerusakan, atau persen lengkap
+        : [sel("angka", korbanSel(b)), sel("angka", korbanSel(b, BANGUNAN)), sel("angka", cincin(b.lengkap))]), sel("angka", ft), sel("angka", pil(b.status), ...(b.periksa ? [el("small", `mj-cek ${b.periksa}`, ({valid: "Dicek: valid", sebagian: "Dicek: sebagian benar", tidak_valid: "Dicek: tidak valid"})[b.periksa])] : []), ...(b.tanggap?.dibuka != null ? [el("small", "mj-tanggap", `dibuka ${durasi(b.tanggap.dibuka)}`)] : b.status === "baru" ? [el("small", "mj-tanggap belum", `belum dibuka, ${durasi(Math.round((Date.now() - b.terkirim) / 60000))}`)] : [])), sel("angka", aksi));
     tr.addEventListener("click", () => bukaRinci(b.nomor));
     return tr;
   };
@@ -583,7 +587,7 @@ function gambarTabel(daftar) {
   /* gabung di meja (pemilik 20 Nov 2026: "kalo bencananya sama yaudah di merge", D119): jenis sama di kab/kota yang sama, berantai selama jarak
      antarlaporan paling lama JEDA_GABUNG; tidak valid tetap baris sendiri. Hanya tampilan: nomor KJ (K66) dan gugus (A9) tidak berubah. */
   const susun = xs => { const per = new Map();
-    for (const b of xs) { const kab = b.wilayah?.kabKode || b.wilayah?.kab, k = b.jenisId && kab && b.status !== "tidak_valid" ? `${b.jenisId}|${kab}` : `#${b.nomor}`; per.set(k, [...(per.get(k) || []), b]); }
+    for (const b of xs) { const kab = b.wilayah?.kabKode || b.wilayah?.kab, k = b.jenisId && kab && b.status !== "tidak_valid" && !adalahKg(b) ? `${b.jenisId}|${kab}` : `#${b.nomor}`; per.set(k, [...(per.get(k) || []), b]); }
     const grup = [...per.values()].flatMap(ys => { const r = []; for (const y of [...ys].sort((a, b) => a.terkirim - b.terkirim)) { const g = r.at(-1); if (g && y.terkirim - g.at(-1).terkirim <= JEDA_GABUNG) g.push(y); else r.push([y]); }
       return r.map(g => ys.filter(b => g.includes(b))); });   // urutan dalam kelompok ikut urutan daftar
     return grup.flatMap(g => { if (g.length < 2) return g.map(baris);
@@ -749,6 +753,72 @@ function tahapan(status) {
   return ol;
 }
 
+/* rincian Lapor Kegiatan (lapor-prabencana F-C, D26, D28): arah, kategori, waktu, uraian, foto, pelapor (hanya BNPB), ubah status, teruskan ke BPBD (hanya BNPB).
+   Tanpa angka dampak, pengecekan lapangan, halaman publik, atau Buku Besar: laporan kegiatan tidak publik dan tidak membuat kejadian. */
+let kgBuka = null;   // nomor rincian kegiatan yang terakhir diminta; jawaban untuk nomor lain dibuang
+async function bukaKegiatan(nomor, lihat) {
+  kgBuka = nomor;
+  let j; try { j = await (await (lihat || akunBpbd()
+    ? fetch(`/api/lapor/meja/${nomor}/lihat`, {method: "POST", headers: {"content-type": "application/json", "x-pb": "1"}, body: "{}"})
+    : fetch(`/api/lapor/meja/${nomor}`, {cache: "no-store"}))).json(); } catch { dlg.replaceChildren(el("p", "mj-kosong", "Rincian gagal dimuat.")); return; }
+  if (kgBuka !== nomor) return;
+  if (j.galat || !j.kegiatan) { dlg.replaceChildren(el("p", "mj-kosong", j.galat || "Rincian gagal dimuat.")); return; }
+  const b = semua.find(x => x.nomor === nomor); if (b && b.status !== j.status) { b.status = j.status; gambar(); }
+  const kartu = (judul, ik, ...isi) => { const k = el("section", "mj-kartu"), h = el("h3"); h.append(ikon(ik), judul); k.append(h, ...isi); return k; };
+  const dl = baris => { const d = el("dl"); for (const [t, v] of baris) d.append(el("dt", null, t), el("dd", v ? "" : "kosong", v || "belum didata")); return d; };
+  const wadah = cls => el("div", cls || "mj-isi-kartu"), g = j.kegiatan, w = j.wilayah;
+  const kep = el("header", "mj-rinci-kepala"), atas = el("div", "mj-rk-atas"), ik = el("span", "mj-jenis-ikon besar"); ik.style.setProperty("--jn", warnaJenis("kegiatan")); ik.append(ikon("m-kegiatan"));
+  const kt = el("div", "mj-rk-judul"), h2 = el("h2", null, "Laporan kegiatan"); h2.id = "rinciJudul";
+  const meta = el("p", "mj-rk-meta"); meta.append(el("span", "mj-nomor", nomor), el("span", null, [w?.kab, w?.prov].filter(Boolean).join(", ") || "Tanpa lokasi"), el("span", null, `Dilaporkan ${j.waktuLapor}`));
+  kt.append(h2, el("p", "mj-rk-sub", [g.arahLabel, g.kategori].filter(Boolean).join(", ")), meta);
+  const tutup = el("button", "mj-tutup"); tutup.type = "button"; tutup.setAttribute("aria-label", "Tutup rincian"); tutup.append(ikon("m-tutup")); tutup.addEventListener("click", () => dlg.close());
+  atas.append(ik, kt, pil(j.status, j.statusLabel[j.status]), tutup); kep.append(atas, tahapan(j.status));
+  // tindak lanjut: catatan, pindah status; Diteruskan lewat aksi teruskan (antrean pemberitahuan BPBD, D97)
+  const tk = wadah(), catatan = el("textarea"), galat = el("p", "mj-pesan-galat"), hasil = el("p", "mj-label"), st = el("div", "mj-deret");
+  catatan.placeholder = "Catatan tiket, wajib untuk Tidak valid dan membuka kembali"; catatan.maxLength = 1000; catatan.setAttribute("aria-label", "Catatan tiket"); galat.setAttribute("role", "alert");
+  const kirim = async (aksi, badan, tombol) => {
+    galat.textContent = ""; tombol.disabled = true;
+    try {
+      const res = await fetch(`/api/lapor/meja/${nomor}/${aksi}`, {method: "POST", headers: {"content-type": "application/json", "x-pb": "1"}, body: JSON.stringify(badan)});
+      const h = await res.json(); if (!res.ok) { galat.textContent = h.galat || "Gagal menyimpan."; return; }
+      const pesan = aksi === "teruskan" ? (h.bpbdTerdaftar ? "Diteruskan. Akun BPBD wilayah ini dikabari lewat WhatsApp." : "Diteruskan, tetapi BPBD wilayah ini belum punya akun.") : "";
+      await bukaKegiatan(nomor, false);   // baris daftar disinkronkan dari rincian, tanpa memuat ulang seluruh daftar if (pesan) dlg.querySelector(".mj-kg-hasil")?.replaceChildren(pesan);
+    } catch { galat.textContent = "Gagal menyimpan, periksa sambungan."; } finally { tombol.disabled = false; }
+  };
+  for (const ke of j.pindah || []) { const bt = el("button", `mj-tombol status${ke === "tidak_valid" ? " lemah" : ""}`); bt.type = "button"; bt.style.setProperty("--st", WARNA[ke]); bt.append(el("i"), ke === "diteruskan" ? "Teruskan ke meja BPBD" : LABEL[ke]);
+    bt.addEventListener("click", () => ke === "diteruskan" ? kirim("teruskan", {}, bt) : kirim("status", {ke, catatan: catatan.value}, bt)); st.append(bt); }
+  hasil.classList.add("mj-kg-hasil");
+  tk.append(catatan, ...(st.childElementCount ? [el("p", "mj-label", "Pindahkan status ke"), st] : []), galat, hasil, el("p", "mj-label", j.catatan));
+  // pelapor: BNPB saja (D12 induk); BPBD melihat peran tanpa nama dan nomor
+  const p = j.pelapor || {}, wp = wadah(), siapa = el("div", "mj-siapa");
+  const av = el("span", "mj-avatar", (p.nama || "?").trim().charAt(0).toUpperCase()), sn = el("div"); sn.append(el("b", null, p.tersembunyi ? "Identitas hanya untuk BNPB" : p.nama || "Tanpa nama"), el("small", null, [p.peran, p.wa ? `+${p.wa}` : null].filter(Boolean).join(", ")));
+  siapa.append(av, sn);
+  if (p.wa) { const kontak = el("div", "mj-deret"), a1 = Object.assign(el("a", "mj-tombol"), {href: `https://wa.me/${p.wa}`, target: "_blank", rel: "noopener"}); a1.append(ikon("m-wa"), "Chat WhatsApp"); kontak.append(a1); siapa.append(kontak); }
+  wp.append(siapa);
+  const ol = el("ol", "mj-riwayat"); for (const x of [...(j.riwayat || [])].reverse()) { const li = el("li"); li.style.setProperty("--st", WARNA[x.ke] || "var(--brand2)"); const dv = el("div");
+    dv.append(el("b", null, x.label || LABEL[x.ke]), el("small", null, [x.waktu, x.pelaku].filter(Boolean).join(", ")), ...(x.catatan ? [el("p", null, x.catatan)] : [])); li.append(dv); ol.append(li); }
+  const wl = wadah(); wl.append(ol);
+  // isi laporan
+  const kIsi = kartu("Kegiatan", "m-kegiatan", dl([["Arah", g.arahLabel], ["Kategori", g.kategori], ["Mulai terlihat", g.waktu], ["Uraian", g.uraian], ["Sudah melapor ke", g.dihubungi]]));
+  const wPeta = el("div", "mj-peta-mini"), wLok = wadah("mj-lokasi"); wLok.append(...(j.lat != null ? [wPeta] : []), el("p", null, j.lokasiTeks || (j.lat != null ? `${j.lat}, ${j.lon}` : "Lokasi belum didata")));
+  const kFoto = j.foto?.length ? kartu(`Foto (${j.foto.length})`, "m-foto", (() => { const wf = wadah(), gf = el("div", "mj-foto-kecil");
+    for (const f of j.foto) { const a = Object.assign(el("a"), {href: f.url, target: "_blank", rel: "noopener"}), im = el("img"); im.src = f.url; im.alt = "Foto laporan kegiatan"; im.loading = "lazy"; a.append(im); gf.append(a); }
+    wf.append(gf); return wf; })()) : null;
+  const kiri = el("div", "mj-kolom kiri"), kanan = el("div", "mj-kolom"), pilKiri = el("p", "mj-bagian-pil"); pilKiri.append(ikon("m-tiket"), "Penanganan");
+  kiri.append(pilKiri, kartu("Tindak lanjut", "m-tiket", tk), kartu("Pelapor", "m-orang", wp), kartu("Log aktivitas", "m-log", wl));
+  const pilKanan = el("p", "mj-bagian-pil"); pilKanan.append(ikon("m-kegiatan"), "Laporan kegiatan");
+  kanan.append(pilKanan, kIsi, kartu("Lokasi", "m-lokasi", wLok), ...(kFoto ? [kFoto] : []));
+  const badan = el("div", "mj-rinci-badan"), gulung = el("div", "mj-rinci-gulung"); badan.append(kiri, kanan); gulung.append(badan);
+  petaMini?.remove(); petaMini = null;
+  dlg.replaceChildren(kep, gulung);
+  if (j.lat != null && window.maplibregl) try {
+    petaMini = new maplibregl.Map({container: wPeta, style: "https://tiles.openfreemap.org/styles/positron", center: [j.lon, j.lat], zoom: 13, interactive: false, attributionControl: false});
+    const t = el("span", "mj-titik"); t.style.setProperty("--jn", warnaJenis("kegiatan")); t.style.setProperty("--st", WARNA[j.status]); t.append(ikon("m-kegiatan"), el("i"));
+    new maplibregl.Marker({element: bungkusPenanda(t)}).setLngLat([j.lon, j.lat]).addTo(petaMini);
+  } catch { wPeta.replaceChildren(); }   // tanpa WebGL: rincian tetap terbuka, tanpa peta mini
+  if (lihat && peta && j.lat != null) peta.easeTo({center: [j.lon, j.lat], zoom: Math.max(peta.getZoom(), 11)});
+}
+
 /* bukti tindak lanjut (K60, D87, D88): foto penanganan petugas, kamera dengan GPS perangkat; tampil di halaman lacak pelapor,
    di Alun-alun hanya yang dicentang per foto (jangan memuat wajah korban atau pelat kendaraan) */
 function kartuBukti(j, nomor, kirim) {
@@ -899,6 +969,7 @@ async function kecilkanFoto(f) {
 async function bukaRinci(nomor, lihat = true, fokus = null) {
   pilih = nomor;
   if (lihat) { petaMini?.remove(); petaMini = null; dlg.replaceChildren(el("p", "mj-kosong", "Memuat rincian...")); if (!dlg.open) dlg.showModal(); }
+  if (/^KG-/.test(nomor)) return bukaKegiatan(nomor, lihat);   // Lapor Kegiatan (PI-07)
   // BPBD: rincian selalu lewat POST lihat, karena identitas pelapor hanya diberikan pada pembukaan yang tercatat (D95)
   let j; try { j = await (await (lihat || akunBpbd()   // membuka = tanda dilihat lewat POST .../lihat (kontrak Worker: GET tidak menulis); jawabannya berbentuk sama dengan rincian
     ? fetch(`/api/lapor/meja/${nomor}/lihat`, {method: "POST", headers: {"content-type": "application/json", "x-pb": "1"}, body: "{}"})

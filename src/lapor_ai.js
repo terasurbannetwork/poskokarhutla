@@ -16,17 +16,19 @@ import {jenisBerkas, durasiMP4, waktuMP4, lokasiMP4} from "./media_berkas.js";
 import {BAHASA, bahasaSah, keIndonesia, dariIndonesia, terjemahUi, MAKS_TEKS_UI, PANJANG_TEKS_UI, HURUF_PANGGILAN} from "./lapor_bahasa.js";
 import {samarkan} from "./samarkan.js";
 import {kontakBpbd, kalimatBpbd} from "./lapor_kontak.js";
-import {cakupanMeja, dalamWilayah, bolehAksi, pindahUntuk, bakuKab, labelAmbil, hitungRespons, RESPONS_HARI} from "./lapor_meja_hak.js";
+import {cakupanMeja, dalamWilayah, lihatKegiatan, bolehAksi, pindahUntuk, bakuKab, labelAmbil, hitungRespons, RESPONS_HARI} from "./lapor_meja_hak.js";
 import {hitungGugus, kandidatKejadian, kodeKejadian, tglKejadian} from "./lapor_gugus.js";
 import {agregat, keCsv, BATAS_SEL, KOLOM as KOLOM_AGREGAT} from "./lapor_agregat.js";
-import {putaran, sesiSekaliKetuk, mulaiDiJenisDarurat, nilaiFotoLuring, lengkap, T, waktuLapor, saringTopik} from "./lapor_mesin.js";
+import {putaran, sesiSekaliKetuk, mulaiDiJenisDarurat, nilaiFotoLuring, lengkap, T, waktuLapor, saringTopik, samarkanNama, teksKegiatanTerkirim} from "./lapor_mesin.js";
 import {JENIS} from "./lapor_spek.js";
 import {buatModel} from "./lapor_model.js";
 import {buatWilayah} from "./lapor_wilayah.js";
 import {buatInfo} from "./lapor_info.js";
-import {HALAMAN_TUNGGU_DOK, urlMedia, isianTampil, KUNCI_SUSULAN, bolehSusulan, STATUS, PINDAH, TAMPIL_ALUN, nomorWa, tglWib, keluaran, lanjutan, sesiTampil, jawabStatus, bahanDokumen, lacakTampil, ringkasSesi, barisMeja, barisAlun, mejaRinciTampil, labelJenis, pelakuLabel} from "./lapor_tampil.js";
+import {HALAMAN_TUNGGU_DOK, urlMedia, isianTampil, KUNCI_SUSULAN, bolehSusulan, STATUS, PINDAH, TAMPIL_ALUN, nomorWa, tglWib, keluaran, lanjutan, sesiTampil, jawabStatus, bahanDokumen, lacakTampil, ringkasSesi, barisMeja, barisAlun, mejaRinciTampil, labelJenis, pelakuLabel,
+  barisMejaKegiatan, mejaRinciKegiatan, wilayahKegiatan, RE_NOMOR_KG, PINDAH_KG} from "./lapor_tampil.js";   // Lapor Kegiatan (lapor-prabencana F-C)
 import {jalanOsm} from "./lapor_jalan.js";
 import {buatRutePeringatan, jalankanPeringatan, bersihPeringatan} from "./pw_peringatan.js";
+import {buatRuteRisiko} from "./lapor_risiko.js";
 import * as H from "./hak.js";
 import {buatSelamat} from "./lapor_selamat.js";
 import {kejadianUntuk, bersihOrangHilang, mejaHilang} from "./orang_hilang.js";
@@ -40,7 +42,11 @@ import {hakSk} from "./siklus.js";
 const MENIT = 60e3, HARI = 864e5, JAM = 3600e3, VERSI = 1, MAKS_TERKIRIM_HARI = 5, MAKS_FOTO = 10, MAKS_BERKAS = 20;   // D79: foto dan video dihitung bersama, paling banyak 20, video paling banyak 3
 const BATAS_PESAN = [[MENIT, 30], [JAM, 100], [HARI, 300]],   // pemilik 27 Nov 2026: 30 per menit dan 100 per jam per nomor (menggantikan 20 dan 120 dari K104); harian tetap 300
   BATAS_IP_JAM = [[JAM, 300]], BATAS_PERANGKAT_JAM = [[JAM, 120]];   // per nomor; per alamat IP /64 hanya pintu web
-const SELESAI = new Set(["terkirim", "batal", "kedaluwarsa", "cari_terkirim", "temu_terkirim"]);
+const SELESAI = new Set(["terkirim", "batal", "kedaluwarsa", "cari_terkirim", "temu_terkirim", "kg_terkirim"]);
+/* Lapor Kegiatan (lapor-prabencana PI-06, PI-07): SQL lapor_kegiatan di src/hak.js (kg*). Fail-closed: tanpa fungsi itu (hak.js belum disambung) mode kegiatan tertutup di mesin
+   dan rute meja kegiatan menjawab 503, jadi tidak ada laporan yang diterima tanpa tempat menyimpannya. */
+const kgSiap = () => ["kgStmtTambah", "kgStmtRiwayat", "kgDaftar", "kgNomor", "kgRiwayat", "kgStmtPindah", "kgStmtRiwayatJikaBerubah"].every(f => typeof H[f] === "function");
+const MAKS_KEGIATAN_HARI = 5;
 const HDR = {"cache-control": "private, no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer"};
 const kirim = (kode, isi) => json(isi, kode, HDR);
 const galat = (kode, pesan, tambah = {}) => kirim(kode, {galat: pesan, ...tambah});
@@ -121,6 +127,8 @@ const sesiAktif = async (env, id) => {
   const b = await H.lpSesiAktif(env, P, id.wa);
   return b && dariBaris(b)?.verifikasi === "ketik" ? null : b;
 };
+/* Lapor Kegiatan (D27): nama orang disamarkan sebelum teks sampai ke model penerjemah; satu baca sesi hanya bila bahasa bukan Indonesia */
+const modeKegiatan = async (env, id, teks) => /lapor\s+kegiatan/i.test(teks) || !!dariBaris(await sesiAktif(env, id).catch(() => null))?.kegiatan;
 const milikSesi = async (env, id, baris) => !!baris && baris.wa === id.wa && (!id.perangkat || await H.lpMilikAda(env, P, "sesi", baris.id, id.perangkat));
 /* sesi baru jalur perangkat dipetakan ke perangkat dalam batch yang sama (setelah sesi baru, bergerbang changes() > 0) */
 const stmtMilikSesi = (env, perangkat, sesiId) => perangkat ? [H.lpMilikStmt(env, P, "sesi", sesiId, perangkat, true)] : [];
@@ -229,7 +237,7 @@ async function putar(env, ctx, url, id, pesan, kini) {
   const kirimIsh = /^(1|kirim)$/i.test(String(pesan.teks || "").trim()) || pesan.pilih?.[0] === 1;
   if (lama?.status === "ringkasan" && !lama.susulanDari && kirimIsh && await terkirimHari(env, id, kini) >= MAKS_TERKIRIM_HARI) return {batas: true};   // sebelum model dipanggil
   const awal = lama?.transkrip?.length ?? 0, lanjut = !!lama && !SELESAI.has(lama.status);   // putaran menambah ke objek yang sama: panjang awal dicatat sebelumnya
-  const h = await putaran({sesi: lama, pelapor: pel, model: modelDari(env), wilayah: wilayahDari(env), kandidat: a => kandidatDari(env, a.kecKode, a.kini), kejadianCari: a => kejadianUntuk(env, a.kab, a.kini), temuBuka: env.OH_TULIS === "1", pesan: {...pesan, wa, saluran}, kini});
+  const h = await putaran({sesi: lama, pelapor: pel, model: modelDari(env), wilayah: wilayahDari(env), kandidat: a => kandidatDari(env, a.kecKode, a.kini), kejadianCari: a => kejadianUntuk(env, a.kab, a.kini), temuBuka: env.OH_TULIS === "1", kegiatanBuka: kgSiap(), pesan: {...pesan, wa, saluran}, kini});
   if (naikBpbd(h.pelapor, izin)) h.sesi.tingkat = "bpbd";
   // lanjut dihitung sebelum putaran: putaran mengubah objek lama di tempat. Sesi selesai diganti sesi baru, selebihnya baris yang sama
   h.sesi.id = lanjut ? lama.id : `${kini.toString(36)}${acak(3)}`;
@@ -286,6 +294,8 @@ async function simpanPutaran(env, url, {wa, saluran, perangkat}, {h, baris, lama
   const kunciBatas = await sha(s.verifikasi === "ketik" && perangkat ? `${wa}:${String(perangkat).slice(0, 16)}` : wa);   // nomor ketikan: jatah per perangkat, supaya pemilik nomor tidak kehabisan karena orang lain (pola kuota)
   if (h.kirimCari && await laju(env, kunciBatas, "lapor.cari.baru", [[HARI, 5]], kini)) return {batas: true, teks: "Batas laporan orang dicari hari ini sudah tercapai (5 laporan per nomor). Coba lagi besok, atau hubungi 112 bila orang itu dalam bahaya sekarang."};
   if (h.kirimTemuan && await laju(env, kunciBatas, "lapor.temu.baru", [[HARI, 5]], kini)) return {batas: true, teks: "Batas laporan menemukan orang hari ini sudah tercapai (5 laporan per nomor). Coba lagi besok, atau hubungi 112 bila orang itu butuh pertolongan sekarang."};
+  if (h.kirimKegiatan && !kgSiap()) return {batas: true, teks: "*Lapor kegiatan belum dibuka*\nLaporan kegiatan belum bisa disimpan sekarang. Coba lagi nanti."};
+  if (h.kirimKegiatan && await laju(env, kunciBatas, "lapor.kegiatan.baru", [[HARI, MAKS_KEGIATAN_HARI]], kini)) return {batas: true, teks: `*Batas laporan kegiatan*\nSatu nomor paling banyak ${MAKS_KEGIATAN_HARI} laporan kegiatan dalam sehari. Coba lagi besok.`};
   let nomor = null, tokenSha = null, ringkas = null, token = null;
   if (h.kirim) {   // nomor tiket, token lacak, PDF dan Word (ALGORITMA A6, A8)
     if (await H.lpHitungTerkirim(env, P, wa, kini - HARI) >= MAKS_TERKIRIM_HARI) return {batas: true, teks: BATAS_KIRIM_TEKS};
@@ -311,6 +321,17 @@ async function simpanPutaran(env, url, {wa, saluran, perangkat}, {h, baris, lama
     if (ib && !kode) { try { kode = kodeKejadian(ib.terkirim, await H.lpKejadianBerikut(env, P, tglKejadian(ib.terkirim))); } catch (e) { if (!tabelBelum(e)) throw e; } }
     if (kode) { s.kejadian = {kode, induk}; if (!ada) kj.push(H.lpStmtKejadianInduk(env, P, induk, kode, kini)); kj.push(H.lpStmtKejadianAnggota(env, P, nomor, induk, kini)); }   // di akhir batch: INSERT OR IGNORE bisa 0 baris dan memutus rantai changes() > 0 di atas
     else delete s.kejadian;
+  }
+  if (h.kirimKegiatan) {   // nomor KG-DDMMYY-NN (lapor-prabencana D26): urut harian di lapor_urut berkunci "KG" + YYYYMMDD (10 huruf, lolos CHECK 0155, tidak bertabrakan dengan tanggal LA-)
+    const tgl = tglWib(kini), n = await H.lpNomorBerikut(env, P, `KG${tgl.replace(/-/g, "")}`), kgNomor = `KG-${tgl.slice(8, 10)}${tgl.slice(5, 7)}${tgl.slice(2, 4)}-${String(n).padStart(2, "0")}`;
+    s.kegiatan = {...s.kegiatan, nomor: kgNomor};
+    h.inti = h.balasan = teksKegiatanTerkirim(kgNomor);
+    const akhir = s.transkrip.at(-1); if (akhir?.dari === "bot") akhir.teks = h.inti;
+    const k = h.kirimKegiatan;
+    g.push(H.kgStmtTambah(env, P, {nomor: kgNomor, sesi_id: s.id, arah: k.arah, kategori: k.kategori, desa_kode: k.desa_kode, kab_kode: k.kab_kode, kab_nama: k.kab_nama, lokasi_teks: k.lokasi_teks,
+      lat: k.lat, lon: k.lon, waktu: k.waktu, uraian: k.uraian, dihubungi: k.dihubungi, foto: JSON.stringify(k.foto || [])}, kini, true),
+      H.kgStmtRiwayat(env, P, kgNomor, null, "baru", null, "Sistem", kini, true));
+    tambahan.kegiatan = {nomor: kgNomor, status: "baru"};
   }
   const w = s.isian.lokasi?.nilai, baru = {id: s.id, wa, status: s.status, tingkat: s.tingkat, jenis: s.isian.jenis?.nilai ?? null, kab: w?.wilayah?.kabKode ?? null,
     lat: w?.lat ?? null, lon: w?.lon ?? null, kerja: JSON.stringify(s), nomor, token_sha: tokenSha, terkirim: nomor ? s.terkirim : null, ringkas};
@@ -354,7 +375,7 @@ async function pesan(env, req, url, kini, ctx) {
   // bahasa pilihan (K58, D80-D82): web dan WA (gateway mengirim pilihan nomor itu), hanya bila model tersedia; pesan diterjemahkan ke Indonesia sebelum mesin, teks asli disimpan berdampingan
   const model = modelDari(env), bahasa = model ? bahasaSah(o.bahasa) : "id";
   const mentahTeks = typeof o.teks === "string" ? o.teks.slice(0, 2000) : "";
-  const terj = saringTopik(mentahTeks) ? {teks: mentahTeks, asli: mentahTeks, diterjemahkan: false} : await keIndonesia(model, mentahTeks, bahasa), teks = terj.teks;   // K72: pesan luar topik tidak diterjemahkan model
+  const terj = saringTopik(mentahTeks) ? {teks: mentahTeks, asli: mentahTeks, diterjemahkan: false} : await keIndonesia(model, bahasa !== "id" && await modeKegiatan(env, id, mentahTeks) ? samarkanNama(mentahTeks) : mentahTeks, bahasa), teks = terj.teks;   // K72: pesan luar topik tidak diterjemahkan model
   if (/^(cek\s+)?status(\s+laporan)?$/i.test(teks.trim())) return statusLaporan(env, id);
   let lokasi = null;
   if (o.lokasi && typeof o.lokasi === "object") {
@@ -375,7 +396,7 @@ async function pesan(env, req, url, kini, ctx) {
   const r = await putar(env, ctx, url, {...id, saluran}, sesiPesan, kini);
   if (r.batas) return kirim(200, {balasan: BATAS_KIRIM_TEKS, teksWa: BATAS_KIRIM_TEKS, status: "ringkasan"});
   r.h.sesi.bahasa = bahasa;
-  if (terj.diterjemahkan) { const t = [...r.h.sesi.transkrip].reverse().find(x => x.dari === "pelapor"); if (t) Object.assign(t, {asli: samarkan(terj.asli), bahasa}); }   // asli disamarkan sama dengan terjemahannya; ikut tersimpan di kerja sesi
+  if (terj.diterjemahkan) { const t = [...r.h.sesi.transkrip].reverse().find(x => x.dari === "pelapor"); if (t) Object.assign(t, {asli: r.h.sesi.kegiatan ? samarkanNama(samarkan(terj.asli)) : samarkan(terj.asli), bahasa}); }   // asli disamarkan sama dengan terjemahannya; ikut tersimpan di kerja sesi
   const s = await simpanPutaran(env, url, {wa, saluran, perangkat}, r, kini);
   if (s.bentrok) return galat(409, "Pesan lain dari nomor ini sedang diproses. Coba kirim ulang.");
   if (s.tolak) return galat(409, s.tolak);
@@ -423,7 +444,7 @@ async function susulanPost(env, req, url, kini) {
   const pel = await profil(env, id, copy);
   const lengkapiDarurat = mulaiDiJenisDarurat(copy);   // laporan sekali ketuk (K90): mulai di jenis, korban, foto
   if (lengkapiDarurat) copy.status = "darurat_jenis";
-  const h = await putaran({sesi: copy, pelapor: pel, model: null, wilayah: wilayahDari(env), kejadianCari: a => kejadianUntuk(env, a.kab, a.kini), temuBuka: env.OH_TULIS === "1", kini, pesan: {wa, teks: lengkapiDarurat ? "" : "2", saluran}});   // masuk mode Ubah
+  const h = await putaran({sesi: copy, pelapor: pel, model: null, wilayah: wilayahDari(env), kejadianCari: a => kejadianUntuk(env, a.kab, a.kini), temuBuka: env.OH_TULIS === "1", kegiatanBuka: kgSiap(), kini, pesan: {wa, teks: lengkapiDarurat ? "" : "2", saluran}});   // masuk mode Ubah
   h.sesi.transkrip = h.sesi.transkrip.filter(t => t.dari === "bot");
   h.inti = lengkapiDarurat ? `*Lengkapi laporan darurat ${nomor}*\nLokasi Anda sudah diterima petugas. Jawab beberapa pertanyaan ini bila sempat.\n\n${h.inti}` : `*Tambah kabar untuk ${nomor}*\nTulis apa yang berubah dengan kalimat biasa, misalnya *air naik lagi sepinggang*, *meninggal jadi 2*, atau *pengungsi 30 orang*.\nJenis bencana, lokasi, dan waktu kejadian tidak berubah. Kabar ini masuk ke tiket yang sama sebagai versi baru.`;
   h.sesi.transkrip.at(-1).teks = h.inti; h.sesi.akhir = {...(h.sesi.akhir || {}), inti: h.inti, balasan: h.inti};
@@ -466,7 +487,7 @@ async function statusLaporan(env, id) {
   const {wa} = id, baris = await (id.perangkat ? H.lpSesiMilikPerangkat(env, P, wa, id.perangkat) : H.lpSesiMilik(env, P, wa)), milik = [];
   for (const b of baris) { const s = JSON.parse(b.kerja); milik.push({nomor: b.nomor, token: await tokenLacak(env, b.nomor), jenisLabel: labelJenis(s.isian.jenis?.nilai), terkirim: b.terkirim, provKode: provDari(s), status: b.tiket}); }
   const j = jawabStatus(milik), a = await sesiAktif(env, id), aktif = a ? dariBaris(a) : null;
-  const lanjut = aktif && !["terkirim", "batal", "cari_terkirim", "temu_terkirim"].includes(aktif.status) ? aktif : null;
+  const lanjut = aktif && !SELESAI.has(aktif.status) ? aktif : null;
   return kirim(200, {...j, teksWa: j.balasan, ...(lanjut ? lanjutan(lanjut) : {})});
 }
 
@@ -571,7 +592,7 @@ async function masukkanMedia(env, url, id, kini, baris, lama, info, kunci, tulis
   const {wa, saluran, perangkat} = id, izin = id.ketik ? null : id.izin;
   const pel = await profil(env, id, lama); naikBpbd(pel, izin);
   const awal = lama.transkrip.length;
-  const h = await putaran({sesi: lama, pelapor: pel, model: null, wilayah: wilayahDari(env), kejadianCari: a => kejadianUntuk(env, a.kab, a.kini), temuBuka: env.OH_TULIS === "1", pesan: {wa, saluran, foto: info}, kini});
+  const h = await putaran({sesi: lama, pelapor: pel, model: null, wilayah: wilayahDari(env), kejadianCari: a => kejadianUntuk(env, a.kab, a.kini), temuBuka: env.OH_TULIS === "1", kegiatanBuka: kgSiap(), pesan: {wa, saluran, foto: info}, kini});
   h.sesi.id = lama.id; h.sesi.wa = wa;
   if (id.ketik) { h.sesi.verifikasi = "ketik"; if (h.pelapor) h.sesi.pelaporKetik = h.pelapor; }
   if (!h.sesi.foto?.some(f => f.id === info.id)) return {tolak: "Foto belum diperlukan sekarang."};
@@ -859,7 +880,7 @@ async function mejaDaftar(env, req, url, kini) {
     .map(b => ({...b, dikenal: !!b.nama})).map(b => c.jenis === "bnpb" ? b : {...b, wa: null, nama: null});   // dikenal: chip "Pelapor belum dikenal" (K90)   // BPBD: identitas pelapor hanya lewat POST lihat yang tercatat (D95)
   const ambil = new Map((await bacaTabel(() => H.lpAmbilDaftar(env, baris.map(b => b.nomor)), [])).map(x => [x.nomor, x.label]));   // PF-08: penangan; sebelum migrasi 0167 kosong
   for (const b of baris) b.ditangani = ambil.get(b.nomor) ?? null;
-  return kirim(200, {akun: {jenis: c.jenis, label: c.label}, baris});
+  return kirim(200, {akun: {jenis: c.jenis, label: c.label}, baris: [...baris, ...await barisKegiatan(env, c)]});
 }
 /* identitas: BNPB selalu; BPBD hanya pada jawaban POST (lihat atau aksi) yang menulis lapor_akses, supaya tiap pembukaan identitas tercatat (D95).
    GET rincian untuk BPBD tanpa nama, nomor WA, jabatan, dan transkrip pelapor. */
@@ -937,6 +958,71 @@ async function usulkan(env, req, h, baris, t, kini) {
   try { x = await H.lpStmtUsulanHari(env, STAF, {...r.usulan, oleh: h.oleh, waktu: kini}, tglKejadian(kini)).first(); }
   catch (e) { if (/UNIQUE/i.test(String(e?.message))) return galat(409, "Kejadian ini sudah diusulkan ke Buku Besar."); throw e; }   // klik ganda pada putaran yang sama
   return kirim(200, {ok: true, usulan: {kode: x.kode, putaran: x.putaran, anggota: r.usulan.anggota.length}});
+}
+/* ---------------- Lapor Kegiatan di meja (lapor-prabencana D26, D28, KEAMANAN-PRIVASI matriks hak) ----------------
+   BNPB melihat semua; BPBD hanya laporan yang sudah diteruskan ke kab/kotanya (cakupanMeja + dalamWilayah, aturan wilayah yang sama dengan laporan kejadian).
+   Identitas pelapor hanya untuk BNPB. Aksi: lihat, status, teruskan (D97, hanya BNPB). Tidak publik, tidak membuat kejadian, tidak ke Buku Besar. */
+const lihatKg = (c, r) => !!r && lihatKegiatan(c, wilayahKegiatan(r), r.status);
+async function barisKegiatan(env, c) {
+  if (!kgSiap()) return [];
+  const rows = await bacaTabel(() => H.kgDaftar(env, STAF, {prov: c.jenis === "bpbd" ? c.prov : null}), []);   // sebelum migrasi 0197: kosong
+  return rows.filter(r => lihatKg(c, r)).map(barisMejaKegiatan).map(b => c.jenis === "bnpb" ? {...b, dikenal: !!b.nama} : {...b, wa: null, nama: null, dikenal: !!b.nama});
+}
+const fotoUrlKg = nomor => id => `/api/lapor/meja/${nomor}/foto/${id}`;
+async function rincianKg(env, c, nomor) {
+  if (!kgSiap()) return galat(503, "Lapor kegiatan belum dibuka.");
+  const r = await bacaTabel(() => H.kgNomor(env, STAF, nomor), null);
+  if (!lihatKg(c, r)) return galat(404, "Laporan tidak ditemukan.");   // di luar wilayah atau belum diteruskan = tidak ada (D95)
+  const riwayat = await bacaTabel(() => H.kgRiwayat(env, STAF, nomor), []);
+  const o = mejaRinciKegiatan(r, {riwayat, fotoUrl: fotoUrlKg(nomor), pindah: pindahUntuk(c, r.status, PINDAH_KG[r.status])});
+  if (c.jenis !== "bnpb") o.pelapor = {peran: o.pelapor.peran, tersembunyi: true};
+  return {r, o: {...o, akun: {jenis: c.jenis, label: c.label}}};
+}
+async function mejaKgGet(env, h, nomor, sub) {
+  if (sub?.startsWith("foto/")) {   // foto laporan kegiatan untuk meja: hak dan wilayah dicek, foto harus milik laporan ini
+    if (!env.MEDIA) return galat(503, "Penyimpanan foto belum aktif.");
+    const x = await rincianKg(env, h.c, nomor); if (x instanceof Response) return x;
+    const id = sub.slice(5); if (!/^[0-9a-f]{16}$/.test(id) || !x.o.foto.some(f => f.id === id)) return galat(404, "tidak ada");
+    const o = await env.MEDIA.get(`lapor/foto/${id}.jpg`); if (!o) return galat(404, "tidak ada");
+    return new Response(o.body, {headers: {"content-type": "image/jpeg", "cache-control": "private, no-store", "x-robots-tag": "noindex", "x-content-type-options": "nosniff"}});
+  }
+  if (sub) return galat(404, "rute lapor tidak ada");
+  const x = await rincianKg(env, h.c, nomor); return x instanceof Response ? x : kirim(200, x.o);
+}
+async function mejaKgPost(env, req, url, nomor, aksi, kini) {
+  const h = await hakMeja(env, req, kini); if (!h) return tolakStaf(); if (h.tolak) return h.tolak;
+  const {c, oleh} = h;
+  const batas = await laju(env, h.kunci, "lapor.meja", [[JAM, 120]], kini); if (batas) return batas;
+  const b = await bacaBody(req, 4096); if (b.galat) return galat(b.status || 400, b.galat);
+  const x = await rincianKg(env, c, nomor); if (x instanceof Response) return x;
+  const {r} = x, ke = typeof b.o.ke === "string" ? b.o.ke : null;
+  if (!bolehAksi(c, aksi, r.status, ke)) return galat(403, "Aksi ini hanya untuk BNPB (membuka kembali tiket, meneruskan ke BPBD).");   // D96, D97
+  const catatan = String(b.o.catatan || "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 1000);
+  let tambahan = {};
+  if (aksi === "lihat") {
+    if (r.status === "baru") await H.lpBatch(env, STAF, [H.kgStmtPindah(env, STAF, nomor, "baru", "dilihat", kini), H.kgStmtRiwayatJikaBerubah(env, STAF, nomor, "baru", "dilihat", null, oleh, kini)]);
+  } else if (aksi === "status") {
+    if (!PINDAH_KG[r.status]?.includes(ke)) return galat(409, "Perpindahan status tidak sah.");
+    if (ke === "tidak_valid" && catatan.length < 5) return galat(400, "Tulis alasan laporan tidak valid di kotak catatan.");
+    if (["selesai", "tidak_valid"].includes(r.status) && !catatan) return galat(400, "Membuka kembali wajib dengan catatan.");
+    const rr = await H.lpBatch(env, STAF, [H.kgStmtPindah(env, STAF, nomor, r.status, ke, kini), H.kgStmtRiwayatJikaBerubah(env, STAF, nomor, r.status, ke, catatan || null, oleh, kini),
+      ...(r.wa ? [H.lpStmtKabarJikaBerubah(env, STAF, r.wa, nomor, "status", `Status laporan kegiatan ${nomor}: ${STATUS[ke]}.`, kini)] : [])]);   // kabar ke pelapor lewat antrean yang sama dengan laporan kejadian
+    if (!rr[0].meta.changes) return galat(409, "Status laporan baru saja berubah. Muat ulang.");
+  } else if (aksi === "teruskan") {   // D28, D97: hanya BNPB (bolehAksi); antrean pemberitahuan ke akun lembaga kab/kota tanpa isi laporan
+    if (!PINDAH_KG[r.status]?.includes("diteruskan")) return galat(409, "Perpindahan status tidak sah.");
+    const w = wilayahKegiatan(r), kabNama = w?.kab || null;
+    const akun = kabNama && w.provKode ? (await H.lpAkunKabProv(env, w.provKode)).filter(a => bakuKab(a.kab) === bakuKab(kabNama)) : [];
+    const wa = [...new Set(akun.map(a => a.wa))];
+    const teks = `Ada laporan kegiatan dari warga di ${kabNama} yang diteruskan BNPB lewat Lapor Bencana. Buka meja BPBD untuk melihat dan menindaklanjuti: ${url.origin}/lapor/meja`;
+    const rr = await H.lpBatch(env, STAF, [H.kgStmtPindah(env, STAF, nomor, r.status, "diteruskan", kini),
+      H.kgStmtRiwayatJikaBerubah(env, STAF, nomor, r.status, "diteruskan", `Diteruskan ke meja BPBD${kabNama ? ` ${kabNama}` : " setempat"}`, oleh, kini),
+      ...(r.wa ? [H.lpStmtKabarJikaBerubah(env, STAF, r.wa, nomor, "status", `Status laporan kegiatan ${nomor}: ${STATUS.diteruskan}.`, kini)] : []),
+      ...wa.map(x => H.lpStmtKabarBpbd(env, STAF, x, nomor, kabNama, teks, kini))]);
+    if (!rr[0].meta.changes) return galat(409, "Status laporan baru saja berubah. Muat ulang.");
+    tambahan = {bpbdTerdaftar: wa.length > 0, antre: rr.slice(r.wa ? 3 : 2).reduce((n, y) => n + y.meta.changes, 0)};
+  } else return galat(404, "rute lapor tidak ada");
+  const y = await rincianKg(env, c, nomor);
+  return y instanceof Response ? kirim(200, {ok: true, ...tambahan}) : kirim(200, {...y.o, ...tambahan});   // BPBD yang baru saja mengubah status tetap boleh melihat bila masih diteruskan
 }
 async function mejaRinci(env, c, nomor) {
   const baris = await H.lpSesiNomor(env, STAF, nomor);
@@ -1170,12 +1256,14 @@ async function mejaGet(env, req, url, kini, ctx, x) {
   const mj = /^(LA-\d{6}-\d{2,3})\/jalan$/.exec(x);   // ruas jalan rusak untuk peta meja (K83); nama diambil dari laporan, bukan dari peminta
   if (mj) { const baris = await H.lpSesiNomor(env, STAF, mj[1]); if (!baris || !dalamWilayah(h.c, wilayahBaris(baris))) return galat(404, "Laporan tidak ditemukan.");
     const b = barisMeja(baris); return kirim(200, await jalanOsm(b.lat, b.lon, b.tempat?.jalan || [])); }
+  const kg = /^(KG-\d{6}-\d{2,3})(?:\/(foto\/[0-9a-f]{16}))?$/.exec(x); if (kg) return mejaKgGet(env, h, kg[1], kg[2]);   // Lapor Kegiatan (PI-07)
   if (!RE_NOMOR.test(x)) return galat(404, "rute lapor tidak ada");
   return mejaRinci(env, h.c, x);
 }
 async function mejaPost(env, req, url, kini, ctx, x) {
   if (x.startsWith("cari/")) { const h = await hakMeja(env, req, kini); if (!h) return tolakStaf(); if (h.tolak) return h.tolak; return SEL.cariStatus(env, req, h, x, kini); }
   if (x.startsWith("hilang/")) { const h = await hakMeja(env, req, kini); if (!h) return tolakStaf(); if (h.tolak) return h.tolak; return mejaHilang.aksi(env, req, h, x, kini); }   // OH-07
+  const kg = /^(KG-\d{6}-\d{2,3})\/(lihat|status|teruskan)$/.exec(x); if (kg) return mejaKgPost(env, req, url, kg[1], kg[2], kini);   // Lapor Kegiatan (PI-07)
   const pc = /^(LA-\d{6}-\d{2,3})\/pic$/.exec(x); if (pc) return picPost(env, req, url, kini, pc[1]);
   const km = /^(LA-\d{6}-\d{2,3})\/komen$/.exec(x); if (km) return KOMEN_MEJA.putus(env, req, km[1], kini);
   const m = /^(LA-\d{6}-\d{2,3})\/(balas|status|lihat|bukti|bukti-publik|teruskan|lepas|periksa|tindakan|ambil|tarik|usulkan)$/.exec(x);
@@ -1369,6 +1457,7 @@ const RUTE = {
   "GET /api/lapor/kabar": kabarGet,
   "POST /api/lapor/kabar/:x": kabarTerkirim,
   ...buatRutePeringatan({wilayah: wilayahDari, muat: muatAset}),   // peringatan dini warga (paket pwa-peringatan, PW-06, PW-09)
+  ...buatRuteRisiko({wilayah: wilayahDari, muat: muatAset, levelGunung: H.laporLevelGunung}),   // Risiko di Lokasi Saya (lapor-prabencana PI-02): koordinat hanya di badan POST, tidak disimpan
   "GET /api/lapor/meja": mejaDaftar,
   "GET /api/lapor/respons": responsGet,
   "GET /api/lapor/meja/:x": mejaGet,

@@ -38,6 +38,8 @@ const LEBIH_SERING = {
   'push daerah': 'menit >= 25 jam kelipatan 3: sisa akun dilanjutkan menit berikutnya',
   'sihka': 'di dalam blok menit 23 (tiap jam); barisnya sendiri tanpa syarat menit',
   'sihka dasar': 'di dalam blok menit 23, jam 20 UTC (harian)',
+  // pengecualian disetujui pemilik 2 Des 2026 (paket lapor-prabencana PI-10): notifikasi gempa dan tsunami tidak boleh menunggu sampai satu jam
+  'peringatan resmi': 'notifikasi resmi gempa, tsunami, erupsi ke langganan warga; murah saat diam (satu baca kursor), anggaran kiriman min(20, 50 - terpakai - 5)',
 }
 const MENIT = '(?:m|getUTCMinutes\\(\\))'
 function menitTetap(b) {

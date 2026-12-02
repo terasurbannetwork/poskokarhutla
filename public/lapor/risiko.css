@@ -1,0 +1,77 @@
+/* Kartu Risiko di Lokasi Saya (/lapor, paket lapor-prabencana F-A). Token public/inti/tema.css saja; wadah kartu memakai .lp-pw-kartu dari lapor.css.
+   Pil kelas desa memakai rumus warna kelas bahaya /potensi (.st-p1..st-p3: tint --brand2, tinggi --brand), bukan warna tingkat peringatan;
+   belum terukur abu bergaris putus seperti .chip-belum. Pil level gunung api memakai pemetaan warna level di .lp-alun-gunung. */
+.lp-rk-kep{align-items:center}
+.lp-rk-kep > div{flex:1;min-width:0}
+.lp-rk-ganti{flex:none;min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:700 var(--fs-2) var(--font);cursor:pointer}
+.lp-rk-ganti:focus-visible,.lp-rk-tautan:focus-visible,.lp-rk-siap summary:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.lp-rk-isi{display:grid;gap:14px;min-width:0}
+.lp-rk-aksi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.lp-rk-tautan{min-height:44px;padding:0 4px;border:0;background:none;color:var(--brand2);font:700 var(--fs-4) var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lp-rk-pesan{margin:0;color:var(--ink);font-size:var(--fs-4);line-height:1.5}
+.lp-rk-cari{display:grid;gap:8px;min-width:0}
+.lp-rk-hasil{max-height:320px;overflow:auto}
+.lp-rk-kerangka{display:grid;gap:10px}
+.lp-rk-kerangka span{display:block;height:16px;border-radius:var(--r-xs);background:var(--surface)}
+.lp-rk-kerangka span:nth-child(2){width:80%}.lp-rk-kerangka span:nth-child(3){width:60%}
+/* hasil: kepala berlokasi, dua kolom di layar lebar, ubin per bahaya berikon dengan meter tiga ruas */
+.lp-rk.ada{gap:18px}
+.lp-rk-desa-nama{display:block;margin-top:2px;font:800 var(--fs-7)/1.2 var(--display);color:var(--ink);letter-spacing:-.01em}
+.lp-rk.ada .lp-rk-kep > div > b{font:700 var(--fs-2)/1.3 var(--font);color:var(--brand2);text-transform:uppercase;letter-spacing:.06em}
+.lp-rk-catatan{margin:0;font-size:var(--fs-3);color:var(--ink2)}
+.lp-rk-kisi{display:grid;gap:18px;min-width:0}
+@container (min-width:640px){.lp-rk-kisi{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.lp-rk-kanan{display:grid;gap:18px;min-width:0}
+.lp-rk-bagian{display:grid;gap:10px;min-width:0}
+.lp-rk-bagian h3{display:flex;align-items:center;gap:8px;margin:0;font:800 var(--fs-3) var(--display);color:var(--ink2)}
+.lp-rk-bagian h3 svg{width:16px;height:16px;color:var(--brand2)}
+.lp-rk-daftar{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.lp-rk-baris{display:grid;gap:8px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color var(--dur-2) var(--ease)}
+.lp-rk-baris.k3{border-color:color-mix(in srgb,var(--f3) 35%,var(--line));background:color-mix(in srgb,var(--f3) 5%,var(--surface))}
+.lp-rk-atas{display:flex;align-items:center;gap:12px;min-width:0}
+.lp-rk-bik{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--card);color:var(--ink2);border:1px solid var(--line)}
+.lp-rk-bik svg{width:20px;height:20px}
+.lp-rk-baris.k3 .lp-rk-bik{background:color-mix(in srgb,var(--f3) 14%,var(--card));color:var(--bad-tx);border-color:transparent}
+.lp-rk-baris.kn .lp-rk-bik{color:var(--ink2)}
+.lp-rk-bteks{flex:1;min-width:0;display:grid;gap:6px}
+.lp-rk-nama{min-width:0;font:700 var(--fs-4)/1.3 var(--font);color:var(--ink)}
+.lp-rk-meter{display:inline-grid;justify-self:start;grid-template-columns:repeat(3,22px);gap:3px}
+.lp-rk-meter i{display:block;height:5px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--ink2) 22%,transparent)}
+.lp-rk-meter.k1 i.isi{background:var(--f1)}
+.lp-rk-meter.k2 i.isi{background:var(--f2)}
+.lp-rk-meter.k3 i.isi{background:var(--f3)}
+.lp-rk-meter.kn i{background:none;border:1px dashed var(--dp-belum);height:5px;box-sizing:border-box}
+.lp-rk-chip{flex:none;display:inline-flex;align-items:center;min-height:26px;padding:0 11px;border:1px solid transparent;border-radius:var(--r-pill);font:700 var(--fs-2) var(--font);color:var(--ink);cursor:help}
+/* warna kelas memakai skala bahaya --f1..--f3 (kuning, jingga, merah) hanya di meter, titik pil, dan ubin Tinggi; latar ubin lain tetap netral */
+.lp-rk-chip:not(.kn)::before{content:"";width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--k)}
+.lp-rk-chip.k1{--k:var(--f1);background:var(--card);border-color:var(--line)}
+.lp-rk-chip.k2{--k:var(--f2);background:color-mix(in srgb,var(--f2) 14%,var(--card));color:var(--f2-tx)}
+.lp-rk-chip.k3{--k:var(--f3);background:color-mix(in srgb,var(--f3) 14%,var(--card));color:var(--bad-tx)}
+.lp-rk-chip.kn{background:var(--card);border:1px dashed var(--dp-belum);color:var(--ink2)}
+.lp-rk-siap{border-radius:10px;background:var(--card);padding:0 10px}
+.lp-rk-siap summary{min-height:36px;display:flex;align-items:center;font:700 var(--fs-2) var(--font);color:var(--brand2);cursor:pointer}
+.lp-rk-siap ul{margin:0 0 6px;padding-left:18px;display:grid;gap:4px;font-size:var(--fs-3);line-height:1.5;color:var(--ink)}
+.lp-rk-gn{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.lp-rk-gn-teks{flex:1;min-width:0;display:grid;gap:4px}
+.lp-rk-gn-atas{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.lp-rk-gn-atas b{font:800 var(--fs-4)/1.3 var(--display);color:var(--ink)}
+.lp-rk-gn-teks small{font-size:var(--fs-3);line-height:1.5;color:var(--ink2)}
+.lp-rk-gn-jarak{flex:none;display:grid;justify-items:end;line-height:1}
+.lp-rk-gn-jarak b{font:800 var(--fs-8)/1 var(--display);color:var(--ink);letter-spacing:-.02em}
+.lp-rk-gn-jarak small{margin-top:4px;max-width:9ch;text-align:right;line-height:1.25;font:700 var(--fs-2) var(--font);color:var(--ink2)}
+.lp-rk-lv{display:inline-block;padding:2px 9px;border-radius:var(--r-pill);font:700 var(--fs-2) var(--font);color:var(--ink);background:color-mix(in srgb,var(--k) 28%,var(--card));border:1px solid color-mix(in srgb,var(--k) 60%,var(--card))}
+.lp-rk-lv.lv4{--k:var(--dp-3)}.lp-rk-lv.lv3{--k:var(--dp-2)}.lp-rk-lv.lv2{--k:var(--dp-1)}.lp-rk-lv.lv1{--k:var(--info)}
+.lp-rk-kaki{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:12px;border-top:1px solid var(--line)}
+.lp-rk-legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 var(--fs-2) var(--font);color:var(--ink2)}
+.lp-rk-legenda > span{display:inline-flex;align-items:center;gap:6px}
+.lp-rk-legenda .lp-rk-meter{grid-template-columns:repeat(3,10px);gap:2px}
+.lp-rk-sumber{margin:0;font-size:var(--fs-1);line-height:1.5;color:var(--ink2)}
+.lp-rk-sumber a{color:inherit}
+@media (prefers-reduced-motion:reduce){.lp-rk-baris{transition:none}}
+.lp-rk-gn .lp-rk-bik{color:var(--ink2)}
+.lp-rk-gn.lv2 .lp-rk-bik{color:var(--warn-tx);background:color-mix(in srgb,var(--f1) 18%,var(--card));border-color:transparent}
+.lp-rk-gn.lv3 .lp-rk-bik{color:var(--f2-tx);background:color-mix(in srgb,var(--f2) 16%,var(--card));border-color:transparent}
+.lp-rk-gn.lv4 .lp-rk-bik{color:var(--bad-tx);background:color-mix(in srgb,var(--f3) 14%,var(--card));border-color:transparent}
+.lp-rk-ganti{display:inline-flex;align-items:center;gap:6px}.lp-rk-ganti svg{width:15px;height:15px;color:var(--brand2)}
+.lp-rk-sumber{display:inline-flex;align-items:center;gap:6px}.lp-rk-sumber svg{width:13px;height:13px;flex:none}
+.lp-rk-gn-rad{display:inline-flex;align-items:center;gap:5px}.lp-rk-gn-rad svg{width:14px;height:14px;flex:none;color:var(--ink2)}

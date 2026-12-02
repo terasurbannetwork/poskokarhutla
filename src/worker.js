@@ -118,6 +118,7 @@ import {jedaSatelit, bersihkanGranul, ringkasGranul} from "./satelit.js";
 import {layaniSk} from "./siklus.js";   // sesudah berantai.js dst.: siklus_kejadian.js mengimpor pusdalops_umum.js, yang harus dimuat dari berantai.js (siklus impor tabelBelum3)
 import * as Ews from "./ews.js";   // namespace, dibaca saat jalan: ews.js dan worker.js saling impor, jadi ews.js bisa diimpor sendirian
 
+import {jalankanResmi, mulaiHitung, isiPusatLama, bersihResmi} from "./pw_resmi.js";   // notifikasi resmi pra-bencana (lapor-prabencana PI-10)
 const JAM = 3600e3, HARI = 24 * JAM, CRON_TITIK = "15 */3 * * *", CRON_GEMPA = "* * * * *";
 const BATAS_ID = {latMin: -11.5, latMaks: 6.5, lonMin: 94.5, lonMaks: 141.5};
 /* aksi -> [[jendela ms, maks], ...] per hash IP */
@@ -1036,6 +1037,7 @@ const W = {
     const sekarang = ev.scheduledTime || Date.now(), w = new Date(sekarang), m = w.getUTCMinutes();
     if (ev.cron === CRON_GEMPA) {
       if (m === 15 && w.getUTCHours() % 3 === 0) try { console.log("titik", JSON.stringify(await perbaruiTitik(env))); } catch (e) { console.error("titik", e?.message); }
+    mulaiHitung();   // penghitung subrequest invokasi ini (batas 50 akun Free); dibaca jalankanResmi untuk anggaran kiriman (src/pw_resmi.js)
       /* antrean panggilan perusahaan: invokasi sendiri (menit 16, sesudah titik di menit 15) supaya parse konsesi2026/<prov>.json punya anggaran CPU sendiri */
       if (m === 16 && w.getUTCHours() % 3 === 0) try { console.log("antrean", JSON.stringify(await buatAntrean(env, sekarang))); } catch (e) { console.error("antrean", e?.message); }
       /* tugas api instansi: tiap menit memeriksa `dibuat` tugas_kompleks.json (murah) dan membuat tugas sekali per versi baru; verifikasi padam tetap menit 18 jam kelipatan 3 */
@@ -1073,6 +1075,9 @@ const W = {
       /* SIHKA paling akhir: email EWS tidak boleh tertahan langkah ini */
       if (new Date(sekarang).getUTCMinutes() % 10 === 3 && new Date(sekarang).getUTCMinutes() !== 23) try { console.log("hujan", JSON.stringify(await perbaruiHujan(env, sekarang))); } catch (e) { console.error("hujan", e?.message); }   // hujan SIHKA per interval: tiap 10 menit (kuota tulis D1 Free, lihat src/hujan.js)
       if (new Date(sekarang).getUTCMinutes() === 38) try { console.log("sungai resmi", JSON.stringify(await perbaruiSungaiResmi(env, sekarang))); } catch (e) { console.error("sungai resmi", e?.message); }   // DSDA + SIPANTAU: invokasi sendiri, terpisah dari SIHKA menit 23
+      /* notifikasi resmi pra-bencana (PI-10): tsunami, gempa, erupsi ke langganan warga, anggaran = min(20, 50 - subrequest terpakai - 5); kabar harian menit 33 (paling banyak 30) */
+      try { const h = await jalankanResmi(env, sekarang); if (h.lahir || h.kirim?.ok || h.kirim?.gagal || h.kirim?.mati) console.log("peringatan resmi", JSON.stringify(h)); } catch (e) { console.error("peringatan resmi", e?.message); }
+      if (new Date(sekarang).getUTCMinutes() === 33) try { console.log("kabar resmi", JSON.stringify(await jalankanResmi(env, sekarang, {jenis: ["kabar"]})), JSON.stringify(await isiPusatLama(env))); } catch (e) { console.error("kabar resmi", e?.message); }
       if (new Date(sekarang).getUTCMinutes() === 23) {   // SIHKA: tiap jam menit 23; dasar historis sekali sehari 20 UTC
         try { console.log("sihka", JSON.stringify(await perbaruiSihka(env, sekarang))); } catch (e) { console.error("sihka", e?.message); }
         if (new Date(sekarang).getUTCHours() === 20) try { console.log("sihka dasar", JSON.stringify(await dasarSihka(env, sekarang))); } catch (e) { console.error("sihka dasar", e?.message); }
@@ -1110,6 +1115,7 @@ async function bersihSemua(env, sekarang) {
     try { console.log("ews", JSON.stringify(await Ews.bersihkanEws(env, sekarang)), JSON.stringify(await Ews.kirimEws(env, sekarang))); } catch (e) { console.error("ews", e); }   // migrasi 0011 belum jalan = cron lain tetap jalan
     const kini = Date.now();   // pita gangguan di grafik statistik: sumber basi tercatat per jam
     let hs = null;
+    try { await bersihResmi(env, Date.now()); } catch (e) { console.error("peringatan resmi bersih", e?.message); }   // pw_resmi_kirim 30 hari, peristiwa 180 hari, antrean selesai dikosongkan; 0196 belum ada = dilewati
     try { hs = await periksaStatus(env, new URL("http://aset.lokal/"), kini); await St.catatGangguan(env, hs, kini); } catch (e) { console.error("gangguan", e?.message); }
     if (hs) try { await catatRiwayatStatus(env, hs, kini); } catch (e) { console.error("riwayat status", e?.message); }   // migrasi 0042 belum jalan = dilewati
     try { await bersihkanKabar(env, kini); await bersihkanAlarm(env, kini); } catch (e) { console.error("kabar/alarm", e?.message); }

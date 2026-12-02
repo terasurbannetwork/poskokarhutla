@@ -4,6 +4,8 @@ import {Besok} from "./lapor_besok.js";
 import {kirimKe, mati} from "./push.js";
 import * as H from "./hak.js";
 import {lajuIP} from "./bnpb.js";
+import {modAtauStaf} from "./staf.js";
+import {pusatKec, isiPusatLama} from "./pw_resmi.js";
 import {JENIS_PW, MAKS_KEC, MAKS_LANGGANAN, PER_MENIT, endpointSah, tglWib, tahanSampai, hitungPeristiwa, hitungDariStatus, teksNotif, penerima, idLangganan, titikTerdekat, NAMA_HARI, label} from "./pw_inti.js";
 const kunciSah = (p256dh, auth) => /^[A-Za-z0-9_-]{80,100}$/.test(p256dh || "") && /^[A-Za-z0-9_-]{20,30}$/.test(auth || "");
 
@@ -29,22 +31,37 @@ export function buatRutePeringatan({wilayah, muat}) {
     if (!endpointSah(b.endpoint) || !kunciSah(b.kunci?.p256dh, b.kunci?.auth)) return galat(400, "Langganan peramban tidak sah.");
     const kodes = [...new Set((Array.isArray(b.kec) ? b.kec : []).map(String))].slice(0, MAKS_KEC + 1);
     if (!kodes.length || kodes.length > MAKS_KEC) return galat(400, `Pilih 1 sampai ${MAKS_KEC} kecamatan.`);
-    const jenis = Number.isInteger(b.jenis) && b.jenis >= 1 && b.jenis <= 15 ? b.jenis : 15, ambang = [1, 2, 3].includes(b.ambang) ? b.ambang : 1, bahasa = b.bahasa === "en" ? "en" : "id";
+    const ambang = [1, 2, 3].includes(b.ambang) ? b.ambang : 1, bahasa = b.bahasa === "en" ? "en" : "id";
     const info = []; for (const k of kodes) { const x = await kecInfo(env, k); if (!x) return galat(400, `Kecamatan ${k} tidak dikenal.`); info.push(x); }
     const lama = await H.pwMilik(env, P, b.endpoint);
     if (!lama.length && (await H.pwJumlah(env, P)) >= MAKS_LANGGANAN) return galat(503, "Kuota peringatan sedang penuh. Coba lagi nanti.");   // Q7
+    /* PI-11 (lapor-prabencana D13, Q4): jenis resmi (1 gempa dan tsunami, 2 erupsi, 4 kabar harian) dan prakiraan nyala/mati di tabel samping 0196.
+       Tanpa jenis_resmi: nilai lama dipertahankan; pelanggan baru mendapat gempa dan erupsi; pelanggan lama tanpa baris samping tetap 0 (menyalakan sendiri). */
+    const resmiLama = await H.pwrMilik(env, P, b.endpoint).catch(e => /no such table/i.test(String(e?.message)) ? null : Promise.reject(e));   // null = migrasi 0196 belum ada
+    const jrMinta = Number.isInteger(b.jenis_resmi) && b.jenis_resmi >= 0 && b.jenis_resmi <= 7 ? b.jenis_resmi : null, prMinta = b.prakiraan === 0 || b.prakiraan === 1 ? b.prakiraan : null;
+    const jenis_resmi = jrMinta ?? resmiLama?.[0]?.jenis_resmi ?? (lama.length ? 0 : 3), prakiraan = resmiLama === null ? 1 : prMinta ?? resmiLama?.[0]?.prakiraan ?? 1;
+    if (resmiLama === null && prMinta === 0) return galat(503, "Pilihan kabar resmi belum aktif di server. Coba lagi nanti.");
+    if (!prakiraan && !jenis_resmi) return galat(400, "Pilih paling sedikit satu jenis peringatan.");
+    const jenisMinta = Number.isInteger(b.jenis) && b.jenis >= 1 && b.jenis <= 15 ? b.jenis : null;
+    const jenis = jenisMinta ?? (prakiraan ? 15 : lama[0]?.jenis ?? 15);   // prakiraan mati: kolom jenis tetap terisi supaya CHECK 0163 (1..15) lolos
     const uji = env.PW_UJI === "1" && b.uji === true ? 1 : 0;
     const stmts = [H.pwHapusLainStmt(env, P, b.endpoint, info.map(x => x.kec_kode))];
-    for (const x of info) stmts.push(H.pwSimpanStmt(env, P, {...x, id: await idLangganan(b.endpoint, x.kec_kode), endpoint: b.endpoint, p256dh: b.kunci.p256dh, auth: b.kunci.auth, jenis, ambang, bahasa, uji}, kini));
+    for (const x of info) {
+      const id = await idLangganan(b.endpoint, x.kec_kode);
+      stmts.push(H.pwSimpanStmt(env, P, {...x, id, endpoint: b.endpoint, p256dh: b.kunci.p256dh, auth: b.kunci.auth, jenis, ambang, bahasa, uji}, kini));
+      if (resmiLama !== null) { const c = await pusatKec(wilayah(env), x.kec_kode).catch(() => null); stmts.push(H.pwrSimpanStmt(env, P, id, jenis_resmi, prakiraan, c?.lat ?? null, c?.lon ?? null)); }   // pusat kecamatan, bukan lokasi pengguna (D14)
+    }
     await H.pwBatch(env, P, stmts);
-    return json(200, {ok: true, kec: info.map(x => ({kode: x.kec_kode, nama: x.kec_nama})), jenis, ambang});
+    return json(200, {ok: true, kec: info.map(x => ({kode: x.kec_kode, nama: x.kec_nama})), jenis, ambang, jenis_resmi: resmiLama === null ? null : jenis_resmi, prakiraan});
   }
   async function status(env, req, kini) {
     if (req.headers.get("x-pb") !== "1") return galat(403, "kiriman wajib membawa header x-pb: 1");
     const lj = await lajuIP(env, req, "pw.status", [[JAM, 60]], kini); if (lj) return lj;
     const b = await badan(req); if (!b || !endpointSah(b.endpoint)) return galat(400, "Langganan peramban tidak sah.");
     const r = await H.pwMilik(env, P, b.endpoint);
-    return json(200, {aktif: r.length > 0, kec: r.map(x => ({kode: x.kec_kode, nama: x.kec_nama})), jenis: r[0]?.jenis ?? null, ambang: r[0]?.ambang ?? null});
+    const rs = r.length ? await H.pwrMilik(env, P, b.endpoint).catch(e => /no such table/i.test(String(e?.message)) ? null : Promise.reject(e)) : [];
+    return json(200, {aktif: r.length > 0, kec: r.map(x => ({kode: x.kec_kode, nama: x.kec_nama})), jenis: r[0]?.jenis ?? null, ambang: r[0]?.ambang ?? null,
+      resmi_tersedia: rs !== null, jenis_resmi: !r.length || rs === null ? null : rs[0]?.jenis_resmi ?? 0, prakiraan: !r.length ? null : rs?.[0]?.prakiraan ?? 1});
   }
   async function berhenti(env, req, kini) {
     if (req.headers.get("x-pb") !== "1") return galat(403, "kiriman wajib membawa header x-pb: 1");
@@ -72,7 +89,28 @@ export function buatRutePeringatan({wilayah, muat}) {
     const h = (await wilayah(env).cariNama(q, "")).filter(x => x.tingkat === "kec").slice(0, 12).map(x => ({kode: x.kode, judul: x.judul, sub: x.sub}));
     return json(200, {hasil: h});
   }
+  /* rute staf notifikasi resmi (PI-10): admin/moderator atau staf Pusdalops/Koordalops (pola meja lapor, src/staf.js modAtauStaf); akun lembaga pemda tidak */
+  async function staf(env, req) { return modAtauStaf(env, req, ["pusdalops", "koordalops"]); }
+  async function resmiRingkas(env, req, kini) {
+    const oleh = await staf(env, req); if (!oleh) return galat(403, "perlu masuk sebagai admin atau staf Pusdalops/Koordalops");
+    const lj = await lajuIP(env, req, "pw.resmi.ringkas", [[JAM, 120]], kini); if (lj) return lj;
+    try {
+      const S = H.pelakuLpStaf, r = await H.pwrRingkasStaf(env, S), ken = await H.pwKendali(env, S).catch(() => ({}));
+      return json(200, {...r, jeda_global: ken.jeda === "1", kunci_vapid: siap(env), mode_uji: env.PW_UJI === "1"});
+    } catch (e) { if (/no such table/i.test(String(e?.message))) return galat(503, "migrasi 0196 belum diterapkan"); throw e; }
+  }
+  async function resmiJeda(env, req, kini) {
+    if (req.headers.get("x-pb") !== "1") return galat(403, "kiriman wajib membawa header x-pb: 1");
+    const oleh = await staf(env, req); if (!oleh) return galat(403, "perlu masuk sebagai admin atau staf Pusdalops/Koordalops");
+    const lj = await lajuIP(env, req, "pw.resmi.jeda", [[JAM, 60]], kini); if (lj) return lj;
+    const b = await badan(req); if (!b || !["gempa", "tsunami", "erupsi", "kabar"].includes(b.jenis) || typeof b.jeda !== "boolean") return galat(400, "jenis (gempa, tsunami, erupsi, kabar) dan jeda (true/false) wajib.");
+    const S = H.pelakuLpStaf;
+    try { await H.pwrJedaStmt(env, S, b.jenis, b.jeda, String(oleh).slice(0, 80), kini).run(); return json(200, {ok: true, jeda: (await H.pwrJeda(env, S)).map(r => r.jenis)}); }
+    catch (e) { if (/no such table/i.test(String(e?.message))) return galat(503, "migrasi 0196 belum diterapkan"); throw e; }
+  }
   return {
+    "GET /api/lapor/peringatan/resmi/ringkas": (env, req) => resmiRingkas(env, req, Date.now()),
+    "POST /api/lapor/peringatan/resmi/jeda": (env, req) => resmiJeda(env, req, Date.now()),
     "GET /api/lapor/peringatan/cari": (env, req, url) => cari(env, req, url, Date.now()),
     "GET /api/lapor/peringatan/kunci": async env => json(200, siap(env) ? {tersedia: true, publik: kunciPublik(env)} : {tersedia: false}),
     "POST /api/lapor/peringatan/langganan": (env, req) => langganan(env, req, Date.now()),
@@ -117,7 +155,8 @@ export async function jalankanPeringatan(env, kini, muat) {
   }
   const ev = await H.pwPeristiwaBerikut(env, C, kini); if (!ev) return hasil;
   const {nama, daftar} = JSON.parse(ev.ringkas), berlaku = daftar.filter(x => x.tanggal >= tglWib(kini));
-  const baris = berlaku.length ? await H.pwPenerima(env, C, ev.kab_kode, ev.kursor, env.PW_UJI === "1") : [];
+  const baris = berlaku.length ? await H.pwPenerima(env, C, ev.kab_kode, ev.kursor, env.PW_UJI === "1", true)
+    .catch(e => /no such table/i.test(String(e?.message)) ? H.pwPenerima(env, C, ev.kab_kode, ev.kursor, env.PW_UJI === "1") : Promise.reject(e)) : [];   // 0196 belum ada: tanpa kolom prakiraan
   const ambil = baris.slice(0, PER_MENIT), sisa = baris.length > PER_MENIT;
   const kirim = penerima(ambil, berlaku), envW = {...env, VAPID_PUBLIK: env.VAPID_PUBLIK_WARGA, VAPID_PRIVAT: env.VAPID_PRIVAT_WARGA};
   let ok = 0, gagal = 0, matiN = 0; const stmts = [], hariIni = tglWib(kini);

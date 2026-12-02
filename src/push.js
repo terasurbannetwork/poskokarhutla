@@ -49,8 +49,9 @@ export async function enkripsi(pesan, p256dh, auth) {
   return gabung(salt, new Uint8Array([0, 0, 0x10, 0]), new Uint8Array([asPub.length]), asPub, ct);   // salt, rs=4096, idlen, kunci publik pengirim, isi
 }
 
-/* kirim satu pesan ke daftar perangkat -> [{id, status}] (status 0 = jaringan gagal). topic = ringkas akun supaya pesan lama yang belum terkirim digantikan. */
-export async function kirimKe(env, subs, payload, topik, kini) {
+/* kirim satu pesan ke daftar perangkat -> [{id, status}] (status 0 = jaringan gagal). topic = ringkas akun supaya pesan lama yang belum terkirim digantikan.
+   ttl (detik, opsional; lapor-prabencana D22): pesan gempa yang tiba terlambat menyesatkan, jadi pemanggil boleh memendekkan; bawaan tetap 3 jam. */
+export async function kirimKe(env, subs, payload, topik, kini, ttl = PUTARAN / 1000) {
   const kunci = await kunciVapid(env); payload = {...payload};
   while (te.encode(JSON.stringify(payload)).length > MAKS_PESAN && (payload.isi || "").length) payload.isi = payload.isi.slice(0, Math.max(0, payload.isi.length - 100));   // batas RFC 8291 satu record: 3993 byte
   const isi = te.encode(JSON.stringify(payload)); if (isi.length > MAKS_PESAN) throw new Error("payload push terlalu besar");
@@ -58,7 +59,7 @@ export async function kirimKe(env, subs, payload, topik, kini) {
     try {
       const tubuh = await enkripsi(isi, deb64u(s.p256dh), deb64u(s.auth));
       const r = await fetch(s.endpoint, {method: "POST", body: tubuh, redirect: "manual", signal: AbortSignal.timeout(8000), headers: {authorization: await authVapid(env, kunci, s.endpoint, kini), "content-encoding": "aes128gcm", "content-type": "application/octet-stream",
-        ttl: String(PUTARAN / 1000), urgency: "high", topic: topik}});
+        ttl: String(Math.max(0, Math.round(Number(ttl) || PUTARAN / 1000))), urgency: "high", topic: topik}});
       await r.body?.cancel?.();
       return {id: s.id, status: r.status};
     } catch (e) { return {id: s.id, status: 0}; }

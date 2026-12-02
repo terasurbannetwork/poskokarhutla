@@ -1792,6 +1792,8 @@ Object.assign(MATRIKS, {
   lapor_foto:          {lp_pelapor: ["baca", "tambah"], lp_publik: ["baca"], lp_staf: ["baca"], lp_mesin: ["baca"]},
   lapor_tiket:         {lp_pelapor: ["baca", "tambah"], lp_publik: ["baca"], lp_staf: ["baca", "ubah"], lp_mesin: ["baca"]},
   lapor_tiket_riwayat: {lp_pelapor: ["tambah"], lp_publik: ["baca"], lp_staf: ["baca", "tambah"], lp_mesin: ["baca"]},
+  lapor_kegiatan:      {lp_pelapor: ["tambah"], lp_staf: ["baca", "ubah"]},   // Lapor Kegiatan (lapor-prabencana D26, migrasi 0197): tidak publik
+  lapor_kegiatan_riwayat: {lp_pelapor: ["tambah"], lp_staf: ["baca", "tambah"]},
   lapor_balasan:       {lp_publik: ["baca"], lp_staf: ["baca", "tambah"], lp_mesin: ["baca"]},
   lapor_kabar:         {lp_pelapor: ["baca"], lp_staf: ["tambah"], lp_mesin: ["baca", "tambah", "ubah"]},
   lapor_urut:          {lp_pelapor: ["tambah"]},
@@ -1876,8 +1878,10 @@ export const pwPeristiwaStmt = (env, p, berkas, kab, ringkas, kini, tahan) => se
   "INSERT INTO pw_peristiwa (dibuat_berkas, kab_kode, ringkas, dibuat, ditahan_sampai) VALUES (?1, ?2, ?3, ?4, ?5)").bind(berkas, kab, ringkas, kini, tahan ?? null);
 export const pwPeristiwaBerikut = (env, p, kini) => sedia(env, p, "pw_peristiwa", "baca",
   "SELECT id, kab_kode, ringkas, kursor FROM pw_peristiwa WHERE selesai = 0 AND (ditahan_sampai IS NULL OR ditahan_sampai <= ?1) ORDER BY id LIMIT 1").bind(kini).first();
-export const pwPenerima = async (env, p, kab, kursor, uji) => (await sedia(env, p, "pw_langganan", "baca",
-  `SELECT ${PW_KOL} FROM pw_langganan WHERE kab_kode = ?1 AND id > ?2 ${uji ? "AND uji = 1" : ""} ORDER BY id LIMIT 60`).bind(kab, kursor).all()).results;
+export const pwPenerima = async (env, p, kab, kursor, uji, resmi = false) => (await sedia(env, p, "pw_langganan", "baca", resmi
+  ? `SELECT ${PW_KOL.split(", ").map(k => "l." + k).join(", ")}, coalesce(r.prakiraan, 1) prakiraan FROM pw_langganan l LEFT JOIN pw_langganan_resmi r ON r.langganan_id = l.id
+     WHERE l.kab_kode = ?1 AND l.id > ?2 ${uji ? "AND l.uji = 1" : ""} ORDER BY l.id LIMIT 60`   // migrasi 0196: kolom prakiraan (0 = langganan hanya resmi, PI-11)
+  : `SELECT ${PW_KOL} FROM pw_langganan WHERE kab_kode = ?1 AND id > ?2 ${uji ? "AND uji = 1" : ""} ORDER BY id LIMIT 60`).bind(kab, kursor).all()).results;
 export const pwPeristiwaMajuStmt = (env, p, id, kursor, selesai, ok, gagal, mati) => sedia(env, p, "pw_peristiwa", "ubah",
   "UPDATE pw_peristiwa SET kursor = ?2, selesai = ?3, ok = ok + ?4, gagal = gagal + ?5, mati = mati + ?6 WHERE id = ?1").bind(id, kursor, selesai ? 1 : 0, ok, gagal, mati);
 export const pwHapusIdStmt = (env, p, id) => sedia(env, p, "pw_langganan", "hapus", "DELETE FROM pw_langganan WHERE id = ?1").bind(id);
@@ -1889,6 +1893,71 @@ export const pwBersihHarian = (env, p, tglBatas) => sedia(env, p, "pw_kirim_hari
 export const pwRingkasStaf = async (env, p, kini) => ({
   langganan: (await sedia(env, p, "pw_langganan", "baca", "SELECT kab_kode, count(*) n FROM pw_langganan GROUP BY kab_kode ORDER BY n DESC LIMIT 50").all()).results,
   peristiwa: (await sedia(env, p, "pw_peristiwa", "baca", "SELECT id, kab_kode, ringkas, dibuat, selesai, ok, gagal, mati FROM pw_peristiwa WHERE dibuat >= ?1 ORDER BY id DESC LIMIT 100").bind(kini - 7 * 864e5).all()).results});
+
+/* notifikasi resmi pra-bencana (migrasi 0196, paket lapor-prabencana PI-08 sampai PI-11; src/pw_resmi.js). Tabel samping pw_langganan_resmi (jenis resmi, prakiraan, pusat kecamatan),
+   peristiwa dengan antrean penerima yang dihitung sekali, dedup per perangkat, jeda per jenis, kursor sumber. pw_cron hanya MEMBACA peringatan (baris BMKG/InaTEWS dari src/peringatan.js). */
+Object.assign(MATRIKS, {
+  pw_langganan_resmi: {pw_publik: ["baca", "tambah", "ubah"], pw_cron: ["baca", "tambah"], lp_staf: ["baca"]},
+  pw_resmi_peristiwa: {pw_cron: ["baca", "tambah", "ubah", "hapus"], lp_staf: ["baca"]},
+  pw_resmi_kirim:     {pw_cron: ["baca", "tambah", "hapus"]},
+  pw_resmi_jeda:      {pw_cron: ["baca"], lp_staf: ["baca", "tambah", "hapus"]},
+  pw_resmi_status:    {pw_cron: ["baca", "tambah", "ubah"]},
+  peringatan:         {pw_cron: ["baca"]},
+});
+export const pwrMilik = async (env, p, endpoint) => (await sedia(env, p, "pw_langganan_resmi", "baca",
+  "SELECT r.langganan_id, r.jenis_resmi, r.prakiraan, r.lat, r.lon FROM pw_langganan_resmi r JOIN pw_langganan l ON l.id = r.langganan_id WHERE l.endpoint = ?1 LIMIT 3").bind(endpoint).all()).results;
+export const pwrSimpanStmt = (env, p, id, jenisResmi, prakiraan, lat, lon) => sedia(env, p, "pw_langganan_resmi", "tambah",
+  `INSERT INTO pw_langganan_resmi (langganan_id, jenis_resmi, prakiraan, lat, lon) VALUES (?1, ?2, ?3, ?4, ?5)
+   ON CONFLICT(langganan_id) DO UPDATE SET jenis_resmi = excluded.jenis_resmi, prakiraan = excluded.prakiraan, lat = excluded.lat, lon = excluded.lon`).bind(id, jenisResmi, prakiraan, lat, lon);
+/* isi-ulang pusat kecamatan langganan lama (sebelum 0196): baris pw_langganan tanpa baris samping; diisi jenis_resmi 0 (Q4: pelanggan lama menyalakan sendiri) */
+export const pwrTanpaPusat = async (env, p, n) => (await sedia(env, p, "pw_langganan_resmi", "baca",
+  "SELECT l.id, l.kec_kode FROM pw_langganan l LEFT JOIN pw_langganan_resmi r ON r.langganan_id = l.id WHERE r.langganan_id IS NULL ORDER BY l.id LIMIT ?1").bind(n).all()).results;
+export const pwrIsiPusatStmt = (env, p, id, lat, lon) => sedia(env, p, "pw_langganan_resmi", "tambah",
+  "INSERT OR IGNORE INTO pw_langganan_resmi (langganan_id, jenis_resmi, prakiraan, lat, lon) VALUES (?1, 0, 1, ?2, ?3)").bind(id, lat, lon);
+/* calon penerima satu peristiwa: SATU pindai per peristiwa (D20), paling banyak 5000 baris; uji = hanya langganan uji (PW_UJI) */
+export const pwrCalon = async (env, p, bit, uji) => (await sedia(env, p, "pw_langganan_resmi", "baca",
+  `SELECT r.langganan_id id, l.endpoint, l.kab_kode, r.lat, r.lon FROM pw_langganan_resmi r JOIN pw_langganan l ON l.id = r.langganan_id
+   WHERE (r.jenis_resmi & ?1) != 0 ${uji ? "AND l.uji = 1" : ""} ORDER BY r.langganan_id LIMIT 5000`).bind(bit).all()).results;
+/* baris kirim untuk potongan antrean: kunci perangkat dan semua kab perangkat itu (kabar harian menulis satu pesan per perangkat) */
+export const pwrKirimBaris = async (env, p, ids) => (await sedia(env, p, "pw_langganan_resmi", "baca",
+  `SELECT l.id, l.endpoint, l.p256dh, l.auth, l.kab_kode, (SELECT group_concat(x.kab_kode) FROM pw_langganan x WHERE x.endpoint = l.endpoint) kabs
+   FROM pw_langganan l JOIN pw_langganan_resmi r ON r.langganan_id = l.id WHERE l.id IN (SELECT value FROM json_each(?1))`).bind(JSON.stringify(ids)).all()).results;
+export const pwrStatus = async (env, p) => Object.fromEntries((await sedia(env, p, "pw_resmi_status", "baca", "SELECT kunci, nilai FROM pw_resmi_status").all()).results.map(r => [r.kunci, r.nilai]));
+export const pwrStatusStmt = (env, p, kunci, nilai) => sedia(env, p, "pw_resmi_status", "ubah",
+  "INSERT INTO pw_resmi_status (kunci, nilai) VALUES (?1, ?2) ON CONFLICT(kunci) DO UPDATE SET nilai = excluded.nilai").bind(kunci, String(nilai));
+export const pwrJeda = async (env, p) => (await sedia(env, p, "pw_resmi_jeda", "baca", "SELECT jenis, oleh, sejak FROM pw_resmi_jeda").all()).results;
+export const pwrJedaStmt = (env, p, jenis, jeda, oleh, kini) => jeda
+  ? sedia(env, p, "pw_resmi_jeda", "tambah", "INSERT INTO pw_resmi_jeda (jenis, oleh, sejak) VALUES (?1, ?2, ?3) ON CONFLICT(jenis) DO NOTHING").bind(jenis, String(oleh || "").slice(0, 80), kini)
+  : sedia(env, p, "pw_resmi_jeda", "hapus", "DELETE FROM pw_resmi_jeda WHERE jenis = ?1").bind(jenis);
+/* baris peringatan baru dari src/peringatan.js (gempa BMKG dan tsunami InaTEWS saja; Deteksi USGS tidak ikut, D15) */
+export const pwrPeringatanBaru = async (env, p, sejak) => (await sedia(env, p, "peringatan", "baca",
+  `SELECT kunci, jenis, tingkat, lat, lon, judul, teks, sumber, dibuat, berlaku_hingga FROM peringatan
+   WHERE jenis IN ('gempa', 'tsunami') AND sumber IN ('BMKG', 'InaTEWS') AND dicabut IS NULL AND dibuat > ?1 ORDER BY dibuat LIMIT 50`).bind(sejak).all()).results;
+export const pwrPeristiwaStmt = (env, p, x) => sedia(env, p, "pw_resmi_peristiwa", "tambah",
+  `INSERT OR IGNORE INTO pw_resmi_peristiwa (id, jenis, dibuat, data, antre, kursor, selesai, ditahan_sampai, catatan) VALUES (?1, ?2, ?3, ?4, ?5, 0, ?6, ?7, ?8)`)
+  .bind(x.id, x.jenis, x.dibuat, JSON.stringify(x.data), JSON.stringify(x.antre || []), x.selesai ? 1 : 0, x.ditahan_sampai ?? null, x.catatan ?? null);
+export const pwrPeristiwaBelum = async (env, p, kini) => (await sedia(env, p, "pw_resmi_peristiwa", "baca",
+  `SELECT id, jenis, dibuat, data, antre, kursor FROM pw_resmi_peristiwa WHERE selesai = 0 AND (ditahan_sampai IS NULL OR ditahan_sampai <= ?1)
+   ORDER BY CASE jenis WHEN 'tsunami' THEN 0 WHEN 'gempa' THEN 1 WHEN 'erupsi' THEN 2 ELSE 3 END, dibuat LIMIT 20`).bind(kini).all()).results;
+export const pwrPeristiwaMajuStmt = (env, p, id, kursor, selesai, ok, gagal, mati, catatan) => sedia(env, p, "pw_resmi_peristiwa", "ubah",
+  `UPDATE pw_resmi_peristiwa SET kursor = ?2, selesai = ?3, ok = ok + ?4, gagal = gagal + ?5, mati = mati + ?6, antre = CASE WHEN ?3 = 1 THEN '[]' ELSE antre END,
+   catatan = coalesce(?7, catatan) WHERE id = ?1`).bind(id, kursor, selesai ? 1 : 0, ok, gagal, mati, catatan ?? null);
+export const pwrSudah = async (env, p, kunci, perangkat) => (await sedia(env, p, "pw_resmi_kirim", "baca",
+  "SELECT perangkat FROM pw_resmi_kirim WHERE peristiwa = ?1 AND perangkat IN (SELECT value FROM json_each(?2))").bind(kunci, JSON.stringify(perangkat)).all()).results.map(r => r.perangkat);
+export const pwrKirimStmt = (env, p, perangkat, kunci, kini) => sedia(env, p, "pw_resmi_kirim", "tambah",
+  "INSERT OR IGNORE INTO pw_resmi_kirim (perangkat, peristiwa, waktu) VALUES (?1, ?2, ?3)").bind(perangkat, kunci, kini);
+export const pwrBersih = (env, p, kini) => env.DB.batch([
+  sedia(env, p, "pw_resmi_kirim", "hapus", "DELETE FROM pw_resmi_kirim WHERE waktu < ?1").bind(kini - 30 * 864e5),
+  sedia(env, p, "pw_resmi_peristiwa", "hapus", "DELETE FROM pw_resmi_peristiwa WHERE dibuat < ?1").bind(kini - 180 * 864e5),
+  sedia(env, p, "pw_resmi_peristiwa", "ubah", "UPDATE pw_resmi_peristiwa SET antre = '[]' WHERE selesai = 1 AND antre != '[]'")]);
+/* ringkasan staf: jumlah langganan per jenis resmi per kab dan 50 peristiwa terakhir dengan hasil kirim (tanpa endpoint, tanpa antrean) */
+export const pwrRingkasStaf = async (env, p) => ({
+  langganan: (await sedia(env, p, "pw_langganan_resmi", "baca",
+    `SELECT l.kab_kode, sum(r.jenis_resmi & 1 != 0) gempa, sum(r.jenis_resmi & 2 != 0) erupsi, sum(r.jenis_resmi & 4 != 0) kabar, sum(r.prakiraan = 0) tanpa_prakiraan, sum(r.lat IS NULL) tanpa_pusat
+     FROM pw_langganan_resmi r JOIN pw_langganan l ON l.id = r.langganan_id GROUP BY l.kab_kode ORDER BY count(*) DESC LIMIT 100`).all()).results,
+  peristiwa: (await sedia(env, p, "pw_resmi_peristiwa", "baca",
+    "SELECT id, jenis, dibuat, json_extract(data, '$.judul') judul, json_array_length(antre) sisa_antre, kursor, selesai, ok, gagal, mati, catatan FROM pw_resmi_peristiwa ORDER BY dibuat DESC LIMIT 50").all()).results,
+  jeda: (await sedia(env, p, "pw_resmi_jeda", "baca", "SELECT jenis, oleh, sejak FROM pw_resmi_jeda").all()).results});
 
 /* lp_hari = rute publik halaman hari ini (lapor-kejadian LK-05): pelaku sempit supaya pelebaran baca pengecekan tidak ikut ke rute publik lain (lp_publik) */
 export const pelakuLpHari = {peran: "lp_hari"};
@@ -2050,6 +2119,25 @@ export const lpStmtRiwayatJikaBerubah = (env, p, nomor, dari, ke, catatan, pelak
   "INSERT INTO lapor_tiket_riwayat (nomor, dari, ke, catatan, pelaku, waktu) SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE changes() > 0").bind(nomor, dari, ke, catatan, pelaku, kini);
 export const lpStmtKabarJikaBerubah = (env, p, wa, nomor, jenis, teks, kini) => sedia(env, p, "lapor_kabar", "tambah",
   "INSERT INTO lapor_kabar (wa, nomor, jenis, teks, dibuat) SELECT ?1, ?2, ?3, ?4, ?5 WHERE changes() > 0").bind(wa, nomor, jenis, String(teks).slice(0, 2000), kini);
+/* ---- Lapor Kegiatan (lapor-prabencana PI-05..07, migrasi 0197): tidak publik, nomor WA dibaca dari lapor_sesi hanya untuk staf ---- */
+const KG_KOLOM = "k.nomor, k.sesi_id, k.arah, k.kategori, k.desa_kode, k.kab_kode, k.kab_nama, k.lokasi_teks, k.lat, k.lon, k.waktu, k.uraian, k.dihubungi, k.foto, k.status, k.dibuat, k.diubah, s.wa, pl.nama, pl.peran";
+const KG_DARI = "FROM lapor_kegiatan k LEFT JOIN lapor_sesi s ON s.id = k.sesi_id LEFT JOIN lapor_pelapor pl ON pl.wa = s.wa";
+export const kgStmtTambah = (env, p, b, kini, g = false) => sedia(env, p, "lapor_kegiatan", "tambah",
+  lpIns(g, "", "lapor_kegiatan", "nomor, sesi_id, arah, kategori, desa_kode, kab_kode, kab_nama, lokasi_teks, lat, lon, waktu, uraian, dihubungi, foto, dibuat"))
+  .bind(b.nomor, b.sesi_id ?? null, b.arah, b.kategori, b.desa_kode ?? null, b.kab_kode ?? null, b.kab_nama ?? null, b.lokasi_teks ?? null, b.lat ?? null, b.lon ?? null,
+    b.waktu ?? null, b.uraian ?? null, b.dihubungi ?? null, b.foto ?? null, kini);
+export const kgStmtRiwayat = (env, p, nomor, dari, ke, catatan, pelaku, kini, g = false) => sedia(env, p, "lapor_kegiatan_riwayat", "tambah",
+  lpIns(g, "", "lapor_kegiatan_riwayat", "nomor, dari, ke, catatan, pelaku, waktu")).bind(nomor, dari, ke, catatan, pelaku, kini);
+/* daftar meja: prov (2 angka) menyaring akun BPBD; null = semua (staf BNPB). Saring wilayah halus tetap di lihatKegiatan (src/lapor_meja_hak.js) */
+export const kgDaftar = async (env, p, {prov = null} = {}) => (await sedia(env, p, "lapor_kegiatan", "baca",
+  `SELECT ${KG_KOLOM} ${KG_DARI} WHERE (?1 IS NULL OR substr(k.kab_kode, 1, 2) = ?1 OR substr(k.desa_kode, 1, 2) = ?1) ORDER BY k.dibuat DESC LIMIT 500`).bind(prov).all()).results;
+export const kgNomor = (env, p, nomor) => sedia(env, p, "lapor_kegiatan", "baca", `SELECT ${KG_KOLOM} ${KG_DARI} WHERE k.nomor = ?1`).bind(nomor).first();
+export const kgRiwayat = async (env, p, nomor) => (await sedia(env, p, "lapor_kegiatan_riwayat", "baca",
+  "SELECT dari, ke, catatan, pelaku, waktu FROM lapor_kegiatan_riwayat WHERE nomor = ?1 ORDER BY id LIMIT 100").bind(nomor).all()).results;
+export const kgStmtPindah = (env, p, nomor, dari, ke, kini) => sedia(env, p, "lapor_kegiatan", "ubah",
+  "UPDATE lapor_kegiatan SET status = ?3, diubah = ?4 WHERE nomor = ?1 AND status = ?2").bind(nomor, dari, ke, kini);
+export const kgStmtRiwayatJikaBerubah = (env, p, nomor, dari, ke, catatan, pelaku, kini) => sedia(env, p, "lapor_kegiatan_riwayat", "tambah",
+  "INSERT INTO lapor_kegiatan_riwayat (nomor, dari, ke, catatan, pelaku, waktu) SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE changes() > 0").bind(nomor, dari, ke, catatan, pelaku, kini);
 export const lpStmtBalasan = (env, p, nomor, teks, oleh, kini) => sedia(env, p, "lapor_balasan", "tambah", "INSERT INTO lapor_balasan (nomor, teks, oleh, waktu) VALUES (?1, ?2, ?3, ?4)").bind(nomor, teks, oleh, kini);
 export const lpStmtKabar = (env, p, wa, nomor, jenis, teks, url, kini) => sedia(env, p, "lapor_kabar", "tambah",
   "INSERT INTO lapor_kabar (wa, nomor, jenis, teks, url, dibuat) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(wa, nomor, jenis, String(teks).slice(0, 2000), url ?? null, kini);
@@ -2852,6 +2940,15 @@ export const alatSensorSatu = (env, id) => env.DB.prepare("SELECT id, jenis, amb
 export const alatSensorSeri = async (env, id, dari, sampai) => (await env.DB.prepare(`SELECT waktu, nilai FROM sensor_baca WHERE alat_id = ? AND waktu > ? AND waktu <= ? ORDER BY waktu DESC LIMIT ${ALAT_MAKS_TITIK}`).bind(id, dari, sampai).all()).results.reverse();
 export const alatSihkaStatus = async env => (await env.DB.prepare("SELECT isi FROM cuaca_sumber WHERE kunci = 'sihka_status'").first())?.isi;
 export const alatSihkaRiwayat = async (env, pos, kini) => (await env.DB.prepare(SQL_RIWAYAT).bind(pos, Math.floor(kini / 1000), kini).first())?.isi;
+/* Risiko di Lokasi Saya (paket lapor-prabencana, D9): level gunung api terkini + waktu tarik terakhir, hanya baca data publik PVMBG.
+   Tabel belum ada (migrasi 0021) = null, kartu menulis "status gunung api sedang tidak terbaca". */
+export const laporLevelGunung = async env => {
+  try {
+    const s = await env.DB.prepare("SELECT dibuat FROM cuaca_sumber WHERE kunci = 'gunungapi'").first();
+    const g = (await env.DB.prepare("SELECT nama, level FROM gunungapi_level LIMIT 400").all()).results;
+    return {dibuat: s ? s.dibuat : null, gunung: g};
+  } catch (e) { return null; }
+};
 
 /* ---------- Ruang Unit MB-7 (migrations/0187_unit.sql; kedeputian DESAIN-TEKNIS §2.2, §4.9): keputusan ketuk, hanya ditambah, terbaru per usulan_id yang berlaku ---------- */
 /* RU-103: ketuk terbaru satu usulan (tanpa batas 5000 daftar) dan pemulihan yang sudah dibuat dari URL sumber yang sama (anti ulang) */

@@ -25,7 +25,7 @@ const IKON_JENIS = {banjir: "b-banjir", longsor: "b-longsor", abrasi: "b-gelomba
 const ILUS_JENIS = {}; // jenis tanpa foto memakai ilustrasi
 const KREDIT = {kekeringan: "Foto: Crisco 1492, CC BY-SA 4.0", kebakaran_gedung: "Foto: CEphoto, Uwe Aranas, CC BY-SA 3.0"}; // foto berlisensi atribusi
 const GAMBAR = {kebakaran_gedung: "kebakaran", kekeringan: "kekeringan", banjir: "banjir", longsor: "longsor", abrasi: "rob", cuaca: "cuaca", gempa: "gempa", tsunami: "tsunami", erupsi: "gunungapi", karhutla: "karhutla"};
-const KELOMPOK_IKON = {"Orang yang dicari": "i-orang", "Ciri-ciri": "i-cari", "Terakhir terlihat": "i-lokasi", "Kontak": "i-telepon", "Kejadian": "i-kejadian", "Korban": "i-korban", "Warga terdampak": "i-orang", "Pengungsian": "i-pengungsian", "Warga terdampak dan mengungsi": "i-pengungsian", "Kerusakan rumah": "i-rumah", "Fasilitas dan jalan": "i-fasilitas", "Data khusus": "i-khusus", "Kebutuhan": "i-kebutuhan", "Penyelamatan dan medis": "i-plus", "Situasi sekarang": "i-status", "Kelompok rentan": "i-orang", "Layanan dasar": "k-listrik"};
+const KELOMPOK_IKON = {"Orang yang dicari": "i-orang", "Ciri-ciri": "i-cari", "Terakhir terlihat": "i-lokasi", "Kontak": "i-telepon", "Kejadian": "i-kejadian", "Korban": "i-korban", "Warga terdampak": "i-orang", "Pengungsian": "i-pengungsian", "Warga terdampak dan mengungsi": "i-pengungsian", "Kerusakan rumah": "i-rumah", "Fasilitas dan jalan": "i-fasilitas", "Data khusus": "i-khusus", "Kebutuhan": "i-kebutuhan", "Penyelamatan dan medis": "i-plus", "Situasi sekarang": "i-status", "Kelompok rentan": "i-orang", "Layanan dasar": "k-listrik", "Kegiatan": "k-daun", "Lokasi": "i-lokasi", "Bukti": "i-kamera"};   // Lapor Kegiatan (lapor-prabencana PI-07)
 const KEPALA = {ketik_teks: ["i-tambah-teks", "Isian"], ketik_angka: ["i-orang", "Isian angka"], ketik_telepon: ["i-telepon", "Nomor telepon"], tempat: ["i-pengungsian", "Titik pengungsian"], pilihan: ["i-daftar", "Pilih salah satu"], setuju: ["i-status", "Persetujuan data"], identitas: ["i-orang", "Data pelapor"], lokasi: ["i-lokasi", "Lokasi kejadian"], jenis: ["i-kejadian", "Jenis bencana"],
   sub: ["i-kejadian", "Karakteristik"], foto: ["i-kamera", "Foto kejadian"]};
 const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"], HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
@@ -74,7 +74,7 @@ document.querySelectorAll("#tab button[data-ke]").forEach(b => b.addEventListene
 $("bKembali").addEventListener("click", () => { ke("beranda"); tampilBeranda(); });
 $("bLaporBaru").addEventListener("click", () => bukaChat()); $("bDarurat")?.addEventListener("click", () => bukaChat(true));
 $("bCekStatus").addEventListener("click", () => { ke("chat"); kirim({teks: "status", tampil: "Cek status laporan"}); });
-document.querySelectorAll("[data-aksi]").forEach(b => b.addEventListener("click", () => ({lapor: () => bukaChat(), darurat: () => bukaChat(true), hilang: () => bukaChat("cari"), temu: () => bukaChat("temu"), sekali: () => sekaliKetuk(), info: () => bukaInfo("info"), prediksi: () => bukaInfo("prediksi"),
+document.querySelectorAll("[data-aksi]").forEach(b => b.addEventListener("click", () => ({lapor: () => bukaChat(), darurat: () => bukaChat(true), hilang: () => bukaChat("cari"), temu: () => bukaChat("temu"), kegiatan: () => bukaChat("kegiatan"), sekali: () => sekaliKetuk(), info: () => bukaInfo("info"), prediksi: () => bukaInfo("prediksi"),
   penting: () => bukaInfo("penting"), alun: () => ke("alun"), edukasi: () => { ke("bantuan"); pilihGrup("Edukasi"); }})[b.dataset.aksi]()));
 $("bSemuaBantu").addEventListener("click", () => ke("bantuan"));
 /* Sigap memandu fitur beranda (pemilik 21 Nov 2026): gelembung bergilir 8 detik, berhenti saat disentuh atau difokus,
@@ -348,7 +348,7 @@ function kartuPilihan(j) {
   if (j.pilihan?.join("|") === "Kirim|Ubah|Batal") { // menu ringkasan: tiga aksi berbobot berbeda
     isi.closest(".lp-langkah").classList.add("lp-langkah-ringkas"); const kp = isi.closest(".lp-langkah").querySelector(".lp-langkah-kepala"); if (kp) { kp.replaceChildren(ikon("i-status"), "Periksa lalu kirim"); }
     const d = el("div", "lp-ringkas-aksi");
-    for (const [i, t, ket, ik, kls] of [[0, "Kirim laporan", "Diterima BNPB, diteruskan ke BPBD setempat", "i-kirim", "utama"], [1, "Ubah isian", "Perbaiki yang belum tepat", "i-daftar", ""], [2, "Batal", "Laporan ini tidak dikirim", "i-tutup", "bahaya"]]) {
+    for (const [i, t, ket, ik, kls] of [[0, "Kirim laporan", (j.isian || []).some(x => x.nama?.startsWith("kg_")) ? "Diterima petugas BNPB, tidak tampil publik" : "Diterima BNPB, diteruskan ke BPBD setempat", "i-kirim", "utama"], [1, "Ubah isian", "Perbaiki yang belum tepat", "i-daftar", ""], [2, "Batal", "Laporan ini tidak dikirim", "i-tutup", "bahaya"]]) {
       const b = tombolOpsi(t, ket, () => kirim({teks: String(i + 1), tampil: j.pilihan[i]}), kls); const u = el("span", "lp-opsi-ubin"); u.append(ikon(ik)); b.prepend(u); d.append(b); }
     isi.append(d); return;
   }
@@ -467,9 +467,9 @@ function bacaPosisi(ok, gagal) {
 }
 /* lapor orang hilang: panel isian berkelompok "Terakhir terlihat", kartu lokasi bertanya tempat terakhir terlihat (pemilik 26 Nov 2026) */
 const modeCari = j => (j.isian || []).some(x => x.kelompok === "Terakhir terlihat");
-function kartuLokasi(cari = false) {
+function kartuLokasi(cari = false, kegiatan = false) {
   const isi = kartu("lokasi"); isi.closest(".lp-langkah").classList.add("lp-langkah-lok");
-  isiLokasi(isi, {judul: cari ? "Di mana terakhir terlihat?" : "Di mana kejadiannya?", ket: cari ? "Pakai lokasi HP bila Anda di tempat itu, atau cari nama desanya." : "Paling tepat bila Anda sedang di lokasi kejadian.",
+  isiLokasi(isi, {judul: kegiatan ? "Di mana kegiatan atau kondisinya?" : cari ? "Di mana terakhir terlihat?" : "Di mana kejadiannya?", ket: cari || kegiatan ? "Pakai lokasi HP bila Anda di tempat itu, atau cari nama desanya." : "Paling tepat bila Anda sedang di lokasi kejadian.",
     pakaiPosisi: p => kirim({lokasi: {lat: p.coords.latitude, lon: p.coords.longitude, akurasi: p.coords.accuracy, sumber: "gps"}, tampil: `Lokasi saat ini, akurasi ${Math.round(p.coords.accuracy).toLocaleString("id-ID")} m`}),
     pilihCari: d => kirim({lokasi: {kode: d.kode}, tampil: `${d.judul}, ${d.sub.split(",")[0]}`}), kabupatenCukup: false,
     terakhir: POSTER ? {judul: "Desa dari poster yang Anda pindai", ket: "Pakai bila kejadiannya di desa ini", aksi: () => kirim({lokasi: {kode: POSTER, poster: true}, tampil: "Lokasi dari poster desa"})} : null});
@@ -885,7 +885,7 @@ function terapkan(j, {dariCache = false} = {}) {
   if (j.nomor && j.unduhan) kartuTiket(j);
   else if (j.minta === "setuju") kartuSetuju(j);
   else if (j.minta === "identitas") kartuIdentitas();
-  else if (j.minta === "lokasi") kartuLokasi(modeCari(j));
+  else if (j.minta === "lokasi") kartuLokasi(modeCari(j), (j.isian || []).some(x => x.nama?.startsWith("kg_")));
   else if (j.minta === "foto") kartuFoto(j);
   else if (j.minta === "foto_cari") kartuFotoCari(j);
   else if (j.minta?.startsWith("tempat")) kartuTempat(j);
@@ -898,7 +898,8 @@ function terapkan(j, {dariCache = false} = {}) {
   else if (j.pilihan?.length || KETIK.has(j.minta)) kartuPilihan(j);
   else if (j.status === "batal") kartuBatal();
   else if (j.status === "temu_terkirim") kartuTemuTerkirim({kartu, el, ikon}, () => kirim({teks: "lapor", tampil: "Buat laporan baru"}));   // jalur Saya menemukan seseorang (OH-10)
-  else if (j.status === "cari_terkirim") kartuCariTerkirim(j);   // sesudah dibatalkan tetap ada jalan keluar (pemilik 21 Nov 2026: "gw ga bisa klik")
+  else if (j.status === "cari_terkirim") kartuCariTerkirim(j);
+  else if (j.status === "kg_terkirim") kartuBatal("i-centang", "Laporan kegiatan diterima");   // Lapor Kegiatan: jalan keluar sesudah terkirim (laporan baru atau beranda)   // sesudah dibatalkan tetap ada jalan keluar (pemilik 21 Nov 2026: "gw ga bisa klik")
   else tulis = j.status !== "terkirim" && j.status !== "batal";
   { const t112 = tombol112(j, {el, ikon}); if (t112) wadah.prepend(t112); }   // orang ditemukan tidak sadar atau terluka: 112 lebih dulu
   fPesan.hidden = !tulis;
@@ -1043,11 +1044,11 @@ function tampilIsian(isian, lengkap) {
   // kemajuan cukup satu tempat: kartu Isian laporan di kiri (pemilik 19 Nov 2026: "ini kan sama ya, digabung di yang kiri aja, dilengkapi")
   $("barIsian").style.width = `${lengkap}%`;
   // label jalur laporan di kepala chat dan panel (pemilik 26 Nov 2026), dari nama isian yang dikirim server; kosong bila belum memilih jalur
-  const jalur = !isian.length ? null : isian.some(x => x.nama.startsWith("cari_")) ? ["Laporan Orang Hilang", "hilang"] : isian.some(x => x.nama === "darurat_korban") ? ["Laporan Darurat", "darurat"] : ["Laporan Kejadian", "kejadian"];
+  const jalur = !isian.length ? null : isian.some(x => x.nama.startsWith("cari_")) ? ["Laporan Orang Hilang", "hilang"] : isian.some(x => x.nama.startsWith("kg_")) ? ["Kegiatan", "kegiatan"] : isian.some(x => x.nama === "darurat_korban") ? ["Laporan Darurat", "darurat"] : ["Laporan Kejadian", "kejadian"];
   for (const id of ["jalurChat"])   /* label jalur di panel Isian dihapus (pemilik 26 Nov 2026) */
    { const e = $(id); e.hidden = !jalur; e.textContent = jalur?.[0] || ""; e.className = `lp-jalur ${jalur?.[1] || ""}`; }
   log.querySelector(".lp-jalur-tanda")?.remove();   // penanda jalur di awal obrolan dihapus (pemilik 26 Nov 2026 "hilangkan")
-  if (!isian.length) { $("ringkasIsian").textContent = "Terisi otomatis dari percakapan"; $("isian").replaceChildren(el("p", "lp-redup lp-kecil", "Isian muncul begitu Anda mulai melapor.")); return; }
+  if (!isian.length) { const kg = cache.keadaan?.status === "kg_terkirim"; $("ringkasIsian").textContent = kg ? "Laporan kegiatan terkirim" : "Terisi otomatis dari percakapan"; $("isian").replaceChildren(el("p", "lp-redup lp-kecil", kg ? "Rincian laporan kegiatan hanya disimpan untuk petugas dan tidak tampil lagi di sini." : "Isian muncul begitu Anda mulai melapor.")); return; }
   const jawab = x => !["kosong", "belum"].includes(x.status);
   const belum = isian.filter(x => !jawab(x));
   // 24 Nov 2026 (pemilik: "bagusin"): hitungan dan perkiraan waktu jadi dua keping, isian berikutnya jadi pil, bukan satu kalimat padat
@@ -1257,7 +1258,7 @@ async function muatCari() {   // gagal atau belum masuk (401) = daftar kosong, t
 }
 function tampilDaftarLaporan() {
   const w = $("daftarLaporan"), daftar = cache.laporan || [];
-  const aktif = cache.keadaan && !["terkirim", "batal", "cari_terkirim", "temu_terkirim"].includes(cache.keadaan.status) && cache.transkrip.length;
+  const aktif = cache.keadaan && !["terkirim", "batal", "cari_terkirim", "temu_terkirim", "kg_terkirim"].includes(cache.keadaan.status) && cache.transkrip.length;
   const selesai = daftar.filter(l => l.status === "selesai").length;
   const ring = $("ringkasLaporan"); ring.replaceChildren();
   for (const [t, n, ik] of [["Laporan terkirim", daftar.length, "i-kirim"], ["Sedang ditangani", daftar.length - selesai, "i-status"], ["Selesai", selesai, "i-centang"]]) {
@@ -1372,10 +1373,10 @@ function tanyaDraf() {
   isi.append(d); gulir.scrollTop = gulir.scrollHeight;
 }
 async function bukaChat(darurat = false) {
-  if (darurat === "cari" || darurat === "temu") {   // lapor orang hilang lewat obrolan, tanpa kode WA (pemilik 25 Nov 2026); temu = jalur Saya menemukan seseorang (OH-10)
+  if (darurat === "cari" || darurat === "temu" || darurat === "kegiatan") {   // lapor orang hilang lewat obrolan, tanpa kode WA (pemilik 25 Nov 2026); temu = jalur Saya menemukan seseorang (OH-10); kegiatan = Lapor Kegiatan (lapor-prabencana F-C)
     ke("chat"); hangatkanTerima();
     kosongkanChat();
-    const mulaiCari = () => kirim({teks: darurat === "temu" ? "Lapor menemukan orang" : "lapor orang hilang", tampil: false});
+    const mulaiCari = () => kirim({teks: darurat === "temu" ? "Lapor menemukan orang" : darurat === "kegiatan" ? "lapor kegiatan" : "lapor orang hilang", tampil: false});
     return tanyaBahasa(() => wa ? mulaiCari() : tanyaNomor(mulaiCari));
   }
   if (darurat === true) {   // K68: laporan darurat selalu dimulai baru; draf laporan biasa yang belum terkirim diganti
@@ -1385,8 +1386,8 @@ async function bukaChat(darurat = false) {
     return tanyaBahasa(() => wa ? mulaiDarurat() : tanyaNomor(mulaiDarurat));
   }
   ke("chat"); hangatkanTerima();
-  if (log.children.length && cache.keadaan?.status && !["terkirim", "batal", "cari_terkirim", "temu_terkirim", "identitas"].includes(cache.keadaan.status)) return tanyaDraf();
-  if (!log.children.length || ["terkirim", "batal", "cari_terkirim", "temu_terkirim"].includes(cache.keadaan?.status)) { kosongkanChat(); const mulaiLapor = () => kirim({teks: "lapor", tampil: false});
+  if (log.children.length && cache.keadaan?.status && !["terkirim", "batal", "cari_terkirim", "temu_terkirim", "kg_terkirim", "identitas"].includes(cache.keadaan.status)) return tanyaDraf();
+  if (!log.children.length || ["terkirim", "batal", "cari_terkirim", "temu_terkirim", "kg_terkirim"].includes(cache.keadaan?.status)) { kosongkanChat(); const mulaiLapor = () => kirim({teks: "lapor", tampil: false});
     tanyaBahasa(() => wa ? mulaiLapor() : tanyaNomor(mulaiLapor)); }   // bahasa dipilih di jendela awal; di chat ditanya hanya bila belum
 }
 
@@ -2698,7 +2699,7 @@ async function mulai(nomor, {diChat = false} = {}) {
   tampilBantu(); tampilBeranda(); if (!diChat) layarAwal();
   try {
     const j = await (await fetch(`/api/lapor/sesi?wa=${nomor}`, {signal: AbortSignal.timeout(15000)})).json();
-    if (!diChat && j.status && !["terkirim", "batal", "cari_terkirim", "temu_terkirim"].includes(j.status)) {
+    if (!diChat && j.status && !["terkirim", "batal", "cari_terkirim", "temu_terkirim", "kg_terkirim"].includes(j.status)) {
       if (!cache.transkrip.length) for (const t of j.transkrip || []) tambah(t.dari === "pelapor" ? "saya" : t.dari, t.teks || (t.lokasi ? "Lokasi dibagikan" : ""));
       terapkan(j);
     }

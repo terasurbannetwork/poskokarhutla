@@ -7,6 +7,8 @@ const $ = id => document.getElementById(id);
 const el = (tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; };
 const ikon = id => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), u = document.createElementNS("http://www.w3.org/2000/svg", "use"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", `#${id}`); s.append(u); return s; };
 const JENIS = [["BNJ", 1, "Banjir"], ["LSR", 2, "Tanah longsor"], ["ASP", 4, "Asap"], ["CEX", 8, "Angin kencang"]], TINGKAT = ["Normal", "Waspada", "Siaga", "Awas"];
+/* kabar resmi (paket lapor-prabencana PI-11, D13, Q4): diteruskan apa adanya dari lembaganya; pelanggan baru gempa dan erupsi menyala, kabar harian mati */
+const RESMI = [[1, "Gempa dan tsunami", "BMKG", "b-gempa"], [2, "Erupsi gunung api", "PVMBG", "b-gunung"], [4, "Kabar resmi harian", "BNPB", "i-daftar"]], RESMI_AWAL = 3;
 const terpasang = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const bisaPush = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
@@ -71,7 +73,7 @@ function kartuPasang() {
 /* ---- kartu peringatan dini ---- */
 function kartuPeringatan() {
   const k = el("section", "lp-pw-kartu"), kep = el("div", "lp-pw-kep"), ik = el("span", "lp-pw-ik"); ik.append(ikon("i-sirene"));
-  const t = el("div"); t.append(el("b", null, "Peringatan dini untuk kecamatan Anda"), el("small", null, "Notifikasi saat prakiraan banjir, longsor, asap, atau angin naik ke Waspada, Siaga, atau Awas."));
+  const t = el("div"); t.append(el("b", null, "Peringatan dini untuk kecamatan Anda"), el("small", null, "Notifikasi saat prakiraan banjir, longsor, asap, atau angin naik ke Waspada, Siaga, atau Awas, ditambah kabar resmi gempa, tsunami, dan erupsi."));
   kep.append(ik, t); k.append(kep);
   const isi = el("div", "lp-pw-isi"); k.append(isi);
   const aktif = baca();
@@ -80,15 +82,40 @@ function kartuPeringatan() {
     if (aktif?.kec?.length) isi.append(tombolArahan(aktif.kec[0]));
     return k;
   }
-  if (aktif?.kec?.length) { isi.append(ringkasAktif(aktif)); return k; }
+  if (aktif?.kec?.length) { isi.append(ringkasAktif(aktif)); segarStatus(aktif); return k; }
   isi.append(formulir());
   return k;
 }
 
+/* status server sekali per muat: pilihan kabar resmi pelanggan lama (tersimpan sebelum PI-11) diperbarui dari server, tanpa data pribadi */
+let statusDicek = false;
+async function segarStatus(a) {
+  if (statusDicek) return; statusDicek = true;
+  const s = await langgananPeramban().catch(() => null); if (!s) return;
+  const h = await post("/api/lapor/peringatan/status", {endpoint: s.endpoint}).catch(() => null);
+  if (!h) { statusDicek = false; return; }   // jaringan gagal: dicoba lagi pada gambar berikutnya
+  if (!h.ok || !h.j.aktif) return;
+  const baru = {...a, resmi_tersedia: !!h.j.resmi_tersedia, jenis_resmi: h.j.jenis_resmi ?? null, prakiraan: h.j.prakiraan ?? 1};
+  if (baru.resmi_tersedia !== a.resmi_tersedia || baru.jenis_resmi !== a.jenis_resmi || baru.prakiraan !== a.prakiraan) { tulis(baru); if (document.querySelector(".lp-pw-aktif")) gambar(); }   // formulir Ubah yang sedang diisi tidak ditimpa
+}
+/* kirim ulang langganan dengan pilihan baru (dipakai formulir dan pita jenis baru) */
+async function simpanLangganan({kec, jenis, ambang, jenis_resmi, prakiraan}) {
+  const kunci = await fetch("/api/lapor/peringatan/kunci").then(r => r.json());
+  if (!kunci.tersedia) throw new Error("Layanan peringatan belum aktif di server. Coba lagi nanti.");
+  const izin = await Notification.requestPermission(); if (izin !== "granted") throw new Error("Izin notifikasi belum diberikan. Nyalakan izin notifikasi untuk situs ini di pengaturan peramban.");
+  const r = reg || await navigator.serviceWorker.ready;
+  const s = (await r.pushManager.getSubscription()) || await r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64keArr(kunci.publik)});
+  const sj = s.toJSON();
+  const h = await post("/api/lapor/peringatan/langganan", {endpoint: sj.endpoint, kunci: sj.keys, kec, ...(jenis ? {jenis} : {}), ambang, jenis_resmi, prakiraan, bahasa: "id"});
+  if (!h.ok) throw new Error(h.j.galat || "Peringatan belum bisa disimpan.");
+  tulis({kec: h.j.kec, jenis: h.j.jenis, ambang: h.j.ambang, jenis_resmi: h.j.jenis_resmi, prakiraan: h.j.prakiraan, resmi_tersedia: h.j.jenis_resmi != null});
+}
 function ringkasAktif(a) {
   const w = el("div", "lp-pw-aktif");
   const p = el("p", "lp-pw-ok"); p.append(ikon("i-centang"), `Peringatan menyala untuk ${a.kec.map(x => x.nama).join(", ")}.`);
-  const j = el("p", "lp-redup lp-kecil", `Jenis: ${JENIS.filter(x => a.jenis & x[1]).map(x => x[2]).join(", ")}. Mulai tingkat ${TINGKAT[a.ambang || 1]}.`);
+  const resmi = RESMI.filter(x => (a.jenis_resmi || 0) & x[0]).map(x => x[1]);
+  const j = el("p", "lp-redup lp-kecil", `${a.prakiraan === 0 ? "Prakiraan dimatikan." : `Prakiraan: ${JENIS.filter(x => a.jenis & x[1]).map(x => x[2]).join(", ")}. Mulai tingkat ${TINGKAT[a.ambang || 1]}.`}${resmi.length ? ` Kabar resmi: ${resmi.join(", ")}.` : ""}`);
+  if (a.resmi_tersedia && !a.jenis_resmi) w.append(pitaJenisBaru(a));   // Q4: pelanggan lama menyalakan sendiri
   const aksi = el("div", "lp-pw-aksi");
   const ubah = el("button", "lp-kedua"); ubah.type = "button"; ubah.append(ikon("i-tambah-teks"), "Ubah");
   ubah.addEventListener("click", () => w.replaceWith(formulir(a)));
@@ -96,6 +123,17 @@ function ringkasAktif(a) {
   mati.addEventListener("click", async () => { mati.disabled = true; const s = await langgananPeramban().catch(() => null); if (s) { await post("/api/lapor/peringatan/berhenti", {endpoint: s.endpoint}).catch(() => {}); await s.unsubscribe().catch(() => {}); } tulis(null); gambar(); });
   aksi.append(tombolArahan(a.kec[0]), ubah, mati);
   w.append(p, j, aksi); return w;
+}
+function pitaJenisBaru(a) {
+  const pita = el("div", "lp-pw-status"), b = el("button", "lp-kedua"), st = el("small", "lp-redup");
+  st.setAttribute("role", "status"); b.type = "button"; b.append(ikon("i-sirene"), "Nyalakan");
+  pita.append(el("b", null, "Jenis baru: gempa dan erupsi"), el("small", null, " Info gempa dan tsunami dari BMKG serta kenaikan level gunung api dari PVMBG untuk kecamatan Anda. "), b, st);
+  b.addEventListener("click", async () => {
+    b.disabled = true; st.textContent = " Menyimpan...";
+    try { await simpanLangganan({kec: a.kec.map(x => x.kode), jenis: a.jenis, ambang: a.ambang || 1, jenis_resmi: RESMI_AWAL, prakiraan: a.prakiraan ?? 1}); gambar(); }
+    catch (e) { st.textContent = ` ${String(e?.message || e)}`; b.disabled = false; }
+  });
+  return pita;
 }
 
 function formulir(lama = null) {
@@ -119,22 +157,27 @@ function formulir(lama = null) {
   const ag = el("label", "lp-pw-label", "Kirim mulai tingkat"), sel = el("select");
   for (const [i, nm] of [[1, "Waspada (semua kenaikan)"], [2, "Siaga ke atas"], [3, "Awas saja"]]) { const o = el("option", null, nm); o.value = String(i); if ((lama?.ambang || 1) === i) o.selected = true; sel.append(o); }
   ag.append(sel);
+  // sakelar prakiraan: mati = hanya kabar resmi (kolom jenis lama tetap terisi di server)
+  const pk = el("label", "lp-pw-label"), pkc = el("input"); pkc.type = "checkbox"; pkc.checked = lama?.prakiraan !== 0;
+  pk.className = "lp-pw-sakelar"; pkc.setAttribute("role", "switch"); pk.append(pkc, el("span", "lp-pw-sakelar-jalur"), el("span", null, "Prakiraan banjir, longsor, asap, dan angin"));
+  const segarPk = () => { jg.hidden = ag.hidden = !pkc.checked; }; pkc.addEventListener("change", segarPk);
+  // kabar resmi: deret penuh terbagi rata
+  const rg = el("div", "lp-pw-resmi"), rgj = el("span", "lp-pw-resmi-judul", "Kabar resmi"); rgj.id = "pwResmiJudul"; rg.setAttribute("role", "group"); rg.setAttribute("aria-labelledby", rgj.id); rg.append(rgj);
+  const resmiAwal = lama ? (lama.jenis_resmi ?? 0) : RESMI_AWAL;
+  for (const [bit, nama, lembaga, ik] of RESMI) { const l = el("label"), c = el("input"), t = el("span"); c.type = "checkbox"; c.value = String(bit); c.checked = !!(resmiAwal & bit); l.title = `Diteruskan apa adanya dari ${lembaga}`;
+    t.append(el("b", null, nama), el("small", null, lembaga)); l.append(c, ikon(ik), t); rg.append(l); }
   const status = el("p", "lp-pw-status"); status.setAttribute("role", "status");
   const nyala = el("button", "lp-utama"); nyala.type = "button"; nyala.append(ikon("i-sirene"), lama ? "Simpan perubahan" : "Nyalakan peringatan");
   nyala.addEventListener("click", async () => {
     if (!dipilih.size) { status.textContent = "Pilih paling sedikit satu kecamatan."; q.focus(); return; }
-    const jenis = [...jg.querySelectorAll("input:checked")].reduce((t, c) => t | Number(c.value), 0); if (!jenis) { status.textContent = "Pilih paling sedikit satu jenis."; return; }
+    const jenis = [...jg.querySelectorAll("input:checked")].reduce((t, c) => t | Number(c.value), 0), prakiraan = pkc.checked ? 1 : 0;
+    const jenis_resmi = [...rg.querySelectorAll("input:checked")].reduce((t, c) => t | Number(c.value), 0);
+    if (prakiraan && !jenis) { status.textContent = "Pilih paling sedikit satu jenis prakiraan, atau matikan prakiraan."; return; }
+    if (!prakiraan && !jenis_resmi) { status.textContent = "Pilih paling sedikit satu jenis."; return; }
     nyala.disabled = true; status.textContent = "Menyiapkan peringatan...";
     try {
-      const kunci = await fetch("/api/lapor/peringatan/kunci").then(r => r.json());
-      if (!kunci.tersedia) throw new Error("Layanan peringatan belum aktif di server. Coba lagi nanti.");
-      const izin = await Notification.requestPermission(); if (izin !== "granted") throw new Error("Izin notifikasi belum diberikan. Nyalakan izin notifikasi untuk situs ini di pengaturan peramban.");
-      const r = reg || await navigator.serviceWorker.ready;
-      const s = (await r.pushManager.getSubscription()) || await r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64keArr(kunci.publik)});
-      const sj = s.toJSON(), ambang = Number(sel.value);
-      const h = await post("/api/lapor/peringatan/langganan", {endpoint: sj.endpoint, kunci: sj.keys, kec: [...dipilih.keys()], jenis, ambang, bahasa: "id"});
-      if (!h.ok) throw new Error(h.j.galat || "Peringatan belum bisa disimpan.");
-      tulis({kec: h.j.kec, jenis, ambang}); gambar();
+      await simpanLangganan({kec: [...dipilih.keys()], jenis: jenis || lama?.jenis || 0, ambang: Number(sel.value), jenis_resmi, prakiraan});
+      gambar();
     } catch (e) {   // galat peramban (bahasa Inggris) diterjemahkan supaya warga tahu langkah berikutnya
       const n = e?.name, m = String(e?.message || e);
       status.textContent = n === "NotAllowedError" || /permission|denied/i.test(m) ? "Notifikasi belum bisa dinyalakan di peramban ini. Izinkan notifikasi untuk situs ini, atau pakai Chrome di Android atau aplikasi yang terpasang di iPhone."
@@ -142,7 +185,8 @@ function formulir(lama = null) {
       nyala.disabled = false; }
   });
   const catatan = el("p", "lp-redup lp-kecil lp-pw-catatan", "Tingkat dihitung per kabupaten/kota dari prakiraan Pantau Bencana, bukan peringatan resmi BMKG atau BNPB. Yang disimpan hanya alamat notifikasi perangkat dan kode kecamatan.");
-  f.append(lb, chip, cari, hasil, jg, ag, nyala, status, catatan); segarChip(); return f;
+  const catatanResmi = el("p", "lp-redup lp-kecil lp-pw-catatan", "Kabar resmi diteruskan Centurisk97 apa adanya: gempa dan tsunami dari BMKG, kenaikan level gunung api dari PVMBG, laporan harian dari BNPB. Penerima dipilih dari titik tengah kecamatan, bukan lokasi perangkat.");
+  f.append(lb, chip, cari, hasil, pk, jg, ag, rg, nyala, status, catatan, catatanResmi); segarChip(); segarPk(); return f;
 }
 
 /* ---- arahan: tingkat 3 hari dan titik berkumpul terdekat ---- */
@@ -170,6 +214,14 @@ async function bukaArahan(kec) {
     j.titik.length ? titik : el("p", "lp-redup", "Belum ada titik berkumpul tercatat dalam 5 km. Hubungi BPBD setempat atau telepon 112."), el("p", "lp-redup lp-kecil", j.catatan));
 }
 
+/* klik notifikasi kabar resmi: ?dari=gempa&id= membuka kartu gempa, ?dari=gunungapi&nama= kartu risiko (bila kartunya ada; kartu dipasang modul lain, jadi ditunggu sebentar) */
+(() => {
+  const dari = new URLSearchParams(location.search).get("dari"), sasaran = {gempa: "#lp-gempa", gunungapi: "#lp-risiko"}[dari];
+  if (!sasaran) return;
+  let n = 0; const coba = () => { const k = document.querySelector(sasaran), siap = dari !== "gunungapi" || (k?.querySelector(".lp-rk") && k.querySelector(".lp-rk")?.getAttribute("aria-busy") !== "true" && document.getElementById("lp-gempa")?.dataset.lpSiap);
+    if (k && !k.hidden && siap) { k.scrollIntoView({behavior: "auto", block: "start"}); k.classList.add("lp-pw-sorot"); } else if (++n < 20) setTimeout(coba, 250); };
+  coba();
+})();
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.pw === "langganan-berubah") tulis(null), gambar(); });
 gambar();
 // tombol hero Pasang aplikasi dan Peringatan dini menggulir ke kartunya (pemilik 25 Nov 2026)
