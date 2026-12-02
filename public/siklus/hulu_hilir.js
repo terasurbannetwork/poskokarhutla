@@ -18,7 +18,8 @@ export const fmtHa = n => !bil(n) ? null : n === 0 ? "0" : n < DERAU_HA ? `~${N1
 export const fmtPersen = n => bil(n) ? `${N1.format(n)} persen` : null;
 export const fmtSelisih = n => !bil(n) ? null : `${n > 0 ? "+" : n < 0 ? "-" : ""}${N1.format(Math.abs(n))} poin`;
 export const fmtMm = n => bil(n) ? `${N0.format(n)} mm` : null;
-export const fmtWib = t => /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t ?? "") ? new Date(t.slice(0, 16) + ":00Z").toLocaleString("id-ID", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC"}).replace(/\./g, ":") + " WIB" : null;
+const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+export const fmtWib = t => /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t ?? "") ? `${Number(t.slice(8, 10))} ${BLN[Number(t.slice(5, 7)) - 1]} ${t.slice(11, 13)}:${t.slice(14, 16)} WIB` : null;   // jam dinding WIB dari pipeline, tanpa formatter angka kedua
 
 /* nama label waktu dengan rentang tahunnya; Y di luar rilis Hansen = tahun kejadian dan sesudahnya belum tercakup (bukan 0) */
 export function namaLabel(doc) {
