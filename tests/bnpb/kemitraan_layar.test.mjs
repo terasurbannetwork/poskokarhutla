@@ -51,7 +51,7 @@ test("cangkang KM statis: tiap .km-w-<kunci> di kemitraan.css cocok KM.RUMPUN da
 });
 
 test("cangkang KM tampilan: tiap berkas mendaftar KM.tampilan dengan bangun dan angka (4 butir) dan menampilkan kosongHtml", () => {
-  assert.deepEqual(readdirSync(AKAR + "public/kemitraan").filter(n => /\.js$/.test(n) && !["inti.js", "konst.js", "hitung.js", "peta.js", "panduan.js", "buku.js", "daftar.js", "masuk.js", "menu.js"].includes(n)).sort(), TAMPILAN.map(t => t + ".js").sort(), "berkas tampilan di public/kemitraan tidak sama dengan 8 tampilan DS §3 + Data lapor");
+  assert.deepEqual(readdirSync(AKAR + "public/kemitraan").filter(n => /\.js$/.test(n) && !["inti.js", "konst.js", "hitung.js", "peta.js", "panduan.js", "buku.js", "daftar.js", "masuk.js", "menu.js", "saya.js", "saya_bp.js", "saya_ag.js"].includes(n)).sort(), TAMPILAN.map(t => t + ".js").sort(), "berkas tampilan di public/kemitraan tidak sama dengan 8 tampilan DS §3 + Data lapor");
   for (const t of TAMPILAN) {
     const s = baca(`public/kemitraan/${t}.js`);
     assert.match(s, new RegExp(`KM\\.tampilan\\.${t}\\s*=\\s*\\{`), `${t}.js tidak mendaftar KM.tampilan.${t}`);
@@ -71,6 +71,19 @@ test("cangkang KM D2 statis: daftar.html dan masuk.html tanpa skrip atau gaya in
     assert.ok(!/—|\bAnda\b|·/.test(js + t), `${h}: em dash, "Anda", atau titik tengah`);
   }
   assert.match(baca("public/kemitraan/daftar.html"), /\/bnpb\/turnstile\.js/);
+});
+
+test("cangkang KM C5 saya statis: saya.html tanpa skrip atau gaya inline, memuat antre bersama, tanpa antrean sendiri, tanpa kode di URL atau teks terlarang", () => {
+  const t = baca("public/kemitraan/saya.html"), js = ["saya.js", "saya_bp.js", "saya_ag.js"].map(f => baca(`public/kemitraan/${f}`));
+  assert.ok(!/<script(?![^>]*\bsrc=)|\sstyle=|\sonclick=/i.test(t), "saya.html: skrip atau gaya inline");
+  for (const f of ["/inti/antre.js", "/inti/antre.css", "/kemitraan/saya.js", "/kemitraan/saya_bp.js", "/kemitraan/saya_ag.js", "/kemitraan/hitung.js"]) assert.ok(t.includes(f), `saya.html tidak memuat ${f}`);
+  assert.ok(t.indexOf("/kemitraan/saya.js") < t.indexOf("/kemitraan/saya_bp.js") && t.indexOf("/kemitraan/saya.js") < t.indexOf("/kemitraan/saya_ag.js"), "saya.js harus dimuat sebelum bagian BP dan AG");
+  const semua = js.join("\n") + t;
+  assert.ok(!/indexedDB|localStorage|confirm\(|prompt\(|alert\(/.test(semua), "antrean sendiri, confirm, prompt, atau alert di halaman saya");
+  assert.ok(!/KM\.tampilan\./.test(semua), "saya tidak boleh mendaftar tampilan");
+  assert.ok(!/—|\bAnda\b|·/.test(semua), "em dash, Anda, atau titik tengah");
+  assert.match(js[0], /credentials: "omit"/, "permintaan kode harus tanpa cookie");
+  assert.match(js[0], /history\.replaceState/, "fragmen kode harus dibuang dari alamat");
 });
 
 /* ---------------- peramban ---------------- */
@@ -438,6 +451,68 @@ if (!CHROME) {
     const m = await dunia.DB.prepare("SELECT status, kelas FROM km_masalah WHERE judul = ?").bind(judul).first();
     assert.equal(m.status, "tervalidasi");
     assert.ok(m.kelas, "kelas harus terisi setelah validasi");
+  });
+
+  const tungguDb = async (sql, nilai, ms = 10000) => { const t0 = Date.now(); for (;;) { const n = (await dunia.DB.prepare(sql).first()).n; if (n === nilai) return n; if (Date.now() - t0 > ms) return n; await new Promise(r => setTimeout(r, 200)); } };
+  const luring = offline => tab.kirim("Network.emulateNetworkConditions", {offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1});
+
+  test("cangkang KM C5 saya BP: kode keluar dari alamat, 3 jawaban diisi tanpa sinyal terkirim tepat sekali saat sinyal kembali, koreksi terkirim; 390 tanpa gulir mendatar", async () => {
+    const tgl = new Date().toISOString().slice(0, 10);
+    const k = await dunia.api("POST", "/api/kemitraan/kunjungan", {kab4: "6211", tanggal: tgl, narasumber: ["bpbd", "warga"], tim: [{nama: "Tim Uji Layar", lapangan: true}]});
+    assert.equal(k.s, 201, k.t);
+    const mulaiK = await dunia.api("POST", `/api/kemitraan/kunjungan/${k.j.id}/status`, {ke: "berjalan"}); assert.equal(mulaiK.s, 200, mulaiK.t);
+    const kode = k.j.tim_kode[0].kode;
+    await tamu(); tab.kosongkanGalat();
+    await buka("/kemitraan/saya#k=" + kode, UKURAN[1]);
+    assert.equal(await tab.eval("location.hash + '|' + location.search"), "|", "fragmen kode harus hilang dari alamat");
+    assert.equal(await tab.eval("sessionStorage.getItem('km_kode')"), kode);
+    await tab.tungguFungsi("!!document.querySelector('#syKerja button[data-id]')", 8000);
+    assert.match(await tab.teks(), /Pulang Pisau/);
+    const lb = await tab.lebihLebar(); assert.ok(lb.sw <= 391, `390: scroll horizontal ${lb.sw}`);
+    assert.ok(!TERLARANG.test(await tab.teks()), "teks terlarang di halaman saya");
+    await tab.eval("document.querySelector('#syKerja button[data-id]').click()");
+    await tab.tungguFungsi("document.querySelectorAll('#syTanya li[data-id]').length >= 3", 8000);
+    assert.deepEqual(galatD2(), [], "galat konsol/CSP di halaman saya BP");
+    await luring(true);
+    await tab.eval(`(() => { const li = document.querySelectorAll('#syTanya li[data-id]');
+      li[0].querySelector('button[data-p="ya"]').click(); li[1].querySelector('button[data-p="sebagian"]').click();
+      const t = li[2].querySelector('textarea'); t.value = 'Catatan uji tanpa sinyal'; t.dispatchEvent(new Event('input', {bubbles: true})); })()`);
+    assert.match(await tab.eval("document.getElementById('syJml').textContent"), /3 jawaban belum disimpan/);
+    await tab.eval("document.getElementById('sySimpan').click()");
+    await tab.tungguFungsi("/3 jawaban tersimpan di perangkat/.test(document.getElementById('sySimpanCatat').textContent)", 6000);
+    assert.equal(await tungguDb("SELECT count(*) n FROM km_jawaban", 0, 800), 0, "tanpa sinyal tidak ada jawaban yang boleh sampai");
+    await luring(false);
+    await tab.eval("window.dispatchEvent(new Event('online'))");
+    assert.equal(await tungguDb("SELECT count(*) n FROM km_jawaban", 3), 3, "3 jawaban harus terkirim saat sinyal kembali");
+    await tab.eval("window.dispatchEvent(new Event('online'))"); await tunggu(800);
+    assert.equal(await tungguDb("SELECT count(*) n FROM km_jawaban", 3, 500), 3, "kiriman ulang tidak boleh menggandakan jawaban");
+    await tab.tungguFungsi("(document.querySelector('.antre-pita') || {hidden: true}).hidden", 6000);
+    /* koreksi angka profil: terkirim langsung */
+    await tab.eval("(() => { document.getElementById('syKBaru').value = '150000'; document.getElementById('syKSumber').value = 'Data BPS kabupaten 2025'; document.getElementById('syKKirim').click(); })()");
+    await tab.tungguFungsi("/menunggu telaah/.test(document.getElementById('syKOk').textContent)", 6000);
+    assert.equal((await dunia.DB.prepare("SELECT count(*) n FROM km_koreksi WHERE kunjungan_id = ?").bind(k.j.id).first()).n, 1);
+    assert.deepEqual(galatD2().filter(g => !/ERR_INTERNET_DISCONNECTED/.test(g)), [], "galat konsol/CSP sesudah kirim");   // satu-satunya galat sah: percobaan kirim saat sengaja tanpa sinyal
+  });
+
+  test("cangkang KM D3 saya AG: kartu panggilan dan profil anggota tampil, tombol 56 px di 390, fragmen kode hilang, tanpa gulir mendatar", async () => {
+    const stub = `(() => { const f = window.fetch, j = o => Promise.resolve(new Response(JSON.stringify(o), {status: 200, headers: {"content-type": "application/json"}}));
+      window.fetch = (u, o) => { const s = String(u);
+        if (s.includes("/api/kemitraan/saya")) return j({jenis: "AG", profil: {nama: "Anggota Uji", status: "diverifikasi", unsur: "dosen", prodi: "Kesehatan Masyarakat", angkatan: 2005, mentor: 1, kampus: "Kampus Uji"}});
+        if (s.includes("/api/relawan/saya") && (!o || !o.method || o.method === "GET")) return j({relawan: {nama: "Anggota Uji", status: "diverifikasi", keahlian: ["medis"]}, penugasan: [{id: "a1", status: "ditawarkan", judul: "Pos kesehatan uji", bencana: "banjir", kab: "Pulang Pisau", prov: "62", mulai: "2026-12-10", catatan: null}], jam: [], jam_sah_menit: 0, pelatihan: []});
+        return f(u, o); }; })()`;
+    await tamu(); tab.kosongkanGalat();
+    for (const uk of [...UKURAN].reverse()) {
+      await buka("/kemitraan/saya#k=" + dunia.kode.relawan, uk, stub);
+      assert.equal(await tab.eval("location.hash"), "", `${uk[0]}: fragmen kode harus hilang`);
+      await tab.tungguFungsi("!!document.querySelector('.km-panggil')", 8000);
+      const t = await tab.teks();
+      assert.match(t, /Anggota Uji/); assert.match(t, /Pos kesehatan uji/); assert.match(t, /Saya siap bertugas/);
+      assert.ok(!TERLARANG.test(t), `${uk[0]}: teks terlarang`);
+      const tinggi = await tab.eval("[...document.querySelectorAll('.km-panggil .ak-tbl')].map(b => Math.round(b.getBoundingClientRect().height))");
+      assert.ok(tinggi.length === 2 && tinggi.every(h => h >= 56), `${uk[0]}: tombol panggilan kurang dari 56 px: ${tinggi}`);
+      const l = await tab.lebihLebar(); assert.ok(l.sw <= uk[0] + 1, `${uk[0]}: scroll horizontal ${l.sw}`);
+      assert.deepEqual(galatD2(), [], `${uk[0]}: galat konsol/CSP di halaman saya AG`);
+    }
   });
 
   /* kontras WCAG dari computed style: warna apa pun yang diterima canvas (oklch, color-mix) diubah ke sRGB lewat piksel */

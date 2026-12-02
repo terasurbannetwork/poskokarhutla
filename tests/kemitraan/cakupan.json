@@ -45,7 +45,10 @@
     "js:kampus.js": "cangkang KM D4 kampus",
     "js:dasbor.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:daftar.js": "cangkang KM D2 daftar",
-    "js:masuk.js": "cangkang KM D2 masuk"
+    "js:masuk.js": "cangkang KM D2 masuk",
+    "js:saya.js": "cangkang KM C5 saya statis",
+    "js:saya_bp.js": "cangkang KM C5 saya BP",
+    "js:saya_ag.js": "cangkang KM D3 saya AG"
   },
   "dikecualikan": {},
   "antre": {}

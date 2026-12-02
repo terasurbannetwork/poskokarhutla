@@ -155,3 +155,21 @@
 .km-ms-skor{font-size:.8125rem;color:var(--ink2);font-variant-numeric:tabular-nums}
 .km-lebar{grid-column:1/-1}
 .km-cekbox{display:flex;align-items:center;gap:8px;min-height:44px}
+
+/* KM-C05 dan KM-D03: halaman saya (BPBD luring, anggota). Mode isi pertanyaan DS §5.5, kartu panggilan DS §5.8; hanya token tema.css */
+.km-sy{display:grid;gap:14px;align-content:start}
+.km-sy h3{margin:0}
+.km-sy form{display:grid;gap:16px;margin-top:8px}
+.km-sy input,.km-sy select{padding:0 18px}
+.km-sy textarea{font:inherit;width:100%;min-height:78px;padding:12px 18px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);resize:vertical}
+.km-redup{opacity:.7}
+.km-isi{gap:18px}
+.km-j{display:grid;gap:10px;margin-top:10px}
+.km-j .ak-seg{justify-self:start}
+.km-panggil{display:grid;gap:12px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.km-panggil-kepala{display:grid;gap:4px;padding:16px 18px;color:var(--on-head);background:var(--head-bg)}
+.km-panggil-kepala h3{font-size:var(--fs-5);color:inherit}
+.km-panggil-kepala small{opacity:.85}
+.km-panggil > .km-ket,.km-panggil > .km-aksi,.km-panggil > .km-catat{margin:0 18px}
+.km-panggil > .km-aksi{padding-bottom:16px}
+.km-panggil .ak-tbl{flex:1 1 140px;min-height:56px;justify-content:center}
