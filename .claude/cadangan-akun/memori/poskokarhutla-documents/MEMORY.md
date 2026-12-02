@@ -51,7 +51,7 @@
 - [Selera teks dan grafik](selera-teks-grafik.md) — paragraphs justified; every chart/figure interactive with hover tooltip (29 Oct)
 - [Hemat token & model](hemat-token-model.md) — Opus plans only; Haiku first, else Sonnet; levers applied 29 Oct (cavemem, 209 skills, rea+hermes off, browseros-neo kept); see HEMAT-TOKEN.md
 - [Direktori tanpa kasus KPK](direktori-tanpa-kasus-kpk.md) — /direktori excludes KPK-linked people, Suharyanto, the deceased; check every harvest
-- [Tanpa Pantau Bencana](tanpa-pantau-bencana.md) — never write "Pantau Bencana" in UI/docs/decks; say Centurisk97
+- [Tanpa Pantau Bencana](tanpa-pantau-bencana.md) — platform = Centurisk97, KECUALI aplikasi /lapor yang resmi bernama Pantau Bencana (K75, keputusan terbaru menang)
 - [Deretan pilihan ujung ke ujung](deretan-pilihan-ujung-ke-ujung.md) — choice rows/segments/filter pills full width, evenly divided, iconed; status colors + Indonesian labels
 - [Direktori semua terhubung](direktori-semua-terhubung.md) — every /direktori record cross-links; person = one profile; new datasets go through hubung.mjs + graf
 - [Bagian dalam kartu](bagian-dalam-kartu.md) — every profile section is its own card; compact rows, icon buttons, no filler, full-width stats
