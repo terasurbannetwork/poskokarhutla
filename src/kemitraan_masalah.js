@@ -27,10 +27,10 @@ export const ALUR_MASALAH = new Set(["diajukan>ditelaah", "diajukan>tervalidasi"
   "tervalidasi>dicocokkan", "dicocokkan>diambil", "tervalidasi>diambil", "diambil>berjalan", "berjalan>selesai", "ditolak>ditelaah"]);
 const ALUR_KUNJUNGAN = new Set(["rencana>berjalan", "rencana>batal", "berjalan>selesai", "berjalan>batal"]);
 const urai = s => { try { return JSON.parse(s); } catch (e) { return null; } };
-const KOLOM_M = "id, kab4, prov, bahaya, aspek, sumber, auto_id, judul, uraian, dampak, kebutuhan, pernah, bukti, lampiran, nilai, skor, kelas, status, induk_id, pengaju, alasan, dibuat, diubah";
+export const KOLOM_M = "id, kab4, prov, bahaya, aspek, sumber, auto_id, judul, uraian, dampak, kebutuhan, pernah, bukti, lampiran, nilai, skor, kelas, status, induk_id, pengaju, alasan, dibuat, diubah";
 const staf = h => h.peran === "ST" || h.peran === "SA";
 /* pengaju (pengenal pemegang kode/akun) hanya untuk staf */
-const bentukM = (r, h) => { const o = {...r, kebutuhan: urai(r.kebutuhan), bukti: urai(r.bukti), lampiran: urai(r.lampiran), nilai: urai(r.nilai)}; if (!staf(h)) delete o.pengaju; return o; };
+export const bentukM = (r, h) => { const o = {...r, kebutuhan: urai(r.kebutuhan), bukti: urai(r.bukti), lampiran: urai(r.lampiran), nilai: urai(r.nilai)}; if (!staf(h)) delete o.pengaju; return o; };
 /* teks bebas dari pengguna: tx (NFC, tanpa kontrol, panjang) lalu bersihTeks Lapor Warga (buang tautan dan nomor HP, tolak kata kasar dan spam). {t} (null bila kosong) atau {galat} */
 const bersihOpsi = (v, maks) => {
   const t = tx(v, maks); if (t === undefined) return {galat: `maksimal ${maks} karakter`};

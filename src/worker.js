@@ -102,6 +102,7 @@ import {RUTE_OPERASI} from "./operasi_udara.js";
 import {RUTE_ISIAN} from "./operasi_isian.js";
 import {RUTE_PB} from "./pb_isian.js";
 import {RUTE_PB_DOK} from "./pb_dokumen.js";
+import {RUTE_PB_MISI} from "./pb_misi.js";
 import {RUTE_PB_RINGKAS} from "./pb_ringkas.js";
 import {RUTE_SEMAI} from "./operasi_semai.js";
 import {RUTE_JARAK_PANDANG} from "./jarak_pandang.js";
@@ -686,6 +687,7 @@ const RUTE = {
   ...RUTE_PB_RINGKAS,   // paritas bencana: papan status darurat dari logbook_sk (src/pb_ringkas.js)
   ...RUTE_SEGEL,   // segel dokumen: GET /api/verifikasi/<kode> publik (src/segel.js, migrasi 0171-0172)
   ...RUTE_PB_DOK,   // paritas bencana: dokumen sitrep, renops, laporan KIB (src/pb_dokumen.js, migrasi 0131)
+  ...RUTE_PB_MISI,   // misi udara: flight plan per jenis misi dan hasilnya (src/pb_misi.js, migrasi 0193)
   ...RUTE_PB,   // paritas bencana: sarana dan fasilitas sasaran (src/pb_isian.js, migrasi 0130)
   ...RUTE_LAPORAN_KARHUTLA,   // Laporan Karhutla otomatis: draf, kirim, verifikasi, kunci, ralat, snapshot (src/laporan_karhutla.js)
   ...RUTE_PANTAU,   // Meja Pantau: antrean kerja harian staf (src/pantau.js)

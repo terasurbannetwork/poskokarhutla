@@ -448,4 +448,4 @@ export const RUTE_PB = {
 };
 
 /* dipakai src/pb_dokumen.js (PB-22): gerbang, badan, laju, pembersih, pemindai pribadi dan wilayah yang sama */
-export {rute, badan, lajuOK, lambat, bersih, RE_PRIBADI, wilayah, idBody, samaTetap};
+export {rute, badan, lajuOK, lambat, bersih, RE_PRIBADI, wilayah, idBody, samaTetap, hmacHex, izinBaca, hariWib, RE_TGL};

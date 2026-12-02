@@ -33,6 +33,7 @@
     "kemitraan_hitung.jaccard": "hitung jaccard dan tokenTeks",
     "kemitraan_hitung.tokenTeks": "hitung jaccard dan tokenTeks",
     "src:kemitraan_masalah.js": "POST masalah: BP kabnya 201",
+    "src:kemitraan_pakar.js": "GET pakar daerah: hak per peran",
     "js:inti.js": "cangkang KM staf: delapan segmen",
     "js:daerah.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:masalah.js": "cangkang KM tampilan: tiap berkas mendaftar",

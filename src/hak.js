@@ -3178,3 +3178,49 @@ export const alunRekapBaris = async (env, {lo, hi, w, id, batas}) => (await env.
   AND NOT EXISTS (SELECT 1 FROM alun_tanda t WHERE t.utas_id = u.id) ORDER BY u.dibuat, u.id LIMIT ?5`).bind(Math.max(lo, w), hi, w, id, batas + 1).all()).results;
 /* AT-11: kabar warga satu kejadian: utas terpasang yang masih tampil dan tidak ditandai */
 export const alunTerpasang = async (env, kejadianId) => { try { return (await env.DB.prepare("SELECT u.id, u.jenis, u.judul, u.bencana, u.kab, u.bantuan, u.dibuat FROM sk_kejadian_sumber s JOIN alun_utas u ON u.id = s.kode WHERE s.kejadian_id = ? AND s.sumber = 'alun' AND s.status = 'terpasang' AND s.dummy = 0 AND u.moderasi = 'tampil' AND u.dummy = 0 AND NOT EXISTS (SELECT 1 FROM alun_tanda t WHERE t.utas_id = u.id) ORDER BY u.dibuat DESC LIMIT 100").bind(kejadianId).all()).results; } catch (e) { if (tanpaTabel(e)) return []; throw e; } };
+
+/* ======================================================================================================================================================
+   Misi Udara MU-11/MU-14 (pb_misi, pb_misi_hasil, migrasi 0193; data/kajian-bnpb/misi-udara/DESAIN-TEKNIS.md 6 sampai 8). Tanpa nama orang, tanpa koordinat di D1.
+   Versi = max+1 dalam SATU INSERT..SELECT per rencana (UNIQUE menutup balapan). Daftar lewat indeks pb_misi_tgl (batas 50). Hapus tidak ada: hanya status. */
+Object.assign(MATRIKS, {pb_misi: {pb_baca: ["baca"], pb_tulis: ["baca", "tambah", "ubah"]}, pb_misi_hasil: {pb_baca: ["baca"], pb_tulis: ["baca", "tambah", "ubah"]}});
+const KOL_PB_MISI = "id, rencana, versi, bencana, misi, tanggal, status, status_zona, tipe, total_km, terbang_mnt, jml_titik, galat, dibuat, diubah";
+export const PB_SQL_MISI = {
+  minta: `INSERT INTO pb_misi (id, rencana, versi, bencana, misi, tanggal, status, tipe, jml_titik, oleh, dibuat, diubah)
+    SELECT ?1, ?2, v, ?3, ?4, ?5, 'diminta', ?6, ?7, ?8, ?9, ?9 FROM (SELECT coalesce(max(versi), 0) + 1 v FROM pb_misi WHERE rencana = ?2) WHERE v <= 99`,
+  satu: `SELECT ${KOL_PB_MISI} FROM pb_misi WHERE id = ?`,
+  rencana: "SELECT bencana, misi, tanggal FROM pb_misi WHERE rencana = ? ORDER BY versi DESC LIMIT 1",
+  daftar: `SELECT ${KOL_PB_MISI} FROM pb_misi WHERE tanggal BETWEEN ?1 AND ?2 AND (?3 = '' OR bencana = ?3) AND (?4 = 1 OR misi <> 'kunjungan') ORDER BY tanggal DESC, dibuat DESC LIMIT 50`,
+  terakhir: "SELECT id, tanggal FROM pb_misi WHERE bencana = ?1 AND status = 'terbit' AND misi <> 'kunjungan' AND tanggal >= ?2 ORDER BY dibuat DESC LIMIT 1",
+  geser: "UPDATE pb_misi SET status = ?3, status_zona = ?4, tipe = coalesce(?5, tipe), total_km = ?6, terbang_mnt = ?7, galat = ?8, diubah = ?9 WHERE id = ?1 AND status = ?2",
+  laju: "SELECT count(*) n FROM pb_misi WHERE oleh = ? AND dibuat > ?",
+  hasil: `INSERT INTO pb_misi_hasil (misi_id, hasil, alasan, muatan_kg, orang, catatan, oleh, dicatat) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8 WHERE EXISTS (SELECT 1 FROM pb_misi WHERE id = ?1 AND status = 'terbit')
+    ON CONFLICT (misi_id) DO UPDATE SET hasil = excluded.hasil, alasan = excluded.alasan, muatan_kg = excluded.muatan_kg, orang = excluded.orang, catatan = excluded.catatan, oleh = excluded.oleh, dicatat = excluded.dicatat`,
+};
+export const pbMisiMinta = (env, p, m, oleh, kini) => sedia(env, p, "pb_misi", "tambah", PB_SQL_MISI.minta).bind(m.id, m.rencana, m.bencana, m.misi, m.tanggal, m.tipe ?? null, m.jml_titik, oleh, kini);
+export const pbMisiById = (env, p, id) => sedia(env, p, "pb_misi", "baca", PB_SQL_MISI.satu).bind(id).first();
+export const pbMisiRencana = (env, p, rencana) => sedia(env, p, "pb_misi", "baca", PB_SQL_MISI.rencana).bind(rencana).first();
+export const pbMisiDaftar = async (env, p, dari, sampai, bencana, kunjungan) => (await sedia(env, p, "pb_misi", "baca", PB_SQL_MISI.daftar).bind(dari, sampai, bencana, kunjungan ? 1 : 0).all()).results;
+export const pbMisiTerakhir = (env, p, bencana, sejak) => sedia(env, p, "pb_misi", "baca", PB_SQL_MISI.terakhir).bind(bencana, sejak).first();
+/* true bila satu baris bergeser dari `dari` ke `ke` */
+export const pbMisiGeser = async (env, p, id, dari, ke, f, kini) => (await sedia(env, p, "pb_misi", "ubah", PB_SQL_MISI.geser)
+  .bind(id, dari, ke, f.zona ?? null, f.tipe ?? null, f.km ?? null, f.mnt ?? null, f.galat ?? null, kini).run()).meta.changes === 1;
+export const pbMisiLaju = async (env, p, oleh, sejak) => (await sedia(env, p, "pb_misi", "baca", PB_SQL_MISI.laju).bind(oleh, sejak).first())?.n ?? 0;
+/* satu baris bila misi berstatus terbit; 0 baris (changes 0) = misi belum terbit atau tak ada */
+export const pbMisiHasil = async (env, p, id, h, oleh, kini) => (await sedia(env, p, "pb_misi_hasil", "tambah", PB_SQL_MISI.hasil)
+  .bind(id, h.hasil, h.alasan, h.muatan_kg, h.orang, h.catatan, oleh, kini).run()).meta.changes > 0;
+
+/* ======================================================================================================================================================
+   Kemitraan Kampus KM-C08 (src/kemitraan_pakar.js; data/kajian-bnpb/kampus/DESAIN-TEKNIS.md 4.3, 5.2). Hak dicek di rute (hakKm: ST/SA tulis; ST, PM, KK, SA, BP kabnya baca).
+   Tiap kueri lewat kunci utama, idx_km_masalah_kab, UNIQUE (masalah_id, akademisi_id), atau idx_km_jejak (tabel, baris). Daftar pakar dan namanya TIDAK di D1: hanya akademisi_id, peringkat, skor, status. */
+export const kmMasalahBaris = (env, id, kolom) => env.DB.prepare(`SELECT ${kolom} FROM km_masalah WHERE id = ? AND dummy = 0`).bind(id).first();
+export const kmPakarStatusKab = async (env, kab4) => (await env.DB.prepare("SELECT m.auto_id, a.akademisi_id, a.status FROM km_masalah_pakar a JOIN km_masalah m ON m.id = a.masalah_id WHERE m.kab4 = ? AND m.dummy = 0 AND a.dummy = 0 AND m.auto_id IS NOT NULL LIMIT 1000").bind(kab4).all()).results;
+export const kmPakarLama = (env, masalahId, aid) => env.DB.prepare("SELECT status FROM km_masalah_pakar WHERE masalah_id = ? AND akademisi_id = ?").bind(masalahId, aid).first();
+export const kmPakarMasalah = async (env, masalahId) => (await env.DB.prepare("SELECT akademisi_id, peringkat, skor, status, diubah FROM km_masalah_pakar WHERE masalah_id = ? AND dummy = 0 ORDER BY peringkat LIMIT 10").bind(masalahId).all()).results;
+export const kmMasalahJejak = async (env, masalahId) => (await env.DB.prepare("SELECT tabel, dari, ke, aksi, oleh, catatan, waktu FROM km_jejak WHERE tabel = 'km_masalah' AND baris = ?1 AND dummy = 0 UNION ALL SELECT tabel, dari, ke, aksi, oleh, catatan, waktu FROM km_jejak WHERE tabel = 'km_masalah_pakar' AND baris >= ?1 || ':' AND baris < ?1 || ';' AND dummy = 0 ORDER BY waktu LIMIT 200").bind(masalahId).all()).results;
+/* satu batch: upsert status pakar + jejak; bila naik, masalah tervalidasi menjadi dicocokkan (jejak hanya bila UPDATE mengubah baris) */
+export const kmPakarTulis = (env, t) => env.DB.batch([
+  env.DB.prepare(`INSERT INTO km_masalah_pakar (id, masalah_id, akademisi_id, peringkat, skor, pecah, status, dihitung, diubah, oleh) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT (masalah_id, akademisi_id) DO UPDATE SET status = excluded.status, diubah = excluded.diubah, oleh = excluded.oleh`).bind(t.id, t.masalah, t.aid, t.peringkat, t.skor, t.pecah, t.ke, t.dihitung, t.kini, t.oleh),
+  env.DB.prepare("INSERT INTO km_jejak (tabel, baris, dari, ke, aksi, oleh, catatan, waktu) VALUES ('km_masalah_pakar', ?, ?, ?, 'status', ?, NULL, ?)").bind(`${t.masalah}:${t.aid}`, t.dari, t.ke, t.oleh, t.kini),
+  ...(t.naik ? [env.DB.prepare("UPDATE km_masalah SET status = 'dicocokkan', diubah = ? WHERE id = ? AND status = 'tervalidasi'").bind(t.kini, t.masalah),
+    env.DB.prepare("INSERT INTO km_jejak (tabel, baris, dari, ke, aksi, oleh, catatan, waktu) SELECT 'km_masalah', ?, 'tervalidasi', 'dicocokkan', 'cocok', ?, NULL, ? WHERE changes() > 0").bind(t.masalah, t.oleh, t.kini)] : [])]);

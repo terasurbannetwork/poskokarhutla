@@ -11,7 +11,7 @@ import {ruteKm, RUTE_KEMITRAAN} from "../../src/kemitraan.js";
 import {tolakOrigin} from "../../src/worker.js";
 import {PERAN} from "../../src/staf.js";
 
-const U = await siapkan("uji-km-gerbang"), uji = berantai();
+const U = await siapkan("uji-km-gerbang", {r2: true}), uji = berantai();
 const PB = {"x-pb": "1"}, JAM = 3600e3, KINI = Date.now();
 const id16 = () => randomBytes(8).toString("hex");
 let ipN = 0; const ip = () => ({"cf-connecting-ip": `10.7.${Math.floor(++ipN / 250)}.${ipN % 250}`});
@@ -124,8 +124,8 @@ uji("pola jalur: :id :rid :aid :kab4 cocok; pola liar 404; metode lain 405", asy
     "/api/kemitraan/masalah/0123456789abcdef/pakar/A123", "/api/kemitraan/masalah/0123456789abcdef/pakar/A1234567890123", "/api/kemitraan/masalah/0123456789abcdef/pakar/A12x45"])
     assert.equal(ruteKm(j.includes("masalah") ? "POST" : "GET", j), null, "pola liar harus tidak cocok: " + j);
   const st = {...MOD2, ...ip()};
-  assert.equal((await U.api("GET", "/api/kemitraan/daerah/6211/pakar", undefined, st)).s, 501, "pola sah + hak sah: sampai ke rute (penampung 501)");
-  assert.equal((await U.api("POST", "/api/kemitraan/masalah/0123456789abcdef/pakar/A5012345", {}, st)).s, 501);
+  assert.equal((await U.api("GET", "/api/kemitraan/daerah/6211/pakar", undefined, st)).s, 200, "pola sah + hak sah: sampai ke rute pakar (KM-C08), R2 kosong = tersedia false");
+  assert.equal((await U.api("POST", "/api/kemitraan/masalah/0123456789abcdef/pakar/A5012345", {}, st)).s, 400, "sampai ke rute pakar: status wajib");
   for (const [m, j] of [["GET", "/api/kemitraan/daerah/62/pakar"], ["GET", "/api/kemitraan/daerah/abcd/pakar"], ["POST", "/api/kemitraan/masalah/xyz/pakar/A5012345"], ["POST", "/api/kemitraan/masalah/0123456789abcdef/pakar/B1"],
     ["GET", "/api/kemitraan/tidak-ada"], ["GET", "/api/kemitraan/saya/lain"]]) {
     const r = await U.api(m, j, m === "POST" ? {} : undefined, st); assert.equal(r.s, 404, `${m} ${j}: harus 404 JSON, dapat ${r.s}`); assert.ok(r.j?.galat, "badan galat JSON");
@@ -140,7 +140,7 @@ uji("CSRF: POST bercookie sesi_kemitraan dari origin asing/kosong ditolak; sama-
   assert.equal((await U.api("POST", j, {}, h({"x-km": "1"}))).s, 403, "origin kosong + cookie sesi_kemitraan (SameSite saja tidak menahan)");
   assert.equal((await U.api("POST", j, {}, h({origin: "null", "x-km": "1"}))).s, 403, "origin null + cookie");
   assert.equal((await U.api("POST", j, {}, h({origin: "http://bnpb.lokal"}))).s, 401, "sama-situs tanpa x-km: sesi KK tidak berlaku untuk kiriman");
-  assert.equal((await U.api("POST", j, {}, h({origin: "http://bnpb.lokal", "x-km": "1"}))).s, 501, "sama-situs + x-km: lolos tolakOrigin dan hakKm (KK), sampai ke penampung");
+  assert.equal((await U.api("POST", j, {}, h({origin: "http://bnpb.lokal", "x-km": "1"}))).s, 403, "sama-situs + x-km: lolos tolakOrigin dan hakKm (KK), sampai ke rute pakar yang hanya untuk ST (403 dari izin, bukan dari CSRF)");
   /* tanpa cookie sesi, kosong tetap diterima seperti semula (kode x-kode / token header tidak lewat cookie) */
   const url = new URL("http://bnpb.lokal/x");
   assert.equal(tolakOrigin(new Request(url, {method: "POST", headers: {cookie: "lain=1"}}), url), null);
