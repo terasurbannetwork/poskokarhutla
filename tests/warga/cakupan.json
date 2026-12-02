@@ -1715,6 +1715,8 @@
     "GET /api/instansi/peta-situs": "peta situs API alias instansi: akun BPBD",
     "HEAD /api/instansi/peta-situs": "peta situs API alias instansi: akun BPBD dengan dan tanpa sesi profil",
     "GET /api/lapor/peringatan/staf/ringkas": "PW-07 staf: tamu 401/403",
+    "GET /api/lapor/peringatan/resmi/ringkas": "rute staf resmi: ringkas dan jeda hanya untuk admin atau staf Pusdalops",
+    "POST /api/lapor/peringatan/resmi/jeda": "rute staf resmi: ringkas dan jeda hanya untuk admin atau staf Pusdalops",
     "POST /api/lapor/peringatan/staf/jeda": "PW-07 staf: tamu 401/403",
     "GET /api/lapor/peringatan/cari": "kunci publik tersedia bila VAPID",
     "GET /api/lapor/peringatan/kunci": "kunci publik tersedia bila VAPID",
