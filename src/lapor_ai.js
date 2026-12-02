@@ -1467,7 +1467,7 @@ const RUTE = {
   "GET /api/lapor/kabar": kabarGet,
   "POST /api/lapor/kabar/:x": kabarTerkirim,
   ...buatRutePeringatan({wilayah: wilayahDari, muat: muatAset}),   // peringatan dini warga (paket pwa-peringatan, PW-06, PW-09)
-  ...buatRuteRisiko({wilayah: wilayahDari, muat: muatAset, levelGunung: H.laporLevelGunung}),   // Risiko di Lokasi Saya (lapor-prabencana PI-02): koordinat hanya di badan POST, tidak disimpan
+  ...buatRuteRisiko({wilayah: wilayahDari, muat: muatAset, levelGunung: H.laporLevelGunung, laju: lajuIP}),   // Risiko di Lokasi Saya (lapor-prabencana PI-02): koordinat hanya di badan POST, tidak disimpan
   "GET /api/lapor/meja": mejaDaftar,
   "GET /api/lapor/respons": responsGet,
   "GET /api/lapor/meja/:x": mejaGet,

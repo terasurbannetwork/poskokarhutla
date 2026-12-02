@@ -153,11 +153,13 @@ const json = (kode, isi) => new Response(JSON.stringify(isi), {status: kode, hea
 async function bacaBadan(req) { try { const t = await req.text(); if (t.length > 2000) return null; const o = JSON.parse(t || "null"); return o && typeof o === "object" && !Array.isArray(o) ? o : null; } catch { return null; } }
 
 /* Rute POST /api/lapor/risiko: badan {lat, lon} atau {desa} -> risiko; badan {cari} -> {hasil: [{kode, desa, kec, kab}]}. deps: {muat: env -> (path -> Promise<json>), wilayah: env -> cari, levelGunung?: env -> Promise<{dibuat, gunung}>,
-   laju?: (env, req, aksi, batas, kini) -> Response|null (bawaan lajuIP), tindakan?: env -> bool (bawaan env.PI_TINDAKAN === "1")}.
+   laju: (env, req, aksi, batas, kini) -> Response|null (lajuIP src/bnpb.js, wajib), tindakan?: env -> bool (bawaan env.PI_TINDAKAN === "1")}.
    Tidak ada console.* di jalur ini: badan permintaan tidak pernah tercatat. */
 export function buatRuteRisiko(deps) {
-  const laju = deps.laju || ((...a) => import("./bnpb.js").then(m => m.lajuIP(...a))),   /* impor malas: bnpb.js -> worker.js, jadi mesin lokal (scripts/lapor/lokal.mjs) bisa memuat berkas ini tanpa lingkaran impor */
-    tindakanNyala = deps.tindakan || (env => env?.PI_TINDAKAN === "1");
+  /* laju wajib disuntikkan pemanggil (src/lapor_ai.js memberi lajuIP src/bnpb.js). Berkas ini tidak mengimpor bnpb.js, baik statis (lingkaran impor
+     di mesin lokal) maupun import() dinamis (bundel Worker gagal mulai: "Top-level await in module is unsettled", terbit 2 Des 2026). */
+  if (typeof deps.laju !== "function") throw new Error("buatRuteRisiko: deps.laju wajib (lajuIP)");
+  const laju = deps.laju, tindakanNyala = deps.tindakan || (env => env?.PI_TINDAKAN === "1");
   let envKini = null;
   const tembolok = muatTembolok(p => deps.muat(envKini)(p));   // satu tembolok per isolat; pemuat aset diambil dari env permintaan saat tembolok kosong
   const muatDari = env => p => { envKini = env; return tembolok(p); };

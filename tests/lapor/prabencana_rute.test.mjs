@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import "../../src/worker.js";   // worker dulu: modul saling impor (pola tests/lapor/hilang_rute)
 import {buatWilayah} from "../../src/lapor_wilayah.js";
 import {buatRuteRisiko} from "../../src/lapor_risiko.js";
+import {lajuIP} from "../../src/bnpb.js";
 import {DESA_A, DESA_C, muatRekaan, LEVEL_SEGAR} from "./fixtures/prabencana/rekaan.mjs";
 
 /* D1 tiruan: hanya dua pernyataan lajuIP (hitung dan catat) atas laju_bnpb */
@@ -21,7 +22,7 @@ function d1Laju() {
 }
 const siapkan = () => {
   const muat = muatRekaan(), wil = buatWilayah(muat), DB = d1Laju();
-  const rute = buatRuteRisiko({muat: () => muat, wilayah: () => wil, levelGunung: async () => LEVEL_SEGAR});
+  const rute = buatRuteRisiko({muat: () => muat, wilayah: () => wil, levelGunung: async () => LEVEL_SEGAR, laju: lajuIP});
   return {f: rute["POST /api/lapor/risiko"], env: {DB, IP_SALT: "garam-uji"}, DB, muat};
 };
 const minta = (badan, {pb = true, ip = "203.0.113.7", url = "https://contoh.invalid/api/lapor/risiko"} = {}) =>
