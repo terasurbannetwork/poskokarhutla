@@ -17,7 +17,7 @@
   .hh-lembar h3{margin:14px 0 6px;font-size:11pt;text-transform:none;break-after:avoid}
   .hh-lembar header p,.hh-lembar footer{margin:0 0 8px;color:var(--ink2);font-size:9pt}
   .hh-lembar table{width:100%;border-collapse:collapse}
-  .hh-lembar th,.hh-lembar td{border:1px solid var(--line);padding:3px 5px;text-align:left;font-size:9pt}
+  .hh-lembar th,.hh-lembar td{border:1px solid var(--line);padding:3px 5px;text-align:center;font-size:9pt}
   .hh-lembar .hh-batang{display:none}
   .hh-lembar tr{break-inside:avoid}
 }
