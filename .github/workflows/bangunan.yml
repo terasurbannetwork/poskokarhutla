@@ -26,6 +26,10 @@ env:
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+# Hak minimal: tidak ada langkah yang git push/commit atau memanggil API GitHub; hasil ke R2/Cloudflare lewat secret sendiri.
+permissions:
+  contents: read
+
 jobs:
   # Matriks per kelompok pulau: bangunan.py --prov hanya memuat ubin provinsi itu, dan grid/halus per provinsi
   # identik dengan jalan --semua (ubin yang melintasi dua kelompok diunduh dua kali, hasilnya per provinsi tetap).

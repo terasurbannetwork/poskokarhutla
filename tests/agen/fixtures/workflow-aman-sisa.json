@@ -3,13 +3,7 @@
   "masukan|data.yml": 2,
   "masukan|gsmap_musim.yml": 4,
   "masukan|laporan-harian.yml": 1,
-  "masukan|titik.yml": 2,
-  "permissions|akademisi.yml": 1,
-  "permissions|bangunan.yml": 1,
-  "permissions|direktori-bulanan.yml": 1,
-  "permissions|himawari.yml": 1,
-  "permissions|siklus.yml": 1,
-  "permissions|titik.yml": 1
+  "masukan|titik.yml": 2
  },
  "injeksi_tampung": {}
 }

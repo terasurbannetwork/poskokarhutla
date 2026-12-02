@@ -94,7 +94,7 @@ const Berita = {
     const side = $("#brPeta")?.parentElement.querySelector(".bp-side:not(.bp-news)"); if (!side) return;
     const pv = this.provPeta || "", kb = {};
     for (const a of this.artikel7()) { if (!a.kab?.length || (pv && !a.kab[0].startsWith(pv + "|"))) continue; kb[a.kab[0]] = (kb[a.kab[0]] || 0) + 1; }
-    side.querySelector("h4").innerHTML = pv ? `<button class="bp-back" data-bpall title="Semua provinsi">‹</button>${esc(namaProv(pv))}` : "Kabupaten paling diberitakan";
+    side.querySelector("h4").innerHTML = pv ? `<button class="bp-back" data-bpall title="Semua provinsi" aria-label="Semua provinsi">‹</button>${esc(namaProv(pv))}` : "Kabupaten paling diberitakan";
     side.querySelector(".bp-ls").innerHTML = Object.entries(kb).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, n], i) => { const kp = k.split("|");
       return `<li><button data-bpk="${esc(k)}" class="${k === this._bpPilih ? "on" : ""}"><span class="bp-no">${i + 1}</span><span class="bp-nm"><b>${esc(kp[1])}</b><small>${esc(namaProv(kp[0]))}</small></span><i style="background:${this.BIRU}"></i><em>${fmt(n)}</em></button></li>`; }).join("") || `<li class="kosong" style="padding:12px">Belum ada berita.</li>`; },
   pilihProvPeta(pv) { this.provPeta = pv; this.isiKiri(); this.panelBerita(pv || null); },

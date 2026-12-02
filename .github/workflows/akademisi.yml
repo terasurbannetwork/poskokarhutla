@@ -17,6 +17,10 @@ concurrency:
   group: akademisi
   cancel-in-progress: false
 
+# Hak minimal: tidak ada langkah yang git push/commit atau memanggil API GitHub; hasil ke R2/Cloudflare lewat secret sendiri.
+permissions:
+  contents: read
+
 jobs:
   perbarui:
     runs-on: ubuntu-latest

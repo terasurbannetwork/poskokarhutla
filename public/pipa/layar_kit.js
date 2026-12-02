@@ -283,7 +283,7 @@ export function formGerak(kit, {rencana = false, alasan = null, peran = peranSay
     <label data-g="angkut">Pengangkut <select name="pengangkut"><option value="">Pilih</option>${MEDAN.gerak.pengangkut.pilihan.map(p => `<option value="${p}">${esc(TEKS_PENGANGKUT[p] ?? p)}</option>`).join("")}</select></label>
     <label data-g="minta">Permintaan dari <input name="permintaan_dari" maxlength="${MEDAN.gerak.permintaan_dari.maks}"></label>
     <label>Catatan <textarea name="catatan" rows="2" maxlength="${MEDAN.gerak.catatan.maks}"></textarea></label>
-    <div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama"></button></div>`;
+    <div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama">${esc(opsi[0].alasan === "koreksi" ? "Simpan koreksi" : label(opsi[0]))}</button></div>`;
   const q = n => f.querySelector(`[data-g="${n}"]`), sel = () => opsi.find(o => `${o.alasan}:${o.ke_status}` === f.elements.gerak.value) || opsi[0], kirim = f.querySelector("button[type=submit]");
   /* chrome seketika: bidang yang relevan muncul atau hilang di handler, tanpa kerja berat */
   const sesuaikan = () => {

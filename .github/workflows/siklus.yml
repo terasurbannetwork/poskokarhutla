@@ -41,6 +41,10 @@ env:
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   BASIS: https://centurisk97.id
 
+# Hak minimal: tidak ada langkah yang git push/commit atau memanggil API GitHub; hasil ke R2/Cloudflare lewat secret sendiri.
+permissions:
+  contents: read
+
 jobs:
   harian:
     if: github.event_name == 'schedule' && github.event.schedule == '50 3 * * *'

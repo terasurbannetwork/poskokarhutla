@@ -4824,7 +4824,7 @@ const Berita = {
     const D = this.d, side = $("#brPeta")?.parentElement.querySelector(".bp-side:not(.bp-news)"); if (!side) return;
     const t0 = Object.keys(D.harian).sort().slice(-7)[0], pv = this.provPeta || "", kb = {};
     for (const a of D.artikel) { if (a.tgl.slice(0, 10) < t0 || !a.kab?.length || (pv && !a.kab[0].startsWith(pv + "|"))) continue; const o = kb[a.kab[0]] ||= {k: a.kab[0], n: 0, s: 0}; o.n++; o.s += a.situasi; }
-    side.querySelector("h4").innerHTML = pv ? `<button class="bp-back" data-bpall title="Semua provinsi">‹</button>${esc(namaProv(pv))}` : "Kabupaten paling diberitakan";
+    side.querySelector("h4").innerHTML = pv ? `<button class="bp-back" data-bpall title="Semua provinsi" aria-label="Semua provinsi">‹</button>${esc(namaProv(pv))}` : "Kabupaten paling diberitakan";
     side.querySelector(".bp-ls").innerHTML = Object.values(kb).sort((a, b) => b.n - a.n).slice(0, 30).map((o, i) => { const [nl, nw] = this.lbl(o.s / o.n), kp = o.k.split("|");
       return `<li><button data-bpk="${esc(o.k)}" class="${o.k === this._bpPilih ? "on" : ""}"><span class="bp-no">${i + 1}</span><span class="bp-nm"><b>${esc(kp[1])}</b><small>${esc(namaProv(kp[0]))}</small></span><i style="background:${nw}" title="nada ${nl}"></i><em>${fmt(o.n)}</em></button></li>`; }).join("") || `<li class="kosong" style="padding:12px">Belum ada berita.</li>`;
   },
@@ -5610,7 +5610,7 @@ const Posko = {
         <td class="n num">${fmt(x.kompleks.length)}</td><td class="n num">${fmt(x.prioritas)}</td><td class="n num">${fmt(x.jarak_rata)}</td><td style="white-space:normal;font-size:12px;min-width:220px">${this.dukung(x) || "–"}</td>
         <td class="n num">${x.kompleks.length ? reguPosko(x) : 1}</td><td class="n num">${rpc(anggaran(S.semuaPosko.get(x.id)).total)}</td>
         <td><button class="link" data-rinci="${x.id}">Rincian</button> <button class="link" data-lihat="${x.id}">Peta</button></td></tr>`).join("") || `<tr><td colspan="10" class="kosong">Belum ada cluster siaga atau prioritas.</td></tr>`}</tbody></table></div>
-      <div class="pager">${jml > 1 ? `Halaman ${this.hal + 1} dari ${jml} ${this.hal > 0 ? `<button class="btn sec" data-h="${this.hal - 1}">‹</button>` : ""}${this.hal < jml - 1 ? `<button class="btn sec" data-h="${this.hal + 1}">›</button>` : ""}` : ""}</div>`;
+      <div class="pager">${jml > 1 ? `Halaman ${this.hal + 1} dari ${jml} ${this.hal > 0 ? `<button class="btn sec" data-h="${this.hal - 1}" aria-label="Sebelumnya">‹</button>` : ""}${this.hal < jml - 1 ? `<button class="btn sec" data-h="${this.hal + 1}" aria-label="Berikutnya">›</button>` : ""}` : ""}</div>`;
     el.querySelector("#asumsi").addEventListener("change", e => { const i = e.target.closest("[data-a]"); if (!i) return;
       ASUMSI[i.dataset.a] = i.type === "checkbox" ? i.checked : Math.max(0, +i.value); simpanLokal("pk-asumsi2", ASUMSI); nanti(() => this.render()); });
     $("#pkProv").onchange = e => { const P = PilihCantik.nilai(e.target); this.prov = P.join(","); this.hal = 0; if (P.length === 1) turun(P[0]); else naik(0); nanti(() => this.render()); };

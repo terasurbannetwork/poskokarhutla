@@ -319,7 +319,7 @@ function dBuka(ctx) {
   D.root = nodeDari(`<div class="sf-kn" id="sfDrKn"></div>`); ctx.el.kanan.append(D.root);
   D.bawah = nodeDari(`<div class="sf-bw sf-bw-d"><div class="sf-gr" id="sfDrGr"></div><div class="sf-det"><div class="sf-fh"><span class="sf-pill">Deteksi</span><em id="sfDetN"></em></div><div id="sfDet" class="sf-dl"></div></div></div>`); ctx.el.bawah.append(D.bawah);
   D.pip = nodeDari(`<div class="sf-pip" id="sfPip"><div class="sf-vid"><div class="sf-eo" id="sfEo"></div><canvas class="sf-ir" id="sfIr" width="224" height="150"></canvas><div class="sf-hud" id="sfHud"></div></div>
-    <div class="sf-bar"><b id="sfPipN"></b><span class="sf-seg"><button type="button" data-a="eo">EO</button><button type="button" data-a="ir">IR</button></span><button type="button" class="sf-chip" data-a="pal"></button><span class="sf-fill"></span>
+    <div class="sf-bar"><b id="sfPipN"></b><span class="sf-seg"><button type="button" data-a="eo">EO</button><button type="button" data-a="ir">IR</button></span><button type="button" class="sf-chip" data-a="pal">Citra</button><span class="sf-fill"></span>
     <button type="button" class="sf-ib" data-a="zm" aria-label="Perkecil zoom">${IKN.min}</button><span id="sfZm">1,0×</span><button type="button" class="sf-ib" data-a="zp" aria-label="Perbesar zoom">${IKN.plus}</button><button type="button" class="sf-ib" data-a="full" aria-label="Layar penuh">${IKN.penuh}</button><button type="button" class="sf-ib" data-a="tutup" aria-label="Tutup kamera">${IKN.x}</button></div></div>`);
   ctx.el.peta.append(D.pip);
   D.pip.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a;
