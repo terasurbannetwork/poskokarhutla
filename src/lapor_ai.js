@@ -45,6 +45,7 @@ const BATAS_PESAN = [[MENIT, 30], [JAM, 100], [HARI, 300]],   // pemilik 27 Nov 
 const SELESAI = new Set(["terkirim", "batal", "kedaluwarsa", "cari_terkirim", "temu_terkirim", "kg_terkirim"]);
 /* Lapor Kegiatan (lapor-prabencana PI-06, PI-07): SQL lapor_kegiatan di src/hak.js (kg*). Fail-closed: tanpa fungsi itu (hak.js belum disambung) mode kegiatan tertutup di mesin
    dan rute meja kegiatan menjawab 503, jadi tidak ada laporan yang diterima tanpa tempat menyimpannya. */
+export const KG_SIMPAN_HARI = 730;   // bawaan sementara: 2 tahun, sama dengan transkrip dan foto laporan warga (KEAMANAN-PRIVASI induk)
 const kgSiap = () => ["kgStmtTambah", "kgStmtRiwayat", "kgDaftar", "kgNomor", "kgRiwayat", "kgStmtPindah", "kgStmtRiwayatJikaBerubah"].every(f => typeof H[f] === "function");
 const MAKS_KEGIATAN_HARI = 5;
 const HDR = {"cache-control": "private, no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer"};
@@ -766,6 +767,14 @@ export async function bersihkanLapor(env, kini = Date.now()) {
   await H.ljKabarBersih(env, H.pelakuLpCron, kini - 864e5, kini - 30 * 864e5, kini - 7 * 864e5).catch(e => tabelBelum(e) || console.error("lj_kabar", e?.message));   // LJ-11: pembuka dan tim belum terkirim >1 hari (token mentah), lain belum terkirim >7 hari, terkirim >30 hari
   await bersihSesiLanjut(env, kini).catch(e => console.error("lj_sesi", e?.message));   // draf WA tahap 2 lebih dari 24 jam (LJ-05)
   await sapuDrafYatim(env, kini).catch(e => console.error("lj_draf", e?.message));   // foto draf R2 yatim lebih dari 2 hari (LJ-19)
+  try {   // Lapor kegiatan: uraian dan foto dikosongkan sesudah 2 tahun (lapor-prabencana KEAMANAN-PRIVASI); berkas R2 dulu, baru barisnya
+    const batas = kini - KG_SIMPAN_HARI * HARI;
+    for (const r of await H.kgLama(env, H.pelakuLpCron, batas)) {
+      let foto = []; try { foto = JSON.parse(r.foto || "[]"); } catch {}
+      if (foto.length && env.MEDIA) await env.MEDIA.delete(foto.filter(id => /^[0-9a-f]{16}$/.test(String(id))).map(id => `lapor/foto/${id}.jpg`));
+      await H.kgKosongkan(env, H.pelakuLpCron, r.nomor, batas);
+    }
+  } catch (e) { if (!tabelBelum(e)) console.error("lapor_kegiatan_retensi", e?.message); }
   await hapusPribadiLama(env, kini).then(h => h && h.berkas && console.log("lj_pribadi", JSON.stringify(h))).catch(e => console.error("lj_pribadi", e?.message));   // data pribadi 5 tahun sesudah penutupan (LJ-17, D23)
   if (!env.MEDIA) return {lewat: "tanpa R2 MEDIA"};
   let basi; try { basi = await H.lpUnggahBasi(env, H.pelakuLpCron, kini - UNGGAH_BASI); } catch (e) { if (tabelBelum(e)) return {lewat: "migrasi 0158 belum diterapkan"}; throw e; }
@@ -963,7 +972,7 @@ async function usulkan(env, req, h, baris, t, kini) {
 /* ---------------- Lapor Kegiatan di meja (lapor-prabencana D26, D28, KEAMANAN-PRIVASI matriks hak) ----------------
    BNPB melihat semua; BPBD hanya laporan yang sudah diteruskan ke kab/kotanya (cakupanMeja + dalamWilayah, aturan wilayah yang sama dengan laporan kejadian).
    Identitas pelapor hanya untuk BNPB. Aksi: lihat, status, teruskan (D97, hanya BNPB). Tidak publik, tidak membuat kejadian, tidak ke Buku Besar. */
-const lihatKg = (c, r) => !!r && lihatKegiatan(c, wilayahKegiatan(r), r.status);
+const lihatKg = (c, r) => !!r && lihatKegiatan(c, wilayahKegiatan(r), r.status, !!r.pernah_diteruskan);
 async function barisKegiatan(env, c) {
   if (!kgSiap()) return [];
   const rows = await bacaTabel(() => H.kgDaftar(env, STAF, {prov: c.jenis === "bpbd" ? c.prov : null}), []);   // sebelum migrasi 0197: kosong

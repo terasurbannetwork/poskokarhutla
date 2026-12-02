@@ -1794,7 +1794,7 @@ Object.assign(MATRIKS, {
   lapor_foto:          {lp_pelapor: ["baca", "tambah"], lp_publik: ["baca"], lp_staf: ["baca"], lp_mesin: ["baca"]},
   lapor_tiket:         {lp_pelapor: ["baca", "tambah"], lp_publik: ["baca"], lp_staf: ["baca", "ubah"], lp_mesin: ["baca"]},
   lapor_tiket_riwayat: {lp_pelapor: ["tambah"], lp_publik: ["baca"], lp_staf: ["baca", "tambah"], lp_mesin: ["baca"]},
-  lapor_kegiatan:      {lp_pelapor: ["tambah"], lp_staf: ["baca", "ubah"]},   // Lapor Kegiatan (lapor-prabencana D26, migrasi 0197): tidak publik
+  lapor_kegiatan:      {lp_pelapor: ["tambah"], lp_staf: ["baca", "ubah"], lp_cron: ["baca", "ubah"]},   // lp_cron: uraian dan foto dikosongkan sesudah 2 tahun (KEAMANAN-PRIVASI lapor-prabencana, bawaan sementara induk)   // Lapor Kegiatan (lapor-prabencana D26, migrasi 0197): tidak publik
   lapor_kegiatan_riwayat: {lp_pelapor: ["tambah"], lp_staf: ["baca", "tambah"]},
   lapor_balasan:       {lp_publik: ["baca"], lp_staf: ["baca", "tambah"], lp_mesin: ["baca"]},
   lapor_kabar:         {lp_pelapor: ["baca"], lp_staf: ["tambah"], lp_mesin: ["baca", "tambah", "ubah"]},
@@ -2126,7 +2126,7 @@ export const lpStmtRiwayatJikaBerubah = (env, p, nomor, dari, ke, catatan, pelak
 export const lpStmtKabarJikaBerubah = (env, p, wa, nomor, jenis, teks, kini) => sedia(env, p, "lapor_kabar", "tambah",
   "INSERT INTO lapor_kabar (wa, nomor, jenis, teks, dibuat) SELECT ?1, ?2, ?3, ?4, ?5 WHERE changes() > 0").bind(wa, nomor, jenis, String(teks).slice(0, 2000), kini);
 /* ---- Lapor Kegiatan (lapor-prabencana PI-05..07, migrasi 0197): tidak publik, nomor WA dibaca dari lapor_sesi hanya untuk staf ---- */
-const KG_KOLOM = "k.nomor, k.sesi_id, k.arah, k.kategori, k.desa_kode, k.kab_kode, k.kab_nama, k.lokasi_teks, k.lat, k.lon, k.waktu, k.uraian, k.dihubungi, k.foto, k.status, k.dibuat, k.diubah, s.wa, pl.nama, pl.peran";
+const KG_KOLOM = "k.nomor, k.sesi_id, k.arah, k.kategori, k.desa_kode, k.kab_kode, k.kab_nama, k.lokasi_teks, k.lat, k.lon, k.waktu, k.uraian, k.dihubungi, k.foto, k.status, k.dibuat, k.diubah, s.wa, pl.nama, pl.peran, EXISTS (SELECT 1 FROM lapor_kegiatan_riwayat h WHERE h.nomor = k.nomor AND h.ke = 'diteruskan') pernah_diteruskan";
 const KG_DARI = "FROM lapor_kegiatan k LEFT JOIN lapor_sesi s ON s.id = k.sesi_id LEFT JOIN lapor_pelapor pl ON pl.wa = s.wa";
 export const kgStmtTambah = (env, p, b, kini, g = false) => sedia(env, p, "lapor_kegiatan", "tambah",
   lpIns(g, "", "lapor_kegiatan", "nomor, sesi_id, arah, kategori, desa_kode, kab_kode, kab_nama, lokasi_teks, lat, lon, waktu, uraian, dihubungi, foto, dibuat"))
@@ -2144,6 +2144,12 @@ export const kgStmtPindah = (env, p, nomor, dari, ke, kini) => sedia(env, p, "la
   "UPDATE lapor_kegiatan SET status = ?3, diubah = ?4 WHERE nomor = ?1 AND status = ?2").bind(nomor, dari, ke, kini);
 export const kgStmtRiwayatJikaBerubah = (env, p, nomor, dari, ke, catatan, pelaku, kini) => sedia(env, p, "lapor_kegiatan_riwayat", "tambah",
   "INSERT INTO lapor_kegiatan_riwayat (nomor, dari, ke, catatan, pelaku, waktu) SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE changes() > 0").bind(nomor, dari, ke, catatan, pelaku, kini);
+/* retensi (bawaan sementara 2 tahun, sama dengan transkrip dan foto laporan warga di paket induk): uraian bisa memuat nama, foto bisa memuat wajah.
+   Yang tetap: nomor, arah, kategori, wilayah, status, waktu. Paling banyak 100 baris per putaran; foto dihapus dari R2 oleh pemanggil sebelum baris dikosongkan. */
+export const kgLama = async (env, p, batas) => (await sedia(env, p, "lapor_kegiatan", "baca",
+  "SELECT nomor, foto FROM lapor_kegiatan WHERE dibuat < ?1 AND (uraian IS NOT NULL OR foto IS NOT NULL) ORDER BY dibuat LIMIT 100").bind(batas).all()).results;
+export const kgKosongkan = (env, p, nomor, batas) => sedia(env, p, "lapor_kegiatan", "ubah",
+  "UPDATE lapor_kegiatan SET uraian = NULL, foto = NULL WHERE nomor = ?1 AND dibuat < ?2").bind(nomor, batas).run();
 export const lpStmtBalasan = (env, p, nomor, teks, oleh, kini) => sedia(env, p, "lapor_balasan", "tambah", "INSERT INTO lapor_balasan (nomor, teks, oleh, waktu) VALUES (?1, ?2, ?3, ?4)").bind(nomor, teks, oleh, kini);
 export const lpStmtKabar = (env, p, wa, nomor, jenis, teks, url, kini) => sedia(env, p, "lapor_kabar", "tambah",
   "INSERT INTO lapor_kabar (wa, nomor, jenis, teks, url, dibuat) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(wa, nomor, jenis, String(teks).slice(0, 2000), url ?? null, kini);
@@ -2950,11 +2956,11 @@ export const alatSihkaStatus = async env => (await env.DB.prepare("SELECT isi FR
 export const alatSihkaRiwayat = async (env, pos, kini) => (await env.DB.prepare(SQL_RIWAYAT).bind(pos, Math.floor(kini / 1000), kini).first())?.isi;
 /* Risiko di Lokasi Saya (paket lapor-prabencana, D9): level gunung api terkini + waktu tarik terakhir, hanya baca data publik PVMBG.
    Tabel belum ada (migrasi 0021) = null, kartu menulis "status gunung api sedang tidak terbaca". */
-export const laporLevelGunung = async env => {
+export const laporLevelGunung = async (env, nama) => {
   try {
     const s = await env.DB.prepare("SELECT dibuat FROM cuaca_sumber WHERE kunci = 'gunungapi'").first();
-    const g = (await env.DB.prepare("SELECT nama, level FROM gunungapi_level LIMIT 400").all()).results;
-    return {dibuat: s ? s.dibuat : null, gunung: g};
+    const g = await env.DB.prepare("SELECT nama, level FROM gunungapi_level WHERE nama = ?").bind(String(nama || "").slice(0, 80)).first();   // satu gunung, lewat kunci utama
+    return {dibuat: s ? s.dibuat : null, gunung: g ? [g] : []};
   } catch (e) { return null; }
 };
 

@@ -190,6 +190,10 @@ test("U12 BPBD hanya melihat laporan kegiatan yang sudah diteruskan ke kab/kotan
   assert.ok(lihat(prov, {status: "diteruskan", kab_kode: "3202", desa_kode: null}), "provinsi melihat kab di provinsinya");
   assert.equal(lihat(prov, {status: "diteruskan", kab_kode: "3301", desa_kode: null}), false, "provinsi lain");
   assert.equal(lihatKegiatan(kab, null, "diteruskan"), false, "tanpa wilayah hanya BNPB");
+  const w = wilayahKegiatan(baris({}));
+  assert.equal(lihatKegiatan(kab, w, "tidak_valid", false), false, "ditolak BNPB sebelum diteruskan: tidak tampil di meja BPBD");
+  assert.ok(lihatKegiatan(kab, w, "tidak_valid", true), "diteruskan lalu ditandai tidak valid: tetap tampil untuk BPBD wilayahnya");
+  assert.equal(lihatKegiatan(cakupanMeja({jenis: "pemkab", tingkat: "kab", prov: "33", kab: "33.01", status: "aktif", wilayah: "Kabupaten Cilacap"}), w, "tidak_valid", true), false, "kab lain tetap tidak");
 });
 
 /* server lokal: alur web lengkap, meja memuat KG-, BNPB meneruskan, BPBD lalu melihat dan tidak bisa meneruskan */

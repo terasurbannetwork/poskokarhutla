@@ -37,10 +37,15 @@ export function kelasDigit(baseline, i) {
 }
 
 /* gunung api terdekat dalam 50 km. status: "ada" | "tidak_ada" | "tidak_terbaca". Level hanya dari D1 (levelGunung), koordinat dan radius dari aset. */
-export function gunungTerdekat(titik, statusAset, level, kini, dariDesa) {
+/* gunung terdekat dalam 50 km dari aset (tanpa level); undefined = aset tidak terbaca, null = tidak ada */
+export function calonGunung(titik, statusAset) {
   const daftar = Array.isArray(statusAset?.gunung) ? statusAset.gunung.filter(g => Number.isFinite(g?.lat) && Number.isFinite(g?.lon) && g.nama) : null;
-  if (!daftar || !titik) return {status: "tidak_terbaca", gunung: null, kalimat: "Status gunung api sedang tidak terbaca."};
-  const calon = daftar.map(g => ({g, j: haversineKm(titik, g)})).filter(x => x.j <= GUNUNG_KM).sort((a, b) => a.j - b.j)[0];
+  if (!daftar || !titik) return undefined;
+  return daftar.map(g => ({g, j: haversineKm(titik, g)})).filter(x => x.j <= GUNUNG_KM).sort((a, b) => a.j - b.j)[0] || null;
+}
+export function gunungTerdekat(titik, statusAset, level, kini, dariDesa) {
+  const calon = calonGunung(titik, statusAset);
+  if (calon === undefined) return {status: "tidak_terbaca", gunung: null, kalimat: "Status gunung api sedang tidak terbaca."};
   if (!calon) return {status: "tidak_ada", gunung: null, kalimat: `Tidak ada gunung api dalam ${GUNUNG_KM} km dari ${dariDesa ? "tengah desa ini" : "lokasi ini"}.`};
   const dibuat = level ? (typeof level.dibuat === "number" ? level.dibuat : Date.parse(level.dibuat)) : NaN;
   const basi = !level || (typeof level.basi === "boolean" ? level.basi : !Number.isFinite(dibuat) || kini - dibuat > BASI_MENIT * 60e3);
@@ -92,7 +97,7 @@ export function risikoTitik(masukan, data = {}) {
   };
 }
 
-/* I/O: muat data lalu hitung. deps: {muat(path) -> Promise<json>, wilayah: cari (dengan .pusat), levelGunung?: () -> Promise<{dibuat, gunung:[{nama, level}]}>, tindakan: bool}.
+/* I/O: muat data lalu hitung. deps: {muat(path) -> Promise<json>, wilayah: cari (dengan .pusat), levelGunung?: (nama) -> Promise<{dibuat, gunung:[{nama, level}]}>, tindakan: bool}.
    Kembali [kode, isi]. Tembolok per isolat dipegang pemanggil (muatTembolok). */
 export async function hitungRisiko(deps, badan, kini = Date.now()) {
   let w = null, titik = null, dariDesa = false, pusat = null;
@@ -111,10 +116,12 @@ export async function hitungRisiko(deps, badan, kini = Date.now()) {
     const p = await deps.wilayah.pusat(w.kode).catch(() => null); if (p) pusat = {lat: p.lat, lon: p.lon};
   } else return [400, {galat: "badan_tidak_sah", pesan: "Kirim lokasi atau kode desa."}];
   const lunak = f => f.catch(() => null);   // berkas hilang = bagian itu belum terukur, bukan galat
-  const [kelasProv, irbi, statusGunung, level, edukasi] = await Promise.all([
+  const [kelasProv, irbi, statusGunung, edukasi] = await Promise.all([
     lunak(deps.muat(`/data/kelas_desa/${w.provKode}.json`)), lunak(deps.muat("/data/inarisk/irbi.json")), lunak(deps.muat("/banjir/data/gunungapi_status.json")),
-    deps.levelGunung ? lunak(Promise.resolve().then(() => deps.levelGunung())) : null,
     deps.tindakan ? lunak(deps.muat("/lapor/edukasi.json")) : null]);
+  /* level hanya untuk satu gunung terdekat (baca D1 lewat kunci utama nama, tanpa pindai tabel; gerbang d1-pindai) */
+  const calon = calonGunung(titik, statusGunung);
+  const level = calon && deps.levelGunung ? await lunak(Promise.resolve().then(() => deps.levelGunung(calon.g.nama))) : null;
   const r = risikoTitik({wilayah: w, titik, dariDesa, pusat}, {kelasProv, irbi, statusGunung, level, edukasi, tindakan: !!deps.tindakan, kini});
   titik = null;
   return r.galat ? [404, {galat: r.galat}] : [200, r];
@@ -164,7 +171,7 @@ export function buatRuteRisiko(deps) {
     const lj = await laju(env, req, "lapor.risiko", [[JAM, 60]], kini); if (lj) return lj;
     if (!b) return json(400, {galat: "badan_tidak_sah", pesan: "Isi permintaan tidak terbaca."});
     const badan = typeof b.desa === "string" ? {desa: b.desa.slice(0, 20)} : {lat: b.lat, lon: b.lon};   // hanya badan; parameter URL tidak dibaca
-    const [kode, isi] = await hitungRisiko({muat: muatDari(env), wilayah: deps.wilayah(env), levelGunung: deps.levelGunung ? () => deps.levelGunung(env) : null, tindakan: !!tindakanNyala(env)}, badan, kini);
+    const [kode, isi] = await hitungRisiko({muat: muatDari(env), wilayah: deps.wilayah(env), levelGunung: deps.levelGunung ? nama => deps.levelGunung(env, nama) : null, tindakan: !!tindakanNyala(env)}, badan, kini);
     return json(kode, isi);
   }
   return {"POST /api/lapor/risiko": (env, req) => risiko(env, req, Date.now())};

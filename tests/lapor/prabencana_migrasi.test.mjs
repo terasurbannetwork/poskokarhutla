@@ -55,3 +55,22 @@ uji("U10 riwayat status append-only: hanya status yang dikenal, pelaku wajib", (
   r(); r({dari: "baru", ke: "dilihat", pelaku: "staf:1"});
   assert.throws(() => r({ke: "tayang"})); assert.throws(() => r({pelaku: ""})); assert.throws(() => r({nomor: "LA-021226-01"}));
 });
+
+/* retensi: uraian dan foto dikosongkan sesudah 2 tahun lewat src/hak.js (kgLama, kgKosongkan) dengan pelaku lp_cron; arah, wilayah, status tetap */
+uji("retensi kegiatan: hanya baris lebih tua dari batas yang dikosongkan, kolom bukan pribadi tetap", async () => {
+  const H = await import("../../src/hak.js");
+  const ikat = sql => ({bind: (...a) => ({all: async () => ({results: db.prepare(sql).all(...a)}), run: async () => db.prepare(sql).run(...a), first: async () => db.prepare(sql).get(...a)})});
+  const env = {DB: {prepare: ikat}};
+  db.exec("DELETE FROM lapor_kegiatan");
+  isi({nomor: "KG-010124-01", dibuat: 1000, uraian: "Pak [nama] menebang.", foto: '["0123456789abcdef"]'});
+  isi({nomor: "KG-010126-01", dibuat: 5000, uraian: "Masih baru.", foto: "[]"});
+  const lama = await H.kgLama(env, H.pelakuLpCron, 2000);
+  assert.deepEqual(lama.map(r => r.nomor), ["KG-010124-01"]);
+  await H.kgKosongkan(env, H.pelakuLpCron, "KG-010124-01", 2000);
+  await H.kgKosongkan(env, H.pelakuLpCron, "KG-010126-01", 2000);   // lebih baru dari batas: tidak berubah
+  const a = db.prepare("SELECT uraian, foto, arah, kab_kode, status FROM lapor_kegiatan WHERE nomor = 'KG-010124-01'").get();
+  assert.equal(a.uraian, null); assert.equal(a.foto, null); assert.equal(a.arah, "naik"); assert.equal(a.kab_kode, "3201"); assert.equal(a.status, "baru");
+  assert.equal(db.prepare("SELECT uraian FROM lapor_kegiatan WHERE nomor = 'KG-010126-01'").get().uraian, "Masih baru.");
+  assert.equal((await H.kgLama(env, H.pelakuLpCron, 2000)).length, 0);
+  await assert.rejects(async () => H.kgKosongkan(env, H.pelakuLpPublik, "KG-010124-01", 2000));   // pelaku publik tidak boleh
+});

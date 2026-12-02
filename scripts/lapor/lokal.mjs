@@ -216,12 +216,12 @@ function terbitKegiatan(d, h, wa, kini) {
 /* baris kegiatan lokal + identitas pelapor (lokal tanpa login = BNPB; ?sebagai=kab:.. meniru BPBD yang hanya melihat terusan ke wilayahnya) */
 const barisKgLokal = (d, r) => ({...r, foto: r.foto || [], nama: d.pelapor[r.wa]?.nama || null, peran: d.pelapor[r.wa]?.peran || null});
 function mejaKegiatanLokal(d, c) {
-  return (d.kegiatan || []).filter(r => lihatKegiatan(c, wilayahKegiatan(r), r.status)).map(r => barisMejaKegiatan(barisKgLokal(d, r)))
+  return (d.kegiatan || []).filter(r => lihatKegiatan(c, wilayahKegiatan(r), r.status, (r.riwayat || []).some(x => x.ke === "diteruskan"))).map(r => barisMejaKegiatan(barisKgLokal(d, r)))
     .map(b => c.jenis === "bnpb" ? {...b, dikenal: !!b.nama} : {...b, wa: null, nama: null, dikenal: !!b.nama});
 }
 function mejaKgLokal(c, nomor, aksi, body, url) {
   const d = baca(), r = (d.kegiatan || []).find(x => x.nomor === nomor), kini = Date.now();
-  if (!r || !lihatKegiatan(c, wilayahKegiatan(r), r.status)) return [404, {galat: "Laporan tidak ditemukan."}];
+  if (!r || !lihatKegiatan(c, wilayahKegiatan(r), r.status, (r.riwayat || []).some(x => x.ke === "diteruskan"))) return [404, {galat: "Laporan tidak ditemukan."}];
   const rinci = () => { const o = mejaRinciKegiatan(barisKgLokal(d, r), {riwayat: r.riwayat || [], fotoUrl: id => `/api/lapor/meja/${nomor}/foto/${id}`, pindah: pindahUntuk(c, r.status, PINDAH_KG[r.status])});
     if (c.jenis !== "bnpb") o.pelapor = {peran: o.pelapor.peran, tersembunyi: true}; return {...o, akun: {jenis: c.jenis, label: c.label}}; };
   if (!aksi) return [200, rinci()];
@@ -241,7 +241,7 @@ function mejaKgLokal(c, nomor, aksi, body, url) {
     pindah("diteruskan", "Diteruskan ke meja BPBD (pemberitahuan menunggu Worker)"); tambahan = {bpbdTerdaftar: false, antre: 0};
   } else return [404, {galat: "aksi"}];
   simpan(d);
-  return [200, {...(lihatKegiatan(c, wilayahKegiatan(r), r.status) ? rinci() : {ok: true}), ...tambahan}];
+  return [200, {...(lihatKegiatan(c, wilayahKegiatan(r), r.status, (r.riwayat || []).some(x => x.ke === "diteruskan")) ? rinci() : {ok: true}), ...tambahan}];
 }
 const KUOTA_JAM = 120, KUOTA_MENIT = 20, kuota = {};   // K104 (25 Nov 2026): 120 per jam, sama dengan Worker; // ponytail: hitungan di memori proses; Worker memakai tabel laju D1
 async function pesan(body) {

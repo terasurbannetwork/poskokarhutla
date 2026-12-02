@@ -41,7 +41,7 @@
 
 - `pw_resmi_kirim`: 30 hari, dibersihkan di `bersihSemua` (menit 17).
 - `pw_resmi_peristiwa`: 180 hari (kolom `antre` dikosongkan begitu peristiwa selesai).
-- `lapor_kegiatan`: mengikuti retensi laporan warga di paket induk.
+- `lapor_kegiatan`: **[BAWAAN SEMENTARA]** sama dengan transkrip dan foto laporan warga di paket induk (2 tahun, menunggu pemilik). Sesudah 2 tahun cron menit 17 (`bersihkanLapor`) menghapus foto dari R2 lalu mengosongkan `uraian` dan `foto`; nomor, arah, kategori, wilayah, status, dan waktu tetap. Riwayat status `lapor_kegiatan_riwayat` tidak memuat data pribadi dan tidak dihapus.
 - Langganan: aturan PWA (180 hari tanpa kunjungan, 404 dan 410 dihapus).
 
 ## Kebijakan privasi
