@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const PY = join(ROOT, 'scripts/umum')
@@ -171,7 +171,7 @@ test('PB-04: kemampuan menyala punya pemakai nyata di src/ atau public/', () => 
 const PENGECUALIAN_LOGBOOK = []
 
 test('PB-04: JENIS_LOGBOOK_KE_BENCANA menunjuk id registri yang ada', async () => {
-  const { JENIS_LOGBOOK_KE_BENCANA: peta } = await import(join(ROOT, 'src/bencana.generated.js'))
+  const { JENIS_LOGBOOK_KE_BENCANA: peta } = await import(pathToFileURL(join(ROOT, 'src/bencana.generated.js')).href)
   const id = new Set(reg().bencana.map((b) => b.id))
   const liar = Object.entries(peta).filter(([, v]) => !id.has(v)).map(([j, v]) => `${j} -> ${v}`)
   assert.deepEqual(liar.map((s) => s.split(' -> ')[1]).sort(), PENGECUALIAN_LOGBOOK, `pemetaan logbook ke id tak terdaftar: ${liar.join(', ')}; daftarkan bencananya di public/bencana.json (jangan menambah pengecualian)`)

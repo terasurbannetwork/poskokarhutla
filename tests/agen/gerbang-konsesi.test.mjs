@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -74,7 +74,7 @@ test('skrip penulis tidak menulis kunci "tokoh"', () => {
 test('teks tokoh politik tidak muncul di layar publik', () => {
   const pelanggar = [];
   for (const p of berkas(join(ROOT, 'public'), ['.js', '.html'])) {
-    const rel = relative(ROOT, p);
+    const rel = relative(ROOT, p).split(sep).join('/');   // kunci KECUALI_FRASA bergaris miring maju, juga di Windows
     if (KECUALI_FRASA[rel]) continue;
     const m = readFileSync(p, 'utf8').match(FRASA_TERLARANG);
     if (m) pelanggar.push(`${rel}: "${m[0]}"`);

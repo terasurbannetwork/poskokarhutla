@@ -50,6 +50,7 @@ def _gn():
 
 # ---------------------------------------------------------------- kunci (tiruan kerusakan.periksa_kunci)
 def sidik_isi(isi):
+    isi = isi.replace(b"\r\n", b"\n")   # sidik atas isi seperti di indeks git: CRLF checkout Windows bukan perubahan kriteria
     return hashlib.sha256(isi[:-1] if isi.endswith(b"\n") else isi).hexdigest()
 
 
@@ -61,11 +62,12 @@ def periksa_kunci(kri=KRI, sid=SID, git=True, akar=AKAR, vonis=VONIS):
     s = json.load(open(sid))
     if not s.get("jangkar_commit"):
         raise Tolak("jangkar_commit kosong: kriteria belum dijangkar ke commit")
-    isi = open(kri, "rb").read()
+    # isi seperti di indeks git: checkout Windows (core.autocrlf=true) dan tulisan mode teks Windows memberi CRLF
+    isi = open(kri, "rb").read().replace(b"\r\n", b"\n")
     if sidik_isi(isi) != s["sidik"]:
         raise Tolak("sidik berkas kriteria tidak cocok dengan genangan_sidik.json: kriteria berubah sesudah dikunci")
     if git:
-        rel = os.path.relpath(kri, akar)
+        rel = os.path.relpath(kri, akar).replace(os.sep, "/")   # git show butuh garis miring maju, juga di Windows
         r = subprocess.run(["git", "-C", akar, "show", f"{s['jangkar_commit']}:{rel}"], capture_output=True)
         if r.returncode or r.stdout != isi:
             raise Tolak("isi kriteria berbeda dari commit jangkar (atau commit jangkar tidak ada)")
@@ -81,7 +83,7 @@ def periksa_kunci(kri=KRI, sid=SID, git=True, akar=AKAR, vonis=VONIS):
             if r.returncode or sidik_isi(r.stdout) != lama.get("sidik"):
                 raise Tolak(f"isi kriteria versi {lama.get('versi')} di commit jangkarnya tidak cocok sidik lamanya")
         # uji balik yang sudah pernah dijalankan menutup jalan, walau berkas vonis sudah dihapus
-        rv = os.path.relpath(vonis, akar)
+        rv = os.path.relpath(vonis, akar).replace(os.sep, "/")
         r = subprocess.run(["git", "-C", akar, "log", "--all", "--format=%H", "--", rv], capture_output=True, text=True)
         if r.returncode or r.stdout.strip() or os.path.exists(vonis):
             raise Tolak(f"{rv} ada atau pernah ada di riwayat git (atau riwayat tak terbaca): uji balik GS-13 sudah dijalankan")

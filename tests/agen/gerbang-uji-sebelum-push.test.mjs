@@ -7,14 +7,17 @@ import {readFileSync, statSync, mkdtempSync, writeFileSync, mkdirSync, existsSyn
 import {spawnSync, execFileSync} from "node:child_process";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {lf} from "./fixtures/lintas.mjs";   // checkout Windows CRLF dibaca seperti di indeks git (LF)
 
-const baca = f => readFileSync(f, "utf8");
+const baca = f => lf(readFileSync(f, "utf8"));
 const hook = baca(".githooks/pre-push");
 const W = ".github/workflows/";
 const HP = "core." + "hooksPath"; // dirakit supaya hook penolak tidak memblokir penulisan berkas ini
 
 test("pre-push ada, executable, menjalankan uji:agen dan uji:warga di clone lokal sha yang didorong", () => {
-  assert.ok(statSync(".githooks/pre-push").mode & 0o100, "pre-push harus executable");
+  // bit eksekusi dibaca dari indeks git (berlaku di semua checkout); di Windows sistem berkas tidak menyimpan bit itu
+  assert.match(execFileSync("git", ["ls-files", "-s", ".githooks/pre-push"], {encoding: "utf8"}), /^100755 /, "pre-push harus executable (mode 100755 di git)");
+  if (process.platform !== "win32") assert.ok(statSync(".githooks/pre-push").mode & 0o100, "pre-push harus executable");
   assert.match(hook, /git clone -q --shared --no-checkout "\$utama" "\$tmp" && git -C "\$tmp" checkout -q --detach "\$sha_dorong"/);
   assert.doesNotMatch(hook, /git worktree add/, "worktree terdaftar dibersihkan proses lain di tengah uji; pakai clone lokal");
   assert.match(hook, /npm run uji:agen/);
@@ -84,7 +87,9 @@ test("pre-push: rentang yang hanya menyentuh dokumen keluar 0 tanpa menjalankan 
   const a = g("rev-parse", "HEAD");
   writeFileSync(join(d, "a.md"), "2"); g("commit", "-qam", "dua");
   const b = g("rev-parse", "HEAD");
-  const r = spawnSync(join(process.cwd(), ".githooks/pre-push"), [], {cwd: d, input: `refs/heads/main ${b} refs/heads/main ${a}\n`, encoding: "utf8", env: {...process.env, LEWATI_UJI: ""}});
+  // Windows tidak bisa menjalankan skrip ber-shebang langsung; git for Windows pun menjalankan hook lewat sh
+  const hookPath = join(process.cwd(), ".githooks/pre-push");
+  const r = spawnSync(process.platform === "win32" ? "sh" : hookPath, process.platform === "win32" ? [hookPath] : [], {cwd: d, input: `refs/heads/main ${b} refs/heads/main ${a}\n`, encoding: "utf8", env: {...process.env, LEWATI_UJI: ""}});
   assert.equal(r.status, 0, r.stderr);
   assert.doesNotMatch(r.stderr, /uji di commit/);
 });
@@ -92,7 +97,7 @@ test("pre-push: rentang yang hanya menyentuh dokumen keluar 0 tanpa menjalankan 
 // 10 Nov 2026: push yang menunggu antrean uji membawa posisi main basi lalu ditolak GitHub ("cannot lock ref").
 // Git sungguhan: remote bare, dua clone, dan uji palsu yang mendorong commit lawan di tengah push.
 function arenaPush(ujiAgen) {
-  const d = mkdtempSync(join(tmpdir(), "dorong-"));
+  const d = mkdtempSync(join(tmpdir(), "dorong-")), dp = d.split("\\").join("/");   // dp: jalur untuk skrip sh (garis miring terbalik Windows = karakter escape di sh)
   const git = (cwd, ...a) => execFileSync("git", a, {cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"]}).trim();
   const a = join(d, "a"), b = join(d, "b"), r = join(d, "r.git");
   git(d, "init", "-q", "--bare", "-b", "main", r);
@@ -100,8 +105,8 @@ function arenaPush(ujiAgen) {
   git(a, "init", "-q", "-b", "main");
   for (const k of ["user.email", "user.name"]) git(a, "config", k, "a@b.c");
   git(a, "remote", "add", "origin", r);
-  writeFileSync(join(a, "package.json"), JSON.stringify({scripts: {"uji:agen": `sh ${d}/uji.sh`, "uji:warga": "true", "uji:sippa": "true"}}));
-  writeFileSync(join(d, "uji.sh"), ujiAgen(d));
+  writeFileSync(join(a, "package.json"), JSON.stringify({scripts: {"uji:agen": `sh ${dp}/uji.sh`, "uji:warga": "true", "uji:sippa": "true"}}));
+  writeFileSync(join(d, "uji.sh"), ujiAgen(dp));
   git(a, "add", "package.json"); git(a, "commit", "-qm", "awal"); git(a, "push", "-q", "origin", "main");
   git(d, "clone", "-q", r, b);
   for (const k of ["user.email", "user.name"]) git(b, "config", k, "b@b.c");
@@ -137,7 +142,7 @@ test("npm run dorong: main bergerak karena commit data, percobaan ulang tidak me
   const r = spawnSync("sh", [join(process.cwd(), "scripts/agents/dorong.sh")], {cwd: a, encoding: "utf8", env: envPush});
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.deepEqual(log(), ["kerjaan", "data", "awal"]);
-  assert.equal(readFileSync(join(d, "hitung"), "utf8"), "x\n", "uji harus jalan sekali saja");
+  assert.equal(lf(readFileSync(join(d, "hitung"), "utf8")), "x\n", "uji harus jalan sekali saja");
   assert.match(r.stderr + r.stdout, /uji dilewati/);
 });
 
@@ -160,7 +165,7 @@ test("npm run dorong: rebase bentrok dan index kotor, menyusul lewat gabung tanp
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /gabung tanpa index/);
   assert.equal(log()[0], "Merge remote-tracking branch 'origin/main'");
-  assert.equal(readFileSync(join(a, "public/data/a.json"), "utf8"), "1", "berkas dari origin disegarkan di folder kerja");
+  assert.equal(lf(readFileSync(join(a, "public/data/a.json"), "utf8")), "1", "berkas dari origin disegarkan di folder kerja");
   assert.match(git(a, "diff", "--cached", "--name-only"), /lain\.txt/, "suntingan sesi lain di index tidak tersentuh");
 });
 
@@ -192,7 +197,7 @@ test("npm run dorong: folder kerja kotor, menyusul tanpa autostash, suntingan be
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.ok(log().includes("kerjaan") && log().includes("lawan"), log().join(","));
   assert.equal(log()[0], "Merge remote-tracking branch 'origin/main'", "folder kerja kotor harus lewat gabung, bukan rebase berautostash");
-  assert.equal(readFileSync(join(a, "public/x.js"), "utf8"), "suntingan sesi lain", "suntingan folder kerja harus utuh");
+  assert.equal(lf(readFileSync(join(a, "public/x.js"), "utf8")), "suntingan sesi lain", "suntingan folder kerja harus utuh");
   assert.match(git(a, "diff", "--cached", "--name-only"), /baru\.txt/, "index sesi lain harus utuh");
   assert.equal(git(a, "stash", "list"), "", "tidak boleh ada autostash yang tertinggal");
 });
@@ -201,7 +206,7 @@ test("npm run dorong: uji merah berhenti di percobaan pertama, tidak ada yang ma
   const {d, a, log} = arenaPush(d => `echo x >> ${d}/hitung\nexit 1\n`);
   const r = spawnSync("sh", [join(process.cwd(), "scripts/agents/dorong.sh")], {cwd: a, encoding: "utf8", env: envPush});
   assert.notEqual(r.status, 0);
-  assert.equal(readFileSync(join(d, "hitung"), "utf8"), "x\n");
+  assert.equal(lf(readFileSync(join(d, "hitung"), "utf8")), "x\n");
   assert.deepEqual(log(), ["awal"]);
 });
 

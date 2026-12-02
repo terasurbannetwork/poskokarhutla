@@ -5,19 +5,21 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, existsSync, realpathSync, readdirSync} from "node:fs";
 import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+import {baca, nyata, PYTHON, envPy} from "./fixtures/lintas.mjs";
 
-const AKAR = new URL("../../", import.meta.url).pathname;
+const AKAR = fileURLToPath(new URL("../../", import.meta.url));
 const ASLI = AKAR + "data/kajian-bnpb/skill/surat-bnpb/";
 
 test("skill surat-bnpb terdaftar di .claude/skills sebagai symlink ke berkas asli", () => {
-  const jalur = AKAR + ".claude/skills/surat-bnpb/SKILL.md";
-  assert.ok(existsSync(jalur), "skill surat-bnpb tak terlihat agent");
+  const jalur = nyata(AKAR, ".claude/skills/surat-bnpb/SKILL.md");   // symlink git diikuti juga di checkout Windows tanpa core.symlinks
+  assert.ok(jalur && existsSync(jalur), "skill surat-bnpb tak terlihat agent");
   assert.equal(realpathSync(jalur), realpathSync(ASLI + "SKILL.md"));
-  assert.match(readFileSync(jalur, "utf8"), /^---\nname: surat-bnpb\n/);
+  assert.match(baca(jalur), /^---\nname: surat-bnpb\n/);
 });
 
 test("self-check mesin surat lulus", () => {
-  const keluar = execFileSync("python3", [ASLI + "scripts/buat_surat.py", "--cek"], {encoding: "utf8"});
+  const keluar = execFileSync(PYTHON, [ASLI + "scripts/buat_surat.py", "--cek"], {encoding: "utf8", env: envPy()});
   assert.match(keluar, /cek surat: lulus/);
 });
 
@@ -29,5 +31,5 @@ test("contoh surat di repo tidak memuat nomor HP (repo publik)", () => {
 });
 
 test("router AGENTS.md mengarahkan surat ke skill surat-bnpb", () => {
-  assert.match(readFileSync(AKAR + "AGENTS.md", "utf8"), /\n\| Surat dinas[^\n]*Skill `surat-bnpb`/);
+  assert.match(baca(AKAR + "AGENTS.md"), /\n\| Surat dinas[^\n]*Skill `surat-bnpb`/);
 });

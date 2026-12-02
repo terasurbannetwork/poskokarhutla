@@ -18,12 +18,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
-import { dirname, resolve, join, relative } from 'node:path'
+import { lf } from './fixtures/lintas.mjs'
+import { dirname, resolve, join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import vm from 'node:vm'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const baca = (p) => readFileSync(resolve(ROOT, p), 'utf8')
+const baca = (p) => lf(readFileSync(resolve(ROOT, p), 'utf8'))   // checkout Windows CRLF: isi dibaca seperti di indeks git (LF)
 const DOK = 'data/kajian-bnpb/kedeputian/'
 const FIXTURE_R2 = 'tests/bnpb/fixtures/unit/r2'
 const CAKUPAN = 'tests/bnpb/unit_cakupan.json'
@@ -50,8 +51,8 @@ function berkasDi(dir, re = /./) {
   const out = []
   for (const n of readdirSync(abs)) {
     const p = join(abs, n)
-    if (statSync(p).isDirectory()) out.push(...berkasDi(relative(ROOT, p), re))
-    else if (re.test(n) && !/ 2\./.test(n)) out.push(relative(ROOT, p))
+    if (statSync(p).isDirectory()) out.push(...berkasDi(relative(ROOT, p).split(sep).join('/'), re))
+    else if (re.test(n) && !/ 2\./.test(n)) out.push(relative(ROOT, p).split(sep).join('/'))
   }
   return out
 }

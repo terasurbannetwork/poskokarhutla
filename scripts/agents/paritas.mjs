@@ -6,6 +6,8 @@
 // Keluar 1 bila: baris G02/G03/G10 gempa|cuaca|udara masih TIDAK BERLAKU (K5), ADA karhutla/banjir turun dari acuan
 // (tests/agen/fixtures/paritas-acuan.json), atau (--cek) keluaran tertulis basi. Tanpa dependensi.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+/* checkout Windows (core.autocrlf) memberi CRLF; isi dibaca seperti di indeks git (LF) */
+const bacaTeks = p => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -109,7 +111,7 @@ export function sisipTabel(dok, t) {
 function semua() {
   const daftar = berkasRepo(), lapor = { galat: [], turun: [], rinci: [] }, hasil = {};
   for (const [id] of URUTAN) {
-    const baris = urai(readFileSync(join(DIR, `${id}.md`), "utf8"));
+    const baris = urai(bacaTeks(join(DIR, `${id}.md`)));
     const kode = new Set(baris.map((b) => b.kode));
     if (kode.size !== 124 || baris.length !== 124) lapor.galat.push(`${id}: ${baris.length} baris (${kode.size} kode unik), seharusnya 113 + 11 = 124`);
     hasil[id] = hitung(id, baris, daftar, lapor);
@@ -151,7 +153,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   else {
     const { hasil, lapor } = semua();
     const json = JSON.stringify({ versi: 1, acuan_dari: "docs/multi-bencana/bencana/*.md", bencana: hasil, diturunkan: lapor.rinci, jumlah_diturunkan: Object.fromEntries(["tanpa_jalur", "jalur_tidak_ada"].map((a) => [a, lapor.rinci.filter((r) => r.alasan === a).length])) }, null, 1) + "\n";
-    const dok = sisipTabel(readFileSync(DOK, "utf8"), tabel(hasil));
+    const dok = sisipTabel(bacaTeks(DOK), tabel(hasil));
     for (const [id] of URUTAN) {
       const { a_f: a, g } = hasil[id];
       console.log(`${id.padEnd(10)} A-F ada ${a.ada} sebagian ${a.sebagian} belum ${a.belum} tb ${a.tb} | G ada ${g.ada} sebagian ${g.sebagian} belum ${g.belum} tb ${g.tb}`);
@@ -160,7 +162,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     lapor.galat.forEach((x) => console.error("GALAT", x));
     if (lapor.galat.length) process.exit(1);
     if (arg === "--cek") {
-      const basi = !existsSync(KELUAR) || readFileSync(KELUAR, "utf8") !== json || readFileSync(DOK, "utf8") !== dok;
+      const basi = !existsSync(KELUAR) || bacaTeks(KELUAR) !== json || bacaTeks(DOK) !== dok;
       if (basi) { console.error("GALAT paritas.json atau tabel dokumen basi: jalankan node scripts/agents/paritas.mjs"); process.exit(1); }
     } else { writeFileSync(KELUAR, json); writeFileSync(DOK, dok); }
   }

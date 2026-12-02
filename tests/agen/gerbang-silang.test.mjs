@@ -3,8 +3,9 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, readdirSync, existsSync} from "node:fs";
+import {fileURLToPath} from "node:url";
 
-const ROOT = new URL("../..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const baca = p => readFileSync(ROOT + p, "utf8");
 const SKRIP = ["scripts/bnpb/silang/dasar.py", "scripts/bnpb/silang/rapor_sumber.py", "scripts/bnpb/silang/beda_sumber.py", "scripts/umum/kalender_ancaman.py"].filter(p => existsSync(ROOT + p));
 const LAYAR = ["public/bnpb/silang.js", "public/bnpb/silang.html", "public/bnpb/rapor-sumber.js", "public/bnpb/rapor-sumber.html"].filter(p => existsSync(ROOT + p));

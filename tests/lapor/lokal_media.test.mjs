@@ -9,7 +9,7 @@ import path from "node:path";
 import http from "node:http";
 
 const RUMAH = fs.mkdtempSync(path.join(os.tmpdir(), "lapor-lokal-uji-"));
-process.env.HOME = RUMAH; process.argv.push("--tanpa-ai");
+process.env.HOME = process.env.USERPROFILE = RUMAH; process.argv.push("--tanpa-ai");   // Windows: os.homedir() membaca USERPROFILE, bukan HOME
 const {tanganiLapor} = await import("../../scripts/lapor/lokal.mjs");
 const {durasiMP4, waktuMP4, lokasiMP4, jenisBerkas} = await import("../../src/media_berkas.js");
 const DIR = path.join(RUMAH, ".lapor-lokal"), BERKAS = path.join(DIR, "data.json");

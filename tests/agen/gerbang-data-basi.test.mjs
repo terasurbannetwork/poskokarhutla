@@ -6,6 +6,7 @@ import {spawnSync} from "node:child_process";
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {lf} from "./fixtures/lintas.mjs";   // checkout Windows CRLF dibaca seperti di indeks git (LF)
 
 const py = ["python3", "python"].find(p => spawnSync(p, ["-c", "pass"]).status === 0);
 const jalan = (...a) => spawnSync(py, ["scripts/agents/cek_basi.py", ...a], {encoding: "utf8"});
@@ -72,7 +73,7 @@ test("grup tak dikenal ditolak (keluar 2)", () => assert.equal(jalan("ngawur").s
 const W = ".github/workflows";
 test("lintas.yml dan statis.yml memanggil penjaga sebagai langkah akhir always() tanpa continue-on-error", () => {
   for (const [f, g] of [["lintas.yml", "lintas"], ["statis.yml", "statis"]]) {
-    const langkah = readFileSync(`${W}/${f}`, "utf8").split(/\n(?=      - name: )/);
+    const langkah = lf(readFileSync(`${W}/${f}`, "utf8")).split(/\n(?=      - name: )/);
     const akhir = langkah[langkah.length - 1];
     assert.match(akhir, new RegExp(String.raw`python3 scripts/agents/cek_basi\.py ${g}(?![\w])`), `${f}: langkah akhir bukan penjaga`);
     assert.match(akhir, /if: always\(\)/, f);
@@ -81,13 +82,13 @@ test("lintas.yml dan statis.yml memanggil penjaga sebagai langkah akhir always()
 });
 
 test("statis.yml: risiko.py bulanan dan keluarannya di-commit", () => {
-  const s = readFileSync(`${W}/statis.yml`, "utf8");
+  const s = lf(readFileSync(`${W}/statis.yml`, "utf8"));
   assert.match(s, /scripts\/gunungapi\/risiko\.py/);
   assert.match(s, /B="[^"]*public\/gunungapi\/data\/risiko\.json/);
 });
 
 test("statis.yml: mentah gunung api (krb.geojson) dipulihkan dan disimpan di cache lintas-", () => {
-  const s = readFileSync(`${W}/statis.yml`, "utf8");
+  const s = lf(readFileSync(`${W}/statis.yml`, "utf8"));
   assert.match(s, /actions\/cache\/restore@v4\n\s+with:\n\s+path: \|\n(?:\s+\S+\n)*?\s+data\/raw\/gunungapi\n(?:\s+\S+\n)*?\s+key: lintas-/);
   assert.match(s, /actions\/cache\/save@v4\n\s+with:\n\s+path: \|\n(?:\s+\S+\n)*?\s+data\/raw\/gunungapi\n(?:\s+\S+\n)*?\s+key: lintas-/);
 });

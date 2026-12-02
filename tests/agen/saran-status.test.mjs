@@ -4,13 +4,14 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 const akar = new URL('../../', import.meta.url)
 const baca = p => JSON.parse(readFileSync(new URL(p, akar), 'utf8'))
 
 test('self-check python status_darurat dan saran_status hijau', () => {
   for (const s of ['status_darurat', 'saran_status'])
-    assert.match(execFileSync('python3', [`scripts/umum/${s}.py`, 'uji'], { cwd: akar.pathname, encoding: 'utf8' }), /ok/)
+    assert.match(execFileSync('python3', [`scripts/umum/${s}.py`, 'uji'], { cwd: fileURLToPath(akar), encoding: 'utf8' }), /ok/)
 })
 test('keluaran saran_status.json: skema, tanpa gempa/tsunami, omc/basi/teks publik benar', { skip: !existsSync(new URL('public/data/saran_status.json', akar)) }, () => {
   const d = baca('public/data/saran_status.json')

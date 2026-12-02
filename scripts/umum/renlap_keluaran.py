@@ -127,7 +127,9 @@ def gpx(base, nama):
 
 
 def cari_chrome():
-    for c in (os.environ.get("CHROME"), "google-chrome", "google-chrome-stable", "chromium", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"):
+    for c in (os.environ.get("CHROME"), "google-chrome", "google-chrome-stable", "chromium", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+              *(os.path.join(os.environ.get(v) or "", t) for v in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA")
+                for t in ("Google/Chrome/Application/chrome.exe", "Microsoft/Edge/Application/msedge.exe") if os.environ.get(v))):
         if c and (shutil.which(c) or os.path.exists(c)):
             return shutil.which(c) or c
     raise RuntimeError("Chrome tidak ditemukan (set CHROME)")

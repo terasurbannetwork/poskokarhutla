@@ -22,6 +22,7 @@ import html
 import importlib.util
 import json
 import math
+import os
 import re
 import sys
 import urllib.error
@@ -797,7 +798,7 @@ def periksa_keluar(misi, keluar):
     """D7: tidak pernah ke public/; jenis kunjungan juga tidak ke mana pun di dalam repo (repo ini publik)."""
     p, akar = Path(keluar).expanduser().resolve(), AKAR.resolve()
     pc = str(p).casefold()  # APFS tak peka huruf: PUBLIC/x sama dengan public/x
-    di = lambda d: pc == str(d).casefold() or pc.startswith(str(d).casefold().rstrip("/") + "/")
+    di = lambda d: pc == str(d).casefold() or pc.startswith(str(d).casefold().rstrip(os.sep) + os.sep)  # os.sep: "\\" di Windows
     if di(akar / "public"):
         raise Galat("--keluar tidak boleh di dalam public/")
     if misi == "kunjungan" and di(akar):

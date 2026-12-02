@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { berkas, baca } from './fixtures/ratchet.mjs'
 import { KATA_DILARANG } from '../dampak-peringatan/kata_dilarang.mjs'
+import {fileURLToPath} from 'node:url'
 
 const PY = 'scripts/siklus/dampak_peringatan.py'
 const KLIEN = ['public/inti/dampak_peringatan.js', 'public/inti/dampak_peringatan.css', 'public/lapor/dampak_peringatan.js', 'public/bnpb/dalops_dampak.js']
@@ -15,7 +16,7 @@ const kata = (daftar) => new RegExp(`\\b(${daftar.join('|')})\\b`, 'i')
 /* komentar dan daftar KATA_DILARANG sendiri bukan teks tampil */
 const teksTampil = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1').replace(/"""[\s\S]*?"""/g, '').replace(/^\s*#.*$/gm, '').replace(/^KATA_DILARANG\b.*$/m, '')
 const temuan = (s, daftar = KATA_DILARANG) => [...(s.match(new RegExp(kata(daftar).source + '|·', 'gi')) || [])]
-const AKAR_PY = (kode) => spawnSync('python3', ['-I', '-c', `import sys,json;sys.path[:0]=['scripts/siklus','scripts'];import dampak_peringatan as d;${kode}`], { encoding: 'utf8', cwd: new URL('../..', import.meta.url).pathname })
+const AKAR_PY = (kode) => spawnSync('python3', ['-I', '-c', `import sys,json;sys.path[:0]=['scripts/siklus','scripts'];import dampak_peringatan as d;${kode}`], { encoding: 'utf8', cwd: fileURLToPath(new URL('../..', import.meta.url)) })
 
 test('P25: KATA_DILARANG Python sama persis dengan JS', () => {
   const py = baca(PY).match(/^KATA_DILARANG\s*=\s*\(([^)]*)\)/m)

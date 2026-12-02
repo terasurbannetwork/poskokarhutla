@@ -5,9 +5,10 @@ import assert from "node:assert/strict";
 import {readFileSync, existsSync, readdirSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {join} from "node:path";
+import {lf} from "./fixtures/lintas.mjs";   // checkout Windows CRLF dibaca seperti di indeks git (LF)
 
 const AKAR = fileURLToPath(new URL("../../", import.meta.url));
-const baca = rel => readFileSync(join(AKAR, rel), "utf8");
+const baca = rel => lf(readFileSync(join(AKAR, rel), "utf8"));
 const tanpaKomentar = s => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
 const PAKET = "data/kajian-bnpb/pwa-peringatan";
 const jsonc = s => JSON.parse(s.replace(/^\s*\/\/.*$/gm, ""));

@@ -17,9 +17,10 @@ import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, copyFileS
 import {tmpdir} from 'node:os'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {lf} from './fixtures/lintas.mjs'   // checkout Windows CRLF dibaca seperti di indeks git (LF)
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
-const baca = p => readFileSync(path.join(ROOT, p), 'utf8')
+const baca = p => lf(readFileSync(path.join(ROOT, p), 'utf8'))
 const telusur = (dir, re) => !existsSync(path.join(ROOT, dir)) ? [] : readdirSync(path.join(ROOT, dir), {withFileTypes: true}).flatMap(e => {
   const rel = `${dir}/${e.name}`
   return e.isDirectory() ? telusur(rel, re) : re.test(e.name) && !/ 2\./.test(e.name) ? [rel] : []
@@ -171,7 +172,7 @@ const nilaiPribadiFixture = akar => {
   const n = new Set()
   const jalan = v => { if (Array.isArray(v)) return v.forEach(jalan); if (!v || typeof v !== 'object') return
     for (const [k, x] of Object.entries(v)) { if (CKAN_PRIBADI.includes(k) && typeof x === 'string' && x.trim()) n.add(x); jalan(x) } }
-  for (const a of ['organization_list', 'package_search']) jalan(JSON.parse(readFileSync(path.join(akar, 'tests/bnpb/fixtures/unit/ckan', a + '.json'), 'utf8')))
+  for (const a of ['organization_list', 'package_search']) jalan(JSON.parse(lf(readFileSync(path.join(akar, 'tests/bnpb/fixtures/unit/ckan', a + '.json'), 'utf8'))))
   return n
 }
 /** Pelanggaran keluaran pemanen: kunci pribadi (butir a), kunci CKAN pribadi, nilai pribadi fixture yang bocor, DILARANG yang lolos. */

@@ -30,7 +30,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
-import { dirname, resolve, join, relative } from 'node:path'
+import { dirname, resolve, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -61,7 +61,7 @@ function diskRuangUnit(dir = resolve(ROOT, RUANG_UNIT)) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n)
     if (statSync(p).isDirectory()) return diskRuangUnit(p)
-    return /\.(?:js|html|css)$/.test(n) && !/ 2\./.test(n) ? [relative(ROOT, p)] : []
+    return /\.(?:js|html|css)$/.test(n) && !/ 2\./.test(n) ? [relative(ROOT, p).split(sep).join('/')] : []
   })
 }
 

@@ -19,10 +19,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import {lf} from './fixtures/lintas.mjs';   // checkout Windows CRLF dibaca seperti di indeks git (LF)
 
 const BERKAS = { index: 'public/index.html', angka: 'public/angka_kawasan.js', sapa: 'public/sapa.js', bagikan: 'public/bagikan.js', cari: 'public/cari.js' };
 const AKAR = new URL('../../', import.meta.url);
-const T = Object.fromEntries(Object.entries(BERKAS).map(([k, p]) => [k, readFileSync(new URL(p, AKAR), 'utf8')]));
+const T = Object.fromEntries(Object.entries(BERKAS).map(([k, p]) => [k, lf(readFileSync(new URL(p, AKAR), 'utf8'))]));
 
 const JAGA = 'Gerbang "Hotspot mundur": tabel Hotspot tidak boleh menulis 0 di semua provinsi saat NASA FIRMS belum menerbitkan data hari ini ' +
   '(0 terbaca "tidak ada api", padahal artinya "belum ada data"; insiden 27-28 Okt 2026). ';

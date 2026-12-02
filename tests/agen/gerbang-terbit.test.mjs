@@ -5,6 +5,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {readFileSync, readdirSync} from "node:fs";
+import {lf} from "./fixtures/lintas.mjs";   // checkout Windows CRLF dibaca seperti di indeks git (LF)
 
 const berkasGit = execFileSync("git", ["ls-files", "-z", "public", "scripts", "src", ".github"], {encoding: "utf8"}).split("\0").filter(Boolean);
 
@@ -17,7 +18,7 @@ test("setiap wrangler deploy didahului penjaga data segar (scripts/terbit/jaga_s
   const wf = readdirSync(".github/workflows").filter(f => f.endsWith(".yml"));
   const tanpa = [];
   for (const f of wf) {
-    const baris = readFileSync(`.github/workflows/${f}`, "utf8").split("\n");
+    const baris = lf(readFileSync(`.github/workflows/${f}`, "utf8")).split("\n");
     baris.forEach((b, i) => {
       if (!/wrangler@[\d.]+ deploy\b/.test(b) || /^\s*#/.test(b)) return;
       const sebelum = baris.slice(Math.max(0, i - 3), i + 1).join("\n");
@@ -30,7 +31,7 @@ test("setiap wrangler deploy didahului penjaga data segar (scripts/terbit/jaga_s
 test("tiap deploy menulis daftar isi untuk cadangan, dan tiap workflow yang menerbitkan memakai cadangan live sesudah memulihkan cache", () => {
   const kurang = [];
   for (const f of readdirSync(".github/workflows").filter(x => x.endsWith(".yml"))) {
-    const s = readFileSync(`.github/workflows/${f}`, "utf8"), baris = s.split("\n");
+    const s = lf(readFileSync(`.github/workflows/${f}`, "utf8")), baris = s.split("\n");
     const deploy = baris.some(b => /wrangler@[\d.]+ deploy\b/.test(b) && !/^\s*#/.test(b));
     if (!deploy) continue;
     baris.forEach((b, i) => {
@@ -44,7 +45,7 @@ test("tiap deploy menulis daftar isi untuk cadangan, dan tiap workflow yang mene
 test("tiap workflow yang menerbitkan memulihkan cache banjir sebelum deploy (insiden 9 Nov 2026)", () => {
   const kurang = [];
   for (const f of readdirSync(".github/workflows").filter(x => x.endsWith(".yml"))) {
-    const baris = readFileSync(`.github/workflows/${f}`, "utf8").split("\n");
+    const baris = lf(readFileSync(`.github/workflows/${f}`, "utf8")).split("\n");
     const deploy = baris.findIndex(b => /wrangler@[\d.]+ deploy\b/.test(b) && !/^\s*#/.test(b));
     if (deploy < 0) continue;
     const pulih = baris.findIndex(b => /^\s+restore-keys: banjir-\s*$/.test(b));
@@ -55,7 +56,7 @@ test("tiap workflow yang menerbitkan memulihkan cache banjir sebelum deploy (ins
 });
 
 test("udara.yml tidak meng-commit jarak_pandang.json versi cache (insiden 10 Nov 2026: rebase bentrok, deploy batal)", () => {
-  assert.match(readFileSync(".github/workflows/udara.yml", "utf8"), /f=\$\(git ls-files [^)]*public\/udara\/data\/jarak_pandang\.json/);
+  assert.match(lf(readFileSync(".github/workflows/udara.yml", "utf8")), /f=\$\(git ls-files [^)]*public\/udara\/data\/jarak_pandang\.json/);
 });
 
 test("cadangan live: isi rusak dan jalur '..' ditolak, cache yang lebih baru tidak ditimpa", () => {

@@ -4,7 +4,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {mkdtempSync, writeFileSync, mkdirSync, readFileSync, existsSync} from "node:fs";
-import {spawnSync, execFileSync} from "node:child_process";
+import {spawn, spawnSync, execFileSync} from "node:child_process";
 // hook pre-push menjalankan uji dengan GIT_DIR dan kawan-kawan menunjuk repo utama; repo mini di bawah harus memakai .git miliknya sendiri
 for (const k of Object.keys(process.env)) if (k.startsWith("GIT_")) delete process.env[k];
 import {tmpdir} from "node:os";
@@ -75,11 +75,17 @@ test("uji_pilih + uji_jejak: repo mini, peta tercatat lalu hanya uji terdampak y
   assert.match(r1.stdout, /1 dari 3 uji terdampak/); assert.match(r1.stdout, /t\/b\.test\.mjs: membaca data\/b\.json/);
 });
 
-test("dorong.sh: sesi lain sedang mendorong = keluar 0 seketika tanpa antre", () => {
+test("dorong.sh: sesi lain sedang mendorong = keluar 0 seketika tanpa antre", async () => {
   const d = mkdtempSync(join(tmpdir(), "dorong1-"));
   execFileSync("git", ["init", "-q"], {cwd: d});
-  const kunci = join(d, ".git/dorong.kunci"); mkdirSync(kunci); writeFileSync(join(kunci, "pid"), String(process.pid));
-  const t = Date.now(), r = spawnSync("sh", [join(process.cwd(), "scripts/agents/dorong.sh")], {cwd: d, encoding: "utf8", timeout: 20000});
-  assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /sedang dijalankan sesi lain/);
-  assert.ok(Date.now() - t < 5000, "tidak boleh menunggu"); assert.ok(existsSync(kunci), "kunci sesi lain tidak boleh dilepas");
+  // pemegang kunci = proses sh yang hidup, pid-nya dilihat dari sh (dorong.sh menulis $$). Di Windows pid sh (MSYS) berbeda dari pid Windows
+  // milik node, jadi process.pid terbaca sebagai kunci basi.
+  const sesiLain = spawn("sh", ["-c", "echo $$; exec sleep 60"], {stdio: ["ignore", "pipe", "ignore"]});
+  const pid = (await new Promise(ok => sesiLain.stdout.once("data", b => ok(String(b))))).trim();
+  try {
+    const kunci = join(d, ".git/dorong.kunci"); mkdirSync(kunci); writeFileSync(join(kunci, "pid"), pid);
+    const t = Date.now(), r = spawnSync("sh", [join(process.cwd(), "scripts/agents/dorong.sh")], {cwd: d, encoding: "utf8", timeout: 20000});
+    assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /sedang dijalankan sesi lain/);
+    assert.ok(Date.now() - t < 5000, "tidak boleh menunggu"); assert.ok(existsSync(kunci), "kunci sesi lain tidak boleh dilepas");
+  } finally { spawnSync("sh", ["-c", `kill ${pid}`]); sesiLain.kill(); sesiLain.stdout.destroy(); sesiLain.unref(); }   // kill lewat sh: pid MSYS di Windows
 });

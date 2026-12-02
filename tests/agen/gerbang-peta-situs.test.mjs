@@ -5,6 +5,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {existsSync, readFileSync} from "node:fs";
 import {join} from "node:path";
+import {pathToFileURL} from "node:url";
 import {PUBLIK_TANPA_SESI} from "../../src/worker.js";
 import {bolehStaf, SEMUA_PERAN} from "../../src/admin_halaman.js";
 import {HALAMAN, menuUntuk} from "../../src/peta_situs.js";
@@ -54,7 +55,7 @@ test("akses tamu sama persis dengan kunci PUBLIK_TANPA_SESI", () => {
 test("peta_situs_publik.json segar terhadap generatornya", async () => {
   const json = join(AKAR, "public/inti/peta_situs_publik.json"), gen = join(AKAR, "scripts/agents/peta_situs_publik.mjs");
   assert.ok(existsSync(json) && existsSync(gen), "public/inti/peta_situs_publik.json dan scripts/agents/peta_situs_publik.mjs wajib ada (PS-11)");
-  const m = await import(gen);
+  const m = await import(pathToFileURL(gen).href);
   const bangun = m.bangun || m.buat || m.bangunPublik || m.hasil || m.default;
   assert.equal(typeof bangun, "function", "generator scripts/agents/peta_situs_publik.mjs harus mengekspor fungsi bangun()/buat()/bangunPublik()");
   const aktual = JSON.parse(readFileSync(json, "utf8"));
