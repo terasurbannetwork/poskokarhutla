@@ -14,10 +14,12 @@ AKAR = os.path.normpath(os.path.join(AB, "../.."))
 BERSIH_BAWAAN = os.path.join(AKAR, "data/raw/siklus/siklus/bersih")
 ALFABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 PRIORITAS = ("dibi", "logbook", "lintas", "gempa", "karhutla", "rob")
-PRIORITAS_MASUK = PRIORITAS + ("tugas_api", "logbook_d1", "sippa", "lapangan", "gempa_d1", "lapsus", "lapor_ai")   # hanya bertahap; lapsus terakhir: kembar logbook_d1, harus menempel bukan mendirikan
+PRIORITAS_MASUK = PRIORITAS + ("tugas_api", "logbook_d1", "sippa", "lapangan", "gempa_d1", "lapsus", "lapor_ai", "alun")   # hanya bertahap; lapsus terakhir: kembar logbook_d1, harus menempel bukan mendirikan
 TAUTAN_SAJA = ("lapor_ai",)   # LJ-14: laporan BPBD hanya menempel ke KJ- yang ada; mesin tidak pernah mendirikan atau mengantre kejadian dari sumber ini (Lanjutan D2)
 # LK-10 (lapor-kejadian K87, A6): kecuali rekaman bertanda usulan_staf (kode LU-, satu klik staf di meja): itu mengikuti aturan umum (0 baru, 1 tambah, >1 ambigu, tanpa kab tanpa_wilayah).
-BANYAK_PER_KJ = ("lapor_ai",)   # banyak tiket/usulan per kejadian: KJ- yang sudah punya entri lapor_ai tetap kandidat (tanpa ini usulan kedua mendirikan KJ- kembar)
+# AT-09a (alun-terpadu ALGORITMA 3): utas alun-alun hanya menempel: tanpa kandidat tidak membuat apa pun, >1 kandidat = ambigu status saja, tanpa kab4/dampak.
+TEMPEL_SAJA = ("alun",)
+BANYAK_PER_KJ = ("lapor_ai", "alun")   # banyak tiket/usulan per kejadian: KJ- yang sudah punya entri lapor_ai tetap kandidat (tanpa ini usulan kedua mendirikan KJ- kembar)
 MATI = ("digabung", "dibatalkan")
 JENDELA = 3        # semua jenis 3 hari (F1.4; kekeringan/karhutla/gunungapi menunggu UA-1)
 YAKIN = {"dibi": "resmi", "logbook": "terverifikasi"}
@@ -280,6 +282,12 @@ def bertahap(rekaman, kj, sumber, diambil, jendela=JENDELA):
         dasar = {"sumber": r["sumber"], "kode": r["kode"], "jenis": "+".join(sorted(r["jenis"])), "mulai": r["tgl"],
                  "dampak": dampak({r["sumber"]: r}).get(r["sumber"]) or None, "diambil": diambil}
         tautan_saja = r["sumber"] in TAUTAN_SAJA and not r.get("usulan_staf")
+        if r["sumber"] in TEMPEL_SAJA:
+            dasar = {k: v for k, v in dasar.items() if k != "dampak"}
+            if not r["kab"]:
+                ada.discard((r["sumber"], r["kode"]))
+                h["tanpa_wilayah"] += 1
+                continue
         if not r["kab"] and tautan_saja:
             ada.discard((r["sumber"], r["kode"]))
             h["menunggu_kejadian"] += 1
@@ -290,6 +298,14 @@ def bertahap(rekaman, kj, sumber, diambil, jendela=JENDELA):
             continue
         cand = [x for x in indeks if set(x["jenis"].split("+")) & set(r["jenis"]) and x["kab4"] in r["kab"] and _hari(x["mulai"], r["tgl"]) <= jendela
                 and (r["sumber"] in BANYAK_PER_KJ or r["sumber"] not in punya[x["id"]])]
+        if r["sumber"] in TEMPEL_SAJA and not cand:
+            ada.discard((r["sumber"], r["kode"]))
+            h["tanpa_pasangan"] += 1
+            continue
+        if r["sumber"] in TEMPEL_SAJA and len(cand) > 1:
+            kep.append(dict(dasar, aksi="ambigu", kandidat=sorted(c["id"] for c in cand)[:30]))
+            h["ambigu"] += 1
+            continue
         if tautan_saja and len(cand) != 1:   # 0 = tanpa pasangan, >1 = ambigu: tunggu tanpa keputusan (rute tidak punya aksi tanpa_pasangan; dicoba lagi putaran berikut)
             ada.discard((r["sumber"], r["kode"]))
             h["tanpa_pasangan" if not cand else "menunggu_kejadian"] += 1
@@ -297,7 +313,7 @@ def bertahap(rekaman, kj, sumber, diambil, jendela=JENDELA):
         if len(cand) == 1 and not cand[0]["lokal"]:
             c = cand[0]
             punya[c["id"]].add(r["sumber"])
-            kep.append(dict(dasar, aksi="tambah", kejadian_id=c["id"], kab4=c["kab4"]))
+            kep.append(dict(dasar, aksi="tambah", kejadian_id=c["id"]) if r["sumber"] in TEMPEL_SAJA else dict(dasar, aksi="tambah", kejadian_id=c["id"], kab4=c["kab4"]))
             h["tambah"] += 1
         elif any(c["lokal"] for c in cand):
             tunda.append(r)
@@ -335,7 +351,7 @@ def usulan_fase_tutup(b):
 
 def siap_verifikasi(entri_nama):
     """F1.8: tanda saja (fase tidak dipindah sistem) bila KJ- punya entri dari >= 2 nama sumber berbeda."""
-    return len(set(entri_nama)) >= 2
+    return len(set(entri_nama) - set(TEMPEL_SAJA)) >= 2   # alun tidak dihitung (AT-09a)
 
 
 # ---------------------------------------------------------------- jaringan (Bearer PIPA_TOKEN; satu-satunya tempat HTTP)
@@ -370,7 +386,7 @@ def _tarik(http, basis, jalur, dari, sampai, ekstra=None):
     return hasil
 
 
-SUMBER_MODUL = ("tugas_api", "logbook_d1", "sippa", "lapangan", "gempa_d1", "lapsus", "lapor_ai")   # urutan = PRIORITAS: lapsus sesudah logbook_d1
+SUMBER_MODUL = ("tugas_api", "logbook_d1", "sippa", "lapangan", "gempa_d1", "lapsus", "lapor_ai", "alun")   # urutan = PRIORITAS: lapsus sesudah logbook_d1
 
 
 def tarik_modul(http, basis, dari, sampai, cari=None):
@@ -655,6 +671,21 @@ def _uji():
     assert usulan_fase_tutup(c)["status"] == "menunggu" and usulan_fase_tutup(dict(c, kondisi={"hilang": None}))["status"] == "menunggu"
     u = usulan_fase_tutup(dict(c, kondisi={"hilang": 2, "jiwa_pengungsian": None}))
     assert u["status"] == "usulan" and u["dengan_catatan"] and u["kondisi"] == {"hilang": 2}
+    # AT-09a P-1..P-3: alun hanya menempel
+    AL = lambda t, kab=("3201",), k="A1": dict(R("alun", ("banjir",), kab, t), kode=k)
+    kep, _, h = bertahap([AL("2026-03-03")], [kjA], [], 1)
+    assert kep == [dict(sumber="alun", kode="A1", jenis="banjir", mulai="2026-03-03", diambil=1, aksi="tambah", kejadian_id=kjA["id"])], "tambah tanpa kab4 dan dampak"
+    kep, _, h = bertahap([AL("2026-03-03", k="A1"), AL("2026-03-04", k="A2")], [kjA], [{"sumber": "alun", "kode": "A0", "kejadian_id": kjA["id"]}], 1)
+    assert [k["aksi"] for k in kep] == ["tambah", "tambah"], "banyak utas ke satu kejadian"
+    kep, tunda, h = bertahap([AL("2026-03-03")], [], [], 1)
+    assert kep == [] and tunda == [] and h == {"tanpa_pasangan": 1}, "tanpa kandidat tidak membuat kejadian"
+    kep, _, h = bertahap([AL("2026-03-04")], [kjA, kjB], [], 1)
+    assert [k["aksi"] for k in kep] == ["ambigu"] and kep[0]["kandidat"] == sorted([kjA["id"], kjB["id"]]) and "kab4" not in kep[0] and "dampak" not in kep[0]
+    kep, _, h = bertahap([AL("2026-03-03", ())], [kjA], [], 1)
+    assert kep == [] and h == {"tanpa_wilayah": 1}, "tanpa kab tidak dikirim"
+    kep, _, _ = bertahap([AL("2026-03-03"), L("2026-03-03")], [], [], 1)
+    assert [(k["sumber"], k["aksi"]) for k in kep] == [("logbook", "baru")], "alun terurut paling akhir dan tidak mendirikan"
+    assert not siap_verifikasi(["dibi", "alun"]) and siap_verifikasi(["dibi", "logbook", "alun"])
     print("pasang: uji hijau")
 
 

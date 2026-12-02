@@ -1,0 +1,13 @@
+{
+  "catatan": "Tagar TikTok publik per jenis bencana; tanpa login. Tagar yang meminta login dicatat gagal dan dilewati. Tanpa akun pribadi atau kontak.",
+  "jenis": {
+    "banjir": ["banjir", "banjirbandang"],
+    "longsor": ["longsor", "tanahlongsor"],
+    "karhutla": ["karhutla", "kebakaranhutan", "kabutasap"],
+    "gempa": ["gempabumi"],
+    "gunungapi": ["erupsi", "gunungmeletus"],
+    "cuaca": ["putingbeliung", "anginkencang"],
+    "pesisir": ["banjirrob"],
+    "kekeringan": ["kekeringan"]
+  }
+}

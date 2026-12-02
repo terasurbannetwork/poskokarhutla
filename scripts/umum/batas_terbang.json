@@ -204,6 +204,16 @@
    "ket": "angin di atas ini tidak layak"
   },
   {
+   "id": "kelayakan_stasiun_km",
+   "label": "jarak stasiun METAR terdekat",
+   "nilai": 60,
+   "satuan": "km",
+   "sumber": "rancangan agent di public/operasi_peta.js kelayakan(b), bukan ketentuan resmi",
+   "keyakinan": "S",
+   "q": "Q7",
+   "ket": "stasiun METAR dalam jarak ini dipakai"
+  },
+  {
    "id": "kecepatan_bawaan_kmj",
    "label": "kecepatan jelajah bawaan",
    "nilai": 200,

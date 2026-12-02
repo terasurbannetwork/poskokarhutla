@@ -130,9 +130,26 @@
   /* ---------- Peta sinyal (MapLibre, gaya dasar sama dengan /bnpb/data-bencana) ---------- */
   let peta = null, penanda = [];
   const petaWadah = h("div", {class: "pk-peta", "aria-label": "Peta sinyal per kabupaten"});
-  const legenda = h("div", {class: "pk-leg", role: "group", "aria-label": "Legenda status"});
+  const legendaIsi = h("div", {class: "pk-leg-isi"});
+  const legendaKep = h("div", {class: "pk-leg-kep", teks: "Status"});
+  const legenda = h("div", {class: "pk-leg", role: "group", "aria-label": "Legenda status"}, legendaKep, legendaIsi);
   const kotakPeta = h("div", {class: "pk-peta-kotak"}, petaWadah, legenda);
   panel.peta.append(kotakPeta);
+  /* legenda di atas peta bisa digeser lewat kepalanya (aturan pemilik: panel di atas peta wajib bisa ditarik; pola geserPanel /bnpb/data-bencana),
+     hanya layar lebar; tetap di dalam kotak peta, klik ganda kepala mengembalikan ke tempat asal */
+  function geserPanel(k, pegang, bingkai) {
+    if (pegang.dataset.geser) return; pegang.dataset.geser = "1";
+    const LEBAR = matchMedia("(min-width: 1101px)"); let mulai = null;
+    pegang.classList.add("bd-pegang"); pegang.title = "Geser legenda; klik ganda untuk mengembalikan";
+    pegang.addEventListener("pointerdown", e => { if (!LEBAR.matches || e.button) return; const r = k.getBoundingClientRect(), b = bingkai.getBoundingClientRect();
+      mulai = {x: e.clientX, y: e.clientY, l: r.left - b.left, t: r.top - b.top, w: r.width, bw: b.width, bh: b.height, gerak: false}; pegang.setPointerCapture(e.pointerId); });
+    pegang.addEventListener("pointermove", e => { if (!mulai) return; if (!mulai.gerak && Math.hypot(e.clientX - mulai.x, e.clientY - mulai.y) < 4) return; mulai.gerak = true;
+      const l = Math.max(0, Math.min(mulai.l + e.clientX - mulai.x, mulai.bw - mulai.w)), t = Math.max(0, Math.min(mulai.t + e.clientY - mulai.y, mulai.bh - 40));
+      Object.assign(k.style, {insetInlineStart: l + "px", insetBlockStart: t + "px", insetBlockEnd: "auto"}); });
+    const lepas = () => { mulai = null; }; pegang.addEventListener("pointerup", lepas); pegang.addEventListener("pointercancel", lepas);
+    pegang.addEventListener("dblclick", e => { e.preventDefault(); k.style.insetInlineStart = k.style.insetBlockStart = k.style.insetBlockEnd = ""; });
+  }
+  geserPanel(legenda, legendaKep, kotakPeta);
   function isiPopup(s) {
     const [nm, tk] = ST[s.status];
     return h("div", {class: "pk-pop"}, h("div", {class: "pk-pop-kep"}, h("span", {class: "pk-pop-ik"}, ikJenis(s.jenis)), h("div", null, h("b", {teks: `${namaJenis(s.jenis)}, ${s.kab}`}), h("small", {teks: s.prov}))),
@@ -149,7 +166,7 @@
       const pop = new maplibregl.Popup({offset: 18, closeButton: false, maxWidth: "280px"}).setDOMContent(isiPopup(s));
       penanda.push(new maplibregl.Marker({element: el}).setLngLat([s.lon, s.lat]).setPopup(pop).addTo(peta));
     }
-    legenda.replaceChildren(...URUT_ST.filter(st => jml(st)).map(st => { const b = h("button", {type: "button", class: "pk-leg-b", "aria-pressed": String(S.status.has(st)), title: ST[st][3],
+    legendaIsi.replaceChildren(...URUT_ST.filter(st => jml(st)).map(st => { const b = h("button", {type: "button", class: "pk-leg-b", "aria-pressed": String(S.status.has(st)), title: ST[st][3],
       onclick: () => { S.status.has(st) ? S.status.delete(st) : S.status.add(st); segar(); }}, h("i"), h("span", {teks: ST[st][0]}), h("b", {teks: F(jml(st))}));
       b.style.setProperty("--pk-w", `var(${ST[st][1]})`); return b; }));
   }

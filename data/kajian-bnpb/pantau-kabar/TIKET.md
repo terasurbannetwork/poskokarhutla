@@ -33,3 +33,19 @@ Kerjakan urut. Tiap tiket hanya cakupannya. Bukti siap = perintah di RENCANA-UJI
 - Perubahan layar mengikuti AGENTS 3.5 dan 3.9; perubahan aturan baru dari pemilik masuk gerbang (AGENTS 3.4).
 - Penerapan migrasi ke D1 produksi, pemasangan launchd di Mac mini, dan pemasangan rahasia ada pada pemilik atau Tim Sus IT; tiket hanya menyiapkan berkas dan perintahnya.
 - Penutup tiket: laporan menyebut pengerja yang membuat, pemeriksa yang dipakai, dan perintah yang dijalankan.
+
+## Status 1 Des 2026
+
+Diperiksa 1 Des 2026: `scripts/pantau_kabar/`, `src/pantau_kabar.js`, `tests/pantau-kabar/` dan migrasi `pmk_*` belum ada di repo.
+
+| Tiket | Status | Keterangan |
+| --- | --- | --- |
+| KB-00 | selesai | roster `scripts/pantau_kabar/**` dan `tests/pantau-kabar/**`, AGENTS.md bagian 2.54 ada |
+| KB-01 | sebagian | prototipe data contoh sudah di-commit (4ca95eea2, 6724aa682: `public/bnpb/pantau_kabar.*`); sisa tinjauan pemilik di `http://localhost:8800/bnpb/pantau_kabar.html` |
+| KB-02, KB-03, KB-04 | belum | basis berkas Mac mini, penarik berita, penarik TikTok |
+| KB-05 | belum | migrasi `pmk_*` dan rute Worker; menunggu jawaban token dan peran staf (bawaan di DESAIN-TEKNIS) |
+| KB-06, KB-08, KB-09, KB-13, KB-14 | belum | berurutan sesudah KB-02 sampai KB-05 |
+| KB-07, KB-08b, KB-11 | tertahan | kunci OpenRouter, akun dan izin Meta (Q2), Q8 |
+| KB-10 | tertahan | Q1 (nomor atau grup piket) |
+| KB-12 | tertahan | Q5 (UPS, bawaan tidak diadakan) |
+| KB-15, KB-16 | tertahan | ditunda (K3, Q6) dan Q7 (bawaan tidak diajukan) |

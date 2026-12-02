@@ -59,3 +59,27 @@ Selesai dan di-commit: KP-01 sampai KP-24. Catatan per tiket:
 - KP-20: pemilih titik disisipkan di klien; `spekPublik()` tetap tidak mengirim `titik_id`.
 
 Sisa: KP-25 (pemilik): terapkan migrasi 0134, 0135, 0138, 0139 lalu jalankan pencocok orang dengan perintah di atas. Sebelum 0134/0135 diterapkan, rute titik pengungsian menjawab 503; sebelum 0138/0139, kartu Pasangan akun tersembunyi.
+
+## Status 1 Des 2026
+
+Diperiksa dari commit per tiket; d69c2ef16 (15 Nov) hanya mencatat status.
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| KP-01, KP-02 | selesai | 2efb554fc |
+| KP-03a, KP-03 | selesai | 824a71105 (migrasi 0132 sudah diterapkan pemilik) |
+| KP-04 | selesai | c8f8cf01d |
+| KP-05 | selesai | c2b7db78f |
+| KP-06, KP-08 | selesai | 1f0edfe60, 7956f1eb3 |
+| KP-07 | selesai | 617112f6e |
+| KP-09 | selesai | 154c2da7f |
+| KP-10 | selesai | 68d644397 |
+| KP-11 | selesai | 85d957f31 |
+| KP-12, KP-14, KP-15 | selesai | a41ab1f8a |
+| KP-13 | selesai | 7ab11e92d |
+| KP-16 | selesai | 239d3110c |
+| KP-17, KP-19 | selesai | c4913bf58 |
+| KP-18 | selesai | bc7c410fe, c510e8e15, f42a2691c |
+| KP-20 | belum terverifikasi | layar titik pengungsian di meja pengungsi tidak punya commit sendiri; lihat catatan sisa di atas |
+| KP-21, KP-22, KP-25 | KP-21 dan KP-22 selesai (9d5c4e67b); KP-25 tertahan | pemilik menerapkan migrasi 0138, 0139 dan SQL pencocok orang |
+| KP-23, KP-24 | selesai | 642d5d054 |

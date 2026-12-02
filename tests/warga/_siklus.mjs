@@ -15,8 +15,8 @@ const ALFABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 let nId = 0;
 export const kjAcak = (tahun = 2026) => { let v = ++nId * 7919, k = ""; for (let i = 0; i < 8; i++, v = Math.floor(v / 32)) k = ALFABET[v % 32] + k; return `KJ-${tahun}-${k}`; };
 
-export async function mulai(nama, {ikat = {}, r2 = true} = {}) {
-  const U = await siapkan(nama, {r2, ikat: {PIPA_TOKEN: "token-pipa-uji", ...ikat}, asetKu: aset});
+export async function mulai(nama, {ikat = {}, r2 = true, sampai} = {}) {
+  const U = await siapkan(nama, {r2, sampai, ikat: {PIPA_TOKEN: "token-pipa-uji", ...ikat}, asetKu: aset});
   const {DB, api} = U;
   let ipN = 0; const ip = () => ({"cf-connecting-ip": `192.0.2.${++ipN % 250 + 1}`});
   let nipN = 0;

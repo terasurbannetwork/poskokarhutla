@@ -60,7 +60,7 @@ Aturan umum:
 
 1. Hitung dua titik singgung kandidat: titik pada lingkaran berjari-jari `R × 1,05` [SEMENTARA Q17] di kiri dan kanan arah leg, tegak lurus garis pusat ke titik terdekat.
 2. Pilih sisi dengan tambahan jarak terkecil.
-3. Sisipkan satu titik belokan bertanda `BL`. Bila ruas baru masih memotong, sisipkan dua titik (masuk dan keluar busur) pada sudut 45 derajat sebelum dan sesudah titik terdekat. Bila masih memotong atau memotong zona lain, berhenti: status "perlu diputuskan orang".
+3. Sisipkan satu titik belokan bertanda `BL`. Bila ruas baru masih memotong, sisipkan dua titik pada sudut ±45° dari titik terdekat, masing-masing pada jari-jari `R × 1,05 / cos 45°`, agar ruas penghubungnya menyinggung `R × 1,05` dan tidak memotong lingkaran (amandemen 1 Des 2026, diperiksa validasi-model). Bila masih memotong atau memotong zona lain, berhenti: status "perlu diputuskan orang".
 4. Leg belokan dicetak dengan kata "belokan menghindari <nama zona>".
 
 **Leg memotong poligon larangan** (abu, zona manual poligon): mesin tidak membelokkan; status "perlu diputuskan orang" dengan nama zona. Catatan `ponytail`: belokan poligon belum dibuat, tambah bila sering terjadi.

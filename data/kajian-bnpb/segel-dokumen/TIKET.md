@@ -38,3 +38,14 @@ Catatan dari pemeriksaan SG-02 (24 Nov 2026), wajib dikerjakan di rutenya:
 - SG-13 bagian Laporan Berkala selesai 26 Nov 2026 (LB-07, commit b4d532ddc): migrasi `0179_segel_berkala.sql` menambah jenis `berkala` di CHECK `segel.jenis`, Bekukan di `src/laporan_berkala.js` menyegel versi beku lewat `batchBersegel`, `isiSumber` di `src/segel.js` membaca versi beku dan memeriksa sidiknya; uji `tests/warga/laporan_berkala.test.mjs` (segel berkala, objek beku diubah = Tidak cocok). Penerapan 0178 dan 0179 di D1 produksi menunggu pemilik.
 - SG-12 tetap tidak dikerjakan: bawaan Q4 yang disetujui pemilik 25 Nov 2026 adalah "belum di fase 1".
 - Sisa: `tests/agen/gerbang-segel.test.mjs` (penulis-gerbang) belum menghitung `ljStmtBekuBaru(` sebagai titik beku; layar meja `/lapor` belum menampilkan kode segel lj (layar-peta).
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| SG-01 sampai SG-11 | selesai | lihat Status 24 Nov 2026 (8ea7f4b64, 2e41cd5e6, 63e770e23, f4bfd5042, c01986202, ce4bc7508, bdfbc9b13, 20affa79e) |
+| SG-12 | tertahan | bawaan Q4: belum di fase 1 (QR di deck Python) |
+| SG-13 | selesai | a43b2ea6a (`lj_beku`) dan b4d532ddc via LB-07 (berkala) |
+| SG-14 | tertahan | pemilik menerapkan migrasi 0171, 0172, dan 0179 di D1 produksi |
+
+Sisa kecil (belum): `tests/agen/gerbang-segel.test.mjs` belum menghitung `ljStmtBekuBaru(` sebagai titik beku; layar meja `/lapor` belum menampilkan kode segel lj.

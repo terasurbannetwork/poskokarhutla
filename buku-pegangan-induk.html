@@ -1,0 +1,511 @@
+<title>Buku Pegangan Induk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Tata letak: satu kolom baca 46rem, kop di atas, daftar isi berupa deret tautan, tiap bab = judul + daftar aturan bersumber. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --fg:#17212b; --muted:#566473; --line:#d9dfe6;
+  --accent:#1d4f91; --accent-fg:#ffffff; --soft:#e8eef6; --warn:#8a4b08; --warn-soft:#fbf0df;
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1a2129; --fg:#e6ebf0; --muted:#9aa7b4; --line:#2c3642;
+  --accent:#8fb6ee; --accent-fg:#0e1a2a; --soft:#202b38; --warn:#f0b866; --warn-soft:#2e2515; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1a2129; --fg:#e6ebf0; --muted:#9aa7b4; --line:#2c3642;
+  --accent:#8fb6ee; --accent-fg:#0e1a2a; --soft:#202b38; --warn:#f0b866; --warn-soft:#2e2515; color-scheme:dark }
+
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
+.wrap{max-width:46rem;margin-inline:auto;display:flex;flex-direction:column;gap:2.75rem}
+header{display:flex;flex-direction:column;gap:.75rem}
+.kop{color:var(--muted);font-size:.875rem}
+h1{font:600 2.25rem/1.15 var(--head);margin:0;text-wrap:balance}
+h2{font:600 1.5rem/1.25 var(--head);margin:0;text-wrap:balance}
+h3{font:600 1.0625rem/1.3 var(--head);margin:1.5rem 0 .5rem}
+p{margin:0}
+.lede{font-size:1.0625rem}
+.stempel{color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;gap:.375rem .5rem}
+nav a{font-size:.875rem;color:var(--accent);text-decoration:none;background:var(--soft);padding:.25rem .625rem;border-radius:999px}
+nav a:hover{text-decoration:underline}
+a:focus-visible,.gulir:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:.75rem;scroll-margin-top:1rem}
+.asal{color:var(--muted);font:.8125rem var(--mono)}
+ul,ol{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+li{padding-left:.125rem}
+.s{color:var(--muted);font-size:.8125rem;white-space:nowrap}
+code{font:.875em var(--mono);background:var(--soft);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+.gulir{overflow-x:auto;max-inline-size:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:.5rem .75rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--accent);color:var(--accent-fg);font-weight:600;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.inti{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem}
+.inti ol{gap:.625rem}
+.awas{background:var(--warn-soft);color:var(--fg);border-radius:10px;padding:.875rem 1.125rem}
+.awas b{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.875rem;border-top:1px solid var(--line);padding-top:1.25rem}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="kop">Lintas proyek: MBG, Gemah Ripah, Betutu Sambe, Worth It, METI, Sistem Pabrik dan Jelantara, deck BNPB</p>
+  <h1>Buku Pegangan Induk</h1>
+  <p class="lede">Semua praktik yang terbukti bagus dari tujuh proyek, disaring jadi satu rujukan. Tiap butir menyebut aturannya, alasan atau insiden yang melahirkannya, dan buku asalnya.</p>
+  <p class="stempel">Disusun 1 Des 2026 dari 18 berkas unik (21 lampiran, tiga di antaranya salinan kembar)</p>
+  <nav aria-label="Daftar isi">
+    <a href="#inti">Dua belas prinsip</a><a href="#sistem">Sistem perencana dan pengerja</a><a href="#tampilan">Selera tampilan</a><a href="#data">Data dan uang</a><a href="#aman">Keamanan dan akses</a><a href="#uji">Uji dan gerbang</a><a href="#arsitektur">Arsitektur</a><a href="#agent">Kerja agent</a><a href="#operasi">Operasi dan deploy</a><a href="#dokumen">Dokumen dan ekspor</a><a href="#sumber">Data bersumber</a><a href="#deck">Deck dan laporan</a><a href="#ai">AI dan WA</a><a href="#usaha">Tata kelola usaha</a><a href="#jangan">Jangan ditiru</a><a href="#bentrok">Bentrok antarbuku</a><a href="#bacaan">Yang dibaca</a>
+  </nav>
+</header>
+
+<section id="inti">
+  <h2>Dua belas prinsip yang muncul di semua buku</h2>
+  <p>Kalau hanya sempat membaca satu bagian, baca yang ini. Tiap prinsip muncul di minimal tiga proyek.</p>
+  <div class="inti"><ol>
+    <li>Aturan tanpa gerbang mekanis dianggap belum jadi. Tiap kegagalan ditutup tiga lapis: perbaiki, catat, pasang gerbang di titik paling hulu.</li>
+    <li>Penjagaan hidup di database atau server, bukan di tampilan. Menutup layar tanpa menutup RPC belum menutup apa pun.</li>
+    <li>Satu rumah per hal: satu komponen tabel, satu pemformat angka, satu rumus per besaran, satu peta peran. Halaman tidak menulis versi kedua.</li>
+    <li>Kegagalan paling mahal adalah yang diam: kosong terbaca "semua", baris terpotong di 1.000, rute publik dijawab 307. Cari yang diam lebih dulu.</li>
+    <li>Harga, HPP, dan nilai uang dibekukan server saat transaksi. Kiriman angka dari browser diabaikan.</li>
+    <li>Data tidak dihapus. Dibatalkan dengan alasan, dan jejaknya tidak bisa diubah.</li>
+    <li>Pembuat bukan penyetuju. Penulis kode bukan pengulasnya. Siapa yang menyetujui dicap dari login, bukan dari isian.</li>
+    <li>Keputusan pemilik dicatat bertanggal dengan kutipannya. Yang belum diputus ditulis sebagai pertanyaan dengan bawaan sementara, tidak dikarang.</li>
+    <li>Angka selalu membawa sumber, tanggal periksa, dan tingkat keyakinan. Angka hasil mesin dirujuk, tidak disalin ke berkas aturan.</li>
+    <li>Fitur besar disiapkan penuh sebelum kode: keputusan, PRD, alur, desain teknis, keamanan, rencana uji, tiket.</li>
+    <li>Buku pegangan bukan bacaan tiap sesi. Yang menahan aturan adalah penunjuk, hook, dan gerbang.</li>
+    <li>Otomasi menyiapkan, manusia memutuskan. AI tidak menyetujui pembayaran, mutu, atau kepatuhan.</li>
+  </ol></div>
+</section>
+
+<section id="sistem">
+  <h2>Sistem perencana dan pengerja</h2>
+  <p class="asal">AGEN.md · Buku Utama · METI · Worth It · Jelantara · deck BNPB</p>
+  <p>Model mahal dipakai untuk berpikir, model murah untuk mengerjakan. Sistem ini hanya jalan bila rencananya cukup rinci sampai pengerja tidak perlu menebak, dan bila aturannya ditahan gerbang, bukan ingatan.</p>
+  <div class="gulir" tabindex="0" role="region" aria-label="Tabel lapis model">
+  <table>
+    <thead><tr><th>Lapis</th><th>Model</th><th>Tugas</th><th>Tidak boleh</th></tr></thead>
+    <tbody>
+      <tr><td>Perencana</td><td>Fable 5.2 atau Opus 5.5</td><td>Memutuskan, menulis paket rencana dan tiket, memecah kerja, menilai hasil akhir</td><td>Mengerjakan tiket yang bisa diturunkan</td></tr>
+      <tr><td>Pengerja</td><td>Sonnet</td><td>Mengerjakan satu tiket di wilayah berkasnya sendiri</td><td>Menyentuh berkas milik agent lain, commit, deploy, menjalankan server</td></tr>
+      <tr><td>Pemeriksa nalar</td><td>Sonnet</td><td>Meninjau keamanan, uang, kinerja, kelancaran klik, selera</td><td>Meninjau kode yang ia tulis sendiri</td></tr>
+      <tr><td>Pemeriksa pola</td><td>Haiku</td><td>Memindai pola tetap: penjaga rute, RLS, migrasi, kebersihan repo, tabel, angka</td><td>Memutuskan hal yang butuh pertimbangan</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Kenapa agent bisa diam-diam memakai model mahal</h3>
+  <p>Model sebuah agent ditentukan berurutan: parameter di panggilan, lalu <code>model:</code> di berkas agent, lalu variabel <code>CLAUDE_CODE_SUBAGENT_MODEL</code>. Bila ketiganya kosong, agent ikut model sesi induk. Agent bawaan tidak punya berkas, jadi hanya bisa diturunkan lewat parameter atau variabel itu. Insiden: empat agent latar di Gemah Ripah jalan di Opus sekaligus. <span class="s">AGEN.md 28 Sep</span></p>
+  <h3>Yang dipasang di hari pertama proyek</h3>
+  <ol>
+    <li>Variabel model diisi alias <code>sonnet</code>, di pengaturan global dan di repo. Alias selalu menunjuk versi terbaru, sedangkan ID berversi membeku.</li>
+    <li>Mesin armada disalin dari repo rujukan, tidak ditulis ulang: pembangun agent dari roster, dan perute ilmu dengan perintah <code>pemilik</code>.</li>
+    <li>Roster jadi satu sumber. Isinya pengerja per modul dengan wilayah berkasnya, agent platform, pemeriksa pola, dan pemeriksa nalar.</li>
+    <li>Ilmu tiap agent ditulis dari kode nyata, minimal 2.000 karakter: peta berkas dan tabel, aturan, ranjau, gerbang, kasus. Penulisannya diturunkan ke Sonnet paralel.</li>
+    <li><code>AGENTS.md</code> ramping berisi perute, kebijakan model, dan batas. <code>CLAUDE.md</code> hanya menunjuk ke sana.</li>
+    <li>Dua gerbang: tiap agent punya model tertulis, dan tiap berkas punya tepat satu pemilik dengan ilmu yang masih segar.</li>
+  </ol>
+  <h3>Alur satu pekerjaan</h3>
+  <ol>
+    <li>Perencana menulis paket sebelum kode: keputusan, riset, PRD, alur, algoritma, desain teknis, keamanan, rencana uji, tiket, glosarium.</li>
+    <li>Pertanyaan yang belum dijawab pemilik ditulis dengan bawaan sementara, supaya kerja tetap jalan.</li>
+    <li>Tiket dipecah sampai tiap tiket jatuh ke satu pemilik berkas. Dua pengerja tidak pernah menyentuh berkas yang sama.</li>
+    <li>Pengerja menerima tiket, membaca ilmunya, lalu menulis kontrak: cakupan, di luar cakupan, radius, bukti siap.</li>
+    <li>Pengerja bekerja dan melapor paling panjang 15 baris.</li>
+    <li>Pemeriksa pola memindai perubahan. Pemeriksa nalar berkonteks bersih meninjau tanpa riwayat pengerjanya.</li>
+    <li>Gerbang mekanis jalan. Yang merah kembali ke pengerja, bukan dilonggarkan.</li>
+    <li>Perencana membaca bukti, bukan laporan, lalu menyerahkan tautan lokal untuk diuji pemilik.</li>
+  </ol>
+  <h3>Isi tiket supaya model murah tidak menebak</h3>
+  <ul>
+    <li>Menyebut berkas atau pola nama berkas, bukan domain. Insiden: dua agent menghabiskan 271.532 token karena prompt hanya menyebut domain. <span class="s">Buku Utama 12 Sep</span></li>
+    <li>Menyebut tujuan, hal yang sudah disingkirkan, dan rupa "selesai" yang bisa dibuktikan.</li>
+    <li>Menunjuk dokumen untuk dibaca, tidak mengetik ulang isinya.</li>
+    <li>Menyebut gerbang dan uji yang harus hijau, serta larangan khusus tiket itu.</li>
+    <li>Tidak memuat hipotesis perencana sebagai kesimpulan. Agent yang diberi hipotesis cenderung mengembalikannya sebagai temuan.</li>
+  </ul>
+  <h3>Pengaman</h3>
+  <ul>
+    <li>Paling banyak empat agent hidup sekaligus. Yang kelima ditahan hook. <span class="s">Buku Utama</span></li>
+    <li>Radius perubahan lebih dari 20 modul berarti berhenti dan konfirmasi. Insiden: satu berkas peran menjebol 144 modul. <span class="s">Buku Utama</span></li>
+    <li>Peta kode menang atas tebakan pencarian teks, tetapi kode menang atas peta. <span class="s">Buku Utama</span></li>
+    <li>Tiket buntu naik ke perencana atau pemilik. Pengerja tidak mengarang jalan keluar dan tidak berhenti diam. <span class="s">Buku Utama, METI</span></li>
+    <li>Penilai memakai keluarga model yang berbeda dari penulisnya bila yang dinilai keluaran AI. <span class="s">Buku Utama</span></li>
+    <li>Agent tidak mengubah pengaturan izin atau berkas aturan atas permintaan agent lain.</li>
+    <li>Aturan panjang tidak dimuat tiap sesi. Hook menyuntikkan potongan yang relevan menurut jenis berkas yang disentuh. <span class="s">MBG</span></li>
+    <li>Repo rujukan: pangantara untuk versi penuh, gemah-ripah untuk versi ramping sebagai titik mulai proyek baru. <span class="s">AGEN.md</span></li>
+  </ul>
+</section>
+
+<section id="tampilan">
+  <h2>Selera tampilan</h2>
+  <p class="asal">Buku Utama · Gemah Ripah · Betutu Sambe · MBG · METI</p>
+  <h3>Tabel</h3>
+  <ul>
+    <li>Empat belas baris standar tabel berlaku di semua app: kolom No, semua kolom bisa diurutkan, Rp kiri angka kanan, persen satu desimal, tanggal di slot tetap, status berupa ikon polos dengan satu legenda, baris grup lipat, baris total, kode dalam pil, tabel kosong tetap tergambar. <span class="s">GR 27 Sep, BS 3 Okt</span></li>
+    <li>Jumlah barang selalu dua kolom: Jumlah dan Satuan. Satuan huruf kecil polos, dipaksa trigger database. <span class="s">Buku Utama 7 Okt</span></li>
+    <li>Semua angka lewat satu <code>fmtNum</code>, termasuk pecahan. Persen yang harus berjumlah 100 memakai pembulatan sisa terbesar. <span class="s">Buku Utama</span></li>
+    <li>Satu tabel per tampilan. Kelompok menjadi baris grup lipat, bukan tabel kedua. Data berperiode memakai tanggal sebagai kolom atau grup, bukan tumpukan kartu. <span class="s">GR, Buku Utama</span></li>
+    <li>Grup tanggal per minggu berlabel "14–20 Sep 2026", tanpa nomor minggu. <span class="s">GR, BS</span></li>
+    <li>Uji kolom sebelum menambah kolom: bila nilainya tidak bisa berbeda antarbaris, cetak sekali di atas tabel. <span class="s">Buku Utama</span></li>
+    <li>Layar tidak mencetak baris untuk keadaan yang tidak ada. Tile tanpa data dihapus, tidak diisi tanda strip. <span class="s">MBG, GR</span></li>
+    <li>Kepala kolom beku punya dua varian: ikut halaman atau di dalam panel. Salah pilih gagal tanpa pesan, jadi dicek di layar. <span class="s">Buku Utama</span></li>
+    <li>Baris daftar diklik membuka rincian. Daftar item panjang dirangkum jadi satu sel dengan popup rincian. <span class="s">BS 3 Okt</span></li>
+  </ul>
+  <h3>Ikon, teks, dan legenda</h3>
+  <ul>
+    <li>Satu registri konsep ke ikon. Satu ikon tidak pernah punya dua arti, dan ikon menu sama dengan ikon tab serta legendanya. <span class="s">GR, BS</span></li>
+    <li>Ikon formal: simbol netral atau benda harfiah, tanpa gestur tangan, pesta, atau makhluk imut. Pesan WA ke pelanggan dikecualikan. <span class="s">GR 29 Sep, BS 8 Okt</span></li>
+    <li>Ikon diwarnai menurut latar tempatnya mendarat, bukan menurut jenis datanya. <span class="s">Buku Utama</span></li>
+    <li>Legenda hanya memuat ikon yang ada di tabel itu. Tidak mengulang chip saringan, tidak memuat cara pakai. <span class="s">GR 1 Okt</span></li>
+    <li>Tidak ada teks kapital penuh, di layar maupun di kertas. Sumbernya tiga: kelas CSS, data impor, dan teks di kode, masing-masing butuh gerbang sendiri. Nama dari xlsx dirapikan di datanya. <span class="s">GR empat kali, Buku Utama</span></li>
+    <li>Tidak ada keterangan kecil, subjudul, atau panah di label aksi. Judul kartu paling panjang 32 karakter. <span class="s">Buku Utama</span></li>
+    <li>Satu istilah untuk satu hal. Contoh: "invoice" menggantikan "faktur" di semua teks, "Faktur Pajak" tetap. <span class="s">GR 29 Sep</span></li>
+  </ul>
+  <h3>Toolbar, tab, dan popup</h3>
+  <ul>
+    <li>Toolbar hanya berisi kotak cari dan ikon. Excel selalu berpasangan dengan PDF. <span class="s">GR, BS</span></li>
+    <li>Tidak ada tab "Semua". Urutan tab mengikuti urutan proses, bawaannya tahap paling awal yang berisi. <span class="s">GR 28 Sep</span></li>
+    <li>Tautan langsung dibuka, tanpa tombol salin. <span class="s">GR 29 Sep</span></li>
+    <li>Urutan blok halaman baku: ringkasan, periode, bar cari, subtab, isi. <span class="s">GR 1 Okt</span></li>
+    <li>Kaki semua popup lewat satu komponen. Vonis setuju atau tolak hidup di kaki popup yang memuat dokumennya, bukan di kolom Aksi. <span class="s">Buku Utama 7 Okt</span></li>
+    <li>Popup tidak digulir ke samping. Bila isinya tidak muat, popupnya yang dilebarkan. <span class="s">GR</span></li>
+    <li>Isian angka hanya menerima angka. Daftar baku seperti bank memakai dropdown. Input tanggal, jam, dan berkas bawaan browser dilarang karena tampilannya mengikuti bahasa perangkat. <span class="s">GR 3 Okt, Buku Utama</span></li>
+    <li>Tab, segmen, dan sakelar membentang ujung ke ujung dengan lebar sama. <span class="s">METI 7 Nov</span></li>
+  </ul>
+  <h3>Warna dan kecepatan</h3>
+  <ul>
+    <li>Warna solid tanpa gradien. Kolom yang menempel persis sewarna kepala tabel. Terang dan gelap sama-sama dijaga. <span class="s">GR 28 Sep</span></li>
+    <li>Tiap app punya palet sendiri dan tidak saling meminjam. Token warna hidup di satu berkas, nilai hex tidak muncul di tempat lain. <span class="s">GR, BS, METI</span></li>
+    <li>Token desain dibangkitkan dari satu <code>tokens.json</code>, tiap token punya komentar perannya. Status selalu warna ditambah kata. <span class="s">Sistem Pabrik</span></li>
+    <li>Klik tidak boleh membekukan layar. Kerangka kontrol diperbarui segera, isi berat ditunda. Membungkus semua pembaruan dalam transisi bukan obatnya. <span class="s">Buku Utama, Worth It</span></li>
+    <li>Halaman publik untuk orang lapangan: target sentuh minimal 44 px, tampil dalam 2,5 detik, harga dan total selalu terlihat. <span class="s">BS, MBG</span></li>
+  </ul>
+</section>
+
+<section id="data">
+  <h2>Data dan uang</h2>
+  <p class="asal">Buku Utama · Sistem Pabrik · Jelantara · Gemah Ripah · AWIGA ONE</p>
+  <h3>Uang</h3>
+  <ul>
+    <li>Harga dan HPP disalin ke baris transaksi saat dibuat. Mengubah harga menu tidak mengubah transaksi lama. <span class="s">BS, Jelantara, Sistem Pabrik</span></li>
+    <li>Server menghitung ulang semua nilai uang dari data sumber. Gaji, total nota, dan harga yang dikirim browser diabaikan. <span class="s">Sistem Pabrik</span></li>
+    <li>Uang disimpan sebagai bilangan bulat, bukan pecahan mengambang. <span class="s">Jelantara, AWIGA ONE</span></li>
+    <li>Jurnal diturunkan dari dokumen sumber, satu dokumen satu jurnal. Jurnal yang tidak seimbang ditolak, tidak dibulatkan. <span class="s">GR, Jelantara</span></li>
+    <li>Jurnal dan mutasi stok tidak diubah. Koreksi lewat jurnal balik. <span class="s">AWIGA ONE</span></li>
+    <li>Dokumen yang uangnya sudah bergerak terkunci. Pembayaran tidak boleh melebihi sisa tagihan. <span class="s">GR, BS</span></li>
+    <li>Tutup buku per entitas per bulan. Membuka lagi butuh pemilik, alasan, dan jejak audit. <span class="s">GR, Sistem Pabrik</span></li>
+    <li>Status hanya maju lewat satu fungsi di server. Status bayar diset trigger dari jumlah pembayaran, dan hanya Belum atau Lunas. <span class="s">GR 29 Sep, BS</span></li>
+    <li>Aksi yang mengeluarkan uang hanya hidup di menu Pembayaran. Akuntansi hanya melaporkan. <span class="s">Buku Utama</span></li>
+    <li>Uang keluar di atas ambang butuh orang kedua. Tanpa persetujuan itu jurnal belum ditulis. <span class="s">Jelantara, Sistem Pabrik</span></li>
+    <li>Rekonsiliasi bank otomatis hanya bila kandidatnya tunggal. Yang ambigu diserahkan ke orang. <span class="s">GR</span></li>
+    <li>Nominal yang sama belum tentu tagihan ganda. Panel pernah menandai 37 baris, padahal tidak satu pun kembar. <span class="s">Buku Utama 18 Agu</span></li>
+  </ul>
+  <h3>Jebakan data yang gagal tanpa pesan</h3>
+  <ul>
+    <li>PostgREST memotong di 1.000 baris tanpa galat, termasuk RPC. Pakai <code>ambilSemua()</code> dengan urutan tetap. Insiden: 72 resep tampil "belum diisi". <span class="s">MBG, BS</span></li>
+    <li>"Belum memilih" tidak boleh berarti "semua". Pakai id penanda yang tidak pernah cocok. Insiden: memilih Aceh menampilkan data Babel. <span class="s">MBG</span></li>
+    <li>Kolom turunan hanya punya satu penulis, yaitu trigger. Insiden: dua penulis saling menimpa dan nilai 35.000 mengalahkan 27.000. <span class="s">Buku Utama</span></li>
+    <li><code>toISOString()</code> pada tanggal lokal mundur sehari. Pakai satu fungsi tanggal bersama, dan simpan zona waktu per lokasi. <span class="s">Buku Utama, MBG</span></li>
+    <li>Nomor urut yang dipotong ke tiga digit bentrok di dokumen ke-1.000. Lebarnya harus mengikuti panjang angka. <span class="s">Buku Utama</span></li>
+    <li>Panen data dinilai dari jumlah kunci unik, bukan jumlah baris terunduh. Insiden: 38.568 baris mendarat, hanya 29.621 unik. <span class="s">Buku Utama 13 Sep</span></li>
+    <li>Nama wilayah dari sumber berbeda dibandingkan lewat kode BPS, bukan teks. <span class="s">MBG</span></li>
+    <li>Dua catatan belum tentu duplikat hanya karena nama atau koordinatnya sama. Insiden: 321 dari 339 pasang yang dicurigai ternyata dua dapur berbeda. <span class="s">MBG</span></li>
+    <li>Gagal panen tidak menimpa data lama. Potret baru ditolak bila jumlah barisnya menyusut lebih dari 20%. <span class="s">METI</span></li>
+  </ul>
+  <h3>Skema dan migrasi</h3>
+  <ul>
+    <li>Keputusan data pemilik dicatat sebagai migrasi berkomentar alasan, bukan pembaruan diam. <span class="s">GR, BS</span></li>
+    <li>Migrasi hanya maju dan tidak pernah disunting. Migrasi tabel yang dirujuk tabel lain diuji dengan data lama. <span class="s">METI, Jelantara</span></li>
+    <li>Kunci idempoten pada transaksi dari lapangan, supaya klik ganda atau kiriman ulang saat luring tetap satu baris. <span class="s">Jelantara</span></li>
+    <li>Tiap transaksi membawa id lokasi dan id entitas sejak hari pertama. <span class="s">BS, AWIGA ONE</span></li>
+    <li>Parameter yang belum diputus pemilik disimpan dengan status "menunggu pemilik", bukan diisi angka karangan. <span class="s">Jelantara</span></li>
+    <li>Impor selalu lewat pratinjau: cocok, baru, bentrok. Tidak menulis langsung. <span class="s">Buku Utama</span></li>
+    <li>Fitur yang dicabut pemilik dihapus tuntas sampai rute, teks menu, dan pemanggilnya. Gerbang menjaga ketiadaannya. <span class="s">Buku Utama</span></li>
+  </ul>
+</section>
+
+<section id="aman">
+  <h2>Keamanan dan akses</h2>
+  <p class="asal">MBG · METI · Sistem Pabrik · Jelantara · Worth It</p>
+  <ul>
+    <li>Tiga lapis penjagaan: pengarah di middleware, pemeriksa di tiap rute, lalu RLS dan trigger di database. "Sudah masuk" belum berarti "staf". <span class="s">BS, MBG</span></li>
+    <li>Satu peta peran dibaca menu dan penjaga halaman. Halaman baru wajib didaftarkan, bawaannya ditolak. <span class="s">BS, Jelantara</span></li>
+    <li>Semua akses database lewat satu folder atau satu berkas. Gerbang menolak kueri di luar tempat itu. <span class="s">METI, Jelantara</span></li>
+    <li>Fungsi yang melewati RLS wajib menyaring cakupannya sendiri. <span class="s">Buku Utama</span></li>
+    <li>Token adalah alamat, bukan bukti diri. Pengaju dibaca dari baris token di server. Urusan uang atau identitas butuh token ditambah sesi. Insiden: satu tautan bersama memuat 39 staf. <span class="s">MBG 19 Agu</span></li>
+    <li>Token tamu disimpan sebagai hash, tampil sekali, satu yang aktif per orang, dan punya umur. <span class="s">Sistem Pabrik, Jelantara</span></li>
+    <li>Rute publik baru mengisi lima registri sekaligus dan diuji dengan <code>curl</code> tanpa cookie. Insiden: lima rute dijawab 307 berminggu-minggu, tidak ada yang melapor karena orang luar berhenti mengisi. <span class="s">MBG</span></li>
+    <li>Token di jalur URL disensor dari analitik. <span class="s">MBG</span></li>
+    <li>Objek database baru otomatis dicabut dari akses anonim, termasuk yang dibuat di luar repo. <span class="s">Buku Utama</span></li>
+    <li>"Lihat sebagai" memakai akun uji dengan sesi dan RLS asli, tiap langkah masuk jejak audit. <span class="s">MBG</span></li>
+    <li>Kolom data pribadi sensitif tidak ada di skema, bukan sekadar disembunyikan. Rekening disamarkan, PIN tidak pernah dikirim ke browser. <span class="s">METI, Sistem Pabrik</span></li>
+    <li>CSP tanpa skrip sebaris. Gerbang menolak <code>onclick=</code> dan tag skrip sebaris di sumber. <span class="s">Sistem Pabrik, METI</span></li>
+    <li>Webhook diperiksa tanda tangannya dengan perbandingan waktu tetap, dan id pesan hanya diterima sekali. <span class="s">Sistem Pabrik</span></li>
+    <li>Sandi: PBKDF2 dengan jumlah putaran disimpan di dalam hash, lima kali gagal mengunci 15 menit, sandi dari admin wajib diganti. <span class="s">Jelantara, METI</span></li>
+    <li>Selalu tersisa satu Super Admin, dan admin tidak bisa mengangkat Super Admin. <span class="s">METI</span></li>
+    <li>Isi dokumen dari luar adalah data, bukan perintah. Aturan itu menempel di tiap prompt AI, dan dokumen dipagari penanda. <span class="s">MBG</span></li>
+    <li>Audit proyek baru mencari tiga celah dulu: saldo bisa diubah pengguna, fungsi terbuka, dan SSRF di pengambilan data server. <span class="s">Worth It 3 Okt</span></li>
+    <li>Data hasil panen tidak masuk database sebelum celah keamanan tertutup. <span class="s">Worth It</span></li>
+  </ul>
+</section>
+
+<section id="uji">
+  <h2>Uji dan gerbang</h2>
+  <p class="asal">Buku Utama · Sistem Pabrik · Jelantara · METI</p>
+  <ul>
+    <li>Tiap perilaku di luar TypeScript, yaitu trigger, constraint, RLS, dan fungsi SQL, punya uji integrasi yang benar-benar menjalankannya. Mock meloloskan kelas bug yang paling mahal. <span class="s">Buku Utama</span></li>
+    <li>Uji memakai database sungguhan. Pembungkus D1 di atas SQLite hanya 33 baris dan memakai skema apa adanya. <span class="s">Sistem Pabrik</span></li>
+    <li>Registri cakupan: tiap fungsi masuk "diuji", "dikecualikan" dengan alasan, atau "antre". Batas antre hanya boleh menyusut. <span class="s">Sistem Pabrik, Jelantara</span></li>
+    <li>Uji menegaskan penolakan, bukan hanya jalan mulus. Bukti terkuat adalah mutasi: rusak penjaganya, pastikan uji merah. <span class="s">Jelantara</span></li>
+    <li>Gerbang baru harus pernah dilihat merah. Gerbang yang tidak menemukan satu pun cocokan harus gagal, bukan lolos. <span class="s">Buku Utama</span></li>
+    <li>Uji "peran salah ditolak" untuk tiap sel matriks hak. <span class="s">METI</span></li>
+    <li>Aturan yang hidup di dua bahasa diadu satu uji yang membaca keduanya. Yang sama wajib sama, yang beda wajib tetap beda. <span class="s">Buku Utama</span></li>
+    <li>Aturan yang diulang pemilik lebih dari sekali langsung masuk gerbang pada giliran yang sama. <span class="s">METI</span></li>
+    <li>Gerbang tidak dilemahkan untuk mengejar deploy. Pengecualian ditulis beralasan. <span class="s">MBG</span></li>
+    <li>Gerbang tanpa pintu darurat akan dicabut orang pada hari pertama ia salah menahan. <span class="s">Buku Utama</span></li>
+    <li>Detektor baru diverifikasi dulu sebelum dipercaya. Insiden: detektor indeks menuduh 81 tabel, 68 di antaranya sudah berindeks. <span class="s">Buku Utama</span></li>
+    <li>Suite uji tidak pernah menembak produksi. Insiden 9 Sep: login mati 66 menit karena uji ujung ke ujung menembak database produksi. <span class="s">Buku Utama</span></li>
+    <li>Uji lokal hanya yang terkait perubahan. Suite penuh jalan di CI. <span class="s">MBG</span></li>
+    <li>Tangkapan layar di 1440 dan 390 px, terang dan gelap, sebelum bilang selesai. <span class="s">METI</span></li>
+  </ul>
+</section>
+
+<section id="arsitektur">
+  <h2>Arsitektur dan pola kode</h2>
+  <p class="asal">Sistem Pabrik · Jelantara · METI · AWIGA ONE</p>
+  <ul>
+    <li>Satu berkas aturan murni dipakai browser dan server. Browser memakainya untuk umpan balik cepat, server menjalankannya lagi sebelum simpan. <span class="s">Sistem Pabrik</span></li>
+    <li>Gerbang ditulis deklaratif per modul: dokumen apa yang perlu dimuat, lalu fungsi cek yang mengembalikan pesan. Ceknya bisa diuji tanpa database. <span class="s">Sistem Pabrik</span></li>
+    <li>Registri modul jadi satu sumber. Daftar koleksi sah, jumlah modul di dokumen, dan tautan SOP diturunkan darinya dan dijaga gerbang. <span class="s">Sistem Pabrik</span></li>
+    <li>Penjaga batch untuk database tanpa transaksi interaktif: baris pertama batch memeriksa syarat, dan pelanggaran membatalkan semuanya. Galat dipetakan ke pesan yang dimengerti orang. <span class="s">Jelantara</span></li>
+    <li>Fungsi jurnal mengembalikan pernyataan, bukan menjalankannya, supaya dokumen dan jurnal masuk satu batch. <span class="s">Jelantara</span></li>
+    <li>Layar membaca JSON statis, database hanya untuk tulis dan hak. Insiden: kuota baca gratis pernah menjatuhkan situs. <span class="s">METI</span></li>
+    <li>Efek samping lewat antrean keluar dengan pemroses yang idempoten: WA, render dokumen, jurnal. <span class="s">AWIGA ONE</span></li>
+    <li>Kunci idempotensi wajib untuk tiap permintaan yang mengubah data, dan nomor versi untuk tiap perubahan status. <span class="s">AWIGA ONE</span></li>
+    <li>Satu pintu untuk semua persetujuan: satu kotak masuk dan satu titik aksi. Satu halaman khusus pengecualian. <span class="s">AWIGA ONE</span></li>
+    <li>Mengganti sistem lama bertahap: jalur baca lama dipertahankan, tabel baru ditambah lewat migrasi yang tidak merusak. <span class="s">AWIGA ONE</span></li>
+    <li>Cangkok, bukan fondasi ulang. Bawa hanya yang generik dari proyek lain. <span class="s">Worth It</span></li>
+    <li>Bila database belum tayang, migrasi digulung jadi satu baseline bersih daripada ditambal. <span class="s">Worth It</span></li>
+    <li>PWA luring bercakupan sempit: hanya halaman lapangan dan aset ber-hash. API dan halaman staf tidak dicegat. <span class="s">Jelantara</span></li>
+    <li>Pratinjau URL dimatikan supaya tidak lolos dari gerbang login. <span class="s">Sistem Pabrik</span></li>
+    <li>Simpanan yang sengaja memotong sudut diberi komentar yang menyebut batasnya dan jalan naiknya. <span class="s">Sistem Pabrik, Jelantara</span></li>
+  </ul>
+</section>
+
+<section id="agent">
+  <h2>Proses kerja dan agent</h2>
+  <p class="asal">Buku Utama · MBG · METI · Worth It · Jelantara</p>
+  <ul>
+    <li>Armada agent dipasang sejak hari pertama: roster, model tertulis, ilmu per agent. Perencana Opus, pengerja Sonnet, pemeriksa pola Haiku. Agent tanpa model tertulis diam-diam memakai Opus. <span class="s">Worth It, METI</span></li>
+    <li>Satu berkas satu pemilik. Berkas baru wajib masuk wilayah salah satu agent, kalau tidak gerbang merah. <span class="s">Worth It, Jelantara</span></li>
+    <li>Prompt agent menyebut berkas atau pola nama berkas, bukan domain. Insiden: dua agent menghabiskan 271.532 token karena prompt hanya menyebut domain. <span class="s">Buku Utama 12 Sep</span></li>
+    <li>Paling banyak empat agent hidup sekaligus. <span class="s">Buku Utama</span></li>
+    <li>Kontrak sebelum suntingan pertama: cakupan, di luar cakupan, radius, bukti siap. Radius lebih dari 20 modul berarti berhenti dan konfirmasi. <span class="s">Buku Utama</span></li>
+    <li>Laporan agent bukan bukti. Peninjau berkonteks bersih memverifikasi. <span class="s">METI, Buku Utama</span></li>
+    <li>Memperbaiki satu dari dua komponen kembar belum selesai. Insiden: komponen Rupiah baru dibuat, tetapi 141 sel di 24 berkas masih memakai yang lama selama tiga hari. <span class="s">Buku Utama</span></li>
+    <li>"Tiru layar X" berarti menulis daftar perbedaan lengkap dulu, lalu mengerjakan semuanya. <span class="s">Buku Utama, BS</span></li>
+    <li>Pemilik menunjuk banyak layar jelek berarti membuat kerangka bersama dan pemindai, bukan menambal satu per satu. <span class="s">Buku Utama</span></li>
+    <li>Pemilik bilang "catat" berarti berkas berubah dan gerbangnya dipasang pada giliran yang sama. <span class="s">Sistem Pabrik, Buku Utama</span></li>
+    <li>Satu pintu masuk untuk mesin, misalnya <code>BACA-DULU.md</code>. Berkas konvensi alat lain hanya menunjuk ke sana. <span class="s">MBG</span></li>
+    <li>Catatan jebakan yang lahir dari insiden ditulis di berkas agent. Nilainya paling tinggi di antara semua dokumentasi. <span class="s">Jelantara</span></li>
+    <li>Rantai otoritas dokumen ditulis jelas, dan yang terbaru menang. Fitur yang tidak tertulis di paket tidak dibuat. <span class="s">METI, Sistem Pabrik</span></li>
+    <li>Tiap perubahan layar bisa diuji pemilik di lokal. Perintahnya dicatat di berkas agent proyek. <span class="s">Jelantara</span></li>
+    <li>Tugas terjadwal yang buntu harus melapor. Berhenti diam terbaca sama dengan tidak pernah jalan. <span class="s">Buku Utama</span></li>
+    <li>Audit dimulai dari mencocokkan klaim README dengan kenyataan. Insiden: README menyebut lima tahap selesai, kenyataannya baru fondasi. <span class="s">Worth It 3 Okt</span></li>
+  </ul>
+</section>
+
+<section id="operasi">
+  <h2>Operasi dan deploy</h2>
+  <p class="asal">Buku Utama · MBG · METI · Sistem Pabrik</p>
+  <ul>
+    <li>Satu repo per usaha, cabang hanya <code>main</code>. Cabang yang tidak pernah ditinjau orang hanya menumpuk basi. <span class="s">GR 27 Sep, MBG</span></li>
+    <li>Buku vonis push: tiap push yang ditahan membuka satu entri, dan push berikutnya ditahan sampai entri ditutup dengan gerbang baru atau alasan tertulis. <span class="s">Buku Utama</span></li>
+    <li>Sesudah push, buktikan satu aset yang berubah memang ada di situs yang tayang. <span class="s">METI</span></li>
+    <li>Penulis commit harus anggota tim di penyedia deploy, kalau tidak deploy ditahan tanpa pesan. <span class="s">Buku Utama</span></li>
+    <li>Fungsi server ditempatkan di wilayah yang sama dengan database. <span class="s">Buku Utama</span></li>
+    <li>Repo tidak ditaruh di folder yang disinkronkan awan. <span class="s">Buku Utama</span></li>
+    <li>Kenali batas paket gratis sejak awal: jumlah fungsi, cron, kuota baca, ukuran disk. Disk penuh membuat database hanya bisa dibaca. <span class="s">Buku Utama, METI</span></li>
+    <li>Buku pegangan diperbarui routine malam. Hari tanpa perubahan dilewati tanpa menulis apa pun. <span class="s">GR, BS</span></li>
+    <li>Peluncuran: jalan paralel dengan cara lama selama sebulan. Cara lama dimatikan setelah dua minggu laporan masuk sistem tanpa bolong. <span class="s">Sistem Pabrik</span></li>
+    <li>Pegangan saat pilot: transfer baru hanya dibuat bila pengajuannya ada di sistem. Itu yang mencegah orang kembali ke WA dan kertas. <span class="s">Sistem Pabrik</span></li>
+    <li>Tiga hari sebelum pilot khusus untuk mengisi data induk, saldo awal, dan nomor terakhir. <span class="s">Sistem Pabrik</span></li>
+    <li>Tulis terpisah hal yang tidak bisa dipercepat oleh kode, lengkap dengan siapa yang ditunggu. <span class="s">Sistem Pabrik</span></li>
+  </ul>
+</section>
+
+<section id="dokumen">
+  <h2>Dokumen, ekspor, dan cetak</h2>
+  <p class="asal">Buku Utama · Gemah Ripah · AWIGA ONE</p>
+  <ul>
+    <li>Semua cetak berukuran A4. Nomor halaman digambar mesin cetak, bukan label JavaScript. <span class="s">Buku Utama</span></li>
+    <li>Aturan layar berlaku juga di kertas: Rp kiri angka kanan, tanpa kapital penuh, jumlah dan satuan terpisah. <span class="s">GR 3 Okt, BS</span></li>
+    <li>Jendela cetak dibuka di dalam gestur klik. Ekspor yang menarik data dulu akan diblokir sebagai pop-up. <span class="s">Buku Utama</span></li>
+    <li>Excel: angka ditulis sebagai angka, bukan teks. Kunci tiap ekspor unik, supaya tombol tidak mengunduh rekap yang salah. <span class="s">Buku Utama</span></li>
+    <li>Word: templat asli diisi lewat tag, tidak digambar ulang. Pratinjau memanggil pembangun yang sama dengan tombol cetak. <span class="s">Buku Utama</span></li>
+    <li>Dokumen resmi punya QR dan halaman verifikasi publik. <span class="s">Buku Utama, Sistem Pabrik</span></li>
+    <li>Dokumen resmi menyimpan revisi templat, potret data, hash isi, dan bukti persetujuannya. <span class="s">AWIGA ONE</span></li>
+    <li>Nomor dokumen dari satu lajur nomor urut, unik per entitas dan jenis. Dokumen terkunci sesudah disetujui. <span class="s">GR, AWIGA ONE</span></li>
+    <li>Peta dan grafik tidak diekspor sebagai gambar. Yang diekspor datanya. <span class="s">Buku Utama</span></li>
+    <li>xlsx pemilik adalah keluaran, bukan sumber. Sesudah tanggal potong, transaksi hanya lahir di sistem. <span class="s">GR 26 Sep</span></li>
+    <li>Paritas dengan lembar kerja pemilik: tiap bagian lembar dipetakan ke layar, yang belum ada wajib dibangun. <span class="s">BS</span></li>
+  </ul>
+</section>
+
+<section id="sumber">
+  <h2>Data bersumber dan publikasi</h2>
+  <p class="asal">METI · Worth It · Telaah arsip pabrik</p>
+  <ul>
+    <li>Tiap fakta wajib punya tautan sumber, tanggal periksa, dan tingkat bukti: resmi, kajian, media, atau kata pihak. Baris tanpa sumber ditolak sebelum masuk. <span class="s">METI</span></li>
+    <li>Pola tiap halaman data: jawaban singkat berangka, tiga sampai lima angka kunci, komponen utama, cara menghitung, cara mengutip dengan tanggal beku. <span class="s">METI</span></li>
+    <li>Skor dan estimasi yang belum diuji boleh tayang asal berlabel, misalnya "estimasi" atau "hipotesis". <span class="s">METI</span></li>
+    <li>Harga dari iklan diberi label "harga minta", dan baru ditampilkan setelah jumlah datanya melewati ambang. <span class="s">Worth It</span></li>
+    <li>Panen yang sopan: identitas jelas, patuh robots.txt, jeda dua detik per situs, berhenti di 403. Situs yang melarang robot hanya ditautkan. <span class="s">METI</span></li>
+    <li>Daftar tolak terpusat: orang yang wafat, terkait kasus, atau meminta keluar tidak tampil dan tidak muncul lagi saat panen ulang. <span class="s">METI</span></li>
+    <li>Penggabungan duplikat hanya diusulkan ke kurator, tidak otomatis. <span class="s">METI</span></li>
+    <li>Logo hanya dari situs resmi pemiliknya. Insiden: foto vaksinasi tampil sebagai logo sebuah bank. <span class="s">METI</span></li>
+    <li>Tiga sumber digabung dengan tabel "diambil" dan "tidak diambil" per sumber. <span class="s">Rencana METI</span></li>
+    <li>Telaah arsip besar: buang duplikat dulu, lalu nilai, lalu baca. Dari 16.639 berkas tersisa 8.190 unik, dan 689 yang dibaca isinya. Data pribadi tidak disalin, hanya peran. <span class="s">Telaah arsip</span></li>
+    <li>Ringkasan menutup dengan daftar dokumen yang tidak sinkron dan fakta terbarunya. <span class="s">Sistem Pabrik</span></li>
+  </ul>
+</section>
+
+<section id="deck">
+  <h2>Deck dan laporan</h2>
+  <p class="asal">Skill deck BNPB · chat karhutla enam provinsi</p>
+  <ul>
+    <li>Garis besar dulu, baru slide. Judul yang dibaca berurutan harus sudah menjadi ringkasan. Tanpa agenda. <span class="s">deck BNPB</span></li>
+    <li>Judul slide adalah kalimat temuan berangka, paling banyak dua baris. Angka di judul muncul lagi di badan slide. <span class="s">deck BNPB</span></li>
+    <li>Angka tidak diketik. Semuanya lewat token dari satu registri yang memuat sumber, satuan, dan keyakinan. <span class="s">deck BNPB</span></li>
+    <li>Tiap angka punya tepat satu label keyakinan: resmi, terverifikasi, estimasi model, asumsi kebijakan, atau penilaian pakar. Satu tanggal potong data untuk semua slide. <span class="s">deck BNPB</span></li>
+    <li>Riset dipisah dari penulisan. Berkas bukti berisi inti, temuan bersumber, inferensi, dan celah. Klaim tanpa sumber masuk celah atau dihapus. <span class="s">deck BNPB</span></li>
+    <li>Tiga lapis pemeriksaan mekanis, lalu mata: saat membangun, pada berkas jadi, dan laporan mutu. Yang dibetulkan speknya, bukan ambangnya. <span class="s">deck BNPB</span></li>
+    <li>Pindaian gaya tulisan mesin: tanda pisah panjang, pembuka klise, kontras "X bukan Y", tiga serangkai, dan kata pengaman berlebih. Satu pelanggaran sudah gagal. <span class="s">deck BNPB</span></li>
+    <li>Dua slide isi berurutan tidak boleh berjenis sama. Paling banyak enam butir per daftar. <span class="s">deck BNPB</span></li>
+    <li>Istilah dikunci: data satelit disebut "titik panas", bukan "titik api". <span class="s">deck BNPB</span></li>
+  </ul>
+  <h3>Yang bisa diotomatisasi dari laporan karhutla harian</h3>
+  <p>Ini kesimpulan dari pola chat 21 Agu sampai 4 Nov 2026, bukan permintaan tertulis di dalamnya.</p>
+  <ul>
+    <li>Format laporan provinsi tidak seragam. Satu templat isian atau satu pengurai menyeragamkannya.</li>
+    <li>Angka titik panas berbeda menurut sumber dan jam potong. Tarik satu sumber dengan satu jam potong.</li>
+    <li>Luas terbakar dijumlah manual dan sering tidak padu dengan luas padam. Jumlahkan otomatis dengan penanda "belum padam".</li>
+    <li>Tenggat rangkuman pukul 07.00 dan permintaan mendadak cocok untuk deck harian yang dibangun otomatis.</li>
+  </ul>
+</section>
+
+<section id="ai">
+  <h2>AI dan WA</h2>
+  <p class="asal">Buku Utama · MBG · Sistem Pabrik · Worth It</p>
+  <ul>
+    <li>Server menghitung semua angka. Model hanya mengekstrak atribut atau menulis narasi. <span class="s">Worth It, MBG</span></li>
+    <li>Fitur AI wajib punya lima hal: label, log panggilan, tingkat dipakai, cache, dan korpus koreksi. Insiden: korpus koreksi mati lima minggu tanpa alarm karena galatnya ditelan. <span class="s">Buku Utama 7 Okt</span></li>
+    <li>Penilai AI memakai keluarga model yang berbeda dari penulisnya. <span class="s">Buku Utama</span></li>
+    <li>Semua panggilan AI lewat satu gerbang model dan punya kuota. Bila mutu baca kurang, orang mengetik empat isian dan alur tetap jalan. <span class="s">Sistem Pabrik, Worth It</span></li>
+    <li>Kredit dipotong hanya saat hasilnya berhasil. <span class="s">Worth It</span></li>
+    <li>Pesan WA punya kunci anti-ganda: jenis, rujukan, dan periode. <span class="s">Buku Utama</span></li>
+    <li>Catatan dari WA diurai dengan format tetap tanpa AI, dan melewati gerbang server yang sama dengan layar. Angka "4.5" ditolak karena bisa terbaca 45. <span class="s">Sistem Pabrik</span></li>
+    <li>Nomor telepon dinormalisasi lewat satu komponen isian. <span class="s">Buku Utama</span></li>
+    <li>Gateway WA memakai nomor khusus, rem anti-blokir, dan pemanasan bertahap. Sistem inti tidak bergantung padanya. <span class="s">Sistem Pabrik</span></li>
+    <li>Jawaban orang luar wajib tampil di layar dalam. Kolom yang diisi tetapi tidak pernah ditampilkan sama dengan tidak pernah diisi. <span class="s">MBG</span></li>
+  </ul>
+</section>
+
+<section id="usaha">
+  <h2>Tata kelola usaha dan pabrik</h2>
+  <p class="asal">Sistem Pabrik · Blueprint kinerja Awiga · Master Plan 2027–2030 · Betutu Sambe</p>
+  <ul>
+    <li>Matriks kewenangan berambang rupiah, ditinjau dengan data sesudah sebulan. Contoh Awiga: sampai Rp5 juta, Rp5 juta sampai Rp50 juta, dan di atasnya ke pemilik. <span class="s">Sistem Pabrik 28 Nov</span></li>
+    <li>Pembelian tidak menyetujui, tidak menerima barang, dan tidak mencairkan dana. <span class="s">Sistem Pabrik 19 Nov</span></li>
+    <li>Pembayaran dikumpulkan dalam batch berjadwal, dan tanpa lampiran lengkap pengajuan tidak bisa dikirim. <span class="s">Sistem Pabrik</span></li>
+    <li>Tiap angka yang dilihat direksi bisa ditelusuri ke satu pekerjaan seseorang di satu shift. <span class="s">Blueprint kinerja</span></li>
+    <li>Paling banyak 12 KPI korporat dan 6 per jabatan. Tiap KPI punya satu pemilik, rumus tertulis, sumber data, dan dihitung dari sistem. <span class="s">Blueprint kinerja</span></li>
+    <li>KPI di bawah adalah pengungkit KPI di atasnya, bukan salinannya. Operator diukur dengan hal yang ia kendalikan. <span class="s">Blueprint kinerja</span></li>
+    <li>Mutu melapor langsung ke direktur utama, supaya keputusan menahan batch tidak kalah oleh target produksi. <span class="s">Blueprint kinerja</span></li>
+    <li>Insentif dibayar dari hasil yang lolos mutu, bukan dari hasil kotor. <span class="s">Blueprint kinerja</span></li>
+    <li>Formulir dikurangi sebelum ditambah. Tiap formulir baru menggantikan satu formulir lama. <span class="s">Blueprint kinerja</span></li>
+    <li>Mulai dari satu lini percontohan dan buktikan dalam 90 hari. Fase berikut baru dibuka setelah gerbangnya lolos. <span class="s">Blueprint kinerja</span></li>
+    <li>Target ditulis sebagai skenario berlabel, dan angka dasar yang belum diaudit diberi cap. <span class="s">Master Plan</span></li>
+    <li>Bertumbuh hanya bila margin positif, kas terkendali, dan kapasitas serta mutu sanggup. <span class="s">Master Plan</span></li>
+    <li>Analisis ekonomi ditutup dengan angka impas dan tabel kepekaan, dan asumsi yang belum punya data nyata disebut asumsi. <span class="s">Sistem Pabrik</span></li>
+    <li>Yang ditolak pemilik dicatat sebagai "jangan dibangun", supaya tidak diusulkan lagi. <span class="s">BS 3 Okt</span></li>
+  </ul>
+</section>
+
+<section id="jangan">
+  <h2>Jangan ditiru</h2>
+  <p>Temuan lemah dari bahan yang sama, supaya tidak ikut terbawa.</p>
+  <ul>
+    <li>Berkas raksasa. Beberapa berkas inti berisi 1.300 baris lebih dengan deretan percabangan per modul. Pola sehatnya satu kait per modul di registri. <span class="s">Sistem Pabrik, Jelantara</span></li>
+    <li>Dua salinan yang dijaga satu uji kesamaan. Lebih kuat satu sumber yang dibangkitkan. <span class="s">Jelantara, Sistem Pabrik</span></li>
+    <li>Gerbang yang memindai dengan pola teks rapuh terhadap gaya penulisan lain. Pasangkan dengan uji mutasi. <span class="s">Sistem Pabrik</span></li>
+    <li>Cakupan "disentuh" bukan berarti tiap cabang diuji. Satu judul uji bisa diklaim banyak fungsi. <span class="s">Sistem Pabrik</span></li>
+    <li>Tabel dokumen generik berisi JSON bebas cocok untuk skala kecil. Untuk data uang yang besar, pakai tabel bertipe dengan constraint dan trigger. <span class="s">Sistem Pabrik</span></li>
+    <li>Pembatas laju di memori per proses hanya efektif sebagian. <span class="s">Sistem Pabrik</span></li>
+    <li>Dokumentasi yang menyebut teknologi yang sudah dipensiunkan. <span class="s">Jelantara</span></li>
+    <li>Paket AWIGA ONE terlalu besar untuk satu pabrik: 126 entitas, 163 butir pekerjaan, 135 templat dokumen, ditambah lapisan sensor dan AI tanpa data lapangan. Ambil polanya saja. <span class="s">AWIGA ONE</span></li>
+    <li>Paket yang sama berisi contoh dokumen fiktif. Itu melanggar aturan tanpa data dummy. <span class="s">AWIGA ONE</span></li>
+    <li>Rancangan SQL dan API di paket itu masih kerangka: tanpa indeks, nama kolom tidak konsisten, dan aturan transisi hanya berupa teks. <span class="s">AWIGA ONE</span></li>
+  </ul>
+</section>
+
+<section id="bentrok">
+  <h2>Bentrok antarbuku yang perlu diputus</h2>
+  <p>Aturan induknya: yang terbaru menang, dan keputusan pemilik mengalahkan rancangan. Butir di bawah masih tertulis berlawanan di bukunya masing-masing.</p>
+  <div class="gulir" tabindex="0" role="region" aria-label="Tabel bentrok antarbuku">
+  <table>
+    <thead><tr><th>Hal</th><th>Buku lama</th><th>Yang terbaru</th><th>Tindak lanjut</th></tr></thead>
+    <tbody>
+      <tr><td>Data dummy</td><td>Buku Utama, MBG, GR, dan BS masih mewajibkan tombol dan tabel dummy</td><td>Tidak ada data dummy di semua proyek (11 Nov 2026)</td><td>Bagian dummy di empat buku itu dicabut</td></tr>
+      <tr><td>Kepala tabel</td><td>METI memakai gradien hijau</td><td>Warna solid tanpa gradien (GR 28 Sep)</td><td>Pemilik memutuskan apakah METI dikecualikan</td></tr>
+      <tr><td>Tabel lebar</td><td>GR: muat di 1280 px, paling banyak 12 kolom</td><td>MBG 26 Sep: digulir, kolom pertama menempel, disebut "ikut Gemah Ripah"</td><td>Samakan bunyi standar di kedua buku</td></tr>
+      <tr><td>Siapa yang push</td><td>MBG: agent push langsung ke main</td><td>METI: agent commit lokal, pemilik yang push dan migrasi</td><td>Tulis aturannya per proyek di berkas agent</td></tr>
+      <tr><td>Nama legal Awiga</td><td>Blueprint kinerja dan bp-00: "Karya"</td><td>PT Awiga Kaya Energi (28 Nov)</td><td>Tiket SP-001</td></tr>
+      <tr><td>Bahan baku Awiga</td><td>Blueprint kinerja dan bp-00: jelantah sudah dipakai</td><td>Pabrik berjalan dengan HACPO dan PAO, jelantah masih rencana</td><td>Perbarui profil di bp-00</td></tr>
+      <tr><td>Matriks kewenangan</td><td>AWIGA ONE tidak memuat ambang rupiah; bp-00 menulis Rp25 juta</td><td>Rp5 juta dan Rp50 juta (28 Nov)</td><td>Tambahkan ke rancangan sebelum dipakai</td></tr>
+      <tr><td>Putaran PBKDF2</td><td>Jelantara 100.000</td><td>METI 210.000</td><td>Jelantara terikat batas platform; catat sebagai kompromi</td></tr>
+      <tr><td>Penulisan jam</td><td>Kaidah bahasa: titik, "06.00"</td><td>Buku Utama: dokumen memakai titik dua, "06:00"</td><td>Pemilik memilih satu untuk layar dan kertas</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Masih menunggu pemilik</h3>
+  <ul>
+    <li>Betutu Sambe: komisi tiap platform ojol, dan status data impor xlsx.</li>
+    <li>Worth It: akun Supabase dan Vercel, paket Vercel, dan jam routine.</li>
+    <li>Sistem Pabrik: arti nama "Awiga Intelligence", bagan akun dari Finance, upah harian lawan UMK, struktur organisasi, dan impor data Jelantara fase 8.</li>
+    <li>METI: dua puluh pertanyaan pembuka, semuanya sudah punya bawaan sementara.</li>
+  </ul>
+</section>
+
+<section id="bacaan">
+  <h2>Yang dibaca dan seberapa dalam</h2>
+  <div class="awas"><b>Batas buku ini.</b> Tiga bahan terbesar dibaca selektif, bukan utuh. Nomor insiden dan tanggal diambil dari ringkasan pembaca, jadi cek ke buku asalnya sebelum dijadikan gerbang.</div>
+  <div class="gulir" tabindex="0" role="region" aria-label="Tabel bahan yang dibaca">
+  <table>
+    <thead><tr><th>Bahan</th><th>Isi</th><th>Kedalaman baca</th></tr></thead>
+    <tbody>
+      <tr><td>Buku Pegangan Utama</td><td>MBG, Gemah Ripah, Betutu Sambe, Worth It; dihimpun 11 Okt 2026</td><td>Selektif dari 4.268 baris</td></tr>
+      <tr><td>Buku Pegangan Tim MBG Bangka</td><td>136 peraturan kunci, 198 migrasi</td><td>Selektif; bab gerak, ekspor, dan katalog ranjau belum utuh</td></tr>
+      <tr><td>Buku Pegangan Direktori METI</td><td>Direktori energi terbarukan di Cloudflare</td><td>Hampir utuh</td></tr>
+      <tr><td>Buku Pegangan GR, BS, Worth It</td><td>Tiga buku kecil</td><td>Utuh</td></tr>
+      <tr><td>Rencana Jaringan METI</td><td>Enam pilar, 58 tiket</td><td>Utuh</td></tr>
+      <tr><td>Sistem Pabrik Awiga dan Jelantara</td><td>Ringkasan per 28 Nov 2026</td><td>Utuh</td></tr>
+      <tr><td>Blueprint transformasi kinerja Awiga</td><td>KPI dan tata kelola</td><td>Utuh</td></tr>
+      <tr><td>Telaah arsip pabrik sabun</td><td>16.639 berkas arsip lama</td><td>Utuh</td></tr>
+      <tr><td>Repo Sistem Pabrik</td><td>Worker, D1, 78 modul</td><td>Berkas inti dan uji</td></tr>
+      <tr><td>Repo Jelantara</td><td>Next.js di Cloudflare, 22 migrasi</td><td>Berkas inti; migrasi dan uji sebagian</td></tr>
+      <tr><td>Design system Sistem Pabrik</td><td>Token dan komponen</td><td>Utuh</td></tr>
+      <tr><td>Master Plan Awiga 2027–2030</td><td>Strategi dan KPI</td><td>Sampai daftar keputusan pemilik</td></tr>
+      <tr><td>Paket teknis AWIGA ONE</td><td>Blueprint, skema, API, alur, 135 templat</td><td>Utuh, kecuali isi 163 butir pekerjaan</td></tr>
+      <tr><td>Skill deck BNPB</td><td>Rujukan dan skrip pemeriksa</td><td>Dibaca, tidak dijalankan</td></tr>
+      <tr><td>Chat karhutla enam provinsi</td><td>237.259 baris</td><td>Sampel awal, tengah, akhir, dan pencarian kata</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>
+  <p>Buku ini rangkuman lintas proyek. Aturan lengkap tiap app tetap di buku pegangannya sendiri, dan kanon selera tetap di <code>.claude/skills/selera-pinka/</code>.</p>
+</footer>
+</div>

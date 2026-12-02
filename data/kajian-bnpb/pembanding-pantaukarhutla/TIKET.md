@@ -1,6 +1,6 @@
 # Daftar rekomendasi dari pembanding pantaukarhutla.com (PKH-*)
 
-Disusun 24 Nov 2026 dari `RISET.md` di folder ini. Status semua tiket: **usulan**, belum dikerjakan dan belum disetujui pemilik.
+Disusun 24 Nov 2026 dari `RISET.md` di folder ini. Status semua tiket: **usulan**, belum dikerjakan dan belum disetujui pemilik (lihat bagian Status 1 Des 2026 di bawah untuk yang sudah terealisasi).
 
 **Aturan main:**
 - Tiket bertanda **[paket]** adalah fitur besar. Paket dokumennya harus disusun dulu (KEPUTUSAN sampai GLOSARIUM, AGENTS §3.7) di folder modul pemiliknya, baru boleh ada kode.
@@ -172,3 +172,23 @@ Bahan kajian, bukan tiket kode:
 - PKH-34: lab InSAR vonis **tak terukur** (`data/kajian-bnpb/insar-gambut/hasil_lab.md`); `gambut_bara.py` tidak berubah.
 - PKH-39: parameter AFD-S2 per bioma dari Hu dkk. 2021 Tabel 3 (salinan OA Lirias); lab 9 kompleks (`hasil_pkh39.md`). Masih terbuka: cek visual 5 insiden pada citra; koefisien Penney tetap null.
 - PKH-41 menunggu akses MapBiomas; PKH-42 menunggu kunci OpenAQ.
+
+## Status 1 Des 2026
+
+Tiket di sini berstatus usulan; sebagian terealisasi lewat paket lain. Yang tidak tercantum di bawah berstatus belum terverifikasi (tidak ada commit bertanda ID dan tidak ada berkas bukti yang jelas).
+
+| Tiket | Status | Keterangan |
+| --- | --- | --- |
+| PKH-06, PKH-07 | selesai lewat paket Insiden Kaya | `scripts/data/progresi.py`, `scripts/umum/paparan_insiden.py`, kartu di laci insiden (b87288b2d); angka tetap hipotesis |
+| PKH-18 | selesai lewat paket Desa Waspada | 7fe81a577, 4c06d54f7 |
+| PKH-32 | selesai | 818acfd3a, 002682c01 |
+| PKH-33 | sebagian | lab jalan, ambang RBR tidak tersetel (dfa97024e) |
+| PKH-34 | selesai sebagai lab | vonis tak terukur (8a01adc06); `gambut_bara.py` tidak berubah |
+| PKH-38 | selesai | 8e99a05eb (kartu kab tertutup asap di `/udara`) |
+| PKH-39 | sebagian | parameter AFD-S2 per bioma dan lab 9 kompleks; cek visual 5 insiden terbuka |
+| PKH-41 | tertahan | akses MapBiomas |
+| PKH-42 | sebagian | 8e99a05eb untuk hari PM2,5 di atas 55; pembanding OpenAQ menunggu kunci OpenAQ |
+| PKH-21, PKH-25 | sebagian | `scripts/udara/ispu.py` memakai `getStations`; `scripts/data/gfwed.py` ada; QC dan perbandingan belum terverifikasi |
+| PKH-35, PKH-36, PKH-40, PKH-43, PKH-44, PKH-45 | belum terverifikasi | hanya dicantumkan di commit pembuatan tiket (815b6a21f, 36e977519) |
+| PKH-31, PKH-37 | belum | tinjauan video contoh dan INP oleh pemilik |
+| PKH-01 sampai PKH-05, PKH-08 sampai PKH-17, PKH-19, PKH-20, PKH-22 sampai PKH-24, PKH-26 sampai PKH-30 | belum terverifikasi | |

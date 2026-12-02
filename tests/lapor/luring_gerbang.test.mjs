@@ -79,8 +79,8 @@ test("foto luring hanya dari kamera: tiap input berkas ber-capture dan EXIF kame
 });
 
 test("Worker: waktu simpan HP dicek waktuKlienSah dan tidak menulis waktu kejadian", () => {
-  const M = baca("src/lapor_mesin.js"), t = M.slice(M.indexOf("export function tandaLuring"), M.indexOf("export function nilaiFotoLuring"));
-  assert.match(M, /import \{waktuKlienSah, BATAS as BATAS_LURING\} from "\.\.\/public\/inti\/luring_spek\.js"/);
+  const M = baca("src/lapor_mesin.js"), t = M.slice(M.indexOf("export function tandaLuring"), M.indexOf("/* Isian formulir luring DL3"));
+  assert.match(M, /import \{waktuKlienSah, WAKTU as WAKTU_LURING, BATAS as BATAS_LURING\} from "\.\.\/public\/inti\/luring_spek\.js"/);
   assert.match(t, /waktuKlienSah\(w, kini\)/);
   assert.doesNotMatch(t, /isian|\.waktu\s*=/, "tandaLuring tidak menyentuh isian waktu");
 });

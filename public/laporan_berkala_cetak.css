@@ -175,7 +175,8 @@
 @page{size:A4;margin:0}
 @media print{
   html,body{height:auto;background:var(--on-head)}
-  body>:not(main),.lbk-alat,.lbk-isian{display:none!important}
+  /* main dibungkus .mp-a oleh panel kiri Pusdalops (26 Nov 2026): bungkusnya tidak boleh ikut disembunyikan, isinya selain main disembunyikan */
+  body>:not(main,.mp-a),.mp-a>:not(main),.lbk-alat,.lbk-isian{display:none!important}
   .lbk-tata{display:block}
   main,.page,#p-paparan{position:static!important;overflow:visible!important;padding:0!important;height:auto!important}
   .lbk-w{overflow:visible;padding:0}

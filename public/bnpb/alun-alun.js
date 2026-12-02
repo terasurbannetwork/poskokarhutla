@@ -31,6 +31,7 @@
     "62": "Kalimantan Tengah", "63": "Kalimantan Selatan", "64": "Kalimantan Timur", "65": "Kalimantan Utara", "71": "Sulawesi Utara", "72": "Sulawesi Tengah", "73": "Sulawesi Selatan", "74": "Sulawesi Tenggara",
     "75": "Gorontalo", "76": "Sulawesi Barat", "81": "Maluku", "82": "Maluku Utara", "91": "Papua", "92": "Papua Barat", "93": "Papua Selatan", "94": "Papua Tengah", "95": "Papua Pegunungan", "96": "Papua Barat Daya"};
   const BENCANA = {umum: "Umum (semua bencana)"};
+  let KAB4 = null;   // kode kab4 -> nama, dari /siklus/data/kamus.json (sumber publik yang sudah ada); null = gagal dimuat
   const angka = n => Number(n || 0).toLocaleString("id-ID");
   const relatif = t => PesanLayar.relatif(t);
   const gal = (r, srv) => PesanLayar.galat(r.s, srv, r.ra);
@@ -56,7 +57,11 @@
   const pilJenis = j => h("span", {class: "bn-pil " + j}, svg(j), JENIS[j]);
   const pilTeks = (kls, t, ik) => h("span", {class: "bn-pil " + kls}, ik ? svg(ik) : null, t);
   const pilVer = () => pilTeks("terverifikasi", "Terverifikasi", "centang");
-  const labelLembaga = x => x.label ? h("span", {class: "al-lembaga", teks: x.label}) : null;
+  const labelLembaga = x => x.lembaga ? pilTeks("resmi", x.lembaga, "resmi") : null;   // AT-05: nama lembaga hanya pada balasan lembaga, dari server
+  const ALASAN_RIWAYAT = {bantuan_tiba: "Bantuan sudah tiba", instansi_lain: "Ditangani instansi lain", tidak_ditemukan: "Kebutuhan tidak ditemukan", ganda: "Laporan ganda", lainnya: "Alasan lain", belum_selesai: "Pelapor menyatakan belum selesai"};
+  const PELAKU = {instansi: "Instansi", admin: "Petugas pusat", pelapor: "Pelapor", teruskan: "Diteruskan petugas"};
+  const HARI_BUKA = 14;   // sama dengan BUKA_LAGI_HARI di src/alun_konst.js; server tetap yang memutuskan
+  const sibuk = b => { const asal = [...b.childNodes]; b.disabled = true; b.replaceChildren("Memproses…"); return () => { b.disabled = false; b.replaceChildren(...asal); }; };
   const CATATAN = "Kosongkan bila tidak ingin namamu tampil. Kiriman tetap bertanda Terverifikasi.";
   const wilayah = u => [u.kab, u.prov_nama || PROV[u.prov]].filter(Boolean).join(", ");
 
@@ -75,7 +80,15 @@
     $("fUrut").addEventListener("change", e => { S.urut = e.target.value; muatDaftar(true); });
     $("tJenis").append(...["tanya", "butuh_bantuan", "info_lapangan"].map((k, i) => h("label", null, h("input", {type: "radio", name: "jenis", value: k, checked: i === 0}), svg(k), JENIS[k])));
     isiPilihan($("tBencana"), BENCANA); isiPilihan($("tProv"), PROV);
+    $("tProv").addEventListener("change", isiKab); isiKab();
     $("laporAlasan").append(...Object.entries(ALASAN).map(([k, v], i) => h("label", null, h("input", {type: "radio", name: "alasan", value: k, checked: i === 0}), v)));
+  }
+
+  function isiKab() {
+    const sel = $("tKab"), prov = $("tProv").value;
+    if (!KAB4) { sel.replaceChildren(h("option", {value: "", teks: "Daftar belum bisa dimuat"})); sel.disabled = true; return; }
+    sel.disabled = false;
+    sel.replaceChildren(h("option", {value: "", teks: "Tanpa kabupaten atau kota"}), ...Object.entries(KAB4).filter(([k]) => k.startsWith(prov)).sort((a, b) => a[1].localeCompare(b[1], "id")).map(([k, v]) => h("option", {value: k, teks: v})));
   }
 
   /* ---------- daftar (render bertahap supaya klik tidak membeku) ---------- */
@@ -85,6 +98,7 @@
     if (u.terverifikasi) kanan.append(pilVer());
     if (u.terjawab) kanan.append(pilTeks("terjawab", "Terjawab", "centang"));
     if (u.bantuan) kanan.append(pilTeks(u.bantuan, BANTUAN[u.bantuan], "jam"));
+    if (u.kejadian) kanan.append(pilTeks("tautan", "Terkait kejadian " + u.kejadian, "teruskan"));
     for (const t of u.tautan || []) kanan.append(pilTeks("tautan", t.label, "teruskan"));   // status bantuan lanjutan (relawan/logistik), label dari server tanpa data pribadi
     const b = h("button", {class: "al-baris" + (u.sematan ? " al-sematan" : ""), type: "button", "data-id": u.id, "aria-current": String(u.id === S.aktif)},
       h("span", {class: "al-judul", teks: u.judul}), kanan,
@@ -139,6 +153,7 @@
     if (u.teruskan_ke) kepala.append(pilTeks(u.teruskan_ke, TERUSKAN[u.teruskan_ke], "teruskan"));
     for (const t of u.tautan || []) kepala.append(pilTeks("tautan", t.label, "teruskan"));
     if (u.terjawab) kepala.append(pilTeks("terjawab", "Terjawab", "centang"));
+    if (u.kejadian) kepala.append(h("a", {class: "bn-pil tautan", href: "/siklus/kejadian/" + u.kejadian}, svg("teruskan"), "Terkait kejadian " + u.kejadian));
     const meta = h("div", {class: "al-meta"}, h("span", {teks: u.nama || "Warga"}), labelLembaga(u), h("span", {teks: wilayah(u)}), h("span", {teks: relatif(u.dibuat)}));
     const aksi = h("div", {class: "al-bar"}, tombolUp(u.id, u.upvote),
       h("button", {class: "al-ikonbtn", type: "button", "data-aksi": "lapor", "data-id": u.id, title: "Laporkan"}, svg("bendera"), "Laporkan"),
@@ -151,36 +166,50 @@
         h("div", {class: "al-meta"}, b.petugas ? pilTeks("resmi", "Petugas", "resmi") : h("strong", {teks: b.nama || "Warga"}), b.terverifikasi ? pilVer() : null, labelLembaga(b), ya ? pilTeks("terjawab", "Jawaban", "centang") : null, h("span", {teks: relatif(b.dibuat)})),
         h("p", {teks: b.teks}), tombol);
     }));
+    const riwayat = (u.riwayat || []).length ? h("section", {class: "al-riwayat", "aria-label": "Riwayat penanganan"}, h("h3", {teks: "Riwayat penanganan"}),
+      h("ul", null, ...u.riwayat.map(r => h("li", null, pilTeks(r.ke, BANTUAN[r.ke] || r.ke, "jam"),
+        h("span", {teks: [r.lembaga || PELAKU[r.pelaku] || r.pelaku, ALASAN_RIWAYAT[r.alasan]].filter(Boolean).join(", ")}), h("span", {class: "al-redup", teks: relatif(r.waktu)}))))) : null;
+    const tutup = (u.riwayat || []).filter(r => r.ke === "selesai").pop();
+    const bukaLagi = pemilik && u.bantuan === "selesai" && tutup && Date.now() - tutup.waktu <= HARI_BUKA * 864e5
+      ? h("div", {class: "al-buka"}, h("button", {class: "bn-tombol sekunder", type: "button", "data-aksi": "buka-tanya"}, svg("balas"), "Belum selesai"),
+        h("div", {class: "al-konfirmasi", id: "bukaKonfirmasi", hidden: true}, h("span", {teks: "Buka lagi kebutuhan ini?"}),
+          h("button", {class: "bn-tombol", type: "button", "data-aksi": "buka-ya"}, "Buka lagi"), h("button", {class: "bn-tombol sekunder", type: "button", "data-aksi": "buka-batal"}, "Batal"))) : null;
     const form = h("form", {class: "al-formbalas", id: "formBalas", autocomplete: "off"},
       h("label", {class: "bn-isian"}, `Balasanmu (${angka(u.balasan)} balasan)`, h("textarea", {name: "teks", maxlength: "280", required: true})),
       h("label", {class: "bn-isian"}, "Nama tampil (opsional)", h("input", {name: "nama", maxlength: "40", value: S.nama || null})),
       S.masuk ? h("p", {class: "al-sebagai", teks: CATATAN}) : null,
       h("p", {class: "bn-pesan", id: "balasPesan", role: "status"}), h("div", null, h("button", {class: "bn-tombol", type: "submit"}, "Kirim balasan")));
     root.replaceChildren(h("button", {class: "bn-tombol sekunder al-kembali", type: "button", "data-aksi": "tutup"}, svg("kembali"), "Kembali"), kepala, h("h2", {teks: u.judul}), meta,
-      h("div", {class: "al-teks", teks: u.teks}), aksi, daftar, form);
+      h("div", {class: "al-teks", teks: u.teks}), aksi, h("p", {class: "bn-pesan", id: "aksiPesan", role: "status"}), riwayat, bukaLagi, daftar, form);
     root.dataset.id = u.id;
   }
   kotak().addEventListener("click", async e => {
     const b = e.target.closest("button[data-aksi]"); if (!b) return;
     const id = kotak().dataset.id, a = b.dataset.aksi;
     if (a === "tutup") return tutupRincian();
-    if (a === "bagikan") { const u = location.origin + "/alun-alun#u=" + id; try { await navigator.clipboard.writeText(u); b.title = "Tautan disalin"; } catch (x) { prompt("Salin tautan:", u); } return; }
+    if (a === "bagikan") { const u = location.origin + "/alun-alun#u=" + id; try { await navigator.clipboard.writeText(u); b.title = "Tautan disalin"; pesan($("aksiPesan"), "Tautan disalin.", true); } catch (x) { pesan($("aksiPesan"), "Salin tautan ini: " + u, true); } return; }
     if (a === "lapor") { $("dlgLapor").dataset.id = b.dataset.id; pesan($("laporPesan"), ""); $("dlgLapor").showModal(); return; }
     if (a === "upvote") {
       const pos = b.dataset.id, r = await api("POST", "/api/alun/upvote/" + pos, {});
-      if (r.ok) { catatUp(pos); b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = angka(r.j.upvote); } else alert(gal(r, r.j.galat));
+      if (r.ok) { catatUp(pos); b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = angka(r.j.upvote); } else pesan($("aksiPesan"), gal(r, r.j.galat), false);
     }
     if (a === "terjawab") {
-      const r = await api("POST", "/api/alun/terjawab/" + id, {balasan_id: b.dataset.id || null}, kodeUtas(id));
-      if (r.ok) bukaRincian(id); else alert(gal(r, r.j.galat));
+      const selesai = sibuk(b), r = await api("POST", "/api/alun/terjawab/" + id, {balasan_id: b.dataset.id || null}, kodeUtas(id));
+      if (r.ok) bukaRincian(id); else { selesai(); pesan($("aksiPesan"), gal(r, r.j.galat), false); }
+    }
+    if (a === "buka-tanya") { $("bukaKonfirmasi").hidden = false; b.hidden = true; }
+    if (a === "buka-batal") { $("bukaKonfirmasi").hidden = true; kotak().querySelector("[data-aksi=buka-tanya]").hidden = false; }
+    if (a === "buka-ya") {
+      const selesai = sibuk(b), r = await api("POST", "/api/alun/buka/" + id, {}, kodeUtas(id));
+      if (r.ok) { await bukaRincian(id); muatDaftar(true); } else { selesai(); pesan($("aksiPesan"), gal(r, r.j.galat), false); }
     }
   });
   kotak().addEventListener("submit", async e => {
     if (e.target.id !== "formBalas") return; e.preventDefault();
     const f = e.target, id = kotak().dataset.id, tombol = f.querySelector("button"), p = $("balasPesan");
-    tombol.disabled = true; pesan(p, "");
+    const selesai = sibuk(tombol); pesan(p, "");
     const r = await api("POST", "/api/alun/balas/" + id, {teks: f.teks.value, nama: f.nama.value || null});
-    tombol.disabled = false;
+    selesai();
     if (r.ok) { await bukaRincian(id); muatDaftar(true); } else pesan(p, gal(r, r.j.galat), false);
   });
   $("daftar").addEventListener("click", e => { const b = e.target.closest(".al-baris"); if (b) bukaRincian(b.dataset.id); });
@@ -207,9 +236,9 @@
   $("formTulis").addEventListener("submit", async e => {
     e.preventDefault();
     const f = e.target, d = Object.fromEntries(new FormData(f)), tombol = $("tulisKirim");
-    tombol.disabled = true; pesan($("tulisPesan"), "");
-    const r = await api("POST", "/api/alun", {jenis: d.jenis, judul: d.judul, teks: d.teks, bencana: d.bencana, prov: d.prov, kab: d.kab || null, nama: d.nama || null, ...(lokasi || {})});
-    tombol.disabled = false;
+    const selesai = sibuk(tombol); pesan($("tulisPesan"), "");
+    const r = await api("POST", "/api/alun", {jenis: d.jenis, judul: d.judul, teks: d.teks, bencana: d.bencana, prov: d.prov, ...(d.kab4 ? {kab4: d.kab4} : {}), nama: d.nama || null, ...(lokasi || {})});   // AT-03: kode kabupaten dari daftar, bukan teks bebas
+    selesai();
     if (!r.ok) return pesan($("tulisPesan"), gal(r, r.j.galat), false);
     simpan.taruh("alun.kode." + r.j.id, r.j.kode);   // hanya di peramban ini; dipakai untuk menandai balasan terjawab
     f.reset(); lokasi = null; $("lokasiInfo").textContent = ""; $("dlgTulis").close();
@@ -230,6 +259,7 @@
   async function mulai() {
     const akun = muatAkun();
     bangunFilter();
+    fetch("/siklus/data/kamus.json").then(r => r.json()).then(d => { KAB4 = d.kab || null; }).catch(() => { KAB4 = null; }).then(isiKab);   // paralel; tidak menahan daftar
     try { const b = await (await fetch("/bencana.json")).json(); for (const x of b.bencana) if (x.status !== "mati") BENCANA[x.id] = x.nama; } catch (e) {}
     isiPilihan($("fBencana"), BENCANA, "Semua bencana"); isiPilihan($("tBencana"), BENCANA);
     await muatDaftar(true); await akun;

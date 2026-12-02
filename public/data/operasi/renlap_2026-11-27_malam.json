@@ -1,0 +1,1155 @@
+{
+ "tanggal": "2026-11-27",
+ "versi": "malam",
+ "dibuat": "2026-11-26T13:06:34.841352+00:00",
+ "status": "draf",
+ "sumber": {
+  "titik_panas": "hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam)",
+  "temuan": "GET /api/operasi/temuan (0 temuan 48 jam)",
+  "ffmc": "fwi.json hari_ini 2026-10-12",
+  "pm25": "prakiraan.json dibuat 2026-11-26T02:00Z",
+  "gambut": "public/data/lahan/gambut.geojson (BBSDLP 1:250.000)",
+  "air": "tidak dipakai: data air hanya Kalsel",
+  "jarak_pandang": "tidak tersedia (metar.json basi/terbatas, OP-8)"
+ },
+ "catatan": "USULAN lokasi untuk dilihat, bukan perintah terbang. Komando operasi udara ada pada TNI AU dan PIC.",
+ "bobot_label": "HIPOTESIS. Bobot aturan tangan belum di-backtest; tala ulang dari metrik M1 (ketepatan target) setelah 14 hari data (spek operasi-lapangan 6.2, K7).",
+ "base": [
+  {
+   "id": "PNK",
+   "nama": "Supadio",
+   "icao": "WIOO",
+   "prov": "61",
+   "lat": -0.152258,
+   "lon": 109.404493,
+   "vor": "PNK",
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "PK-FPA",
+    "VH-L6T",
+    "VN-8424",
+    "H-3217",
+    "HA-5231",
+    "HA-5228"
+   ],
+   "patroli": [
+    {
+     "lat": -1.4046,
+     "lon": 110.2761,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 72.1,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 15:36",
+      "satelit": "MODIS"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 24' 17\"  E 110° 16' 34\"",
+     "radial": 145,
+     "jarak_vor_nm": 96,
+     "rujukan": "VOR PNK",
+     "rd": "R 145 D 96 Nm Fr VOR PNK",
+     "dari_base_nm": 92,
+     "tempat": "Desa Laman Satong, Kec. Matan Hilir Utara, Kab. Ketapang",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Ketapang"
+     },
+     "urut": 1
+    }
+   ],
+   "wb": [],
+   "kandidat_dalam_radius": 1,
+   "di_luar_rute": {
+    "sel": 0,
+    "titik": 0
+   }
+  },
+  {
+   "id": "KTG",
+   "nama": "Rahadi Oesman",
+   "icao": "WIOK",
+   "prov": "61",
+   "lat": -1.817165,
+   "lon": 109.963469,
+   "vor": null,
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "VN-8416",
+    "PK-ALE"
+   ],
+   "patroli": [
+    {
+     "lat": -1.4046,
+     "lon": 110.2761,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 72.1,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 15:36",
+      "satelit": "MODIS"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 24' 17\"  E 110° 16' 34\"",
+     "radial": 37,
+     "jarak_vor_nm": 31,
+     "rujukan": "KTG (base, VOR tidak diseed)",
+     "rd": "R 037 D 31 Nm Fr KTG (base, VOR tidak diseed)",
+     "dari_base_nm": 31,
+     "tempat": "Desa Laman Satong, Kec. Matan Hilir Utara, Kab. Ketapang",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Ketapang"
+     },
+     "urut": 1
+    },
+    {
+     "lat": -2.2371,
+     "lon": 110.6708,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 92.0,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 2,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 14' 14\"  E 110° 40' 15\"",
+     "radial": 120,
+     "jarak_vor_nm": 49,
+     "rujukan": "KTG (base, VOR tidak diseed)",
+     "rd": "R 120 D 49 Nm Fr KTG (base, VOR tidak diseed)",
+     "dari_base_nm": 49,
+     "tempat": "Kec. Marau, Kab. Ketapang",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Ketapang"
+     },
+     "urut": 2
+    },
+    {
+     "lat": -2.3265,
+     "lon": 110.7819,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 92.0,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 19' 35\"  E 110° 46' 55\"",
+     "radial": 121,
+     "jarak_vor_nm": 58,
+     "rujukan": "KTG (base, VOR tidak diseed)",
+     "rd": "R 121 D 58 Nm Fr KTG (base, VOR tidak diseed)",
+     "dari_base_nm": 58,
+     "tempat": "Desa Gahang, Kec. Air Upas, Kab. Ketapang",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Sukamara"
+     },
+     "urut": 3
+    },
+    {
+     "lat": -2.1881,
+     "lon": 110.8791,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 92.0,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 11' 17\"  E 110° 52' 45\"",
+     "radial": 112,
+     "jarak_vor_nm": 59,
+     "rujukan": "KTG (base, VOR tidak diseed)",
+     "rd": "R 112 D 59 Nm Fr KTG (base, VOR tidak diseed)",
+     "dari_base_nm": 59,
+     "tempat": "Desa Harapan Baru, Kec. Air Upas, Kab. Ketapang",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Sukamara"
+     },
+     "urut": 4
+    },
+    {
+     "lat": -2.073,
+     "lon": 111.0686,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 88.8,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 15:36",
+      "satelit": "MODIS"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 04' 23\"  E 111° 04' 07\"",
+     "radial": 103,
+     "jarak_vor_nm": 68,
+     "rujukan": "KTG (base, VOR tidak diseed)",
+     "rd": "R 103 D 68 Nm Fr KTG (base, VOR tidak diseed)",
+     "dari_base_nm": 68,
+     "tempat": "Kec. Permata Kecubung, Kab. Sukamara",
+     "udara": {
+      "pm25_maks": 3,
+      "kab": "Kab. Lamandau"
+     },
+     "urut": 5
+    },
+    {
+     "lat": -2.3093,
+     "lon": 111.06665,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 88.8,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 2,
+     "terakhir": {
+      "jam_wib": "26 Nov 00:33",
+      "satelit": "NOAA-20"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 18' 33\"  E 111° 04' 00\"",
+     "radial": 114,
+     "jarak_vor_nm": 72,
+     "rujukan": "KTG (base, VOR tidak diseed)",
+     "rd": "R 114 D 72 Nm Fr KTG (base, VOR tidak diseed)",
+     "dari_base_nm": 72,
+     "tempat": "Desa Suak Burung, Kec. Manis Mata, Kab. Ketapang",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Sukamara"
+     },
+     "urut": 6
+    },
+    {
+     "lat": -2.5433,
+     "lon": 111.0089,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 82.4,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 15:36",
+      "satelit": "MODIS"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 32' 36\"  E 111° 00' 32\"",
+     "radial": 124,
+     "jarak_vor_nm": 76,
+     "rujukan": "KTG (base, VOR tidak diseed)",
+     "rd": "R 124 D 76 Nm Fr KTG (base, VOR tidak diseed)",
+     "dari_base_nm": 76,
+     "tempat": "Desa Ratu Elok, Kec. Manis Mata, Kab. Ketapang",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Sukamara"
+     },
+     "urut": 7
+    }
+   ],
+   "wb": [],
+   "kandidat_dalam_radius": 8,
+   "di_luar_rute": {
+    "sel": 0,
+    "titik": 0
+   }
+  },
+  {
+   "id": "PKY",
+   "nama": "Tjilik Riwut",
+   "icao": "WAGG",
+   "prov": "62",
+   "lat": -2.227146,
+   "lon": 113.943388,
+   "vor": "PKY",
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "PK-FPU",
+    "PK-KIA",
+    "ZK-HKU",
+    "UR-CSM",
+    "N-814AR",
+    "PK-SNC"
+   ],
+   "patroli": [
+    {
+     "lat": -2.1923,
+     "lon": 113.5635,
+     "skor": 8.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "gambut": true,
+      "ffmc": 89.0,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 15:36",
+      "satelit": "MODIS"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 11' 32\"  E 113° 33' 49\"",
+     "radial": 277,
+     "jarak_vor_nm": 23,
+     "rujukan": "VOR PKY",
+     "rd": "R 277 D 23 Nm Fr VOR PKY",
+     "dari_base_nm": 23,
+     "tempat": "Desa Asem Kumbang, Kec. Tasik Payawan, Kab. Katingan",
+     "udara": {
+      "pm25_maks": 4,
+      "kab": "Kota Palangkaraya"
+     },
+     "urut": 1
+    },
+    {
+     "lat": -1.2831,
+     "lon": 113.049,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 69.3,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 16' 59\"  E 113° 02' 56\"",
+     "radial": 316,
+     "jarak_vor_nm": 79,
+     "rujukan": "VOR PKY",
+     "rd": "R 316 D 79 Nm Fr VOR PKY",
+     "dari_base_nm": 78,
+     "tempat": "Desa Kamanto, Kec. Sanaman Mantikei, Kab. Katingan",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Katingan"
+     },
+     "urut": 2
+    },
+    {
+     "lat": -1.6063,
+     "lon": 112.5154,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 69.8,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 00:32",
+      "satelit": "NOAA-20"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 36' 23\"  E 112° 30' 55\"",
+     "radial": 293,
+     "jarak_vor_nm": 94,
+     "rujukan": "VOR PKY",
+     "rd": "R 293 D 94 Nm Fr VOR PKY",
+     "dari_base_nm": 93,
+     "tempat": "Desa Tri Buana, Kec. Telaga Antang, Kotawaringin Timur",
+     "udara": {
+      "pm25_maks": 2,
+      "kab": "Kab. Katingan"
+     },
+     "urut": 3
+    },
+    {
+     "lat": -2.3936,
+     "lon": 114.90915,
+     "skor": 7.0,
+     "alasan": {
+      "titik_baru": 2,
+      "menahun_hari": 1,
+      "ffmc": 90.2,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 2,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 23' 37\"  E 114° 54' 33\"",
+     "radial": 98,
+     "jarak_vor_nm": 58,
+     "rujukan": "VOR PKY",
+     "rd": "R 098 D 58 Nm Fr VOR PKY",
+     "dari_base_nm": 59,
+     "tempat": "Desa Rantau Kujang, Kec. Jenamas, Kab. Barito Selatan",
+     "udara": {
+      "pm25_maks": 15,
+      "kab": "Kab. Hulu Sungai Utara"
+     },
+     "urut": 4
+    },
+    {
+     "lat": -2.5744,
+     "lon": 114.9325,
+     "skor": 10.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "gambut": true,
+      "ffmc": 88.2,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "permukiman_km": 0.8,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 34' 28\"  E 114° 55' 57\"",
+     "radial": 108,
+     "jarak_vor_nm": 62,
+     "rujukan": "VOR PKY",
+     "rd": "R 108 D 62 Nm Fr VOR PKY",
+     "dari_base_nm": 63,
+     "tempat": "Desa Baruh Jaya, Kec. Daha Barat, Kab. Hulu Sungai Selatan",
+     "udara": {
+      "pm25_maks": 15,
+      "kab": "Kab. Hulu Sungai Utara"
+     },
+     "urut": 5
+    },
+    {
+     "lat": -1.89665,
+     "lon": 115.86585,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 83.6,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "permukiman_km": 0.7,
+      "belum_ditangani": true
+     },
+     "n": 2,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 53' 48\"  E 115° 51' 57\"",
+     "radial": 79,
+     "jarak_vor_nm": 117,
+     "rujukan": "VOR PKY",
+     "rd": "R 079 D 117 Nm Fr VOR PKY",
+     "dari_base_nm": 117,
+     "tempat": "Desa Samurangau, Kec. Batu Sopang, Kab. Paser",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Paser"
+     },
+     "urut": 6
+    },
+    {
+     "lat": -1.4752,
+     "lon": 115.7829,
+     "skor": 7.0,
+     "alasan": {
+      "titik_baru": 2,
+      "menahun_hari": 1,
+      "ffmc": 84.4,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 2,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 28' 31\"  E 115° 46' 58\"",
+     "radial": 67,
+     "jarak_vor_nm": 119,
+     "rujukan": "VOR PKY",
+     "rd": "R 067 D 119 Nm Fr VOR PKY",
+     "dari_base_nm": 119,
+     "tempat": "Kec. Muara Komam, Kab. Paser",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Paser"
+     },
+     "urut": 7
+    },
+    {
+     "lat": -1.1058,
+     "lon": 115.3914,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 84.2,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 06' 21\"  E 115° 23' 29\"",
+     "radial": 51,
+     "jarak_vor_nm": 110,
+     "rujukan": "VOR PKY",
+     "rd": "R 051 D 110 Nm Fr VOR PKY",
+     "dari_base_nm": 110,
+     "tempat": "Desa Mampuak I, Kec. Teweh Timur, Kab. Barito Utara",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Barito Utara"
+     },
+     "urut": 8
+    }
+   ],
+   "wb": [],
+   "kandidat_dalam_radius": 11,
+   "di_luar_rute": {
+    "sel": 1,
+    "titik": 1
+   }
+  },
+  {
+   "id": "SMQ",
+   "nama": "H. Asan Sampit",
+   "icao": "WAOS",
+   "prov": "62",
+   "lat": -2.499198,
+   "lon": 112.974987,
+   "vor": null,
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "UR-CSN"
+   ],
+   "patroli": [],
+   "wb": [],
+   "kandidat_dalam_radius": 8,
+   "di_luar_rute": null
+  },
+  {
+   "id": "KLP",
+   "nama": "Kuala Pembuang",
+   "icao": "WAGF",
+   "prov": "62",
+   "lat": -3.376062,
+   "lon": 112.536521,
+   "vor": null,
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "PK-DAP",
+    "HA-5172",
+    "RA-31021",
+    "HA-5235"
+   ],
+   "patroli": [],
+   "wb": [],
+   "kandidat_dalam_radius": 5,
+   "di_luar_rute": null
+  },
+  {
+   "id": "BDJ",
+   "nama": "Syamsudin Noor / Lanud SAM",
+   "icao": "WAOO",
+   "prov": "63",
+   "lat": -3.440112,
+   "lon": 114.761209,
+   "vor": "BDM",
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "RA-22700",
+    "PK-RTQ",
+    "PK-SNK",
+    "PK-SNL",
+    "A-2904",
+    "A-2105",
+    "A-2107",
+    "A-2119",
+    "A-1328",
+    "RA-22834",
+    "N261BE",
+    "HA-5234",
+    "VH-HGM"
+   ],
+   "patroli": [
+    {
+     "lat": -3.84197,
+     "lon": 115.25497,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 80.5,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "permukiman_km": 1.6,
+      "belum_ditangani": true
+     },
+     "n": 3,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 03° 50' 31\"  E 115° 15' 18\"",
+     "radial": 127,
+     "jarak_vor_nm": 40,
+     "rujukan": "VOR BDM",
+     "rd": "R 127 D 40 Nm Fr VOR BDM",
+     "dari_base_nm": 38,
+     "tempat": "Desa Kintap Kecil, Kec. Kintap, Kab. Tanah Laut",
+     "udara": {
+      "pm25_maks": 10,
+      "kab": "Kab. Tanah Laut"
+     },
+     "urut": 1
+    },
+    {
+     "lat": -2.9242,
+     "lon": 115.9371,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 70.4,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:14",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 55' 27\"  E 115° 56' 14\"",
+     "radial": 66,
+     "jarak_vor_nm": 79,
+     "rujukan": "VOR BDM",
+     "rd": "R 066 D 79 Nm Fr VOR BDM",
+     "dari_base_nm": 77,
+     "tempat": "Desa Laburan, Kec. Kelumpang Hulu, Kotabaru",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Kotabaru"
+     },
+     "urut": 2
+    },
+    {
+     "lat": -2.8656,
+     "lon": 116.3333,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 87.6,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:14",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 51' 56\"  E 116° 20' 00\"",
+     "radial": 70,
+     "jarak_vor_nm": 102,
+     "rujukan": "VOR BDM",
+     "rd": "R 070 D 102 Nm Fr VOR BDM",
+     "dari_base_nm": 100,
+     "tempat": "Desa Pudi, Kec. Kelumpang Utara, Kotabaru",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Kotabaru"
+     },
+     "urut": 3
+    },
+    {
+     "lat": -1.9549,
+     "lon": 116.0449,
+     "skor": 7.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "ffmc": 86.2,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "permukiman_km": 0.6,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 57' 18\"  E 116° 02' 42\"",
+     "radial": 41,
+     "jarak_vor_nm": 119,
+     "rujukan": "VOR BDM",
+     "rd": "R 041 D 119 Nm Fr VOR BDM",
+     "dari_base_nm": 118,
+     "tempat": "Desa Lempesu, Kec. Paser Belengkong, Kab. Paser",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Paser"
+     },
+     "urut": 4
+    },
+    {
+     "lat": -1.89665,
+     "lon": 115.86585,
+     "skor": 5.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 83.6,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "permukiman_km": 0.7,
+      "belum_ditangani": true
+     },
+     "n": 2,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 53' 48\"  E 115° 51' 57\"",
+     "radial": 36,
+     "jarak_vor_nm": 115,
+     "rujukan": "VOR BDM",
+     "rd": "R 036 D 115 Nm Fr VOR BDM",
+     "dari_base_nm": 114,
+     "tempat": "Desa Samurangau, Kec. Batu Sopang, Kab. Paser",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Paser"
+     },
+     "urut": 5
+    },
+    {
+     "lat": -2.3936,
+     "lon": 114.90915,
+     "skor": 7.0,
+     "alasan": {
+      "titik_baru": 2,
+      "menahun_hari": 1,
+      "ffmc": 90.2,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 2,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 23' 37\"  E 114° 54' 33\"",
+     "radial": 9,
+     "jarak_vor_nm": 64,
+     "rujukan": "VOR BDM",
+     "rd": "R 009 D 64 Nm Fr VOR BDM",
+     "dari_base_nm": 63,
+     "tempat": "Desa Rantau Kujang, Kec. Jenamas, Kab. Barito Selatan",
+     "udara": {
+      "pm25_maks": 15,
+      "kab": "Kab. Hulu Sungai Utara"
+     },
+     "urut": 6
+    },
+    {
+     "lat": -2.5744,
+     "lon": 114.9325,
+     "skor": 10.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "gambut": true,
+      "ffmc": 88.2,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "permukiman_km": 0.8,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 12:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 34' 28\"  E 114° 55' 57\"",
+     "radial": 13,
+     "jarak_vor_nm": 53,
+     "rujukan": "VOR BDM",
+     "rd": "R 013 D 53 Nm Fr VOR BDM",
+     "dari_base_nm": 53,
+     "tempat": "Desa Baruh Jaya, Kec. Daha Barat, Kab. Hulu Sungai Selatan",
+     "udara": {
+      "pm25_maks": 15,
+      "kab": "Kab. Hulu Sungai Utara"
+     },
+     "urut": 7
+    },
+    {
+     "lat": -2.1923,
+     "lon": 113.5635,
+     "skor": 8.0,
+     "alasan": {
+      "titik_baru": 1,
+      "menahun_hari": 1,
+      "gambut": true,
+      "ffmc": 89.0,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 15:36",
+      "satelit": "MODIS"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 11' 32\"  E 113° 33' 49\"",
+     "radial": 316,
+     "jarak_vor_nm": 102,
+     "rujukan": "VOR BDM",
+     "rd": "R 316 D 102 Nm Fr VOR BDM",
+     "dari_base_nm": 104,
+     "tempat": "Desa Asem Kumbang, Kec. Tasik Payawan, Kab. Katingan",
+     "udara": {
+      "pm25_maks": 4,
+      "kab": "Kota Palangkaraya"
+     },
+     "urut": 8
+    }
+   ],
+   "wb": [],
+   "kandidat_dalam_radius": 15,
+   "di_luar_rute": {
+    "sel": 4,
+    "titik": 5
+   }
+  },
+  {
+   "id": "PLM",
+   "nama": "SMB II / Lanud SMH",
+   "icao": "WIPP",
+   "prov": "16",
+   "lat": -2.897653,
+   "lon": 104.698147,
+   "vor": "PLB",
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "PK-RTY",
+    "PK-IKC",
+    "PK-SNP",
+    "A-2117",
+    "A-2104",
+    "A-1319",
+    "RA-22747",
+    "RA-22477",
+    "RA-22279",
+    "UR-VBC",
+    "UR-CBH"
+   ],
+   "patroli": [
+    {
+     "lat": -2.5715,
+     "lon": 103.8249,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 92.2,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 34' 17\"  E 103° 49' 30\"",
+     "radial": 290,
+     "jarak_vor_nm": 53,
+     "rujukan": "VOR PLB",
+     "rd": "R 290 D 53 Nm Fr VOR PLB",
+     "dari_base_nm": 56,
+     "tempat": "Desa Saut, Kec. Keluang, Kab. Musi Banyuasin",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Musi Banyuasin"
+     },
+     "urut": 1
+    },
+    {
+     "lat": -1.9182,
+     "lon": 103.5433,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 88.9,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 55' 06\"  E 103° 32' 36\"",
+     "radial": 310,
+     "jarak_vor_nm": 88,
+     "rujukan": "VOR PLB",
+     "rd": "R 310 D 88 Nm Fr VOR PLB",
+     "dari_base_nm": 91,
+     "tempat": "Kec. Bayung Lencir, Kab. Musi Banyuasin",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Muaro Jambi"
+     },
+     "urut": 2
+    },
+    {
+     "lat": -1.6919,
+     "lon": 105.8071,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 41' 31\"  E 105° 48' 26\"",
+     "radial": 44,
+     "jarak_vor_nm": 99,
+     "rujukan": "VOR PLB",
+     "rd": "R 044 D 99 Nm Fr VOR PLB",
+     "dari_base_nm": 98,
+     "tempat": "Kec. Belinyu, Kab. Bangka",
+     "udara": {
+      "pm25_maks": 6,
+      "kab": "Kab. Bangka"
+     },
+     "urut": 3
+    }
+   ],
+   "wb": [],
+   "kandidat_dalam_radius": 3,
+   "di_luar_rute": {
+    "sel": 0,
+    "titik": 0
+   }
+  },
+  {
+   "id": "DJB",
+   "nama": "Sultan Thaha",
+   "icao": "WIPA",
+   "prov": "15",
+   "lat": -1.638685,
+   "lon": 103.645063,
+   "vor": "JMB",
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "PK-WSA",
+    "PK-ALA",
+    "RA-22840",
+    "N-274TH",
+    "VN-8414"
+   ],
+   "patroli": [
+    {
+     "lat": -1.9182,
+     "lon": 103.5433,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 88.9,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 01° 55' 06\"  E 103° 32' 36\"",
+     "radial": 199,
+     "jarak_vor_nm": 18,
+     "rujukan": "VOR JMB",
+     "rd": "R 199 D 18 Nm Fr VOR JMB",
+     "dari_base_nm": 18,
+     "tempat": "Kec. Bayung Lencir, Kab. Musi Banyuasin",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Muaro Jambi"
+     },
+     "urut": 1
+    },
+    {
+     "lat": -2.5715,
+     "lon": 103.8249,
+     "skor": 3.0,
+     "alasan": {
+      "titik_baru": 0,
+      "menahun_hari": 1,
+      "ffmc": 92.2,
+      "ffmc_tgl": "2026-10-15",
+      "ffmc_basi": true,
+      "belum_ditangani": true
+     },
+     "n": 1,
+     "terakhir": {
+      "jam_wib": "26 Nov 01:15",
+      "satelit": "NOAA-21"
+     },
+     "jenis": "patroli",
+     "dms": "S 02° 34' 17\"  E 103° 49' 30\"",
+     "radial": 169,
+     "jarak_vor_nm": 57,
+     "rujukan": "VOR JMB",
+     "rd": "R 169 D 57 Nm Fr VOR JMB",
+     "dari_base_nm": 57,
+     "tempat": "Desa Saut, Kec. Keluang, Kab. Musi Banyuasin",
+     "udara": {
+      "pm25_maks": 7,
+      "kab": "Kab. Musi Banyuasin"
+     },
+     "urut": 2
+    }
+   ],
+   "wb": [],
+   "kandidat_dalam_radius": 2,
+   "di_luar_rute": {
+    "sel": 0,
+    "titik": 0
+   }
+  },
+  {
+   "id": "PKU",
+   "nama": "Roesmin Nurjadin",
+   "icao": "WIBB",
+   "prov": "14",
+   "lat": 0.458647,
+   "lon": 101.444321,
+   "vor": "PKU",
+   "deklinasi_timur": 0.5,
+   "radius_nm": 120,
+   "armada": [
+    "PK-WSD",
+    "RA-22729",
+    "N5193Y",
+    "RDPL-34194",
+    "N4875A"
+   ],
+   "patroli": [],
+   "wb": [],
+   "kandidat_dalam_radius": 0,
+   "di_luar_rute": null
+  }
+ ]
+}

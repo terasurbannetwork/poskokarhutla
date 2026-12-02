@@ -12,6 +12,9 @@ import {esc} from "./ews_email.js";
 import {PROV} from "./instansi.js";
 import {sha} from "./worker.js";
 import {labelBencana} from "./tugas_bencana.js";
+import * as H from "./hak.js";
+import {lingkupKab4, NAMA_KAB4} from "./siklus_kab.js";
+import {KABAR_PER_KAB_JAM, KABAR_PER_AKUN_JAM} from "./alun_konst.js";
 
 const MAKS_PENERIMA = 40, MAKS_AKUN = 30, MENIT = 6e4, JAM = 36e5, BACKOFF_MNT = [1, 5, 15, 60], MAKS_COBA = 5, ASAL = "https://centurisk97.id";
 const tanpaTabel = e => /no such (table|column): ?(main\.)?(kabar_terkirim|kabar_ulang|push_langganan|alarm_himawari|staf|instansi_akun)/i.test(String(e?.message || e));
@@ -129,6 +132,23 @@ export async function kabarLevel3(env, tugas, kini = Date.now(), bencana = "karh
     o.akun++; o.push += r.push || 0; o.email += r.email || 0;
   }
   return o;
+}
+
+/* Alun-alun Terpadu AT-08 (ALGORITMA 8): kebutuhan baru dari orang yang sudah masuk -> akun instansi yang mencakup kabupatennya. Isi tanpa judul, isi utas, atau nama.
+   Batas 3 per kabupaten dan 20 per akun per jam (laju_bnpb); lebihnya tidak dikirim, utas tetap di kotak masuk. Kunci alun:<utas> mencegah ganda. */
+export async function kabarAlun(env, utasId, prov, kab4, kini = Date.now()) {
+  const calon = (await H.alunAkunCalon(env, prov)).filter(a => lingkupKab4(a, kab4));
+  if (!calon.length) return {lewat: "tidak ada akun di wilayah ini"};
+  const ps = H.pelakuSistem, kKab = "alun.kab:" + kab4;
+  if (await H.hitungLaju(env, ps, kKab, "alun.kabar", kini - JAM) >= KABAR_PER_KAB_JAM) return {lewat: "batas per kabupaten tercapai"};
+  await H.stmtLaju(env, ps, kKab, "alun.kabar", kini).run();
+  const penerima = [];
+  for (const a of calon.slice(0, MAKS_PENERIMA)) {
+    const kA = "alun.akun:" + a.id;
+    if (await H.hitungLaju(env, ps, kA, "alun.kabar", kini - JAM) >= KABAR_PER_AKUN_JAM) continue;
+    await H.stmtLaju(env, ps, kA, "alun.kabar", kini).run(); penerima.push(jadiPenerima(a));
+  }
+  return kabarkan(env, "alun:" + utasId, penerima, {judul: "Kebutuhan baru di alun-alun", isi: `Kebutuhan baru di alun-alun, ${NAMA_KAB4[kab4]}.`, url: "/instansi"}, kini);
 }
 
 /* retensi: kunci kabar 30 hari */

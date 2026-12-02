@@ -6,21 +6,21 @@ Dokumen terakhir dalam urutan otoritas. Versi 1, 10 Nov 2026.
 
 | Kode | Tiket | Pengerja | Bergantung | Status |
 | --- | --- | --- | --- | --- |
-| RT-00 | Pasang paket ke AGENTS.md | sesi induk | - | belum |
+| RT-00 | Pasang paket ke AGENTS.md | sesi induk | - | selesai (AGENTS.md bagian 2.7 ada; diperiksa 1 Des 2026) |
 | RT-01 | Migrasi rantai, fungsi `hak.js`, uji integrasi tautan | warga-api | RT-00 | belum |
 | RT-02 | Fungsi murni rantai `public/inti/rantai.js` + uji | ruang-bnpb | - | belum |
 | RT-03 | Kunci Jam Aturan baru (10 kunci, satuan baru) | ruang-bnpb | - | belum |
 | RT-04 | Rute rantai, ekspor `pelaku`, penautan di formulir Meja | warga-api | RT-01, RT-02, Q1 | belum |
 | RT-05 | Layar `/bnpb/rantai` | ruang-bnpb | RT-04 | belum |
-| RT-06 | Dummy rantai (dua ikon) + gerbang | warga-api | RT-04, RT-05 | belum |
+| RT-06 | Dummy rantai (dua ikon) + gerbang | warga-api | RT-04, RT-05 | tidak dikerjakan (aturan tanpa data dummy, 11 Nov 2026; perlu keputusan pemilik bila tiket dicabut) |
 | RT-07 | Migrasi kalender, fungsi `hak.js`, uji integrasi | warga-api | RT-00, RT-03 | belum |
-| RT-08 | Fungsi murni kalender + rute kalender | ruang-bnpb dan warga-api | RT-03, RT-07, Q5, Q6, Q7, Q8 | menunggu pemilik |
+| RT-08 | Fungsi murni kalender + rute kalender | ruang-bnpb dan warga-api | RT-03, RT-07, Q5, Q6, Q7, Q8 | tertahan (menunggu pemilik: jawaban Q1 sampai Q14) |
 | RT-09 | Layar `/bnpb/kalender` + dummy kalender | ruang-bnpb | RT-08 | belum |
-| RT-10 | Tipe kolom `waktu` + meja `spm_respons` + migrasi meja | warga-api | RT-03, Q10 | menunggu pemilik |
-| RT-11 | Meja `spm_kie` | warga-api | RT-10, Q11 | menunggu pemilik |
-| RT-12 | Blok `spm` di `hitungRapor` + kartu di `pimpinan.js` + dummy | warga-api dan ruang-bnpb | RT-10, RT-11, Q9, Q13, Q14 | menunggu pemilik |
-| RT-13 | Pemilik menjawab Q1 sampai Q14 di KEPUTUSAN-RANTAI | pemilik | - | menunggu pemilik |
-| RT-14 | Pemilik menerapkan tiga migrasi di D1 produksi | pemilik | RT-01, RT-07, RT-10 | menunggu pemilik |
+| RT-10 | Tipe kolom `waktu` + meja `spm_respons` + migrasi meja | warga-api | RT-03, Q10 | tertahan (menunggu pemilik: jawaban Q1 sampai Q14) |
+| RT-11 | Meja `spm_kie` | warga-api | RT-10, Q11 | tertahan (menunggu pemilik: jawaban Q1 sampai Q14) |
+| RT-12 | Blok `spm` di `hitungRapor` + kartu di `pimpinan.js` + dummy | warga-api dan ruang-bnpb | RT-10, RT-11, Q9, Q13, Q14 | tertahan (menunggu pemilik: jawaban Q1 sampai Q14) |
+| RT-13 | Pemilik menjawab Q1 sampai Q14 di KEPUTUSAN-RANTAI | pemilik | - | tertahan (menunggu pemilik: jawaban Q1 sampai Q14) |
+| RT-14 | Pemilik menerapkan tiga migrasi di D1 produksi | pemilik | RT-01, RT-07, RT-10 | tertahan (menunggu pemilik: jawaban Q1 sampai Q14) |
 
 ## RT-00 Pasang paket
 - Berkas: `AGENTS.md` (tambah `### 2.6`, baris peta modul, baris router); `.claude/ilmu-agent/` lewat `ilmu.mjs`.
@@ -89,3 +89,14 @@ Dokumen terakhir dalam urutan otoritas. Versi 1, 10 Nov 2026.
 
 ## RT-13 dan RT-14
 Tidak dikerjakan agen. RT-13: pemilik menulis jawaban Q1 sampai Q14 di "Sudah diputuskan" KEPUTUSAN-RANTAI. RT-14: pemilik menjalankan migrasi hasil RT-01, RT-07, RT-10 di D1 produksi; sebelum itu `GET /api/rantai/*` dan blok `spm` menjawab "menunggu migrasi" seperti `tabelNarasiAda` di `src/hak.js`.
+
+## Status 1 Des 2026
+
+Diperiksa 1 Des 2026: tidak ada migrasi, rute, fungsi `public/inti/rantai.js`, atau layar `/bnpb/rantai` dan `/bnpb/kalender` untuk tiket RT di repo. Pemilik memutuskan (144467f27) Rantai Satu Kejadian digabung ke Buku Besar Siklus; tampilan tahap Rantai di Buku Besar sudah ada sebagai SK-112 (868d9b73c), tetapi pemetaannya ke tiket RT di sini belum terverifikasi.
+
+| Tiket | Status |
+| --- | --- |
+| RT-00 | selesai |
+| RT-01 sampai RT-05, RT-07, RT-09 | belum |
+| RT-06 | tidak dikerjakan (aturan tanpa data dummy) |
+| RT-08, RT-10 sampai RT-14 | tertahan, menunggu jawaban pemilik atas 12 pertanyaan tanpa bawaan |

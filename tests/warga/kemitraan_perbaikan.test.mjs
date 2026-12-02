@@ -105,7 +105,7 @@ uji("atur-sandi: permintaan ke-21 dari satu IP dalam sejam -> 429", async () => 
   for (let i = 0; i < 21; i++) hasil.push((await U.api("POST", "/api/kemitraan/atur-sandi", {token: "0".repeat(32), sandi: "sandi-panjang-sekali"}, tetap)).s);
   assert.deepEqual([hasil[0], hasil[19], hasil[20]], [403, 403, 429]);
 });
-uji("hak anggota: AG dan BP dengan kode ASLI ditolak 403; ?anggota=liar 400; PM baca daftar kampus tanpa kontak; surat: tamu 401, PM dan KK 403; rute penampung 401/501", async () => {
+uji("hak anggota: AG dan BP dengan kode ASLI ditolak 403; ?anggota=liar 400; PM baca daftar kampus tanpa kontak; surat: tamu 401, PM dan KK 403; rute pakar 401/200/400", async () => {
   const kk = await kampusAktif(), dA = dataAnggota(kk.id, 8000); await U.api("POST", "/api/kemitraan/daftar/anggota", dA, ip());
   const rid = (await U.DB.prepare("SELECT id FROM relawan WHERE email = ?").bind(dA.email).first()).id, J = `/api/kemitraan/kampus/${kk.id}/anggota/${rid}`;
   const s = await U.api("POST", J, {aksi: "setujui"}, kkH(kk.cookie, ip())); assert.equal(s.s, 200, s.t);
@@ -123,7 +123,7 @@ uji("hak anggota: AG dan BP dengan kode ASLI ditolak 403; ?anggota=liar 400; PM 
   assert.equal((await U.api("GET", `/api/kemitraan/kampus/${kk.id}/surat`, undefined, ip())).s, 401, "tamu: 401 (belum masuk), konvensi izin()");
   for (const [m, j] of [["GET", "/api/kemitraan/daerah/6211/pakar"], ["POST", "/api/kemitraan/masalah/0123456789abcdef/pakar/A5012345"]]) {
     assert.equal((await U.api(m, j, m === "POST" ? {} : undefined, {...SAMA, ...ip()})).s, 401, `${m} ${j} tanpa hak`);
-    assert.equal((await U.api(m, j, m === "POST" ? {} : undefined, {...ST, ...ip()})).s, 501, `${m} ${j} dengan hak`);
+    assert.equal((await U.api(m, j, m === "POST" ? {} : undefined, {...ST, ...ip()})).s, m === "POST" ? 400 : 200, `${m} ${j} dengan hak (rute pakar KM-C08: GET daftar, POST butuh status)`);
   }
 });
 uji("publik/kampus: lewat cache tepi 300 dtk (cacheable, public), kunci tanpa kueri", async () => {

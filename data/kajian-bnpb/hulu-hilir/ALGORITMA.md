@@ -22,7 +22,7 @@ DAS gabungan memakai `hulu`, `larutkan`, `sederhana`, dan `validasi` Bukti DAS t
 
 Titik cuplik Hansen: kolom `k*S`, baris kelipatan S (S=4, 120 m) pada ubin 10 derajat; pusat piksel `(kiri + (k*S + 0,5)*PX, atas - (y + 0,5)*PX)`, `PX = 0,00025`. Bobot luas `ha_sel(lat)` seperti sekarang. Hutan awal = tutupan 2000 paling sedikit 30 persen (`T30`); hanya piksel hutan awal yang boleh punya tahun hilang (`tally`).
 
-Penanda tiap titik hutan awal (D1, `penanda`):
+Penanda tiap titik cuplik di dalam DAS, bukan hanya hutan awal (D1, `penanda`; hutan awal dan hilang tetap hanya pada tutupan >= 30; amandemen 1 Des 2026):
 
 ```
 z       = tinggi GLO-30 di pusat piksel DEM yang memuat titik (terdekat), meter; NaN bila nodata
@@ -171,6 +171,8 @@ selang 95 persen: bootstrap berblok 0,05 derajat (sel tetangga mirip) minimal 1.
 ```
 
 Peta bahaya "lulus" bila memenuhi Q13 dan mengalahkan pembanding pada tingkat kecamatan. "Mengalahkan kepadatan penduduk" berarti `rho(bahaya)` lebih besar dari `rho(kepadatan)` dengan selang bootstrap selisih berpasangan di atas 0. Vonis tertulis di `data/kajian-bnpb/hulu-hilir/VONIS-BAHAYA.md` tanpa data orang. Kejadian uji dipisah dari kejadian kalibrasi di HH-11 sebelum dihitung; kejadian yang sudah terlihat (Aceh Tamiang, bahan storymap) masuk kalibrasi, bukan uji.
+
+Amandemen 2 Des 2026: kejadian uji yang sel keringnya tidak ada satu pun di kelas tinggi (P_k = 0, lift tidak terdefinisi) dihitung GAGAL, tidak mendukung, dan dicatat di keluaran vonis dengan alasan "tidak ada kejadian di kelas tinggi" (kunci `lift_tak_terdefinisi` di kriteria).
 
 ## 9. Kalimat templat (D8)
 

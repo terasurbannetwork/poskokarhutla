@@ -35,10 +35,10 @@ export async function bukaPeramban(bin = cariChrome()) {
     try { rmSync(profil, {recursive: true, force: true, maxRetries: 10, retryDelay: 100}); } catch (e) {}
   };
   if (!port) { await tutup(); throw new Error(`Chrome tidak membuka port DevTools dalam 30 detik${keluar !== null ? ` (keluar kode ${keluar})` : ""}: ${galat.trim().split("\n").slice(-5).join(" | ")}`); }
-  return {tutup, port, tab: () => bukaTab(port)};
+  return {tutup, port, tab: () => bukaTab(port, profil)};
 }
 
-async function bukaTab(port) {
+async function bukaTab(port, profil) {
   const r = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {method: "PUT"});
   const info = await r.json(), ws = new WebSocket(info.webSocketDebuggerUrl);
   await new Promise((ok, gagal) => { ws.onopen = ok; ws.onerror = () => gagal(new Error("WebSocket CDP gagal")); });
@@ -61,6 +61,10 @@ async function bukaTab(port) {
     if (m.method === "Audits.issueAdded" && p.issue.code === "ContentSecurityPolicyIssue") galat.push("CSP: " + (p.issue.details.contentSecurityPolicyIssueDetails?.violatedDirective || "?") + " " + (p.issue.details.contentSecurityPolicyIssueDetails?.blockedURL || ""));
   });
   for (const d of ["Runtime", "Log", "Page", "Network", "Audits"]) await kirim(d + ".enable");
+  /* unduhan (Unduh PDF, ekspor CSV) masuk profil sementara yang dihapus tutup(), TIDAK PERNAH ~/Downloads pemilik
+     (1 Des 2026: tiap pre-push menambah dua draf-kaji-cepat-*.pdf di Downloads, 49 berkas). Gagal dua-duanya = uji berhenti. */
+  const unduhan = {behavior: "allow", downloadPath: path.join(profil, "unduhan")};
+  try { await kirim("Browser.setDownloadBehavior", {...unduhan, eventsEnabled: false}); } catch (e) { await kirim("Page.setDownloadBehavior", unduhan); }
   const T = {
     kirim, tutup: () => { ws.close(); },
     galat: () => galat.slice(), kosongkanGalat: () => { galat = []; },

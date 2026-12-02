@@ -56,3 +56,10 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /img/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+# Service worker tidak boleh disimpan lama: versi lama menahan perbaikan push dan luring di HP warga (PW-04, gerbang-pwa-peringatan).
+/sw-lapor.js
+  Cache-Control: no-cache
+/sw-instansi.js
+  Cache-Control: no-cache
+/sw-lapangan.js
+  Cache-Control: no-cache

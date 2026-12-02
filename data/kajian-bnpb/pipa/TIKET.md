@@ -1,6 +1,6 @@
 # TIKET SIPPA: daftar kerja berurutan
 
-Versi 1.2, 26 Oktober 2026 (keputusan pemilik 55 dan 56: Grand Design RR Air dan Akses digabung ke SIPPA; air tanah, akses, dan jadwal pemeliharaan juga di web `/pipa`; tiket SP-087 sampai SP-098 ditambah; rincian di `PENYELARASAN.md` bagian 26 Okt 2026). Daftar lengkap tiket untuk membangun seluruh SIPPA: tugas P0 pilot, aplikasi web `/pipa`, pipeline data, buku kajian, deck, dokumen program, commit, dan deploy. Satu sesi mengambil satu tiket, mengerjakan hanya cakupannya, lalu menandai statusnya di §2.
+Status papan diperbarui 1 Des 2026 dari bukti commit dan berkas (sebelumnya semua 'belum'). Versi 1.2, 26 Oktober 2026 (keputusan pemilik 55 dan 56: Grand Design RR Air dan Akses digabung ke SIPPA; air tanah, akses, dan jadwal pemeliharaan juga di web `/pipa`; tiket SP-087 sampai SP-098 ditambah; rincian di `PENYELARASAN.md` bagian 26 Okt 2026). Daftar lengkap tiket untuk membangun seluruh SIPPA: tugas P0 pilot, aplikasi web `/pipa`, pipeline data, buku kajian, deck, dokumen program, commit, dan deploy. Satu sesi mengambil satu tiket, mengerjakan hanya cakupannya, lalu menandai statusnya di §2.
 
 Urutan otoritas (AGENTS.md §2.1): `KEPUTUSAN-SIPPA.md` > `PRD.md` > `DESIGN-SYSTEM.md` > `DESAIN-TEKNIS.md` > `KERANGKA-BUKU.md` > `RENCANA-UJI.md` > berkas ini. Berkas ini hanya mengatur urutan, pembagian kerja, dan bukti selesai; isi teknis tetap di dokumen di atasnya. Bila tiket bertentangan dengan dokumen di atasnya, dokumen di atasnya menang dan tiket diperbaiki lebih dulu oleh sesi induk.
 
@@ -87,104 +87,104 @@ Urutan baris = urutan pengambilan yang disarankan. Gelombang: lihat §5. Status:
 
 | ID | Judul | Pengerja | Gel. | Ukuran | Status |
 | --- | --- | --- | --- | --- | --- |
-| SP-001 | Persetujuan PRD, jawaban T-B dan T-C | pemilik | 0 | S | belum |
-| SP-002 | Kontrak dan rakitan armada | sesi induk | 0 | S | belum |
-| SP-003 | Agent baru `sippa`, pemilik berkas, skrip `uji:sippa` | `mekanik-mesin` | 1 | S | belum |
-| SP-004 | Mesin buku menerima kajian `sippa` | `pipa-data` | 1 | M | belum |
-| SP-005 | Workflow naskah dan rakit bercabang `sippa` | `mekanik-mesin` | 2 | S | belum |
-| SP-006 | Migrasi 0056 SIPPA inti dan uji skema | `warga-api` | 1 | M | belum |
-| SP-007 | Daftar medan formulir lapangan | `sippa` | 2 | S | belum |
-| SP-008 | Worker SIPPA P0: cangkang, gerbang host, rute kit, tugas, lapangan, log | `warga-api` | 3 | L | belum |
-| SP-009 | Formulir kertas G3-lite dan probe | `pipa-data` | 3 | S | belum |
-| SP-010 | Cangkang klien `/pipa`, keadaan, tema, hitung inti, layar Log | `sippa` | 3 | M | belum |
-| SP-011 | Layar Lapangan luring dan antrean | `sippa` | 4 | M | belum |
-| SP-012 | Layar Kit: daftar, rincian, tugaskan, QR | `sippa` | 4 | M | belum |
-| SP-013 | Vendor QR dan scope `sw-lapangan.js` | `layar-peta` | 2 | S | belum |
-| SP-014 | Gerbang SIPPA awal | `sippa` | 4 | S | belum |
-| SP-015 | Tinjauan P0 | pemeriksa | 5 | S | belum |
-| SP-016 | [induk] Commit P0 | sesi induk | 5 | S | belum |
-| SP-017 | [induk] Deploy P0, uji asap, kit SIPPA-001, kode regu pilot | sesi induk | 5 | S | belum |
-| SP-018 | [induk] Pilot lapangan dan entri formulir kertas | sesi induk + lapangan | 6 | M | belum |
-| SP-019 | Kembar Python `hidraulika.py` dan `respons.py` | `pipa-data` | 5 | M | belum |
-| SP-020 | `sel22.py` kekerapan sel 2,2 km | `pipa-data` | 1 | S | belum |
-| SP-021 | `zona.py` kelayakan kompleks, sel, ringkasan zona | `pipa-data` | 2 | M | belum |
-| SP-022 | `nasional.py` kit per provinsi | `pipa-data` | 4 | S | belum |
-| SP-023 | `pemicu.py` tingkat pemicu harian | `pipa-data` | 3 | S | belum |
-| SP-024 | Tinjauan zona, pemicu, respons | `validasi-model` | 6 | S | belum |
-| SP-025 | Langkah `data.yml` dan unggah R2 `sippa/` | `mekanik-mesin` | 5 | S | belum |
-| SP-026 | Uji kembar JS dan Python | `sippa` | 7 | S | belum |
-| SP-027 | Matriks jarak gudang dan pelengkapan `akses.json` | `pipa-data` | 10 | M | belum |
-| SP-028 | Calon AOI 2027 `aoi_calon.json` | `pipa-data` | 16 | S | belum |
-| SP-029 | Rute data, ringkas, cek jalan, usul AOI | `warga-api` | 6 | M | belum |
-| SP-030 | `hitung.js` lengkap dan `batas.js` | `sippa` | 6 | M | belum |
-| SP-031 | Layar Ringkas dan Data | `sippa` | 7 | M | belum |
-| SP-032 | Layar Peta kelayakan dan saran sarana | `sippa` | 7 | L | belum |
-| SP-033 | Layar Hitung | `sippa` | 7 | M | belum |
-| SP-034 | Migrasi 0057 A/B, skenario, laporan dan uji skema | `warga-api` | 6 | S | belum |
-| SP-035 | Rute A/B, skenario, laporan | `warga-api` | 7 | M | belum |
-| SP-036 | Layar A/B | `sippa` | 8 | M | belum |
-| SP-037 | Layar Laporan dan templat Laporan pilot | `sippa` | 8 | M | belum |
-| SP-038 | Tinjauan R1 | pemeriksa | 9 | S | belum |
-| SP-039 | [induk] Commit dan deploy R1 | sesi induk | 9 | S | belum |
-| SP-040 | Salin sumber Studio pemilik ke repo | `pipa-data` | 8 | S | belum |
-| SP-041 | Mesin Studio dan `gerbangSippa` | `sippa` | 10 | M | belum |
-| SP-042 | Layar Studio, Web Worker, simpan skenario | `sippa` | 11 | L | belum |
-| SP-043 | Layar Pemicu dan rencana pra-posisi | `sippa` | 10 | M | belum |
-| SP-044 | Templat laporan kejadian, mingguan, musim, skenario | `sippa` | 11 | M | belum |
-| SP-045 | Pengingat mingguan SIPPA di Meja Pantau | `warga-api` | 12 | S | belum |
-| SP-046 | Tinjauan R2 | pemeriksa | 12 | S | belum |
-| SP-047 | [induk] Commit dan deploy R2 | sesi induk | 12 | S | belum |
-| SP-048 | Vendor three 0.169.0 | `layar-peta` | 10 | S | belum |
-| SP-049 | Layar 3D | `sippa` | 13 | L | belum |
-| SP-050 | Migrasi 0058 dan rute telemetri, alarm, ringkas harian | `warga-api` | 12 | M | belum |
-| SP-051 | Layar Telemetri | `sippa` | 13 | S | belum |
-| SP-052 | Rantai dummy semua layar | `warga-api` | 14 | M | belum |
-| SP-053 | Tombol isi dan hapus dummy di semua layar | `sippa` | 14 | S | belum |
-| SP-054 | Uji alur lintas-tabel | `warga-api` | 14 | M | belum |
-| SP-055 | Gerbang SIPPA lengkap, aksesibilitas, tema gelap, ponsel | `sippa` | 14 | M | belum |
-| SP-056 | Tinjauan penuh rilis lengkap | pemeriksa | 15 | M | belum |
-| SP-057 | [induk] Commit dan deploy R3 (rilis lengkap) | sesi induk | 15 | S | belum |
-| SP-058 | Berkas bukti bab 1–3, 5–6 | `penulis-kajian` | 6 | M | belum |
-| SP-059 | Berkas bukti bab 7–11 | `penulis-kajian` | 8 | M | belum |
-| SP-060 | Berkas bukti bab 16–22 | `penulis-kajian` | 8 | M | belum |
-| SP-061 | Pustaka dicek ke naskah asli | `penulis-kajian` (riset) | 9 | M | belum |
-| SP-062 | Paket data `data/sippa/`, tabel harga, dan `sippa_keuangan.py` | `pipa-data` | 6 | M | belum |
-| SP-063 | Registri angka `sippa_angka.py` | `pipa-data` | 9 | M | belum |
-| SP-064 | Gambar peta dan grafik buku | `pipa-data` | 10 | M | belum |
-| SP-065 | Gambar teknik SIPPA-G-01 s.d. G-06 | `pipa-data` | 5 | L | belum |
-| SP-066 | Gambar teknik SIPPA-G-08 s.d. G-12 (G-07 dicabut) | `pipa-data` | 9 | L | belum |
-| SP-067 | Surat permintaan data (Lampiran I, 13 surat) | `penulis-kajian` | 9 | M | belum |
-| SP-068 | Naskah bab 1–3, 5–6 | `penulis-kajian` | 11 | L | belum |
-| SP-069 | Naskah bab 7–10 | `penulis-kajian` | 11 | L | belum |
-| SP-070 | Naskah bab 11, 16, 17, 18 | `penulis-kajian` | 11 | L | belum |
-| SP-071 | Naskah bab 19–22 | `penulis-kajian` | 12 | M | belum |
-| SP-072 | Bab 16.3 dan 11.4: hasil pilot dan banjir dari D1 | `penulis-kajian` + `pipa-data` | 12 | S | belum |
-| SP-073 | Lampiran tertulis A–H, J, K, L | `penulis-kajian` | 12 | L | belum |
-| SP-074 | Bagian depan dan Ringkasan Eksekutif | `penulis-kajian` | 13 | M | belum |
-| SP-075 | Sunting substansi | penyunting (`general-purpose` baru) | 13 | M | belum |
-| SP-076 | Sunting bahasa dan anti-slop | penyunting (`general-purpose` baru) | 14 | M | belum |
-| SP-077 | Bangun DOCX dan PDF | `pipa-data` | 15 | M | belum |
-| SP-078 | Spek deck dan bangun PPTX dan PDF | `penulis-kajian` (spek), `pipa-data` (bangun) | 15 | M | belum |
-| SP-079 | QA lima lapis dan proofread render | pemeriksa | 15 | M | belum |
-| SP-080 | [induk] Commit dan serah buku dan deck | sesi induk | 15 | S | belum |
-| SP-081 | [induk] Operasi banjir Nov–Des 2026 | sesi induk + lapangan | 7–18 | M | belum |
-| SP-082 | Protokol A/B pra-registrasi dan KAK pilot 2027 | `penulis-kajian` | 17 | M | belum |
-| SP-083 | Rekap 2026 dan errata angka | `penulis-kajian` + `pipa-data` | 18 | S | belum |
+| SP-001 | Persetujuan PRD, jawaban T-B dan T-C | pemilik | 0 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-002 | Kontrak dan rakitan armada | sesi induk | 0 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-003 | Agent baru `sippa`, pemilik berkas, skrip `uji:sippa` | `mekanik-mesin` | 1 | S | selesai (69dbe6d38) |
+| SP-004 | Mesin buku menerima kajian `sippa` | `pipa-data` | 1 | M | selesai (207d3a3e6) |
+| SP-005 | Workflow naskah dan rakit bercabang `sippa` | `mekanik-mesin` | 2 | S | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-006 | Migrasi 0056 SIPPA inti dan uji skema | `warga-api` | 1 | M | selesai (bfeb3adab) |
+| SP-007 | Daftar medan formulir lapangan | `sippa` | 2 | S | selesai (ee3b60143) |
+| SP-008 | Worker SIPPA P0: cangkang, gerbang host, rute kit, tugas, lapangan, log | `warga-api` | 3 | L | selesai (610c8729a) |
+| SP-009 | Formulir kertas G3-lite dan probe | `pipa-data` | 3 | S | selesai (44e9c7009) |
+| SP-010 | Cangkang klien `/pipa`, keadaan, tema, hitung inti, layar Log | `sippa` | 3 | M | selesai (c82d27264) |
+| SP-011 | Layar Lapangan luring dan antrean | `sippa` | 4 | M | selesai (af1d826bc) |
+| SP-012 | Layar Kit: daftar, rincian, tugaskan, QR | `sippa` | 4 | M | selesai (6bfac8b10) |
+| SP-013 | Vendor QR dan scope `sw-lapangan.js` | `layar-peta` | 2 | S | selesai (fa981d925) |
+| SP-014 | Gerbang SIPPA awal | `sippa` | 4 | S | selesai (05b4a0a89) |
+| SP-015 | Tinjauan P0 | pemeriksa | 5 | S | selesai (8d7eb13b7 dan 471f67bd6) |
+| SP-016 | [induk] Commit P0 | sesi induk | 5 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-017 | [induk] Deploy P0, uji asap, kit SIPPA-001, kode regu pilot | sesi induk | 5 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-018 | [induk] Pilot lapangan dan entri formulir kertas | sesi induk + lapangan | 6 | M | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-019 | Kembar Python `hidraulika.py` dan `respons.py` | `pipa-data` | 5 | M | selesai (42b9e7f8b) |
+| SP-020 | `sel22.py` kekerapan sel 2,2 km | `pipa-data` | 1 | S | selesai (d00266305) |
+| SP-021 | `zona.py` kelayakan kompleks, sel, ringkasan zona | `pipa-data` | 2 | M | selesai (42b9e7f8b) |
+| SP-022 | `nasional.py` kit per provinsi | `pipa-data` | 4 | S | selesai (3e55f9506) |
+| SP-023 | `pemicu.py` tingkat pemicu harian | `pipa-data` | 3 | S | selesai (3e55f9506) |
+| SP-024 | Tinjauan zona, pemicu, respons | `validasi-model` | 6 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-025 | Langkah `data.yml` dan unggah R2 `sippa/` | `mekanik-mesin` | 5 | S | selesai (a8b12dcfd) |
+| SP-026 | Uji kembar JS dan Python | `sippa` | 7 | S | selesai (3e55f9506 dan a8b12dcfd) |
+| SP-027 | Matriks jarak gudang dan pelengkapan `akses.json` | `pipa-data` | 10 | M | selesai (a8b12dcfd) |
+| SP-028 | Calon AOI 2027 `aoi_calon.json` | `pipa-data` | 16 | S | selesai (a8b12dcfd) |
+| SP-029 | Rute data, ringkas, cek jalan, usul AOI | `warga-api` | 6 | M | selesai (a8b12dcfd) |
+| SP-030 | `hitung.js` lengkap dan `batas.js` | `sippa` | 6 | M | selesai (a8b12dcfd) |
+| SP-031 | Layar Ringkas dan Data | `sippa` | 7 | M | selesai (a8b12dcfd) |
+| SP-032 | Layar Peta kelayakan dan saran sarana | `sippa` | 7 | L | selesai (a8b12dcfd) |
+| SP-033 | Layar Hitung | `sippa` | 7 | M | selesai (a8b12dcfd) |
+| SP-034 | Migrasi 0057 A/B, skenario, laporan dan uji skema | `warga-api` | 6 | S | selesai (3e55f9506 dan a8b12dcfd) |
+| SP-035 | Rute A/B, skenario, laporan | `warga-api` | 7 | M | selesai (a8b12dcfd) |
+| SP-036 | Layar A/B | `sippa` | 8 | M | selesai (a8b12dcfd) |
+| SP-037 | Layar Laporan dan templat Laporan pilot | `sippa` | 8 | M | selesai (a8b12dcfd) |
+| SP-038 | Tinjauan R1 | pemeriksa | 9 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-039 | [induk] Commit dan deploy R1 | sesi induk | 9 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-040 | Salin sumber Studio pemilik ke repo | `pipa-data` | 8 | S | selesai (3e55f9506) |
+| SP-041 | Mesin Studio dan `gerbangSippa` | `sippa` | 10 | M | selesai (a8b12dcfd) |
+| SP-042 | Layar Studio, Web Worker, simpan skenario | `sippa` | 11 | L | selesai (a8b12dcfd) |
+| SP-043 | Layar Pemicu dan rencana pra-posisi | `sippa` | 10 | M | selesai (a8b12dcfd) |
+| SP-044 | Templat laporan kejadian, mingguan, musim, skenario | `sippa` | 11 | M | selesai (a8b12dcfd) |
+| SP-045 | Pengingat mingguan SIPPA di Meja Pantau | `warga-api` | 12 | S | belum terverifikasi (tidak ada rujukan sippa di `src/pengingat.js`; tidak ada di daftar berkas commit a8b12dcfd) |
+| SP-046 | Tinjauan R2 | pemeriksa | 12 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-047 | [induk] Commit dan deploy R2 | sesi induk | 12 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-048 | Vendor three 0.169.0 | `layar-peta` | 10 | S | selesai (3e55f9506) |
+| SP-049 | Layar 3D | `sippa` | 13 | L | selesai (a8b12dcfd) |
+| SP-050 | Migrasi 0058 dan rute telemetri, alarm, ringkas harian | `warga-api` | 12 | M | selesai (a8b12dcfd) |
+| SP-051 | Layar Telemetri | `sippa` | 13 | S | selesai (a8b12dcfd) |
+| SP-052 | Rantai dummy semua layar | `warga-api` | 14 | M | selesai a8b12dcfd, tombol dan data dummy dicabut 11 Nov 2026 (aturan tanpa data dummy) |
+| SP-053 | Tombol isi dan hapus dummy di semua layar | `sippa` | 14 | S | selesai a8b12dcfd, tombol dan data dummy dicabut 11 Nov 2026 (aturan tanpa data dummy) |
+| SP-054 | Uji alur lintas-tabel | `warga-api` | 14 | M | selesai a8b12dcfd, tombol dan data dummy dicabut 11 Nov 2026 (aturan tanpa data dummy) |
+| SP-055 | Gerbang SIPPA lengkap, aksesibilitas, tema gelap, ponsel | `sippa` | 14 | M | selesai (a8b12dcfd) |
+| SP-056 | Tinjauan penuh rilis lengkap | pemeriksa | 15 | M | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-057 | [induk] Commit dan deploy R3 (rilis lengkap) | sesi induk | 15 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-058 | Berkas bukti bab 1–3, 5–6 | `penulis-kajian` | 6 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-059 | Berkas bukti bab 7–11 | `penulis-kajian` | 8 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-060 | Berkas bukti bab 16–22 | `penulis-kajian` | 8 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-061 | Pustaka dicek ke naskah asli | `penulis-kajian` (riset) | 9 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-062 | Paket data `data/sippa/`, tabel harga, dan `sippa_keuangan.py` | `pipa-data` | 6 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-063 | Registri angka `sippa_angka.py` | `pipa-data` | 9 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-064 | Gambar peta dan grafik buku | `pipa-data` | 10 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-065 | Gambar teknik SIPPA-G-01 s.d. G-06 | `pipa-data` | 5 | L | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-066 | Gambar teknik SIPPA-G-08 s.d. G-12 (G-07 dicabut) | `pipa-data` | 9 | L | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-067 | Surat permintaan data (Lampiran I, 13 surat) | `penulis-kajian` | 9 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-068 | Naskah bab 1–3, 5–6 | `penulis-kajian` | 11 | L | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-069 | Naskah bab 7–10 | `penulis-kajian` | 11 | L | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-070 | Naskah bab 11, 16, 17, 18 | `penulis-kajian` | 11 | L | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-071 | Naskah bab 19–22 | `penulis-kajian` | 12 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-072 | Bab 16.3 dan 11.4: hasil pilot dan banjir dari D1 | `penulis-kajian` + `pipa-data` | 12 | S | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-073 | Lampiran tertulis A–H, J, K, L | `penulis-kajian` | 12 | L | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-074 | Bagian depan dan Ringkasan Eksekutif | `penulis-kajian` | 13 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-075 | Sunting substansi | penyunting (`general-purpose` baru) | 13 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-076 | Sunting bahasa dan anti-slop | penyunting (`general-purpose` baru) | 14 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-077 | Bangun DOCX dan PDF | `pipa-data` | 15 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-078 | Spek deck dan bangun PPTX dan PDF | `penulis-kajian` (spek), `pipa-data` (bangun) | 15 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-079 | QA lima lapis dan proofread render | pemeriksa | 15 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-080 | [induk] Commit dan serah buku dan deck | sesi induk | 15 | S | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-081 | [induk] Operasi banjir Nov–Des 2026 | sesi induk + lapangan | 7–18 | M | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-082 | Protokol A/B pra-registrasi dan KAK pilot 2027 | `penulis-kajian` | 17 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-083 | Rekap 2026 dan errata angka | `penulis-kajian` + `pipa-data` | 18 | S | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
 | SP-084 | [induk] Penyelarasan dokumen saudara dan penutupan | sesi induk | 0 dan 18 | S | awal selesai 25 Okt (PENYELARASAN.md); akhir belum |
-| SP-085 | Agent baru `penulis-kajian` | `mekanik-mesin` | 1 | S | belum |
-| SP-086 | Gerbang buku SIPPA: T-12 dan D-33 s.d. D-40 | `penulis-gerbang` | 9 | M | belum |
-| SP-087 | Berkas bukti bab 4, 12–15 dari bahan rehab dan PRD §6.10 | `penulis-kajian` | 8 | M | belum |
-| SP-088 | Naskah bab 4, 12–15 | `penulis-kajian` | 11 | L | belum |
-| SP-089 | Lampiran M–Q | `penulis-kajian` | 12 | M | belum |
-| SP-090 | Pipeline `cat.py`, `jembatan.py` dan unggah R2 | `pipa-data` (+ `mekanik-mesin` langkah) | 16 | M | belum |
-| SP-091 | Migrasi 0059 aset, inspeksi, stok dan uji skema | `warga-api` | 16 | M | belum |
-| SP-092 | `pelihara.js` fungsi murni dan uji | `sippa` | 16 | S | belum |
-| SP-093 | Rute aset, inspeksi, pelihara, stok, data baru | `warga-api` | 17 | M | belum |
-| SP-094 | Layar Pemeliharaan | `sippa` | 17 | M | belum |
-| SP-095 | Layar Air tanah, Akses, rincian aset | `sippa` | 17 | L | belum |
-| SP-096 | Dummy tiga layar R4 dan uji alur pemeliharaan | `warga-api` | 18 | M | belum |
-| SP-097 | Tinjauan R4 | pemeriksa | 18 | S | belum |
-| SP-098 | [induk] Commit dan deploy R4 | sesi induk | 18 | S | belum |
+| SP-085 | Agent baru `penulis-kajian` | `mekanik-mesin` | 1 | S | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-086 | Gerbang buku SIPPA: T-12 dan D-33 s.d. D-40 | `penulis-gerbang` | 9 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-087 | Berkas bukti bab 4, 12–15 dari bahan rehab dan PRD §6.10 | `penulis-kajian` | 8 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-088 | Naskah bab 4, 12–15 | `penulis-kajian` | 11 | L | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-089 | Lampiran M–Q | `penulis-kajian` | 12 | M | belum (buku, gambar, atau mesin buku: berkas bukti tidak ada di repo; agent `penulis-kajian` belum ada) |
+| SP-090 | Pipeline `cat.py`, `jembatan.py` dan unggah R2 | `pipa-data` (+ `mekanik-mesin` langkah) | 16 | M | selesai (a8b12dcfd) |
+| SP-091 | Migrasi 0059 aset, inspeksi, stok dan uji skema | `warga-api` | 16 | M | selesai (3e55f9506 dan a8b12dcfd) |
+| SP-092 | `pelihara.js` fungsi murni dan uji | `sippa` | 16 | S | selesai (1844aefe9 dan a8b12dcfd) |
+| SP-093 | Rute aset, inspeksi, pelihara, stok, data baru | `warga-api` | 17 | M | selesai (a8b12dcfd) |
+| SP-094 | Layar Pemeliharaan | `sippa` | 17 | M | selesai (a8b12dcfd) |
+| SP-095 | Layar Air tanah, Akses, rincian aset | `sippa` | 17 | L | selesai (a8b12dcfd) |
+| SP-096 | Dummy tiga layar R4 dan uji alur pemeliharaan | `warga-api` | 18 | M | selesai (a8b12dcfd) |
+| SP-097 | Tinjauan R4 | pemeriksa | 18 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
+| SP-098 | [induk] Commit dan deploy R4 | sesi induk | 18 | S | belum terverifikasi (tiket pemilik, tinjauan, atau deploy tanpa bukti di repo) |
 | SP-099 | Akses 865 kompleks Kalteng (rute jalan/perahu, menit, air, zona) | `pipa-data` | 6 | M | selesai (berkas; menunggu pemeriksa) |
 
 Jumlah: 99 tiket (86 semula, 12 dari keputusan 55 dan 56, 1 dari keputusan 57).
@@ -1704,3 +1704,17 @@ Fase 1 memakai data yang sudah ada di repo atau worker; fase 2 butuh form lapang
 
 **Sumber kedalaman gambut (SP-128).** Peta gambut PRIMS BRGM 1:250.000 tidak memuat kedalaman. Peta lahan gambut BBSDLP Kementan memuat kelas ketebalan (dangkal, sedang, dalam, sangat dalam) pada skala 1:250.000; dipakai sebagai perkiraan awal berlabel. Angka yang mengikat hanya hasil bor regu per petak (kolom baru di form lapangan, disimpan di D1, tampil di peta dan Rincian kompleks).
 
+
+## 12. Status program 27 Okt (SP-100 sampai SP-145), 1 Des 2026
+
+Diperiksa dari commit 97ba55f47 (fase 1 data), 4a22f9690 (fase 2 dan 3, migrasi 0070, 0073, 0074, Renlap Generator) dan berkas di `public/pipa/`.
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| SP-108, SP-109, SP-110 | selesai | 97ba55f47 |
+| SP-120 sampai SP-131 | selesai | 4a22f9690 |
+| SP-140 sampai SP-145 | selesai | 4a22f9690 (`renlap.yml`, `public/pipa/logistik.js`, migrasi 0073) |
+| SP-100, SP-102, SP-104, SP-113 | selesai | `public/pipa/keputusan.js`, `scripts/data/sippa/prioritas.py`, `public/pipa/kesiapan.js`, `public/pipa/katalog_alat.js` |
+| SP-101, SP-103, SP-105, SP-106, SP-107, SP-111, SP-112, SP-114, SP-115 | belum terverifikasi | tidak ada commit bertanda ID |
+
+Migrasi SIPPA 0057, 0058, 0059, 0070, 0073, 0074: penerapan di D1 produksi oleh pemilik (0070, 0072 sampai 0074 tercatat menunggu di memori program).

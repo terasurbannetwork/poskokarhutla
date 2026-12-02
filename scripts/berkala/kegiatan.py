@@ -256,7 +256,7 @@ def simpan(be, butir, dari, sampai, tarik, tutup=None):
         isi = {**lama, "tarik": tarik, "cakup": gabung_cakup(lama["cakup"] + ([[a, c]] if a <= c else [])),
                "butir": sorted(per.values(), key=lambda x: (x["tanggal"], x["jam"], x["tautan"]))}
         kunci = KUNCI.format(bulan=k)
-        assert KUNCI_SAH.match(kunci), kunci
+        if not KUNCI_SAH.match(kunci): raise ValueError(kunci)   # bukan assert: python -O membuangnya
         with tempfile.TemporaryDirectory() as d:
             j = os.path.join(d, "o.json")
             with open(j, "w", encoding="utf-8") as f:

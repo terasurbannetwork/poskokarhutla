@@ -40,7 +40,8 @@
     "uji:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs"
   },
   "devDependencies": {
+    "acorn": "^8.19.0",
     "miniflare": "4.20260415.0",
-    "wrangler": "^4.151.0"
+    "wrangler": "^4.169.1"
   }
 }

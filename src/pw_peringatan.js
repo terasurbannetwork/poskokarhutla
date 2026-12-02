@@ -4,7 +4,8 @@ import {Besok} from "./lapor_besok.js";
 import {kirimKe, mati} from "./push.js";
 import * as H from "./hak.js";
 import {lajuIP} from "./bnpb.js";
-import {modAtauStaf} from "./staf.js";
+import {modAtauStaf, stafOK} from "./staf.js";
+import {adminOK} from "./worker.js";
 import {pusatKec, isiPusatLama} from "./pw_resmi.js";
 import {JENIS_PW, MAKS_KEC, MAKS_LANGGANAN, PER_MENIT, endpointSah, tglWib, tahanSampai, hitungPeristiwa, hitungDariStatus, teksNotif, penerima, idLangganan, titikTerdekat, NAMA_HARI, label} from "./pw_inti.js";
 const kunciSah = (p256dh, auth) => /^[A-Za-z0-9_-]{80,100}$/.test(p256dh || "") && /^[A-Za-z0-9_-]{20,30}$/.test(auth || "");
@@ -89,6 +90,45 @@ export function buatRutePeringatan({wilayah, muat}) {
     const h = (await wilayah(env).cariNama(q, "")).filter(x => x.tingkat === "kec").slice(0, 12).map(x => ({kode: x.kode, judul: x.judul, sub: x.sub}));
     return json(200, {hasil: h});
   }
+  /* staf (PW-07): angka agregat saja (tanpa endpoint, kunci, atau isi peristiwa). Tabel belum ada (migrasi 0163) = "belum tersedia", bukan 0 dan bukan 500. */
+  const belum = e => /no such table/i.test(String(e?.message));
+  const BELUM = {tersedia: false, catatan: "Peringatan dini belum aktif: migrasi 0163 belum diterapkan."};
+  async function ringkas(env, req, kini) {
+    if (!await stafOK(env, req, ["pusdalops"])) return galat(403, "perlu masuk sebagai admin atau staf Pusdalops");
+    /* tiap panggilan membaca sampai MAKS_LANGGANAN baris (kuota baca D1 Free 5 juta sehari): dibatasi sesudah hak, supaya tamu tidak menghabiskan jatah */
+    const lj = await lajuIP(env, req, "pw.staf.ringkas", [[JAM, 120]], kini); if (lj) return lj;
+    try {
+      const S = H.pelakuLpStaf, r = await H.pwRingkasStaf(env, S, kini), ken = await H.pwKendali(env, S);
+      /* jejak jeda (migrasi 0192): belum diterapkan = "belum tersedia", bukan "tidak pernah dijeda" */
+      let jejak; try { const j = await H.pwJedaTerakhir(env, S); jejak = j ? {nyala: j.nyala === 1, oleh: j.oleh, waktu: new Date(j.waktu).toISOString()} : null; } catch (e) { if (!belum(e)) throw e; jejak = {tersedia: false}; }
+      const per = new Map(); let ok = 0, gagal = 0, mati = 0;
+      for (const e of r.peristiwa) {
+        ok += e.ok; gagal += e.gagal; mati += e.mati;
+        let daftar = []; try { daftar = JSON.parse(e.ringkas).daftar || []; } catch {}
+        for (const j of new Set(daftar.map(x => x.jenis))) { const k = `${tglWib(e.dibuat)}|${j}`; per.set(k, (per.get(k) || 0) + 1); }
+      }
+      return json(200, {tersedia: true, jeda: ken.jeda === "1", jeda_terakhir: jejak, langganan: r.langganan, peristiwa_7_hari: {total: r.peristiwa.length, ok, gagal, mati,
+        per_hari_jenis: [...per].map(([k, n]) => { const [tanggal, jenis] = k.split("|"); return {tanggal, jenis, n}; }).sort((a, b) => a.tanggal < b.tanggal ? 1 : a.tanggal > b.tanggal ? -1 : a.jenis < b.jenis ? -1 : 1)}});
+    } catch (e) { if (belum(e)) return json(200, BELUM); throw e; }
+  }
+  async function jeda(env, req, kini) {
+    if (req.headers.get("x-pb") !== "1") return galat(403, "kiriman wajib membawa header x-pb: 1");
+    const lj = await lajuIP(env, req, "pw.staf.jeda", [[JAM, 20]], kini); if (lj) return lj;
+    const pelaku = await adminOK(env, req); if (!pelaku) return galat(403, "hanya admin");
+    const b = await badan(req); if (!b || typeof b.nyala !== "boolean") return galat(400, "Isi {nyala: true|false}.");
+    /* jeda dan jejaknya satu batch (migrasi 0192). Jeda adalah rem darurat: bila tabel jejak belum ada, jeda TETAP jalan dan jejaknya jatuh ke log Worker. */
+    const S = H.pelakuLpStaf, oleh = typeof pelaku === "string" ? pelaku : "admin", set = () => H.pwKendaliStmt(env, S, "jeda", b.nyala ? "1" : "0");
+    let tercatat = true;
+    try { await H.batchTulis(env, [set(), H.pwJedaLogStmt(env, S, b.nyala, oleh, kini)]); }
+    catch (e) {
+      if (!belum(e)) throw e;
+      if (!/pw_jeda_log/.test(String(e?.message))) return json(503, {...BELUM, galat: BELUM.catatan});
+      tercatat = false;
+      try { await set().run(); } catch (e2) { if (belum(e2)) return json(503, {...BELUM, galat: BELUM.catatan}); throw e2; }
+      console.log("jeda peringatan dini (migrasi 0192 belum diterapkan)", JSON.stringify({pelaku: oleh, nyala: b.nyala, waktu: new Date(kini).toISOString()}));
+    }
+    return json(200, {ok: true, jeda: b.nyala, tercatat});
+  }
   /* rute staf notifikasi resmi (PI-10): admin/moderator atau staf Pusdalops/Koordalops (pola meja lapor, src/staf.js modAtauStaf); akun lembaga pemda tidak */
   async function staf(env, req) { return modAtauStaf(env, req, ["pusdalops", "koordalops"]); }
   async function resmiRingkas(env, req, kini) {
@@ -111,6 +151,8 @@ export function buatRutePeringatan({wilayah, muat}) {
   return {
     "GET /api/lapor/peringatan/resmi/ringkas": (env, req) => resmiRingkas(env, req, Date.now()),
     "POST /api/lapor/peringatan/resmi/jeda": (env, req) => resmiJeda(env, req, Date.now()),
+    "GET /api/lapor/peringatan/staf/ringkas": (env, req) => ringkas(env, req, Date.now()),
+    "POST /api/lapor/peringatan/staf/jeda": (env, req) => jeda(env, req, Date.now()),
     "GET /api/lapor/peringatan/cari": (env, req, url) => cari(env, req, url, Date.now()),
     "GET /api/lapor/peringatan/kunci": async env => json(200, siap(env) ? {tersedia: true, publik: kunciPublik(env)} : {tersedia: false}),
     "POST /api/lapor/peringatan/langganan": (env, req) => langganan(env, req, Date.now()),

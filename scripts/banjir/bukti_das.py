@@ -339,10 +339,10 @@ class Ubin:
 T30 = bytes(1 if v >= 30 else 0 for v in range(256))
 
 
-def tally(hilang, tutup, k0, k1):
+def tally(hilang, tutup, k0, k1, langkah=S):
     """interval kolom cuplik inklusif [k0, k1] pada satu baris -> (sel, sel hutan, Counter tahun hilang pada piksel hutan)"""
-    ls = hilang[k0 * S:k1 * S + 1:S]
-    ts = tutup[k0 * S:k1 * S + 1:S]
+    ls = hilang[k0 * langkah:k1 * langkah + 1:langkah]
+    ts = tutup[k0 * langkah:k1 * langkah + 1:langkah]
     n = len(ls)
     hutan = ts.translate(T30)
     gabung_ = bytes(l if f else 0 for l, f in zip(ls, hutan))
@@ -370,15 +370,24 @@ class Jumlah:
         return sum(self.hilang.values())
 
 
-def ha_sel(lat):
-    return (S * PX * 111.32 * math.cos(math.radians(lat))) * (S * PX * 110.574) * 100
+def ha_sel(lat, langkah=S):
+    return (langkah * PX * 111.32 * math.cos(math.radians(lat))) * (langkah * PX * 110.574) * 100
 
 
-def hitung_hansen(garis_das, konsesi, sedang=print):
-    """Cuplik Hansen di dalam DAS. konsesi: [(id, jenis, Garis)]. -> (das Jumlah, {jenis: Jumlah}, {id: Jumlah}, titik_hilang)"""
+def hitung_hansen(garis_das, konsesi, sedang=print, penanda=None, langkah=S, koridor=None):
+    """Cuplik Hansen di dalam DAS. konsesi: [(id, jenis, Garis)]. -> (das Jumlah, {jenis: Jumlah}, {id: Jumlah}, titik_hilang)
+    langkah: satu titik tiap `langkah` piksel (bawaan S=4).
+    penanda(lat, lon) -> kunci kelas (str) atau None, dipanggil untuk SETIAP titik cuplik DAS (bukan hanya hutan awal: luas zona dan
+    luas kelas lereng butuh seluruh titik, ALGORITMA 2 dan 5). Bila diberikan, hasil ada unsur kelima {kunci: Jumlah}
+    (ha, hutan awal, hilang per tahun pada hutan awal); tanpa penanda keluaran dan jalur kode sama persis dengan sebelum HH-01
+    (dibekukan tests/banjir/hitung_hansen_golden.test.mjs).
+    koridor: objek dengan rentang(lat) (hulu_hilir_sempadan.Koridor); bila diberikan, hanya titik di dalam irisan DAS dan koridor dihitung
+    (putaran kedua HH-04, biasanya dengan langkah lebih rapat dan konsesi kosong; konsesi ikut terpotong ke koridor)."""
+    S = langkah  # ponytail: bayangan S modul agar sisa badan fungsi tak diubah; tanpa penanda hasil identik dengan golden
     lo0, la0, lo1, la1 = garis_das.bbox
     das, per_j, per_k = Jumlah(), {j: Jumlah() for j in JENIS + ("semua",)}, collections.defaultdict(Jumlah)
     sel_hilang = collections.Counter()
+    per_kelas = collections.defaultdict(Jumlah)
     for atas in range(int(math.ceil(la1 / 10.0)) * 10, int(math.ceil(la0 / 10.0)) * 10 - 1, -10):
         for kiri in range(int(math.floor(lo0 / 10.0)) * 10, int(math.floor(lo1 / 10.0)) * 10 + 1, 10):
             ya = max(0, int((atas - la1) / PX))
@@ -387,7 +396,10 @@ def hitung_hansen(garis_das, konsesi, sedang=print):
             tugas = []
             for y in baris:
                 lat = atas - (y + .5) * PX
-                r = [((a - kiri) / PX / S, (b - kiri) / PX / S) for a, b in garis_das.rentang(lat)]
+                dr = garis_das.rentang(lat)
+                if koridor is not None:
+                    dr = potong(dr, koridor.rentang(lat))
+                r = [((a - kiri) / PX / S, (b - kiri) / PX / S) for a, b in dr]
                 r = [(max(0, math.ceil(a)), min(UJUNG // S - 1, math.floor(b))) for a, b in r]
                 r = [x for x in r if x[0] <= x[1]]
                 if r:
@@ -404,10 +416,21 @@ def hitung_hansen(garis_das, konsesi, sedang=print):
             with ThreadPoolExecutor(12) as ex:
                 for g, hl, tc in ex.map(ambil, list(grup.values())):
                     for y, lat, r in g:
-                        ha = ha_sel(lat)
+                        ha = ha_sel(lat, S)
                         for k0, k1 in r:
-                            t = tally(hl[y], tc[y], k0, k1)
+                            t = tally(hl[y], tc[y], k0, k1, S)
                             das.tambah(t, ha)
+                            if penanda:
+                                for k in range(k0, k1 + 1):
+                                    kunci = penanda(lat, kiri + (k * S + .5) * PX)
+                                    if kunci is None:
+                                        continue
+                                    jm = per_kelas[kunci]
+                                    jm.ha += ha
+                                    if tc[y][k * S] >= 30:
+                                        jm.hutan += ha
+                                        if hl[y][k * S]:
+                                            jm.hilang[TAHUN0 + hl[y][k * S]] += ha
                             baru = sum(v for yy, v in t[2].items() if yy >= 21)
                             if baru:
                                 sel_hilang[(round(lat / .05), round((kiri + (k0 + k1) / 2 * S * PX) / .05))] += baru
@@ -419,17 +442,19 @@ def hitung_hansen(garis_das, konsesi, sedang=print):
                             rk = [(math.ceil(a), math.floor(b)) for a, b in rk]
                             rk = potong([x for x in rk if x[0] <= x[1]], r)
                             for k0, k1 in rk:
-                                per_k[kid].tambah(tally(hl[y], tc[y], k0, k1), ha)
+                                per_k[kid].tambah(tally(hl[y], tc[y], k0, k1, S), ha)
                             uni[jenis] += rk
                             uni["semua"] += rk
                         for jenis, rk in uni.items():
                             for k0, k1 in gabung(rk):
-                                per_j[jenis].tambah(tally(hl[y], tc[y], k0, k1), ha)
+                                per_j[jenis].tambah(tally(hl[y], tc[y], k0, k1, S), ha)
                     sedang(f"    ubin {atas}/{kiri}: baris {g[-1][0]}")
     titik = None
     if sel_hilang:
         (a, b), _ = sel_hilang.most_common(1)[0]
         titik = [round(a * .05, 3), round(b * .05, 3)]
+    if penanda:
+        return das, per_j, per_k, titik, dict(per_kelas)
     return das, per_j, per_k, titik
 
 

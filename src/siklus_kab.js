@@ -58,3 +58,9 @@ export const daftarKab4 = akun => Object.keys(NAMA_KAB4).filter(k => lingkupKab4
 
 /* petugas/akun tingkat kab (prov 2 digit + nama kabupaten) -> kab4; null bila tak terpetakan atau ganda */
 export const kab4Dari = (prov, kab) => { const a = Object.keys(NAMA_KAB4).filter(k => k.startsWith(String(prov)) && NAMA_KAB4[k].toLowerCase() === String(kab).trim().toLowerCase()); return a.length === 1 ? a[0] : null; };
+
+/* Alun-alun Terpadu AT-03 (ALGORITMA 1): kode kab4 yang dipilih dari daftar -> nama baku, hanya bila kab4 dikenal DAN termasuk provinsi itu; selain itu null. */
+export const namaKab4 = (prov, kab4) => typeof kab4 === "string" && typeof prov === "string" && RE_KAB4.test(kab4) && kab4.startsWith(prov) && Object.hasOwn(NAMA_KAB4, kab4) ? NAMA_KAB4[kab4] : null;
+/* klien lama mengirim teks: "Kabupaten Demak" dan "Demak" sama, "Kota Bogor" tetap beda dari "Bogor". Awalan Kabupaten/Kab. dibuang di kedua sisi; hasil ganda atau nol = null. */
+const polos = t => String(t ?? "").toLowerCase().replace(/\s+/g, " ").trim().replace(/^(kabupaten|kab\.?)\s+/, "");
+export const kab4DariTeks = (prov, teks) => { const n = polos(teks); if (!n) return null; const a = Object.keys(NAMA_KAB4).filter(k => k.startsWith(String(prov)) && polos(NAMA_KAB4[k]) === n); return a.length === 1 ? a[0] : null; };

@@ -1,0 +1,288 @@
+USULAN TARGET, Base PNK Supadio, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+1. Desa Laman Satong, Kec. Matan Hilir Utara, Kab. Ketapang
+   S 01° 24' 17"  E 110° 16' 34"
+   R 145 D 96 Nm Fr VOR PNK
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 15:36 WIB, MODIS
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Ketapang); jarak pandang tidak tersedia
+  Titik panas di luar radius pandang semua target: 0 titik di 0 sel
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.
+
+========================================
+
+USULAN TARGET, Base KTG Rahadi Oesman, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+1. Desa Laman Satong, Kec. Matan Hilir Utara, Kab. Ketapang
+   S 01° 24' 17"  E 110° 16' 34"
+   R 037 D 31 Nm Fr KTG (base, VOR tidak diseed)
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 15:36 WIB, MODIS
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Ketapang); jarak pandang tidak tersedia
+2. Kec. Marau, Kab. Ketapang
+   S 02° 14' 14"  E 110° 40' 15"
+   R 120 D 49 Nm Fr KTG (base, VOR tidak diseed)
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Ketapang); jarak pandang tidak tersedia
+3. Desa Gahang, Kec. Air Upas, Kab. Ketapang
+   S 02° 19' 35"  E 110° 46' 55"
+   R 121 D 58 Nm Fr KTG (base, VOR tidak diseed)
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Sukamara); jarak pandang tidak tersedia
+4. Desa Harapan Baru, Kec. Air Upas, Kab. Ketapang
+   S 02° 11' 17"  E 110° 52' 45"
+   R 112 D 59 Nm Fr KTG (base, VOR tidak diseed)
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Sukamara); jarak pandang tidak tersedia
+5. Kec. Permata Kecubung, Kab. Sukamara
+   S 02° 04' 23"  E 111° 04' 07"
+   R 103 D 68 Nm Fr KTG (base, VOR tidak diseed)
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 15:36 WIB, MODIS
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 3 ug/m3 (Kab. Lamandau); jarak pandang tidak tersedia
+6. Desa Suak Burung, Kec. Manis Mata, Kab. Ketapang
+   S 02° 18' 33"  E 111° 04' 00"
+   R 114 D 72 Nm Fr KTG (base, VOR tidak diseed)
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 00:33 WIB, NOAA-20
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Sukamara); jarak pandang tidak tersedia
+7. Desa Ratu Elok, Kec. Manis Mata, Kab. Ketapang
+   S 02° 32' 36"  E 111° 00' 32"
+   R 124 D 76 Nm Fr KTG (base, VOR tidak diseed)
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 15:36 WIB, MODIS
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Sukamara); jarak pandang tidak tersedia
+  Titik panas di luar radius pandang semua target: 0 titik di 0 sel
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.
+
+========================================
+
+USULAN TARGET, Base PKY Tjilik Riwut, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+1. Desa Asem Kumbang, Kec. Tasik Payawan, Kab. Katingan
+   S 02° 11' 32"  E 113° 33' 49"
+   R 277 D 23 Nm Fr VOR PKY
+   Alasan: 1 titik baru lintasan terakhir; gambut; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 15:36 WIB, MODIS
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 4 ug/m3 (Kota Palangkaraya); jarak pandang tidak tersedia
+2. Desa Kamanto, Kec. Sanaman Mantikei, Kab. Katingan
+   S 01° 16' 59"  E 113° 02' 56"
+   R 316 D 79 Nm Fr VOR PKY
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Katingan); jarak pandang tidak tersedia
+3. Desa Tri Buana, Kec. Telaga Antang, Kotawaringin Timur
+   S 01° 36' 23"  E 112° 30' 55"
+   R 293 D 94 Nm Fr VOR PKY
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 00:32 WIB, NOAA-20
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 2 ug/m3 (Kab. Katingan); jarak pandang tidak tersedia
+4. Desa Rantau Kujang, Kec. Jenamas, Kab. Barito Selatan
+   S 02° 23' 37"  E 114° 54' 33"
+   R 098 D 58 Nm Fr VOR PKY
+   Alasan: 2 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 15 ug/m3 (Kab. Hulu Sungai Utara); jarak pandang tidak tersedia
+5. Desa Baruh Jaya, Kec. Daha Barat, Kab. Hulu Sungai Selatan
+   S 02° 34' 28"  E 114° 55' 57"
+   R 108 D 62 Nm Fr VOR PKY
+   Alasan: 1 titik baru lintasan terakhir; gambut; permukiman 0.8 km; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 15 ug/m3 (Kab. Hulu Sungai Utara); jarak pandang tidak tersedia
+6. Desa Samurangau, Kec. Batu Sopang, Kab. Paser
+   S 01° 53' 48"  E 115° 51' 57"
+   R 079 D 117 Nm Fr VOR PKY
+   Alasan: tanpa titik baru; permukiman 0.7 km; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Paser); jarak pandang tidak tersedia
+7. Kec. Muara Komam, Kab. Paser
+   S 01° 28' 31"  E 115° 46' 58"
+   R 067 D 119 Nm Fr VOR PKY
+   Alasan: 2 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Paser); jarak pandang tidak tersedia
+8. Desa Mampuak I, Kec. Teweh Timur, Kab. Barito Utara
+   S 01° 06' 21"  E 115° 23' 29"
+   R 051 D 110 Nm Fr VOR PKY
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Barito Utara); jarak pandang tidak tersedia
+  Titik panas di luar radius pandang semua target: 1 titik di 1 sel
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.
+
+========================================
+
+USULAN TARGET, Base SMQ H. Asan Sampit, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+  tidak ada usulan
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.
+
+========================================
+
+USULAN TARGET, Base KLP Kuala Pembuang, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+  tidak ada usulan
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.
+
+========================================
+
+USULAN TARGET, Base BDJ Syamsudin Noor / Lanud SAM, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+1. Desa Kintap Kecil, Kec. Kintap, Kab. Tanah Laut
+   S 03° 50' 31"  E 115° 15' 18"
+   R 127 D 40 Nm Fr VOR BDM
+   Alasan: tanpa titik baru; permukiman 1.6 km; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 10 ug/m3 (Kab. Tanah Laut); jarak pandang tidak tersedia
+2. Desa Laburan, Kec. Kelumpang Hulu, Kotabaru
+   S 02° 55' 27"  E 115° 56' 14"
+   R 066 D 79 Nm Fr VOR BDM
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:14 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Kotabaru); jarak pandang tidak tersedia
+3. Desa Pudi, Kec. Kelumpang Utara, Kotabaru
+   S 02° 51' 56"  E 116° 20' 00"
+   R 070 D 102 Nm Fr VOR BDM
+   Alasan: 1 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:14 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Kotabaru); jarak pandang tidak tersedia
+4. Desa Lempesu, Kec. Paser Belengkong, Kab. Paser
+   S 01° 57' 18"  E 116° 02' 42"
+   R 041 D 119 Nm Fr VOR BDM
+   Alasan: 1 titik baru lintasan terakhir; permukiman 0.6 km; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Paser); jarak pandang tidak tersedia
+5. Desa Samurangau, Kec. Batu Sopang, Kab. Paser
+   S 01° 53' 48"  E 115° 51' 57"
+   R 036 D 115 Nm Fr VOR BDM
+   Alasan: tanpa titik baru; permukiman 0.7 km; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Paser); jarak pandang tidak tersedia
+6. Desa Rantau Kujang, Kec. Jenamas, Kab. Barito Selatan
+   S 02° 23' 37"  E 114° 54' 33"
+   R 009 D 64 Nm Fr VOR BDM
+   Alasan: 2 titik baru lintasan terakhir; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 15 ug/m3 (Kab. Hulu Sungai Utara); jarak pandang tidak tersedia
+7. Desa Baruh Jaya, Kec. Daha Barat, Kab. Hulu Sungai Selatan
+   S 02° 34' 28"  E 114° 55' 57"
+   R 013 D 53 Nm Fr VOR BDM
+   Alasan: 1 titik baru lintasan terakhir; gambut; permukiman 0.8 km; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 12:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 15 ug/m3 (Kab. Hulu Sungai Utara); jarak pandang tidak tersedia
+8. Desa Asem Kumbang, Kec. Tasik Payawan, Kab. Katingan
+   S 02° 11' 32"  E 113° 33' 49"
+   R 316 D 102 Nm Fr VOR BDM
+   Alasan: 1 titik baru lintasan terakhir; gambut; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 15:36 WIB, MODIS
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 4 ug/m3 (Kota Palangkaraya); jarak pandang tidak tersedia
+  Titik panas di luar radius pandang semua target: 5 titik di 4 sel
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.
+
+========================================
+
+USULAN TARGET, Base PLM SMB II / Lanud SMH, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+1. Desa Saut, Kec. Keluang, Kab. Musi Banyuasin
+   S 02° 34' 17"  E 103° 49' 30"
+   R 290 D 53 Nm Fr VOR PLB
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Musi Banyuasin); jarak pandang tidak tersedia
+2. Kec. Bayung Lencir, Kab. Musi Banyuasin
+   S 01° 55' 06"  E 103° 32' 36"
+   R 310 D 88 Nm Fr VOR PLB
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Muaro Jambi); jarak pandang tidak tersedia
+3. Kec. Belinyu, Kab. Bangka
+   S 01° 41' 31"  E 105° 48' 26"
+   R 044 D 99 Nm Fr VOR PLB
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 6 ug/m3 (Kab. Bangka); jarak pandang tidak tersedia
+  Titik panas di luar radius pandang semua target: 0 titik di 0 sel
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.
+
+========================================
+
+USULAN TARGET, Base DJB Sultan Thaha, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+1. Kec. Bayung Lencir, Kab. Musi Banyuasin
+   S 01° 55' 06"  E 103° 32' 36"
+   R 199 D 18 Nm Fr VOR JMB
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Muaro Jambi); jarak pandang tidak tersedia
+2. Desa Saut, Kec. Keluang, Kab. Musi Banyuasin
+   S 02° 34' 17"  E 103° 49' 30"
+   R 169 D 57 Nm Fr VOR JMB
+   Alasan: tanpa titik baru; belum ada temuan 48 jam
+   Titik panas terakhir: 26 Nov 01:15 WIB, NOAA-21
+   Udara pagi (06-10 WIB): PM2,5 prakiraan maks 7 ug/m3 (Kab. Musi Banyuasin); jarak pandang tidak tersedia
+  Titik panas di luar radius pandang semua target: 0 titik di 0 sel
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.
+
+========================================
+
+USULAN TARGET, Base PKU Roesmin Nurjadin, operasi 27 Nov 2026 (versi malam)
+Usulan lokasi untuk dilihat, bukan perintah terbang. Keputusan terbang pada PIC dan komando.
+
+TARGET PATROLI (berurut dari base)
+  tidak ada usulan
+
+TARGET WATER BOMBING (FS terkonfirmasi)
+  tidak ada usulan
+
+Kaki: radial = baringan benar dikurangi deklinasi timur 0.5 derajat (PERKIRAAN tetap, bukan WMM); jelajah 120 Nm. Titik panas: hotspot72.json basi (acuan 2026-10-12T12:27), pakai https://centurisk97.id/api/titik (acuan 2026-11-26T10:32:00.000Z, 1807 titik sedang/tinggi 72 jam). FFMC: fwi.json hari_ini 2026-10-12. Skor hipotesis.

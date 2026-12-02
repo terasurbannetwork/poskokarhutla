@@ -73,7 +73,7 @@ uji("indeks A: daftar kejadian memakai sk_kej_mulai (mulai DESC, id DESC) tanpa 
   const plan = async (sql, ...b) => (await DB.prepare("EXPLAIN QUERY PLAN " + sql).bind(...b).all()).results.map(r => r.detail).join(" | ");
   const a = await plan("SELECT id FROM sk_kejadian e WHERE e.fase != 'digabung' AND e.mulai >= ? AND e.mulai <= ? ORDER BY e.mulai DESC, e.id DESC LIMIT 51", "2026-03-01", "2026-03-31");
   assert.match(a, /sk_kej_mulai/); assert.doesNotMatch(a, /TEMP B-TREE/, a);
-  const q = rek.find(s => /FROM sk_kejadian_sumber WHERE status IN \('ambigu', 'tanpa_wilayah'\) AND dummy = 0 ORDER BY mulai, id/.test(s));   // kueri nyata antreanDaftar tanpa saringan status
+  const q = rek.find(s => /FROM sk_kejadian_sumber WHERE status IN \('ambigu', 'tanpa_wilayah'\) AND sumber <> 'alun' AND dummy = 0 ORDER BY mulai, id/.test(s));   // kueri nyata antreanDaftar tanpa saringan status
   const b = await plan(q, 51);
   assert.match(b, /sk_ks_antre/);   // TEMP B-TREE untuk ORDER BY tetap ada (dua status digabung), tetapi hanya di atas baris antrean (indeks parsial), bukan seluruh tabel
 });

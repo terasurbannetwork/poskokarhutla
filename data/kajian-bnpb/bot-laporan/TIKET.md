@@ -64,3 +64,21 @@ Urutan kerja. Ambil satu tiket, kerjakan hanya cakupannya. Tiket yang ditahan Q 
 | --- | --- | --- | --- | --- |
 | BV-19 | Paparan banjir sepekan berperiode bebas (K42): `banjir_sepekan.py`, `LAPORAN_PROYEK`, `parsePeriode`, Koordalops per hari, pedoman agen, acuan mingguan, `BL_JENIS` Worker | wa-bot, pipa-data, warga-api | `tests/wa/proyek.test.mjs` (banjir sepekan), `tests/wa/agen.test.mjs` (cariKemarin banjir_sepekan), `tests/warga/wa_proyek.test.mjs`; uji generator 16-19 dan 9-15 Nov QA deck LOLOS | - |
 | BV-20 | Kalimat bebas untuk paparan banjir sepekan (maksud + periode) | wa-bot | - | BV-19 |
+
+## Status 1 Des 2026
+
+Bot sudah berjalan sampai versi 2.9 (`scripts/wa/versi.mjs`). Pemetaan per tiket V2 dan V2.1 tidak bisa ditelusuri dari pesan commit (tidak bertanda BV), sehingga yang tidak tercantum berstatus belum terverifikasi.
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| BL-01, BL-04, BL-06 | selesai | c2b709451 |
+| BL-02, BL-05, BL-07 | selesai | f7d212ff0 |
+| BL-03, BL-08 | selesai | f28436c44 |
+| BL-09, BL-10, BL-11 | selesai | 0685827b1 |
+| BL-12 | selesai | 236e8af98 |
+| BL-13 | tertahan | pemilik: kunci API, `.env`, migrasi `bl_*` di D1 produksi |
+| BL-14 sampai BL-19 | belum terverifikasi | |
+| BL-20 | ditunda pemilik | K12 |
+| BV-01 | selesai | AGENTS.md bagian 2.29 memuat V2 |
+| BV-02, BV-03 | selesai | `scripts/wa/agen/PEDOMAN*.md`, `scripts/wa/agen_isi.py`, `scripts/wa/agen_pagar.mjs`, `tests/wa/agen_pagar.test.mjs` |
+| BV-04 sampai BV-20 | belum terverifikasi | mesin agen `scripts/wa/agen.mjs` dan `maksud.mjs` ada; BV-08 menunggu Q15 dan BV-09 menunggu Q17 |

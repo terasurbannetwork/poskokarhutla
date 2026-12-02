@@ -235,7 +235,7 @@ async function keluar(env, req) {
 export async function profilSaya(env, h) {
   if (h.peran === "KK") return env.DB.prepare("SELECT a.nama, a.jabatan, i.id kampus_id, i.nama kampus, k.status kampus_status FROM km_akun a JOIN institusi i ON i.id = a.institusi_id LEFT JOIN km_kampus k ON k.institusi_id = i.id WHERE a.id = ?").bind(h.akun_id).first();
   if (h.peran === "AG") return env.DB.prepare("SELECT r.nama, r.status, a.unsur, a.prodi, a.angkatan, a.mentor, i.id kampus_id, i.nama kampus FROM relawan r JOIN km_anggota a ON a.relawan_id = r.id LEFT JOIN institusi i ON i.id = r.kampus_id WHERE r.id = ?").bind(h.relawan_id).first();
-  if (h.peran === "BP") return env.DB.prepare("SELECT nama, jabatan, kab4, prov, jenis, berlaku FROM km_bpbd_kode WHERE id = ?").bind(h.kode_id).first();
+  if (h.peran === "BP") { const b = await env.DB.prepare("SELECT nama, jabatan, kab4, prov, jenis, berlaku FROM km_bpbd_kode WHERE id = ?").bind(h.kode_id).first(); return b && {...b, kab4: h.kab4, kode_id: h.kode_id}; }   // kode_id = pengenal kode (bukan kodenya) untuk mencocokkan anggota tim kunjungan
   if (h.peran === "PL") return env.DB.prepare("SELECT nama, jenis, berlaku FROM km_pl_kode WHERE id = ?").bind(h.kode_id).first();
   return null;
 }
@@ -286,7 +286,7 @@ async function daftarKampusAdmin(env, req, url, kini) {
   const W = sy.join(" AND ");
   const [rs, n] = await Promise.all([env.DB.prepare(`SELECT ${LIHAT_KAMPUS} FROM km_kampus k JOIN institusi i ON i.id = k.institusi_id WHERE ${W} ORDER BY (k.status = 'menunggu') DESC, i.nama LIMIT ? OFFSET ?`).bind(...arg, per, off).all(),
     env.DB.prepare(`SELECT count(*) n FROM km_kampus k JOIN institusi i ON i.id = k.institusi_id WHERE ${W}`).bind(...arg).first()]);
-  const tanda = await tandaKampus(env, rs.results.filter(r => r.status === "menunggu").map(r => r.id));   // Pintu Masuk PM-09: nomor_terbukti pada kampus menunggu
+  const tanda = await tandaKampus(env, rs.results.filter(r => r.status === "menunggu").map(r => r.id));   // Pintu Masuk PM-09: tanda nomor sudah diverifikasi lewat kode WA pada kampus menunggu
   return json({total: n.n, kampus: rs.results.map(r => ({...bentukKampus(r), ...(tanda.get(r.id) || {})}))});
 }
 

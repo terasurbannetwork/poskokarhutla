@@ -80,3 +80,12 @@ button[data-jenis="tanya"]{--pil:var(--c5)}button[data-jenis="butuh_bantuan"]{--
 .al-akun{display:inline-flex;align-items:center}
 .al-akun a{display:inline-flex;align-items:center;text-align:center;max-width:100%;min-height:44px;padding:0 .75rem;font-size:.875rem;font-weight:700;color:var(--navy2);text-decoration:none}
 .bn-isian[hidden]{display:none}
+.al-riwayat{margin:12px 0}
+.al-riwayat h3{margin:0 0 6px;font-size:.9375rem;color:var(--navy2)}
+.al-riwayat ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.al-riwayat li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.8125rem;color:var(--ink2)}
+.al-redup{color:var(--ink2)}
+.al-buka{margin:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.al-konfirmasi{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}
+.al-konfirmasi[hidden],.al-buka [hidden]{display:none}
+a.bn-pil.tautan{text-decoration:none}

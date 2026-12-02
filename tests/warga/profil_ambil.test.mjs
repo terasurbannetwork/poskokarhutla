@@ -91,7 +91,8 @@ uji("UP-36 respons: median dan p90 sama dengan hitungan tangan; belum diambil bu
 });
 
 uji("LB-13 respons?bulan=YYYY-MM: hanya laporan bulan itu (WIB), di bawah 5 = belum cukup data, bulan tak sah atau masa depan 400, BPBD dan tamu 403", async () => {
-  const d = new Date(kini), tgt = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 2, 1)), bln = tgt.toISOString().slice(0, 7), t0 = Date.UTC(tgt.getUTCFullYear(), tgt.getUTCMonth(), 10);
+  /* tiga bulan lalu, bukan dua: laporan Pariaman kini - 45 hari jatuh di bulan -2 pada awal bulan (gagal 1 Des 2026) */
+  const d = new Date(kini), tgt = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 3, 1)), bln = tgt.toISOString().slice(0, 7), t0 = Date.UTC(tgt.getUTCFullYear(), tgt.getUTCMonth(), 10);
   const SOLOK = {provKode: "13", prov: "Sumatera Barat", kabKode: "13.72", kab: "Kota Solok", kecKode: "13.72.01", desa: "Tanjung Paku"}, akun = await lembaga("pemkot", "kab", "13", "Kota Solok");
   for (let i = 0; i < 5; i++) {
     const nomor = await laporan(SOLOK, {masuk: t0 + i * 1000});

@@ -440,14 +440,14 @@ def kumpul(periode, kode, src, be, hari_ini):
         gagal["gempa"] = type(e).__name__
     catatan.append("Data erupsi per peristiwa belum diarsipkan, jadi tiap laporan DIBI erupsi dihitung satu peristiwa.")
     # prakiraan harian (besok, prediksi.json +1) dan mingguan (sepekan, tangga.json): dibaca apa adanya dari modul prediksi
-    k = {"harian": "prediksi", "mingguan": "tangga"}.get(periode)
-    if k:
+    # harian juga membaca tangga.json untuk pernyataan BMKG yang masanya mencakup besok (K10, 1 Des 2026)
+    for k, nama in {"harian": (("prediksi", "prakiraan_besok"), ("tangga", "bmkg_besok")), "mingguan": (("tangga", "prakiraan_sepekan"),)}.get(periode, ()):
         try:
             x = src.baca(BERKAS[k])
             if x:
                 m[k] = x
         except Exception as e:
-            gagal["prakiraan_besok" if k == "prediksi" else "prakiraan_sepekan"] = type(e).__name__
+            gagal[nama] = type(e).__name__
     if periode == "harian":
         catatan.append("Angka DIBI hari kemarin masih bertambah pada pagi hari laporan dirakit (10.10 WIB); versi baru bisa dibekukan kapan saja (Q26).")
     # Bab 4.4 dan 7.1 (LB-04): hanya keluaran yang sudah terbit dibaca, tanpa model baru (D8, K6)

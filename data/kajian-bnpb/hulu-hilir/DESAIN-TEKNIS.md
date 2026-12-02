@@ -33,8 +33,9 @@ Sekarang `hitung_hansen(garis_das, konsesi)` menjumlah per baris lewat `tally(hi
 
 ```
 hitung_hansen(garis_das, konsesi, sedang=print, penanda=None, langkah=S, koridor=None)
-  penanda(lat, lon_pusat_k, k) -> kunci kelas (str) atau None     # dipanggil hanya bila penanda diberikan, untuk titik hutan awal
-  hasil tambahan: {kunci_kelas: Jumlah}; kunci memuat sub-DAS pemilik titik (penanda yang mencarinya, bagian ini tidak punya parameter sub_garis)
+  penanda(lat, lon) -> kunci kelas (str) atau None     # dipanggil untuk SETIAP titik cuplik di dalam DAS (atau irisan DAS dan koridor), bukan hanya hutan awal, karena luas zona dan kelas lereng (ALGORITMA 2 dan 5) memakai seluruh titik
+  hasil tambahan: {kunci_kelas: Jumlah(ha, hutan awal, hilang per tahun pada hutan awal)}; hutan awal dan hilang hanya dihitung pada titik bertutupan >= 30; titik berkunci None tidak dihitung; kunci memuat sub-DAS pemilik titik
+  (amandemen 1 Des 2026 mengikuti kode, diperiksa validasi-model)
 ```
 
 Aturan:

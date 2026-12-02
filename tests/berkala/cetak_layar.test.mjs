@@ -113,6 +113,16 @@ else {
     assert.ok(lanjut.length >= 1 && lanjut.every(x => x > 0), "tabel panjang dipecah dengan kepala kolom diulang");
   });
 
+  test("Lampiran: daftar 200 kegiatan dipecah antarhalaman, tanpa luapan, tidak ada butir hilang", async () => {
+    const kegiatan = Array.from({length: 200}, (_, i) => ({tanggal: "2026-10-05", kegiatan: `Kegiatan contoh nomor ${i + 1} dengan uraian agak panjang supaya memakan lebih dari satu baris di daftar`, lokasi: "Riau", pelaksana: "Pusdatinkom", tautan: `https://bnpb.go.id/berita/contoh-${i + 1}`}));
+    mode = {angka: ANGKA, baris: {versi: 0, isian: {kegiatan}}}; await buka();
+    const jml = await tab.eval("document.querySelectorAll('.lbk-kertas').length");
+    assert.deepEqual(await luap(), [], "kertas meluap pada daftar kegiatan panjang");
+    assert.equal((await halamanPdf("daftar.pdf")).n, jml);
+    const [butir, daftar] = await tab.eval(`(() => { const a = [...document.querySelectorAll('.lbk-badan > ul > li a[href^="https://bnpb.go.id/berita/contoh-"]')]; return [a.length, new Set(a.map(x => x.closest('.lbk-kertas'))).size]; })()`);
+    assert.equal(butir, 200, "semua butir tetap ada"); assert.ok(daftar >= 2, "daftar terbagi ke beberapa kertas");
+  });
+
   test("LB-08 mingguan: Dokumentasi per bab dengan kredit di bawah foto, 4 foto tanpa luapan, halaman dalam batas", async () => {
     const id = n => String(n).repeat(64), foto = [["bab2", "1", "Kompas"], ["bab3", "2", "BNPB"], ["bab4", "3", "BNPB"], ["bab5", "4", "Antara"]].map(([bab, d, kredit]) => ({bab, id: id(d), ket: "Keterangan " + bab, kredit}));
     mode = {angka: fxR("mingguan"), baris: {versi: 0, isian: {foto}}}; await buka(1440, "/laporan-bnpb?jenis=berkala&periode=mingguan&kode=2026-W43");
@@ -157,6 +167,9 @@ else {
         assert.match(teks, /Rerata 7 hari sebelumnya/); assert.match(teks, /bukan pernyataan BMKG/); assert.match(teks, /masih bertambah/, "Q26");
         assert.match(teks, /1\.123\.348|Kota Pekanbaru/);
         assert.match(teks, /Prakiraan untuk 2 November 2026/); assert.match(teks, /sementara, angka DIBI hari itu masih bertambah/, "Q26 banding sementara");
+        /* K10: pernyataan BMKG bertingkat yang masanya mencakup besok, dari tangga.json; prediksi model dan masa lain tidak ikut */
+        assert.match(teks, /Pernyataan BMKG/); assert.match(teks, /Peringatan Dini Cuaca Tiga Harian, masanya mencakup 2 November 2026/); assert.match(teks, /Tingkat berlaku untuk seluruh masa pernyataan/); assert.match(teks, /Siaga \(hujan lebat\)/);
+        assert.doesNotMatch(teks, /angin kencang|sampai 1 Nov\b/, "masa tak terbaca dan masa yang tidak mencakup besok tidak tampil"); assert.match(teks, /1 pernyataan dilewati karena masanya tidak terbaca/);
       } else {
         assert.match(teks, /Prediksi model Centurisk97/); assert.match(teks, /Daftar isi/);
         assert.match(teks, /Factsheet monitoring dan potensi karhutla/); assert.match(teks, /Masa/); assert.doesNotMatch(teks, /Awan dingin/, "analisis bukan prediksi kita");

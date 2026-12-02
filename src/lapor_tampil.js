@@ -2,7 +2,7 @@
    Port dari scripts/lapor/lokal.mjs (acuan perilaku yang disetujui pemilik 19 Nov 2026); src/lapor_ai.js memuat sesi lalu memanggil fungsi di sini.
    Objek sesi yang masuk = sesi mesin (isian, foto, transkrip) + s.tiket {status, riwayat}, s.balasan [{teks, waktu, oleh}], s.token (tautan lacak) bila perlu. */
 import {lengkap, nilaiTampil, waktuLapor, KELOMPOK} from "./lapor_mesin.js";
-import {berlakuSesi, JENIS, KG_ARAH} from "./lapor_spek.js";
+import {berlakuSesi, JENIS, ISIAN, KG_ARAH} from "./lapor_spek.js";
 import {BAHASA} from "./lapor_bahasa.js";
 
 /* alamat berkas foto atau video: video memuat ekstensi (D77), foto dan sampul video tanpa ekstensi */
@@ -52,25 +52,38 @@ const isianKegiatan = sesi => { const k = sesi.kegiatan || {};
     else if (nama === "arah") v = KG_ARAH.find(a => a[0] === k.arah)?.[1] || null;
     else v = k[nama] || null;
     return {nama: `kg_${nama}`, label, kelompok, wajib, status: v == null ? "kosong" : "isi", tampil: v ?? "", asal: null}; }); };
-const lengkapTampil = s => { if (!s.cari && !s.kegiatan) return lengkap(s); const d = s.kegiatan ? isianKegiatan(s) : isianCari(s); return Math.round(100 * d.filter(x => x.status !== "kosong").length / d.length); };
+/* panel Isian laporan untuk lapor darurat yang belum terkirim: hanya yang ditanya jalur pendek (lokasi, jenis, korban, penyelamatan bila ada korban, foto),
+   bukan 26 isian laporan biasa (pemilik 26 Nov 2026: "Isian laporan ini menyesuaikan ya yang dipilih"). Sesudah terkirim, Tambah kabar memakai isian lengkap. */
+const DARURAT_ISIAN = ["lokasi", "jenis", "waktu"], DARURAT_KORBAN = {ya: "Ada orang terluka, hilang, atau terjebak", tidak: "Tidak ada", belum_tahu: "Belum tahu"};
+const modeDarurat = s => !!s.darurat && !s.terkirim && !s.cari;
+const isianDarurat = sesi => { const biasa = new Map(ISIAN.map(i => [i.nama, barisIsian(sesi, i)])), k = sesi.darurat.korban;   // dari spek penuh: darurat menanyakan medis walau berlakuSesi menyaringnya
+  const isi = [...DARURAT_ISIAN.map(n => biasa.get(n)).filter(Boolean),
+    {nama: "darurat_korban", label: "Ada korban", kelompok: "Korban", wajib: true, status: k ? "isi" : "kosong", tampil: DARURAT_KORBAN[k] || "", asal: null}];
+  if (k === "ya") isi.push(...["butuh_penyelamatan", "butuh_medis"].map(n => biasa.get(n)).filter(Boolean));
+  const f = (sesi.foto || []).length;
+  isi.push({nama: "darurat_foto", label: "Foto atau video", kelompok: "Kejadian", wajib: false, status: f ? "isi" : sesi.status === "ringkasan" ? "tidaktahu" : "kosong", tampil: f ? `${f} berkas` : "", asal: null});
+  return isi; };
+const persen = d => Math.round(100 * d.filter(x => x.status !== "kosong").length / d.length);
+export const lengkapTampil = s => s.kegiatan ? persen(isianKegiatan(s)) : s.cari ? persen(isianCari(s)) : modeDarurat(s) ? persen(isianDarurat(s)) : lengkap(s);
 export function isianTampil(sesi) {
   if (sesi.kegiatan) return isianKegiatan(sesi);
   if (sesi.cari) return isianCari(sesi);
-  return berlakuSesi(sesi).map(i => {
-    const x = sesi.isian[i.nama];
-    return {nama: i.nama, label: i.label, kelompok: KELOMPOK.find(k => k.id === i.kelompok).label, wajib: !!i.wajib,
-      status: !x ? "kosong" : x.nihil ? "nihil" : x.belum ? (x.tidakTahu ? "tidaktahu" : "belum") : "isi", tampil: x ? nilaiTampil(i, x) : "", asal: x?.asal?.sumber || null};
-  });
+  return isianBiasa(sesi);
 }
+export const isianPanel = sesi => sesi.kegiatan ? isianKegiatan(sesi) : sesi.cari ? isianCari(sesi) : modeDarurat(sesi) ? isianDarurat(sesi) : isianBiasa(sesi);
+const barisIsian = (sesi, i) => { const x = sesi.isian[i.nama];
+  return {nama: i.nama, label: i.label, kelompok: KELOMPOK.find(k => k.id === i.kelompok).label, wajib: !!i.wajib,
+    status: !x ? "kosong" : x.nihil ? "nihil" : x.belum ? (x.tidakTahu ? "tidaktahu" : "belum") : "isi", tampil: x ? nilaiTampil(i, x) : "", asal: x?.asal?.sumber || null}; };
+const isianBiasa = sesi => berlakuSesi(sesi).map(i => barisIsian(sesi, i));
 export const keluaran = (h, sesi) => ({balasan: h.inti, pilihan: h.pilihan, ket: h.pilihanKet || null, minta: h.minta || null, satuan: h.satuan || sesi.satuan || null, isiAwal: h.isiAwal || null, form: h.form || null,
-  banyak: !!h.banyak, grup: h.grup || null, kunci: h.kunci || null, saran: h.saran || 0, sudah: h.sudah || null, status: sesi.status, lengkap: lengkapTampil(sesi), isian: isianTampil(sesi), foto: (sesi.foto || []).length, bisaKembali: !!sesi.jejak?.length, kembali: !!h.kembali});
+  banyak: !!h.banyak, grup: h.grup || null, kunci: h.kunci || null, saran: h.saran || 0, sudah: h.sudah || null, status: sesi.status, lengkap: lengkapTampil(sesi), isian: isianPanel(sesi), foto: (sesi.foto || []).length, bisaKembali: !!sesi.jejak?.length, kembali: !!h.kembali});
 /* bagian jawaban yang sama untuk sesi yang sedang berjalan (cek status, GET /sesi) */
 export const lanjutan = lanjut => ({pilihan: lanjut.pilihan, ket: lanjut.pilihanKet, minta: lanjut.minta, satuan: lanjut.satuan || null, form: lanjut.form, banyak: lanjut.banyak, grup: lanjut.grup, kunci: lanjut.kunci, saran: lanjut.saran, isiAwal: lanjut.isiAwal,
-  lengkap: lengkapTampil(lanjut), isian: isianTampil(lanjut)});
+  lengkap: lengkapTampil(lanjut), isian: isianPanel(lanjut)});
 export function sesiTampil(s) {
   if (!s) return {transkrip: []};
   return {transkrip: s.transkrip, nomor: s.nomor || null, pilihan: s.pilihan || null, ket: s.pilihanKet || null, minta: s.minta || null, satuan: s.satuan || null, isiAwal: s.isiAwal || null,
-    form: s.form || null, banyak: !!s.banyak, grup: s.grup || null, kunci: s.kunci || null, saran: s.saran || 0, status: s.status, lengkap: lengkapTampil(s), isian: isianTampil(s), foto: (s.foto || []).length,
+    form: s.form || null, banyak: !!s.banyak, grup: s.grup || null, kunci: s.kunci || null, saran: s.saran || 0, status: s.status, lengkap: lengkapTampil(s), isian: isianPanel(s), foto: (s.foto || []).length,
     balasan: s.akhir?.inti || [...(s.transkrip || [])].reverse().find(t => t.dari === "bot")?.teks || null, bisaKembali: !!s.jejak?.length};
 }
 
@@ -102,7 +115,7 @@ export function bahanDokumen(s, p, fotoUrl) {
         `Pengungsi: ${angka("mengungsi_jiwa") ? `${angka("mengungsi_jiwa").toLocaleString("id-ID")} jiwa${angka("mengungsi_kk") ? ` (${angka("mengungsi_kk").toLocaleString("id-ID")} KK)` : ""}${ada("titik_pengungsian") ? ` di ${v("titik_pengungsian").nilai}` : ""}` : v("mengungsi_jiwa")?.nihil ? "nihil" : "belum didata"}.`,
         `Kerusakan rumah: ${rumah.length ? rumah.join(", ") : "belum didata atau nihil"}.`, `Fasilitas umum: ${fas.length ? fas.join("; ") : "belum didata atau nihil"}.`, ...khusus.map(k => `${k}.`)]],
       ["Kebutuhan mendesak", ada("kebutuhan") ? v("kebutuhan").nilai : "belum didata"],
-      ["Sumber", `Laporan ${s.tingkat === "bpbd" ? "petugas BPBD" : "warga"} melalui Pantau Bencana BNPB, ${waktuLapor(s.terkirim, prov)}${s.tingkat === "bpbd" ? "" : ", belum terverifikasi"}.`]]};
+      ["Sumber", `Laporan ${s.tingkat === "bpbd" ? "petugas BPBD" : "warga"} melalui Pantau Bencana BNPB, ${waktuLapor(s.terkirim, prov)}${s.tingkat === "bpbd" ? "" : ", belum terverifikasi"}${ketLuring(s, prov)}.`]]};
   // foto: url bertoken (mesin mengunduh sendiri), bukan berkas lokal
   const foto = (s.foto || []).map(f => ({url: fotoUrl(f), ket: `${f.jenis === "video" ? `Video ${f.durasi ?? "?"} detik, ` : ""}${f.lencanaTeks}${f.waktuAmbil ? `, ${waktuLapor(f.waktuAmbil, prov)}` : ""}`}));
   return {narasi, foto, nomor: s.nomor, tingkat_label: s.tingkat === "bpbd" ? "" : "Laporan warga, belum terverifikasi",
@@ -122,6 +135,7 @@ export function lacakTampil(s, p, t) {
       : URUTAN.filter(k => k !== "diteruskan" || sudah.has(k)).map(k => ({kunci: k, label: STATUS[k], selesai: sudah.has(k), waktu: sudah.has(k) ? waktuLapor(sudah.get(k).waktu, prov) : null, catatan: sudah.get(k)?.catatan || null})),
     balasan: (s.balasan || []).map(b => ({teks: b.teks, waktu: waktuLapor(b.waktu, prov)})),
     bukti: (s.bukti || []).map(b => ({url: `/api/lapor/bukti/${b.id}?t=${t}`, waktu: waktuLapor(b.waktu, prov)})),   // foto penanganan petugas (K60, D88)
+    ...tandaLuringLacak(s),
     unduhan: [{label: "Unduh PDF", url: `/api/lapor/unduh/${s.nomor}.pdf?t=${t}`}, {label: "Unduh Word", url: `/api/lapor/unduh/${s.nomor}.docx?t=${t}`}]};
 }
 
@@ -141,6 +155,10 @@ export const tempatRusak = s => { const o = {};
 /* tanda darurat untuk meja (K68, K90). luring: Lapor tanpa sinyal, simpan = jam simpan di HP atau null bila jam HP tidak sah; terlambat = tiba > 2 jam sesudah disimpan, tanpa pita (LR-09, Q3) */
 export const daruratRingkas = d => d ? {korban: d.korban || null, ...(d.cara ? {cara: d.cara} : {}), ...(d.tertunda ? {tertunda: true} : {}),
   ...(d.luring ? {luring: {simpan: Number.isFinite(d.luring.simpan) ? d.luring.simpan : null}} : {}), ...(d.terlambat ? {terlambat: true} : {})} : null;
+/* penanda luring untuk halaman lacak dan dokumen: bentuk sama dengan meja (daruratRingkas), hanya penanda dan jam simpan, tanpa data perangkat (KEAMANAN-PRIVASI) */
+export const tandaLuringLacak = s => { const d = daruratRingkas(s.darurat) || {}; return {...(d.luring ? {luring: d.luring} : {}), ...(d.terlambat ? {terlambat: true} : {})}; };
+export const ketLuring = (s, prov) => { const t = tandaLuringLacak(s); if (!t.luring) return "";
+  return `, dikirim dari luring${t.luring.simpan != null ? ` (disimpan di HP ${waktuLapor(t.luring.simpan, prov)})` : ""}${t.terlambat ? ", terlambat" : ""}`; };
 /* ---------- ringkasan beku saat terkirim (kolom lapor_sesi.ringkas): meja dan alun-alun tidak perlu mengurai sesi utuh ---------- */
 export function ringkasSesi(s) {
   const w = s.isian.lokasi?.nilai?.wilayah, angka = n => { const x = s.isian[n]; return x && !x.belum && !x.nihil ? x.nilai : 0; };
@@ -150,13 +168,16 @@ export function ringkasSesi(s) {
     dampak: {meninggal: angka("meninggal"), hilang: angka("hilang"), luka: angka("luka"), mengungsi: angka("mengungsi_jiwa"),
       rumah: ["rumah_berat", "rumah_sedang", "rumah_ringan"].reduce((t, n) => t + angka(n), 0), terendam: angka("rumah_terendam")}};
 }
+/* waktu tanggap (D68), sama dengan tanggap() di scripts/lapor/lokal.mjs: menit dari terkirim, null = belum terjadi (bukan 0), tidak pernah negatif */
+const menitTanggap = (w, t) => Number.isFinite(w) && Number.isFinite(t) ? Math.max(0, Math.round((w - t) / 6e4)) : null;
 export function barisMeja(r) {
   const k = r.ringkas ? JSON.parse(r.ringkas) : {}, prov = k.wilayah?.provKode;
   return {nomor: r.nomor, status: r.status, statusLabel: STATUS[r.status], waktuLapor: waktuLapor(r.terkirim, prov), terkirim: r.terkirim,
     waktuKejadian: k.waktuKejadian || null, wa: r.wa, nama: r.nama || null, peran: PERAN[r.peran] || null, instansi: r.pkab ? `BPBD ${r.pkab}` : null,
     jenis: labelJenis(r.jenis), jenisId: r.jenis || null, subjenis: k.subjenis || null, lat: r.lat ?? null, lon: r.lon ?? null, wilayah: k.wilayah || null,
     lengkap: k.lengkap ?? 0, foto: k.foto || 0, darurat: k.darurat || null, balasan: r.balasan || 0, versi: r.versi || 1, adaSusulan: !!r.ada_susulan, dampak: k.dampakMeja || null, tempat: k.tempat || null,
-    bahasa: k.bahasa ? BAHASA.find(([kd]) => kd === k.bahasa)?.[1] || null : null};
+    bahasa: k.bahasa ? BAHASA.find(([kd]) => kd === k.bahasa)?.[1] || null : null,
+    tanggap: {dibuka: menitTanggap(r.t_dibuka, r.terkirim), tindak: menitTanggap(r.t_tindak, r.terkirim)}};
 }
 /* pembentuk bersama kartu publik (Alun-alun dan halaman hari ini, lapor-kejadian LK-04): jenis, subjenis, dan nama wilayah dari ringkasan
    yang sudah di-parse (k), dibangun dari nol supaya kolom baru di ringkas tidak ikut keluar. Tidak mengembalikan k. */

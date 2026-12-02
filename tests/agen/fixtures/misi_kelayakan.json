@@ -1,0 +1,23 @@
+{
+ "catatan": "Kasus uji bersama kelayakan terbang: dipakai Python (scripts/umum/zona_terbang.py kelayakan) dan JS (public/operasi_peta.js kelayakan). Bukan data layar; angin dalam knot bulat. Satu rumus, hasil harus sama.",
+ "kini": "2026-12-01T11:00:00Z",
+ "base": {"lat": -6.0, "lon": 106.0},
+ "kasus": [
+  {"nama": "cerah dan tenang", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "", "kt": 8}], "harapan": "layak"},
+  {"nama": "jarak pandang 5000 tepat", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 5000, "wx": "", "kt": 8}], "harapan": "layak"},
+  {"nama": "jarak pandang 4999", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 4999, "wx": "", "kt": 8}], "harapan": "terbatas"},
+  {"nama": "jarak pandang 1500 tepat", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 1500, "wx": "", "kt": 8}], "harapan": "terbatas"},
+  {"nama": "jarak pandang 1499", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 1499, "wx": "", "kt": 8}], "harapan": "tidak"},
+  {"nama": "angin 20 knot tepat", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "", "kt": 20}], "harapan": "layak"},
+  {"nama": "angin 21 knot", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "", "kt": 21}], "harapan": "terbatas"},
+  {"nama": "angin 30 knot tepat", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "", "kt": 30}], "harapan": "terbatas"},
+  {"nama": "angin 31 knot", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "", "kt": 31}], "harapan": "tidak"},
+  {"nama": "badai guntur", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "TSRA", "kt": 8}], "harapan": "tidak"},
+  {"nama": "kabut asap FU", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "FU", "kt": 8}], "harapan": "terbatas"},
+  {"nama": "kabut HZ", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "HZ", "kt": 8}], "harapan": "terbatas"},
+  {"nama": "METAR tepat 3 jam", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T08:00:00Z", "vis_m": 9999, "wx": "", "kt": 8}], "harapan": "layak"},
+  {"nama": "METAR basi 3 jam 1 menit", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T07:59:00Z", "vis_m": 9999, "wx": "", "kt": 8}], "harapan": "tidak ada data"},
+  {"nama": "stasiun terdekat 70 km", "stasiun": [{"icao": "WXA1", "lat": -6.63, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "", "kt": 8}], "harapan": "tidak ada data"},
+  {"nama": "dua stasiun, yang terbaru dipakai", "stasiun": [{"icao": "WXA1", "lat": -6.1, "lon": 106.0, "waktu": "2026-12-01T09:30:00Z", "vis_m": 800, "wx": "", "kt": 8}, {"icao": "WXA2", "lat": -6.2, "lon": 106.0, "waktu": "2026-12-01T10:30:00Z", "vis_m": 9999, "wx": "", "kt": 8}], "harapan": "layak"}
+ ]
+}

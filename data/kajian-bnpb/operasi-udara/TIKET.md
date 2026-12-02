@@ -62,3 +62,20 @@ Urutan: UD-26 → UD-27 → UD-30 → UD-31 → sisanya. Rute dulu, layar sesuda
 | UD-35 | Pil manual, riwayat per butir, hapus lunak dari layar | `layar-peta` → `selera-angka` | UD-27 |
 | UD-36 | OMC: tautan "Isi OMC" ke `/admin/omc` di grup Isian dan kartu Modifikasi cuaca, hanya untuk peran `tmc` (`src/omc.js` `PERAN_TULIS`) | `layar-peta` | – |
 | UD-37 | F-32 badan air kandidat serok: `scripts/operasi/sumber_air.py` menyimpan `panjang_m` dan `lebar_m` dari kotak batas; kartu dan lapisan di `public/operasi_laporan.js`; fungsi murni `kandidatSerok` beruji | `pipa-data` + `layar-peta` → `selera-angka` + `inp-reviewer` | Q22–Q25 (bawaan sementara) |
+
+## Status 1 Des 2026
+
+Commit 9bc5026a8 hanya membuat paket dokumen dan tiket UD-00 sampai UD-17, bukan pengerjaannya. Status di bawah dari commit yang menyebut tiket atau dari berkas kode.
+
+| Tiket | Status | Bukti atau sebab |
+| --- | --- | --- |
+| UD-00 | belum | skrip `uji:operasi` belum ada di `package.json` |
+| UD-18 | selesai | c01175675 (pemilih periode di `public/operasi_laporan.js`) |
+| UD-21, UD-22 | selesai | 31863fa75 (tata letak model A dan seksi) |
+| UD-25 | selesai | 213a65cb1 (`public/renlap_cetak.*`) |
+| UD-26 | selesai | `migrations/0126_operasi_isian.sql`, `0127_op_isian_terhapus.sql` (penerapan di D1 produksi belum terverifikasi) |
+| UD-27 | selesai | `src/operasi_isian.js` |
+| UD-31, UD-32 | sebagian | rute `POST /api/operasi/isian/gelar`, `sortie`, `hasil`, `temuan` ada; layar formulir belum terverifikasi |
+| UD-37 | selesai | 383b9466b (`scripts/operasi/sumber_air.py`) |
+| UD-12 sampai UD-17 | tertahan | Q8, Q9, Q11, Q6, Q3, Q4, Q5, Q7 |
+| UD-01 sampai UD-11, UD-18b, UD-19, UD-20, UD-23, UD-24, UD-28 sampai UD-30, UD-33 sampai UD-36 | belum terverifikasi | tidak ada commit bertanda ID dan tidak ada rute atau berkas bukti (misalnya `op_lapor_pertama`, `/api/operasi/bulanan`, mode `?tv=1`, rute armada dan kontrak tidak ditemukan) |

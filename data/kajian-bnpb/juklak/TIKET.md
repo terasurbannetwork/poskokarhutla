@@ -14,3 +14,18 @@ Belum:
 - JK-19. Dalops tab Laporan Masuk: bagian Data BPBD (`GET /api/meja/catatan?meja=dampak&status=diverifikasi`) dengan tombol Terima ke Logbook (`POST /api/meja/catatan/:id` `{aksi:"status", ke:"masuk_logbook"}`; 409 membawa `kandidat`, kirim ulang dengan `logbook_id`; 400 dengan `wajar` boleh dikirim ulang dengan `yakin:true`). Pemilik: pengerja layar `public/bnpb/*`.
 - JK-20. Templat `public/bnpb/templat/data-dampak.xlsx` dan pembaca berkasnya di peramban (satu baris per kejadian, kolom sama dengan nama kolom spek; kirim ke `POST /api/meja/impor` `{baris:[{prov,kab,kec,desa,data}]}`). Pemilik: pengerja layar `public/bnpb/*`.
 - JK-21. Pelatihan pengisian (materi, simulasi dengan data contoh). Bukan kode.
+
+## Status 1 Des 2026
+
+Diperiksa dari berkas: `public/bnpb/meja.js` (formulir per bagian dengan `kelengkapan`), `public/bnpb/dalops_laporan_masuk.js` (Terima ke Logbook), `public/bnpb/templat/data-dampak.xlsx`.
+
+| Tiket | Status | Keterangan |
+| --- | --- | --- |
+| JK-1 sampai JK-6, JK-12 sampai JK-17 | selesai | sesuai daftar Selesai di atas |
+| JK-18 | selesai | layar `/bnpb/meja` untuk meja `dampak` |
+| JK-19 | selesai | bagian Data BPBD di tab Laporan Masuk Dalops |
+| JK-20 | selesai | templat xlsx ada; pembaca berkas di peramban belum terverifikasi |
+| JK-7 | belum | peran `irtama`, `ulp` tidak ada di `src/hak.js`; Q1 |
+| JK-8, JK-9, JK-10 | belum | |
+| JK-11 | tertahan | keputusan pemilik (Q6) |
+| JK-21 | belum | pelatihan, bukan kode |

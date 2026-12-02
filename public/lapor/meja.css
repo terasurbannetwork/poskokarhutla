@@ -1208,3 +1208,11 @@ body:not(.mp-model-a)>.ad-top{display:none}
   body.mp-model-a .mj-nav-b[aria-current="true"] b{background:var(--head-bg);color:var(--on-head)}
   body.mp-model-a .mj-nav-b[aria-current="true"] svg{color:var(--st,var(--brand2))}
 }
+
+/* LA-48: chip penanda perhatian, ikon polos tanpa garis luar atau latar; sebab ada di title */
+.mj-ph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:24px}
+.mj-ph>span{display:inline-grid;place-items:center;width:20px;height:20px;color:var(--ink2)}
+.mj-ph svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mj-ph-korban,.mj-ph-lama_belum_dibuka{color:var(--bad-tx)!important}
+.mj-ph-foto_sah,.mj-ph-gps,.mj-ph-terverifikasi{color:var(--ok-tx)!important}
+.mj-ph-gugus_kuat,.mj-ph-susulan{color:var(--brand2)!important}

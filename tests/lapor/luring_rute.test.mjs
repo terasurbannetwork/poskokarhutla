@@ -24,7 +24,8 @@ Object.assign(globalThis, {
 globalThis.addEventListener ??= () => {}; globalThis.dispatchEvent ??= () => true;
 Object.defineProperty(globalThis, "navigator", {value: {onLine: true}, configurable: true});
 const fetchAsli = globalThis.fetch;
-globalThis.fetch = (u, o = {}) => typeof u === "string" && u.startsWith("/")
+let suntik = null;   // meniru perubahan klien: luring_waktu dan luring_ringkasan di pesan pertama
+globalThis.fetch = (u, o = {}) => (suntik && o.body && JSON.parse(o.body).teks === "darurat" && (o = {...o, body: JSON.stringify({...JSON.parse(o.body), ...suntik})}), typeof u === "string" && u.startsWith("/"))
   ? mf.dispatchFetch(ORI + u, {method: o.method, headers: {...o.headers, origin: ORI, cookie: kuki}, body: o.body}) : fetchAsli(u, o);
 const {putarUlang} = await import("../../public/lapor/luring.js");
 
@@ -93,4 +94,45 @@ uji("tunda 3 jam sungguhan dengan jam HP benar: terlambat", async () => {
   const w = Date.now() - 3 * JAM, r = await putarUlang({jenis: "Banjir", korban: "tidak", ...GPS, waktu_klien: w});
   assert.equal(r.s, 200, JSON.stringify(r.j));
   assert.equal((await baris(r.j.nomor)).darurat.terlambat, true);
+});
+
+uji("Worker: waktu dan ringkasan luring masuk laporan, lacak membawa penanda luring tanpa nomor WA; butir lama tetap diterima", async () => {
+  const {WAKTU, BATAS} = await import("../../public/inti/luring_spek.js");
+  await pelapor("6281200000066", 6);
+  const w = Date.now() - 3 * JAM; suntik = {luring_waktu: WAKTU[2][0], luring_ringkasan: "Sungai meluap, " + "x".repeat(600)};
+  const r = await putarUlang({jenis: "Banjir", korban: "tidak", ...GPS, waktu_klien: w}); suntik = null;
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  const s = await kerja(r.j.nomor);
+  assert.match(s.isian.waktu.nilai, new RegExp(`^${WAKTU[2][1]}, dilaporkan `));
+  assert.ok(s.isian.waktu.ms > w + 2 * JAM, "waktu laporan tetap jam terima (DL5)");
+  assert.equal(s.isian.kronologi.nilai.length, BATAS.ringkasan); assert.match(s.isian.kronologi.nilai, /^Sungai meluap/);
+  assert.equal(s.isian.meninggal, undefined);
+  const lacak = JSON.parse(simpanan.get("lapor-cache-6281200000066")).laporan[0].lacak, t = /t=([0-9a-f]+)/.exec(lacak)[1];
+  const l = await api("GET", `/api/lapor/lacak?t=${t}`);
+  assert.equal(l.s, 200, l.t.slice(0, 200));
+  assert.deepEqual(l.j.luring, {simpan: w}); assert.equal(l.j.terlambat, true);
+  assert.doesNotMatch(l.t, /6281200000066/);
+  await pelapor("6281200000067", 7);   // butir lama: tanpa dua isian
+  const lama = await putarUlang({jenis: "Banjir", korban: "tidak", ...GPS, waktu_klien: Date.now() - 20 * MENIT});
+  assert.equal(lama.s, 200, JSON.stringify(lama.j));
+  assert.equal((await kerja(lama.j.nomor)).isian.kronologi, undefined);
+  const t2 = /t=([0-9a-f]+)/.exec(JSON.parse(simpanan.get("lapor-cache-6281200000067")).laporan[0].lacak)[1];
+  const l2 = (await api("GET", `/api/lapor/lacak?t=${t2}`)).j;
+  assert.ok(l2.luring.simpan, "butir luring 20 menit tetap bertanda luring"); assert.equal("terlambat" in l2, false);
+});
+
+uji("meja produksi: tanggap {dibuka, tindak} dari riwayat tiket, null sebelum terjadi, tidak pernah negatif (LA-45)", async () => {
+  await pelapor("6281200000068", 8);
+  const r = await putarUlang({jenis: "Banjir", korban: "tidak", ...GPS, waktu_klien: Date.now() - 5 * MENIT});
+  assert.equal(r.s, 200, JSON.stringify(r.j));
+  const no = r.j.nomor, t0 = (await DB.prepare("SELECT terkirim FROM lapor_sesi WHERE nomor = ?").bind(no).first()).terkirim;
+  assert.deepEqual((await baris(no)).tanggap, {dibuka: null, tindak: null}, "belum dilihat: null, bukan 0");
+  assert.equal((await api("POST", `/api/lapor/meja/${no}/lihat`, {}, ADMIN)).s, 200);
+  assert.equal((await api("POST", `/api/lapor/meja/${no}/status`, {ke: "ditelaah"}, ADMIN)).s, 200);
+  assert.equal((await api("POST", `/api/lapor/meja/${no}/status`, {ke: "ditindaklanjuti", catatan: "Tim berangkat", tindakan: ["evakuasi"]}, ADMIN)).s, 200);
+  const atur = (ke, w) => DB.prepare("UPDATE lapor_tiket_riwayat SET waktu = ? WHERE nomor = ? AND ke = ?").bind(w, no, ke).run();
+  await atur("dilihat", t0 + 7 * MENIT + 20000); await atur("ditelaah", t0 + 9 * MENIT); await atur("ditindaklanjuti", t0 + 31 * MENIT);
+  assert.deepEqual((await baris(no)).tanggap, {dibuka: 7, tindak: 31});
+  await atur("dilihat", t0 - 3 * MENIT); await atur("ditindaklanjuti", t0 - 2 * MENIT);   // jam tak sinkron: dibatasi 0
+  assert.deepEqual((await baris(no)).tanggap, {dibuka: 0, tindak: 0});
 });

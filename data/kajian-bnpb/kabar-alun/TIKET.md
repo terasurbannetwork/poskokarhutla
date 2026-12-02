@@ -22,3 +22,15 @@ Kerjakan urut. Tiap tiket hanya cakupannya. Bukti siap = perintah di RENCANA-UJI
 - KA-01 sampai KA-04 bisa satu commit bila semua `--cek` hijau.
 - Perubahan nama tab (Q4) tidak jadi tiket; bila dijawab, jadi tiket baru.
 - Sesudah KA-06 tayang di localhost, pemilik meninjau sebelum Q2 dijawab.
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| KA-00 | selesai | 3409fea8f |
+| KA-01 sampai KA-04 | selesai | 88933913d (`scripts/data/alun_kabar.py`) |
+| KA-05 sampai KA-07 | selesai | 4d520ff01 |
+| KA-09 | selesai | 02e6ea3cd (26 Nov 2026, K5) |
+| KA-08 | tertahan | Q1 (jalur media sosial) |
+| KA-10 | tertahan | Q5 |
+| KA-11 | tertahan | Q7 |

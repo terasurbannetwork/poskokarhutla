@@ -2,17 +2,19 @@
 """Misi Udara: flight plan helikopter rute urut tetap untuk semua bencana (paket data/kajian-bnpb/misi-udara/, tiket MU-01 sampai MU-03).
 
 Usulan, bukan perintah terbang: rute, ketinggian, dan izin wilayah udara ditetapkan pilot (PIC) dan komando.
-Satu mesin untuk semua bencana (Paritas D1). Zona, belokan, daya tahan, kelayakan, dan pola cari (MU-05 sampai MU-08) belum ada:
-keluaran menulis "zona belum diperiksa" dan tidak pernah menulis "aman". Python stdlib saja; berjalan di 3.9 dan 3.12.
+Satu mesin untuk semua bencana (Paritas D1). Pemeriksaan zona, belokan, kelayakan terbang, dan pola cari ada di zona_terbang.py (MU-05 sampai MU-08);
+daya tahan di sini (MU-06). Keluaran tidak pernah menulis "aman". Python stdlib saja; berjalan di 3.9 dan 3.12.
 
   python3 -I scripts/umum/misi_udara.py uji
   python3 -I scripts/umum/misi_udara.py buat --bencana banjir --misi dropping --base "WIMK|Lanud Soewondo|3.5589|98.6719" \\
       --titik "Nama titik|2.7949, 97.8966|darat=30" --titik "Nama lain|1.6921, 98.8426|menyusul" [--akhir BASE] [--tipe AW139] \\
-      [--kecepatan 200] [--berangkat 2026-11-16T07:00+07:00] [--keluar DIR] [--buka-tautan] [--tanpa-citra|--citra]
+      [--kecepatan 200] [--berangkat 2026-11-16T07:00+07:00] [--keluar DIR] [--buka-tautan] [--tanpa-citra|--citra] [--zona zona_manual.json] \\
+      [--pola "kotak|titik=1|arah=90|s=2|ruas=8" | "sejajar|titik=1|arah=90|p=10|l=6|s=2"]
 
 --base dan --akhir: "KODE|Nama|lat|lon" atau kode ICAO/id/IATA dari public/data/udara.json.
 --titik: "Nama|titik|opsi;opsi", titik berupa desimal, DMS, tautan Google Maps, atau plus code (lihat baca_titik); opsi: darat=<menit>,
-orbit[=<menit>], menyusul. Bawaan --keluar: ~/Documents/Laporan-Harian-BNPB/misi-udara/<tanggal>/ (di luar repo, D7); tidak pernah ke public/.
+orbit[=<menit>], menyusul. --zona: berkas JSON daftar zona manual (nama, alasan, sumber wajib; lingkaran lat/lon/radius_km atau poligon [[lon,lat]...];
+tingkat larangan atau perhatian). --pola hanya untuk misi cari; jarak lintasan s wajib diketik. Bawaan --keluar: ~/Documents/Laporan-Harian-BNPB/misi-udara/<tanggal>/ (di luar repo, D7); tidak pernah ke public/.
 """
 import argparse
 import copy
@@ -32,7 +34,8 @@ UMUM = Path(__file__).resolve().parent
 AKAR = UMUM.parents[1]
 WIB = timedelta(hours=7)
 STATUS_ZONA = "zona belum diperiksa"
-TIDAK_DIPERIKSA = [("zona", "pemeriksaan zona belum dibangun (MU-05, MU-07)"), ("NOTAM", "NOTAM tidak diperiksa")]
+NOTAM = ("NOTAM", "NOTAM tidak diperiksa")
+TIDAK_DIPERIKSA = [("zona", "pemeriksaan zona tidak dijalankan pada permintaan ini"), NOTAM]
 KALIMAT_USULAN = ("Usulan untuk perencanaan, bukan perintah terbang: rute, ketinggian, dan izin wilayah udara ditetapkan pilot (PIC) dan komando.")
 KATA_ORANG = {"nama_pilot", "pilot", "kru", "penumpang", "pejabat", "korban", "nama_orang"}
 
@@ -63,6 +66,11 @@ def RP():
 def K():
     """scripts/umum/renlap_keluaran.py (xml, cari_chrome, dokumen, ke_pdf)."""
     return _muat("umum_renlap_keluaran", UMUM / "renlap_keluaran.py")
+
+
+def ZT():
+    """scripts/umum/zona_terbang.py: zona, belokan, kelayakan, pola cari (MU-05 sampai MU-08)."""
+    return _muat("umum_zona_terbang", UMUM / "zona_terbang.py")
 
 
 def ang(x, d=0):
@@ -398,7 +406,7 @@ def muat_titik(spek, i, acuan, misi, templat, batas, buka, pembuka):
     elif w.get("bawaan") == "orbit":
         peran, mnt = "orbit", batas.nilai(w["orbit"])
     else:
-        peran, mnt = "darat", 0.0 if w["darat"] == "tidak" else None
+        peran, mnt = ("udara", 0.0) if w["darat"] == "tidak" else ("darat", None)  # misi cari: titik acuan di udara
     return {"urut": i, "kode": "T%d" % i, "nama": p[0], "lat": lat, "lon": lon, "peran": peran, "menyusul": menyusul, "di_titik_mnt": mnt}
 
 
@@ -416,11 +424,127 @@ def hitung(titik, v, base_awal, base_akhir):
         kum_mnt += mnt
         c.update(kum_km=kum_km, kum_mnt=kum_mnt)
         leg.append({"no": i, "dari": a["kode"], "ke": c["kode"], "lat": c["lat"], "lon": c["lon"], "haluan": rp.R.baringan(a["lat"], a["lon"], c["lat"], c["lon"]) if j >= 0.05 else None,
-                    "km": j, "nm": j / rp.R.NM_KM, "mnt": mnt, "belokan": None})
+                    "km": j, "nm": j / rp.R.NM_KM, "mnt": mnt, "belokan": ("belokan menghindari " + (c.get("belokan") or a.get("belokan"))) if (c.get("belokan") or a.get("belokan")) else None})
     return rute, leg
 
 
-def susun(bencana, misi, base, titik_spek, akhir, tipe, kecepatan, berangkat, buka, pembuka=None, batas=None, templat=None, kini=None):
+def baca_pola(spek):
+    """"kotak|titik=1|arah=90|s=2|ruas=8" atau "sejajar|titik=1|arah=90|p=10|l=6|s=2" -> dict. Jarak lintasan s dan arah wajib diketik (Q13), tanpa bawaan."""
+    p = [x.strip() for x in str(spek).split("|")]
+    if p[0] not in ("kotak", "sejajar"):
+        raise Galat("pola hanya kotak atau sejajar")
+    o = {"jenis": p[0]}
+    for x in p[1:]:
+        k, _, v = x.partition("=")
+        if k not in ("titik", "arah", "s", "ruas", "p", "l"):
+            raise Galat("opsi pola %s tidak dikenal (titik, arah, s, ruas, p, l)" % k[:20])
+        try:
+            o[k] = float(v.replace(",", "."))
+        except ValueError:
+            raise Galat("pola: %s= harus angka" % k)
+    need = ("arah", "s", "ruas") if p[0] == "kotak" else ("arah", "s", "p", "l")
+    for k in need:
+        if k not in o:
+            raise Galat("pola %s: %s= wajib diketik, tanpa bawaan" % (p[0], k))
+    o.setdefault("titik", 1)
+    return o
+
+
+def sisip_pola(titik, pola, misi):
+    """Titik pola (peran 'pola', kode P1..) disisipkan sesudah titik acuan; urut dan kode diberi nomor ulang. Waktu pola = panjang lintasan / kecepatan (leg biasa)."""
+    if misi != "cari":
+        raise Galat("pola pencarian hanya untuk misi cari")
+    k = int(pola["titik"])
+    if not 1 <= k <= len(titik):
+        raise Galat("pola: titik acuan %d tidak ada" % k)
+    zt, a = ZT(), titik[k - 1]
+    try:
+        if pola["jenis"] == "kotak":
+            pts = zt.pola_kotak_melebar(a["lat"], a["lon"], pola["arah"], pola["s"], int(pola["ruas"]))
+        else:
+            pts = zt.pola_sejajar(a["lat"], a["lon"], pola["arah"], pola["p"], pola["l"], pola["s"])
+    except zt.Galat as e:
+        raise Galat(str(e))
+    baru = []
+    for la, lo in pts:
+        _sah(la, lo)
+        baru.append({"nama": "Pola %s" % pola["jenis"], "lat": la, "lon": lo, "peran": "pola", "menyusul": False, "di_titik_mnt": 0.0})
+    titik = titik[:k] + baru + titik[k:]
+    j = 0
+    for i, t in enumerate(titik, 1):
+        t["urut"] = i
+        if t["peran"] == "pola":
+            j += 1
+            t["kode"], t["nama"] = "P%d" % j, "Pola %s %d" % (pola["jenis"], j)
+        else:
+            t["kode"] = "T%d" % i
+    return titik
+
+
+def periksa_zona(zona, base, akhir, titik, B, kini, terbang):
+    """Zona semua bencana, belokan, dan kelayakan terbang. zona = {"baca": f(kunci) (bawaan: berkas repo), "manual": [dict], "cari": f(lon, lat)}.
+    -> (urutan titik rute dengan BL, hasil periksa_rute, baris pemeriksaan, kelayakan per titik)."""
+    zt = ZT()
+    baca = zona.get("baca") or zt.baca_berkas
+    nd = lambda n, darat: {"kode": n["kode"], "nama": n["nama"], "lat": n["lat"], "lon": n["lon"], "darat": darat}
+    nodes = [nd(base, True)] + [nd(t, t["peran"] == "darat") for t in titik] + [nd(akhir, True)]
+    try:
+        manual = zt.zona_manual(zona.get("manual"))
+        Z, baris = zt.bentuk_zona(baca, kini, B.nilai, terbang, manual)
+        if manual:
+            baris.append({"sumber": "zona manual", "hasil": "diperiksa", "keterangan": "%d zona isian staf" % len(manual), "waktu_data": None, "jenis": "manual"})
+        zr = zt.periksa_rute(nodes, Z, B.nilai, zona.get("cari"))
+    except zt.Galat as e:
+        raise Galat(str(e))
+    seq = [({"kode": n["kode"], "nama": n["nama"], "lat": n["lat"], "lon": n["lon"], "belokan": n["belokan"], "peran": "belokan", "menyusul": False, "di_titik_mnt": None}
+            if n.get("belokan") else next(t for t in titik if t["kode"] == n["kode"])) for n in zr["nodes"][1:-1]]
+    kelay = []
+    n0 = len(baris)
+    m, _ = zt._segar(baca, "metar", "cuaca_metar.json", lambda d: zt.waktu(d.get("dibuat")), "basi_metar_jam", kini, B.nilai, baris)
+    pts = [("base %s" % base["nama"], base)] + [(t["nama"], t) for t in titik if t["peran"] == "darat"] + ([("base akhir %s" % akhir["nama"], akhir)] if akhir is not base else [])
+    for nama, n in pts:
+        k = zt.kelayakan(n["lat"], n["lon"], (m or {}).get("stasiun") if m else None, kini, B.nilai)
+        kelay.append({"titik": nama, "kelas": k["kelas"], "ket": k["ket"] if m else "tidak ada data METAR", "stasiun": k.get("stasiun"), "waktu_data": k.get("waktu_data")})
+    if m:
+        baris.append({"sumber": "cuaca_metar.json", "hasil": "diperiksa", "keterangan": "kelayakan terbang berlabel perkiraan (Q7)", "waktu_data": m.get("dibuat")})
+    for b in baris[n0:]:
+        b["jenis"] = "cuaca"
+    return seq, zr, baris, kelay
+
+
+def _udara():
+    return json.loads((AKAR / "public/data/udara.json").read_text(encoding="utf-8"))
+
+
+def daya_tahan(rute, t_tipe, B, udara=None):
+    """MU-06 (ALGORITMA 6): hanya bila tipe dipilih dan punya daya_tahan_mnt. Mesin menyarankan isi ulang, tidak menyisipkannya."""
+    if not t_tipe:
+        return {"hasil": "tipe tidak dipilih, daya tahan tidak dihitung"}
+    dt = t_tipe.get("daya_tahan_mnt")
+    if dt is None:
+        return {"hasil": "daya tahan tipe belum ada datanya"}
+    cad = B.nilai("cadangan_bbm_mnt")
+    total = rute[-1]["kum_mnt"]
+    o = {"daya_tahan_mnt": dt, "cadangan_mnt": cad, "terbang_mnt": round(total, 1), "butuh_mnt": round(total + cad, 1),
+         "catatan": "waktu di darat dengan mesin menyala tidak dihitung; cadangan sementara (Q3)"}
+    if total + cad <= dt:
+        o["hasil"] = "cukup: butuh %s mnt terbang ditambah cadangan, daya tahan tipe %s mnt" % (ang(total + cad), ang(dt))
+        return o
+    i = next(k for k, n in enumerate(rute) if n["kum_mnt"] + cad > dt)
+    saran = [{"jenis": "titik darat", "nama": n.get("nama") or n["kode"], "kum_mnt": round(n["kum_mnt"], 1)} for n in rute[1:i] if n.get("peran") == "darat"]
+    zt, km = ZT(), B.nilai("saran_isi_ulang_km")
+    dekat = []
+    for b_ in (udara if udara is not None else _udara()):
+        d = zt._jarak_rute_titik(rute[:i + 1], b_["lat"], b_["lon"])
+        if d <= km:
+            dekat.append((d, b_))
+    saran += [{"jenis": "bandara", "nama": b_["nama"], "kode": b_.get("icao") or b_["id"], "jarak_rute_km": round(d, 1)} for d, b_ in sorted(dekat, key=lambda x: x[0])[:3]]
+    o["hasil"] = "tidak cukup: butuh %s mnt, daya tahan tipe %s mnt; cadangan terlampaui di %s (menit terbang %s)" % (ang(total + cad), ang(dt), rute[i].get("nama") or rute[i]["kode"], ang(rute[i]["kum_mnt"]))
+    o["saran_isi_ulang"] = saran or "tidak ada titik darat atau bandara dalam %s km dari rute" % ang(km)
+    return o
+
+
+def susun(bencana, misi, base, titik_spek, akhir, tipe, kecepatan, berangkat, buka, pembuka=None, batas=None, templat=None, kini=None, zona=None, pola=None):
     """Rencana lengkap (dict siap JSON): kunci "dibuat" paling pertama, tanpa nama orang."""
     B = batas or Batas()
     T = templat or muat_templat(B.d)
@@ -446,36 +570,50 @@ def susun(bencana, misi, base, titik_spek, akhir, tipe, kecepatan, berangkat, bu
         raise Galat("kecepatan di luar 20 sampai 600 km/jam")
     akhir = akhir or base
     titik, acuan = [], (base["lat"], base["lon"])
-    for i, s in enumerate(titik_spek, 1):
-        t = muat_titik(s, i, acuan, misi, T, B, buka, pembuka)
+    for i, sp in enumerate(titik_spek, 1):
+        t = muat_titik(sp, i, acuan, misi, T, B, buka, pembuka)
         titik.append(t)
         acuan = (t["lat"], t["lon"])
-    rute, leg = hitung(titik, v, base, akhir)
+    if pola:
+        titik = sisip_pola(titik, pola, misi)
+    kini = kini or datetime.now(timezone.utc)
+    terbang = kini
+    if berangkat:
+        try:
+            terbang = datetime.fromisoformat(berangkat.replace("Z", "+00:00"))
+        except ValueError:
+            raise Galat("--berangkat harus ISO, contoh 2026-11-16T07:00+07:00")
+        if terbang.tzinfo is None:
+            terbang = terbang.replace(tzinfo=timezone(WIB))
+    perhatian, q15, zr, baris, kelay = [], False, None, [], []
+    if berangkat and not 6 <= terbang.hour < 18:
+        perhatian.append("terbang di luar jam terang (06.00 sampai 18.00 waktu setempat)")
+        q15 = True
+    seq = titik
+    if zona is not None:
+        seq, zr, baris, kelay = periksa_zona(zona, base, akhir, titik, B, kini, terbang)
+        perhatian += zr["perhatian"] + ["kelayakan terbang di %s: %s (%s)" % (k["titik"], {"tidak": "tidak layak", "terbatas": "terbatas"}[k["kelas"]], k["ket"]) for k in kelay if k["kelas"] in ("tidak", "terbatas")]
+    rute, leg = hitung(seq, v, base, akhir)
     tot_km = sum(x["km"] for x in leg)
     di_titik = sum(t["di_titik_mnt"] or 0 for t in titik)
     tot = {"km": tot_km, "nm": tot_km / RP().R.NM_KM, "terbang_mnt": tot_km / v * 60, "di_titik_mnt": di_titik}
-    perhatian, q15 = [], False
-    if berangkat:
-        try:
-            b = datetime.fromisoformat(berangkat.replace("Z", "+00:00"))
-        except ValueError:
-            raise Galat("--berangkat harus ISO, contoh 2026-11-16T07:00+07:00")
-        if not 6 <= b.hour < 18:
-            perhatian.append("terbang di luar jam terang (06.00 sampai 18.00 waktu setempat)")
-            q15 = True
-    kini = kini or datetime.now(timezone.utc)
+    dt = daya_tahan(rute, t_tipe, B)
     sem = B.sementara()
     qs = sorted({q for _, _, _, q in sem} | ({"Q15"} if q15 else set()), key=lambda q: int(q[1:]))
+    diperiksa = bool(zr) and any(x["hasil"] == "diperiksa" and x.get("jenis") == "zona" for x in baris)
     r = {"dibuat": (kini.astimezone(timezone(WIB))).isoformat(timespec="seconds"), "versi": 1, "bencana": bencana, "misi": misi,
-         "status": STATUS_ZONA,
+         "status": zr["status"] if (diperiksa or (zr and zr["status"] != "tidak memotong zona yang diketahui")) else STATUS_ZONA,
          "base": base, "base_akhir": akhir if akhir is not base else None, "tipe": t_tipe["id"] if t_tipe else None, "kecepatan_kmj": v,
          "berangkat": berangkat or None,
          "titik": [{k: t[k] for k in ("urut", "nama", "lat", "lon", "peran", "menyusul", "di_titik_mnt")} for t in titik],
          "leg": [{"no": x["no"], "dari": x["dari"], "ke": x["ke"], "haluan": None if x["haluan"] is None else (round(x["haluan"]) % 360 or 360), "km": round(x["km"], 1),
-                  "nm": round(x["nm"], 1), "mnt": round(x["mnt"], 1), "belokan": None} for x in leg],
+                  "nm": round(x["nm"], 1), "mnt": round(x["mnt"], 1), "belokan": x["belokan"]} for x in leg],
          "total": {"km": round(tot_km, 1), "nm": round(tot_km / RP().R.NM_KM, 1), "terbang_mnt": round(tot_km / v * 60, 1), "di_titik_mnt": round(di_titik, 1)},
-         "zona": [], "tidak_diperiksa": [{"sumber": s, "alasan": a} for s, a in TIDAK_DIPERIKSA], "perhatian": perhatian,
-         "daya_tahan": {"hasil": "daya tahan tipe belum ada datanya" if t_tipe else "tipe tidak dipilih, daya tahan tidak dihitung"},
+         "zona": zr["zona"] if zr else [], "belokan": zr["belokan"] if zr else [], "pemeriksaan": baris, "kelayakan": kelay,
+         "perlu_diputuskan": zr["perlu"] if zr else [],
+         "tidak_diperiksa": ([{"sumber": x["sumber"], "alasan": x["keterangan"]} for x in baris if x["hasil"] == "tidak diperiksa"] + [{"sumber": NOTAM[0], "alasan": NOTAM[1]}]) if zr else [{"sumber": s_, "alasan": a_} for s_, a_ in TIDAK_DIPERIKSA],
+         "perhatian": perhatian,
+         "daya_tahan": dt,
          "sementara": qs,
          "sementara_dipakai": [{"label": i, "nilai": n, "satuan": s, "q": q} for i, n, s, q in sem],
          "_rute": rute, "_leg": leg, "_tot": tot}
@@ -509,12 +647,19 @@ def teks_wa(r, tanggal):
     for x in r["_leg"]:  # nilai mentah yang sama dengan PDF; pembulatan hanya di JSON
         c = nama[x["ke"]]
         L.append("Leg %d %s ke %s %s: haluan %s%s, %s km (%s NM), %s mnt, %.4f, %.4f %s" % (
-            x["no"], x["dari"], x["ke"], c.get("nama") or c["kode"], hal(x["haluan"]), "" if x["haluan"] is None else "°", ang(x["km"]), ang(x["nm"]), ang(x["mnt"]), c["lat"], c["lon"], rp.gmaps(c["lat"], c["lon"])))
+            x["no"], x["dari"], x["ke"], c.get("nama") or c["kode"], hal(x["haluan"]), "" if x["haluan"] is None else "°", ang(x["km"]), ang(x["nm"]), ang(x["mnt"]), c["lat"], c["lon"], rp.gmaps(c["lat"], c["lon"])) + ("; " + x["belokan"] if x["belokan"] else ""))
     T = r["_tot"]
     L.append("Total %s km (%s NM), %s mnt terbang pada %s km/jam; waktu di titik %s mnt." % (ang(T["km"]), ang(T["nm"]), ang(T["terbang_mnt"]), ang(r["kecepatan_kmj"]), ang(T["di_titik_mnt"])))
     L.append("Status: %s. %s." % (r["status"], "; ".join(x["alasan"] for x in r["tidak_diperiksa"])))
+    for z in r["zona"]:
+        if z["hasil"] not in ("tidak terpotong",) and not z["hasil"].startswith(("tidak terkena", "tidak ada titik")):
+            L.append("Zona %s: %s (%s, data %s)" % (z["nama"], z["hasil"], z["sumber"], z["waktu_data"]))
+    for p in r["perlu_diputuskan"]:
+        L.append("Perlu diputuskan orang: " + p)
     for p in r["perhatian"]:
         L.append("Perhatian: " + p)
+    if r["daya_tahan"].get("daya_tahan_mnt"):
+        L.append("Daya tahan: " + r["daya_tahan"]["hasil"])
     if r["sementara_dipakai"]:
         L.append("Angka sementara: " + ", ".join("%s %s %s (%s)" % (s["label"], ang(s["nilai"], 0 if float(s["nilai"]).is_integer() else 2), s["satuan"], s["q"]) for s in r["sementara_dipakai"]))
     return "\n".join(L)
@@ -574,6 +719,10 @@ def halaman(r, P, W, H, mpp, gambar, tanggal, templat, batas, besar=None):
     tm = templat["misi"][r["misi"]]
     ey = "BNPB, flight plan helikopter %s, %s" % (tm["label"].lower(), r["bencana"])
     s = rp.svg_rute(P, rute, W, H)
+    for z in r["zona"]:   # lingkaran zona digambar di bawah rute; larangan merah, perhatian kuning
+        if z.get("r_km"):
+            cx, cy = P(z["lat"], z["lon"])
+            s.insert(1, '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity=".18" stroke="%s" stroke-width="2"/>' % (cx, cy, z["r_km"] * 1000 / mpp, "#dc2626" if z["tingkat"] == "larangan" else "#eab308", "#dc2626" if z["tingkat"] == "larangan" else "#ca8a04"))
     s += rp.penanda(P, rute[0], 15, base=True, label=base["nama"])
     if (akhir["lat"], akhir["lon"]) != (base["lat"], base["lon"]):
         s += rp.penanda(P, rute[-1], 15, base=True, label=akhir["nama"])
@@ -592,7 +741,7 @@ def halaman(r, P, W, H, mpp, gambar, tanggal, templat, batas, besar=None):
         di = "–" if awal or t.get("di_titik_mnt") is None else ang(t["di_titik_mnt"]) + " mnt"
         baris += ('<tr><td><span class="bul%s">%s</span></td><td><b>%s</b> %s%s</td><td class="n"><a href="%s">%.4f, %.4f</a></td><td class="n">%s</td>'
                   '<td class="n">%s km</td><td class="n">+%s mnt</td></tr>') % (
-            " b" if awal else "", "B" if awal else t["urut"], e(t["kode"]), e(t.get("nama") or ""), pil if t.get("menyusul") else "",
+            " b" if awal else "", "B" if awal else (t.get("urut") or "BL"), e(t["kode"]), e(t.get("nama") or ""), pil if t.get("menyusul") else "",
             rp.gmaps(t["lat"], t["lon"]), t["lat"], t["lon"], di, ang(t["kum_km"]), ang(t["kum_mnt"]))
     n_sm = sum(1 for t in r["titik"] if t["menyusul"])
     kpi = ('<div class="kpi"><div class="o"><b>%s titik tujuan</b><span>%s</span></div>'
@@ -622,13 +771,16 @@ def halaman(r, P, W, H, mpp, gambar, tanggal, templat, batas, besar=None):
           '<p class="fnd">Waktu leg pada %s km/jam tanpa angin, belum termasuk waktu di titik. Haluan sejati, belum dikoreksi variasi magnet.</p></div>%s</section>') % (
         rp.kepala(ey, "Tabel leg untuk pilot: haluan, jarak, dan waktu", meta, kanan), lb, ang(r["kecepatan_kmj"]), kaki)
     periksa = "".join("<tr><td>%s</td><td>%s</td></tr>" % (e(s_), e(a)) for s_, a in [(x["sumber"], x["alasan"]) for x in r["tidak_diperiksa"]])
-    periksa += "<tr><td>daya tahan</td><td>%s</td></tr>" % e(r["daya_tahan"]["hasil"])
+    periksa += "".join("<tr><td>%s</td><td>%s</td></tr>" % (e(z["nama"]), e("%s (%s, data %s)" % (z["hasil"], z["sumber"], z["waktu_data"]))) for z in r["zona"] if not z["hasil"].startswith(("tidak terkena", "tidak ada titik")))
+    periksa += "".join("<tr><td>kelayakan terbang, %s</td><td>%s</td></tr>" % (e(k["titik"]), e({"layak": "layak", "terbatas": "terbatas", "tidak": "tidak layak", "tidak ada data": "tidak ada data"}[k["kelas"]] + ", " + k["ket"])) for k in r["kelayakan"])
+    periksa += "<tr><td>daya tahan</td><td>%s</td></tr>" % e(r["daya_tahan"]["hasil"] + ("" if not r["daya_tahan"].get("saran_isi_ulang") else "; saran isi ulang: " + (r["daya_tahan"]["saran_isi_ulang"] if isinstance(r["daya_tahan"]["saran_isi_ulang"], str) else ", ".join(x["nama"] for x in r["daya_tahan"]["saran_isi_ulang"]))))
     periksa += "".join("<tr><td>perhatian</td><td>%s</td></tr>" % e(p) for p in r["perhatian"])
     ls = lambda xs: "".join("<li>%s</li>" % e(batas.isi(x)) for x in xs)
     lap = templat["lapangan_pendaratan"]
     kartu_lap = ('<div class="kartu"><h3>%s</h3><ul>%s</ul><p class="fnd">%s</p></div>' % (e(lap["judul"]), ls(lap["butir"]), e(lap["catatan"]))) if tm["lapangan_pendaratan"] else ""
     putus = "".join("<li>Koordinat pasti titik %d, %s (sekarang titik sementara).</li>" % (t["urut"], e(t["nama"])) for t in r["titik"] if t["menyusul"])
     putus += "".join("<li>Lama di titik %d, %s, belum diketik.</li>" % (t["urut"], e(t["nama"])) for t in r["titik"] if t["menyusul"] and t["di_titik_mnt"] is None)
+    putus += "".join("<li>%s.</li>" % e(x) for x in r["perlu_diputuskan"])
     putus += ("<li>Jenis helikopter, kecepatan jelajah, muatan, dan kebutuhan isi ulang bahan bakar; hitungan memakai %s km/jam.</li>"
               "<li>Cuaca di base dan titik, NOTAM, dan zona terlarang diperiksa pilot dan Baseops sebelum terbang.</li>" % ang(r["kecepatan_kmj"]))
     h3 = ('<section class="hal">%s<div class="dua" style="grid-template-columns:1fr 1fr"><div>'
@@ -687,7 +839,14 @@ def buat(a):
     T = muat_templat(B.d)
     base = muat_base(a.base, B)
     akhir = muat_base(a.akhir, B) if a.akhir else None
-    r = susun(a.bencana, a.misi, base, a.titik, akhir, a.tipe, a.kecepatan, a.berangkat, a.buka_tautan, batas=B, templat=T)
+    manual = []
+    if a.zona:
+        try:
+            manual = json.loads(Path(a.zona).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raise Galat("--zona: berkas tidak terbaca atau bukan JSON")
+    r = susun(a.bencana, a.misi, base, a.titik, akhir, a.tipe, a.kecepatan, a.berangkat, a.buka_tautan, batas=B, templat=T,
+              zona={"manual": manual}, pola=baca_pola(a.pola) if a.pola else None)
     if r["base_akhir"] is None:
         r["_rute"][-1]["nama"] = base["nama"]
     tanggal = (datetime.fromisoformat(a.berangkat.replace("Z", "+00:00")).date().isoformat() if a.berangkat else (datetime.now(timezone.utc) + WIB).date().isoformat())
@@ -839,7 +998,7 @@ def uji():
     assert [round(x["km"]) for x in r["leg"]] == [121, 162, 208], r["leg"]
     assert round(r["total"]["km"]) == 491 and round(r["total"]["nm"]) == 265 and round(r["total"]["terbang_mnt"]) == 147 and r["total"]["di_titik_mnt"] == 30
     assert next(iter(r)) == "dibuat" and r["status"] == STATUS_ZONA and r["zona"] == [] and r["titik"][1]["menyusul"] and r["sementara"] == ["Q2"]
-    assert any("belum dibangun" in x["alasan"] for x in r["tidak_diperiksa"]) and any(x["alasan"] == "NOTAM tidak diperiksa" for x in r["tidak_diperiksa"])
+    assert any("tidak dijalankan" in x["alasan"] for x in r["tidak_diperiksa"]) and any(x["alasan"] == "NOTAM tidak diperiksa" for x in r["tidak_diperiksa"])
     # waktu di titik wajib untuk titik pasti; orbit bawaan pantau; cari hanya untuk bencana tertentu; titik tak sah ditolak
     _tolak(susun, "banjir", "dropping", base, ["A|2.7949, 97.8966"], None, None, None, None, False, batas=Batas(), templat=T)
     p = susun("banjir", "pantau", base, ["A|2.7949, 97.8966"], None, "AW139", None, None, False, batas=Batas(), templat=T)
@@ -924,6 +1083,58 @@ def uji():
     for x in r["_leg"]:
         assert ("%s mnt" % ang(x["mnt"])) in wa and ("%s mnt" % ang(x["mnt"])) in hp
     assert "kecepatan jelajah bawaan 200 km/jam (Q2)" in wa and "kecepatan_bawaan_kmj" not in wa + hp
+    ZT().uji_zona()
+    # MU-05 sampai MU-08 di susun(): zona fixture Semeru, belokan masuk leg dan total, status, JSON, teks, HTML
+    fx = json.loads((AKAR / "tests/agen/fixtures/misi_semeru.json").read_text(encoding="utf-8"))
+    kini = datetime(2026, 11, 20, 0, 0, tzinfo=timezone.utc)
+    zn = {"baca": lambda k: {"gunungapi": fx["gunungapi_status"]}.get(k), "cari": lambda lo, la: None}
+    bs = {"kode": "A", "nama": "Base A", "lat": -8.108, "lon": 112.2}
+    rz = susun("banjir", "dropping", bs, ["Titik timur|-8.108, 113.6|darat=20"], None, None, None, "2026-11-20T08:00+07:00", False, batas=Batas(), templat=T, kini=kini, zona=zn)
+    assert rz["status"] == "dibelokkan" and rz["belokan"] and any(x["belokan"] for x in rz["leg"]) and len(rz["leg"]) > 2
+    assert all(x["menghindari"].startswith("Gunung Semeru") for x in rz["belokan"]) and rz["zona"][0]["lat"] == -8.108 and rz["total"]["km"] > 2 * 140
+    assert [t["nama"] for t in rz["titik"]] == ["Titik timur"] and any(n["kode"].startswith("BL") for n in rz["_rute"]) and "Q4" in rz["sementara"] and "Q17" in rz["sementara"]
+    assert any(x["sumber"] == "abu_gunungapi.json" and x["alasan"] == "tidak ada data" for x in rz["tidak_diperiksa"]) and any(x["alasan"] == "NOTAM tidak diperiksa" for x in rz["tidak_diperiksa"])
+    wa2, h2 = teks_wa(rz, "2026-11-20"), halaman(rz, lambda la_, lo_: ((lo_ - 112) * 300, (-7 - la_) * 300), 1100, 1060, 400.0, "", "2026-11-20", T, Batas())
+    assert "belokan menghindari Gunung Semeru" in wa2 and "BL1" in h2 and "<circle" in h2 and "Gunung Semeru" in h2
+    for nama_, teks in (("json", json.dumps(hapus_dalam(rz), ensure_ascii=False)), ("wa", wa2), ("html", h2)):
+        assert not re.search(r"\baman\b", teks, re.I) and "·" not in teks, nama_
+    # titik darat di dalam zona: flight plan tidak dibuat; semua sumber hilang: status tetap 'zona belum diperiksa'
+    _tolak(susun, "banjir", "dropping", bs, ["Di kawah|-8.1, 112.93|darat=5"], None, None, None, None, False, batas=Batas(), templat=T, kini=kini, zona=zn)
+    kosong = susun("banjir", "pantau", bs, ["A|-8.0, 112.5"], None, None, None, None, False, batas=Batas(), templat=T, kini=kini, zona={"baca": lambda k: None})
+    assert kosong["status"] == STATUS_ZONA and all(x["hasil"] == "tidak diperiksa" for x in kosong["pemeriksaan"]) and kosong["kelayakan"][0]["kelas"] == "tidak ada data"
+    # zona manual lewat susun; alasan wajib
+    mz = {"baca": lambda k: None, "manual": [{"nama": "Sektor uji", "alasan": "uji", "sumber": "fixture uji", "lat": -8.0, "lon": 112.5, "radius_km": 10}]}
+    assert susun("banjir", "pantau", bs, ["A|-8.0, 113.0"], None, None, None, None, False, batas=Batas(), templat=T, kini=kini, zona=mz)["status"] == "dibelokkan"
+    _tolak(susun, "banjir", "pantau", bs, ["A|-8.0, 113.0"], None, None, None, None, False, batas=Batas(), templat=T, kini=kini, zona={"baca": lambda k: None, "manual": [{"nama": "x", "lat": 1, "lon": 100, "radius_km": 1}]})
+    # status hanya 'tidak memotong...' bila sumber zona resmi diperiksa: METAR segar atau zona manual saja tidak cukup
+    mt = {"stasiun": [{"icao": "WXA1", "lat": -8.0, "lon": 112.5, "waktu": "2026-11-19T23:30:00Z", "angin_kmj": 5, "embusan_kmj": None, "jarak_pandang_m": 9000, "cuaca": []}], "dibuat": "2026-11-19T23:30:00Z"}
+    mc = susun("banjir", "pantau", bs, ["A|-8.0, 112.5"], None, None, None, None, False, batas=Batas(), templat=T, kini=kini, zona={"baca": lambda k: mt if k == "metar" else None})
+    assert mc["status"] == STATUS_ZONA and mc["kelayakan"][0]["kelas"] == "layak"
+    mz2 = {"baca": lambda k: None, "manual": [{"nama": "Jauh", "alasan": "uji", "sumber": "fixture uji", "lat": 5.0, "lon": 100.0, "radius_km": 5}]}
+    assert susun("banjir", "pantau", bs, ["A|-8.0, 113.0"], None, None, None, None, False, batas=Batas(), templat=T, kini=kini, zona=mz2)["status"] == STATUS_ZONA
+    assert susun("banjir", "pantau", bs, ["A|-8.0, 113.0"], None, None, None, None, False, batas=Batas(), templat=T, kini=kini, zona=mz)["status"] == "dibelokkan"
+    # MU-06: daya tahan hanya jalan bila tipe dipilih dan datanya ada
+    bt = copy.deepcopy(bd)
+    for t_ in bt["tipe"]:
+        t_["daya_tahan_mnt"] = 110 if t_["id"] == "AW139" else None
+    pil = susun("banjir", "pantau", base, ["A|2.7949, 97.8966", "B|1.6921, 98.8426"], None, "AW139", None, None, False, batas=Batas(bt), templat=T)
+    assert pil["daya_tahan"]["hasil"].startswith("tidak cukup") and pil["daya_tahan"]["butuh_mnt"] > 110 and pil["daya_tahan"]["saran_isi_ulang"], pil["daya_tahan"]
+    lama = susun("banjir", "pantau", base, ["A|2.7949, 97.8966"], None, "AW139", None, None, False, batas=Batas(bt), templat=T)
+    assert lama["daya_tahan"]["hasil"].startswith("cukup") and "saran_isi_ulang" not in lama["daya_tahan"]
+    assert susun("banjir", "pantau", base, ["A|2.7949, 97.8966"], None, "BELL412EP", None, None, False, batas=Batas(bt), templat=T)["daya_tahan"]["hasil"] == "daya tahan tipe belum ada datanya"
+    dd = susun("banjir", "pantau", base, ["A|2.7949, 97.8966", "B|1.6921, 98.8426"], None, "AW139", None, None, False, batas=Batas(bt), templat=T)
+    assert any(x["jenis"] == "bandara" for x in daya_tahan(dd["_rute"], Batas(bt).tipe("AW139"), Batas(bt), udara=[{"id": "u1", "nama": "Bandara uji", "icao": "WUJI", "lat": 2.8, "lon": 97.9}])["saran_isi_ulang"])
+    # MU-08: pola cari memperpanjang rute dengan titik P1.. bernomor dan ikut pemeriksaan zona
+    po = susun("banjir", "cari", base, ["Acuan|2.7949, 97.8966"], None, None, None, None, False, batas=Batas(), templat=T, pola=baca_pola("sejajar|titik=1|arah=90|p=10|l=6|s=2"))
+    assert [t["kode"] for t in po["_rute"][1:-1]] == ["T1"] + ["P%d" % i for i in range(1, 8)] and abs(po["total"]["km"] - (2 * 0 + 46 + po["leg"][0]["km"] + po["leg"][-1]["km"])) < 1.0
+    assert all(t["peran"] == "pola" for t in po["titik"][1:]) and po["titik"][0]["peran"] == "udara"
+    _tolak(baca_pola, "kotak|titik=1|arah=90|ruas=8")        # s wajib diketik
+    _tolak(baca_pola, "spiral|arah=1")
+    _tolak(susun, "banjir", "pantau", base, ["A|2.7949, 97.8966"], None, None, None, None, False, batas=Batas(), templat=T, pola=baca_pola("kotak|arah=90|s=2|ruas=4"))
+    pk = susun("banjir", "cari", base, ["Acuan|2.7949, 97.8966"], None, None, None, None, False, batas=Batas(), templat=T, pola=baca_pola("kotak|arah=90|s=2|ruas=4"))
+    assert [t["kode"] for t in pk["_rute"][1:-1]] == ["T1", "P1", "P2", "P3", "P4"]
+    zp = susun("banjir", "cari", sb, ["Acuan|-8.0, 112.5"], None, None, None, None, False, batas=Batas(), templat=T, kini=kini, zona=zn, pola=baca_pola("kotak|arah=90|s=5|ruas=6"))
+    assert zp["status"] in ("dibelokkan", "tidak memotong zona yang diketahui", "perlu diputuskan orang") and len(zp["titik"]) == 7
     print("lulus")
 
 
@@ -942,6 +1153,8 @@ def utama(argv=None):
     b.add_argument("--berangkat")
     b.add_argument("--keluar")
     b.add_argument("--buka-tautan", action="store_true", dest="buka_tautan")
+    b.add_argument("--zona", help="berkas JSON zona manual (nama, alasan, sumber wajib)")
+    b.add_argument("--pola", help='misi cari: "kotak|titik=1|arah=90|s=2|ruas=8" atau "sejajar|titik=1|arah=90|p=10|l=6|s=2"')
     g = b.add_mutually_exclusive_group()
     g.add_argument("--tanpa-citra", action="store_true", dest="tanpa_citra", help="peta di latar polos, tanpa unduh ubin Esri (bawaan untuk misi kunjungan)")
     g.add_argument("--citra", action="store_true", help="paksa memakai citra satelit (juga untuk misi kunjungan)")

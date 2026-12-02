@@ -16,6 +16,7 @@ const ROOT = fileURLToPath(new URL('../..', import.meta.url))   /* .pathname rus
 const baca = p => readFileSync(ROOT + p, 'utf8')
 
 const LAYAR = [
+  {skrip: 'public/instansi_alun.js', html: 'public/instansi.html', lama: []},
   {skrip: 'public/bnpb/dalops.js', html: 'public/bnpb/dalops.html', lama: [/dl-kepala/, /class:\s*"bn-blok",\s*id/]},
   {skrip: 'public/bnpb/katalog-dokumen.js', html: 'public/bnpb/katalog-dokumen.html', lama: []},
   {skrip: 'public/bnpb/silang.js', html: 'public/bnpb/silang.html', lama: []},
@@ -74,7 +75,7 @@ test('meta-uji G-3 menolak public/bnpb/unit/contoh.js fiktif yang tidak terdafta
 })
 
 // Layar yang membangun kartunya lewat kartu() dari inti.js (sudah di LAYAR): tak boleh membuat kepala bagian sendiri.
-for (const skrip of ['public/siklus/kaji.js', 'public/siklus/pulih.js', 'public/siklus/renkon.js', 'public/siklus/gladi.js', 'public/siklus/masadepan.js', 'public/siklus/pintu.js', 'public/siklus/registri.js']) {
+for (const skrip of ['public/siklus/kaji.js', 'public/siklus/pulih.js', 'public/siklus/renkon.js', 'public/siklus/gladi.js', 'public/siklus/masadepan.js', 'public/siklus/pintu.js', 'public/siklus/registri.js', 'public/siklus/hulu_hilir.js']) {
   test(`${skrip} memakai kartu() dari inti.js, tanpa kepala sendiri`, () => {
     const js = baca(skrip)
     assert.match(js, /import\s*\{[^}]*\bkartu\b[^}]*\}\s*from\s*"\.\/inti\.js"/, 'harus mengimpor kartu dari ./inti.js')

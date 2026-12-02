@@ -14,3 +14,14 @@ Kerjakan urut; ambil satu tiket, kerjakan hanya cakupannya.
 | TW-08 | Kartu Siapa di mana dan Tawaran di `/siklus` | siklus (+ inp-reviewer, selera-angka) | tinjau lokal | TW-04, TW-07, Q3 |
 | TW-09 | Halaman organisasi `/bantu` | layar-peta (+ inp-reviewer) | tinjau lokal | TW-05 |
 | TW-10 | Pemilik menerapkan migrasi di D1 produksi | pemilik | `wrangler d1 migrations apply` | TW-02 |
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| TW-01 | selesai | 9075e0e6b (`public/inti/klaster.js`) |
+| TW-02, TW-03 | selesai | 2913a78d2 (migrasi 0143, bagian TigaW di `src/hak.js`) |
+| TW-04 sampai TW-07 | selesai | 98f46c619 (`src/tiga_w.js`) |
+| TW-08 | selesai | ec28933fe |
+| TW-09 | selesai | 8a861525f (`public/bantu.*`) |
+| TW-10 | tertahan | pemilik menerapkan migrasi 0143 di D1 produksi |

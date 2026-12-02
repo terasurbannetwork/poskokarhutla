@@ -35,20 +35,20 @@ Daftar lengkap berikut bisa/tidak bisa: **`.claude/ilmu-agent/KATALOG.md`** (gen
 
 ### 1.3 Kebijakan model
 
-Opus MERENCANAKAN, model murah MENGERJAKAN. Yang menentukan tingkatnya bentuk
+Model perencana (Fable atau Opus) MERENCANAKAN, model murah MENGERJAKAN. Yang menentukan tingkatnya bentuk
 kerjanya, bukan pentingnya modul:
 
 | Bentuk kerja                                                     | Model    | Contoh                                                         |
 | ---------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
 | Cocokkan pola, hitung, lapor: aturannya tertulis rapi            | `haiku`  | `guard-api`, `migrasi-idempoten`, `higiene-repo`, `selera-angka` |
 | Baca beberapa berkas, simpulkan, usulkan atau kerjakan perbaikan | `sonnet` | semua pengerja, `validasi-model`, `security-reviewer`          |
-| Rancang arah, putuskan trade-off, pegang kontrak                 | `opus`   | sesi induk sendiri                                             |
+| Rancang arah, putuskan trade-off, pegang kontrak                 | `fable` atau `opus` | sesi induk sendiri                                  |
 
 - Tiap `.claude/agents/*.md` WAJIB punya `model:`; generator menolak entri roster tanpa model.
 - Agent bawaan (`general-purpose`, `Explore`, `Plan`) tanpa berkas diturunkan ke
   Sonnet oleh `env.CLAUDE_CODE_SUBAGENT_MODEL` di `.claude/settings.json`.
   Gerbangnya `tests/agen/gerbang-model-agent.test.mjs`.
-- Naik tingkat butuh alasan: isi `model: "opus"` per panggilan HANYA untuk
+- Naik tingkat butuh alasan: isi `model: "opus"` atau `"fable"` per panggilan HANYA untuk
   rancangan model risiko baru atau perubahan skema D1 berisiko.
 - Prompt agent menyebut BERKAS/glob-nya, bukan domainnya.
 - Langkah yang bebas satu sama lain dikirim PARALEL dalam satu pesan.
@@ -115,6 +115,10 @@ ulang yang berubah.
 | Laporan Berkala `/laporan-bnpb` | `scripts/berkala/**`, `tests/berkala/kontrak.test.mjs`, `tests/berkala/fixtures/**` (pipa-data); `public/laporan_berkala*`, `tests/berkala/**` (layar-peta); `src/laporan_berkala.js` dan migrasinya (warga-api) | R2 privat `berkala/`, D1 `laporan_berkala*`; `npm run uji:berkala`; `berkala.yml` belum ada (LB-10) | `pipa-data` |
 | Alat gambar wilayah | `public/alat_gambar*.js`, `tests/gambar/**`, `data/kajian-bnpb/alat-gambar/**` | hitung di peramban dari JSON publik | `layar-peta` |
 | Docs Centurisk97 `/docs` | `docs/centurisk97/**`, `scripts/docs/**`, `public/docs/**`, `tests/docs/**` (docs-situs); `src/docs_rute.js` (warga-api) | `public/docs/*.html` dan `cari.json` di-commit; langkah `bangun.py --cek` di `terbit.yml` | `docs-situs` |
+| Pos Komando `/siklus/posko` | `public/siklus/posko*` (siklus); `src/pos_komando*.js`, `src/po_*.js`, migrasi `po_*`, `tests/warga/pos_komando*` (warga-api) | D1 `po_*`, R2 `posko/` | `siklus` |
+| Pengungsian Terpadu `/lapor/data/` | `public/lapor/data/kartu*`, `posko*` (layar-peta); `src/pengungsian*.js`, migrasi `pg_*`, `tests/lapor/pengungsian_*` (warga-api) | D1 `pg_*` | `warga-api` |
+| Surveilans Penyakit `/siklus` | `public/siklus/surveilans*` (siklus); `src/surveilans*.js` (warga-api); `public/inti/surveilans_konst.js` (inti-layar) | D1 `sv_*` | `warga-api` |
+| Rumah Dihuni `/siklus` tab Rumah | `public/siklus/rumah*`, `tests/siklus/rumah_*` (siklus); `src/rumah_dihuni*.js`, migrasi `rd_*`, `tests/warga/rd_*` (warga-api) | D1 `rd_*`, R2 foto | `siklus` |
 
 ### 2.1 SIPPA (pipa portabel karhutla dan banjir): baca dulu, baru bangun
 
@@ -775,7 +779,61 @@ Sebelum menyentuh profil publik orang hilang, persetujuan tayang, verifikasi pet
 
 Aturan berhentinya sama dengan §2.1. Hanya orang yang hilang karena bencana (K116), lewat pencocok kejadian yang ada, tanpa buku kejadian kedua; semua profil diverifikasi petugas sebelum tayang (K113); nomor kontak tidak pernah publik (K112); profil turun saat dicabut, ditemukan, atau ditutup; tanpa vektor wajah dan tanpa vonis identitas dari foto; tayang publik dan cari lewat foto di belakang bendera `OH_PUBLIK` dan `OH_FOTO` yang mati sampai pemilik menjawab Q yang menahan; tidak pernah menulis "aman".
 
-### 2.56 Lapor Bencana pra-bencana (`/lapor`: Risiko di Lokasi Saya, notifikasi gempa dan erupsi, Lapor Kegiatan, kartu gempa terbaru, kabar resmi harian sebagai notifikasi): baca dulu, baru bangun
+### 2.56 Pos Komando Digital (`/siklus/posko`: struktur komando per kejadian, periode operasi dan ROP, rapat dan notulen, tugas per seksi dengan tenggat): baca dulu, baru bangun
+
+Sebelum menyentuh jabatan komando per kejadian, rencana operasi periode, rapat koordinasi dan notulen, tugas per seksi, pengingat tenggat WA, atau versi beku dan cetaknya, baca dokumen di
+`data/kajian-bnpb/pos-komando/` dengan urutan otoritas ini (kode di `src/pos_komando*.js`, `src/po_*.js`, bagian Pos komando `src/hak.js`, migrasi `po_*`, `tests/warga/pos_komando*` milik `warga-api`; `public/siklus/posko*` milik `siklus`; sitrep dan renops tetap `src/pb_dokumen.js`):
+
+1. `KEPUTUSAN-POSKO.md`: keputusan pemilik K1-K3, rancangan D1-D16, pertanyaan terbuka Q1-Q14 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-12), 4. `ALUR.md`, 5. `ALGORITMA.md` (periode, tenggat, hitungan papan, sidik, pengingat), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PO-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Tidak ada buku kejadian kedua dan pos tidak mengubah fase kejadian; status tugas hanya lewat mesin `dl_tindak` (awalan `komando|`); beku tulis-sekali tanpa menyunting `pb_dokumen`; WA hanya lewat `wa_antre`, tanpa router bersama dan tanpa membaca WA masuk; tanpa nama atau nomor di repo, log, atau pesan; susunan jabatan hipotesis sampai Q2; kosong tidak pernah 0; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/siklus/posko`.
+
+### 2.57 Pengungsian Terpadu (kartu QR keluarga, kebutuhan per posko, distribusi tercatat, pindah posko dalam satu data; `/lapor/data/` tab Posko dan Kartu): baca dulu, baru bangun
+
+Sebelum menyentuh kartu QR pengungsi, riwayat penempatan `pg_tempat`, kebutuhan dasar per posko dari jumlah jiwa, catatan distribusi bantuan `pg_distribusi`, atau pindah posko, baca dokumen di
+`data/kajian-bnpb/pengungsian-terpadu/` dengan urutan otoritas ini (kode di `src/pengungsian*.js`, bagian `pg_*` `src/hak.js`, migrasi `pg_*`, perintah WA di `src/lapor_lanjut_mesin.js`, `tests/lapor/pengungsian_*` milik `warga-api`; `public/lapor/data/kartu*`, `posko*` milik `layar-peta`; `tests/agen/gerbang-kartu-tanpa-pribadi.test.mjs` milik `penulis-gerbang`). Paket induk `data/kajian-bnpb/lapor-lanjutan/` tetap berlaku:
+
+1. `KEPUTUSAN-PENGUNGSIAN.md`: keputusan pemilik K1-K2, rancangan D1-D16, pertanyaan terbuka Q1-Q15 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-15), 4. `ALUR.md`, 5. `ALGORITMA.md` (penempatan, kebutuhan bersumber Perka BNPB 7/2008, kartu, distribusi), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PG-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. QR hanya memuat kode acak, tanpa nama, NIK, HP, umur, atau posko; satu orang tetap satu objek jiwa saat pindah posko, tanpa pencocokan dari nama dan tanpa pindah antarkab (K8); angka standar hanya dari sumber yang dikutip, butir tanpa angka ditulis "angka standar belum ada"; kosong tidak pernah jadi nol dan tidak pernah ditulis "terpenuhi" atau "aman"; distribusi append-only dan tanpa tulis ke stok LogPal; tanpa versi publik; tinjau di `http://localhost:8800/lapor/data/`.
+
+### 2.58 Surveilans Penyakit Pascabencana (diare, ISPA, DBD, leptospirosis di pengungsian dan faskes sekitar kejadian, sinyal ambang, tautan ke Lifeline faskes): baca dulu, baru bangun
+
+Sebelum menyentuh hitungan kasus penyakit per pos pengungsian dan faskes, sinyal waspada, tabel `sv_*`, atau tautan ke status faskes Lifeline, baca dokumen di
+`data/kajian-bnpb/surveilans-penyakit/` dengan urutan otoritas ini (kode di `src/surveilans*.js` dan bagian Surveilans `src/hak.js` milik `warga-api`; `public/inti/surveilans_konst.js` milik `inti-layar`; `public/siklus/surveilans*` milik `siklus`; ringkasan `/bnpb/dalops` milik `ruang-bnpb`; `scripts/umum/surveilans_uji.py` milik `pipa-umum`; `scripts/data/skdr_impor.py` milik `pipa-data`):
+
+1. `KEPUTUSAN-SURVEILANS.md`: keputusan pemilik K1-K2, rancangan D1-D15, pertanyaan terbuka Q1-Q14 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-13), 4. `ALUR.md`, 5. `ALGORITMA.md` (sinyal, data cukup, penyamaran, gerbang), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`SV-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Tiga sumber (pos, faskes, SKDR) tidak pernah dijumlah; tanpa data perorangan; belum lapor tidak pernah nol; sinyal tidak pernah status KLB (penetapan milik dinas kesehatan) dan tidak pernah menulis "aman" atau "bebas penyakit"; ambang berpil hipotesis sampai bersumber dan lolos gerbang; tidak menulis ke Lifeline; tidak ada data di `public/`; tinjau di `http://localhost:8800/siklus`.
+
+### 2.59 Pelacak Rumah Rusak sampai Dihuni (`/siklus` tab Rumah, layar fasilitator `/siklus/rumah-foto`: verifikasi, SK penerima, dana stimulan per tahap, foto progres bergeotag, serah terima bersegel, dihuni, per KK): baca dulu, baru bangun
+
+Sebelum menyentuh jejak penanganan per rumah dan per KK sesudah verifikasi (tabel `rd_*`, tahap terverifikasi sampai dihuni, dana per tahap pencairan, foto progres, titik beku serah terima, segel jenis `rd`, papan per kab dan selisih terhadap meja `rehab` dan Jitupasna), baca dokumen di
+`data/kajian-bnpb/rumah-dihuni/` dengan urutan otoritas ini (kode di `src/rumah_dihuni*.js`, bagian Rumah Dihuni `src/hak.js`, migrasi `rd_*`, `tests/warga/rd_*` milik `warga-api`; `public/siklus/rumah*`, `tests/siklus/rumah_*` milik `siklus`; sambungan segel di `src/segel.js` milik `warga-api`):
+
+1. `KEPUTUSAN-RUMAH.md`: keputusan pemilik K1-K2, rancangan D1-D20, pertanyaan terbuka Q1-Q16 dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md` (F-1..F-15), 4. `ALUR.md`, 5. `ALGORITMA.md` (mesin tahap, impor CSV, tanda, papan, isi beku), 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`RD-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Tidak ada tabel rumah rusak kedua dan tidak ada buku kejadian kedua; rumah tidak pernah dicocokkan dari nama atau NIK; data pribadi KK dan koordinat rumah tidak pernah di `public/`, URL, WA, atau halaman verifikasi; uang hanya di `rd_dana` untuk peran berhak; foto hanya dari kamera; riwayat append-only; segel menempel titik beku serah terima dan bukan tanda tangan elektronik; angka tarif stimulan berlabel asumsi-kebijakan sampai teks Juklak 5/2024 ada; kosong tidak pernah jadi nol; tidak pernah menulis "aman" atau "layak huni" sebagai vonis mesin; hibah RR (Perban 4/2024) bukan bagian modul ini; tinjau di `http://localhost:8800/siklus/kejadian`.
+
+### 2.60 Hulu ke hilir per kejadian (Kaji Cepat banjir: hutan hilang menurut lereng, zona, sempadan; hujan per DAS; genangan resmi; bekas longsor): baca dulu, baru bangun
+
+Sebelum menyentuh analisis hulu ke hilir per kejadian, baca dokumen di `data/kajian-bnpb/hulu-hilir/` dengan urutan otoritas ini (kode di `scripts/banjir/hulu_hilir_*.py`, `tests/banjir/hulu_hilir_*`, `hitung_hansen` di `scripts/banjir/bukti_das.py` milik `banjir`; `scripts/siklus/hulu_hilir*.py` dan `public/siklus/hulu_hilir*` milik `siklus`; `scripts/longsor/lereng_kejadian.py` milik `longsor`; `src/siklus_kaji.js` dan migrasinya milik `warga-api`):
+
+1. `KEPUTUSAN-HULU-HILIR.md`: keputusan pemilik, rancangan, dan pertanyaan terbuka dengan bawaan sementara; menang atas semuanya.
+2. `RISET.md`, 3. `PRD.md`, 4. `ALUR.md`, 5. `ALGORITMA.md`, 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md`, 10. `TIKET.md` (`HH-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Berkas beku sidik J4 dan nowcast tidak disunting; `imerg.py`, `nowcast_jkt.py`, `hulu.py`, `bahaya.py`, `model_lhasa2.py` tidak diubah; GFM satu sumber; angka antarsumber tidak dijumlah; kosong bukan nol; tanpa kalimat sebab dan tanpa "aman"; `hitung_hansen` tanpa penanda wajib identik dengan golden; unduhan data besar hanya sesudah izin pemilik.
+
+### 2.61 Lapor Bencana pra-bencana (`/lapor`: Risiko di Lokasi Saya, notifikasi gempa dan erupsi, Lapor Kegiatan, kartu gempa terbaru, kabar resmi harian sebagai notifikasi): baca dulu, baru bangun
 
 Sebelum menyentuh kelas bahaya di titik lokasi pengguna, jenis langganan `jenis_resmi`, peristiwa gempa, erupsi, atau kabar harian untuk Web Push, mode Lapor Kegiatan dan tiket `KG-`, atau kartu gempa terbaru di beranda `/lapor`, baca dokumen di
 `data/kajian-bnpb/lapor-prabencana/` dengan urutan otoritas ini (`src/lapor_risiko.js`, `src/pw_resmi.js`, TTL opsional `src/push.js`, mode kegiatan di `src/lapor_mesin.js` dan `src/lapor_spek.js`, migrasi `pw_langganan_resmi`, `pw_resmi_*`, dan `lapor_kegiatan` milik `warga-api`; `public/lapor/**` milik `layar-peta`; gerbang milik `penulis-gerbang`). Paket induk `data/kajian-bnpb/lapor-ai/` dan `data/kajian-bnpb/pwa-peringatan/` tetap berlaku:

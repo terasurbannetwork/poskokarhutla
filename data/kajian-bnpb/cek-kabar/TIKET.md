@@ -18,3 +18,13 @@ Kerjakan urut. Tiap tiket hanya cakupannya. Bukti siap = perintah di RENCANA-UJI
 
 - Tiket CK-01 sampai CK-04 bisa satu commit bila semua `--uji` hijau.
 - Sesudah CK-06 tayang, ambang Q1 tetap bawaan sementara sampai rapor CK-07.
+
+## Status 1 Des 2026
+
+| Tiket | Status | Bukti |
+| --- | --- | --- |
+| CK-01 sampai CK-04 | selesai | e359b5a19 (`scripts/data/dalops_kabar.py`) |
+| CK-05, CK-06 | selesai | 92c215a9b (label kabar luar di Pantau Dalops) |
+| CK-07 | tertahan | butuh 60 hari arsip sesudah CK-04 tayang; Q6 |
+| CK-08 | tertahan | Q2 |
+| CK-09 | belum | seksi Kabar luar lintas bencana; menunggu CK-06 (sudah selesai), belum dimulai |

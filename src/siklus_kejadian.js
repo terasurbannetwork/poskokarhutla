@@ -16,6 +16,8 @@ const JAM = 36e5, HARI = 864e5, MAKS_ARSIP = 128 * 1024, MAKS_BATCH = 200;
 export const JENIS_SAH = ["banjir", "cuaca", "gelombang", "gempa", "gunungapi", "karhutla", "kebakaran_permukiman", "kekeringan", "longsor", "tsunami"];   // kunci JENIS scripts/bnpb/kunci_kejadian.py
 /* sumber yang hanya boleh MENEMPEL pada kejadian yang sudah ada (orang-hilang-publik OH-03, D25): tidak membuat kejadian (aksi baru), tidak menambah kab, tidak membawa angka dampak. Ingest tidak pernah mengubah fase. */
 export const SUMBER_TANPA_KEJADIAN = ["orang_hilang"];
+/* sumber alun (alun-terpadu D3): tidak pernah membuat kejadian, tidak membawa kab4/kab/dampak; hanya tambah atau ambigu. Penjaga kedua selain pasang.py. */
+export const SUMBER_ALUN = "alun";
 const FASE_SEMUA = [...FASE, "dibatalkan"]; export const HIDUP = f => f !== "digabung" && f !== "dibatalkan";
 export const NO = () => gagal(404, "tidak ada");   // satu bentuk untuk "tidak ada" dan "di luar lingkup" (byte demi byte sama)
 const tglWib = kini => new Date(kini + 7 * JAM).toISOString().slice(0, 10);
@@ -391,6 +393,8 @@ function itemIngest(x, i, kini) {
     }
     if (!tglSah(o.mulai)) tolak("mulai harus YYYY-MM-DD yang sah");
     if (SUMBER_TANPA_KEJADIAN.includes(x.sumber) && (aksi !== "tambah" || o.kab4 || o.kab?.length || o.dampak)) tolak(`sumber ${x.sumber} hanya boleh menempel ke kejadian yang dipilih (aksi tambah tanpa kab4, kab, dan dampak)`);
+    if (x.sumber === "alun" && (aksi === "baru" || !["tambah", "ambigu"].includes(aksi))) tolak(`sumber alun tidak boleh membuat kejadian: aksi "baru" ditolak, hanya tambah atau ambigu`);
+    if (x.sumber === "alun" && (o.kab4 || o.kab?.length || o.dampak)) tolak("sumber alun hanya menempel ke kejadian: tanpa kab4, kab, dan dampak");
     if (!Number.isInteger(o.diambil) || o.diambil <= 0 || o.diambil > kini + HARI) tolak("diambil harus ms epoch bulat");
     if (aksi === "tambah") { if (typeof x.kejadian_id !== "string" || !RE_KJ.test(x.kejadian_id)) tolak("kejadian_id wajib ID KJ-... untuk aksi tambah"); o.kejadian_id = x.kejadian_id; }
     if (aksi === "baru") { if (!o.kab4) tolak("kab4 wajib untuk aksi baru"); o.nama = bersihNama(x.nama); if (o.nama.length < 3) tolak("nama kejadian 3-160 karakter"); }

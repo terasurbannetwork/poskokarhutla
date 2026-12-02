@@ -2,7 +2,97 @@
  "catatan": "Tambahan masukan_bulanan.json untuk laporan harian 2026-10-31 dan mingguan 2026-W43 (LB-11). Bentuk prediksi dan tangga meniru public/prediksi/data/prediksi.json dan tangga.json (pemiliknya modul prediksi), dipotong ke beberapa baris.",
  "harian": {
   "kode": "2026-10-31",
-  "dirakit": "2026-11-01T03:10:00Z"
+  "dirakit": "2026-11-01T03:10:00Z",
+  "tangga": {
+   "hari": "2026-10-31",
+   "dibuat": "2026-10-31T17:40:00+07:00",
+   "sumber": {
+    "dini": {
+     "lembaga": "BMKG",
+     "nama": "Peringatan Dini Cuaca Tiga Harian",
+     "terbit": "2026-10-31",
+     "cakupan": "provinsi",
+     "jenis": "resmi"
+    },
+    "h10": {
+     "lembaga": "BMKG",
+     "nama": "Prakiraan Kondisi 10 Hari",
+     "terbit": "2026-10-31",
+     "cakupan": "kab",
+     "jenis": "resmi"
+    },
+    "kita": {
+     "lembaga": "Centurisk97",
+     "nama": "Prediksi model",
+     "jenis": "kita"
+    }
+   },
+   "prov": {
+    "14": {
+     "h3": [
+      {
+       "s": "dini",
+       "tk": 2,
+       "t": "Siaga (hujan lebat)",
+       "x": "Peringatan dini BMKG: hujan lebat 1 Nov sampai 3 Nov, Siaga.",
+       "p": "1 Nov sampai 3 Nov"
+      }
+     ]
+    },
+    "61": {
+     "h3": [
+      {
+       "s": "dini",
+       "tk": 1,
+       "t": "Waspada (hujan lebat)",
+       "x": "Peringatan dini BMKG: hujan lebat sampai 1 Nov, Waspada.",
+       "p": "sampai 1 Nov"
+      }
+     ]
+    },
+    "13": {
+     "h3": [
+      {
+       "s": "dini",
+       "tk": 1,
+       "t": "Waspada (angin kencang)",
+       "x": "Peringatan dini BMKG: angin kencang, Waspada.",
+       "p": "awal November"
+      }
+     ]
+    }
+   },
+   "kab": {
+    "1471": {
+     "h10": [
+      {
+       "s": "h10",
+       "tk": null,
+       "t": "Hujan Ringan",
+       "x": "3 dari 10 hari berkondisi hujan.",
+       "p": "31 Okt sampai 9 Nov"
+      }
+     ],
+     "h3": [
+      {
+       "s": "kita",
+       "tk": 2,
+       "t": "Siaga",
+       "x": "Prediksi model: banjir level Siaga pada 2 Nov.",
+       "p": "2 Nov",
+       "u": "belum teruji"
+      },
+      {
+       "s": "dini",
+       "tk": 1,
+       "t": "Waspada (hujan lebat)",
+       "x": "Peringatan dini BMKG: hujan lebat 2 Nov, Waspada.",
+       "p": "2 Nov"
+      }
+     ]
+    }
+   }
+  }
  },
  "mingguan": {
   "kode": "2026-W43",

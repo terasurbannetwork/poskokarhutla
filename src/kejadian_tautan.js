@@ -3,7 +3,7 @@
    Dipasang lewat RUTE_SIKLUS di src/siklus.js (izin "sistem"). Rancangan: data/kajian-bnpb/keterpaduan/ALGORITMA.md 1. */
 import {json} from "./worker.js";
 import {tolak, tglSah} from "./pusdalops_umum.js";
-import {gerbangIngest, masukan, JENIS_SAH, SUMBER_TANPA_KEJADIAN} from "./siklus_kejadian.js";
+import {gerbangIngest, masukan, JENIS_SAH, SUMBER_TANPA_KEJADIAN, lihat, dalamBP, NO} from "./siklus_kejadian.js";
 import {hariAntara} from "./siklus_hitung.js";
 import * as H from "./hak.js";
 import {lingkupKab4, NAMA_KAB4} from "./siklus_kab.js";
@@ -15,10 +15,10 @@ const bulat = v => Math.round(v * 1e3) / 1e3;   // lat/lon tugas lapangan ~110 m
 const tgl = ms => new Date(ms + WIB).toISOString().slice(0, 10);
 const awalHari = t => Date.parse(t + "T00:00:00+07:00");
 
-function param(c) {
+function param(c, tetap) {
   const q = c.url.searchParams;
   return masukan(() => {
-    const sumber = q.get("sumber"); if (!H.KT_SUMBER.includes(sumber)) tolak(`sumber harus salah satu dari ${H.KT_SUMBER.join(", ")}`);
+    const sumber = tetap ?? q.get("sumber"); if (tetap == null && !H.KT_SUMBER.includes(sumber)) tolak(`sumber harus salah satu dari ${H.KT_SUMBER.join(", ")}`);
     const dari = q.get("dari"), sampai = q.get("sampai");
     if (!tglSah(dari) || !tglSah(sampai)) tolak("dari dan sampai wajib YYYY-MM-DD yang sah");
     if (dari > sampai) tolak("dari tidak boleh sesudah sampai");
@@ -48,6 +48,8 @@ function item(sumber, r) {
     if (usulan) o.usulan_staf = true;
     return o;
   }
+  if (sumber === "alun") r = {...r, kab: Object.hasOwn(NAMA_KAB4, r.kab) ? NAMA_KAB4[r.kab] : null};   // kode kab4 baku -> nama; tanpa nama tidak dikirim
+  if (sumber === "alun" && r.kab == null) return null;
   const jenis = jenisSah(sumber, r); if (!jenis) return null;
   const o = {sumber, kode: r.kode, jenis};
   if (r.prov != null) o.prov = r.prov;
@@ -66,7 +68,7 @@ async function ingestModul(c) {
 /* KP-06: GET /api/siklus/kejadian/tautan?k=sumber:kode (sampai 50) atau ?sumber=&kode=. Staf (PD/KO/PM, SA, moderator) melihat semua; BP hanya kejadian yang kab4-nya di lingkup,
    selebihnya "belum" tanpa kejadian_id (sama dengan baris tidak ada). Petugas (x-kode) belum dipasang: ponytail, butuh pemetaan tugas lapangan ke kode sumber. */
 const kandidatDari = t => { try { const a = JSON.parse(t || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } };   // kandidat rusak tidak menjatuhkan seluruh panggilan
-const MAKS_PASANG = 50, TERLIHAT = ["tugas_api", "logbook_d1", "sippa", "lapangan", "gempa_d1", "lapsus", ...SUMBER_TANPA_KEJADIAN];
+const MAKS_PASANG = 50, TERLIHAT = ["tugas_api", "logbook_d1", "sippa", "lapangan", "gempa_d1", "lapsus", "alun", ...SUMBER_TANPA_KEJADIAN];
 async function tautan(c) {
   const q = c.url.searchParams;
   const ps = masukan(() => {
@@ -98,7 +100,24 @@ async function tautan(c) {
   })});
 }
 
+/* AT-09b: GET /api/siklus/ingest/alun_rekap (Bearer PIPA_TOKEN). Kursor dan rentang sama dengan ingest/modul. Hanya kolom hitungan: tanpa judul, isi, nama, nomor, mk_id, koordinat. */
+async function ingestRekap(c) {
+  const t = await gerbangIngest(c); if (t) return t;
+  const f = param(c, "alun"), b = await H.alunRekapBaris(c.env, f);
+  return json({baris: b.slice(0, f.batas).map(({w, cid, ...r}) => ({id: cid, dibuat: w, ...r, terverifikasi: !!r.terverifikasi})), lanjut: b.length > f.batas ? `${b[f.batas - 1].w}|${b[f.batas - 1].cid}` : null});
+}
+/* AT-11: kabar warga satu kejadian (utas alun terpasang yang masih tampil). Hak sama dengan detail kejadian: kejadian terlihat, BP hanya dalam lingkupnya. */
+async function kabarWarga(c) {
+  const r = await H.skKejadianById(c.env, c.h.pelaku, c.p.id);
+  if (!lihat(c, r)) return NO();
+  const kab = await H.skKejadianKab(c.env, c.h.pelaku, c.p.id);
+  if (!dalamBP(c, kab.length ? kab : [r.kab4])) return NO();
+  return json({kejadian: c.p.id, utas: await H.alunTerpasang(c.env, c.p.id)});
+}
+
 export const RUTE_TAUTAN = {
+  "GET /api/siklus/ingest/alun_rekap": {izin: ["sistem"], f: ingestRekap},
+  "GET /api/siklus/kejadian/:id/alun": {izin: ["STAF", "BP"], f: kabarWarga},
   "GET /api/siklus/kejadian/tautan": {izin: ["STAF", "BP"], f: tautan},
   "GET /api/siklus/ingest/modul": {izin: ["sistem"], f: ingestModul},
 };

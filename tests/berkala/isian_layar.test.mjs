@@ -152,7 +152,8 @@ else {
     assert.equal(await tab.eval("window.__lbk.I.laporan_situasi"), 31);
     await ketik("#lbkf-laporan-situasi", "");
     assert.equal(await tab.eval("'laporan_situasi' in window.__lbk.I"), false, "kosong dihapus, tidak jadi 0");
-    assert.equal(await tab.eval("localStorage.length + sessionStorage.length"), 0, "L12");
+    /* L12: isian tidak pernah masuk storage. Kunci kerangka staf (panel kiri Pusdalops: mp-*, pk-tema, db_nav_lebar) bukan isian laporan. */
+    assert.deepEqual(await tab.eval("[...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter(k => !/^(mp-|pk-|db_)/.test(k))"), [], "L12");
     assert.equal(await tab.eval("(() => { const e = new Event('beforeunload', {cancelable: true}); window.dispatchEvent(e); return e.defaultPrevented; })()"), true, "pengingat sebelum keluar");
   });
 
@@ -215,6 +216,8 @@ else {
     await tab.tungguFungsi("document.querySelector('#lbkKertas').innerText.includes('<b>Dukungan</b> anggaran')", 5000);
     assert.equal(await tab.eval("document.querySelectorAll('#lbkKertas b').length > 0 && ![...document.querySelectorAll('#lbkKertas b')].some(b => b.textContent === 'Dukungan')"), true, "L5 teks isian tampil sebagai teks");
     assert.equal(await tab.eval("document.querySelectorAll('#lbkKertas a[href^=javascript]').length"), 0, "L6");
+    /* bab digambar bertahap (jeda antar bab supaya layar tidak beku), jadi Lampiran ditunggu dulu */
+    await tab.tungguFungsi("!document.querySelector('#lbkCetak')?.disabled", 5000);
     assert.equal(await tab.eval("document.querySelectorAll('#lbkKertas a[href=\"https://bnpb.go.id/berita/contoh-satgas-22\"]').length"), 1, "Lampiran: tautan siaran pers jadi tautan");
     assert.deepEqual(await tab.eval("[...document.querySelectorAll('#lbkKertas a[href]')].map(a => a.getAttribute('href')).filter(h => !/^https:\\/\\/bnpb\\.go\\.id\\/berita\\/[a-z0-9-]+$/.test(h))"), [], "tautan selain bnpb.go.id/berita tidak aktif");
     assert.match(await tab.eval("document.querySelector('#lbkKertas').innerText"), /https:\/\/contoh\.example\/berita\/lain/, "tautan lain tampil sebagai teks");

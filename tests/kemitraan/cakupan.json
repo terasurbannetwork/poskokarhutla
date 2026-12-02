@@ -11,7 +11,8 @@
     "hitung.UJI_BAHAYA": "hitung statusModel dan UJI_BAHAYA",
     "js:panduan.js": "cangkang KM L2b",
     "js:buku.js": "cangkang KM L3",
-    "js:menu.js": "menu kampus: cadangan sama dengan butir non-token",
+    "js:data.js": "cangkang KM tampilan: tiap berkas mendaftar",
+    "js:menu.js": "menu kampus: tanpa daftar tulisan tangan",
     "py:konst.py": "uji:konst",
     "py:kode.py": "uji:kode",
     "js:konst.js": "konst.py dan konst.js identik",
@@ -32,6 +33,7 @@
     "kemitraan_hitung.jaccard": "hitung jaccard dan tokenTeks",
     "kemitraan_hitung.tokenTeks": "hitung jaccard dan tokenTeks",
     "src:kemitraan_masalah.js": "POST masalah: BP kabnya 201",
+    "src:kemitraan_pakar.js": "GET pakar daerah: hak per peran",
     "js:inti.js": "cangkang KM staf: delapan segmen",
     "js:daerah.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:masalah.js": "cangkang KM tampilan: tiap berkas mendaftar",
@@ -40,10 +42,13 @@
     "js:dana.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:satgas.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:talenta.js": "cangkang KM tampilan: tiap berkas mendaftar",
-    "js:kampus.js": "cangkang KM tampilan: tiap berkas mendaftar",
+    "js:kampus.js": "cangkang KM D4 kampus",
     "js:dasbor.js": "cangkang KM tampilan: tiap berkas mendaftar",
     "js:daftar.js": "cangkang KM D2 daftar",
-    "js:masuk.js": "cangkang KM D2 masuk"
+    "js:masuk.js": "cangkang KM D2 masuk",
+    "js:saya.js": "cangkang KM C5 saya statis",
+    "js:saya_bp.js": "cangkang KM C5 saya BP",
+    "js:saya_ag.js": "cangkang KM D3 saya AG"
   },
   "dikecualikan": {},
   "antre": {}

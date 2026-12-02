@@ -17,7 +17,7 @@ const SURUT = {sudah: "Sudah surut", belum: "Belum surut", belum_dilaporkan: "Be
 const ALAMAT = "Graha BNPB, Jl. Pramuka Kav. 38, Jakarta Timur 13120";
 const NAMA_SUMBER = {dibi: "DIBI BNPB", dibi_tahun_lalu: "DIBI tahun lalu (lapis Siklus)", karhutla: "Sistem karhutla Centurisk97", dalops_banjir: "Laporan banjir harian Pusdalops",
   gunungapi: "MAGMA Indonesia (PVMBG)", gempa: "Katalog gempa BMKG", prakiraan_hujan: "Model statistik GIS BNPB", peluang: "Logbook Pusdalops",
-  prakiraan_besok: "Prediksi model Centurisk97 (/prediksi)", prakiraan_sepekan: "Tangga Peringatan (/prediksi)",
+  prakiraan_besok: "Prediksi model Centurisk97 (/prediksi)", prakiraan_sepekan: "Tangga Peringatan (/prediksi)", bmkg_besok: "Pernyataan BMKG di Tangga Peringatan",
   lifeline: "Status layanan dasar (Siklus, ditetapkan staf)", kaji_ulang: "Rekomendasi kaji ulang pasca-kejadian (Siklus)", kegiatan: "Siaran pers bnpb.go.id", beku_bulanan: "Versi beku laporan bulanan",
   dibi_tren: "DIBI BNPB resmi per tahun (riwayat 10 tahun)", luas_resmi: "KLHK SiPongi (luas indikasi)", luas_satelit: "GWIS, MODIS MCD64A1 (luas satelit)"};
 const MUTU = {hipotesis: "hipotesis", uji_balik_lulus: "lulus uji balik"};
@@ -37,6 +37,8 @@ function waktu(s) {
 }
 const kodeBulanLalu = k => `${+k.slice(0, 4) - 1}${k.slice(4)}`;
 /* "2025" -> "2025", "2026-10" -> "Oktober 2026": nama kode periode bulanan atau tahunan */
+/* tgl() sekarang menulis "tidak diketahui" untuk kosong, jadi fallback `tgl(x) || y` diganti tglAtau */
+const tglAtau = (s, f) => /^\d{4}-\d\d/.test(s || "") ? tgl(s) : f;
 const namaKode = k => /^\d{4}$/.test(k || "") ? k : tgl(k);
 
 /* ---------------------------------------------------------------- blok */
@@ -45,6 +47,7 @@ function Penomor() { let t = 0, g = 0; return {tabel: () => ++t, gambar: () => +
 function tabel(no, judul, kepala, baris, {jumlah, sumber} = {}) {
   const sel = c => {
     const o = c && typeof c === "object" ? c : {v: c};
+    if (o.v == null && o.html == null) return `<td class="tk">tidak diketahui</td>`;
     const angkaSel = typeof o.v === "number" || o.n;
     const kelas = [angkaSel ? "n" : "", o.cls || ""].filter(Boolean).join(" ");
     const v = typeof o.v === "number" ? n(o.v) : o.html ?? esc(o.v ?? "");
@@ -71,7 +74,7 @@ function dokumentasi(I, ctx, bab) {
   const foto = (I.foto || []).filter(f => f?.bab === bab && /^[0-9a-f]{64}$/.test(f.id || ""));
   if (!foto.length) return `<p>${kosong("belum ada foto dipilih")}</p>`;
   return `<div class="lbk-dok">${foto.map(f => `<figure class="lbk-gb"><img alt="${esc(f.ket)}" src="${srcFoto(ctx, f.id)}" style="aspect-ratio:4/3;width:100%;object-fit:cover">
-    <div class="lbk-sumber">${esc(f.ket)}${f.kredit ? `, foto: ${esc(f.kredit)}` : ""}</div></figure>`).join("")}</div>`;
+    <div class="lbk-sumber">${isi(f.ket) ? esc(f.ket) : kosong("keterangan belum diisi")}, foto: ${isi(f.kredit) ? esc(f.kredit) : kosong("kredit belum diisi")}</div></figure>`).join("")}</div>`;
 }
 function temuan(daftar, usulan) {
   if (!daftar.length) return `<p>${kosong("belum ada temuan")}</p>`;
@@ -291,11 +294,11 @@ function blokBulanan(A, I, ctx) {
     tahunan ? {w: "karhutla", v: n(b2.bulan_puncak?.hot), ket: `bulan puncak, ${b2.bulan_puncak ? tgl(b2.bulan_puncak.kode) : "tidak diketahui"}`}
       : {w: "data", v: n(b2.akhir?.hot), ket: `hotspot hari terakhir, ${tgl(b2.akhir?.tanggal)}`}, {w: "kering", v: H.persen(b2.turun_dari_puncak), ket: "turun dari puncak ke hari terakhir"}]));
   const sb = b2.sebelumnya;
-  t(`<p>Sistem karhutla mencatat <b>${n(b2.hot)}</b> <i>hotspot</i> selama ${esc(bulan)}${esc(tidakPenuh(b2.cakupan))}. Pada ${esc(tgl(sb?.kode))} tercatat ${n(sb?.hot, 0)} <i>hotspot</i>${esc(tidakPenuh(sb))}, jadi angka ${ini} ${esc(H.banding(sb?.banding))}.
+  t(`<p>Sistem karhutla mencatat <b>${n(b2.hot)}</b> <i>hotspot</i> selama ${esc(bulan)}${esc(tidakPenuh(b2.cakupan))}. Pada ${esc(tgl(sb?.kode))} ${sb?.hot == null ? "data <i>hotspot</i> tidak diketahui" : `tercatat ${n(sb.hot)} <i>hotspot</i>`}${esc(tidakPenuh(sb))}, jadi angka ${ini} ${esc(H.banding(sb?.banding))}.
     ${n(b2.teratas?.n)} provinsi teratas memuat ${esc(H.persen(b2.teratas?.persen))} <i>hotspot</i> nasional.</p>`);
   if (b2.status === "belum_ada") t(`<p>${kosong("data hotspot periode ini belum ada")}</p>`);
   t(gambar(No.gambar(), `Hotspot harian, ${bulan}`, batang((b2.harian || []).map(h => ({x: +h.tanggal.slice(8) % 5 === 1 || h.tanggal === b2.puncak?.tanggal ? String(+h.tanggal.slice(8)) : "", judul: tgl(h.tanggal), v: h.hot ?? null,
-    tonjol: h.tanggal === b2.puncak?.tanggal || h.tanggal === b2.akhir?.tanggal, warna: h.tanggal === b2.puncak?.tanggal ? "--lb-merah" : "--lb-oranye", kosong: "-"})), {label: "tonjol"}), {sumber: SKAR}));
+    tonjol: h.tanggal === b2.puncak?.tanggal || h.tanggal === b2.akhir?.tanggal, warna: h.tanggal === b2.puncak?.tanggal ? "--lb-merah" : "--lb-oranye", kosong: "tanpa data"})), {label: "tonjol"}), {sumber: SKAR}));
   t(gambar(No.gambar(), `Sebaran hotspot per provinsi, ${bulan}`, peta(ctx.geo, A), {legenda: legendaKelas(A), sumber: SKAR}));
   t(tabel(No.tabel(), `Hotspot, luas terbakar perkiraan, dan belum padam per provinsi, ${bulan}`, ["Provinsi", "Hotspot", "Luas terbakar perkiraan (ha)", `Belum padam akhir ${tahunan ? "tahun" : "bulan"} (ha)`],
     (b2.prov || []).map(p => [p.nama, p.hot, {v: H.luas(p.luas), n: true}, {v: H.luas(p.belum), n: true}]),
@@ -304,7 +307,7 @@ function blokBulanan(A, I, ctx) {
     kosong: `${n(p.hari)}/${n(p.hari_rentang)} hari`, warna: p.kode === A.kode ? "--lb-merah" : "--lb-oranye"}))),
     {sumber: `${SKAR}. Bulan yang datanya tidak penuh ditulis banyak hari yang ada, tanpa angka`}));
   t(sub("2.2 Luas terbakar dan belum padam"));
-  t(kartu([{w: "karhutla", v: H.luas(b2.luas) + " ha", ket: "luas terbakar perkiraan sistem"}, {w: "erupsi", v: H.luas(b2.belum) + " ha", ket: `belum padam pada ${tgl(b2.akhir?.tanggal)}`}]));
+  t(kartu([{w: "karhutla", v: ha(b2.luas), ket: "luas terbakar perkiraan sistem"}, {w: "erupsi", v: ha(b2.belum), ket: `belum padam pada ${tgl(b2.akhir?.tanggal)}`}]));
   if (tahunan) for (const h of blokLuas(A, No, bulan)) t(h);
   t(sub("2.3 Laporan daerah dan satelit"));
   t(tabel(No.tabel(), `Hotspot dan laporan karhutla DIBI di provinsi dengan hotspot terbanyak, ${bulan}`, ["Provinsi", "Hotspot", "Laporan karhutla DIBI"],
@@ -366,7 +369,7 @@ function blokBulanan(A, I, ctx) {
   if (hj?.status === "ok" && (hj.wilayah || []).length) {
     t(`<p>Prakiraan anomali hujan musim ${esc(hj.label || hj.musim || "")} dibanding rata-rata. Nilai negatif berarti lebih kering dari biasa. ${esc(hj.catatan || "")}</p>`);
     t(tabel(No.tabel(), `Anomali hujan tiga bulan ke depan per wilayah, ${hj.label || ""}`, ["Wilayah", "Anomali hujan", "Rentang 10 sampai 90 persen", "Mutu model"],
-      hj.wilayah.map(x => [x.nama, {v: H.persen(x.anom_pct), n: true}, {v: `${H.persen(x.p10)} sampai ${H.persen(x.p90)}`, n: true}, MUTU[x.mutu] || x.mutu || ""]),
+      hj.wilayah.map(x => [x.nama, {v: H.persen(x.anom_pct == null ? null : Math.round(x.anom_pct)), n: true}, {v: `${H.persen(x.p10 == null ? null : Math.round(x.p10))} sampai ${H.persen(x.p90 == null ? null : Math.round(x.p90))}`, n: true}, MUTU[x.mutu] || x.mutu || ""]),
       {sumber: `${hj.sumber || NAMA_SUMBER.prakiraan_hujan}, dibuat ${tgl(hj.dibuat)}${(hj.tidak_tampil || []).length ? `. ${hj.tidak_tampil.length} wilayah tidak ditampilkan karena belum lolos uji` : ""}`}));
     if (hj.ekstrapolasi || hj.di_luar_rentang) t(`<div class="lbk-catat"><p>Masukan model berada di luar rentang data latihnya, jadi prakiraan ini kurang pasti.</p></div>`);
   } else t(`<p>${kosong("prakiraan hujan belum ada di berkas angka")}</p>`);
@@ -397,10 +400,11 @@ function blokBulanan(A, I, ctx) {
   t = B(6, "Program kerja", "data");
   if (tahunan) t(rekapSiaran(A, No, bulan));
   t(`<p>Kegiatan dipilih staf dari siaran pers BNPB ${ini}.</p>`);
-  t(isi(I.kegiatan) ? tabel(No.tabel(), `Kegiatan BNPB, ${bulan}`, ["Tanggal", "Kegiatan", "Lokasi", "Pelaksana"], I.kegiatan.map(k => [tgl(k.tanggal) || k.tanggal || "", k.kegiatan || "", k.lokasi || "", k.pelaksana || ""]))
-    + tabel(No.tabel(), `Kegiatan terpilih per pelaksana, ${bulan}`, ["Pelaksana", "Kegiatan"],
-      [...PELAKSANA, ""].map(p => [p || "Belum digolongkan", I.kegiatan.filter(k => (k?.pelaksana || "") === p).length]).filter(r => r[1]))
+  t(isi(I.kegiatan) ? tabel(No.tabel(), `Kegiatan BNPB, ${bulan}`, ["Tanggal", "Kegiatan", "Lokasi", "Pelaksana"], I.kegiatan.map(k => [tglAtau(k.tanggal, k.tanggal || ""), k.kegiatan || "", k.lokasi || "", k.pelaksana || ""]), {sumber: "Daftar siaran pers bnpb.go.id, dipilih staf"})
     : `<p>${kosong("belum ada kegiatan dipilih")}</p>`);
+  /* blok sendiri: dua tabel dalam satu blok tidak dipecah antarhalaman (tabel 200 kegiatan meluap) */
+  if (isi(I.kegiatan)) t(tabel(No.tabel(), `Kegiatan terpilih per pelaksana, dipilih staf dari siaran pers, ${bulan}`, ["Pelaksana", "Kegiatan"],
+    [...PELAKSANA, ""].map(p => [p || "Belum digolongkan", I.kegiatan.filter(k => (k?.pelaksana || "") === p).length]).filter(r => r[1])));
   t(`<p>Laporan situasi harian yang terbit ${ini}: ${typeof I.laporan_situasi === "number" ? `<b>${n(I.laporan_situasi)}</b>` : kosong()}</p>`);
   t(sub("Tindak lanjut kaji ulang pasca-kejadian")); t(blokKaji(A));
   t(sub("Dokumentasi")); t(dokumentasi(I, ctx, "bab6"));
@@ -427,7 +431,7 @@ function blokBulanan(A, I, ctx) {
   t(temuan((pilih7 || A.usulan_temuan || []).slice(0, 8), !pilih7));
   t(`<div class="lbk-arahan"><b>Arahan yang dimohon</b>${isi(I.arahan) ? paragraf(I.arahan) : `<p>${kosong()}</p>`}</div>`);
   t(teksStaf(I.penutup, "belum diisi: penutup"));
-  t(`<div class="lbk-ttd"><p>${isi(I.kota) ? esc(I.kota) : kosong("kota")}, ${isi(I.tanggal) ? esc(tgl(I.tanggal) || I.tanggal) : kosong("tanggal")}</p>
+  t(`<div class="lbk-ttd"><p>${isi(I.kota) ? esc(I.kota) : kosong("belum diisi: kota")}, ${isi(I.tanggal) ? esc(tglAtau(I.tanggal, I.tanggal)) : kosong("belum diisi: tanggal")}</p>
     <p>Kepala Badan Nasional Penanggulangan Bencana</p><div class="ruang"></div><p><b class="lbk-kepala">${esc(H.KEPALA_BNPB)}</b></p></div>`);
 
   /* Lampiran */
@@ -460,7 +464,7 @@ function rekapSiaran(A, No, bulan) {
   const bp = {v: "belum dipanen", cls: "tk"};
   return tabel(No.tabel(), `Siaran pers BNPB per bulan menurut usulan pelaksana, ${bulan}`, ["Bulan", "Siaran pers", ...PELAKSANA, "Belum digolongkan", "Laporan situasi"],
     kg.bulan.map(x => x.siaran == null ? [tgl(x.bulan), bp, bp, bp, bp, bp, bp]
-      : [tgl(x.bulan), x.siaran, ...PELAKSANA.map(p => x.pelaksana?.[p] ?? ""), x.pelaksana?.belum_digolongkan ?? "", x.situasi]),
+      : [tgl(x.bulan), x.siaran, ...PELAKSANA.map(p => tk(x.pelaksana?.[p])), tk(x.pelaksana?.belum_digolongkan), x.situasi]),
     {sumber: "Daftar siaran pers bnpb.go.id; pelaksana adalah usulan mesin dari judul, bukan kegiatan yang dipilih staf"});
 }
 
@@ -535,8 +539,10 @@ function blokRingkas(A, I, ctx) {
     harian ? {w: "data", v: n(b2.sebelumnya?.hot), ket: "hotspot kemarin"} : {w: "karhutla", v: n(b2.puncak?.hot), ket: `puncak harian, ${tgl(b2.puncak?.tanggal)}`},
     harian ? {w: "data", v: H.angka(b2.rerata_7?.hot, 1), ket: "rerata hotspot per hari, 7 hari sebelumnya"} : {w: "data", v: n(b2.sebelumnya?.hot), ket: "hotspot minggu sebelumnya"},
     {w: "erupsi", v: ha(b2.belum), ket: `belum padam pada ${tgl(b2.akhir?.tanggal)}`}]));
-  if (!harian) t(gambar(No.gambar(), `Hotspot harian, ${nama}`, batang((b2.harian || []).map(h => ({x: String(+h.tanggal.slice(8)), judul: tgl(h.tanggal), v: h.hot ?? null, kosong: "-",
+  if (!harian) t(gambar(No.gambar(), `Hotspot harian, ${nama}`, batang((b2.harian || []).map(h => ({x: String(+h.tanggal.slice(8)), judul: tgl(h.tanggal), v: h.hot ?? null, kosong: "tanpa data",
     warna: h.tanggal === b2.puncak?.tanggal ? "--lb-merah" : "--lb-oranye"}))), {sumber: SKAR}));
+  /* peta ringkas mingguan (PRD 2, sisa LB-11): kelas hotspot per provinsi dari berkas angka yang sama dengan bulanan */
+  if (!harian && (b2.prov || []).some(p => p.kelas != null)) t(gambar(No.gambar(), `Sebaran hotspot per provinsi, ${nama}`, peta(ctx.geo, A), {legenda: legendaKelas(A), sumber: SKAR}));
   const pk = (b2.prov || []).filter(p => p.hot > 0).slice(0, harian ? 8 : 10);
   if (pk.length) t(tabel(No.tabel(), `Hotspot, belum padam, dan laporan karhutla DIBI per provinsi, ${nama}`, ["Provinsi", "Hotspot", "Belum padam (ha)", "Laporan karhutla DIBI"],
     pk.map(p => [p.nama, p.hot, {v: H.luas(p.belum), n: true}, p.dibi_karhutla]), {sumber: `${SKAR}; ${SDIBI}. Dua sumber berdampingan, tidak dijumlah; luas adalah perkiraan sistem`}));
@@ -607,11 +613,24 @@ function blokRingkas(A, I, ctx) {
     if ((p.catatan || []).length) t(`<div class="lbk-catat">${p.catatan.map(x => `<p>${esc(x)}</p>`).join("")}</div>`);
   }
 
+  /* harian (K10): pernyataan resmi BMKG bertingkat yang masanya mencakup tanggal sasaran, dari tangga.json; terpisah dari prediksi model */
+  if (harian) {
+    const bk = p.bmkg || {};
+    t(sub("Pernyataan BMKG"));
+    if (bk.status !== "ok") t(`<p>${kosong(bk.status === "basi" ? "pernyataan BMKG yang terbit bukan untuk tanggal ini" : "pernyataan BMKG belum tersedia")}</p>`);
+    else if (!(bk.sumber || []).length) t(`<p>Berkas terbit ${esc(tgl(bk.terbit))} tidak memuat pernyataan BMKG bertingkat yang masanya mencakup ${esc(tgl(bk.untuk))}.</p>`);
+    else for (const g of bk.sumber) t(tabel(No.tabel(), `${g.nama || "Pernyataan BMKG"}, masanya mencakup ${tgl(bk.untuk)}`, ["Wilayah", "Tingkat", "Masa", "Pernyataan"],
+      (g.pernyataan || []).map(x => [x.nama || (x.wilayah === "prov" ? prov(x.kode) : `kab/kota ${x.kode}`), x.label || "", x.masa || "", x.kalimat || ""]),
+      {sumber: `${g.lembaga || "BMKG"}${g.terbit ? `, terbit ${tgl(g.terbit)}` : ""}`}));
+    if (bk.status === "ok" && (bk.sumber || []).length) t(`<div class="lbk-catat"><p>Tingkat berlaku untuk seluruh masa pernyataan, bukan khusus ${esc(tgl(bk.untuk))}.</p></div>`);
+    if (bk.status === "ok" && bk.tak_terbaca) t(`<div class="lbk-catat"><p>${n(bk.tak_terbaca)} pernyataan dilewati karena masanya tidak terbaca.</p></div>`);
+  }
+
   if (harian) { t = B(null, "Action plan", "data"); t(actionPlan(I, "bab1")); t(catatanStaf(I, "bab1")); return bab; }
 
   /* mingguan: kegiatan, lampiran */
   t = B(null, "Kegiatan minggu ini", "data", true);   // mengalir sesudah prakiraan, tanpa kertas baru
-  t(isi(I.kegiatan) ? tabel(No.tabel(), `Kegiatan BNPB, ${nama}`, ["Tanggal", "Kegiatan", "Lokasi", "Pelaksana"], I.kegiatan.map(k => [tgl(k.tanggal) || k.tanggal || "", k.kegiatan || "", k.lokasi || "", k.pelaksana || ""]))
+  t(isi(I.kegiatan) ? tabel(No.tabel(), `Kegiatan BNPB, ${nama}`, ["Tanggal", "Kegiatan", "Lokasi", "Pelaksana"], I.kegiatan.map(k => [tglAtau(k.tanggal, k.tanggal || ""), k.kegiatan || "", k.lokasi || "", k.pelaksana || ""]), {sumber: "Daftar siaran pers bnpb.go.id, dipilih staf"})
     : `<p>${kosong("belum ada kegiatan dipilih")}</p>`);
   t = B(null, "Lampiran", "data");
   t(tabel(No.tabel(), `Kejadian bencana alam per provinsi dan jenis, ${nama}`, ["Provinsi", ...JENIS.map(j => ({karhutla: "Karhutla", cuaca_ekstrem: "Cuaca ekstrem", gelombang: "Gelombang pasang", erupsi: "Erupsi"}[j] || L[j] || j)), "Jumlah"],
@@ -644,6 +663,7 @@ function taruh(ctx, html) {
   ctx.badan.append(...simpul);
   if (!penuh(ctx.badan)) return;
   if (simpul.length === 1 && simpul[0].classList.contains("lbk-tb")) return pecahTabel(ctx, simpul[0]);
+  if (simpul.length === 1 && simpul[0].tagName === "UL") return pecahDaftar(ctx, simpul[0]);
   if (ctx.badan.children.length > simpul.length) pindah(ctx, simpul);
 }
 /* blok pindah ke kertas baru; subjudul yang tertinggal di dasar kertas ikut pindah */
@@ -654,9 +674,31 @@ function pindah(ctx, simpul) {
 }
 /* tabel lebih panjang dari sisa kertas: baris dipecah ke kertas berikutnya dengan kepala kolom diulang dan judul "(lanjutan)";
    baris sumber hanya di potongan terakhir. Kurang dari 3 baris muat: seluruh tabel pindah ke kertas baru. */
+/* daftar butir panjang (kegiatan di Lampiran, sampai 200) dipecah antarhalaman dengan pola pecahTabel: sekali ukur, lepas sekaligus */
+function pecahDaftar(ctx, el) {
+  while (penuh(ctx.badan)) {
+    const butir = [...el.children], sisa = [];
+    const lebih = ctx.badan.scrollHeight - ctx.badan.clientHeight, tinggi = butir.map(x => x.offsetHeight);
+    for (let i = butir.length - 1, jml = 0; i > 0 && jml < lebih; i--) { jml += tinggi[i]; sisa.unshift(butir[i]); }
+    sisa.forEach(x => x.remove());
+    while (penuh(ctx.badan) && el.children.length > 1) { const r = el.lastElementChild; r.remove(); sisa.unshift(r); }
+    if (penuh(ctx.badan)) {
+      el.append(...sisa);
+      if (ctx.badan.children.length === 1) return;   // sudah sendirian di kertas: tidak bisa lebih kecil
+      pindah(ctx, [el]); continue;
+    }
+    if (!sisa.length) return;
+    const lanjut = el.cloneNode(false); lanjut.append(...sisa);
+    ctx.badan = kertas(ctx); ctx.badan.append(lanjut); el = lanjut;
+  }
+}
 function pecahTabel(ctx, el) {
   while (penuh(ctx.badan)) {
-    const tb = el.querySelector("tbody"), sisa = [];
+    const tb = el.querySelector("tbody"), sisa = [], baris = [...tb.rows];
+    /* satu kali ukur: tinggi tiap baris dan kelebihan kertas, lalu lepas sekaligus; loop satu-satu di bawah hanya pengaman */
+    const lebih = ctx.badan.scrollHeight - ctx.badan.clientHeight, tinggi = baris.map(x => x.offsetHeight);
+    for (let i = baris.length - 1, jml = 0; i > 2 && jml < lebih; i--) { jml += tinggi[i]; sisa.unshift(baris[i]); }
+    sisa.forEach(x => x.remove());
     while (penuh(ctx.badan) && tb.rows.length > 3) { const r = tb.lastElementChild; r.remove(); sisa.unshift(r); }
     if (penuh(ctx.badan)) {
       tb.append(...sisa);
@@ -682,8 +724,9 @@ export async function susun(akar, A, I = {}, {versi = 0, periode = "bulanan", ko
   s.innerHTML = `<div style="display:flex;flex-direction:column;gap:4mm"><div class="lbk-logo"><img src="/img/logo-kris.png" alt="KRIS" width="220" height="51"><img src="/lapor/lambang-bnpb.png" alt="BNPB" width="51" height="51"></div>
     <span class="lbk-pil">Laporan ${periode === "tahunan" ? "tahunan" : "bulanan"} Kepala BNPB</span><h1>Laporan Bencana ${esc(ctx.nama)}</h1><div class="lbk-sub">Kepada Presiden Republik Indonesia</div></div>
     <div class="lbk-foto-sampul">${fotoS ? `<img alt="${esc(fotoS.ket)}" src="${srcFoto(ctx, fotoS.id)}" style="width:100%;height:100%;object-fit:cover;border-radius:2mm">` : kosong("foto sampul belum dipilih")}</div>
+    ${fotoS ? `<div class="lbk-sumber">${isi(fotoS.ket) ? esc(fotoS.ket) : kosong("keterangan belum diisi")}, foto: ${isi(fotoS.kredit) ? esc(fotoS.kredit) : kosong("kredit belum diisi")}</div>` : ""}
     <dl class="lbk-dl"><dt>Kepada</dt><dd>Presiden Republik Indonesia</dd><dt>Dari</dt><dd>Kepala Badan Nasional Penanggulangan Bencana,<br><span class="lbk-kepala">${esc(H.KEPALA_BNPB)}</span></dd>
-    <dt>Tempat dan tanggal</dt><dd>${isi(I.kota) ? esc(I.kota) : kosong("kota")}, ${isi(I.tanggal) ? esc(tgl(I.tanggal) || I.tanggal) : kosong("tanggal")}</dd>
+    <dt>Tempat dan tanggal</dt><dd>${isi(I.kota) ? esc(I.kota) : kosong("belum diisi: kota")}, ${isi(I.tanggal) ? esc(tglAtau(I.tanggal, I.tanggal)) : kosong("belum diisi: tanggal")}</dd>
     <dt>Versi</dt><dd>${versi > 0 ? `Versi ${n(versi)}, dibekukan` : "Draf, belum dibekukan"}</dd></dl>`;
   /* daftar isi dan tentang laporan */
   ctx.badan = kertas(ctx);
@@ -693,12 +736,13 @@ export async function susun(akar, A, I = {}, {versi = 0, periode = "bulanan", ko
   taruh(ctx, `<h2 style="margin-top:4mm">Tentang laporan ini</h2>`);
   taruh(ctx, `<p>Angka di laporan ini dihitung mesin dari sumber di tabel berikut, dirakit ${esc(waktu(A.dirakit))}. Kalimat pembuka, <i>action plan</i>, dukungan, arahan, kegiatan, dan foto ditulis atau dipilih staf BNPB.
     ${versi > 0 ? `Ini versi ${n(versi)} yang sudah dibekukan.` : "Ini draf yang belum dibekukan; angkanya masih bisa berubah bila sumber diperbarui."}</p>`);
-  taruh(ctx, tabel(null, "Sumber data dan tanggal tarik", ["Sumber", "Tanggal tarik", "Keadaan"], Object.entries(src).map(([k, v]) => [NAMA_SUMBER[k] || k, tgl(v.tarik) || {v: "tidak diketahui", cls: "tk"},
+  taruh(ctx, tabel(null, "Sumber data dan tanggal tarik", ["Sumber", "Tanggal tarik", "Keadaan"], Object.entries(src).map(([k, v]) => [NAMA_SUMBER[k] || k, tglAtau(v.tarik, TK),
     (KEADAAN[v.status] || v.status || "") + (v.status === "sebagian" && v.hari != null ? `, ${n(v.hari)} dari ${n(v.hari_rentang)} hari` : "")])));
   /* bab */
   const toc = [];
   for (const b of blokBulanan(A, I, ctx)) {
     ctx.badan = kertas(ctx);
+    await new Promise(res => setTimeout(res));   // beri napas ke klik dan gulir antar bab
     const [no, judul, warna] = b.bab;
     toc.push([no ? `Bab ${no} ${judul}` : judul, akar.children.length]);
     taruh(ctx, pembukaBab(no, judul, warna));
@@ -735,7 +779,7 @@ function susunRingkas(ctx, A, I) {
   toc.push(["Tentang laporan ini", akar.children.length]);
   taruh(ctx, `<p>Angka di laporan ini dihitung mesin dari sumber di tabel berikut, dirakit ${esc(waktu(A.dirakit))}. Kalimat pembuka, <i>action plan</i>${harian ? "" : ", temuan, dan kegiatan"} ditulis atau dipilih staf BNPB.
     ${harian ? "Angka DIBI hari kemarin masih bertambah pada pagi hari laporan dirakit, jadi versi baru bisa dibekukan kapan saja. " : ""}${ctx.versi > 0 ? `Ini versi ${n(ctx.versi)} yang sudah dibekukan.` : "Ini draf yang belum dibekukan; angkanya masih bisa berubah bila sumber diperbarui."}</p>`);
-  taruh(ctx, tabel(null, "Sumber data dan tanggal tarik", ["Sumber", "Tanggal tarik", "Keadaan"], Object.entries(src).map(([k, v]) => [NAMA_SUMBER[k] || k, tgl(v.tarik) || TK,
+  taruh(ctx, tabel(null, "Sumber data dan tanggal tarik", ["Sumber", "Tanggal tarik", "Keadaan"], Object.entries(src).map(([k, v]) => [NAMA_SUMBER[k] || k, tglAtau(v.tarik, TK),
     (KEADAAN[v.status] || v.status || "") + (v.status === "sebagian" && v.hari != null ? `, ${n(v.hari)} dari ${n(v.hari_rentang)} hari` : "")])));
   const hal = [...akar.querySelectorAll(".lbk-kertas")];
   hal.forEach((k, i) => { k.querySelector(".lbk-hal").textContent = `Halaman ${i + 1} dari ${hal.length}`; });
@@ -806,7 +850,7 @@ function calonIsian(A, I) {
     <p class="lbk-h">Centang untuk memasukkan ke laporan. Pelaksana dan lokasi diusulkan mesin dari judul; sunting di baris kegiatan.</p>
     ${cal.length ? cal.map((c, i) => { const on = dipilih.has(c.tautan);
       return `<label class="lbk-u"><input type="checkbox" data-calon="${i}"${on ? " checked" : ""}${penuh && !on ? " disabled" : ""}>
-        <span>${esc(tgl(c.tanggal) || c.tanggal)}, ${esc(c.judul)}</span><small>${esc(c.pelaksana || "belum digolongkan")}${c.lokasi ? `, ${esc(c.lokasi)}` : ""}</small></label>`; }).join("")
+        <span>${esc(tglAtau(c.tanggal, c.tanggal))}, ${esc(c.judul)}</span><small>${esc(c.pelaksana || "belum digolongkan")}${c.lokasi ? `, ${esc(c.lokasi)}` : ""}</small></label>`; }).join("")
       : `<p class="lbk-h">Tidak ada siaran pers pada periode ini.</p>`}</fieldset>`;
 }
 const kegiatanIsian = (A, I) => daftarIsian(I, "kegiatan", calonIsian(A, I));
@@ -816,8 +860,8 @@ function temuanIsian(A, I, nama) {
   const dipilih = new Set(xs.map(t => t?.kode).filter(Boolean));
   return `<div class="lbk-daftar" data-daftar="${nama}"><p class="lbk-h">Pilih paling banyak ${maks}. Usulan mesin memakai angka dari berkas angka; kalimatnya boleh disunting. Temuan yang ditulis sendiri wajib berangka dan bersumber.</p>
     <fieldset class="lbk-usul"><legend>Usulan mesin</legend>${usul.length ? usul.map(u => { const on = dipilih.has(u.kode);
-      return `<label class="lbk-u"><input type="checkbox" data-usul="${nama}" value="${esc(u.kode)}"${on ? " checked" : ""}${penuhT && !on ? " disabled" : ""}>
-        <span><span class="lbk-tg" style="${w(u.pil)}">${esc(u.pil || "temuan")}</span>${esc(u.kalimat || "")}</span><small>Sumber: ${esc(u.sumber || "tidak diketahui")}</small></label>`; }).join("")
+      return `<label class="lbk-u" title="${esc(u.sumber || "tidak diketahui")}"><input type="checkbox" data-usul="${nama}" value="${esc(u.kode)}"${on ? " checked" : ""}${penuhT && !on ? " disabled" : ""}>
+        <span><span class="lbk-tg" style="${w(u.pil)}">${esc(u.pil || "temuan")}</span>${esc(u.kalimat || "")}</span></label>`; }).join("")
       : `<p class="lbk-h">Berkas angka ini tidak memuat usulan temuan.</p>`}</fieldset>
     <p class="lbk-lbl">Dipilih: ${xs.length} dari ${maks}</p>
     ${xs.map((t, i) => `<div class="lbk-baris"><div class="lbk-baris-k"><b>Temuan ${i + 1}</b><span>${t?.kode ? `usulan mesin ${esc(t.kode)}` : "ditulis staf"}</span>
@@ -999,7 +1043,7 @@ async function mulai() {
       const jml = await susun($("#lbkKertas"), A, S.I, {versi: S.versi, periode, kode, geo: await geoJanji});
       const kurang = daftarKurang(), hs = hariSejak();
       tampilKurang(kurang);
-      st(`${S.versi > 0 ? `Beku versi ${S.versi}` : "Draf"}, angka DIBI tarik ${tgl(A.sumber?.dibi?.tarik) || "tidak diketahui"}${hs != null ? ` (${n(hs)} hari sesudah akhir periode)` : ""}, dirakit ${waktu(A.dirakit)}. ${jml} halaman A4.` +
+      st(`${S.versi > 0 ? `Beku versi ${S.versi}` : "Draf"}, angka DIBI tarik ${tgl(A.sumber?.dibi?.tarik)}${hs != null ? ` (${n(hs)} hari sesudah akhir periode)` : ""}, dirakit ${waktu(A.dirakit)}. ${jml} halaman A4.` +
         (S.versi === 0 && hs != null && hs < 7 ? " DIBI ditarik kurang dari 7 hari sesudah akhir periode, jadi angkanya masih bisa bertambah." : ""));
       $("#lbkCetak").disabled = false;
     } finally { sedang = false; if (lagi) { lagi = false; gambarUlang(); } }
@@ -1009,8 +1053,16 @@ async function mulai() {
   const gambarIsian = () => { fs.querySelectorAll(":scope > :not(legend)").forEach(x => x.remove()); fs.insertAdjacentHTML("beforeend", kartuIsian(S.A, S.I, periode, {periode, kode, versi: S.versi})); $(".lbk-isian").hidden = false; aturMode(); };
   const gambarDaftar = nama => {
     const lamaEl = fs.querySelector(`[data-daftar="${nama}"]`); if (!lamaEl) return;
-    const t = document.createElement("template"); t.innerHTML = nama.startsWith("temuan") ? temuanIsian(S.A, S.I, nama) : nama === "foto" ? fotoIsian(S.I, {periode, kode, versi: S.versi}) : nama === "kegiatan" ? kegiatanIsian(S.A, S.I) : daftarIsian(S.I, nama);
-    const baru = t.content.firstElementChild; lamaEl.replaceWith(baru); return baru;
+    /* kegiatan: daftar calon (ratusan baris) dipertahankan, hanya status centang diselaraskan */
+    const lamaU = nama === "kegiatan" ? lamaEl.querySelector(".lbk-usul") : null;
+    const t = document.createElement("template"); t.innerHTML = lamaU ? daftarIsian(S.I, nama, "<i data-slot></i>") : nama.startsWith("temuan") ? temuanIsian(S.A, S.I, nama) : nama === "foto" ? fotoIsian(S.I, {periode, kode, versi: S.versi}) : nama === "kegiatan" ? kegiatanIsian(S.A, S.I) : daftarIsian(S.I, nama);
+    const baru = t.content.firstElementChild;
+    if (lamaU) {
+      const cal = S.A.kegiatan?.calon || [], dipilih = new Set((S.I.kegiatan || []).map(k => k?.tautan).filter(Boolean)), penuhK = (S.I.kegiatan || []).length >= DAFTAR.kegiatan.maks;
+      lamaU.querySelectorAll("input[data-calon]").forEach(c => { const on = dipilih.has(cal[+c.dataset.calon]?.tautan); c.checked = on; c.disabled = penuhK && !on; });
+      baru.querySelector("[data-slot]").replaceWith(lamaU);
+    }
+    lamaEl.replaceWith(baru); return baru;
   };
 
   /* isian: satu pendengar per jenis peristiwa (delegasi); hanya mengubah memori dan bagian kecil, pratinjau lewat jadwal() */

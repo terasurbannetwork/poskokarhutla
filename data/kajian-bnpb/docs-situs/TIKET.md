@@ -38,3 +38,19 @@ DC-07 dan DC-12 diulang atas halaman baru setelah DC-14
 
 Tiket DC-00 harus selesai sebelum folder `public/docs` atau `scripts/docs` dibuat; gerbang paket modul menolak
 folder baru tanpa bagian baca-dulu. DC-10 dan DC-06 menunggu jawaban pemilik atas Q4 dan Q5.
+
+## Status 1 Des 2026
+
+Diperiksa dari commit 65b174a63 dan berkas: `scripts/docs/bangun.py`, `public/docs/`, `src/docs_rute.js`, `tests/docs/*`, `docs/centurisk97/peta.json`.
+
+| Tiket | Status | Keterangan |
+| --- | --- | --- |
+| DC-00 sampai DC-04 | selesai | 65b174a63 |
+| DC-05 | sebagian | uji di `tests/docs/` ada; skrip `npm run uji:docs` belum ada di `package.json` |
+| DC-06 | belum | alias `docs.centurisk97.id` tidak ditemukan di `src/docs_rute.js` |
+| DC-07 | belum terverifikasi | pemeriksaan isi per modul |
+| DC-08 | belum | langkah `bangun.py --cek` belum ada di workflow |
+| DC-09 | belum | tautan Docs di kaki situs belum ditemukan |
+| DC-10 | tertahan | versi Inggris menunggu jawaban Q4 |
+| DC-11, DC-12, DC-19 | belum terverifikasi | pemeriksaan kesegaran, keamanan, awam |
+| DC-13 sampai DC-18 | selesai | `docs/centurisk97/peta.json`, bagian Panduan dan Pengembang, generator dan uji ada (002682c01 membangun ulang) |

@@ -336,7 +336,8 @@ uji("dummy: hanya Super Admin, isi berangka di semua tab, staf nyata tidak melih
   const d = (await api("GET", P + "data", undefined, ADMIN)).j;
   assert.equal(d.super, true);
   const items = d.gudang.flatMap(g => g.items);
-  assert.ok(items.some(x => x.kedaluwarsa && x.kedaluwarsa < "2026-11-09") && items.some(x => x.kedaluwarsa && x.kedaluwarsa > "2026-11-09"), "kedaluwarsa lewat dan belum");
+  const hariIni = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);   // dummy bertanggal relatif ke hari ini (WIB); tanggal tetap 2026-11-09 gagal sejak 30 Nov
+  assert.ok(items.some(x => x.kedaluwarsa && x.kedaluwarsa < hariIni) && items.some(x => x.kedaluwarsa && x.kedaluwarsa > hariIni), "kedaluwarsa lewat dan belum");
   assert.ok(items.some(x => x.rusak > 0) && items.some(x => x.kode_barang && x.nup && x.nilai && x.tahun && x.label), "rusak dan aset lengkap");
   assert.ok(items.some(x => x.label === "Belum") && items.some(x => x.label === "Permanen"));
   assert.deepEqual([...new Set(d.mutasi.map(m => m.jenis))].sort(), [...MUTASI].sort());

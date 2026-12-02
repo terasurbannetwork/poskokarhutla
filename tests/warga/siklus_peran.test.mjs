@@ -14,7 +14,8 @@ import {RUTE_SIKLUS_PINTU} from "../../src/siklus_pintu.js";
 import {RUTE_TIGAW} from "../../src/tiga_w.js";
 import {RUTE_LIFELINE} from "../../src/lifeline.js";
 import {RUTE_KAJI_ULANG} from "../../src/kaji_ulang.js";
-const RUTE_SIKLUS = {...RK, ...RUTE_SIKLUS_PAPARAN, ...RUTE_SIKLUS_KAJI, ...RUTE_SIKLUS_PULIH, ...RUTE_SIKLUS_RENKON, ...RUTE_SIKLUS_PINTU, ...RUTE_SIKLUS_DUMMY, ...RUTE_LIFELINE, ...RUTE_TIGAW, ...RUTE_KAJI_ULANG};
+import {RUTE_POS_KOMANDO} from "../../src/pos_komando.js";
+const RUTE_SIKLUS = {...RK, ...RUTE_SIKLUS_PAPARAN, ...RUTE_SIKLUS_KAJI, ...RUTE_SIKLUS_PULIH, ...RUTE_SIKLUS_RENKON, ...RUTE_SIKLUS_PINTU, ...RUTE_SIKLUS_DUMMY, ...RUTE_LIFELINE, ...RUTE_TIGAW, ...RUTE_KAJI_ULANG, ...RUTE_POS_KOMANDO};
 
 const U = await mulai("uji-sk-peran");
 const {DB, api, GET, POST, n} = U;
@@ -94,6 +95,25 @@ const RUTE = [   // [kunci, jalur uji, aktor yang BOLEH]
   ["POST /api/siklus/kejadian/:id/kaji-ulang/rekomendasi/status", `/kejadian/${ID}/kaji-ulang/rekomendasi/status`, "PD KO SA"],
   ["GET /api/siklus/kejadian/:id/kaji-ulang/rekomendasi/riwayat", `/kejadian/${ID}/kaji-ulang/rekomendasi/riwayat?nomor=1`, "PD KO PM SA MOD"],
   ["POST /api/siklus/kejadian/:id/kaji-ulang/sahkan", `/kejadian/${ID}/kaji-ulang/sahkan`, "KO SA"],
+  ["GET /api/siklus/posko", `/posko`, "PD KO PM SA MOD"],
+  ["GET /api/siklus/posko/:sid", `/posko/${SID}`, "PD KO PM SA MOD"],
+  ["POST /api/siklus/posko", `/posko`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/:sid/tutup", `/posko/${SID}/tutup`, "KO SA"],
+  ["POST /api/siklus/posko/:sid/jabatan", `/posko/${SID}/jabatan`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/:sid/periode", `/posko/${SID}/periode`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/periode/:sid/rencana", `/posko/periode/${SID}/rencana`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/periode/:sid/tutup", `/posko/periode/${SID}/tutup`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/periode/:sid/sahkan", `/posko/periode/${SID}/sahkan`, "KO SA"],
+  ["POST /api/siklus/posko/:sid/rapat", `/posko/${SID}/rapat`, "PD KO SA MOD"],
+  ["GET /api/siklus/posko/rapat/:sid", `/posko/rapat/${SID}`, "PD KO PM SA MOD"],
+  ["POST /api/siklus/posko/rapat/:sid/status", `/posko/rapat/${SID}/status`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/rapat/:sid/peserta", `/posko/rapat/${SID}/peserta`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/rapat/:sid/notulen", `/posko/rapat/${SID}/notulen`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/rapat/:sid/bekukan", `/posko/rapat/${SID}/bekukan`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/:sid/tugas", `/posko/${SID}/tugas`, "PD KO SA MOD"],
+  ["POST /api/siklus/posko/tugas/:sid/status", `/posko/tugas/${SID}/status`, "PD KO SA MOD"],
+  ["GET /api/siklus/posko/tugas/:sid/riwayat", `/posko/tugas/${SID}/riwayat`, "PD KO PM SA MOD"],
+  ["GET /api/siklus/posko/beku/:n", `/posko/beku/1`, "PD KO PM SA MOD"],
   ["GET /api/siklus/org", "/org", "PD KO PM SA MOD"],
   ["POST /api/siklus/org", "/org", "PD KO SA"],
 ];

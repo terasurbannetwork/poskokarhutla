@@ -34,6 +34,7 @@ import {RUTE_BANGUNAN} from "./bangunan.js";
 import {RUTE_RISIKO7} from "./risiko7.js";
 import {RUTE_PENDATAAN} from "./pendataan.js";
 import {RUTE_ALUN} from "./alun.js";
+import {RUTE_ALUN_INSTANSI} from "./alun_instansi.js";
 import {RUTE_MASUK} from "./masuk.js";
 import {RUTE_MASUK_UNDANG} from "./masuk_undang.js";
 import {RUTE_RISET} from "./riset.js";
@@ -41,6 +42,7 @@ import {RUTE_MEJA, segarkanRingkas} from "./meja.js";
 import {RUTE_PENGUNGSIAN_TITIK} from "./pengungsian_titik.js";
 import {RUTE_ORANG_TINJAU} from "./orang_tinjau.js";
 import {RUTE_PENGINGAT, buatPengingat, buatPengingatPrioritas} from "./pengingat.js";
+import {pengingatPosko} from "./pos_komando_ingat.js";
 import {RUTE_OPS, nilaiDropTertunda} from "./operasi_lapangan.js";
 import {RUTE_INSTANSI, catatKerja, tugasBaruDariBerkas, bersihkanInstansi, akunMenu, akunDariProfil, wilayahBpbd, kukiProfilBasi, kukiHapusProfil} from "./instansi.js";
 import {RUTE_PENUGASAN, halamanLacak} from "./penugasan.js";
@@ -101,6 +103,7 @@ import {RUTE_OPERASI} from "./operasi_udara.js";
 import {RUTE_ISIAN} from "./operasi_isian.js";
 import {RUTE_PB} from "./pb_isian.js";
 import {RUTE_PB_DOK} from "./pb_dokumen.js";
+import {RUTE_PB_MISI} from "./pb_misi.js";
 import {RUTE_PB_RINGKAS} from "./pb_ringkas.js";
 import {RUTE_SEMAI} from "./operasi_semai.js";
 import {RUTE_JARAK_PANDANG} from "./jarak_pandang.js";
@@ -627,6 +630,7 @@ const RUTE = {
   ...RUTE_RELAWAN,
   ...RUTE_LAPANGAN,   // modul Pegawai dan Relawan Lapangan: petugas + panel (src/lapangan.js, migrasi 0095)
   ...RUTE_ALUN,
+  ...RUTE_ALUN_INSTANSI,   // Alun-alun Terpadu: kotak masuk, balasan lembaga, status, tanda akun instansi (src/alun_instansi.js, migrasi 0150)
   ...RUTE_MASUK,   // Satu Pintu Masuk: kode WA, sesi akun umum (src/masuk.js, paket data/kajian-bnpb/pintu-masuk/)
   ...RUTE_MASUK_UNDANG,   // Pintu Masuk PM-09 sampai PM-12: anggota, email dinas, undangan berantai, papan aktivasi (src/masuk_undang.js)
   ...RUTE_RISET,
@@ -685,6 +689,7 @@ const RUTE = {
   ...RUTE_PB_RINGKAS,   // paritas bencana: papan status darurat dari logbook_sk (src/pb_ringkas.js)
   ...RUTE_SEGEL,   // segel dokumen: GET /api/verifikasi/<kode> publik (src/segel.js, migrasi 0171-0172)
   ...RUTE_PB_DOK,   // paritas bencana: dokumen sitrep, renops, laporan KIB (src/pb_dokumen.js, migrasi 0131)
+  ...RUTE_PB_MISI,   // misi udara: flight plan per jenis misi dan hasilnya (src/pb_misi.js, migrasi 0193)
   ...RUTE_PB,   // paritas bencana: sarana dan fasilitas sasaran (src/pb_isian.js, migrasi 0130)
   ...RUTE_LAPORAN_KARHUTLA,   // Laporan Karhutla otomatis: draf, kirim, verifikasi, kunci, ralat, snapshot (src/laporan_karhutla.js)
   ...RUTE_PANTAU,   // Meja Pantau: antrean kerja harian staf (src/pantau.js)
@@ -1060,6 +1065,7 @@ const W = {
       if (m === 46) try { console.log("adsb", JSON.stringify(await panenAdsb(env, sekarang))); } catch (e) { console.error("adsb", e?.message); }   // tiap jam menit 46; 7 permintaan berjeda 1,1 dtk (adsb.fi); migrasi 0086 belum jalan = dilewati
       /* peringatan dini warga Pantau Bencana (PW-07): menit 29 tiap jam; murah saat diam (satu baca pw_kendali + prediksi.json bertembolok); tanpa kunci VAPID warga langsung lewat */
       if (m === 29) try { const h = await peringatanTiapMenit(env, sekarang); if (h.peristiwa || h.kirim) console.log("peringatan warga", JSON.stringify(h)); } catch (e) { console.error("peringatan warga", e?.message); }   // sekali per jam (anggaran cron akun Free); paling banyak 40 notifikasi per putaran
+      if (m === 10) try { const h = await pengingatPosko(env, sekarang); if (h.kirim) console.log("pengingat posko", JSON.stringify(h)); } catch (e) { if (!/no such (table|column)/i.test(e?.message || "")) console.error("pengingat posko", e?.message); }   // PO-09: 07.10 dan 15.10 WIB (jam di luar itu pulang tanpa kueri); migrasi 0194 belum jalan = dilewati
       if (m === 17) try { await bersihPeringatanLapor(env, sekarang); } catch (e) { console.error("bersih peringatan", e?.message); }
       if (m === 17) try { await bersihSemua(env, sekarang); } catch (e) { console.error("bersih", e?.message); }
     }

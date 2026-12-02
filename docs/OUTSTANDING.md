@@ -1,7 +1,38 @@
-# Outstanding: Pantau Bencana (per 25 Okt 2026)
+# Outstanding: Pantau Bencana (per 25 Okt 2026, diperiksa ulang 1 Des 2026)
 
 Daftar pekerjaan yang masih terbuka. Coret atau hapus baris saat selesai. Bagian C belum diverifikasi ulang
 (dari catatan sesi lama); cek dulu sebelum dikerjakan.
+
+## 0. Pemeriksaan ulang 1 Des 2026 (Claude, tanpa sesi pemilik)
+
+Cara: dicek dari berkas di folder kerja (kode, migrasi, paket dokumen). `git` tidak bisa dipakai: `.git/objects/pack` berisi 5.933 pack
+(clone parsial `blob:none`), sehingga git di VM gagal "Too many open files". Di Mac jalankan `git maintenance run --task=gc` atau
+`git repack -a -d`, lalu B1 dan B3 bisa dicek dengan `git log origin/main..` dan `git status`.
+
+Dikerjakan hari ini (belum di-commit, tinjau dulu):
+
+| # | Perubahan | Bukti |
+|---|---|---|
+| G1 | `tests/agen/fixtures/peta-data-utang.json`: utang yatim `public/banjir/data/model_bahaya.json` sudah lunas, dihapus (ratchet hanya menyusut) | `node --test tests/agen/gerbang-peta-data.test.mjs` 6/6 |
+| G2 | `public/bnpb/pantau_kabar.js` dan `.css`: legenda di atas peta bisa digeser lewat kepala "Status" (pola `geserPanel` /bnpb/data-bencana; klik ganda mengembalikan; hanya layar lebar) | `gerbang-panel-geser` 2/2, `gerbang-token-warna` 3/3, `node --check`. Belum dilihat di layar: tinjau di localhost:8800 |
+| G3 | `tests/agen/fixtures/peta_situs_nyata.mjs`: berkas yang ditahan `public/.assetsignore` bukan halaman nyata (prototipe Pantau Kabar KB-01 tidak lagi menggagalkan gerbang sebelum KB-05) | `gerbang-peta-situs` 7/7, `tests/warga/peta_situs.test.mjs` 17/17 |
+| G4 | `wrangler.warga.jsonc`: blok `assets` disamakan dengan produksi (`run_worker_first`) dan pesan "salin ke wrangler.jsonc" dibuang; gerbang baru di `tests/agen/gerbang-wrangler.test.mjs` | `gerbang-wrangler` 4/4 |
+| G5 | `rangler.jsonc` (salinan salah ketik) dan berkas kosong `no` dipindah ke `_to_delete/` (masuk `.gitignore`); hapus sendiri bila setuju | - |
+| G5b | `.claude/ilmu-agent/KATALOG.md` basi terhadap roster, dibangun ulang dengan `npm run agents:build` | `gerbang-ilmu-agent` 8/8 |
+
+Temuan baru yang perlu keputusan pemilik:
+
+| # | Temuan | Usulan |
+|---|---|---|
+| G6 | Repo publik memuat `.claude/cadangan-akun/` (memori 10 proyek, termasuk repo lain) dan `.claude/ilmu-agent/prompt/*.jsonl` (prompt pemilik). `samarkan()` hanya menyamarkan email, nomor HP, NIK | Pindah ke repo privat atau `.gitignore`, lalu bersihkan riwayat |
+| G7 | Staging (`terbit.yml`, `--preview-alias staging`) memakai D1 dan R2 produksi | D1/R2 terpisah untuk staging, atau staging hanya baca |
+| G8 | Sandi staf `sha256(garam + sandi)` satu putaran; aman untuk sandi acak 16 huruf, lemah untuk sandi yang diganti staf | PBKDF2 (WebCrypto) dengan migrasi saat masuk berikutnya |
+| G9 | `npm run uji` di VM Cowork gagal massal karena batas berkas terbuka di folder tersambung (EMFILE), bukan karena kode | Jalankan uji penuh di Mac |
+
+Yang menunggu pemilik atau pihak luar (tidak bisa dikerjakan agent): A1-A5, A7 (keputusan), A0.1 (unduh BIG ±1,8 GB),
+B1, B3, C1-C3, C5 (token Earthdata, habis ~11 Des), D3-D9 (jawaban sesi lama), E5-E8, PB-65.3 (masuk dulu), PB-65.4 (lisensi sumber).
+C7 dan C8: tab registry dan kamus `public/i18n/en.json` (9.659 entri) sudah ada; audit kebocoran bahasa terakhir 15 Okt
+(`scripts/i18n/laporan.json`) perlu crawl ulang; arsip nowcast per jam dan cache kekeringan di `data.yml` belum ada.
 
 ## A. Metode karhutla (titik panas, luas, belum padam)
 
@@ -33,7 +64,7 @@ di BIG, wilayahnya ikut distrik induk. Nasional: BIG 7.182 kecamatan, Kemendagri
 | # | Pekerjaan | Status |
 |---|---|---|
 | B1 | Commit belum di-push | `c1451791` (deck Penanganan Karhutla, sesi lain), `7db7591c` (riset luas resmi) |
-| B2 | Salinan nyasar sinkronisasi | `migrations/0053_kontak 2.sql` (jangan dipakai; hapus lewat higiene-repo) |
+| B2 | ~~Salinan nyasar sinkronisasi~~ SELESAI (dicek 1 Des 2026: `migrations/0053_kontak 2.sql` sudah tidak ada) | |
 | B3 | Berkas kajian BNPB mitigasi belum di-commit | `data/kajian-bnpb/naskah/mitigasi/*`, `keluaran/qa/*`, `rehab/` (milik sesi kajian) |
 
 ## D. Sesi yang mungkin mati di tengah (koneksi putus) atau berhenti di pertanyaan yang belum dijawab
@@ -43,8 +74,8 @@ hilang; belum dicek apakah pekerjaannya sempat dilanjutkan sesi lain.
 
 | # | Sesi | Keadaan |
 |---|---|---|
-| D1 | Sistem bisnis karbon dengan satelit (23 Okt) | Putus. Kerja otonom MRV karbon 15 jam; rancangan di `docs/karbon/RANCANGAN.md`. Hasil belum pernah ditinjau pemilik |
-| D2 | BNPB regulations knowledge system (22-23 Okt) | Putus. Pustaka Hukum `/bnpb/hukum`; cek migrasi D1 remote 0052 |
+| D1 | Sistem bisnis karbon dengan satelit (23 Okt) | Putus. Kerja otonom MRV karbon 15 jam; rancangan di `docs/karbon/RANCANGAN.md`. Hasil belum pernah ditinjau pemilik. 1 Des 2026: `docs/karbon/` tidak ada di repo ini; rancangan hilang atau di repo lain |
+| D2 | BNPB regulations knowledge system (22-23 Okt) | Putus. Pustaka Hukum `/bnpb/hukum`; cek migrasi D1 remote 0052. Dicek 1 Des 2026: `src/hukum.js` dan `migrations/0052_hukum.sql` ada; tinggal C3 |
 | D3 | Buat ID dalops (22 Okt) | Koneksi hilang di tengah jawaban; akun pemirsa dalops sudah dibuat menurut catatan |
 | D4 | Dashboard Karhutla dengan export otomatis (20 Okt) | Putus; terakhir bertanya "jalankan migrasi dan git push sekarang?" |
 | D5 | Laporan konsesi Kalimantan Selatan dan Tengah (19 Okt) | Putus (ECONNREFUSED); PDF konsesi semua PT Kalsel/Kalteng belum pernah ditinjau pemilik |
@@ -52,9 +83,9 @@ hilang; belum dicek apakah pekerjaannya sempat dilanjutkan sesi lain.
 | D7 | Pengaruh data karhutla (21 Okt) | Usulan belum dijawab: uji `vapour_pressure_deficit` sebagai fitur model sebaran |
 | D8 | API untuk koneksi data eksternal (23 Okt) | Putus; pertanyaan "poin 3 dibereskan sekalian?" belum dijawab |
 | D9 | Banjir, rob & longsor (18 Okt) | Putus; usulan "catat temuan untuk ketiganya" belum dijawab |
-| D10 | TERAS GIZ INMOTION komunikasi (12 Okt, ethtj) | Versi Indonesia untuk 13-15 Nov: "commit dan push ke main?" belum dijawab. Tenggat ETH4D 13-15 Nov 2026 |
-| D11 | Kenapa ga bisa (worth-it, 21 Okt) | Putus; spec tur denah 3D belum di-push |
-| D12 | Sesi pangantara / mbg-kdmp (Sep 2026) | Berhenti di usulan (cek-kelengkapan pangantara, `notification_feed()` dan `cermin-e2e` mbg-kdmp) |
+| D10 | TERAS GIZ INMOTION komunikasi (12 Okt, ethtj) | Versi Indonesia untuk 13-15 Nov: "commit dan push ke main?" belum dijawab. Tenggat ETH4D 13-15 Nov 2026. 1 Des 2026: tenggat lewat; hapus bila tidak dipakai lagi |
+| D11 | Kenapa ga bisa (worth-it, 21 Okt) | Putus; spec tur denah 3D belum di-push. Repo worth-it, bukan repo ini |
+| D12 | Sesi pangantara / mbg-kdmp (Sep 2026) | Berhenti di usulan (cek-kelengkapan pangantara, `notification_feed()` dan `cermin-e2e` mbg-kdmp). Repo lain, bukan repo ini |
 
 Hasil kerja yang sudah dibuat tapi belum pernah dikomentari pemilik (menurut catatan): kajian AIR final (DOCX/PDF 211 hlm +
 PPTX, 24 Okt), paparan Karhutla Jambi 241026, deck metode 25 Okt, laporan PDF konsesi semua PT Kalsel/Kalteng, rancangan
@@ -69,7 +100,7 @@ bisnis karbon, catatan prospektif mingguan model risiko 7 hari.
 | C3 | Migrasi D1 remote | 0052 hukum, 0053 kontak, 0054 kunci_api_konsesi: cek sudah jalan di D1 produksi |
 | C4 | Model risiko api 7 hari | Hanya akun login (eksperimental); publik setelah lolos catatan prospektif mingguan |
 | C5 | Token Earthdata | Habis sekitar 11 Des 2026, perpanjang |
-| C6 | Banjir | Rute worker `/banjir/laporan(-das)`, keputusan nama PT |
+| C6 | Banjir | Rute `/banjir/laporan.html` dan `/banjir/laporan-das.html` SUDAH ada di `src/peta_situs.js` (jalur .html sama dengan laporan bencana lain; dicek 1 Des 2026). Sisa: keputusan nama PT (pemilik) |
 | C7 | Cuaca ekstrem | Tab registry, en.json, arsip nowcast per jam |
 | C8 | Kekeringan | Cache data.yml, tab simulasi di registry, i18n |
 | C9 | Kajian BNPB mitigasi dan GD pipa / SIPPA | Dikerjakan sesi lain |
@@ -80,10 +111,10 @@ Dasar: D1 produksi 5 Nov, hampir semua tabel isian manusia 0 baris (akun, meja, 
 
 | No | Fitur | Bergantung pada | Pengerja |
 | -- | ----- | --------------- | -------- |
-| E1 | Satu akun lewat nomor WA + OTP; enam tabel akun lama (staf, pemirsa, instansi_akun, km_akun, pdt_akun, orang) dipetakan ke satu identitas + peran | gateway WA hidup | warga-api (+ guard-api, security-reviewer, migrasi-idempoten) |
-| E2 | Papan aktivasi 514 kab/kota: punya akun, terakhir aktif, tombol undangan WA dari tabel kontak | E1 | warga-api + layar-peta |
+| E1 | (DIBANGUN, dicek 1 Des 2026: `src/masuk*.js`, migrasi 0133 dst., paket `data/kajian-bnpb/pintu-masuk/`) Satu akun lewat nomor WA + OTP; enam tabel akun lama (staf, pemirsa, instansi_akun, km_akun, pdt_akun, orang) dipetakan ke satu identitas + peran | gateway WA hidup | warga-api (+ guard-api, security-reviewer, migrasi-idempoten) |
+| E2 | (DIBANGUN, dicek 1 Des 2026: `public/admin/aktivasi.js`) Papan aktivasi 514 kab/kota: punya akun, terakhir aktif, tombol undangan WA dari tabel kontak | E1 | warga-api + layar-peta |
 | E3 | Isi awal km_kampus + pakar dari /direktori, /akademisi, kontak_pt (R2) | - | kampus |
-| E4 | Pelacak MoU/PKS di km_perjanjian: unggah PDF, tanggal berakhir, kewajiban, pengingat H-60 | E1 | kampus + warga-api |
+| E4 | (tabel `km_perjanjian` sudah ada di migrasi 0080; unggah PDF dan pengingat H-60 belum dicek) Pelacak MoU/PKS di km_perjanjian: unggah PDF, tanggal berakhir, kewajiban, pengingat H-60 | E1 | kampus + warga-api |
 | E5 | Undang 5 pakar teratas lewat WA per masalah; nomor diisi kampus, pakar setuju dulu (PDP) | E1, E3 | kampus + wa-bot |
 | E6 | Laporan triwulan TA ke Ka BNPB (PPTX+PDF lewat ppt-konsultan): kunjungan, MoU, soal, skor, dana luar | E3, E4 | sesi induk |
 | E7 | Bahan kunjungan kerja satu klik: pilih kab, briefing 2 halaman (riwayat bencana, status hari ini, kapasitas BPBD, isu terbuka, kampus mitra) | E3 untuk kampus mitra | ruang-bnpb |
@@ -96,19 +127,19 @@ Yang tidak dipilih pemilik pada putaran itu: aksi antisipatif berpemicu dana, zo
 
 | No | Fitur | Benchmark | Catatan repo | Paket |
 | -- | ----- | --------- | ------------ | ----- |
-| F1 | (PAKET 15 Nov: data/kajian-bnpb/lifeline/) Status Lifeline per kab/kota (listrik, sinyal, air, jalan, BBM, faskes, pangan, pengungsian), tiap warna wajib bukti | FEMA Community Lifelines, DHS CLSS | Listrik dari lampu malam: `scripts/umum/lampu_malam.py` ada tapi BELUM LAYAK TERBIT (uji balik Palu 2018 dan Bali 2025 gagal); butuh VNP46A2 asli + EARTHDATA_TOKEN (habis ~11 Des 2026) | belum |
-| F2 | Peta kerusakan bangunan dari satelit sesudah kejadian, masuk Jitupasna `/siklus` | Copernicus EMS, xBD-S12, Microsoft AI for Good | Sentinel 10 m kuat untuk banjir/kebakaran, lemah untuk gempa; pakai ulang radar genangan `scripts/banjir/citra_banjir.py` | belum |
-| F3 | Siapa mengerjakan apa di mana (3W) per kejadian dan kab, per klaster PB nasional | OCHA 3W/4W | Meja `klaster` hanya dokumen, bukan kehadiran lapangan | belum |
-| F4 | Pintu bantuan internasional dan dunia usaha: tawaran dicocokkan ke kebutuhan dan 3W | AHA Centre, Palu 2018 | Pelengkap F3, bisa satu paket | belum |
-| F5 | Pembiayaan risiko: perkiraan kerugian (PAGER, paparan) lawan sisa DSP dan PFB, pemantau ambang parametrik | PFB Kemenkeu, asuransi BMN 2026 | `scripts/gempa/pager.py` ada | belum |
-| F6 | Kaji ulang pasca-kejadian: draf otomatis dari linimasa, rekomendasi dilacak sampai tertutup | after-action review | Pakai ulang mesin `src/dalops_tindak.js` | belum |
-| F7 | Penurunan tanah dari radar satelit masuk proyeksi rob 10-20 tahun | Copernicus EGMS | Model rob mengecualikan penurunan tanah (`public/banjir/lapis_air.js:122`); olah InSAR di luar GitHub Actions | belum |
-| F8 | Pemetaan bangunan oleh relawan (HOT Tasking Manager), pemeta dari kampus mitra `/kemitraan` | HOT OSM | Bahan bakar F2 dan paparan per bangunan | belum |
+| F1 | (paket + kode ADA, dicek 1 Des 2026: `src/lifeline.js`, `public/siklus/lifeline.js`; lampu malam tetap belum layak terbit; sisa per TIKET paketnya) (PAKET 15 Nov: data/kajian-bnpb/lifeline/) Status Lifeline per kab/kota (listrik, sinyal, air, jalan, BBM, faskes, pangan, pengungsian), tiap warna wajib bukti | FEMA Community Lifelines, DHS CLSS | Listrik dari lampu malam: `scripts/umum/lampu_malam.py` ada tapi BELUM LAYAK TERBIT (uji balik Palu 2018 dan Bali 2025 gagal); butuh VNP46A2 asli + EARTHDATA_TOKEN (habis ~11 Des 2026) | belum |
+| F2 | (paket + kode ADA, dicek 1 Des 2026: `scripts/siklus/kerusakan.py`; sisa per TIKET paketnya) Peta kerusakan bangunan dari satelit sesudah kejadian, masuk Jitupasna `/siklus` | Copernicus EMS, xBD-S12, Microsoft AI for Good | Sentinel 10 m kuat untuk banjir/kebakaran, lemah untuk gempa; pakai ulang radar genangan `scripts/banjir/citra_banjir.py` | belum |
+| F3 | (paket + kode ADA, dicek 1 Des 2026: `src/tiga_w.js`, `public/siklus/tiga_w.js`; sisa per TIKET paketnya) Siapa mengerjakan apa di mana (3W) per kejadian dan kab, per klaster PB nasional | OCHA 3W/4W | Meja `klaster` hanya dokumen, bukan kehadiran lapangan | belum |
+| F4 | (paket + kode ADA, dicek 1 Des 2026: `/bantu` di `src/tiga_w.js`; sisa per TIKET paketnya) Pintu bantuan internasional dan dunia usaha: tawaran dicocokkan ke kebutuhan dan 3W | AHA Centre, Palu 2018 | Pelengkap F3, bisa satu paket | belum |
+| F5 | (paket + kode ADA, dicek 1 Des 2026: paket `pembiayaan-risiko/`, migrasi 0148; sisa per TIKET paketnya) Pembiayaan risiko: perkiraan kerugian (PAGER, paparan) lawan sisa DSP dan PFB, pemantau ambang parametrik | PFB Kemenkeu, asuransi BMN 2026 | `scripts/gempa/pager.py` ada | belum |
+| F6 | (paket + kode ADA, dicek 1 Des 2026: `src/kaji_ulang.js`, migrasi 0147; sisa per TIKET paketnya) Kaji ulang pasca-kejadian: draf otomatis dari linimasa, rekomendasi dilacak sampai tertutup | after-action review | Pakai ulang mesin `src/dalops_tindak.js` | belum |
+| F7 | (paket + kode ADA, dicek 1 Des 2026: `scripts/banjir/subsiden.py`; sisa per TIKET paketnya) Penurunan tanah dari radar satelit masuk proyeksi rob 10-20 tahun | Copernicus EGMS | Model rob mengecualikan penurunan tanah (`public/banjir/lapis_air.js:122`); olah InSAR di luar GitHub Actions | belum |
+| F8 | (paket + kode ADA, dicek 1 Des 2026: `scripts/pemetaan/`, migrasi 0149; sisa per TIKET paketnya) Pemetaan bangunan oleh relawan (HOT Tasking Manager), pemeta dari kampus mitra `/kemitraan` | HOT OSM | Bahan bakar F2 dan paparan per bangunan | belum |
 | F9 | (DIBANGUN 15 Nov, KP-01..KP-24; tinggal KP-25 pemilik) Keterpaduan: satu nomor kejadian (KJ- dari `sk_kejadian` + GLIDE) di semua modul | IRWIN, GLIDE | Hanya `/siklus` dan `src/hak.js` yang menyentuh `sk_kejadian` | `data/kajian-bnpb/keterpaduan/` |
-| F10 | Keterpaduan: satu antrean luring bersama di `public/inti/` | - | Enam antrean IndexedDB terpisah | sama dengan F9 |
-| F11 | Keterpaduan: formulir lapangan dari satu definisi (WA, web, luring, ekspor) | ODK/KoboToolbox XLSForm | Berkas spek terpisah per modul | sama dengan F9 |
-| F12 | Keterpaduan: kaji titik pengungsian per putaran dengan kode tetap per titik | IOM DTM | Meja pengungsi mencatat rekap | sama dengan F9 |
-| F13 | Keterpaduan: satu orang satu catatan (tujuh tabel identitas dipetakan ke `orang`) | - | Bukan soal login, soal jejak per orang | sama dengan F9 |
+| F10 | (paket + kode ADA, dicek 1 Des 2026: `public/inti/antre.js`; sisa per TIKET paketnya) Keterpaduan: satu antrean luring bersama di `public/inti/` | - | Enam antrean IndexedDB terpisah | sama dengan F9 |
+| F11 | (paket + kode ADA, dicek 1 Des 2026: `public/inti/spek.js`; sisa per TIKET paketnya) Keterpaduan: formulir lapangan dari satu definisi (WA, web, luring, ekspor) | ODK/KoboToolbox XLSForm | Berkas spek terpisah per modul | sama dengan F9 |
+| F12 | (paket + kode ADA, dicek 1 Des 2026: migrasi 0134, 0135; sisa per TIKET paketnya) Keterpaduan: kaji titik pengungsian per putaran dengan kode tetap per titik | IOM DTM | Meja pengungsi mencatat rekap | sama dengan F9 |
+| F13 | (paket + kode ADA, dicek 1 Des 2026: `scripts/agents/cocok_orang.mjs`, migrasi 0138, 0139; sisa per TIKET paketnya) Keterpaduan: satu orang satu catatan (tujuh tabel identitas dipetakan ke `orang`) | - | Bukan soal login, soal jejak per orang | sama dengan F9 |
 
 ## P. Paritas Bencana: beban baca D1 (PB-32, 15 Nov 2026)
 
