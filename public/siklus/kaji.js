@@ -4,13 +4,14 @@
 import {h, ik, K, api, kartu, hl, wadah, para, kead, kead_dari, kosongkan, seg, tombol, tanya, toast, pil, pilihan, tip, namaJenis, wilayah, angka, tgl, wib, tglWib, geser, peran, penjaga} from "./inti.js";
 import {RE_KJ} from "./hitung.js";
 import {muatMapLibre, warnaToken} from "../inti/maplibre.js";
+import {detailHuluHilir} from "./hulu_hilir.js";
 import {urutKab, lahanGabung, ringkasKartu, citraKab, JENIS_CITRA, kabAwal, polaSel, fmtAngka, fmtPersenKelas, rentangTulis, rentangDari, alasanKab, alasanRentang, tglUtc} from "./genangan.js";
 
 const G = globalThis, MAKS_KEJADIAN = 20;
 const STATUS = {menunggu_data: ["Menunggu data", "jampasir", "Grid belum terbit atau gagal diambil; belum ada angka"], dihitung: ["Dihitung", "gelombang", "Dihitung otomatis, belum diperiksa petugas"], diperiksa: ["Diperiksa", "mata", "Sudah diperiksa petugas"],
   dipakai: ["Dipakai", "centang", "Dipakai sebagai rujukan kerja"], ditarik: ["Ditarik", "silang", "Ditarik; versi baru menggantikan"]};
 const LANGKAH = {dihitung: ["diperiksa", "ditarik"], diperiksa: ["dipakai", "ditarik"], dipakai: ["ditarik"], menunggu_data: ["ditarik"], ditarik: []};
-const MODEL = {gempa: ["Korban jiwa", "korban jiwa"], banjir_jam1: ["Jiwa terpapar jam pertama", "jiwa terpapar"], banjir_gfm: ["Penduduk di area genangan", "penduduk di area genangan"]};
+const MODEL = {gempa: ["Korban jiwa", "korban jiwa"], banjir_jam1: ["Jiwa terpapar jam pertama", "jiwa terpapar"], banjir_gfm: ["Penduduk di area genangan", "penduduk di area genangan"], hulu_hilir: ["Hulu ke hilir", "hulu ke hilir"]};
 const kom = n => String(n).replace(".", ",");
 const bilangan = x => typeof x === "number" && Number.isFinite(x);
 
@@ -129,8 +130,8 @@ function gambarDetail(d, P, ulang) {
   const k = d.kaji, kj = d.kejadian, ringkas = k.ringkas ?? {}, hasil = d.hasil, gempa = k.model === "gempa", [metrik, kata] = MODEL[k.model] ?? ["Jiwa", "jiwa"];
   const rk = rentangSah(ringkas.rentang), tunggu = k.status === "menunggu_data", sem = hasil?.sementara ?? null;
   const gfm = k.model === "banjir_gfm";
-  const judul = gfm ? "Kaji cepat banjir dari radar satelit" : tunggu ? [hl("Menunggu grid USGS"), ", belum ada perkiraan ", kata] : rk ? [kata.replace(/^./, c => c.toUpperCase()), " diperkirakan ", hl(angka(rk[0])), " sampai ", hl(angka(rk[1])), gempa ? ", rumah rusak menunggu" : ", kerusakan menunggu kedalaman genangan"] : ["Perkiraan ", kata, " ", hl("belum ada")];
-  const barisStatus = h("div", {class: "sk-baris"}, statusPil(k.status), pil("estimasi-model", {x: k.galat_kalibrasi?.kalibrasi != null ? kom(k.galat_kalibrasi.kalibrasi) : "belum tertulis"}), h("span", {}, `Versi ${k.versi}, ${tunggu ? "jam ambil terakhir" : "dihitung"} ${wib(k.dihitung) ?? "tidak ada"}`));
+  const judul = gfm ? "Kaji cepat banjir dari radar satelit" : k.model === "hulu_hilir" ? "Hulu ke hilir per kejadian" : tunggu ? [hl("Menunggu grid USGS"), ", belum ada perkiraan ", kata] : rk ? [kata.replace(/^./, c => c.toUpperCase()), " diperkirakan ", hl(angka(rk[0])), " sampai ", hl(angka(rk[1])), gempa ? ", rumah rusak menunggu" : ", kerusakan menunggu kedalaman genangan"] : ["Perkiraan ", kata, " ", hl("belum ada")];
+  const barisStatus = h("div", {class: "sk-baris"}, statusPil(k.status), k.model === "hulu_hilir" ? pil("hipotesis", {}, "Hulu ke hilir belum punya uji balik") : pil("estimasi-model", {x: k.galat_kalibrasi?.kalibrasi != null ? kom(k.galat_kalibrasi.kalibrasi) : "belum tertulis"}), h("span", {}, `Versi ${k.versi}, ${tunggu ? "jam ambil terakhir" : "dihitung"} ${wib(k.dihitung) ?? "tidak ada"}`));
   const aksi = h("div", {class: "sk-aksi"});
   const ganti = async ke => {
     const v = ke === "ditarik" ? await tanya({judul: "Tarik kaji ini", teks: "Kaji yang ditarik tidak dipakai lagi; versi baru dari pipeline menggantikannya.", kolom: [{nama: "alasan", label: "Alasan (wajib, 3 sampai 300 karakter)", jenis: "area", wajib: true, maks: 300}], ya: "Tarik", bahaya: true}) : {};
@@ -146,6 +147,7 @@ function gambarDetail(d, P, ulang) {
     h("div", {class: "sk-baris"}, h("a", {href: `/siklus/kejadian/${kj.id}`, "data-aksi": "biasa"}, `Buka kejadian ${kj.id}`), h("a", {href: "/siklus/kaji", "data-aksi": "biasa"}, "Kembali ke daftar"))]});
 
   if (gfm) return [kepala, ...detailGfm(d, k.id, f => { bersihPeta = f; })];
+  if (k.model === "hulu_hilir") return [kepala, ...detailHuluHilir(d)];
   const maks = rk ? rk[1] : 0, kiri = [];
   kiri.push(kartu({ey: [ik("gelombang", 12), "Rentang"], id: "kj-rentang", judul: [metrik, " ", rk ? ["antara ", hl(angka(rk[0])), " dan ", hl(angka(rk[1]))] : hl("menunggu data")], isi: [
     wadah(metrik, bilah(rk, maks, metrik), para(rk ? "Dua ujung rentang selalu tampil; tidak ada angka tunggal. Hanya jumlah jiwa, bukan daftar orang." : "Belum ada perkiraan: grid ShakeMap USGS belum terbit atau gagal diambil. Ini bukan nol."), pil(rk ? "estimasi-model" : "menunggu", {x: k.galat_kalibrasi?.kalibrasi != null ? kom(k.galat_kalibrasi.kalibrasi) : "belum tertulis", ditunggu: "grid ShakeMap USGS"})),

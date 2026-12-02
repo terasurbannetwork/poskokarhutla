@@ -172,6 +172,8 @@ selang 95 persen: bootstrap berblok 0,05 derajat (sel tetangga mirip) minimal 1.
 
 Peta bahaya "lulus" bila memenuhi Q13 dan mengalahkan pembanding pada tingkat kecamatan. "Mengalahkan kepadatan penduduk" berarti `rho(bahaya)` lebih besar dari `rho(kepadatan)` dengan selang bootstrap selisih berpasangan di atas 0. Vonis tertulis di `data/kajian-bnpb/hulu-hilir/VONIS-BAHAYA.md` tanpa data orang. Kejadian uji dipisah dari kejadian kalibrasi di HH-11 sebelum dihitung; kejadian yang sudah terlihat (Aceh Tamiang, bahan storymap) masuk kalibrasi, bukan uji.
 
+Amandemen 2 Des 2026: kejadian uji yang sel keringnya tidak ada satu pun di kelas tinggi (P_k = 0, lift tidak terdefinisi) dihitung GAGAL, tidak mendukung, dan dicatat di keluaran vonis dengan alasan "tidak ada kejadian di kelas tinggi" (kunci `lift_tak_terdefinisi` di kriteria).
+
 ## 9. Kalimat templat (D8)
 
 Hanya templat berikut yang boleh keluar dari mesin, dan hanya ditempatkan di lampiran cetak dan lipatan Metode (kartu tanpa kalimat kesimpulan, AGENTS 3.5); angka tidak pernah di tengah kata sifat kausal.

@@ -1,0 +1,136 @@
+{
+ "versi": 1,
+ "tiket": "HH-11",
+ "paket": "data/kajian-bnpb/hulu-hilir",
+ "rujukan": "ALGORITMA.md bagian 8 dan 11; KEPUTUSAN-HULU-HILIR.md Q13 dan Q18 (bawaan sementara, HIPOTESIS)",
+ "ambang": {
+  "status": "HIPOTESIS (Q18, bawaan sementara)",
+  "beku": true,
+  "cakupan_dem_min": 0.9,
+  "bobot_sel_hujan_sah_min": 0.8,
+  "slot_imerg_sah_min": 0.95,
+  "rasio_imerg_chirps_wajar": [
+   0.5,
+   2.0
+  ],
+  "bagian_tanpa_alert_maks": 0.5,
+  "peringkat_teratas_persen": 10,
+  "mulai_naik_mm_jam": 5,
+  "kelas_lereng_persen": {
+   "batas": [
+    25,
+    40
+   ],
+   "keterangan": "<25 ; 25 sampai 40 (40 termasuk) ; >40"
+  },
+  "zona_mdpl": {
+   "hulu_di_atas": 500,
+   "hilir_di_bawah": 50
+  },
+  "derau_ha": 10,
+  "das_min_km2": 300,
+  "das_plafon_km2": 25000
+ },
+ "bahaya": {
+  "tingkat": [
+   "kecamatan",
+   "sel"
+  ],
+  "kecamatan": {
+   "statistik": "Spearman(g, b) antar kecamatan sah per kejadian uji",
+   "pembanding": [
+    "kepadatan penduduk kecamatan",
+    "riwayat kejadian DIBI kab per luas"
+   ],
+   "mengalahkan": "rho(bahaya) > rho(pembanding) dengan batas bawah selang bootstrap berpasangan selisih di atas 0"
+  },
+  "sel": {
+   "S_g": 2000,
+   "S_k": 2000,
+   "kelas_tinggi": 3,
+   "di_luar_zona": "kelas 0 (bukan data hilang)",
+   "statistik": [
+    "lift = P_g / P_k",
+    "AUC kelas genang lawan kering"
+   ]
+  },
+  "bootstrap": {
+   "ulang": 1000,
+   "blok_derajat": 0.05,
+   "ci_persen": 95,
+   "seed": 20261201
+  },
+  "lulus": {
+   "lift_min": 1.5,
+   "batas_bawah_selang_lift_min_eksklusif": 1.0,
+   "kejadian_lulus_min": 4,
+   "dari_kejadian_uji": 6,
+   "kecamatan_mengalahkan_pembanding_min": 4,
+   "keterangan": "Q13; syarat kecamatan (mengalahkan pembanding pada 4 dari 6) adalah tambahan HIPOTESIS dari ALGORITMA 8",
+   "lift_tak_terdefinisi": {
+    "aturan": "kejadian uji dengan P_k = 0 (lift tidak terdefinisi) dihitung GAGAL (tidak mendukung)",
+    "alasan_vonis": "tidak ada kejadian di kelas tinggi",
+    "ditetapkan": "2026-12-02",
+    "status": "keputusan konservatif sebelum kriteria dijangkar"
+   }
+  },
+  "tak_dapat_dinilai": {
+   "bila": "kejadian uji sah < 6",
+   "label": "tak_dapat_dinilai"
+  },
+  "label": {
+   "lulus": "lulus",
+   "bukan": "tidak_terbukti"
+  }
+ },
+ "kejadian_kalibrasi": [
+  {
+   "kj": null,
+   "nama": "Aceh Tamiang",
+   "prov": [
+    "11"
+   ],
+   "mulai": "2025-11-24",
+   "selesai": "2025-11-26",
+   "catatan": "bahan storymap, sudah terlihat; id Buku Besar dicatat saat pilot HH-06"
+  },
+  {
+   "kj": null,
+   "nama": "Sumatera Barat",
+   "prov": [
+    "13"
+   ],
+   "mulai": "2025-11-21",
+   "selesai": "2025-11-28",
+   "catatan": "id Buku Besar dicatat saat pilot HH-06"
+  },
+  {
+   "kj": null,
+   "nama": "Padang",
+   "prov": [
+    "13"
+   ],
+   "mulai": "2025-11-25",
+   "selesai": "2025-11-25",
+   "catatan": "id Buku Besar dicatat saat pilot HH-06"
+  }
+ ],
+ "kejadian_uji": {
+  "aturan": "banjir atau banjir bandang di Buku Besar dengan banjir_gfm sah, mulai >= 2024-01-01, tidak tumpang tindih episode terlihat (genangan_kriteria.EPISODE) dan tidak ada di kejadian_kalibrasi; dipilih dan dituliskan di daftar SEBELUM jangkar commit dan sebelum satu pun dihitung",
+  "n_dibutuhkan": 6,
+  "daftar": [],
+  "mulai_min": "2024-01-01",
+  "bentuk_entri": {
+   "kj": "id Buku Besar KJ- wajib",
+   "nama": "teks",
+   "prov": [
+    "kode provinsi"
+   ],
+   "mulai": "YYYY-MM-DD",
+   "selesai": "YYYY-MM-DD"
+  },
+  "aturan_irisan": "kejadian uji tidak boleh beririsan dengan kalibrasi: rentang tanggal berpotongan DAN provinsi sama, atau KJ sama (bukan cocok nama)"
+ },
+ "sidik_kriteria_longsor": null,
+ "catatan": "Ambang bekas longsor tidak di sini: dikunci `longsor` di scripts/longsor/lereng_kejadian_kriteria.json (belum ada, HH-18); sidiknya dicatat di sini saat berkasnya ada."
+}

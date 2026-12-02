@@ -1,0 +1,9 @@
+{
+ "berkas": "scripts/siklus/hulu_hilir_kriteria.json",
+ "sidik": "4b2860082ffc6c6b8de5a824f93fa3e288223e1648dade5f8a27b1f65fd8eaf3",
+ "cara": "sha256 atas isi berkas kriteria tanpa satu baris baru penutup (byte per byte)",
+ "ditulis": "2026-12-02",
+ "versi": 1,
+ "jangkar_commit": "",
+ "catatan": "Isi jangkar_commit dengan hash commit yang memuat kedua berkas (sesi induk, sesudah commit), SEBELUM kejadian uji dihitung. prasyarat menolak selama kosong."
+}

@@ -1,0 +1,168 @@
+{
+ "kejadian": {
+  "id": "KJ-2025-HHUJI001",
+  "mulai": "2024-11-24T00:00",
+  "jenis": "banjir"
+ },
+ "das": [
+  {
+   "hybas_id": 9999,
+   "luas_km2": 3200,
+   "bbox": [
+    97.5,
+    4.0,
+    98.2,
+    4.6
+   ],
+   "n_subdas": 2,
+   "luas_subdas": {
+    "1001": 1800.0,
+    "1002": 1400.0,
+    "?": null
+   },
+   "kelas": {
+    "1001|d|hulu": {
+     "ha": 900,
+     "hutan": 800,
+     "hilang": {
+      "2019": 10,
+      "2021": 12,
+      "2022": 9,
+      "2023": 11,
+      "2024": 30,
+      "2025": 6
+     }
+    },
+    "1001|a|hulu": {
+     "ha": 400,
+     "hutan": 300,
+     "hilang": {
+      "2019": 3,
+      "2021": 4,
+      "2022": 2,
+      "2023": 3,
+      "2024": 5,
+      "2025": 1
+     }
+    },
+    "1001|b|tengah": {
+     "ha": 600,
+     "hutan": 350,
+     "hilang": {
+      "2019": 6,
+      "2021": 5,
+      "2022": 6,
+      "2023": 7,
+      "2024": 9,
+      "2025": 2
+     }
+    },
+    "1002|a|hilir": {
+     "ha": 700,
+     "hutan": 100,
+     "hilang": {
+      "2019": 2,
+      "2021": 1,
+      "2022": 2,
+      "2023": 2,
+      "2024": 3,
+      "2025": 1
+     }
+    },
+    "1002|x|tak": {
+     "ha": 50,
+     "hutan": 40,
+     "hilang": {
+      "2023": 1,
+      "2024": 2
+     }
+    },
+    "?|d|hulu": {
+     "ha": 30,
+     "hutan": 20,
+     "hilang": {
+      "2024": 1
+     }
+    }
+   },
+   "genangan_titik": [
+    [
+     12.1,
+     "hilir",
+     true
+    ],
+    [
+     30.4,
+     "hilir",
+     true
+    ],
+    [
+     8.0,
+     "tengah",
+     true
+    ],
+    [
+     2.2,
+     "luar",
+     false
+    ]
+   ],
+   "sempadan": {
+    "lebar_m": 100,
+    "s": 2,
+    "luas_ha": 2100.0,
+    "berhutan": 900.0,
+    "dibuka_tahun_kejadian": 40.0,
+    "dibuka_sesudah": 8.0,
+    "kritis": 1152.0,
+    "porsi_hutan": 0.31,
+    "porsi_luas": 0.18
+   }
+  }
+ ],
+ "hujan": {
+  "imerg": {
+   "status": "tidak_tersedia",
+   "alasan": "EARTHDATA_TOKEN tidak ada; IMERG tidak dibaca"
+  },
+  "chirps": {
+   "status": "ok",
+   "t3_mm": 310.5,
+   "t3_awal": "2024-11-23",
+   "peringkat_bulan": {
+    "k": 2,
+    "n": 43,
+    "teks": "peringkat 2 dari 43 tahun"
+   },
+   "peringkat_3hari": {
+    "status": "belum_dihitung",
+    "alasan": "menunggu anggaran"
+   },
+   "peringkat_ytd": {
+    "status": "belum_dihitung",
+    "alasan": "menunggu anggaran"
+   }
+  }
+ },
+ "gfm": {
+  "kab": [
+   {
+    "kab4": "1116",
+    "sah": true,
+    "status": "ok"
+   },
+   {
+    "kab4": "1101",
+    "sah": false,
+    "status": "tanpa_cakupan",
+    "alasan": "tidak teramati cukup"
+   }
+  ],
+  "ringkas": {
+   "luas_baru_ha": 42.5,
+   "kab_sah": 1,
+   "kab_semua": 2
+  }
+ },
+ "resmi": []
+}
