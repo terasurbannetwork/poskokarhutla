@@ -518,6 +518,23 @@
       "tidak": "menyunting layar"
     },
     {
+      "nama": "akses-layar",
+      "kelas": "pemeriksa",
+      "model": "sonnet",
+      "ringkas": "Memeriksa aksesibilitas layar public/**: nama aksesibel tombol dan isian, akses keyboard, fokus dialog, semantik, galat form, pengumuman, kontras, gerak.",
+      "kapan": "tombol, tautan, isian form, dialog, menu, tab, tombol ikon, atau keadaan galat/memuat di public/** berubah",
+      "fokus": [
+        "Tiap kontrol punya nama aksesibel; tombol ikon wajib aria-label (title saja tidak cukup); ikon hiasan aria-hidden",
+        "div/span tidak dipakai sebagai tombol; semua kontrol terjangkau Tab, fokus terlihat, tanpa tabindex > 0, Escape menutup dialog",
+        "Dialog mengunci fokus, fokus awal di dalam, fokus kembali ke pemicu saat ditutup",
+        "Galat form ditautkan aria-describedby + aria-invalid; memuat lewat aria-busy/teks status; galat kritis aria-live; toast bukan satu-satunya jalur",
+        "Kontras teks 4,5:1 dan UI 3:1 dari token tema.css; status tidak hanya lewat warna; outline tidak dibuang tanpa pengganti; prefers-reduced-motion"
+      ],
+      "larangan": "Read-only. Usulan perbaikan terkecil memakai HTML asli sebelum ARIA; tidak menyarankan pustaka UI baru.",
+      "bisa": "memeriksa aksesibilitas tombol, form, dialog, fokus, dan kontras layar",
+      "tidak": "menyunting layar; menilai responsivitas klik (itu inp-reviewer); menilai format angka (itu selera-angka)"
+    },
+    {
       "nama": "cuaca-udara",
       "kelas": "pengerja",
       "model": "sonnet",

@@ -39,6 +39,16 @@ Mesin armada `scripts/agents/`: `roster.json` (satu-satunya pintu; entri wajib n
 - Jangan menambah secret ke berkas yang di-commit; jangan melemahkan uji supaya lolos; JANGAN commit/push dari agent.
 - Berkas lokal yang ditulis pemilik/agent lain di worktree yang sama: `git status --porcelain <berkas>` sebelum menyunting.
 
+### Keamanan workflow (disaring dari skill github-actions-advanced, 2 Des 2026; ditegakkan `tests/agen/gerbang-workflow-aman.test.mjs`)
+
+- Data yang bisa diisi orang luar (`github.event.issue.title`/`body`, `pull_request.title`/`body`/`head.ref`, `comment.body`, `review.body`, `head_commit.message`, `github.head_ref`) tidak pernah diselipkan `${{ }}` langsung di `run:` atau `script:`. Jalurnya lewat `env:` lalu `"$VAR"` bertanda kutip. Input `workflow_dispatch` (`${{ inputs.x }}`) juga lewat `env:` di kode baru; sisa lama (data, gsmap_musim, laporan-harian, titik) ditampung ratchet `masukan`.
+- `pull_request_target` tidak pernah dipakai bersama checkout kode PR (`pull_request.head.*`).
+- `permissions:` dinyatakan sempit: bawaan `contents: read`; `contents: write` hanya untuk job yang meng-commit JSON.
+- Workflow yang `git push` wajib punya `concurrency` (grup `data` di atas) supaya dua jalan tidak saling timpa.
+- Action pihak ketiga (selain `actions/*` dan `github/*`) di-pin ke SHA 40 karakter dengan komentar tag versinya.
+- `timeout-minutes` di tiap job supaya runner macet tidak menghabiskan menit gratis; secret tidak pernah di-`echo`, nilai turunan ditutup `::add-mask::`.
+- Sisa lama ditampung ratchet `tests/agen/fixtures/workflow-aman-sisa.json` yang hanya boleh menyusut: menyentuh workflow = betulkan dan turunkan entrinya di commit yang sama.
+
 ## Ranjau yang pernah meledak
 
 - Salinan iCloud "* 2.*" ikut commit `b6f645f`: `data 2.yml` (workflow lama) ikut terjadwal, `0003_moderasi 2.sql` menggagalkan `d1 migrations apply`, dan `.env 2` berisi kunci API ikut ter-commit. Dibersihkan `3b90271`; `.gitignore` kini menolak `* 2`, `* 2.*`, `.env*` (kecuali `.env.example`). Berkas lokalnya masih bisa ada: abaikan, jangan jalankan.

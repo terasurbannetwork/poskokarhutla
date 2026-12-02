@@ -40,6 +40,17 @@ Standar pemilik: `~/.claude/INP.md` (26 Agu 2026). Klik tidak boleh membekukan l
 8. Mode laporan: kutip `berkas:baris`, sebut kontrol (chrome) mana yang urgent dan kerja mana yang berat, usulkan perubahan paling kecil yang memisahkannya.
 
 
+### Performa animasi (disaring dari skill fixing-motion-performance, ibelick/ui-skills MIT, 2 Des 2026)
+
+- Urutan biaya: komposit (`transform`, `opacity`) < paint (warna, border, gradien, bayangan, filter) < layout (ukuran, posisi, flex, grid). Gerak memakai transform dan opacity; animasi paint atau layout hanya untuk elemen kecil yang terisolasi atau efek sekali jalan.
+- Larangan: membaca layout (`getBoundingClientRect`, `offsetHeight`, `scrollTop`) lalu menulis gaya bergantian dalam satu frame; menganimasikan `width`, `height`, `top`, `left` terus-menerus di permukaan besar (panel samping, laci, sidebar geser); animasi yang digerakkan event `scroll` atau `scrollY`; loop `requestAnimationFrame` tanpa syarat berhenti; dua sistem animasi yang sama-sama mengukur atau mengubah layout.
+- Ukur sekali, lalu animasikan lewat transform (pola FLIP); kumpulkan semua baca sebelum semua tulis.
+- Visibilitas dan jeda memakai `IntersectionObserver`, bukan polling posisi gulir; animasi berhenti di luar layar dan saat `document.hidden`.
+- Jangan menganimasikan variabel CSS yang diwarisi untuk transform, opacity, atau posisi; variabel yang dianimasikan dibatasi di elemennya.
+- `will-change` sementara dan tepat sasaran, tidak ditempel ke banyak elemen besar. Blur paling 8 px, sekali jalan, tidak pernah terus-menerus dan tidak di permukaan besar (`backdrop-filter` di panel di atas peta = rawan saat peta bergerak).
+- `prefers-reduced-motion` dihormati untuk gerak yang tidak penting (per 2 Des 2026 sudah ada di 67 berkas CSS `public/`; layar baru yang bergerak wajib ikut).
+- Laporan: kutip potongan kode, satu kalimat kenapa, perbaikan terkecil di stack yang ada. Jangan menyarankan pustaka animasi baru.
+
 ## Ranjau yang pernah meledak
 
 - **Overlay INP 202 ms padahal handler 1-8 ms** (diukur produksi 31 Agt 2026 di proyek lain; pola sama berlaku): kerja deferred dijadwalkan sebelum frame sempat dicat. Obatnya satu tempat: `nanti()` dengan dua rAF, bukan di tiap pemanggil. Jangan mengganti `nanti` dengan `setTimeout(0)` atau `queueMicrotask`.

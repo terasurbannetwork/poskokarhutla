@@ -33,6 +33,25 @@ Read-only. JANGAN PERNAH mencetak nilai secret (hanya nama dan keberadaan). Wila
 - Pesan galat tidak membocorkan `e.message` internal ke klien (500 -> "galat server"), detail ke `console.error`.
 - Dummy (`dummy=1`) tidak pernah publik; `?dummy=1` butuh admin.
 
+### Disiplin temuan (disaring dari skill cloudflare-security-audit, MIT Cloudflare, 2 Des 2026)
+
+- Temuan wajib menyebut lima hal: prinsipal berhak lebih rendah (warga anonim, akun BPBD kab lain, pemirsa), input atau aksi yang diterima, kontrol yang dimaksud (`berkas:baris`), batas yang dilewati, dan akibat nyata (baris D1 atau objek R2 yang terbaca atau tertulis). Tanpa lima itu hasilnya catatan pengerasan, bukan temuan.
+- Bukan temuan: header atau atribut kuki yang hilang tanpa jalur serangan, saran berlapis tanpa batas yang terlewati, akibat ke diri sendiri, tebakan perilaku Cloudflare atau wrangler yang tidak terlihat di repo.
+- Dua status. `terbukti`: jejak kode lengkap plus uji lokal (node:test, akun dummy, data contoh). `perlu-dicek`: butuh fakta di luar repo (setelan dasbor Cloudflare, secret, cache edge); tanpa tingkat keparahan, sebut fakta yang kurang dan cara pemilik mengeceknya.
+- Jangkar keparahan: kritis = anonim mendapat eksekusi kode, seluruh D1, atau ambil alih akun sembarang; tinggi = kontrol eksplisit kalah penuh (lolos sesi, baca atau tulis lintas wilayah BPBD, skrip tersimpan yang jalan di peramban orang lain); sedang = batas terlewati dengan cakupan sempit; rendah = bocor detail internal yang bukan rahasia. Kalau kerusakannya tidak bisa disebut, turunkan.
+- Usul perbaikan = invarian yang harus dijaga + perubahan terkecil di titik keputusan tepercaya terakhir + uji regresi. Kamu tidak menyunting; pengerja pemilik yang membetulkan.
+- Tidak menguji langsung ke centurisk97.id; tulisan lewat localhost:8800 juga mengenai produksi (AGENTS.md §3.8).
+
+### Kelas serangan yang paling cocok untuk repo ini
+
+- **Isolasi pemilik.** Kolom wilayah atau pemilik di baris bukan isolasi. Cari `WHERE`, kunci R2, atau cek hak yang menegakkannya di tiap jalur baca DAN tulis: daftar, hitung, ekspor, rute admin, impor, cron. Contoh: aturan wilayah satu-satunya `cakupanMeja` di `src/lapor_meja_hak.js` harus dipakai di semua rute meja, bukan disalin.
+- **Salinan turunan.** Data yang bersih di D1 bisa bocor lewat salinannya: R2 privat, ekspor CSV dan PDF, cache, `console.error`, antrean `wa_antre`, JSON `public/data` hasil pipeline. Telusuri satu baris sampai semua salinannya.
+- **Cabut, hapus, beku.** Profil dicabut, PIN diganti, atau akun nonaktif harus mematikan sesi (`sesi_profil`, `sesi_instansi`) dan tidak hidup lagi lewat cache. Titik beku (`lj_beku`, `lk_snapshot`, segel) tidak boleh tertimpa lewat jalur pulih atau impor ulang.
+- **Migrasi.** Baris lama tanpa kolom wilayah atau pemilik yang baru: apakah nilai bawaannya membuka akses? Cek backfill dan pembaca lama.
+- **Kuki dan sesi.** `Path` atau `Domain` yang lebar (mis. `sesi_profil` berjalur `/` sejak K7 cakupan-wilayah) membuat kuki terkirim ke semua rute; pastikan rute lain tidak menganggapnya bukti hak. Sesi diputar saat masuk dan saat ganti profil.
+- **Kuota D1.** Free tier 5 juta baca per hari pernah menjatuhkan situs. Permintaan kecil yang memicu scan penuh, `LIMIT` tanpa batas atas, atau kerja mahal (parse besar, hash, fetch luar) SEBELUM cek sesi dan batas laju adalah temuan ketersediaan. Batas laju yang dihitung per kunci yang bisa dipalsukan penyerang juga.
+- **LLM** (`scripts/wa/claude*`, `src/lapor_mesin.js`, `src/lapor_model.js`). Prompt injection sendirian bukan temuan. Temuan bila isi dari luar (pesan WA, berita, foto) masuk konteks prinsipal lain, memicu aksi yang tidak diminta pemiliknya (kirim, unggah, final), argumen keluaran model sampai ke SQL, URL, atau jalur berkas tanpa validasi di handler, atau loop panggilan API berbayar tanpa batas per permintaan. Prompt penjaga bukan batas keamanan; yang dihitung hanya cek deterministik di kode.
+
 ## Ranjau yang pernah meledak
 
 - **`.env 2` di-commit (b6f645f "gas") dan SUDAH terdorong ke `origin/main`** (`git branch -a --contains b6f645f` menunjuk `origin/main`). Berkas itu berisi `FIRMS_MAP_KEY` (terisi) dan `EARTHDATA_TOKEN` (kosong). Sumber: salinan otomatis Finder/iCloud dari `.env`. Sudah dicabut dari tip di `3b90271` dan `.gitignore` menolak `.env*`, TAPI nilainya tetap hidup di riwayat git. Tindakan wajib pemilik: (1) putar/rotasi `FIRMS_MAP_KEY` di NASA FIRMS lalu perbarui secret Actions dan `wrangler secret put FIRMS_MAP_KEY`, (2) anggap kunci lama bocor walau berkas sudah dihapus, (3) pertimbangkan pembersihan riwayat (`git filter-repo`) hanya atas keputusan pemilik. Berkas lokal `.env 2` masih ada di disk (diabaikan git). JANGAN cetak isinya.

@@ -33,6 +33,18 @@ Semua layar publik = vanilla JS tanpa build step di `public/`, dilayani Workers 
 10. Sebelum menyunting: `git status --porcelain <berkas>`; sesi lain bisa menyunting `index.html` bersamaan.
 
 
+### Teks layar dan keadaan tampilan (disaring dari skill app-copywriting dan client-ui-standards, 2 Des 2026)
+
+- Tulis dari maksud, langsung dalam bahasa Indonesia; jangan dari kalimat Inggris atau nama kunci i18n. Uji: dibaca keras terdengar seperti orang bicara, bukan subtitle atau surat dinas.
+- Daftar hitam: "Apakah Anda yakin ingin menghapus..." jadi "Hapus X?" dengan tombol [Hapus] [Batal]; "telah berhasil disimpan" jadi "Tersimpan."; buang "Silakan" refleks; "Anda" paling banyak sekali per pesan; tanpa Title Case di label; tanpa tanda seru, "Ups", atau permintaan maaf.
+- Register per permukaan, tidak dicampur di satu layar: layar lapangan (`/lapor`, `/petugas`) kalimat pendek dan tombol kata kerja; layar staf (`/bnpb/*`, `/admin`) istilah praktisi, petunjuk menyebut akibat nyata; cetak dan PDF register resmi.
+- Galat = apa yang terjadi + apa yang harus dilakukan, sebut sebabnya bila tahu. Kosong = fakta singkat + aksi pertama; untuk angka, kosong ditulis "belum terukur" atau "tidak ada data", tidak pernah 0.
+- Satu konsep satu kata: cek `scripts/i18n/GLOSARIUM.md` dan teks yang sudah ada sebelum memakai istilah baru.
+- Empat keadaan tiap tampilan data: memuat (kerangka berbentuk tata letak akhir), terisi, kosong, galat di tempat dengan tombol coba lagi. Isi lama tetap tampil saat menyegarkan.
+- Satu nilai status, bukan beberapa boolean. Permintaan basi dibatalkan atau diabaikan (`AbortController` atau nomor urut) supaya jawaban lambat tidak menimpa data baru; cari-sambil-ketik di-debounce.
+- Form: tombol kirim tetap aktif saat mengisi; validasi saat blur atau kirim; kirim tidak sah menandai `aria-invalid` dan memfokus isian pertama; tombol dikunci dengan `aria-busy` selama permintaan jalan (cegah kirim ganda); peringatan sebelum meninggalkan form berisi; konfirmasi sebelum aksi merusak.
+- Target sentuh minimal 44 px, jalan di lebar 320 px tanpa gulir datar, aksi utama di jangkauan jempol, tidak bergantung hover. Aksesibilitas diperiksa `akses-layar`.
+
 ## Ranjau yang pernah meledak
 
 - **Salinan " 2" iCloud/Finder.** Commit `b6f645f` ("gas", 14 Okt) ikut membawa 39 berkas `* 2.*` (mis. `public/bagikan 2.js`, `ringkasan 2.js`, `_headers 2`, `data/hotspot 2.json`). Karena seluruh `public/` diterbitkan, salinan basi ikut tersaji. Dibersihkan di `3b90271` (15 Okt); `.gitignore` kini menolak `* 2` dan `* 2.*`. Jangan menyunting atau memuat berkas bernama begitu; yang benar adalah berkas tanpa " 2".

@@ -1,7 +1,7 @@
 # Katalog armada agent — pengetahuan orkestrator
 
 > DI-GENERATE dari `scripts/agents/roster.json` (`npm run agents:build`). Jangan disunting tangan.
-> Armada: **33 agent**. Aturan memakainya dan otoritas membuat agent baru: `AGENTS.md` §1.5.
+> Armada: **34 agent**. Aturan memakainya dan otoritas membuat agent baru: `AGENTS.md` §1.5.
 
 Cara memakai katalog ini:
 
@@ -49,7 +49,7 @@ Cara memakai katalog ini:
 | `mekanik-mesin` | sonnet | merawat workflow, skrip npm, settings, mesin agent | logika domain di skrip yang dipanggil workflow | `.github/workflows/**`, `package.json`, `package-lock.json` +6 |
 | `penulis-gerbang` | sonnet | menulis gerbang dan uji integrasi lintas modul | memperbaiki kode domain yang digerbang | `tests/agen/**`, `tests/beban/**`, `tests/e2e/**` +5 |
 
-## Pemeriksa — read-only, verifier berkonteks bersih (AGENTS.md §3.2) (7)
+## Pemeriksa — read-only, verifier berkonteks bersih (AGENTS.md §3.2) (8)
 
 | Agent | Model | Bisa | Tidak bisa | Wilayah |
 | --- | --- | --- | --- | --- |
@@ -60,6 +60,7 @@ Cara memakai katalog ini:
 | `selera-angka` | haiku | memeriksa format, satuan, dan sumber angka di layar | menyunting layar; memeriksa kebenaran model | — |
 | `security-reviewer` | sonnet | memeriksa celah keamanan dan privasi | menyunting kode | — |
 | `inp-reviewer` | sonnet | memeriksa responsivitas interaksi layar | menyunting layar | — |
+| `akses-layar` | sonnet | memeriksa aksesibilitas tombol, form, dialog, fokus, dan kontras layar | menyunting layar; menilai responsivitas klik (itu inp-reviewer); menilai format angka (itu selera-angka) | — |
 
 ## Lapangan — membaca produksi dan memanen sumber luar (0)
 

@@ -23,6 +23,7 @@ tidak) · BUKTI SIAP (perintah yang membuktikan selesai).
 | Route worker, unggah foto, form warga              | `warga-api` → `guard-api` + `security-reviewer` |
 | Migrasi D1                                         | `warga-api` → `migrasi-idempoten`           |
 | Kartu, pop-up, angka di layar                      | `layar-peta` → `selera-angka` + `inp-reviewer` |
+| Tombol, form, dialog, menu di layar mana pun       | pengerja pemilik layarnya → `akses-layar`   |
 | Layar `/pipa` (SIPPA), uji `tests/sippa`           | `sippa` → `inp-reviewer` + `selera-angka`   |
 | Slide, PPT, deck, paparan, presentasi              | Skill `ppt-konsultan` (`~/.claude/skills/ppt-konsultan`, mesin `bnpb/scripts/deck.py`): sampul + penyaji, daftar isi, pembatas seksi, logo KRIS di tiap slide; PPTX apa pun wajib lolos `bnpb/scripts/aturan_slide.py` sebelum dikirim. Skill `deck-bnpb` dan `ppt-format-bnpb` PENSIUN; bukan HTML |
 | Surat dinas BNPB (audiensi, undangan, permohonan)  | Skill `surat-bnpb` (`data/kajian-bnpb/skill/surat-bnpb`, mesin `scripts/buat_surat.py`): Word berkop, tujuan ke unit kerja sama bukan Rektor, nomor HP tidak masuk repo |
@@ -943,6 +944,7 @@ ditolak di tinjauan, bukan oleh mesin. Butir lain panduan itu belum digerbangi.
 | Migrasi D1                                 | `migrasi-idempoten`                       |
 | Kartu, pop-up, angka di layar              | `selera-angka`                            |
 | Handler klik/tab/geser peta                | `inp-reviewer`                            |
+| Tombol, form, dialog, fokus, kontras       | `akses-layar`                             |
 | Commit besar                               | `higiene-repo`                            |
 
 Pengulas melapor, tidak auto-fix. Pengerja pemiliknya yang membetulkan.
