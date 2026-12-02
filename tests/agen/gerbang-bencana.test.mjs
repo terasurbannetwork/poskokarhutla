@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFil
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { lf } from './fixtures/lintas.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const PY = join(ROOT, 'scripts/umum')
@@ -37,8 +38,8 @@ const bangkit = (r) =>
 const idGanda = (r) => r.bencana.map((b) => b.id).filter((id, i, a) => a.indexOf(id) !== i)
 const halamanHilang = (r, akar) =>
   r.bencana.filter((b) => b.status !== 'mati' && !existsSync(join(akar, 'public', b.rute, 'index.html'))).map((b) => `${b.id}: public${b.rute}index.html`)
-const basi = (akar) =>
-  readFileSync(join(akar, 'src/bencana.generated.js'), 'utf8') !== bangkit(JSON.parse(readFileSync(join(akar, 'public/bencana.json'), 'utf8')))
+const basi = (akar) =>   // lf(): stdout Python di Windows menerjemahkan LF jadi CRLF; bandingkan isi seperti di indeks git
+  lf(readFileSync(join(akar, 'src/bencana.generated.js'), 'utf8')) !== lf(bangkit(JSON.parse(readFileSync(join(akar, 'public/bencana.json'), 'utf8'))))
 
 test('cek: skema registry sah (python3 scripts/umum/bencana.py cek hijau)', () => {
   assert.deepEqual(skema(reg()), [])
