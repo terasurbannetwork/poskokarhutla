@@ -12,13 +12,13 @@
 import {readFileSync, writeFileSync} from "node:fs";
 import {DatabaseSync} from "node:sqlite";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
+import {fileURLToPath, pathToFileURL} from "node:url";
 
 const AKAR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-await import(path.join(AKAR, "src/worker.js"));   // worker dulu: modul saling impor
-const {catatOperasi} = await import(path.join(AKAR, "src/operasi_udara.js"));
-const {gerakHidup, kejadianGerak} = await import(path.join(AKAR, "src/operasi_hasil.js"));
-const {pecah, migrasi} = await import(path.join(AKAR, "tests/warga/_bantu.mjs"));
+await import(pathToFileURL(path.join(AKAR, "src/worker.js")).href);   // worker dulu: modul saling impor
+const {catatOperasi} = await import(pathToFileURL(path.join(AKAR, "src/operasi_udara.js")).href);
+const {gerakHidup, kejadianGerak} = await import(pathToFileURL(path.join(AKAR, "src/operasi_hasil.js")).href);
+const {pecah, migrasi} = await import(pathToFileURL(path.join(AKAR, "tests/warga/_bantu.mjs")).href);
 
 /* D1 tipis di atas node:sqlite: prepare().bind().all/first/run, batch */
 export function d1(db) {
