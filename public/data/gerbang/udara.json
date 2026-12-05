@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-11-26",
+ "dibuat": "2026-12-05",
  "versi": 1,
  "keluaran": {
   "mos_pm25_arsip_openaq": {
@@ -32,25 +32,25 @@
    "metrik": "MAE uji MOS PM2,5 (µg/m³), stasiun BMKG sebagai pengganti",
    "arah": "rendah",
    "pembanding": "klimatologi_stasiun (pembanding sederhana terkuat di berkas)",
-   "n": 2249,
-   "skor_model": 9.4,
-   "skor_pembanding": 7.89,
-   "selisih": -1.51,
+   "n": 2609,
+   "skor_model": 8.73,
+   "skor_pembanding": 7.71,
+   "selisih": -1.02,
    "selang95": [
-    -2.251,
-    -0.544
+    -1.288,
+    -0.803
    ],
    "boleh_tampil": false,
-   "alasan": "selisih -1.51 <= 0: pembanding sederhana menang atau seri",
+   "alasan": "selisih -1.02 <= 0: pembanding sederhana menang atau seri",
    "vonis_prospektif": null,
    "sumber_berkas": [
     "public/udara/data/openaq_mos.json"
    ],
    "rincian": {
     "mae_uji": {
-     "cams_mentah": 11.73,
-     "mos": 9.4,
-     "klimatologi_stasiun": 7.89
+     "cams_mentah": 12.26,
+     "mos": 8.73,
+     "klimatologi_stasiun": 7.71
     },
     "selang_dihitung_untuk": "klimatologi_stasiun"
    }
@@ -86,24 +86,24 @@
    "metrik": "MAE uji ensambel CAMS+GEOS-CF koreksi bias (µg/m³), stasiun BMKG",
    "arah": "rendah",
    "pembanding": "persistensi_obs_kemarin (pembanding sederhana terkuat di berkas)",
-   "n": 2147,
-   "skor_model": 11.87,
-   "skor_pembanding": 8.52,
-   "selisih": -3.35,
+   "n": 2425,
+   "skor_model": 12.54,
+   "skor_pembanding": 8.58,
+   "selisih": -3.96,
    "selang95": null,
    "boleh_tampil": false,
-   "alasan": "selisih -3.35 <= 0: pembanding sederhana menang atau seri",
+   "alasan": "selisih -3.96 <= 0: pembanding sederhana menang atau seri",
    "vonis_prospektif": null,
    "sumber_berkas": [
     "public/udara/data/geoscf.json"
    ],
    "rincian": {
     "mae_uji": {
-     "cams": 12.27,
-     "geoscf": 13.37,
-     "ensambel": 11.87,
-     "ensambel_koreksi_bias": 11.87,
-     "persistensi_obs_kemarin": 8.52
+     "cams": 12.29,
+     "geoscf": 16.06,
+     "ensambel": 12.66,
+     "ensambel_koreksi_bias": 12.54,
+     "persistensi_obs_kemarin": 8.58
     },
     "selang_dihitung_untuk": "cams"
    }
@@ -173,22 +173,22 @@
    "arah": "tinggi",
    "pembanding": "persistensi (pembanding sederhana terkuat)",
    "n": 783,
-   "skor_model": 0.281,
-   "skor_pembanding": 0.416,
-   "selisih": -0.135,
+   "skor_model": 0.301,
+   "skor_pembanding": 0.333,
+   "selisih": -0.032,
    "selang95": [
-    -0.329,
-    -0.015
+    -0.238,
+    0.129
    ],
    "boleh_tampil": false,
-   "alasan": "selisih -0.135 <= 0: pembanding sederhana menang atau seri",
+   "alasan": "selisih -0.032 <= 0: pembanding sederhana menang atau seri",
    "vonis_prospektif": null,
    "sumber_berkas": [
     "public/udara/data/prakiraan.json"
    ],
    "rincian": {
-    "persistensi": 0.416,
-    "klimatologi": 0.238
+    "persistensi": 0.333,
+    "klimatologi": 0.256
    }
   },
   "prakiraan_metar_h1": {
@@ -196,22 +196,22 @@
    "arah": "tinggi",
    "pembanding": "persistensi (pembanding sederhana terkuat)",
    "n": 783,
-   "skor_model": 0.311,
-   "skor_pembanding": 0.416,
-   "selisih": -0.105,
+   "skor_model": 0.328,
+   "skor_pembanding": 0.333,
+   "selisih": -0.005,
    "selang95": [
-    -0.321,
-    0.033
+    -0.165,
+    0.126
    ],
    "boleh_tampil": false,
-   "alasan": "selisih -0.105 <= 0: pembanding sederhana menang atau seri",
+   "alasan": "selisih -0.005 <= 0: pembanding sederhana menang atau seri",
    "vonis_prospektif": null,
    "sumber_berkas": [
     "public/udara/data/prakiraan.json"
    ],
    "rincian": {
-    "persistensi": 0.416,
-    "klimatologi": 0.244
+    "persistensi": 0.333,
+    "klimatologi": 0.252
    }
   }
  }
