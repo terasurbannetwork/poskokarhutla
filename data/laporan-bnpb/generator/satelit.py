@@ -42,14 +42,20 @@ def kunci_firms(kunci=None):
     return m.group(1)
 
 
-def csv_hari(src, u, cutoff, kunci):
-    """CSV FIRMS satu sumber satu hari UTC. Cache sah bila ditarik sesudah cut-off atau >= 12 jam sesudah hari UTC-nya berakhir."""
+TELAT = dt.timedelta(hours=5)   # FIRMS NRT bisa terbit > 4 jam sesudah lintasan (30 Nov 2026: NOAA-20 13.37 WIB belum ada pukul 18.00)
+_DITARIK = set()                 # berkas yang sudah ditarik ulang di proses ini: sah tanpa syarat (tidak diunduh dua kali dalam satu jalan)
+
+
+def csv_hari(src, u, cutoff, kunci, segar=False):
+    """CSV FIRMS satu sumber satu hari UTC. Cache sah bila ditarik >= TELAT sesudah cut-off (lintasan sebelum cut-off sudah terbit) atau
+    >= 12 jam sesudah hari UTC-nya berakhir. Dulu cukup 'sesudah cut-off': cache 18.01 tanpa lintasan siang yang belum terbit dipakai terus
+    (deck 30 Nov 2026 kurang 84 titik). segar=True selalu menarik ulang (penunggu lintasan)."""
     os.makedirs(CACHE, exist_ok=True)
     f = os.path.join(CACHE, f'{src}-{u.isoformat()}.csv')
     akhir = dt.datetime.combine(u + PK.HARI, dt.time(), PK.UTC)
-    if os.path.exists(f):
+    if os.path.exists(f) and not segar:
         t = dt.datetime.fromtimestamp(os.path.getmtime(f), PK.UTC)
-        if t >= akhir + PK.TRUST or t >= cutoff:
+        if f in _DITARIK or t >= akhir + PK.TRUST or t >= cutoff + TELAT:
             return open(f).read()
     if kunci == 'publik':   # jalan.py harian: cache/raw diisi dari unduhan publik; mesin tanpa cache itu menarik dengan kunci .env
         kunci = kunci_firms()
@@ -61,6 +67,7 @@ def csv_hari(src, u, cutoff, kunci):
     if not teks.startswith('latitude'):
         sys.exit(f'FIRMS {src} {u}: jawaban bukan CSV ({teks[:60]!r})')
     open(f, 'w').write(teks)
+    _DITARIK.add(f)
     return teks
 
 

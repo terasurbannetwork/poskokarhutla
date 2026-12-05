@@ -142,6 +142,8 @@ def parser():
     ap.add_argument('--bmkg', help='diterima supaya pemanggil sama; pil cuaca dan PM2,5 dari data sistem (format 13 Nov)'); ap.add_argument('--out', default='.')
     ap.add_argument('--isian', help='JSON medan bahan hasil urai bot (BL-06); menimpa medan operasi yang sama, angka sistem dikunci')
     ap.add_argument('--firespot', choices=('situs', 'firms'), default='situs', help='K18: situs = kluster.json website (bawaan); firms = firespot_hari dari FIRMS langsung')
+    ap.add_argument('--ulang', action='store_true', help='bangun ulang hari lampau (1 Des 2026, deck 30 Nov): situs cukup MEMUAT hari D dan D-1, '
+                    'firespot dipaksa firms karena kluster.json situs sudah hari lain')
     return ap
 
 
@@ -166,12 +168,27 @@ def utama():
     P, H, HS, KL = web('peta_karhutla.json'), web('harian30.json'), web('hotspot.json'), web('kluster.json')
     KH = {d: web(f'kluster_hari/{d}.json')['w'] for d in ((D - dt.timedelta(days=i)).isoformat() for i in (3, 2, 1))}
     os.environ['PETA_CHOROPLETH'] = '1'   # pemilik 10 Nov 2026: peta choropleth
-    if P['hari'][-1] != KEMARIN.isoformat():
+    if g.ulang:
+        if KEMARIN.isoformat() not in P['hari'] or D.isoformat() not in H['hari']:
+            sys.exit(f'--ulang: situs tidak lagi memuat {KEMARIN} (peta_karhutla) atau {D} (harian30)')
+        g.firespot = 'firms'
+    elif P['hari'][-1] != KEMARIN.isoformat():
         sys.exit(f"website peta_karhutla baru sampai {P['hari'][-1]}, belum {KEMARIN}; laporan ditunda")
-    if H['hari_ini'] != D.isoformat():
+    elif H['hari_ini'] != D.isoformat():
         sys.exit(f"website harian30 hari {H['hari_ini']}, bukan {D}; laporan ditunda")
     print('website: harian30', H['dibuat'], '| peta_karhutla', P['dibuat'], '| hotspot.json titik terakhir', HS['acuan'])
 
+    # 30 Nov 2026: deck dibuat saat lintasan siang belum terbit di FIRMS (522 dari 606 titik). Selama belum TELAT jam sesudah cut-off,
+    # tunggu lintasan siang (tarik ulang tiap 3 menit, paling lama 12 menit); masih kurang = deck tetap dibuat dengan peringatan di catatan draf.
+    cutoff = dt.datetime.combine(D, dt.time.fromisoformat(JAM), satelit.WIB)
+    if dt.datetime.now(satelit.WIB) < cutoff + satelit.TELAT:
+        kunci = satelit.kunci_firms()
+        tarik = lambda: [satelit.csv_hari(s, u, cutoff, kunci, segar=True) for s in ('MODIS_NRT', 'VIIRS_NOAA20_NRT', 'VIIRS_NOAA21_NRT')
+                         for u in (D - dt.timedelta(days=1), D)]
+        kurang = segar_situs.tunggu_lintasan(D, JAM, tarik)
+        if kurang: print(f"PERINGATAN isian: lintasan siang belum terbit di FIRMS saat deck dibuat ({', '.join(kurang)}); hotspot dan firespot hari ini bisa kurang",
+                         file=sys.stderr)
+        else: print('lintasan siang FIRMS lengkap s.d.', JAM)
     asli = satelit.hitung
     SEGAR = asli(D, JAM, 2); iS = SEGAR['hari'].index(D.isoformat())
     print('SEGAR', D, 's.d.', JAM, {m: round(sum(o[m][iS] for o in SEGAR['prov'].values())) for m in ('hot', 'luas', 'belum', 'padam')})

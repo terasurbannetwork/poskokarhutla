@@ -58,6 +58,59 @@ def acuan_sensor(HS):
     return hasil
 
 
+# Penunggu lintasan siang (insiden 30 Nov 2026: deck cut-off 18.00 dibuat saat NOAA-20 13.37 dan MODIS Aqua 14.52 WIB belum terbit di FIRMS,
+# hotspot 522 padahal 606). FIRMS hanya memuat titik api, jadi lintasan tanpa api tak terbedakan dari lintasan belum terbit; aturannya dibuat
+# sempit supaya jarang salah tunda:
+#  - MODIS Aqua: lintasan sore selalu ada; wajib ada baris Aqua 12.30-16.30 WIB bila cut-off >= 16.30.
+#  - VIIRS NOAA-20/21: Indonesia dilewati 2 orbit siang berselang ~101 menit. Bila orbit berikutnya sesudah baris siang terakhir jatuh
+#    <= 14.15 WIB (lintasannya masih menyapu Kalimantan, Jawa, Sumatra) dan sebelum cut-off, orbit itu dianggap belum terbit.
+ORBIT = dt.timedelta(minutes=101)
+SIANG_VIIRS = (dt.time(10), dt.time(15, 30)); ORBIT_AKHIR = dt.time(14, 15)
+SIANG_AQUA = (dt.time(12, 30), dt.time(16, 30))
+
+
+def lintasan_kurang(baris, D, jam):
+    """baris = [(kode sensor, satelit FIRMS, waktu UTC naif)] hari D WIB sebelum cut-off. -> daftar teks lintasan siang yang belum ada,
+    mis. ['MODIS Aqua sore', 'NOAA-20 sekitar 13.37 WIB']. Kosong = lengkap menurut aturan di atas."""
+    cut = dt.time.fromisoformat(jam); kurang = []
+    wib = [(s, sat, t + WIB) for s, sat, t in baris]
+    if cut >= SIANG_AQUA[1] and not any(s == 'M' and sat == 'Aqua' and SIANG_AQUA[0] <= x.time() <= SIANG_AQUA[1] for s, sat, x in wib):
+        kurang.append('MODIS Aqua sore')
+    for s, nama in (('N20', 'NOAA-20'), ('N21', 'NOAA-21')):
+        siang = [x for s_, _, x in wib if s_ == s and SIANG_VIIRS[0] <= x.time() <= SIANG_VIIRS[1]]
+        if not siang:
+            if cut >= SIANG_VIIRS[1]: kurang.append(f'{nama} siang')
+            continue
+        lanjut = max(siang) + ORBIT
+        if lanjut.time() <= ORBIT_AKHIR and lanjut.time() < cut: kurang.append(f'{nama} sekitar {lanjut:%H.%M} WIB')
+    return kurang
+
+
+def baris_lintasan(D, jam, raw=RAW):
+    """(kode sensor, satelit, waktu UTC naif) baris cache FIRMS hari D WIB sebelum cut-off (VIIRS NOAA dan MODIS)."""
+    awal = dt.datetime.combine(D, dt.time()) - WIB; akhir = dt.datetime.combine(D, dt.time.fromisoformat(jam)) - WIB; hasil = []
+    for src in ('MODIS_NRT', 'VIIRS_NOAA20_NRT', 'VIIRS_NOAA21_NRT'):
+        for u in (D - dt.timedelta(days=1), D):
+            f = os.path.join(raw, f'{src}-{u.isoformat()}.csv')
+            if not os.path.exists(f): continue
+            with open(f, encoding='utf-8', newline='') as b:
+                for r in csv.DictReader(b):
+                    t = dt.datetime.strptime(r['acq_date'] + r['acq_time'].zfill(4), '%Y-%m-%d%H%M')
+                    if awal <= t < akhir: hasil.append((KODE[src], r.get('satellite', ''), t))
+    return hasil
+
+
+def tunggu_lintasan(D, jam, tarik, maks=12 * 60, jeda=180, tidur=time.sleep, baca=baris_lintasan):
+    """Tarik ulang CSV FIRMS hari D (tarik()) tiap `jeda` detik sampai lintasan siang lengkap atau `maks` detik habis (batas bot penanganan
+    25 menit, generator sendiri butuh beberapa menit). -> daftar lintasan yang masih kurang (kosong = lengkap)."""
+    waktu = 0
+    while True:
+        tarik(); kurang = lintasan_kurang(baca(D, jam), D, jam)
+        if not kurang or waktu + jeda > maks: return kurang
+        print(f'lintasan siang belum terbit di FIRMS: {", ".join(kurang)}; tarik ulang {jeda // 60} menit lagi')
+        tidur(jeda); waktu += jeda
+
+
 def _ambil(url, timeout=12):
     return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=timeout).read()
 
@@ -168,4 +221,18 @@ if __name__ == '__main__':
     assert porsi_tertinggal(w, {'M': t(8, 41), 'N20': t(4), 'N21': t(4, 14)})[:2] == (2, 6)
     assert porsi_tertinggal([('N20', t(5))], {})[0] == 1   # sensor tak ada di situs
     assert acuan_sensor({'acuan': '2026-11-08T04:14:00+00:00', 'baris': [[0, 0, -2.0, 'M'], [0, 0, 0.0, 'N21'], [0, 0, -1.0, 'N21']]}) == {'M': t(2, 14), 'N21': t(4, 14)}
+    # penunggu lintasan: pola nyata 30 Nov 2026 (UTC naif = WIB - 7)
+    u = lambda j, m: dt.datetime(2026, 11, 30, j, m) - WIB
+    pagi = [('N21', 'N21', u(0, 2)), ('N20', 'N20', u(0, 58)), ('M', 'Terra', u(7, 49))]
+    siang18 = pagi + [('N21', 'N21', u(10, 56)), ('N20', 'N20', u(11, 56)), ('N21', 'N21', u(12, 41)), ('M', 'Terra', u(13, 14))]
+    D30 = dt.date(2026, 11, 30)
+    assert lintasan_kurang(siang18, D30, '18:00') == ['MODIS Aqua sore', 'NOAA-20 sekitar 13.37 WIB'], lintasan_kurang(siang18, D30, '18:00')
+    lengkap = siang18 + [('N20', 'N20', u(13, 38)), ('M', 'Aqua', u(14, 52))]
+    assert lintasan_kurang(lengkap, D30, '18:00') == []          # NOAA-21 12.41 -> 14.22 > 14.15: tidak ditunggu
+    assert lintasan_kurang(pagi, D30, '12:00') == []             # cut-off siang: belum ada yang wajib
+    assert lintasan_kurang(pagi, D30, '18:00') == ['MODIS Aqua sore', 'NOAA-20 siang', 'NOAA-21 siang']
+    seri, tidur = [siang18, lengkap], []
+    assert tunggu_lintasan(D30, '18:00', lambda: None, tidur=tidur.append, baca=lambda *a: seri.pop(0)) == [] and tidur == [180]
+    tidur = []
+    assert tunggu_lintasan(D30, '18:00', lambda: None, maks=360, tidur=tidur.append, baca=lambda *a: siang18) == ['MODIS Aqua sore', 'NOAA-20 sekitar 13.37 WIB'] and tidur == [180, 180]
     print('uji segar_situs lolos')

@@ -136,3 +136,7 @@ _to_delete/
 # Pantau Kabar: basis SQLite dan berkas kunci lokal Mac mini tidak pernah masuk repo publik
 *.sqlite*
 *.kunci
+
+# Bencana sosial Papua: berkas sumber internal (laporan Kogabwilhan III TNI, data pembanding untuk PIC) hanya di mesin lokal,
+# tidak pernah ke repo publik (pemilik 5 Des 2026)
+data/laporan-bnpb/insidental/konflik-mimika-2026-12-05/masukan/
