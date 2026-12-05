@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- UBAH TEKS DI SINI -->
+<script>
+window.SAMPUL = {
+  label: 'Pedoman BNPB',   // kosongkan ('') untuk menghilangkan
+  judul: 'Pedoman Menghadapi Bencana\nHidrometeorologi Basah',   // \n = pindah baris; ukuran huruf menyesuaikan lebar sendiri
+  sorot: 'Hidrometeorologi Basah',   // bagian judul berwarna oranye
+  subjudul: 'Bagi Pemerintah Provinsi dan Kabupaten/Kota',
+  bencana: ['Banjir', 'Banjir bandang', 'Tanah longsor', 'Cuaca ekstrem', 'Gelombang ekstrem'],
+  lembaga: 'Badan Nasional Penanggulangan Bencana',
+  tahun: '2026',
+  kredit: 'Foto: banjir Sumatera Barat, 29 November 2025, dari helikopter TNI AU (Dispenau, Wikimedia Commons, domain publik)'
+};
+</script>
+<style>
+@font-face{font-family:R;src:url({FR});font-weight:400}
+@font-face{font-family:R;src:url({FM});font-weight:500}
+@font-face{font-family:R;src:url({FB});font-weight:700}
+:root{--navy:#051C2C;--oranye:#D9600B;--oranye-muda:#FBE7D6;--biru:#2F86D1;--putih:#fff}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:794px;height:1123px;background:var(--navy);font-family:R,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hal{position:relative;width:794px;height:1123px;overflow:hidden;background:var(--navy)}
+.foto{position:absolute;left:0;top:0;width:794px;height:860px;background:url({IMG:c2.jpg}) 62% 0/auto 1000px no-repeat}
+/* gelap atas tipis untuk logo, gelap bawah menyatu ke navy */
+.foto::after{content:'';position:absolute;inset:0;background:
+ linear-gradient(180deg,rgba(5,28,44,.55) 0%,rgba(5,28,44,0) 22%,rgba(5,28,44,0) 48%,rgba(5,28,44,.75) 80%,#051C2C 100%)}
+.logo{position:absolute;top:44px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.logo.bnpb{left:56px;width:96px;height:96px;padding:10px}
+.logo.bnpb img{width:76px;height:76px}
+.busur{position:absolute;right:0;top:0;width:340px;height:340px}
+.kaki .kris{position:static;height:62px;padding:11px 16px}
+.logo.kris img{height:40px}
+.isi{position:absolute;left:64px;right:64px;bottom:182px}
+.label{font-weight:700;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--oranye-muda);margin-bottom:18px}
+h1{font-weight:700;font-size:60px;white-space:nowrap;line-height:1.06;color:#fff;letter-spacing:-.01em}
+h1 .br{display:block}
+h1 em{font-style:normal;color:var(--oranye)}
+.sub{margin-top:22px;font-weight:400;font-size:22px;line-height:1.35;color:var(--oranye-muda)}
+.garis{margin-top:34px;height:1px;background:rgba(255,255,255,.22)}
+.bencana{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.bencana span{font-weight:500;font-size:13.5px;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px}
+.kaki{position:absolute;left:0;right:0;bottom:0;height:128px;background:var(--oranye);padding:0 64px;display:flex;align-items:center;justify-content:space-between}
+.kaki .lb{font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#fff;line-height:1.3}
+.kaki .th{display:block;font-weight:700;font-size:30px;color:#fff;letter-spacing:.04em;margin-top:2px}
+.kredit{position:absolute;right:64px;bottom:140px;font-size:8.5px;color:rgba(255,255,255,.7);text-align:right}
+</style></head><body>
+<div class="hal">
+  <div class="foto"></div>
+  <svg class="busur" id="busur" viewBox="0 0 340 340"></svg>
+  <div class="logo bnpb"><img src="{LOGO:bnpb}"></div>
+    <div class="kredit" id="kredit"></div>
+  <div class="isi">
+    <div class="label" id="label"></div>
+    <h1 id="judul"></h1>
+    <div class="sub" id="sub"></div>
+    <div class="garis"></div>
+    <div class="bencana" id="bencana"></div>
+  </div>
+  <div class="kaki"><div class="lb"><span id="lembaga"></span><b class="th" id="tahun"></b></div><div class="logo kris"><img src="{LOGO:kris}"></div></div>
+</div>
+<script>
+const S=window.SAMPUL,$=id=>document.getElementById(id);
+$('label').textContent=S.label;if(!S.label)$('label').style.display='none';
+// kata "Hidrometeorologi Basah" disorot oranye
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+$('judul').innerHTML=S.judul.split('\n').map(b=>{let h=esc(b);if(S.sorot)h=h.replace(esc(S.sorot),'<em>'+esc(S.sorot)+'</em>');return `<span class="br">${h}</span>`}).join('');
+// kecilkan huruf sampai tiap baris muat
+const J=$('judul'),W=J.parentElement.clientWidth;let fs=60;while(J.scrollWidth>W&&fs>30){fs-=1;J.style.fontSize=fs+'px'}
+$('sub').textContent=S.subjudul;$('lembaga').textContent=S.lembaga;$('tahun').textContent=S.tahun;$('kredit').textContent=S.kredit;
+$('bencana').innerHTML=S.bencana.map(b=>`<span>${b}</span>`).join('');
+// Busur Perisai versi gelap (elemen-grafis.md): pita putih 12% jari-jari (tembus 8%), garis oranye 7%, pita putih tembus 7%; pusat di sudut
+function busur(el,r,cx,cy){const p=[[1,.88,'#fff',.92],[.88,.81,'#D9600B',1],[.81,.74,'#fff',.55]];
+ el.innerHTML=p.map(([a,b,w,o])=>`<circle cx="${cx}" cy="${cy}" r="${r*(a+b)/2}" fill="none" stroke="${w}" stroke-opacity="${o}" stroke-width="${r*(a-b)}"/>`).join('')}
+busur($('busur'),340,340,0);
+</script>
+</body></html>
