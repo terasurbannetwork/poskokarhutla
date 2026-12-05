@@ -109,6 +109,7 @@ import {RUTE_SEMAI} from "./operasi_semai.js";
 import {RUTE_JARAK_PANDANG} from "./jarak_pandang.js";
 import {RUTE_LAPORAN_KARHUTLA, buatDrafLaporanKarhutla} from "./laporan_karhutla.js";
 import {perbaruiGempa, bersihkanGempa, layaniGempa, gempaDibuat} from "./gempa.js";
+import {picuLaporanGempa, RUTE_GEMPA_LAPORAN} from "./gempa_laporan.js";
 import {perbaruiNowcast, layaniNowcast, nowcastDibuat} from "./nowcast.js";
 import {perbaruiGunungapi, layaniGunungapi} from "./gunungapi.js";
 import {perbaruiSihka, perbaruiSungaiResmi, perbaruiHujan, dasarSihka, ruteSihka} from "./sihka.js";
@@ -120,8 +121,8 @@ import {panenAdsb, bersihkanAdsb} from "./adsb.js";
 import {jedaSatelit, bersihkanGranul, ringkasGranul} from "./satelit.js";
 import {layaniSk} from "./siklus.js";   // sesudah berantai.js dst.: siklus_kejadian.js mengimpor pusdalops_umum.js, yang harus dimuat dari berantai.js (siklus impor tabelBelum3)
 import * as Ews from "./ews.js";   // namespace, dibaca saat jalan: ews.js dan worker.js saling impor, jadi ews.js bisa diimpor sendirian
-
 import {jalankanResmi, mulaiHitung, isiPusatLama, bersihResmi} from "./pw_resmi.js";   // notifikasi resmi pra-bencana (lapor-prabencana PI-10)
+
 const JAM = 3600e3, HARI = 24 * JAM, CRON_TITIK = "15 */3 * * *", CRON_GEMPA = "* * * * *";
 const BATAS_ID = {latMin: -11.5, latMaks: 6.5, lonMin: 94.5, lonMaks: 141.5};
 /* aksi -> [[jendela ms, maks], ...] per hash IP */
@@ -646,6 +647,7 @@ const RUTE = {
   ...RUTE_PREDIKSI,   // /prediksi fase 2: konfirmasi lapangan (src/prediksi.js)
   ...RUTE_LABEL,   // label harian teranonim, Bearer PIPA_TOKEN (src/label.js)
   ...RUTE_PIPA,   // isian lapangan teranonim untuk pipeline, Bearer PIPA_TOKEN (src/pipa.js)
+  ...RUTE_GEMPA_LAPORAN,   // email "laporan gempa otomatis siap" dari laporan-gempa.yml, Bearer PIPA_TOKEN (src/gempa_laporan.js)
   ...RUTE_WA,   // kotak masuk WA laporan harian lewat gerbang Baileys, tanpa balasan (src/wa.js)
   ...RUTE_WA_PROYEK,   // Bot Laporan WA: proyek, versi append-only, pola, daftar nomor, detak, biaya; Bearer WA_MESIN, daftar staf untuk /pelaporan (src/wa_proyek.js, BL-02)
   ...RUTE_KATALOG_DOKUMEN,   // indeks dokumen repo untuk /bnpb/katalog-dokumen, terbuka tanpa login sementara (src/katalog_dokumen.js)
@@ -1040,9 +1042,9 @@ const W = {
      dari scheduledTime di sini. Jadwal lama (CRON_TITIK, "17 * * * *") tetap dikenali supaya uji dan pemanggilan manual tidak berubah. */
   async scheduled(ev, env) {
     const sekarang = ev.scheduledTime || Date.now(), w = new Date(sekarang), m = w.getUTCMinutes();
+    mulaiHitung();   // penghitung subrequest invokasi ini (batas 50 akun Free); dibaca jalankanResmi untuk anggaran kiriman (src/pw_resmi.js)
     if (ev.cron === CRON_GEMPA) {
       if (m === 15 && w.getUTCHours() % 3 === 0) try { console.log("titik", JSON.stringify(await perbaruiTitik(env))); } catch (e) { console.error("titik", e?.message); }
-    mulaiHitung();   // penghitung subrequest invokasi ini (batas 50 akun Free); dibaca jalankanResmi untuk anggaran kiriman (src/pw_resmi.js)
       /* antrean panggilan perusahaan: invokasi sendiri (menit 16, sesudah titik di menit 15) supaya parse konsesi2026/<prov>.json punya anggaran CPU sendiri */
       if (m === 16 && w.getUTCHours() % 3 === 0) try { console.log("antrean", JSON.stringify(await buatAntrean(env, sekarang))); } catch (e) { console.error("antrean", e?.message); }
       /* tugas api instansi: tiap menit memeriksa `dibuat` tugas_kompleks.json (murah) dan membuat tugas sekali per versi baru; verifikasi padam tetap menit 18 jam kelipatan 3 */
@@ -1067,6 +1069,7 @@ const W = {
       if (m === 29) try { const h = await peringatanTiapMenit(env, sekarang); if (h.peristiwa || h.kirim) console.log("peringatan warga", JSON.stringify(h)); } catch (e) { console.error("peringatan warga", e?.message); }   // sekali per jam (anggaran cron akun Free); paling banyak 40 notifikasi per putaran
       if (m === 10) try { const h = await pengingatPosko(env, sekarang); if (h.kirim) console.log("pengingat posko", JSON.stringify(h)); } catch (e) { if (!/no such (table|column)/i.test(e?.message || "")) console.error("pengingat posko", e?.message); }   // PO-09: 07.10 dan 15.10 WIB (jam di luar itu pulang tanpa kueri); migrasi 0194 belum jalan = dilewati
       if (m === 17) try { await bersihPeringatanLapor(env, sekarang); } catch (e) { console.error("bersih peringatan", e?.message); }
+      if (m === 41) try { const h = await picuLaporanGempa(env, sekarang); if (h.dipicu || h.gagal) console.log("laporan gempa cadangan", JSON.stringify(h)); } catch (e) { console.error("laporan gempa cadangan", e?.message); }   // picu laporan-gempa.yml yang gagal; jalur utama di perbaruiGempa saat katalog berubah (src/gempa_laporan.js)
       if (m === 17) try { await bersihSemua(env, sekarang); } catch (e) { console.error("bersih", e?.message); }
     }
     if (ev.cron === CRON_TITIK) return console.log("titik", JSON.stringify(await perbaruiTitik(env)));
@@ -1078,12 +1081,12 @@ const W = {
       try { console.log("peringatan", JSON.stringify(await periksaPeringatan(env, ev.scheduledTime))); } catch (e) { console.error("peringatan", e?.message); }   // sesudah gempa baru tersimpan
       if (new Date(sekarang).getUTCMinutes() === 21) try { console.log("peringatan jenis baru", JSON.stringify(await Ews.periksaJenisBaru(env, sekarang))); } catch (e) { console.error("peringatan jenis baru", e?.message); }   // PB-36a/38a/46a: tiap jam menit 21; berkas via ASSETS, nol baca D1
       console.log("ews gempa", JSON.stringify(await Ews.prosesGempa(env, sekarang).catch(e => ({galat: e.message}))));   // email pelanggan EWS dekat pusat gempa
-      /* SIHKA paling akhir: email EWS tidak boleh tertahan langkah ini */
-      if (new Date(sekarang).getUTCMinutes() % 10 === 3 && new Date(sekarang).getUTCMinutes() !== 23) try { console.log("hujan", JSON.stringify(await perbaruiHujan(env, sekarang))); } catch (e) { console.error("hujan", e?.message); }   // hujan SIHKA per interval: tiap 10 menit (kuota tulis D1 Free, lihat src/hujan.js)
-      if (new Date(sekarang).getUTCMinutes() === 38) try { console.log("sungai resmi", JSON.stringify(await perbaruiSungaiResmi(env, sekarang))); } catch (e) { console.error("sungai resmi", e?.message); }   // DSDA + SIPANTAU: invokasi sendiri, terpisah dari SIHKA menit 23
       /* notifikasi resmi pra-bencana (PI-10): tsunami, gempa, erupsi ke langganan warga, anggaran = min(20, 50 - subrequest terpakai - 5); kabar harian menit 33 (paling banyak 30) */
       try { const h = await jalankanResmi(env, sekarang); if (h.lahir || h.kirim?.ok || h.kirim?.gagal || h.kirim?.mati) console.log("peringatan resmi", JSON.stringify(h)); } catch (e) { console.error("peringatan resmi", e?.message); }
       if (new Date(sekarang).getUTCMinutes() === 33) try { console.log("kabar resmi", JSON.stringify(await jalankanResmi(env, sekarang, {jenis: ["kabar"]})), JSON.stringify(await isiPusatLama(env))); } catch (e) { console.error("kabar resmi", e?.message); }
+      /* SIHKA paling akhir: email EWS tidak boleh tertahan langkah ini */
+      if (new Date(sekarang).getUTCMinutes() % 10 === 3 && new Date(sekarang).getUTCMinutes() !== 23) try { console.log("hujan", JSON.stringify(await perbaruiHujan(env, sekarang))); } catch (e) { console.error("hujan", e?.message); }   // hujan SIHKA per interval: tiap 10 menit (kuota tulis D1 Free, lihat src/hujan.js)
+      if (new Date(sekarang).getUTCMinutes() === 38) try { console.log("sungai resmi", JSON.stringify(await perbaruiSungaiResmi(env, sekarang))); } catch (e) { console.error("sungai resmi", e?.message); }   // DSDA + SIPANTAU: invokasi sendiri, terpisah dari SIHKA menit 23
       if (new Date(sekarang).getUTCMinutes() === 23) {   // SIHKA: tiap jam menit 23; dasar historis sekali sehari 20 UTC
         try { console.log("sihka", JSON.stringify(await perbaruiSihka(env, sekarang))); } catch (e) { console.error("sihka", e?.message); }
         if (new Date(sekarang).getUTCHours() === 20) try { console.log("sihka dasar", JSON.stringify(await dasarSihka(env, sekarang))); } catch (e) { console.error("sihka dasar", e?.message); }
@@ -1118,10 +1121,10 @@ async function bersihSemua(env, sekarang) {
     try { await bersihkanRelawan(env, Date.now()); } catch (e) { console.error("relawan", e?.message); }   // retensi UU PDP: ditolak/nonaktif > 180 hari dianonimkan
     try { await bersihkanGempa(env, Date.now()); } catch (e) { console.error("gempa", e); }
     try { await bersihkanPeringatan(env, Date.now()); } catch (e) { console.error("peringatan", e?.message); }   // migrasi 0009 belum jalan = cron lain tetap jalan
+    try { await bersihResmi(env, Date.now()); } catch (e) { console.error("peringatan resmi bersih", e?.message); }   // pw_resmi_kirim 30 hari, peristiwa 180 hari, antrean selesai dikosongkan; 0196 belum ada = dilewati
     try { console.log("ews", JSON.stringify(await Ews.bersihkanEws(env, sekarang)), JSON.stringify(await Ews.kirimEws(env, sekarang))); } catch (e) { console.error("ews", e); }   // migrasi 0011 belum jalan = cron lain tetap jalan
     const kini = Date.now();   // pita gangguan di grafik statistik: sumber basi tercatat per jam
     let hs = null;
-    try { await bersihResmi(env, Date.now()); } catch (e) { console.error("peringatan resmi bersih", e?.message); }   // pw_resmi_kirim 30 hari, peristiwa 180 hari, antrean selesai dikosongkan; 0196 belum ada = dilewati
     try { hs = await periksaStatus(env, new URL("http://aset.lokal/"), kini); await St.catatGangguan(env, hs, kini); } catch (e) { console.error("gangguan", e?.message); }
     if (hs) try { await catatRiwayatStatus(env, hs, kini); } catch (e) { console.error("riwayat status", e?.message); }   // migrasi 0042 belum jalan = dilewati
     try { await bersihkanKabar(env, kini); await bersihkanAlarm(env, kini); } catch (e) { console.error("kabar/alarm", e?.message); }

@@ -9,6 +9,7 @@
    - Wilayah laut: provinsi/kabupaten dari pusat kecamatan terdekat <= 300 km, selebihnya NULL (teks Wilayah sumber tetap ada). */
 import {json, gagal, cacheTepi} from "./worker.js";
 import {wilayah, cariWilayah} from "./titik.js";
+import {picuLaporanGempa} from "./gempa_laporan.js";
 
 const JAM = 3600e3, HARI = 24 * JAM, TOL_MS = 90e3, TOL_KM = 100, WIL_MAKS_KM = 300, TIMEOUT_MS = 8000, MAKS_BYTE = 2e6;
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
@@ -236,9 +237,11 @@ export async function perbaruiGempa(env, kini = Date.now()) {
     }
     const r = await simpan(env, ok.flatMap(h => h.baris).sort((a, b) => (a.sumber === "bmkg" ? 0 : 1) - (b.sumber === "bmkg" ? 0 : 1)), kini);   // BMKG dulu, USGS menempel
     const kej = r.baru || r.ubah ? await kelompokkan(env) : 0;   // tanpa baris baru tak ada yang perlu dikelompokkan (pindai tiap putaran memakan kuota baca D1)
+    let laporan;   // Laporan Khusus Gempa otomatis: hanya saat katalog berubah (gempa baru, atau daftar dirasakan BMKG menyusul); galatnya tidak menahan katalog
+    if (r.baru || r.ubah) try { laporan = await picuLaporanGempa(env, kini); } catch (e) { laporan = {galat: e.message}; }
     await env.DB.batch(ok.map(h => env.DB.prepare("INSERT INTO gempa_sumber (kunci, etag, isi, dibuat) VALUES (?, ?, ?, ?) ON CONFLICT(kunci) DO UPDATE SET etag = coalesce(excluded.etag, etag), isi = excluded.isi, dibuat = excluded.dibuat")
       .bind(h.nama, h.etag ?? null, JSON.stringify({baris: h.baris.length, rusak: h.rusak, tetap: !!h.tetap}), kini)));
-    return {...r, kejadian: kej, rusak: ok.reduce((a, h) => a + h.rusak, 0), galat};
+    return {...r, kejadian: kej, rusak: ok.reduce((a, h) => a + h.rusak, 0), galat, ...(laporan ? {laporan} : {})};
   } catch (e) { return {galat: [...galat, "simpan: " + e.message]}; }
 }
 

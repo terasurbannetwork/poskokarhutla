@@ -1,0 +1,140 @@
+name: Laporan gempa otomatis
+
+# Laporan Khusus Gempa satu halaman tiap gempa BMKG M5 ke atas atau dirasakan (pemilik 1 Des 2026), tanpa Mac mini atau laptop.
+# Dipicu cron Worker (src/gempa_laporan.js) lewat workflow_dispatch {waktu, id} kira-kira 5 menit sesudah gempa; bisa juga dijalankan tangan.
+# Mesin: data/laporan-bnpb/generator/gempa_bot.py -> insidental/gempa_khusus.py -> deck.py (paket runtime skill ppt-konsultan dari
+# R2 poskokarhutla-foto/mesin/deck-bnpb.tar.gz, dikemas data/laporan-bnpb/generator/kemas_deck.py; semua PPT wajib lewat deck.py).
+# Keluaran: commit ke data/laporan-bnpb/insidental/otomatis/<YYYY-MM>/, unggah ke Drive Tim IT folder Bencana hari itu (unggah_drive.py,
+# secret GDRIVE_*), lalu email lewat Worker POST /api/gempa/laporan-siap (Bearer PIPA_TOKEN; alamat di secret Worker LAPORAN_GEMPA_EMAIL).
+# Gagal di langkah mana pun tetap mengirim email "Gagal: ...".
+on:
+  workflow_dispatch:
+    inputs:
+      waktu:
+        description: "Waktu gempa ISO 8601 dari BMKG (mis. 2026-11-30T22:18:01Z)"
+        required: true
+      id:
+        description: "id baris D1 gempa (jejak saja)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# Satu grup per gempa: grup bersama hanya menyimpan satu run tertunda dan membatalkan sisanya (gempa susulan beruntun hilang).
+# Bentrok push antar-run ditangani ulang pull --rebase di langkah commit.
+concurrency:
+  group: laporan-gempa-${{ inputs.waktu }}
+  cancel-in-progress: false
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WAKTU: ${{ inputs.waktu }}
+      PYTHONUTF8: "1"
+      TZ: Asia/Jakarta
+      ASAL: https://centurisk97.id
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+
+      - name: Periksa input
+        run: |
+          python3 -c "import datetime,os,sys; datetime.datetime.fromisoformat(os.environ['WAKTU'].replace('Z','+00:00'))" \
+            || { echo "::error title=laporan gempa::waktu bukan ISO 8601: $WAKTU"; exit 1; }
+          echo "TGL=$(date -d "$WAKTU" +%Y-%m-%d)" >> "$GITHUB_ENV"
+          echo "BULAN=$(date -d "$WAKTU" +%Y-%m)" >> "$GITHUB_ENV"
+          echo "JAM=$(date -d "$WAKTU" +%H%M%S)" >> "$GITHUB_ENV"   # detik ikut: dua gempa di menit yang sama tidak berbagi folder
+          B=(Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des)
+          echo "WAKTU_TEKS=$(date -d "$WAKTU" +%-d) ${B[$(( $(date -d "$WAKTU" +%-m) - 1 ))]} $(date -d "$WAKTU" '+%Y %H.%M') WIB" >> "$GITHUB_ENV"
+          # Worker memicu begitu gempa masuk katalog; daftar dirasakan BMKG biasanya menyusul beberapa menit. Bangun paling cepat 5 menit sesudah gempa.
+          tunggu=$(( $(date -d "$WAKTU" +%s) + 300 - $(date +%s) )); [ "$tunggu" -gt 0 ] && [ "$tunggu" -le 300 ] && { echo "menunggu ${tunggu} detik"; sleep "$tunggu"; } || true
+
+      - name: Pasang LibreOffice, poppler, Roboto, paket Python
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-impress poppler-utils fonts-roboto > /dev/null
+          pip install -q python-pptx pymupdf pillow lxml spylls
+
+      - name: Ambil paket deck.py dari R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          S="$RUNNER_TEMP/skill"; mkdir -p "$S"
+          npx --yes wrangler@4.42.0 r2 object get poskokarhutla-foto/mesin/deck-bnpb.tar.gz --file "$RUNNER_TEMP/deck.tgz" --remote
+          tar -xzf "$RUNNER_TEMP/deck.tgz" -C "$S"
+          echo "paket deck: $(cat "$S/bnpb/PAKET.json")"
+          mkdir -p ~/.local/share/fonts && cp "$S"/bnpb/assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null   # Roboto statis, sama dengan Windows (gerbang D-4 font tertanam)
+          python3 -m venv --system-site-packages "$S/bnpb/.venv"   # lewat_deck.py memanggil <DECK_BNPB>/.venv/bin/python
+          echo "DECK_BNPB=$S/bnpb" >> "$GITHUB_ENV"
+
+      - name: Bangun laporan
+        id: bangun
+        run: |
+          OUT="data/laporan-bnpb/insidental/otomatis/$BULAN/gempa-$TGL-$JAM"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"; mkdir -p "$OUT"
+          python3 data/laporan-bnpb/generator/gempa_bot.py --waktu "$WAKTU" --berkas auto --out "$OUT" 2>&1 | tee "$OUT/bangun.log"
+          test "${PIPESTATUS[0]}" = 0
+          PDF=$(ls "$OUT"/*.pdf | head -1); test -s "$PDF" || { echo "::error title=laporan gempa::PDF tidak terbentuk"; exit 1; }
+          NAMA=$(basename "$PDF" .pdf)
+          echo "NAMA=$NAMA" >> "$GITHUB_ENV"
+          grep -q "(LOLOS)" "$OUT/bangun.log" || echo "::warning title=laporan gempa::QA deck tidak LOLOS, lihat $OUT/qa"
+
+      - name: Commit ke repo
+        id: commit
+        run: |
+          git config user.name "poskokarhutla-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -- "$OUT/$NAMA.pdf" "$OUT/$NAMA.pptx" "$OUT/bangun.log"
+          git diff --cached --quiet && { echo "tidak ada keluaran baru"; exit 0; }
+          git commit -q -m "data: $NAMA (laporan gempa otomatis)"
+          for i in 1 2 3; do
+            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && { echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"; exit 0; }
+            sleep $((i * 5))
+          done
+          echo "::error title=laporan gempa::push ke main gagal 3x"; exit 1
+
+      - name: Unggah ke Drive Tim IT
+        id: drive
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_FOLDER_BENCANA: ${{ secrets.GDRIVE_FOLDER_BENCANA }}
+          GDRIVE_FOLDER_KARHUTLA: ${{ secrets.GDRIVE_FOLDER_KARHUTLA }}
+        run: |
+          [ -n "$GDRIVE_REFRESH_TOKEN" ] || { echo "::warning title=laporan gempa::secret GDRIVE_* belum dipasang, unggah Drive dilewati"; exit 0; }
+          python3 data/laporan-bnpb/generator/unggah_drive.py --tanggal "$TGL" --jenis bencana "$OUT/$NAMA.pdf" "$OUT/$NAMA.pptx" | tee "$RUNNER_TEMP/drive.log"
+
+      - name: Email ke pemilik
+        if: always()
+        env:
+          PIPA_TOKEN: ${{ secrets.PIPA_TOKEN }}
+          GAGAL: ${{ (steps.bangun.outcome == 'failure' && 'pembangunan laporan gagal') || (steps.commit.outcome == 'failure' && 'commit ke repo gagal') || (steps.drive.outcome == 'failure' && 'unggah Drive gagal') || (job.status == 'failure' && 'persiapan mesin gagal') || (job.status != 'success' && 'run dibatalkan atau melewati batas waktu') || '' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$PIPA_TOKEN" ] || { echo "::warning title=laporan gempa::PIPA_TOKEN kosong, email dilewati"; exit 0; }
+          python3 - <<'PY' > "$RUNNER_TEMP/siap.json"
+          import json, os, re
+          e = os.environ
+          tautan = []
+          try:
+              for b in open(os.path.join(e['RUNNER_TEMP'], 'drive.log'), encoding='utf-8'):
+                  m = re.search(r'\.(pdf|pptx):.*(https://drive\.google\.com/file/d/[\w-]+/view)', b)
+                  if m: tautan.append({'label': f'{m.group(1).upper()} di Drive', 'url': m.group(2)})
+          except FileNotFoundError:
+              pass
+          if e.get('SHA'):
+              tautan.append({'label': 'Berkas di GitHub', 'url': f"https://github.com/{e['GITHUB_REPOSITORY']}/tree/{e['SHA']}/{e['OUT']}"})
+          tautan.append({'label': 'Log Actions', 'url': e['RUN_URL']})
+          body = {'judul': e.get('NAMA') or f"Laporan Khusus Gempa {e['WAKTU_TEKS']}", 'waktu': e['WAKTU_TEKS'], 'tautan': tautan[:6]}
+          if e.get('GAGAL'): body['gagal'] = e['GAGAL']
+          print(json.dumps(body))
+          PY
+          curl -sS -o "$RUNNER_TEMP/jawab.json" -w "%{http_code}\n" -X POST "$ASAL/api/gempa/laporan-siap" \
+            -H "Authorization: Bearer $PIPA_TOKEN" -H "content-type: application/json" --data @"$RUNNER_TEMP/siap.json"
+          cat "$RUNNER_TEMP/jawab.json"; echo
