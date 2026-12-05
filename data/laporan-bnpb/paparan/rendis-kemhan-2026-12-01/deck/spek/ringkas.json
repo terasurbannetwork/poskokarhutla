@@ -1,0 +1,310 @@
+{
+ "_catatan": "Dibangun dari bangun_ringkas.py.",
+ "pesan_kunci": "Peralatan dibagi ulang di dalam provinsi menurut keseringan bencana; total provinsi tetap.",
+ "judul_dokumen": "Distribusi Peralatan Penanggulangan Bencana per Pulau",
+ "subjek_dokumen": "Ringkasan visual Lampiran Rendis Kemhan per pulau",
+ "tanpa_alur": "pemilik 1 Des 2026: lampiran visual ringkas per pulau, tanpa ringkasan dan rekomendasi",
+ "format": "kajian",
+ "kajian": "rendis_pulau",
+ "tanggal": "2026-12-01",
+ "cut_off": false,
+ "bagian": [
+  {
+   "judul": "Ringkasan Nasional",
+   "label": "Nasional",
+   "halaman_tetap": [
+    3
+   ]
+  },
+  {
+   "judul": "Sumatra",
+   "label": "Sumatra",
+   "halaman_tetap": [
+    4
+   ]
+  },
+  {
+   "judul": "Jawa",
+   "label": "Jawa",
+   "halaman_tetap": [
+    5
+   ]
+  },
+  {
+   "judul": "Kalimantan",
+   "label": "Kalimantan",
+   "halaman_tetap": [
+    6
+   ]
+  },
+  {
+   "judul": "Sulawesi",
+   "label": "Sulawesi",
+   "halaman_tetap": [
+    7
+   ]
+  },
+  {
+   "judul": "Maluku",
+   "label": "Maluku",
+   "halaman_tetap": [
+    8
+   ]
+  },
+  {
+   "judul": "Papua",
+   "label": "Papua",
+   "halaman_tetap": [
+    9
+   ]
+  },
+  {
+   "judul": "Bali dan Nusa Tenggara",
+   "label": "Bali dan Nusa Tenggara",
+   "halaman_tetap": [
+    10
+   ]
+  }
+ ],
+ "slide": [
+  {
+   "jenis": "sampul",
+   "layout": "putih",
+   "judul_penuh": true,
+   "skala_subjudul": 0.9,
+   "foto": "foto/logistik-sumbar.jpg",
+   "kredit": "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+   "kota": "Jakarta",
+   "penyaji": {
+    "nama": "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "jabatan": "Kepala Badan Nasional Penanggulangan Bencana"
+   },
+   "tanpa_kepada": "pemilik 1 Des 2026: lampiran dokumen, bukan paparan kepada pihak tertentu"
+  },
+  {
+   "jenis": "daftar-isi"
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "seri": "pulau",
+   "pesan": "Ringkasan nasional keseringan bencana dan peralatan",
+   "judul": "Ringkasan Nasional Keseringan Bencana dan Peralatan",
+   "keterangan": "Velbed {{angka:nas.velbed}} unit dan perahu {{angka:nas.perahu}} unit dibagi ke {{angka:nas.kab}} kab/kota dan stok BPBD provinsi.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-nasional.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "seri": "pulau",
+   "pesan": "Sumatra: keseringan bencana dan perubahan peralatan per provinsi",
+   "judul": "Keseringan Bencana dan Peralatan di {{tempat:Sumatra}}",
+   "keterangan": "Rata-rata {{angka:pulau.sumatra.tot}} kejadian bencana per tahun di {{angka:pulau.sumatra.kab}} kab/kota, {{angka:pulau.sumatra.prov}} provinsi.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulau-sumatra.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "seri": "pulau",
+   "pesan": "Jawa: keseringan bencana dan perubahan peralatan per provinsi",
+   "judul": "Keseringan Bencana dan Peralatan di {{tempat:Jawa}}",
+   "keterangan": "Rata-rata {{angka:pulau.jawa.tot}} kejadian bencana per tahun di {{angka:pulau.jawa.kab}} kab/kota, {{angka:pulau.jawa.prov}} provinsi.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulau-jawa.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "seri": "pulau",
+   "pesan": "Kalimantan: keseringan bencana dan perubahan peralatan per provinsi",
+   "judul": "Keseringan Bencana dan Peralatan di {{tempat:Kalimantan}}",
+   "keterangan": "Rata-rata {{angka:pulau.kalimantan.tot}} kejadian bencana per tahun di {{angka:pulau.kalimantan.kab}} kab/kota, {{angka:pulau.kalimantan.prov}} provinsi.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulau-kalimantan.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "seri": "pulau",
+   "pesan": "Sulawesi: keseringan bencana dan perubahan peralatan per provinsi",
+   "judul": "Keseringan Bencana dan Peralatan di {{tempat:Sulawesi}}",
+   "keterangan": "Rata-rata {{angka:pulau.sulawesi.tot}} kejadian bencana per tahun di {{angka:pulau.sulawesi.kab}} kab/kota, {{angka:pulau.sulawesi.prov}} provinsi.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulau-sulawesi.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "seri": "pulau",
+   "pesan": "Maluku: keseringan bencana dan perubahan peralatan per provinsi",
+   "judul": "Keseringan Bencana dan Peralatan di {{tempat:Maluku}}",
+   "keterangan": "Rata-rata {{angka:pulau.maluku.tot}} kejadian bencana per tahun di {{angka:pulau.maluku.kab}} kab/kota, {{angka:pulau.maluku.prov}} provinsi.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulau-maluku.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "seri": "pulau",
+   "pesan": "Papua: keseringan bencana dan perubahan peralatan per provinsi",
+   "judul": "Keseringan Bencana dan Peralatan di {{tempat:Papua}}",
+   "keterangan": "Rata-rata {{angka:pulau.papua.tot}} kejadian bencana per tahun di {{angka:pulau.papua.kab}} kab/kota, {{angka:pulau.papua.prov}} provinsi.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulau-papua.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "seri": "pulau",
+   "pesan": "Bali dan Nusa Tenggara: keseringan bencana dan perubahan peralatan per provinsi",
+   "judul": "Keseringan Bencana dan Peralatan di {{tempat:Bali dan Nusa Tenggara}}",
+   "keterangan": "Rata-rata {{angka:pulau.bali-dan-nusa-tenggara.tot}} kejadian bencana per tahun di {{angka:pulau.bali-dan-nusa-tenggara.kab}} kab/kota, {{angka:pulau.bali-dan-nusa-tenggara.prov}} provinsi.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-pulau-bali-dan-nusa-tenggara.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "penutup",
+   "foto": "foto/logistik-sumbar.jpg",
+   "kredit": "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+   "laporan": "Distribusi peralatan penanggulangan bencana per pulau menurut keseringan bencana, lampiran Rendis Kemhan"
+  }
+ ]
+}

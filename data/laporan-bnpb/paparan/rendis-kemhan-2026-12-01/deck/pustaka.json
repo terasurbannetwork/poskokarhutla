@@ -1,0 +1,23 @@
+[
+ {
+  "id": "dibi",
+  "type": "dataset",
+  "author": [
+   {
+    "literal": "Badan Nasional Penanggulangan Bencana",
+    "singkatan": "BNPB"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "title": "Data dan Informasi Bencana Indonesia",
+  "URL": "https://dibi.bnpb.go.id/",
+  "verifikasi": "primer",
+  "note": ""
+ }
+]

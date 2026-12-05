@@ -1,0 +1,1320 @@
+{
+ "spek": "ringkas",
+ "pesan_kunci": "Peralatan dibagi ulang di dalam provinsi menurut keseringan bencana; total provinsi tetap.",
+ "slide": [
+  {
+   "nomor": 1,
+   "jenis": "sampul",
+   "asal": "ringkas#1",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    154.92000000000002,
+    410.0,
+    116.16,
+    3
+   ],
+   "peta": null,
+   "struktur": [
+    "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+    "Dipresentasikan oleh",
+    "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "Kepala Badan Nasional Penanggulangan Bencana",
+    "Jakarta, 1 Desember 2026",
+    "© 2026 Badan Nasional Penanggulangan Bencana",
+    "Ketangguhan Bangsa dalam Menghadapi Bencana"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "pil"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "7F93AA",
+     "garis"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "garis"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": [
+    43.2,
+    283.08000000000004,
+    410.0,
+    19.5
+   ]
+  },
+  {
+   "nomor": 2,
+   "jenis": "daftar-isi",
+   "asal": "ringkas#2",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "Distribusi Peralatan Penanggulangan Bencana per Pulau",
+    "01",
+    "3",
+    "02",
+    "4",
+    "03",
+    "5",
+    "04",
+    "6",
+    "05",
+    "7",
+    "06",
+    "8",
+    "07",
+    "9",
+    "08",
+    "10",
+    "2"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 3,
+   "jenis": "bebas",
+   "asal": "ringkas#3",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "3",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "08  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Ringkasan Nasional Keseringan Bencana dan Peralatan",
+   "pesan": "Ringkasan nasional keseringan bencana dan peralatan",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": "pulau",
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 4,
+   "jenis": "bebas",
+   "asal": "ringkas#4",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "4",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "08  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Keseringan Bencana dan Peralatan di {{tempat:Sumatra}}",
+   "pesan": "Sumatra: keseringan bencana dan perubahan peralatan per provinsi",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": "pulau",
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 5,
+   "jenis": "bebas",
+   "asal": "ringkas#5",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "5",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "08  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Keseringan Bencana dan Peralatan di {{tempat:Jawa}}",
+   "pesan": "Jawa: keseringan bencana dan perubahan peralatan per provinsi",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": "pulau",
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 6,
+   "jenis": "bebas",
+   "asal": "ringkas#6",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "6",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "08  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Keseringan Bencana dan Peralatan di {{tempat:Kalimantan}}",
+   "pesan": "Kalimantan: keseringan bencana dan perubahan peralatan per provinsi",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": "pulau",
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 7,
+   "jenis": "bebas",
+   "asal": "ringkas#7",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "7",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "08  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Keseringan Bencana dan Peralatan di {{tempat:Sulawesi}}",
+   "pesan": "Sulawesi: keseringan bencana dan perubahan peralatan per provinsi",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": "pulau",
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 8,
+   "jenis": "bebas",
+   "asal": "ringkas#8",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "8",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "08  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Keseringan Bencana dan Peralatan di {{tempat:Maluku}}",
+   "pesan": "Maluku: keseringan bencana dan perubahan peralatan per provinsi",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": "pulau",
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 9,
+   "jenis": "bebas",
+   "asal": "ringkas#9",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "9",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "08  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Keseringan Bencana dan Peralatan di {{tempat:Papua}}",
+   "pesan": "Papua: keseringan bencana dan perubahan peralatan per provinsi",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": "pulau",
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 10,
+   "jenis": "bebas",
+   "asal": "ringkas#10",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "10",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "08  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Keseringan Bencana dan Peralatan di {{tempat:Bali dan Nusa Tenggara}}",
+   "pesan": "Bali dan Nusa Tenggara: keseringan bencana dan perubahan peralatan per provinsi",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": "pulau",
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 11,
+   "jenis": "penutup",
+   "asal": "ringkas#11",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    168,
+    410.0,
+    64.32000000000001,
+    3
+   ],
+   "peta": null,
+   "struktur": [
+    "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+    "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "Kepala Badan Nasional Penanggulangan Bencana",
+    "117",
+    "Graha BNPB, Jl. Pramuka Kav. 38, Jakarta Timur 13120",
+    "021 2982 7793",
+    "persuratan@bnpb.go.id",
+    "www.bnpb.go.id",
+    "Satu Data Bencana",
+    "@BNPB_Indonesia",
+    "@infoBencanaBNPB",
+    "BNPB Indonesia",
+    "@bnpbindonesia",
+    "© 2026 Badan Nasional Penanggulangan Bencana",
+    "Ketangguhan Bangsa dalam Menghadapi Bencana"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "7F93AA",
+     "garis"
+    ],
+    [
+     "E6EAF0",
+     "garis"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  }
+ ],
+ "angka": [
+  {
+   "kunci": "turunan:ringkas#1#kredit:logistik-sumbar.jpg",
+   "tampil": "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+   "nilai": null,
+   "naskah": "ringkas#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data BNPB dari Wikimedia Commons, atribusi foto",
+   "dari": []
+  },
+  {
+   "kunci": "nas.velbed",
+   "opsi": "|",
+   "tampil": "5.000",
+   "nilai": 5000,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "ringkas#3"
+  },
+  {
+   "kunci": "nas.perahu",
+   "opsi": "|",
+   "tampil": "2.000",
+   "nilai": 2000,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "ringkas#3"
+  },
+  {
+   "kunci": "nas.kab",
+   "opsi": "|",
+   "tampil": "504",
+   "nilai": 504,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "ringkas#3"
+  },
+  {
+   "kunci": "pulau.sumatra.tot",
+   "opsi": "|",
+   "tampil": "1.067",
+   "nilai": 1067,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#4"
+  },
+  {
+   "kunci": "pulau.sumatra.kab",
+   "opsi": "|",
+   "tampil": "153",
+   "nilai": 153,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#4"
+  },
+  {
+   "kunci": "pulau.sumatra.prov",
+   "opsi": "|",
+   "tampil": "10",
+   "nilai": 10,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#4"
+  },
+  {
+   "kunci": "pulau.jawa.tot",
+   "opsi": "|",
+   "tampil": "1.932",
+   "nilai": 1932,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#5"
+  },
+  {
+   "kunci": "pulau.jawa.kab",
+   "opsi": "|",
+   "tampil": "112",
+   "nilai": 112,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#5"
+  },
+  {
+   "kunci": "pulau.jawa.prov",
+   "opsi": "|",
+   "tampil": "5",
+   "nilai": 5,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#5"
+  },
+  {
+   "kunci": "pulau.kalimantan.tot",
+   "opsi": "|",
+   "tampil": "490",
+   "nilai": 490,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#6"
+  },
+  {
+   "kunci": "pulau.kalimantan.kab",
+   "opsi": "|",
+   "tampil": "56",
+   "nilai": 56,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#6"
+  },
+  {
+   "kunci": "pulau.kalimantan.prov",
+   "opsi": "|",
+   "tampil": "5",
+   "nilai": 5,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#6"
+  },
+  {
+   "kunci": "pulau.sulawesi.tot",
+   "opsi": "|",
+   "tampil": "391",
+   "nilai": 391,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#7"
+  },
+  {
+   "kunci": "pulau.sulawesi.kab",
+   "opsi": "|",
+   "tampil": "81",
+   "nilai": 81,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#7"
+  },
+  {
+   "kunci": "pulau.sulawesi.prov",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#7"
+  },
+  {
+   "kunci": "pulau.maluku.tot",
+   "opsi": "|",
+   "tampil": "81",
+   "nilai": 81,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#8"
+  },
+  {
+   "kunci": "pulau.maluku.kab",
+   "opsi": "|",
+   "tampil": "21",
+   "nilai": 21,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#8"
+  },
+  {
+   "kunci": "pulau.maluku.prov",
+   "opsi": "|",
+   "tampil": "2",
+   "nilai": 2,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#8"
+  },
+  {
+   "kunci": "pulau.papua.tot",
+   "opsi": "|",
+   "tampil": "34",
+   "nilai": 34,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#9"
+  },
+  {
+   "kunci": "pulau.papua.kab",
+   "opsi": "|",
+   "tampil": "40",
+   "nilai": 40,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#9"
+  },
+  {
+   "kunci": "pulau.papua.prov",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#9"
+  },
+  {
+   "kunci": "pulau.bali-dan-nusa-tenggara.tot",
+   "opsi": "|",
+   "tampil": "241",
+   "nilai": 241,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#10"
+  },
+  {
+   "kunci": "pulau.bali-dan-nusa-tenggara.kab",
+   "opsi": "|",
+   "tampil": "41",
+   "nilai": 41,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#10"
+  },
+  {
+   "kunci": "pulau.bali-dan-nusa-tenggara.prov",
+   "opsi": "|",
+   "tampil": "3",
+   "nilai": 3,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "ringkas#10"
+  },
+  {
+   "kunci": "turunan:ringkas#11#kredit:logistik-sumbar.jpg",
+   "tampil": "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+   "nilai": null,
+   "naskah": "ringkas#11",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data BNPB dari Wikimedia Commons, atribusi foto",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:ringkas#11#kontak:call-center",
+   "tampil": "117",
+   "nilai": null,
+   "naskah": "ringkas#11",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data BNPB dari Situs resmi BNPB, bnpb.go.id",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:ringkas#11#kontak:telepon",
+   "tampil": "021 2982 7793",
+   "nilai": null,
+   "naskah": "ringkas#11",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data BNPB dari Situs resmi BNPB, bnpb.go.id",
+   "dari": []
+  }
+ ],
+ "catatan": [
+  [
+   "ringkas#1",
+   "judul_baris",
+   3
+  ],
+  [
+   "ringkas#3",
+   "judul_baris",
+   1
+  ],
+  [
+   "ringkas#4",
+   "judul_baris",
+   1
+  ],
+  [
+   "ringkas#5",
+   "judul_baris",
+   1
+  ],
+  [
+   "ringkas#6",
+   "judul_baris",
+   1
+  ],
+  [
+   "ringkas#7",
+   "judul_baris",
+   1
+  ],
+  [
+   "ringkas#8",
+   "judul_baris",
+   1
+  ],
+  [
+   "ringkas#9",
+   "judul_baris",
+   1
+  ],
+  [
+   "ringkas#10",
+   "judul_baris",
+   1
+  ]
+ ],
+ "keputusan": [],
+ "peringatan": [],
+ "masukan": {
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\logo-bersama\\kris.png": "d0c25d345951e4c4a3e4444be49d0a41bf58ce3ad1d2be1cc78608ad51ab0c25",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\templat-bnpb.pptx": "acf66a00eb40f6c1e49e9baed26e2b7837924ab78d56061c797f2da8bba94262",
+  "..\\data\\angka.json": "3cdc8832b04ed083f2ff45edb2b197258e2ef8fbb80beef2fbada53f29488e50",
+  "..\\foto\\g-nasional.png": "59db79487e109408b2eae84835a99d4b94cc5d3c8c6394978e1389fc85828a6c",
+  "..\\foto\\g-pulau-bali-dan-nusa-tenggara.png": "ad9d7c6628eefbe7768984d48c42c83d0d5266628ccdd058a552e63ee728df0a",
+  "..\\foto\\g-pulau-jawa.png": "4e9c23770c0f38e6e8cd152aa831c70a52425329321b6c0089b914d35261018a",
+  "..\\foto\\g-pulau-kalimantan.png": "de7ba618a3eeaaabfb3ccfbcbd34c1c47854fb25e39d3e56d714585039d1b6a3",
+  "..\\foto\\g-pulau-maluku.png": "12121c706e48e95f54b8130a9985575bd1ebc06b5784d4abf035f2b938a9ba18",
+  "..\\foto\\g-pulau-papua.png": "26031cf76c5d77fe4026627717811175e5b3db0cb6f683b7397ecc86a7a8a33d",
+  "..\\foto\\g-pulau-sulawesi.png": "3bc81b050767840b6646509e3f76cc62ec9e98127e029146000eee9bdb9b6f83",
+  "..\\foto\\g-pulau-sumatra.png": "11b127dde69ef1061cd193fdde432cacbe78d79e287b455cfbb38b239c1bd29b",
+  "..\\foto\\logistik-sumbar.jpg": "f02cc40104a44f1042d8b1b9977e490b5100185864e6f28cafd11685690b7633",
+  "..\\logo\\sumber-bnpb.png": "40625fac249ac73b97d4b25bcd29b48961037a80bf49ae2a789877db29bacb64",
+  "..\\spek\\ringkas.json": "cb638bc289ba73fb18aac8acf6852559901281fc235370700e644c2a2888aa9c",
+  "..\\tema.json": "03154f8c40fb4b99886cceb6805c1f1df473a89597bec37a52404074d34ac147"
+ }
+}

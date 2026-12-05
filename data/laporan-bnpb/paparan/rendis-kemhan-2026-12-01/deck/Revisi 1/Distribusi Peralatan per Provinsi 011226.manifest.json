@@ -1,0 +1,199 @@
+{
+ "spek": "rendis",
+ "pesan_kunci": "Peralatan dibagi ulang di dalam provinsi menurut keseringan bencana; total provinsi tetap.",
+ "slide": [
+  {
+   "nomor": 1,
+   "jenis": "bebas",
+   "asal": "rendis#1",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "1",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Aceh}}",
+   "pesan": "Aceh: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 2,
+   "jenis": "bebas",
+   "asal": "rendis#2",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "2",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Distribusi Peralatan Kab/Kota di {{tempat:Aceh}}",
+   "pesan": "Aceh: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  }
+ ],
+ "angka": [
+  {
+   "kunci": "aceh.tot",
+   "opsi": "|",
+   "tampil": "198",
+   "nilai": 198,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#1"
+  },
+  {
+   "kunci": "aceh.n",
+   "opsi": "|",
+   "tampil": "23",
+   "nilai": 23,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#1"
+  },
+  {
+   "kunci": "aceh.naik",
+   "opsi": "|",
+   "tampil": "15",
+   "nilai": 15,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#2"
+  }
+ ],
+ "catatan": [
+  [
+   "rendis#1",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#2",
+   "judul_baris",
+   1
+  ]
+ ],
+ "keputusan": [],
+ "peringatan": [],
+ "masukan": {
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\logo-bersama\\kris.png": "d0c25d345951e4c4a3e4444be49d0a41bf58ce3ad1d2be1cc78608ad51ab0c25",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\templat-bnpb.pptx": "acf66a00eb40f6c1e49e9baed26e2b7837924ab78d56061c797f2da8bba94262",
+  "..\\data\\angka.json": "9e7188f5ab6d4dfdedc95b67a4bc875e87a8fa84d0d74da2811a1ae4fcdf5436",
+  "..\\foto\\g-aceh-logpal.png": "017b349a8a6a4dfbf06ed68b6aff6250d99e46521f802f4b1a7fd9a40d5f63a8",
+  "..\\foto\\g-aceh-peta.png": "84ba027f32760f2e28346ab972159280e7d609066cfae4b431b2b49f26bcfd34",
+  "..\\logo\\sumber-bnpb.png": "40625fac249ac73b97d4b25bcd29b48961037a80bf49ae2a789877db29bacb64",
+  "..\\spek\\rendis.json": "f7c41a9d97fcb36fe35057a651d5817bc30ac3e8810799722c4eded7d886ed73",
+  "..\\tema.json": "9f2b16f19c9832ec26a6c3a417fa64c33cc3a2119b037fb0ebae616a96459b26"
+ }
+}

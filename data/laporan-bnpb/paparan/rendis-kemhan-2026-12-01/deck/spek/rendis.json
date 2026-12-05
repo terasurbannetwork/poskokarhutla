@@ -1,0 +1,1907 @@
+{
+ "_catatan": "Dibangun dari bangun_deck.py.",
+ "pesan_kunci": "Peralatan dibagi ulang di dalam provinsi menurut keseringan bencana; total provinsi tetap.",
+ "judul_dokumen": "Distribusi Peralatan Penanggulangan Bencana per Provinsi",
+ "subjek_dokumen": "Visualisasi Lampiran Rendis Kemhan per provinsi",
+ "tanpa_alur": "pemilik 1 Des 2026: lampiran visual per provinsi, tanpa ringkasan dan rekomendasi",
+ "format": "kajian",
+ "kajian": "rendis",
+ "tanggal": "2026-12-01",
+ "cut_off": false,
+ "bagian": [
+  {
+   "judul": "Sumatra",
+   "label": "Sumatra"
+  },
+  {
+   "judul": "Jawa",
+   "label": "Jawa"
+  },
+  {
+   "judul": "Kalimantan",
+   "label": "Kalimantan"
+  },
+  {
+   "judul": "Sulawesi",
+   "label": "Sulawesi"
+  },
+  {
+   "judul": "Maluku",
+   "label": "Maluku"
+  },
+  {
+   "judul": "Papua",
+   "label": "Papua"
+  },
+  {
+   "judul": "Bali dan Nusa Tenggara",
+   "label": "Bali dan Nusa Tenggara"
+  }
+ ],
+ "slide": [
+  {
+   "jenis": "sampul",
+   "layout": "putih",
+   "judul_penuh": true,
+   "skala_subjudul": 0.9,
+   "foto": "foto/logistik-sumbar.jpg",
+   "kredit": "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+   "kota": "Jakarta",
+   "penyaji": {
+    "nama": "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "jabatan": "Kepala Badan Nasional Penanggulangan Bencana"
+   },
+   "tanpa_kepada": "pemilik 1 Des 2026: lampiran dokumen, bukan paparan kepada pihak tertentu"
+  },
+  {
+   "jenis": "daftar-isi"
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 1
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Aceh: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Aceh}}",
+   "keterangan": "Rata-rata {{angka:aceh.tot}} kejadian bencana per tahun di {{angka:aceh.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-aceh-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Aceh: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Aceh}}",
+   "keterangan": "Sebanyak {{angka:aceh.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-aceh-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Sumatera Utara: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sumatera Utara}}",
+   "keterangan": "Rata-rata {{angka:sumatera-utara.tot}} kejadian bencana per tahun di {{angka:sumatera-utara.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-sumatera-utara-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sumatera Utara: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Sumatera Utara}}",
+   "keterangan": "Sebanyak {{angka:sumatera-utara.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-sumatera-utara-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Sumatera Barat: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sumatera Barat}}",
+   "keterangan": "Rata-rata {{angka:sumatera-barat.tot}} kejadian bencana per tahun di {{angka:sumatera-barat.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-sumatera-barat-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sumatera Barat: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Sumatera Barat}}",
+   "keterangan": "Sebanyak {{angka:sumatera-barat.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-sumatera-barat-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Riau: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Riau}}",
+   "keterangan": "Rata-rata {{angka:riau.tot}} kejadian bencana per tahun di {{angka:riau.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-riau-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Riau: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Riau}}",
+   "keterangan": "Sebanyak {{angka:riau.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-riau-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Jambi: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Jambi}}",
+   "keterangan": "Rata-rata {{angka:jambi.tot}} kejadian bencana per tahun di {{angka:jambi.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-jambi-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Jambi: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Jambi}}",
+   "keterangan": "Sebanyak {{angka:jambi.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-jambi-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Sumatera Selatan: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sumatera Selatan}}",
+   "keterangan": "Rata-rata {{angka:sumatera-selatan.tot}} kejadian bencana per tahun di {{angka:sumatera-selatan.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-sumatera-selatan-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sumatera Selatan: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Sumatera Selatan}}",
+   "keterangan": "Sebanyak {{angka:sumatera-selatan.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-sumatera-selatan-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Bengkulu: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Bengkulu}}",
+   "keterangan": "Rata-rata {{angka:bengkulu.tot}} kejadian bencana per tahun di {{angka:bengkulu.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-bengkulu-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Bengkulu: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Bengkulu}}",
+   "keterangan": "Sebanyak {{angka:bengkulu.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-bengkulu-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Lampung: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Lampung}}",
+   "keterangan": "Rata-rata {{angka:lampung.tot}} kejadian bencana per tahun di {{angka:lampung.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-lampung-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Lampung: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Lampung}}",
+   "keterangan": "Sebanyak {{angka:lampung.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-lampung-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Kepulauan Bangka Belitung: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kepulauan Bangka Belitung}}",
+   "keterangan": "Rata-rata {{angka:kepulauan-bangka-belitung.tot}} kejadian bencana per tahun di {{angka:kepulauan-bangka-belitung.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-kepulauan-bangka-belitung-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Kepulauan Bangka Belitung: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Kepulauan Bangka Belitung}}",
+   "keterangan": "Sebanyak {{angka:kepulauan-bangka-belitung.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-kepulauan-bangka-belitung-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Kepulauan Riau: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kepulauan Riau}}",
+   "keterangan": "Rata-rata {{angka:kepulauan-riau.tot}} kejadian bencana per tahun di {{angka:kepulauan-riau.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-kepulauan-riau-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Kepulauan Riau: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Kepulauan Riau}}",
+   "keterangan": "Sebanyak {{angka:kepulauan-riau.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-kepulauan-riau-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 2
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Jawa Barat: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Jawa Barat}}",
+   "keterangan": "Rata-rata {{angka:jawa-barat.tot}} kejadian bencana per tahun di {{angka:jawa-barat.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-jawa-barat-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Jawa Barat: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Jawa Barat}}",
+   "keterangan": "Sebanyak {{angka:jawa-barat.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-jawa-barat-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Jawa Tengah: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Jawa Tengah}}",
+   "keterangan": "Rata-rata {{angka:jawa-tengah.tot}} kejadian bencana per tahun di {{angka:jawa-tengah.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-jawa-tengah-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Jawa Tengah: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Jawa Tengah}}",
+   "keterangan": "Sebanyak {{angka:jawa-tengah.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-jawa-tengah-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "D.I. Yogyakarta: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:D.I. Yogyakarta}}",
+   "keterangan": "Rata-rata {{angka:d-i-yogyakarta.tot}} kejadian bencana per tahun di {{angka:d-i-yogyakarta.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-d-i-yogyakarta-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "D.I. Yogyakarta: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:D.I. Yogyakarta}}",
+   "keterangan": "Tidak ada kab/kota yang angka peralatannya berubah.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-d-i-yogyakarta-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Jawa Timur: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Jawa Timur}}",
+   "keterangan": "Rata-rata {{angka:jawa-timur.tot}} kejadian bencana per tahun di {{angka:jawa-timur.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-jawa-timur-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Jawa Timur: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Jawa Timur}}",
+   "keterangan": "Sebanyak {{angka:jawa-timur.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-jawa-timur-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Banten: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Banten}}",
+   "keterangan": "Rata-rata {{angka:banten.tot}} kejadian bencana per tahun di {{angka:banten.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-banten-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Banten: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Banten}}",
+   "keterangan": "Sebanyak {{angka:banten.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-banten-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 3
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Kalimantan Barat: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Barat}}",
+   "keterangan": "Rata-rata {{angka:kalimantan-barat.tot}} kejadian bencana per tahun di {{angka:kalimantan-barat.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-kalimantan-barat-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Kalimantan Barat: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Barat}}",
+   "keterangan": "Sebanyak {{angka:kalimantan-barat.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-kalimantan-barat-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Kalimantan Tengah: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Tengah}}",
+   "keterangan": "Rata-rata {{angka:kalimantan-tengah.tot}} kejadian bencana per tahun di {{angka:kalimantan-tengah.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-kalimantan-tengah-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Kalimantan Tengah: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Tengah}}",
+   "keterangan": "Sebanyak {{angka:kalimantan-tengah.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-kalimantan-tengah-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Kalimantan Selatan: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Selatan}}",
+   "keterangan": "Rata-rata {{angka:kalimantan-selatan.tot}} kejadian bencana per tahun di {{angka:kalimantan-selatan.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-kalimantan-selatan-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Kalimantan Selatan: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Selatan}}",
+   "keterangan": "Sebanyak {{angka:kalimantan-selatan.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-kalimantan-selatan-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Kalimantan Timur: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Timur}}",
+   "keterangan": "Rata-rata {{angka:kalimantan-timur.tot}} kejadian bencana per tahun di {{angka:kalimantan-timur.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-kalimantan-timur-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Kalimantan Timur: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Timur}}",
+   "keterangan": "Sebanyak {{angka:kalimantan-timur.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-kalimantan-timur-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Kalimantan Utara: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Utara}}",
+   "keterangan": "Rata-rata {{angka:kalimantan-utara.tot}} kejadian bencana per tahun di {{angka:kalimantan-utara.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-kalimantan-utara-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Kalimantan Utara: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Utara}}",
+   "keterangan": "Sebanyak {{angka:kalimantan-utara.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-kalimantan-utara-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 4
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Sulawesi Utara: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Utara}}",
+   "keterangan": "Rata-rata {{angka:sulawesi-utara.tot}} kejadian bencana per tahun di {{angka:sulawesi-utara.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-sulawesi-utara-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sulawesi Utara: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Utara}}",
+   "keterangan": "Sebanyak {{angka:sulawesi-utara.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-sulawesi-utara-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Sulawesi Tengah: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Tengah}}",
+   "keterangan": "Rata-rata {{angka:sulawesi-tengah.tot}} kejadian bencana per tahun di {{angka:sulawesi-tengah.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-sulawesi-tengah-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sulawesi Tengah: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Tengah}}",
+   "keterangan": "Sebanyak {{angka:sulawesi-tengah.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-sulawesi-tengah-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Sulawesi Selatan: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Selatan}}",
+   "keterangan": "Rata-rata {{angka:sulawesi-selatan.tot}} kejadian bencana per tahun di {{angka:sulawesi-selatan.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-sulawesi-selatan-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sulawesi Selatan: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Selatan}}",
+   "keterangan": "Sebanyak {{angka:sulawesi-selatan.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-sulawesi-selatan-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Sulawesi Tenggara: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Tenggara}}",
+   "keterangan": "Rata-rata {{angka:sulawesi-tenggara.tot}} kejadian bencana per tahun di {{angka:sulawesi-tenggara.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-sulawesi-tenggara-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sulawesi Tenggara: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Tenggara}}",
+   "keterangan": "Sebanyak {{angka:sulawesi-tenggara.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-sulawesi-tenggara-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Gorontalo: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Gorontalo}}",
+   "keterangan": "Rata-rata {{angka:gorontalo.tot}} kejadian bencana per tahun di {{angka:gorontalo.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-gorontalo-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Gorontalo: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Gorontalo}}",
+   "keterangan": "Sebanyak {{angka:gorontalo.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-gorontalo-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Sulawesi Barat: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Barat}}",
+   "keterangan": "Rata-rata {{angka:sulawesi-barat.tot}} kejadian bencana per tahun di {{angka:sulawesi-barat.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-sulawesi-barat-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Sulawesi Barat: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Barat}}",
+   "keterangan": "Sebanyak {{angka:sulawesi-barat.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-sulawesi-barat-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 5
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Maluku: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Maluku}}",
+   "keterangan": "Rata-rata {{angka:maluku.tot}} kejadian bencana per tahun di {{angka:maluku.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-maluku-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Maluku: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Maluku}}",
+   "keterangan": "Sebanyak {{angka:maluku.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-maluku-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Maluku Utara: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Maluku Utara}}",
+   "keterangan": "Rata-rata {{angka:maluku-utara.tot}} kejadian bencana per tahun di {{angka:maluku-utara.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-maluku-utara-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Maluku Utara: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Maluku Utara}}",
+   "keterangan": "Sebanyak {{angka:maluku-utara.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-maluku-utara-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 6
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Papua: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua}}",
+   "keterangan": "Rata-rata {{angka:papua.tot}} kejadian bencana per tahun di {{angka:papua.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-papua-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Papua: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Papua}}",
+   "keterangan": "Sebanyak {{angka:papua.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-papua-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Papua Barat: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Barat}}",
+   "keterangan": "Rata-rata {{angka:papua-barat.tot}} kejadian bencana per tahun di {{angka:papua-barat.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-papua-barat-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Papua Barat: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Barat}}",
+   "keterangan": "Sebanyak {{angka:papua-barat.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-papua-barat-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Papua Selatan: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Selatan}}",
+   "keterangan": "Rata-rata {{angka:papua-selatan.tot}} kejadian bencana per tahun di {{angka:papua-selatan.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-papua-selatan-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Papua Selatan: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Selatan}}",
+   "keterangan": "Sebanyak {{angka:papua-selatan.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-papua-selatan-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Papua Tengah: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Tengah}}",
+   "keterangan": "Rata-rata {{angka:papua-tengah.tot}} kejadian bencana per tahun di {{angka:papua-tengah.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-papua-tengah-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Papua Tengah: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Tengah}}",
+   "keterangan": "Sebanyak {{angka:papua-tengah.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-papua-tengah-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Papua Pegunungan: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Pegunungan}}",
+   "keterangan": "Rata-rata {{angka:papua-pegunungan.tot}} kejadian bencana per tahun di {{angka:papua-pegunungan.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-papua-pegunungan-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Papua Pegunungan: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Pegunungan}}",
+   "keterangan": "Sebanyak {{angka:papua-pegunungan.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-papua-pegunungan-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Papua Barat Daya: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Barat Daya}}",
+   "keterangan": "Rata-rata {{angka:papua-barat-daya.tot}} kejadian bencana per tahun di {{angka:papua-barat-daya.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-papua-barat-daya-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Papua Barat Daya: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Barat Daya}}",
+   "keterangan": "Sebanyak {{angka:papua-barat-daya.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-papua-barat-daya-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "pembatas-seksi",
+   "bagian": 7
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Bali: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Bali}}",
+   "keterangan": "Rata-rata {{angka:bali.tot}} kejadian bencana per tahun di {{angka:bali.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-bali-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Bali: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Bali}}",
+   "keterangan": "Sebanyak {{angka:bali.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-bali-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Nusa Tenggara Barat: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Nusa Tenggara Barat}}",
+   "keterangan": "Rata-rata {{angka:nusa-tenggara-barat.tot}} kejadian bencana per tahun di {{angka:nusa-tenggara-barat.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-nusa-tenggara-barat-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Nusa Tenggara Barat: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Nusa Tenggara Barat}}",
+   "keterangan": "Sebanyak {{angka:nusa-tenggara-barat.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-nusa-tenggara-barat-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "bebas",
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "pesan": "Nusa Tenggara Timur: peta keseringan bencana dan peringkat kab/kota",
+   "judul": "Peta Keseringan Bencana Kab/Kota di {{tempat:Nusa Tenggara Timur}}",
+   "keterangan": "Rata-rata {{angka:nusa-tenggara-timur.tot}} kejadian bencana per tahun di {{angka:nusa-tenggara-timur.n}} kab/kota, DIBI 2016 sampai 23 Oktober 2026.",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri",
+   "modul": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "foto": [
+      {
+       "berkas": "foto/g-nusa-tenggara-timur-peta.png",
+       "utuh": true,
+       "keterangan": ""
+      }
+     ],
+     "kolom_foto": 1
+    }
+   ]
+  },
+  {
+   "jenis": "temuan-visual",
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "cut_off": false,
+   "rasio": 1.0,
+   "pesan": "Nusa Tenggara Timur: perubahan peralatan per kab/kota",
+   "judul": "Perubahan Peralatan Kab/Kota di {{tempat:Nusa Tenggara Timur}}",
+   "keterangan": "Sebanyak {{angka:nusa-tenggara-timur.naik}} kab/kota mendapat tambahan sedikitnya satu jenis peralatan.",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "utama": {
+    "judul": "",
+    "tanpa_kepala": true,
+    "foto": [
+     {
+      "berkas": "foto/g-nusa-tenggara-timur-logpal.png",
+      "utuh": true,
+      "keterangan": ""
+     }
+    ],
+    "kolom_foto": 1
+   }
+  },
+  {
+   "jenis": "penutup",
+   "foto": "foto/logistik-sumbar.jpg",
+   "kredit": "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+   "laporan": "Distribusi peralatan penanggulangan bencana per provinsi menurut keseringan bencana, lampiran Rendis Kemhan"
+  }
+ ]
+}
