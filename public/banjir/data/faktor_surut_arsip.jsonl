@@ -873,3 +873,11 @@
 {"hitung": "2026-12-06T06:36:23+07:00", "D": "2026-12-07", "kode": "61|Melawi", "tepat_waktu": true, "aktif_3h": 0, "hari_sejak": 10, "belum_surut": true, "laporan_terakhir": "2026-11-27"}
 {"hitung": "2026-12-06T06:36:23+07:00", "D": "2026-12-07", "kode": "61|Sambas", "tepat_waktu": true, "aktif_3h": 0, "hari_sejak": 15, "belum_surut": null, "laporan_terakhir": "2026-11-22"}
 {"hitung": "2026-12-06T06:36:23+07:00", "D": "2026-12-07", "kode": "61|Sekadau", "tepat_waktu": true, "aktif_3h": 0, "hari_sejak": 20, "belum_surut": null, "laporan_terakhir": "2026-11-17"}
+{"hitung": "2026-12-06T13:28:27+07:00", "D": "2026-12-07", "kode": "12|Asahan", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 3, "belum_surut": true, "laporan_terakhir": "2026-12-04"}
+{"hitung": "2026-12-06T13:28:27+07:00", "D": "2026-12-07", "kode": "12|Kota Binjai", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 3, "belum_surut": false, "laporan_terakhir": "2026-12-04"}
+{"hitung": "2026-12-06T13:28:27+07:00", "D": "2026-12-07", "kode": "12|Kota Tebing Tinggi", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 3, "belum_surut": false, "laporan_terakhir": "2026-12-04"}
+{"hitung": "2026-12-06T13:28:27+07:00", "D": "2026-12-07", "kode": "14|Kampar", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 3, "belum_surut": false, "laporan_terakhir": "2026-12-04"}
+{"hitung": "2026-12-06T13:28:27+07:00", "D": "2026-12-07", "kode": "14|Pelalawan", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 3, "belum_surut": true, "laporan_terakhir": "2026-12-04"}
+{"hitung": "2026-12-06T13:28:27+07:00", "D": "2026-12-07", "kode": "14|Siak", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 3, "belum_surut": null, "laporan_terakhir": "2026-12-04"}
+{"hitung": "2026-12-06T13:28:27+07:00", "D": "2026-12-07", "kode": "62|Barito Utara", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 3, "belum_surut": true, "laporan_terakhir": "2026-12-04"}
+{"hitung": "2026-12-06T13:28:27+07:00", "D": "2026-12-07", "kode": "62|Murung Raya", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 3, "belum_surut": true, "laporan_terakhir": "2026-12-04"}
