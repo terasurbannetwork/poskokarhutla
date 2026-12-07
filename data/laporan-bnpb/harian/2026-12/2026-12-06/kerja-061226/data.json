@@ -1,0 +1,289 @@
+{
+ "hari": "2026-12-06",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "longsor",
+   "prov": "11",
+   "lokasi": "Aceh Tengah",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "pendataan",
+    "status_darurat": "Siaga Darurat Bencana TMT 11 November s.d 31 Januari 2027",
+    "kondisi": "masih dalam penanganan petugas terkait.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Simalungun",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 42.0
+   },
+   "teks": {
+    "dampak": "42 KK Terdampak",
+    "status_darurat": "-",
+    "kondisi": "Air Sudah Surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Indragiri Hulu",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 333.0,
+    "rumah_dampak": 333.0
+   },
+   "teks": {
+    "dampak": "333 KK terdampak",
+    "status_darurat": "Siaga Darurat TMT 26 November 2026 s.d 31 Januari 2027",
+    "kondisi": "Kondisi saat ini masih menggenang (Hari 2)",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-04"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "17",
+   "lokasi": "Lebong",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 5.0,
+    "rumah": 5.0
+   },
+   "teks": {
+    "dampak": "5 KK Terdampak (Dalam pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Kondisi sekarang hujan masih mengguyur, debet air sungai ketahun terus menaik dan telah masuk ke area pertanian/sawah arga dan kemungkinan berdampak pada pemukiman warga di beberapa desa dari kecamatan rimbo, kecamatan topus, sampai ke kecamatan muara aman",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "17",
+   "lokasi": "Bengkulu Tengah",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 115.0,
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "115 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "17",
+   "lokasi": "Seluma",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 300.0
+   },
+   "teks": {
+    "dampak": "300 KK terisolir (dalam pendataan), 36 KK terdampak (dalam pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Masih dilakukan pembangunan jembatan sementar; sebagian Kel. sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "17",
+   "lokasi": "Kepahiang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 50.0,
+    "mengungsi": 6.0,
+    "rumah": 19.0
+   },
+   "teks": {
+    "dampak": "6 jiwa mengungsi; 50 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "kebakaran_permukiman",
+   "prov": "31",
+   "lokasi": "Kota Administrasi Jakarta Barat",
+   "status": "selesai",
+   "baru": true,
+   "label": "Kebakaran Permukiman",
+   "angka": {},
+   "teks": {
+    "dampak": "1 KK / 3 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Api sudah padam",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-05",
+   "lok_teks": "Kota Jakarta Barat"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 2.0,
+    "rumah_dampak": 2.0
+   },
+   "teks": {
+    "dampak": "2 KK / 6 Jiwa Terdampak",
+    "status_darurat": "-",
+    "kondisi": "Untuk saat ini rumah masih belum diperbaiki, Menunggu musyawarah dengan pemilik tanah.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Bandung Barat",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam Pendataan",
+    "status_darurat": "-",
+    "kondisi": "Bangunan belum diperbaiki",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bandung Barat",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 1.0,
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK / 4 Jiwa Terdampak",
+    "status_darurat": "-",
+    "kondisi": "Rumah belum diperbaiki",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK / 5 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Material pohon tumbang sudah selesai dibersihkan oleh TRC BPBD Kab.Bogor; Rumah masih dihuni oleh pemiliknya",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "63",
+   "lokasi": "Kotabaru",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "Hujan sudah berhenti dan genangan air sudah mulai surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Dompu",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 95.0,
+    "rumah_dampak": 95.0
+   },
+   "teks": {
+    "dampak": "95 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir sudah surut dan kondusif",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-05"
+  }
+ ],
+ "prioritas_baru": []
+}

@@ -792,13 +792,15 @@ class Deck:
         KM = getattr(s, 'KOLOM_MULAI', False) and PIL_ and TK   # 11 Nov pemilik: kejadian baru + masih berlangsung, kolom tanggal mulai di kanan
         CM = 0
         if KM: CP, CK, CM = 400000, 820000, 560000   # 11 Nov pemilik ("ini nempel"): kolom PROVINSI dan KAB/KOTA dirampingkan, pil diukur lebih pas
-        CD = getattr(s, 'CD_PIL', 700000) if PIL_ and not TK else WL - CB - CP - CK - CM   # 9 Nov: CD_PIL = kolom lebih lebar untuk pil dampak panjang; 7 Nov: kolom DAMPAK (pil KK) lalu KONDISI (pil surut/ditangani) di kanan
+        TD = getattr(s, 'TANPA_DAMPAK', False)   # 3 Des 2026 pemilik: "fokus pada kejadian bencana saja" -> kolom DAMPAK dibuang, KAB/KOTA melebar
+        if TD: CB = CP = CK = (WL - CM) // 3; CB0 = CB   # pemilik 3 Des: kolom dibagi merata
+        CD = 0 if TD else getattr(s, 'CD_PIL', 700000) if PIL_ and not TK else WL - CB - CP - CK - CM   # 9 Nov: CD_PIL = kolom lebih lebar untuk pil dampak panjang; 7 Nov: kolom DAMPAK (pil KK) lalu KONDISI (pil surut/ditangani) di kanan
         # 10 Nov pemilik ("ini grouping berdasarkan provinsi ya", "ini kasih icon bencananya"): kolom pertama PROVINSI, namanya sekali per kelompok; tiap baris bencana berikon
         # 10 Nov pemilik ("tanpa menghilangkan klasifikasi per bencananya"): kolom KELOMPOK sesudah BENCANA berisi pil Hidro atau Geo/Vul; CB dilebarkan, kolom sesudahnya digeser
         CG = 0; CB0 = CB   # 10 Nov atasan: "Kolom ini gausah ada" (KELOMPOK)
         # 10 Nov pemilik ("ini multigrouping aja, sebisa mungkin jangan ada info yang multiple times ditulis, terutama jenis bencana sama kelompok bencana"):
         # tingkat BENCANA > PROVINSI > KAB/KOTA; tiap nilai ditulis sekali, di tengah rentang barisnya
-        C = [('BENCANA', XL + CG, CB0, 'l'), ('PROVINSI', XL + CB, CP, 'l'), ('KAB/KOTA', XL + CB + CP, CK, 'l'), ('DAMPAK', XL + CB + CP + CK, CD, 'l' if PIL_ else 'r')]
+        C = [('BENCANA', XL + CG, CB0, 'l'), ('PROVINSI', XL + CB, CP, 'l'), ('KAB/KOTA', XL + CB + CP, CK, 'l')] + ([] if TD else [('DAMPAK', XL + CB + CP + CK, CD, 'l' if PIL_ else 'r')])
         if PIL_ and not TK: C.append(('KONDISI', XL + CB + CP + CK + CD, WL - CB - CP - CK - CD, 'l'))
         if KM:
             C.append(('MULAI', XL + CB + CP + CK + CD, CM, 'l'))
@@ -859,14 +861,15 @@ class Deck:
                   'Kepulauan Riau': 'Kepri', 'Kep. Riau': 'Kepri', 'DI Yogyakarta': 'DIY', 'DKI Jakarta': 'Jakarta'}.get(pv, pv)   # kolom provinsi sempit
             if pro_awal:
                 t_p = rentang_(n, lambda b: rank_(b[2]) == rank_(x) and b[0] == nama and b[2]['prov'] == x['prov']) * rp
-                o += s.tx(XL + CB + 54864, y, CP - 54864, t_p, [pv], sz=sz, b=True, c=INK, an='ctr', wrap='none')
-            o += s.tx(XL + CB + CP + 54864, y, CK - 54864, rp, [lok(x)], sz=sz, c=TEKS, an='ctr', wrap='none')
+                o += s.tx(XL + CB + 54864, y, CP - 54864, t_p, [pv], sz=sz, b=True, c=INK, al='ctr' if TD else 'l', an='ctr', wrap='none')
+            o += s.tx(XL + CB + CP + 54864, y, CK - 54864, rp, [lok(x)], sz=sz, c=TEKS, al='ctr' if TD else 'l', an='ctr', wrap='none')
+            if TD: dm = None
             if PIL_:   # 7 Nov pemilik ("pake label pill ya, termasuk yg kk dll nya")
                 hp = min(164592, rp - 27432); yp = y + (rp - hp) // 2; xd = XL + CB + CP + CK + 54864
-                if TK and dm != '–':   # 10 Nov pemilik: "ini bikin center di kolom"
+                if TK and dm and dm != '–':   # 10 Nov pemilik: "ini bikin center di kolom"
                     lp_ = [(100000 + len(t_) * 700 * 59 + hp * .9) if KM else (120000 + len(t_) * 700 * 62 + hp * .9) for t_ in dm.split(', ')]
                     xd = XL + CB + CP + CK + (CD - sum(lp_) - 36576 * (len(lp_) - 1)) / 2
-                for t_ in dm.split(', ') if dm != '–' else []:
+                for t_ in dm.split(', ') if dm and dm != '–' else []:
                     p_, w_ = s.pil(xd, yp, t_, T_NAVY, NAVY, 'orang_navy' if 'KK' in t_ else 'awas_navy', sz=620, h=hp, w=(100000 + len(t_) * 700 * 59 + hp * .9) if KM else None); o += p_; xd += w_ + 36576
                 if dm == '–':   # 16 Nov pemilik ("stripnya center dong"): strip di tengah kolom DAMPAK, sejajar pil KK
                     o += s.tx(XL + CB + CP + CK, y, CD, rp, ['–'], sz=sz, c=ABU, al='ctr', an='ctr', wrap='none') if TK else s.tx(xd, y, 300000, rp, ['–'], sz=sz, c=ABU, an='ctr', wrap='none')
@@ -880,7 +883,7 @@ class Deck:
                     tint, warna, ik = {'selesai': (T_SLATE, SLATE, 'cek_slate'), 'surut': (T_ORG, ORG, 'banjir_oranye'), 'tangani': (T_NAVY, NAVY, 'orang_navy'),
                                        'waspada': (T_KER, '8A6A2E', 'mata_kering')}[kd[1]]
                     o += s.pil(XL + CB + CP + CK + CD + 54864, yp, kd[0], tint, warna, ik, sz=620, h=hp)[0]
-            else:
+            elif dm:
                 o += s.tx(XL + CB + CP + CK, y, WL - CB - CP - CK - 54864, rp, [dm], sz=sz if len(dm) <= 11 else min(sz, 600), b=dm != '–', c=INK if dm != '–' else ABU, al='r', an='ctr', wrap='none')
         if SI_:
             ys = y0 + len(baris) * rp + 54864
