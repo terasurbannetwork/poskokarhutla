@@ -349,7 +349,7 @@
      ]
     ],
     "evakuasi": "",
-    "penanganan": ""
+    "penanganan": "Status tanggap darurat kabupaten 2 sampai 15 Des dan provinsi 3 sampai 9 Des, Forkopimda sepakati 6 langkah keamanan termasuk pembatasan aktivitas mulai 20.00 WIT"
    }
   },
   {
@@ -377,7 +377,7 @@
      ]
     ],
     "evakuasi": "",
-    "penanganan": ""
+    "penanganan": "Masuk status tanggap darurat Provinsi Papua Tengah 3 sampai 9 Des"
    }
   }
  ],
@@ -416,6 +416,11 @@
  ],
  "layanan": [
   [
+   "lucide:shield-check",
+   "Status tanggap darurat",
+   "Provinsi Papua Tengah 3 sampai 9 Des (SK Gubernur) dan Kabupaten Nabire 2 sampai 15 Des (SK Bupati)"
+  ],
+  [
    "kesehatan",
    "Kesehatan",
    "Yonkes 2 Kostrad dan Kesdam XVII/Cenderawasih di RSUD Wamena dan poliklinik Kodim, dokter spesialis siaga di RS Jayapura"
@@ -439,9 +444,74 @@
  "dapur": 4,
  "dilayani_dapur": 5138,
  "personel_tni": 7755,
- "kebutuhan_sumber": "BPBD Provinsi Papua Tengah",
  "nihil_ket": {
   "Papua Selatan": "Aman dan kondusif, nihil korban, pengungsi, dan kerusakan di seluruh kabupaten"
  },
- "lokasi_penampungan": 25
+ "lokasi_penampungan": 25,
+ "rencana_logistik": {
+  "status": "Rencana, menunggu arahan Kepala BNPB",
+  "angkut": "Diangkut Hercules dari Bandara Minangkabau (Padang) dan Halim Perdanakusuma (Jakarta)",
+  "baris": [
+   [
+    "deck:tenda",
+    "Tenda",
+    "315 set tenda keluarga",
+    "73 set tenda pengungsi"
+   ],
+   [
+    "lucide:bed-double",
+    "Matras",
+    "4.900 lembar",
+    "6.150 lembar"
+   ],
+   [
+    "lucide:bed-double",
+    "Kasur lipat",
+    "1.401 lembar",
+    "4.920 lembar"
+   ],
+   [
+    "lucide:bed-double",
+    "Kasur busa kecil dan velbed",
+    "3.328 lembar dan 876 unit",
+    ""
+   ],
+   [
+    "lucide:layers",
+    "Selimut dan terpal",
+    "",
+    "6.080 dan 2.470 lembar"
+   ],
+   [
+    "lucide:package",
+    "Family kit",
+    "",
+    "1.560 paket"
+   ],
+   [
+    "baju",
+    "Pakaian, 9 jenis",
+    "8.343 potong",
+    ""
+   ],
+   [
+    "lucide:droplet",
+    "Handuk dan kelambu",
+    "1.910 dan 456 lembar",
+    ""
+   ],
+   [
+    "kesehatan",
+    "Obat-obatan",
+    "800 paket",
+    ""
+   ],
+   [
+    "lucide:hand-heart",
+    "Masker",
+    "10.000 kotak",
+    "2.000 lembar"
+   ]
+  ]
+ }
 }
