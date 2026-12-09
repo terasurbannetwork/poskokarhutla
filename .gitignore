@@ -140,3 +140,7 @@ _to_delete/
 # Bencana sosial Papua: berkas sumber internal (laporan Kogabwilhan III TNI, data pembanding untuk PIC) hanya di mesin lokal,
 # tidak pernah ke repo publik (pemilik 5 Des 2026)
 data/laporan-bnpb/insidental/konflik-mimika-2026-12-05/masukan/
+
+# Log lokal alat (pyclaw dari hitung tsunami, sesi playwright-cli), bukan isi repo
+pyclaw.log
+.playwright-cli/
