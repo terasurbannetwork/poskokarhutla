@@ -1,21 +1,21 @@
 {
- "dibuat": "2026-12-07",
+ "dibuat": "2026-12-09",
  "versi": 1,
  "keluaran": {
   "hujan_50mm_lead1": {
    "metrik": "POD hujan >= 50 mm/hari (provinsi-hari)",
    "arah": "tinggi",
    "pembanding": "klimatologi pada jumlah alarm sama (pembanding terkuat)",
-   "n": 4921,
-   "skor_model": 0.0061,
-   "skor_pembanding": 0.0429,
-   "selisih": -0.0368,
+   "n": 4884,
+   "skor_model": 0.0063,
+   "skor_pembanding": 0.038,
+   "selisih": -0.0317,
    "selang95": [
-    -0.0764,
-    -0.0057
+    -0.0662,
+    -0.0062
    ],
    "boleh_tampil": false,
-   "alasan": "selisih -0.0368 <= 0: pembanding sederhana menang atau seri",
+   "alasan": "selisih -0.0317 <= 0: pembanding sederhana menang atau seri",
    "vonis_prospektif": null,
    "sumber_berkas": [
     "public/banjir/data/cuaca_verifikasi.json",
@@ -24,49 +24,49 @@
    "rincian": {
     "latih_klimatologi_dibi": [
      "2023-10-14",
-     "2026-05-19"
+     "2026-05-20"
     ],
     "uji": [
-     "2026-05-19",
+     "2026-05-20",
      "2026-09-28"
     ],
-    "musim_uji": "hanya 2026-05-19..2026-09-28: satu musim kemarau, tanpa musim hujan; vonis tidak berlaku sepanjang tahun",
+    "musim_uji": "hanya 2026-05-20..2026-09-28: satu musim kemarau, tanpa musim hujan; vonis tidak berlaku sepanjang tahun",
     "catatan_latih": "jendela latih hanya untuk klimatologi dari kejadian DIBI; model tidak dilatih: alarm datang dari verifikasi.py dengan ambang tetap 50 mm; persistensi dan klimatologi memakai kejadian DIBI, bukan hujan terukur",
-    "n_kejadian_uji": 163,
-    "n_alarm": 21,
+    "n_kejadian_uji": 158,
+    "n_alarm": 20,
     "skor": {
      "model": {
       "tp": 1,
-      "fp": 20,
-      "fn": 162,
-      "tn": 4738,
-      "pod": 0.0061,
-      "far": 0.9524,
-      "csi": 0.0055,
-      "ets": 0.0017,
-      "pss": 0.0019
+      "fp": 19,
+      "fn": 157,
+      "tn": 4707,
+      "pod": 0.0063,
+      "far": 0.95,
+      "csi": 0.0056,
+      "ets": 0.002,
+      "pss": 0.0023
      },
      "klimatologi": {
-      "tp": 7,
+      "tp": 6,
       "fp": 14,
-      "fn": 156,
-      "tn": 4744,
-      "pod": 0.0429,
-      "far": 0.6667,
-      "csi": 0.0395,
-      "ets": 0.0358,
-      "pss": 0.04
+      "fn": 152,
+      "tn": 4712,
+      "pod": 0.038,
+      "far": 0.7,
+      "csi": 0.0349,
+      "ets": 0.0312,
+      "pss": 0.035
      },
      "persistensi": {
-      "tp": 5,
-      "fp": 16,
-      "fn": 158,
-      "tn": 4742,
-      "pod": 0.0307,
-      "far": 0.7619,
-      "csi": 0.0279,
-      "ets": 0.0241,
-      "pss": 0.0273
+      "tp": 6,
+      "fp": 14,
+      "fn": 152,
+      "tn": 4712,
+      "pod": 0.038,
+      "far": 0.7,
+      "csi": 0.0349,
+      "ets": 0.0312,
+      "pss": 0.035
      }
     },
     "imbang_dipecah": {
@@ -76,15 +76,15 @@
     "pod_lebih_tinggi_dari_persistensi": false,
     "ambang": "50 mm tetap (definisi BMKG), tidak disetel",
     "selang_bootstrap": {
-     "est": -0.03680981595092025,
-     "lo": -0.07643312101910828,
-     "hi": -0.005747126436781609,
+     "est": -0.03164556962025317,
+     "lo": -0.06622516556291391,
+     "hi": -0.006172839506172839,
      "B": 300,
-     "n_blok": 133,
+     "n_blok": 132,
      "tak_terdefinisi": 0
     }
    },
-   "catatan": "Periode uji 2026-05-19..2026-09-28 hanya satu musim kemarau tanpa musim hujan, jadi kegagalan ini tidak boleh dibaca berlaku sepanjang tahun. DIBI hanya memuat yang dilaporkan dan titik sampel jarang: pod optimis terhadap kejadian tak terlapor tetapi titik 1 derajat meleset di kejadian lokal."
+   "catatan": "Periode uji 2026-05-20..2026-09-28 hanya satu musim kemarau tanpa musim hujan, jadi kegagalan ini tidak boleh dibaca berlaku sepanjang tahun. DIBI hanya memuat yang dilaporkan dan titik sampel jarang: pod optimis terhadap kejadian tak terlapor tetapi titik 1 derajat meleset di kejadian lokal."
   }
  }
 }
