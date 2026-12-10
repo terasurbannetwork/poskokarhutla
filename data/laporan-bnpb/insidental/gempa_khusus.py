@@ -98,6 +98,42 @@ def _hitung(c):
     return kelas, maks, dekat
 
 
+def gambar_kec(png, ext, c, WARNA):
+    """Timpa peta kab/kota: tiap kecamatan di provinsi terlibat diwarnai kelas MMI model di pusat kecamatannya (garis kecamatan putih
+    tipis), lalu batas kab/kota digambar tebal di atasnya. Kecamatan di bawah kelas terendah yang diwarnai tetap abu daratan."""
+    from PIL import Image, ImageDraw
+    lon0, lon1, la1, la0 = ext; W, H = PX
+    pr = lambda x, y: ((x - lon0) / (lon1 - lon0) * W, (la1 - y) / (la1 - la0) * H)
+    pk = json.load(open(os.path.join(REPO, 'public', 'banjir', 'data', 'pusat_kec.json'), encoding='utf-8'))
+    g = c['gempa']
+    im = Image.open(png).convert('RGBA'); dr = ImageDraw.Draw(im)
+    tampak = lambda pts: not (max(p[0] for p in pts) < 0 or min(p[0] for p in pts) > W or max(p[1] for p in pts) < 0 or min(p[1] for p in pts) > H)
+    for kp in c['prov']:
+        f_kec = os.path.join(REPO, 'public', 'geo', 'kecamatan', f'{kp}.json')
+        if not os.path.exists(f_kec):
+            continue
+        for f in json.load(open(f_kec, encoding='utf-8'))['features']:
+            pr_ = f['properties']
+            titik = pk.get(f"{kp}|{pr_['kab']}|{pr_['kec']}")
+            b = band(G.mmi_perkiraan(g['m'], G.jarak_km(g['lat'], g['lon'], *titik), g['dalam'], g.get('jenis'))) if titik else None
+            isi = BL.RGB(WARNA[b]) if b in WARNA else BL.DARAT
+            for poly in BL.cincin(f):
+                pts = [pr(x, y) for x, y in poly[0]]
+                if not tampak(pts):
+                    continue
+                dr.polygon(pts, fill=isi)
+                for lubang in poly[1:]:
+                    dr.polygon([pr(x, y) for x, y in lubang], fill=(0, 0, 0, 0))
+                dr.line(pts + pts[:1], fill=(255, 255, 255, 200), width=1)
+    for kp in c['prov']:   # batas kab/kota tebal di atas kecamatan
+        for f in BL.geo(kp):
+            for poly in BL.cincin(f):
+                pts = [pr(x, y) for x, y in poly[0]]
+                if tampak(pts):
+                    dr.line(pts + pts[:1], fill=(5, 28, 44, 210), width=3, joint='curve')
+    im.save(png)
+
+
 def tata_label(calon, titik, lebar_lb, hindari, laut, beririsan, h=15.8):
     """Posisi kiri-atas pil label per kab/kota: rakus menurut urutan calon. Tiap calon dicoba di 8 arah pada 4 jarak dari titiknya;
     dipilih yang tidak menabrak (label lain, titik kab, cap waktu, legenda, skala, pusat gempa), di dalam peta, dengan skor
@@ -174,6 +210,8 @@ def bangun(c):
     warna = {(kp, kab): WARNA[band(m)] for kp in c['prov'] for kab, m in MAKS.items() if band(m) in WARNA}
     png = os.path.join(sini, 'bahan', 'peta-guncangan.png')
     proj = proyeksi(BL.gambar_peta(png, EXT, PX, warna, BL.SEMUA_PROV))
+    if c.get('peta_kec'):   # pemilik 9 Des 2026 (Lombok 081226): "MMI per kecamatan dengan pembatas kab/kota yang jelas"
+        gambar_kec(png, EXT, c, WARNA)
     from PIL import Image, ImageDraw
     peta = Image.open(png).convert('RGBA')
     laut = lambda x, y: peta.getpixel((min(PX[0] - 1, max(0, int((x - PETA[0]) / PETA[2] * PX[0]))),
@@ -256,7 +294,7 @@ def bangun(c):
     for j in range(4):   # contoh garis putus cincin jarak
         k.garis(lx + j * 5, ly + dy_gr, lx + j * 5 + 3, ly + dy_gr, '9AA5B4', 1.25)
     k.teks(lx + 24, ly + dy_gr - 5, 175, 10, [R('Jarak dari pusat gempa, tiap 100 km', 7.5, TEKS)], bungkus=False)
-    k.teks(lx, ly + 3, 195, 12, [R('Guncangan terkuat per kab/kota (MMI, model)', 7.5, TEKS, True)], bungkus=False)
+    k.teks(lx, ly + 3, 195, 12, [R('Guncangan per kecamatan (MMI, model)' if c.get('peta_kec') else 'Guncangan terkuat per kab/kota (MMI, model)', 7.5, TEKS, True)], bungkus=False)
     for i, b in enumerate(ada):
         k.kotak(lx + i * 48, ly + dy_sw, 16, 11, WARNA[b], GARIS, 0.5)
         k.teks(lx + i * 48 + 19, ly + dy_sw - 2, 28, 15, [R(ROMAWI[b], 9, TEKS, True)], bungkus=False)
@@ -321,7 +359,7 @@ def bangun(c):
             baris.append(('data', [('runs', [R(nm, 8.6, TEKS, True)]), jarak, ('pil', ROMAWI[band(MAKS[kab])], False, 8.5),
                                    ('pil', bm, False, 8.5) if bm != '-' else '-', rt(kon, 7.8)], max(26, 10 * n + 6)))
         yb = tabel(k, 471.3, 184, kol, baris, kepala=24, pt=8.6)
-        _kepala2(k, 471.3, 184, kol, ['KAB/KOTA', 'JARAK KE|PUSAT', 'MMI|MODEL', 'MMI|BMKG', 'KONDISI DAN TINDAKAN'], 24)
+        _kepala2(k, 471.3, 184, kol, ['KAB/KOTA', 'JARAK KE|PUSAT', 'MMI MAKS|MODEL', 'MMI|BMKG', 'KONDISI DAN TINDAKAN'], 24)
 
         # ================================================================ penduduk dalam jangkauan guncangan (model)
         y = yb + 10
@@ -381,7 +419,7 @@ def bangun(c):
                            ('pil', bm, False, 8.5) if bm != '-' else '-', rt(dampak.get(kab, 'Belum ada laporan'), 7.6),
                            rt(kon, 7.6)]) for kab, nm, bm, kon, jr in isi_baris]
         yb = tabel(k, 471.3, 184, kol, baris, bawah=y_bawah, kepala=24, pt=8.4, maks=44)
-        _kepala2(k, 471.3, 184, kol, ['KAB/KOTA', 'JARAK KE|PUSAT', 'MMI|MODEL', 'MMI|BMKG', 'KORBAN DAN|KERUSAKAN',
+        _kepala2(k, 471.3, 184, kol, ['KAB/KOTA', 'JARAK KE|PUSAT', 'MMI MAKS|MODEL', 'MMI|BMKG', 'KORBAN DAN|KERUSAKAN',
                                       'KONDISI DAN TINDAKAN'], 24)
         if enam:   # satu baris paparan, dibulatkan, hanya bila ada wilayah MMI VI ke atas menurut model
             bulat = f'{enam / 1000:.0f} ribu' if enam < 1e6 else f'{enam / 1e6:.1f} juta'.replace('.', ',')
@@ -499,6 +537,13 @@ def susulan_teramati(g, t0):
         return None, r
 
 
+def singkat_prov(lokasi):
+    """Nama provinsi panjang disingkat supaya sel lokasi riwayat satu baris ("Lombok Nusa Tenggara Barat" -> "Lombok NTB", 9 Des 2026)."""
+    for pjg, pdk in (('Nusa Tenggara Barat', 'NTB'), ('Nusa Tenggara Timur', 'NTT')):
+        lokasi = lokasi.replace(pjg, pdk)
+    return lokasi.replace('Sumatra', 'Sumatera')
+
+
 def riwayat_sekitar(g, n=3):
     """(cacah gempa M >= 5 dalam 100 km sejak 2000 dari riwayat USGS, <= n gempa merusak terkuat dalam 200 km dari katalog BMKG)."""
     d = os.path.join(REPO, 'public', 'gempa', 'data')
@@ -558,7 +603,8 @@ def halaman_susulan(Dk, c, MAKS, kini):
     p24, p3, p7 = kum(1), kum(3), kum(7)
     print('susulan sejak gempa utama: 24 jam', round(p24, 4), '3 hari', round(p3, 4), '7 hari', round(p7, 4), '; umur laporan', round(t, 2), 'hari')
 
-    s, k = Dk.slide(judul(f'Peluang gempa susulan M5 ke atas dalam 7 hari sejak gempa utama [{kategori(p7).lower()}];', pt=20) + ['\n']
+    # 'pertama', bukan 'sejak gempa utama': kalimat susulan satu baris, judul2 di baris kedua (Lombok 081226)
+    s, k = Dk.slide(judul(f'Peluang gempa susulan M5 ke atas dalam 7 hari pertama [{kategori(p7).lower()}];', pt=20) + ['\n']
                     + judul(c['judul2'], pt=20))
     # ================================================================ kiri: prediksi gempa susulan
     kepala_panel(k, 43.2, 101, 418, 'Prediksi gempa susulan (model, hipotesis)', 'gempa')
@@ -685,7 +731,7 @@ def halaman_susulan(Dk, c, MAKS, kini):
                      kanan=f'{n_m5} gempa M5 ke atas dalam radius 100 km sejak 2000 (USGS)')
         kol = [('', 85, 'c'), ('', 75, 'c'), ('', 125, 'c'), ('', 95.5, 'c'), ('', 65, 'c')]   # semua sel rata tengah (pemilik 20 Nov 2026)
         baris = [('data', [r['tanggal_id'], f"M{angka(r['magnitudo'], 1)}", f"{r['jarak_km']:.0f} km",
-                           r['lokasi'].replace('Sumatra', 'Sumatera'),
+                           singkat_prov(r['lokasi']),
                            {True: 'Ya', False: 'Tidak'}.get(r['tsunami'], '-')], 14) for r in merusak]
         tabel(k, 471.3, y + 36, kol, baris, kepala=18, pt=8.4, minh=13)
         _kepala2(k, 471.3, y + 36, kol, ['TANGGAL', 'MAGNITUDO', 'JARAK DARI PUSAT GEMPA', 'LOKASI', 'TSUNAMI'], 18)
