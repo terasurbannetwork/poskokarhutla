@@ -42,6 +42,22 @@ Jalur Python di bawah tetap dipakai untuk membuat decknya.
 
 ## Harian
 
+**Format baku sejak 9 Des 2026 (pemilik 10 Des: "besok2 meski dibuat device lain, desainnya seperti ini").** Empat slide: Ringkasan
+(kartu jumlah, peta Indonesia dengan lingkaran per provinsi, ikon peringatan dini dan segitiga gunung api, Informasi Bencana per
+provinsi, Status siaga, Peringatan dini, Rencana aksi), Rincian lokasi (peta inset per wilayah, tabel per jenis per provinsi dengan
+lambang daerah, nomor kab/kota, pil Mulai), OMC, Status siaga. Mesin mana pun mulai dengan menyalin folder hari terakhir
+(`harian/2026-12/2026-12-10/`: `jalan.py`, `rincian.py`, `desain_kemarin.py`, `omc_buat.py`, `omc_hujan.py`, `info3.py`, `cache_situs.py`, skrip `.mjs`)
+ke folder hari baru, lalu ganti tanggal, berkas WA, dan daftar `SUDAH`. Jangan membangun dari `harian.py` polos.
+
+Saringan kejadian (pemilik 10 Des 2026):
+- Yang tampil hanya bencana yang masih berlangsung: belum surut, berangsur surut, muka air masih tinggi, api masih dipadamkan.
+- Kejadian baru tetap masuk walaupun sudah surut. Pengkinian yang sudah surut atau tinggal penanganan/pendataan dibuang.
+- Cuaca ekstrem pengkinian dibuang (tinggal penanganan); cuaca ekstrem kejadian baru masuk.
+- Tanda "Kejadian Baru" di WA sering salah: cocokkan dulu ke rincian laporan kemarin (kab + jenis) dan ke berita sebelum menyaring.
+  Kejadian yang sudah ada di laporan kemarin masuk `SUDAH` dengan tanggal mulainya.
+- Jenis kebakaran ditulis spesifik ("Kebakaran pertokoan"), bukan "Kebakaran".
+- Penanda peta tidak saling tutup dan tidak di laut; legenda yang meluber dipendekkan, bukan dikecilkan di bawah 7 pt.
+
 Laporan Kejadian Bencana Harian DDMMYY: 4 slide (sampul, ringkasan + peta, rincian, penutup) dalam format deck pemilik 221026.
 
 Cut-off baku pemilik (24 Okt 2026): **laporan harian bencana jam 12.00 WIB**. Angka karhutla hari laporan dihitung sementara

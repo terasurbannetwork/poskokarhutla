@@ -299,10 +299,30 @@ class Deck:
     def gambar(s, x, y, w, h, nama):
         rid = s.MED.setdefault(s.I[nama], f'rIdM{len(s.MED) + 1}')
         return f'<p:pic><p:nvPicPr><p:cNvPr id="{s.nid()}" name="G"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="{int(x)}" y="{int(y)}"/><a:ext cx="{int(w)}" cy="{int(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>'
-    def kartu(s, x, y, ikon, tint, nilai, lab, warna, w=2021373):
-        return (s.kotak(x, y, w, 512064, 'FFFFFF', 'roundRect', ln='BFC5CC', adj=14286) + s.kotak(x + 109728, y + 91440, 329184, 329184, tint, 'ellipse')
-                + s.gambar(x + 182880, y + 164592, 182880, 182880, ikon) + s.tx(x + 512064, y + 36576, w - 548640, 274320, [nilai], sz=1700, b=True, c=warna, an='ctr')
-                + s.tx(x + 512064, y + 301752, w - 548640, 155448, [lab], sz=750, c=TEKS))
+    def kartu(s, x, y, ikon, tint, nilai, lab, warna, w=2021373, sz_lab=750, wrap=None, pk=109728):
+        xt = pk + 329184 + 73152 - (109728 - pk) // 2   # pk = jarak kiri ikon; deret rapat memakai pk lebih kecil
+        return (s.kotak(x, y, w, 512064, 'FFFFFF', 'roundRect', ln='BFC5CC', adj=14286) + s.kotak(x + pk, y + 91440, 329184, 329184, tint, 'ellipse')
+                + s.gambar(x + pk + 73152, y + 164592, 182880, 182880, ikon) + s.tx(x + xt, y + 36576, w - xt - 36576, 274320, [nilai], sz=1700, b=True, c=warna, an='ctr')
+                + s.tx(x + xt, y + 301752, w - xt - 36576, 155448, [lab], sz=sz_lab, c=TEKS, **({'wrap': wrap} if wrap else {})))
+    def tata_deret(s, x0, y, W, T, jeda=54864):
+        """Tata letak deret kartu angka selebar W (pemilik 9 Des 2026): semua kartu SAMA LEBAR ("widthnya beda2 jadi jelek"), dan label tidak
+        pernah menabrak tepi bawah kartu ("jangan nabrak2 bawahnya"). Label yang tidak muat satu baris dipecah dua baris; kartu ditinggikan
+        dan ditarik naik supaya dua baris tetap di dalam kartu, angka semua kartu sejajar. Mengembalikan daftar geometri per kartu."""
+        n = len(T); w = (W - jeda * (n - 1)) // n; pk = 91440; xt = pk + 329184 + 64008; area = w - xt - 45720
+        dua = any(s.lebar_runs([(t[3], TEKS, False)], 750) > area for t in T)
+        sz, h, yk = (700, 594360, y - 27432) if dua else (750, 512064, y)   # dua baris: kartu 0,59 juta EMU, jarak atas dan bawah panel sama
+        hn, hl = 252730, (208280 if dua else 118872)
+        ya = yk + (h - hn - hl) // 2
+        return [dict(x=x0 + i * (w + jeda), y=yk, w=w, h=h, pk=pk, xt=xt, area=area, sz=sz, yi=yk + (h - 329184) // 2, yn=ya, hn=hn, yl=ya + hn - 9144, hl=hl)
+                for i in range(n)]
+    def deret_kartu(s, x0, y, W, T, jeda=54864):
+        o = ''
+        for g, (ikon, tint, nilai, lab, warna) in zip(s.tata_deret(x0, y, W, T, jeda), T):
+            x = g['x']
+            o += (s.kotak(x, g['y'], g['w'], g['h'], 'FFFFFF', 'roundRect', ln='BFC5CC', adj=14286) + s.kotak(x + g['pk'], g['yi'], 329184, 329184, tint, 'ellipse')
+                  + s.gambar(x + g['pk'] + 73152, g['yi'] + 73152, 182880, 182880, ikon) + s.tx(x + g['xt'], g['yn'], g['area'], g['hn'], [nilai], sz=1700, b=True, c=warna, an='b')
+                  + s.tx(x + g['xt'], g['yl'], g['area'], g['hl'], [lab], sz=g['sz'], c=TEKS))
+        return o
     def pil_bagian(s, x, y, w, teks, ikon, warna):
         return s.kotak(x, y, w, 182880, warna, 'roundRect', adj=50000) + s.gambar(x + 73152, y + 36576, 109728, 109728, ikon) + s.tx(x + 237744, y, w - 260000, 182880, [teks], sz=660, b=True, c='FFFFFF', spc=100, an='ctr', wrap='none')
     def status_ikon(s, x, y, d, st):
@@ -681,7 +701,9 @@ class Deck:
             n_geo = sum(1 for x in s.LN if x['jenis'] in GEO_VUL); n_hid = len(s.KH) + len(s.KR) + sum(1 for x in s.LN if x['jenis'] not in GEO_VUL and x['jenis'] != 'lainnya')
             T = [('papan_n', T_NAVY, f0(s.N_TOT), 'laporan kejadian', NAVY), ('hujan_navy', 'DCE7F5', f0(n_hid), 'hidrometeorologi', '2F6FB5'), ('gunung_coklat', 'EFE4D8', f0(n_geo), 'geologi dan vulkanologi', '7A5230')]
         kw = ((11094415 - 2 * 109728) if V3 else 8359811) - (len(T) - 1) * 91440; kw //= len(T)
-        for i, t in enumerate(T): o += s.kartu(658368 + i * (kw + 91440), 1591056, *t, w=kw)
+        if V3: o += s.deret_kartu(658368, 1591056, 11094415 - 2 * 109728, T)   # 9 Des pemilik: lebar kartu ikut label, label satu baris
+        else:
+            for i, t in enumerate(T): o += s.kartu(658368 + i * (kw + 91440), 1591056, *t, w=kw)
         if not V3: o += s.kartu(9511955, 1591056, 'awas_merah', T_MERAH, f0(len(s.SER)), 'kejadian perlu perhatian', MERAH)
         MX, MY, MW, MH = 502920, 2331720, 7680960, 2880360
         MENURUN = V3 and getattr(s, 'MENURUN', False)
