@@ -1,0 +1,13 @@
+gempa: 2026-12-07 14:10 WIB M4.7 Pusat gempa berada di 77 km Selatan Bone Bolango
+laphar: 0 berkas, 0 kab dengan laporan gempa
+PERINGATAN tabel meluap 8 pt
+laporan QA deck: /home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-07-141025/qa/deck-Laporan Khusus Gempa M4,7 Bone Bolango 071226.md (LOLOS)
+MMI maks: {'Banggai': 3.56, 'Bone Bolango': 3.52, 'Kota Gorontalo': 3.43, 'Gorontalo': 3.42, 'Bolaang Mongondow Selatan': 3.35, 'Tojo Una Una': 3.31, 'Boalemo': 3.24, 'Gorontalo Utara': 3.18, 'Bolaang Mongondow Utara': 3.17, 'Bolaang Mongondow': 3.16}
+label otomatis: {'Bone Bolango': (298, 205), 'Kota Gorontalo': (141, 205), 'Banggai': (253, 295), 'Gorontalo': (256, 146), 'Bolaang Mongondow Selatan': (249, 108), 'Tojo Una Una': (169, 335), 'Boalemo': (102, 229), 'Gorontalo Utara': (107, 132)}
+titik label: {'Bone Bolango': (289, 189), 'Kota Gorontalo': (271, 189), 'Banggai': (237, 303), 'Gorontalo': (246, 178), 'Bolaang Mongondow Selatan': (335, 196), 'Tojo Una Una': (159, 319), 'Boalemo': (218, 181), 'Gorontalo Utara': (242, 164)} pusat: (276, 240)
+Laporan dibuat 7 Des 2026, pukul 14.36 WIB
+strip: nilai 8 pt, jeda 11.3
+tabel kondisi: 2 baris, berakhir 280 ; jiwa MMI VI+ 0 ; kotak MMI 434
+blok susulan halaman 1: 290 sampai 426
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-07-141025/Laporan Khusus Gempa M4,7 Bone Bolango 071226.pptx
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-07-141025/Laporan Khusus Gempa M4,7 Bone Bolango 071226.pptx
