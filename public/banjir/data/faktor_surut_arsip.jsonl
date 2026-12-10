@@ -1190,3 +1190,7 @@
 {"hitung": "2026-12-10T01:43:20+07:00", "D": "2026-12-11", "kode": "61|Sekadau", "tepat_waktu": true, "aktif_3h": 0, "hari_sejak": 24, "belum_surut": null, "laporan_terakhir": "2026-11-17"}
 {"hitung": "2026-12-10T01:43:20+07:00", "D": "2026-12-11", "kode": "62|Barito Utara", "tepat_waktu": true, "aktif_3h": 0, "hari_sejak": 7, "belum_surut": true, "laporan_terakhir": "2026-12-04"}
 {"hitung": "2026-12-10T01:43:20+07:00", "D": "2026-12-11", "kode": "62|Murung Raya", "tepat_waktu": true, "aktif_3h": 0, "hari_sejak": 7, "belum_surut": true, "laporan_terakhir": "2026-12-04"}
+{"hitung": "2026-12-10T14:44:17+07:00", "D": "2026-12-11", "kode": "11|Aceh Barat", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 1, "belum_surut": null, "laporan_terakhir": "2026-12-10"}
+{"hitung": "2026-12-10T14:44:17+07:00", "D": "2026-12-11", "kode": "11|Bener Meriah", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 1, "belum_surut": null, "laporan_terakhir": "2026-12-10"}
+{"hitung": "2026-12-10T14:44:17+07:00", "D": "2026-12-11", "kode": "11|Nagan Raya", "tepat_waktu": true, "aktif_3h": 1, "hari_sejak": 1, "belum_surut": true, "laporan_terakhir": "2026-12-10"}
+{"hitung": "2026-12-10T14:44:17+07:00", "D": "2026-12-11", "kode": "62|Kapuas", "tepat_waktu": true, "aktif_3h": 0, "hari_sejak": 9, "belum_surut": true, "laporan_terakhir": "2026-12-02"}
