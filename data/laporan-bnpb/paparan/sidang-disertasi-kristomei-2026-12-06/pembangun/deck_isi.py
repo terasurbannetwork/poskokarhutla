@@ -1,7 +1,7 @@
 """Deck lengkap Sidang Promosi Doktor Terbuka, gaya Gading Komando (pemilik 6 Des 2026).
 Isi dan wording dari slide tim lama; semua teks, tabel, dan diagram berupa objek PPT yang bisa disunting.
 Sampul = 1A (Gerbang Bertahta). Nama promovendus tanpa gelar."""
-import sys
+import os, sys, tempfile
 import aset
 import bangun_c as C
 import bangun_gk as G
@@ -813,7 +813,7 @@ def s_siklus():
     y0 = kartu(s, KX, 2.3, KW, 4.57, "Siklus tiga pilar pengembangan kesiapan", ik="lucide:target", warna="merah", hk=0.5)
     # gambar siklus resmi kiriman tim (logo Siklus Tiga Pilar, 6 Des 2026)
     gh = 2.3 + 4.57 - y0 - 0.34; gw = gh * 1253 / 1018
-    gambar(s, "C:/Users/USER/AppData/Local/Temp/claude/s/424744915949/scratchpad/bangun/siklus_tp.png",
+    gambar(s, os.path.join(os.environ.get("SCRATCH", os.path.join(tempfile.gettempdir(), "claude/s/424744915949/scratchpad")), "bangun/siklus_tp.png"),
            KX + (KW - gw) / 2, y0 + 0.14, w=gw, h=gh)
     # --- kanan: mekanisme rekrutmen dan penyiapan
     RX, RW = 7.3, 5.53

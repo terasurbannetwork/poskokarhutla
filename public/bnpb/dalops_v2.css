@@ -96,7 +96,6 @@ main.dv-wrap{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--j
 .dv-rinci-kepala small{color:var(--ink2);font-size:var(--fs-2)}
 .dv-kembali{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--surface);border-radius:var(--r-pill);padding:6px 12px;font:600 var(--fs-2) var(--font);color:var(--ink);cursor:pointer;flex:none}
 .dv-kembali svg{transform:rotate(180deg)}
-.dv-panel .ex.ex-std+.ex{margin-top:0}
 .dv-panel .ex-std>.ex-hd{padding:10px 14px}
 .dv-panel .ex-std .ex-jd>h3{font-size:var(--fs-5)}
 .dv-panel .ex-std>.ex-bd{padding:12px 14px;gap:10px}

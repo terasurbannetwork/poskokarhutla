@@ -1,12 +1,12 @@
 """Slide 4.9.1.3 diperkaya (pemilik 7 Des 2026: "bisa diperkaya lagi ga informasinya").
 Kiri: Gambar 4.21 + strip tiga kesenjangan. Kanan: empat simpul model (peran dan fakta dari naskah) + empat faktor penentu."""
-import sys
+import os, sys, tempfile
 from deck_isi import *  # noqa: F401,F403
 import deck_isi as DI
 from slide_4913 import NASKAH
 
 DI.HAL[0] = 0
-IMG_MODEL = "C:/Users/USER/AppData/Local/Temp/claude/s/424744915949/scratchpad/bangun/img/model_421.png"
+IMG_MODEL = os.path.join(os.environ.get("SCRATCH", os.path.join(tempfile.gettempdir(), "claude/s/424744915949/scratchpad")), "bangun/img/model_421.png")
 Y0, YB = 2.3, 6.87
 
 

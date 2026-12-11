@@ -1,12 +1,13 @@
 // node render.mjs [Revisi N] [berkas.html] [nama keluaran]. Render peta.html menjadi PNG (skala 2, 3840x2160) dan PDF satu halaman di ../Revisi N/.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const DI = path.dirname(fileURLToPath(import.meta.url));
 const GEN = 'D:/Project/Work/BNPB/poskokarhutla/data/laporan-bnpb/generator/';
 const { luncur } = await import(pathToFileURL(GEN + 'pw.mjs').href);
-const SK = 'C:/Users/USER/.claude/skills/ppt-konsultan/bnpb/assets/fonts/';
+const SK = path.join(os.homedir(), '.claude/skills/ppt-konsultan/bnpb/assets/fonts') + '/';
 const uri = p => 'data:font/ttf;base64,' + fs.readFileSync(p).toString('base64');
 const html = fs.readFileSync(path.join(DI, process.argv[3] || 'peta.html'), 'utf8')
   .split('{FR}').join(uri(SK + 'Roboto-Regular.ttf'))

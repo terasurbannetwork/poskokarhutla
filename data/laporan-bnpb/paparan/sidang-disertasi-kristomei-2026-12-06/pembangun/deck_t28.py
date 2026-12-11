@@ -1,7 +1,7 @@
 """Deck sidang terbuka, isi per slide disamakan dengan PPT sidang tertutup (28 halaman), gaya Gading Komando, tanpa KRIS.
 Pemilik 7 Des 2026: "coba bikin dengan konten per slide yang disamain kayak yang di ppt sidang tertutup".
 Kalimat pasif di bahan tertutup ditulis ulang aktif. Angka tertutup yang bertentangan dengan sinopsis final tidak dipakai."""
-import sys
+import os, sys, tempfile
 from deck_tertutup import *  # noqa: F401,F403  (memasang kepala Hasil/Pembahasan dan s_bab)
 import deck_tertutup as T
 
@@ -22,7 +22,7 @@ X0, X1, Y0, YB = 0.5, W - 0.5, 2.3, 6.87
 
 
 from PIL import ImageFont
-_F = "C:/Users/USER/AppData/Local/Temp/claude/s/424744915949/scratchpad/lo/user/fonts/"
+_F = os.path.join(os.environ.get("SCRATCH", os.path.join(tempfile.gettempdir(), "claude/s/424744915949/scratchpad")), "lo/user/fonts") + "/"
 _FC = {}
 
 

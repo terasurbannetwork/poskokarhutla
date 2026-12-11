@@ -9,7 +9,7 @@ from matplotlib.patches import Polygon
 from matplotlib.collections import PatchCollection
 
 D = os.path.dirname(os.path.abspath(__file__))
-SK = r"C:/Users/USER/.claude/skills/ppt-konsultan/bnpb"
+SK = os.path.expanduser("~/.claude/skills/ppt-konsultan/bnpb")
 GLIF = json.load(open(SK + "/scripts/glif.json", encoding="utf8"))
 TAMBAH = {
     "circle-check": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
