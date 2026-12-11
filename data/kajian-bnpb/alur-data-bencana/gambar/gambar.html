@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gambar kajian alur data kebencanaan</title>
+<style>
+@font-face{font-family:Roboto;src:url({FR});font-weight:400}
+@font-face{font-family:Roboto;src:url({FM});font-weight:500}
+@font-face{font-family:Roboto;src:url({FB});font-weight:700}
+:root{
+  --navy:#051C2C; --navy2:#16324A; --navy3:#2C4A66; --oranye:#D9600B; --oranye-muda:#FBE7D6; --oranye-tua:#A8480A;
+  --biru:#2F86D1; --biru-muda:#DCEBF8; --biru-tua:#1F5F99;
+  --teks:#1A1A1A; --teks2:#2E3440; --teks3:#5B6472; --garis:#C9CED4; --tint:#F1F3F6; --putih:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#E9ECEF;font-family:Roboto,sans-serif;color:var(--teks);font-size:16px;line-height:1.35}
+.fig{background:var(--putih);margin-bottom:40px;position:relative;width:1040px;padding:22px}
+b{font-weight:700}
+.kecil{font-size:13px;color:var(--teks3)}
+.legenda{text-align:center;font-size:13.5px;color:var(--teks3);margin-top:12px}
+.pil{display:inline-block;border-radius:99px;padding:2px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+
+/* ============ DIKW ============ */
+.dikw{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:stretch}
+.dikw svg{width:380px;height:440px;display:block}
+.dikw .baris{display:grid;grid-template-rows:repeat(4,1fr);gap:8px;height:440px}
+.dikw .r{display:grid;grid-template-columns:205px 1fr;border:1.5px solid var(--garis);border-radius:12px;overflow:hidden}
+.dikw .r .t{padding:9px 12px;background:var(--tint);border-right:1.5px solid var(--garis);display:flex;flex-direction:column;justify-content:center}
+.dikw .r .t .q{font-size:13px;color:var(--teks3);margin-top:2px}
+.dikw .r .t .j{font-weight:700;font-size:16px;color:var(--navy)}
+.dikw .r .c{padding:8px 13px;font-size:14.2px;color:var(--teks2);display:flex;flex-direction:column;justify-content:center}
+.dikw .r .c .lab{font-size:12px;font-weight:700;color:var(--oranye);letter-spacing:.3px;margin-bottom:2px}
+.dikw .r.w{border-color:var(--oranye)}
+.dikw .r.w .t{background:var(--oranye-muda);border-color:var(--oranye)}
+.bawah{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bawah div{border-radius:12px;padding:10px 14px;font-size:14.5px}
+.bawah .a{background:var(--navy);color:#fff}
+.bawah .b{background:var(--oranye-muda);color:var(--teks)}
+
+/* ============ Kerangka DMAIC ============ */
+.km{display:grid;grid-template-columns:150px repeat(5,1fr);gap:0}
+.km .chev{height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px;text-align:center;line-height:1.15;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);margin-right:-10px;padding:0 22px}
+.km .chev small{display:block;font-weight:400;font-size:12.5px;opacity:.9}
+.km .chev.c1{background:var(--navy);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);border-radius:10px 0 0 10px}
+.km .chev.c2{background:var(--navy2)} .km .chev.c3{background:var(--navy3)} .km .chev.c4{background:var(--biru-tua)} .km .chev.c5{background:var(--oranye)}
+.km .lab{font-weight:700;font-size:14px;color:var(--navy);padding:10px 10px 10px 0;display:flex;align-items:center;border-top:1.5px solid var(--garis)}
+.km .sel{padding:9px 10px;font-size:13.6px;color:var(--teks2);border-top:1.5px solid var(--garis);border-left:1.5px dashed #E1E4E8}
+.km .sel ul{margin:0;padding-left:16px}
+.km .sel li{margin:1px 0}
+.km .pita{grid-column:span 1;margin:4px 3px;border-radius:9px;padding:6px 10px;font-size:13.4px;text-align:center;font-weight:500}
+.km .pita.p-n{background:var(--tint);color:var(--navy)}
+.km .pita.p-b{background:var(--biru-muda);color:var(--biru-tua)}
+.km .pita.p-o{background:var(--oranye-muda);color:var(--oranye-tua)}
+.km .kosong{border-top:1.5px solid var(--garis)}
+
+/* ============ SIPOC ============ */
+.sp{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;gap:10px}
+.sp .k{border:1.8px solid var(--navy);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.sp .k .h{background:var(--navy);color:#fff;text-align:center;padding:8px 6px;font-weight:700;font-size:16px;line-height:1.15}
+.sp .k .h small{display:block;font-weight:400;font-size:12.5px;opacity:.85}
+.sp .k.pr{border-color:var(--oranye)} .sp .k.pr .h{background:var(--oranye)}
+.sp .k ul{margin:0;padding:10px 10px 10px 26px;font-size:13.8px;color:var(--teks2);flex:1}
+.sp .k li{margin:3px 0}
+.sp .k ol{margin:0;padding:10px 10px 10px 28px;font-size:13.8px;color:var(--teks2);flex:1}
+.sp .k ol li{margin:4px 0}
+.sp .ctq{grid-column:1/-1;display:grid;grid-template-columns:170px repeat(5,1fr);gap:8px;margin-top:4px}
+.sp .ctq .t{background:var(--navy);color:#fff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;display:flex;align-items:center}
+.sp .ctq div.c{background:var(--tint);border-radius:10px;padding:7px 10px;font-size:13.2px;color:var(--teks2)}
+.sp .ctq div.c b{color:var(--navy);display:block;font-size:14px}
+
+/* ============ Alur kini (peta alur nilai) ============ */
+.vs{display:grid;grid-template-columns:repeat(7,1fr);gap:0;align-items:stretch}
+.vs .mu{height:48px;display:flex;align-items:flex-end;justify-content:center;padding:0 5px 6px}
+.vs .mu span{background:var(--oranye-muda);color:var(--oranye-tua);border-radius:8px;padding:3px 8px;font-size:12.4px;font-weight:700;text-align:center;line-height:1.2}
+.vs .st{position:relative;margin:0 10px;border:1.8px solid var(--navy);border-radius:12px;background:#fff;display:flex;flex-direction:column;min-height:150px}
+.vs .st::after{content:"";position:absolute;right:-18px;top:50%;width:14px;height:14px;border-top:2.5px solid var(--teks3);border-right:2.5px solid var(--teks3);transform:translateY(-50%) rotate(45deg)}
+.vs .st:last-child::after,.vs .st.akhir::after{display:none}
+.vs .st .no{background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:5px 9px;border-radius:10px 10px 0 0}
+.vs .st .j{font-weight:700;font-size:14.6px;color:var(--navy);padding:7px 9px 2px;line-height:1.2}
+.vs .st .d{font-size:12.8px;color:var(--teks2);padding:2px 9px 8px;flex:1}
+.vs .st.merah{border-color:var(--oranye)} .vs .st.merah .no{background:var(--oranye)}
+.vs .akt{margin:8px 10px 0;text-align:center;font-size:12.2px;color:var(--teks3);background:var(--tint);border-radius:8px;padding:4px 4px}
+.vs .lad{grid-column:1/-1;margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vs .lad div{border-radius:12px;padding:10px 12px;background:var(--navy);color:#fff}
+.vs .lad div b{display:block;font-size:24px;color:#FFB27A;line-height:1.1}
+.vs .lad div span{font-size:13px;opacity:.92}
+
+/* ============ Tulang ikan ============ */
+.ti{position:relative;height:500px}
+.ti svg{position:absolute;left:0;top:0;width:996px;height:500px}
+.ti .kep{position:absolute;right:0;top:175px;width:205px;height:150px;background:var(--oranye);color:#fff;border-radius:14px;padding:12px 14px;font-weight:700;font-size:15.5px;display:flex;align-items:center;line-height:1.3}
+.ti .tl{position:absolute;width:236px}
+.ti .tl .h{display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;border-radius:8px;padding:4px 12px;margin-bottom:6px}
+.ti .tl ul{margin:0;padding:0;list-style:none}
+.ti .tl li{font-size:12.9px;color:var(--teks2);margin:3px 0;padding:3px 8px;border-radius:7px;background:var(--tint);line-height:1.25}
+.ti .tl li.du{background:#fff;border:1.4px dashed var(--garis)}
+.ti .tl li b{color:var(--navy)}
+
+/* ============ Tiga M ============ */
+.tm{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px}
+.tm .k{border-radius:14px;border:1.8px solid var(--navy);overflow:hidden;display:flex;flex-direction:column}
+.tm .k .h{background:var(--navy);color:#fff;padding:9px 14px}
+.tm .k .h b{font-size:19px;display:block}
+.tm .k .h span{font-size:13px;opacity:.9}
+.tm .k.o{border-color:var(--oranye)} .tm .k.o .h{background:var(--oranye)}
+.tm .k.b{border-color:var(--biru-tua)} .tm .k.b .h{background:var(--biru-tua)}
+.tm .k .isi{padding:9px 10px;display:grid;gap:6px;flex:1;grid-auto-rows:1fr;align-content:stretch}
+.tm .it{background:var(--tint);border-radius:9px;padding:6px 10px;font-size:13.2px;color:var(--teks2);line-height:1.3}
+.tm .it b{color:var(--navy);display:block;font-size:13.6px}
+
+/* ============ Alur baru ============ */
+.ab .jalur{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.ab .s{margin:0 9px;position:relative;border-radius:12px;background:var(--navy);color:#fff;padding:10px 10px;min-height:128px;display:flex;flex-direction:column}
+.ab .s::after{content:"";position:absolute;right:-17px;top:50%;width:13px;height:13px;border-top:2.5px solid var(--navy);border-right:2.5px solid var(--navy);transform:translateY(-50%) rotate(45deg)}
+.ab .s:last-child::after{display:none}
+.ab .s .n{font-size:12px;font-weight:700;color:#FFB27A;letter-spacing:.3px}
+.ab .s .j{font-weight:700;font-size:15px;line-height:1.2;margin:2px 0 4px}
+.ab .s .d{font-size:12.6px;opacity:.93;line-height:1.3}
+.ab .s.o{background:var(--oranye)} .ab .s.o .n{color:#fff}
+.ab .ecrs{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:8px}
+.ab .ecrs div{margin:0 9px;font-size:12.4px;border-radius:9px;padding:5px 8px;background:var(--oranye-muda);color:var(--oranye-tua);font-weight:500;line-height:1.25}
+.ab .ecrs div b{font-weight:700}
+.ab .bawah2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.ab .kotak{border:1.8px solid var(--garis);border-radius:14px;padding:10px 12px}
+.ab .kotak .h{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px}
+.ab .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ab .chips span{background:var(--tint);border-radius:99px;padding:4px 11px;font-size:13px;color:var(--teks2)}
+.ab .chips span.k{background:var(--biru-muda);color:var(--biru-tua);font-weight:500}
+
+/* ============ Arsitektur platform ============ */
+.ar{display:grid;grid-template-columns:150px 1fr 1fr 1fr 1fr 1fr;gap:8px}
+.ar .lap{background:var(--navy);color:#fff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.ar .lap small{font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
+.ar .m{display:flex;flex-direction:column;align-items:flex-start;border-radius:10px;padding:7px 9px;font-size:12.8px;color:var(--teks2);background:#fff;border:1.6px solid var(--garis);line-height:1.25;position:relative}
+.ar .m b{display:block;color:var(--navy);font-size:13.4px;margin-bottom:1px}
+.ar .m .isi{margin-bottom:5px}
+.ar .m .tg{display:inline-block;margin-top:auto;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px}
+.tg.ada{background:#DFF0E3;color:#1E6B34} .tg.sebagian{background:var(--biru-muda);color:var(--biru-tua)} .tg.baru{background:var(--oranye-muda);color:var(--oranye-tua)}
+.ar .lebar2{grid-column:span 2} .ar .lebar3{grid-column:span 3} .ar .lebar5{grid-column:span 5}
+.ar .pemisah{grid-column:1/-1;height:2px;background:repeating-linear-gradient(90deg,var(--garis) 0 8px,transparent 8px 14px);margin:2px 0}
+
+/* ============ Siklus status ============ */
+.sk .baris{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:6px}
+.sk .st{margin:0 12px;position:relative;border-radius:999px;color:#fff;text-align:center;padding:12px 8px;font-weight:700;font-size:15px;line-height:1.15}
+.sk .st small{display:block;font-weight:400;font-size:12px;opacity:.9;margin-top:2px}
+.sk .st::after{content:"";position:absolute;right:-21px;top:50%;width:12px;height:12px;border-top:2.5px solid var(--teks3);border-right:2.5px solid var(--teks3);transform:translateY(-50%) rotate(45deg)}
+.sk .st:last-child::after{display:none}
+.sk .s1{background:var(--teks3)} .sk .s2{background:var(--biru-tua)} .sk .s3{background:var(--oranye)} .sk .s4{background:var(--navy3)} .sk .s5{background:var(--navy)}
+.sk .aturan{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:10px}
+.sk .aturan div{margin:0 8px;font-size:12.8px;color:var(--teks2);background:var(--tint);border-radius:10px;padding:7px 9px;line-height:1.3}
+.sk .aturan div b{color:var(--navy);display:block;font-size:13px}
+.sk .alarm{margin-top:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sk .alarm div{border:1.8px solid var(--oranye);border-radius:12px;padding:8px 12px;font-size:13.4px;color:var(--teks2)}
+.sk .alarm div b{color:var(--oranye-tua);display:block;font-size:14.5px}
+
+/* ============ Peta jalan ============ */
+.pj{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:8px}
+.pj .fh{border-radius:10px;color:#fff;padding:9px 12px;font-weight:700;font-size:16px;line-height:1.15}
+.pj .fh small{display:block;font-weight:400;font-size:12.5px;opacity:.9}
+.pj .f1{background:var(--navy2)} .pj .f2{background:var(--biru-tua)} .pj .f3{background:var(--oranye)}
+.pj .lab{background:var(--tint);border-radius:10px;padding:8px 10px;font-weight:700;font-size:13.6px;color:var(--navy);display:flex;align-items:center}
+.pj .c{border:1.5px solid var(--garis);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--teks2)}
+.pj .c ul{margin:0;padding-left:16px} .pj .c li{margin:2px 0}
+
+/* ============ UX petugas ============ */
+.ux{display:grid;grid-template-columns:150px 1fr 1fr;gap:7px 10px}
+.ux .hd{border-radius:10px;padding:9px 12px;font-weight:700;font-size:16px;color:#fff;text-align:center}
+.ux .hd.a{background:var(--teks3)} .ux .hd.b{background:var(--oranye)}
+.ux .lb{background:var(--navy);color:#fff;border-radius:10px;padding:8px 11px;font-weight:700;font-size:14px;display:flex;align-items:center}
+.ux .x{background:var(--tint);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--teks2);display:flex;align-items:center}
+.ux .y{background:var(--oranye-muda);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--teks);display:flex;align-items:center;font-weight:500}
+
+</style>
+</head>
+<body>
+
+<!-- ===================================================== 1. DIKW -->
+<div class="fig" id="dikw">
+  <div class="dikw">
+    <svg viewBox="0 0 380 440">
+      <defs>
+        <marker id="pnh" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6472"/></marker>
+      </defs>
+      <!-- lapis dari atas: W, K, I, D ; tinggi 104, jarak 8 -->
+      <polygon points="160,6 220,6 258,110 122,110" fill="#D9600B"/>
+      <polygon points="119,118 261,118 299,222 81,222" fill="#2C4A66"/>
+      <polygon points="78,230 302,230 340,334 40,334" fill="#16324A"/>
+      <polygon points="38,342 342,342 376,434 4,434" fill="#051C2C"/>
+      <text x="190" y="76" fill="#fff" font-family="Roboto" font-weight="700" font-size="14" text-anchor="middle">Kebijaksanaan</text>
+      <text x="190" y="96" fill="#fff" font-family="Roboto" font-size="12" text-anchor="middle" opacity=".9">wisdom</text>
+      <text x="190" y="166" fill="#fff" font-family="Roboto" font-weight="700" font-size="19" text-anchor="middle">Pengetahuan</text>
+      <text x="190" y="190" fill="#fff" font-family="Roboto" font-size="13" text-anchor="middle" opacity=".85">knowledge</text>
+      <text x="190" y="278" fill="#fff" font-family="Roboto" font-weight="700" font-size="20" text-anchor="middle">Informasi</text>
+      <text x="190" y="302" fill="#fff" font-family="Roboto" font-size="13" text-anchor="middle" opacity=".85">information</text>
+      <text x="190" y="386" fill="#fff" font-family="Roboto" font-weight="700" font-size="21" text-anchor="middle">Data</text>
+      <text x="190" y="410" fill="#fff" font-family="Roboto" font-size="13" text-anchor="middle" opacity=".85">data</text>
+    </svg>
+    <div class="baris">
+      <div class="r w"><div class="t"><span class="j">Kebijaksanaan</span><span class="q">Apa yang sebaiknya dilakukan, dan mengapa?</span></div>
+        <div class="c"><span class="lab">CONTOH DI BNPB</span>Menetapkan status tanggap darurat, mengalokasikan Dana Siap Pakai, memprioritaskan relokasi, dan memulai aksi antisipatif.</div></div>
+      <div class="r"><div class="t"><span class="j">Pengetahuan</span><span class="q">Bagaimana pola dan hubungannya?</span></div>
+        <div class="c"><span class="lab">CONTOH DI BNPB</span>Desa yang banjir berulang tiap musim hujan, kebutuhan logistik per jiwa pengungsi, dan hubungan hujan ekstrem dengan longsor di lereng terjal.</div></div>
+      <div class="r"><div class="t"><span class="j">Informasi</span><span class="q">Apa, di mana, kapan, berapa?</span></div>
+        <div class="c"><span class="lab">CONTOH DI BNPB</span>Rekap kejadian per kabupaten per hari: jumlah kejadian, korban jiwa, rumah rusak, dan pengungsi menurut jenis bencana.</div></div>
+      <div class="r"><div class="t"><span class="j">Data</span><span class="q">Fakta mentah dari lapangan</span></div>
+        <div class="c"><span class="lab">CONTOH DI BNPB</span>Satu laporan BPBD: jenis bencana, desa, tanggal dan jam, jumlah rumah rusak berat, jumlah pengungsi, foto bergeotag.</div></div>
+    </div>
+  </div>
+  <div class="bawah">
+    <div class="a"><b>Arah nilai:</b> makin ke atas, makin dekat ke keputusan. Tiap lapis hanya sebaik lapis di bawahnya.</div>
+    <div class="b"><b>Arah cacat:</b> data yang telat, berbeda definisi, atau bolong di lapis bawah ikut terbawa sampai ke kebijakan.</div>
+  </div>
+</div>
+
+<!-- ===================================================== 2. Kerangka metode -->
+<div class="fig" id="kerangka">
+  <div class="km">
+    <div></div>
+    <div class="chev c1">Define<small>tetapkan masalah</small></div>
+    <div class="chev c2">Measure<small>ukur kondisi kini</small></div>
+    <div class="chev c3">Analyze<small>cari akar sebab</small></div>
+    <div class="chev c4">Improve<small>rancang perbaikan</small></div>
+    <div class="chev c5">Control<small>jaga hasilnya</small></div>
+
+    <div class="lab">Pertanyaan</div>
+    <div class="sel">Siapa pemakai data, dan mutu seperti apa yang mereka butuhkan?</div>
+    <div class="sel">Seberapa telat, bolong, dan tidak baku data hari ini?</div>
+    <div class="sel">Mengapa masalah itu terus terjadi sejak 2011?</div>
+    <div class="sel">Langkah mana yang dibuang, digabung, ditata ulang, dan disederhanakan?</div>
+    <div class="sel">Bagaimana memastikan mutu tidak turun lagi?</div>
+
+    <div class="lab">Alat yang dipakai</div>
+    <div class="sel"><ul><li>Model DIKW</li><li>SIPOC</li><li>Suara pemakai dan kebutuhan mutu kritis</li></ul></div>
+    <div class="sel"><ul><li>Enam dimensi mutu data</li><li>Uji data DIBI 2008 sampai 2026</li><li>Analisis kesenjangan</li></ul></div>
+    <div class="sel"><ul><li>Peta alur nilai</li><li>Muda, mura, muri</li><li>Diagram tulang ikan dan 5 Why</li></ul></div>
+    <div class="sel"><ul><li>ECRS</li><li>Prinsip Lean: alir dan tarik</li><li>Rancangan alur baru</li></ul></div>
+    <div class="sel"><ul><li>Siklus PDCA (Kaizen)</li><li>Indikator dan kartu kendali</li><li>Peta jalan bertahap</li></ul></div>
+
+    <div class="lab">Keluaran</div>
+    <div class="sel">Definisi masalah dan pemakai data</div>
+    <div class="sel">Angka dasar mutu data</div>
+    <div class="sel">Akar sebab dan jenis pemborosan</div>
+    <div class="sel">Tiga solusi: standar, DIBI, platform</div>
+    <div class="sel">Indikator, target, dan pemilik proses</div>
+
+    <div class="lab" style="border-top:none">Kerangka pendamping</div>
+    <div class="pita p-n">DIKW sebagai dasar berpikir</div>
+    <div class="pita p-b" style="grid-column:span 2">Analisis kesenjangan: kondisi kini lawan aturan dan praktik baik</div>
+    <div class="pita p-o">Lean dan ECRS</div>
+    <div class="pita p-n">Kaizen: perbaikan terus-menerus</div>
+  </div>
+</div>
+
+<!-- ===================================================== 3. SIPOC -->
+<div class="fig" id="sipoc">
+  <div class="sp">
+    <div class="k"><div class="h">Pemasok<small>supplier</small></div>
+      <ul><li>Warga dan relawan</li><li>BPBD kabupaten/kota</li><li>BPBD provinsi</li><li>Tim reaksi cepat BNPB</li><li>BMKG, PVMBG, PU SDA, Basarnas, TNI, Polri</li><li>Media dan media sosial</li></ul></div>
+    <div class="k"><div class="h">Masukan<small>input</small></div>
+      <ul><li>Kabar awal lewat WA dan telepon</li><li>Laporan kejadian BPBD</li><li>Angka dampak: korban, rumah, pengungsi</li><li>Data bahaya dan peringatan K/L</li><li>Berita dan unggahan warga</li></ul></div>
+    <div class="k pr"><div class="h">Proses<small>process</small></div>
+      <ol><li>Terima kabar</li><li>Konfirmasi ke BPBD</li><li>Catat di logbook Pusdalops</li><li>Susun laporan harian</li><li>Mutakhirkan angka dampak</li><li>Entri ke DIBI</li><li>Nyatakan kejadian selesai</li></ol></div>
+    <div class="k"><div class="h">Keluaran<small>output</small></div>
+      <ul><li>Logbook harian Pusdalops</li><li>Laporan harian dan laporan situasi</li><li>Layar Pantau Dalops</li><li>Basis data DIBI</li><li>Buku Data Bencana tahunan</li></ul></div>
+    <div class="k"><div class="h">Pelanggan<small>customer</small></div>
+      <ul><li>Kepala BNPB dan pimpinan</li><li>Kedeputian: Dana Siap Pakai, logistik, rehabilitasi dan rekonstruksi</li><li>Presiden dan K/L</li><li>BPBD</li><li>Publik, media, peneliti</li></ul></div>
+    <div class="ctq">
+      <div class="t">Kebutuhan mutu kritis pemakai</div>
+      <div class="c"><b>Tepat waktu</b>Kejadian tercatat di hari yang sama</div>
+      <div class="c"><b>Baku</b>Satu definisi kejadian dan jenis bencana</div>
+      <div class="c"><b>Lengkap</b>Isian wajib terisi; kosong dibedakan dari nol</div>
+      <div class="c"><b>Unik dan terlacak</b>Satu kejadian satu nomor, jelas kapan selesai</div>
+      <div class="c"><b>Konsisten</b>Angka sama di laporan harian dan DIBI</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== 4. Alur kini -->
+<div class="fig" id="alur-kini">
+  <div class="vs">
+    <div class="mu"><span>Kanal kabar tidak tercatat</span></div>
+    <div class="mu"><span>Menunggu jawaban</span></div>
+    <div class="mu"><span>Ketik ulang</span></div>
+    <div class="mu"><span>Ketik ulang</span></div>
+    <div class="mu"><span>Pemutakhiran putus</span></div>
+    <div class="mu"><span>Ketik ulang dan cacat</span></div>
+    <div class="mu"><span>Menggantung</span></div>
+
+    <div class="st"><div class="no">Langkah 1</div><div class="j">Terima kabar</div><div class="d">Kabar datang lewat grup WA, telepon, atau berita. Kanalnya tidak dicatat di logbook.</div></div>
+    <div class="st"><div class="no">Langkah 2</div><div class="j">Konfirmasi ke BPBD</div><div class="d">Piket menelepon atau mengirim WA satu per satu, lalu menunggu jawaban.</div></div>
+    <div class="st"><div class="no">Langkah 3</div><div class="j">Catat di logbook</div><div class="d">Isi pesan diketik ulang ke logbook dengan siklus 07.00 sampai 07.00.</div></div>
+    <div class="st"><div class="no">Langkah 4</div><div class="j">Susun laporan harian</div><div class="d">Isi logbook direkap ulang menjadi laporan harian untuk pimpinan.</div></div>
+    <div class="st"><div class="no">Langkah 5</div><div class="j">Mutakhirkan angka</div><div class="d">Angka korban dan rumah berubah, tetapi sebagian besar kejadian tidak dilaporkan lagi.</div></div>
+    <div class="st"><div class="no">Langkah 6</div><div class="j">Entri ke DIBI</div><div class="d">Kejadian diketik lagi ke DIBI, terpisah dari logbook dan laporan harian.</div></div>
+    <div class="st merah akhir"><div class="no">Langkah 7</div><div class="j">Nyatakan selesai</div><div class="d">Belum ada langkah baku. Kejadian hilang dari layar sesudah lama tanpa kabar.</div></div>
+
+    <div class="akt">Piket Pusdalops</div>
+    <div class="akt">Piket Pusdalops</div>
+    <div class="akt">Pusdalops BNPB</div>
+    <div class="akt">Pusdalops BNPB</div>
+    <div class="akt">BPBD</div>
+    <div class="akt">Pengentri DIBI</div>
+    <div class="akt">Tidak ada pemilik</div>
+
+    <div class="lad">
+      <div><b>1 hari</b><span>median dari kejadian sampai logbook; 19,6% kejadian tercatat lebih dari 1 hari</span></div>
+      <div><b>2 hari</b><span>median dari kejadian sampai DIBI pada 2026; 7,8% baris baru masuk 5 hari atau lebih</span></div>
+      <div><b>75,9%</b><span>kejadian di logbook 2011 sampai 2026 yang hanya satu kali dilaporkan</span></div>
+      <div><b>60,6%</b><span>kejadian Koordalops 2026 yang tidak pernah dinyatakan surut, padam, atau selesai</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== 5. Tulang ikan -->
+<div class="fig" id="tulang-ikan">
+  <div class="ti">
+    <svg viewBox="0 0 996 500">
+      <line x1="10" y1="250" x2="790" y2="250" stroke="#051C2C" stroke-width="4"/>
+      <polygon points="790,238 806,250 790,262" fill="#051C2C"/>
+      <line x1="150" y1="170" x2="215" y2="250" stroke="#051C2C" stroke-width="2.5"/>
+      <line x1="412" y1="170" x2="477" y2="250" stroke="#051C2C" stroke-width="2.5"/>
+      <line x1="674" y1="170" x2="739" y2="250" stroke="#051C2C" stroke-width="2.5"/>
+      <line x1="150" y1="330" x2="215" y2="250" stroke="#051C2C" stroke-width="2.5"/>
+      <line x1="412" y1="330" x2="477" y2="250" stroke="#051C2C" stroke-width="2.5"/>
+      <line x1="674" y1="330" x2="739" y2="250" stroke="#051C2C" stroke-width="2.5"/>
+    </svg>
+    <div class="kep">Data kejadian bencana telat, tidak baku, bolong, dan tidak jelas kapan selesai</div>
+
+    <div class="tl" style="left:0;top:0"><div class="h">Metode</div><ul>
+      <li><b>Kabar awal lewat WA</b> tanpa kanal dan waktu diketahui yang tercatat</li>
+      <li><b>Tidak ada langkah baku</b> untuk menutup kejadian</li>
+      <li class="du">Laporan berjenjang diketik ulang di tiap tingkat</li></ul></div>
+    <div class="tl" style="left:262px;top:0"><div class="h">Petugas</div><ul>
+      <li class="du">Petugas BPBD mengurus lapangan dan entri sekaligus</li>
+      <li class="du">Banyak formulir dan jalur lapor untuk pihak berbeda</li>
+      <li class="du">Pengentri tidak menerima umpan balik mutu</li></ul></div>
+    <div class="tl" style="left:524px;top:0"><div class="h">Sistem</div><ul>
+      <li><b>Logbook dan DIBI tidak tersambung</b>: hanya 58,9% kejadian Dalops 2013 sampai 2026 ada di DIBI</li>
+      <li><b>Isian tanpa pagar</b>: 35 label jenis bencana sejak 2020</li>
+      <li><b>Nomor induk kejadian</b> belum berjalan</li></ul></div>
+
+    <div class="tl" style="left:0;top:336px"><div class="h">Definisi</div><ul>
+      <li><b>Juklak 7/2023 tidak mendefinisikan</b> kejadian</li>
+      <li><b>Kosong dan nol tidak dibedakan</b> di kolom dampak DIBI</li>
+      <li><b>Jumlah kejadian logbook bergeser 27%</b> menurut cara menggabungkan baris</li></ul></div>
+    <div class="tl" style="left:262px;top:336px"><div class="h">Ukuran</div><ul>
+      <li><b>Angka tahunan beda</b>: 2.107 kejadian di konferensi pers lawan 3.548 di DIBI untuk 2024</li>
+      <li class="du">Telat dan lengkap tidak dipantau sebagai indikator rutin</li></ul></div>
+    <div class="tl" style="left:524px;top:336px"><div class="h">Kelembagaan</div><ul>
+      <li><b>Peran walidata</b> menutup dan memeriksa belum berjalan</li>
+      <li><b>Juklak praktis</b> masih rancangan</li>
+      <li><b>Data K/L</b> masuk tanpa perjanjian berbagi data</li></ul></div>
+  </div>
+  <div class="legenda"><span class="pil" style="background:var(--tint);color:var(--navy)">Kotak abu: terbukti dengan data</span> &nbsp; <span class="pil" style="border:1.4px dashed var(--garis);color:var(--teks3)">Kotak putus-putus: dugaan, perlu diukur</span></div>
+</div>
+
+<!-- ===================================================== 6. Tiga M -->
+<div class="fig" id="tiga-m">
+  <div class="tm">
+    <div class="k o"><div class="h"><b>Muda</b><span>pemborosan: kerja yang tidak menambah nilai</span></div><div class="isi">
+      <div class="it"><b>Ketik ulang</b>Satu kejadian diketik di logbook, laporan harian, dan DIBI secara terpisah</div>
+      <div class="it"><b>Menunggu</b>Median 2 hari dari kejadian sampai DIBI; 290 baris 2026 baru masuk 5 hari atau lebih</div>
+      <div class="it"><b>Cacat</b>35 label jenis bencana sejak 2020; 550 baris berjumlah kejadian pecahan pada 2025</div>
+      <div class="it"><b>Persediaan menggantung</b>103 kejadian menggantung di layar Dalops pada 11 November 2026</div>
+      <div class="it"><b>Mencari</b>Kabar tersebar di banyak grup WA tanpa jejak kanal</div>
+    </div></div>
+    <div class="k"><div class="h"><b>Mura</b><span>ketidakrataan alur dan mutu</span></div><div class="isi">
+      <div class="it"><b>Entri bergelombang</b>4.367 baris DIBI 2025 masuk dalam satu bulan, Juni 2025</div>
+      <div class="it"><b>Telat tidak merata</b>Baris 5 hari atau lebih: 34% di NTT, 31% di Maluku, 7,8% nasional</div>
+      <div class="it"><b>Isi per tahun naik turun</b>Baris DIBI: 3.889 pada 2024, 9.629 pada 2025, 3.740 pada 2026 sampai 11 Desember</div>
+      <div class="it"><b>Format beda tiap daerah</b>Sudah dicatat Perka BNPB 8/2011 dan belum tuntas</div>
+    </div></div>
+    <div class="k b"><div class="h"><b>Muri</b><span>beban berlebih pada orang dan sistem</span></div><div class="isi">
+      <div class="it"><b>Piket Pusdalops</b>Memantau banyak grup WA dan menelepon BPBD satu per satu</div>
+      <div class="it"><b>Petugas BPBD</b>Melapor ke beberapa pihak dengan formulir berbeda</div>
+      <div class="it"><b>Pengentri DIBI</b>Mengejar entri susulan dalam jumlah besar</div>
+      <div class="it" style="background:#fff;border:1.4px dashed var(--garis)">Beban muri perlu diukur lewat survei petugas pada tahap Measure lanjutan</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===================================================== 7. Alur baru -->
+<div class="fig" id="alur-baru">
+  <div class="ab">
+    <div class="jalur">
+      <div class="s"><div class="n">LANGKAH 1</div><div class="j">Lapor sekali</div><div class="d">BPBD mengisi 12 isian inti lewat web atau chatbot WA dalam 24 jam, juga tanpa sinyal</div></div>
+      <div class="s"><div class="n">LANGKAH 2</div><div class="j">Beri nomor</div><div class="d">Sistem memberi kode identitas bencana dan nomor induk kejadian</div></div>
+      <div class="s"><div class="n">LANGKAH 3</div><div class="j">Periksa saat entri</div><div class="d">Aturan mutu menandai isian kosong, ganda, pecahan, dan label tidak baku</div></div>
+      <div class="s"><div class="n">LANGKAH 4</div><div class="j">Konfirmasi dan pantau</div><div class="d">Kabar WA dan berita masuk sebagai belum dikonfirmasi; BPBD mengonfirmasi</div></div>
+      <div class="s"><div class="n">LANGKAH 5</div><div class="j">Mutakhirkan dan tutup</div><div class="d">Sistem menagih bila senyap; walidata menutup sesudah 30 hari tanpa perubahan</div></div>
+      <div class="s o"><div class="n">LANGKAH 6</div><div class="j">Terbit dari satu sumber</div><div class="d">Laporan harian, DIBI, dan dasbor membaca data yang sama</div></div>
+    </div>
+    <div class="ecrs">
+      <div><b>Gabung:</b> satu isian untuk logbook, laporan harian, dan DIBI</div>
+      <div><b>Hapus:</b> penomoran dan pencocokan manual</div>
+      <div><b>Tata ulang:</b> periksa mutu di awal, bukan akhir tahun</div>
+      <div><b>Sederhanakan:</b> tiga status konfirmasi</div>
+      <div><b>Tata ulang:</b> penutupan terjadwal, bukan menunggu</div>
+      <div><b>Hapus:</b> rekap ulang dan ketik ulang ke DIBI</div>
+    </div>
+    <div class="bawah2">
+      <div class="kotak"><div class="h">Data primer: dari lapangan</div><div class="chips"><span class="k">BPBD kabupaten/kota</span><span class="k">BPBD provinsi</span><span class="k">Petugas lapangan dan TRC</span><span>Laporan warga terverifikasi</span><span>Piket Pusdalops</span><span>Berita dan media sosial: belum dikonfirmasi</span></div></div>
+      <div class="kotak"><div class="h">Data sekunder K/L: untuk peringatan dini dan aksi dini</div><div class="chips"><span class="k">BMKG: prakiraan dan peringatan</span><span class="k">PVMBG: status gunung api</span><span class="k">SIHKA PU SDA: muka air sungai</span><span>Satelit: titik panas, genangan</span><span>InaRISK: kelas bahaya</span><span>BPS: penduduk</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== 8. UX petugas -->
+<div class="fig" id="ux">
+  <div class="ux">
+    <div class="hd"></div><div class="hd a">Petugas hari ini</div><div class="hd b">Petugas sesudah perbaikan</div>
+    <div class="lb">Lapor awal</div><div class="x">Telepon, WA, dan formulir berbeda untuk tiap pihak</div><div class="y">Satu pintu: web atau chatbot WA; 12 isian inti dalam 24 jam</div>
+    <div class="lb">Isi angka</div><div class="x">Semua isian diminta sekaligus; angka yang belum didata ditulis 0</div><div class="y">Tiga lapis isian: inti, penting, pelengkap; yang belum didata ditulis belum didata</div>
+    <div class="lb">Lokasi</div><div class="x">Nama desa diketik manual dengan ejaan berbeda</div><div class="y">Pilih dari daftar atau titik GPS; kode wilayah terisi otomatis</div>
+    <div class="lb">Tanpa sinyal</div><div class="x">Laporan tertunda sampai petugas kembali ke kantor</div><div class="y">Laporan tersimpan di HP dan terkirim sendiri saat ada sinyal</div>
+    <div class="lb">Pemutakhiran</div><div class="x">Laporan lengkap diketik ulang tiap kali ada perubahan</div><div class="y">Hanya angka yang berubah yang diisi; riwayatnya tersimpan</div>
+    <div class="lb">Umpan balik</div><div class="x">Petugas tidak tahu laporannya salah, kurang, atau sudah dipakai</div><div class="y">Tanda mutu dan tagihan tampil di dasbor BPBD sendiri</div>
+    <div class="lb">Rekap daerah</div><div class="x">BPBD menyusun rekap sendiri di lembar kerja</div><div class="y">Dasbor daerah dan unduhan siap pakai dari data yang sama</div>
+  </div>
+</div>
+
+<!-- ===================================================== 9. Arsitektur -->
+<div class="fig" id="arsitektur">
+  <div class="ar">
+    <div class="lap">Kumpulkan<small>data primer</small></div>
+    <div class="m"><b>Lapor BPBD</b><span class="isi">Web dan chatbot WA, 12 isian inti</span><span class="tg sebagian">dibangun, belum dipakai</span></div>
+    <div class="m"><b>Data lanjutan</b><span class="isi">Rumah, pengungsi, korban per objek</span><span class="tg sebagian">dibangun, belum dipakai</span></div>
+    <div class="m"><b>Laporan warga</b><span class="isi">Foto bergeotag, diverifikasi petugas</span><span class="tg sebagian">dibangun, belum dipakai</span></div>
+    <div class="m"><b>Pantau kabar</b><span class="isi">Berita dan media sosial jadi sinyal</span><span class="tg sebagian">prototipe</span></div>
+    <div class="m"><b>Logbook Pusdalops</b><span class="isi">Unggah dan urai otomatis</span><span class="tg ada">berjalan</span></div>
+
+    <div class="lap">Kelola dan periksa<small>satu buku kejadian</small></div>
+    <div class="m"><b>Buku Besar Kejadian</b><span class="isi">Satu nomor per kejadian lintas sumber</span><span class="tg ada">berjalan</span></div>
+    <div class="m"><b>Aturan mutu saat entri</b><span class="isi">Kosong, ganda, pecahan, label baku</span><span class="tg baru">perlu dibangun</span></div>
+    <div class="m"><b>Rekonsiliasi sumber</b><span class="isi">Dalops, laporan harian, DIBI</span><span class="tg ada">berjalan</span></div>
+    <div class="m"><b>Verifikasi walidata</b><span class="isi">Kejadian intensif dan sampel 10%</span><span class="tg baru">perlu dibangun</span></div>
+    <div class="m"><b>Akun BPBD per daerah</b><span class="isi">Profil petugas dan cakupan wilayah</span><span class="tg ada">berjalan</span></div>
+
+    <div class="lap">Lacak<small>status dan tenggat</small></div>
+    <div class="m"><b>Status kejadian</b><span class="isi">Dari kabar masuk sampai terverifikasi</span><span class="tg sebagian">sebagian</span></div>
+    <div class="m"><b>Tagih otomatis</b><span class="isi">Pengingat WA bila tenggat lewat</span><span class="tg baru">perlu dibangun</span></div>
+    <div class="m"><b>Cek kabar luar</b><span class="isi">Kejadian senyap diperiksa ke berita</span><span class="tg ada">berjalan</span></div>
+    <div class="m"><b>Penutupan walidata</b><span class="isi">30 hari tanpa perubahan angka</span><span class="tg baru">perlu dibangun</span></div>
+    <div class="m"><b>Log tindak lanjut</b><span class="isi">Riwayat langkah per kejadian</span><span class="tg ada">berjalan</span></div>
+
+    <div class="lap">Sajikan<small>untuk pemakai</small></div>
+    <div class="m"><b>Dalops BNPB</b><span class="isi">Satu layar pemantauan nasional</span><span class="tg sebagian">perlu dirapikan</span></div>
+    <div class="m"><b>Dasbor BPBD</b><span class="isi">Data daerah sendiri, baca dan ubah</span><span class="tg sebagian">sebagian</span></div>
+    <div class="m"><b>Laporan harian otomatis</b><span class="isi">Deck dari data sistem</span><span class="tg ada">berjalan</span></div>
+    <div class="m"><b>Laporan berkala</b><span class="isi">Mingguan, bulanan, tahunan</span><span class="tg sebagian">sebagian</span></div>
+    <div class="m"><b>Kartu kendali mutu</b><span class="isi">Telat, lengkap, menggantung per provinsi</span><span class="tg baru">perlu dibangun</span></div>
+
+    <div class="lap">Bagikan<small>ke luar</small></div>
+    <div class="m"><b>Sinkron ke DIBI</b><span class="isi">Tanpa ketik ulang</span><span class="tg baru">perlu dibangun</span></div>
+    <div class="m"><b>Satu Data Indonesia</b><span class="isi">Metadata dan kode referensi</span><span class="tg baru">perlu dibangun</span></div>
+    <div class="m"><b>Akses K/L</b><span class="isi">Antarmuka data untuk mitra</span><span class="tg baru">perlu dibangun</span></div>
+    <div class="m"><b>Segel dokumen</b><span class="isi">Kode verifikasi di lembar cetak</span><span class="tg ada">berjalan</span></div>
+    <div class="m"><b>Unduhan</b><span class="isi">Excel dan ringkasan WA</span><span class="tg ada">berjalan</span></div>
+
+    <div class="pemisah"></div>
+
+    <div class="lap" style="background:var(--biru-tua)">Data sekunder<small>peringatan dini</small></div>
+    <div class="m"><b>BMKG</b><span class="isi">Prakiraan dan peringatan</span><span class="tg sebagian">tanpa perjanjian</span></div>
+    <div class="m"><b>PVMBG</b><span class="isi">Status gunung api</span><span class="tg sebagian">tanpa perjanjian</span></div>
+    <div class="m"><b>SIHKA PU SDA</b><span class="isi">Muka air sungai</span><span class="tg sebagian">tanpa perjanjian</span></div>
+    <div class="m"><b>Satelit</b><span class="isi">Titik panas dan genangan</span><span class="tg ada">berjalan</span></div>
+    <div class="m"><b>Dampak peringatan</b><span class="isi">Penduduk di area peringatan</span><span class="tg sebagian">hipotesis</span></div>
+  </div>
+  <div class="legenda"><span class="tg ada pil">berjalan</span> &nbsp; <span class="tg sebagian pil">dibangun sebagian atau belum dipakai</span> &nbsp; <span class="tg baru pil">perlu dibangun</span></div>
+</div>
+
+<!-- ===================================================== 10. Siklus status -->
+<div class="fig" id="siklus">
+  <div class="sk">
+    <div class="baris">
+      <div class="st s1">Kabar masuk<small>belum dikonfirmasi</small></div>
+      <div class="st s2">Terkonfirmasi<small>BPBD memberi kode</small></div>
+      <div class="st s3">Berlangsung<small>angka dimutakhirkan</small></div>
+      <div class="st s4">Selesai<small>BPBD menutup</small></div>
+      <div class="st s5">Terverifikasi<small>walidata memeriksa</small></div>
+    </div>
+    <div class="aturan">
+      <div><b>Dari mana</b>WA, telepon, berita, media sosial, laporan warga, sistem pemantauan</div>
+      <div><b>Tenggat</b>Laporan awal 12 isian inti paling lambat 24 jam sesudah kejadian diketahui</div>
+      <div><b>Tenggat</b>Data sektor dari dinas paling lama 14 hari; isian yang belum ada tetap belum didata</div>
+      <div><b>Tenggat</b>BPBD menutup paling lambat 30 hari sesudah kejadian selesai</div>
+      <div><b>Tenggat</b>BPBD provinsi 14 hari, lalu walidata 14 hari; kejadian intensif dan sampel 10%</div>
+    </div>
+    <div class="alarm">
+      <div><b>Alarm 24 jam</b>Kabar belum dikonfirmasi: sistem menagih BPBD lewat WA; BPBD provinsi atau Pusdalops BNPB membuat laporan awal</div>
+      <div><b>Alarm senyap</b>Kejadian berlangsung tanpa pemutakhiran dalam jangka yang ditetapkan walidata: sistem menagih BPBD</div>
+      <div><b>Alarm 30 hari</b>Angka tidak berubah 30 hari dan BPBD belum menutup: walidata menutup dengan tanda ditutup walidata</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== 11. Peta jalan -->
+<div class="fig" id="peta-jalan">
+  <div class="pj">
+    <div></div>
+    <div class="fh f1">Fase 1: Tetapkan<small>bulan 1 sampai 3</small></div>
+    <div class="fh f2">Fase 2: Satukan<small>bulan 4 sampai 9</small></div>
+    <div class="fh f3">Fase 3: Perluas<small>bulan 10 sampai 18</small></div>
+
+    <div class="lab">Standar</div>
+    <div class="c"><ul><li>Tetapkan Juklak praktis dan buku praktis</li><li>Putuskan enam angka bawaan</li></ul></div>
+    <div class="c"><ul><li>Latih BPBD per provinsi</li><li>Kamus jenis bencana baku</li></ul></div>
+    <div class="c"><ul><li>Kaji ulang standar tiap tahun</li><li>Selaraskan dengan kode referensi Satu Data Indonesia</li></ul></div>
+
+    <div class="lab">DIBI</div>
+    <div class="c"><ul><li>Satukan 35 label jenis ke kode baku</li><li>Bedakan kosong dan nol</li></ul></div>
+    <div class="c"><ul><li>Tambah kode identitas, nomor induk, waktu diketahui, status</li></ul></div>
+    <div class="c"><ul><li>DIBI menerima data dari platform tanpa ketik ulang</li></ul></div>
+
+    <div class="lab">Platform</div>
+    <div class="c"><ul><li>Rapikan Dalops</li><li>Siapkan uji coba di dua provinsi</li></ul></div>
+    <div class="c"><ul><li>Uji coba lapor sekali di dua provinsi</li><li>Dasbor BPBD dari data DIBI untuk semua provinsi</li><li>Tagih dan tutup otomatis</li></ul></div>
+    <div class="c"><ul><li>Seluruh kabupaten/kota</li><li>Petugas lapangan memakai aplikasi yang bekerja tanpa sinyal</li></ul></div>
+
+    <div class="lab">Data K/L</div>
+    <div class="c"><ul><li>Perjanjian berbagi data dengan BMKG, PVMBG, PU SDA</li></ul></div>
+    <div class="c"><ul><li>Sambungan antarmuka data resmi</li><li>Uji dampak peringatan per desa</li></ul></div>
+    <div class="c"><ul><li>Peringatan berbasis dampak yang lolos uji balik</li></ul></div>
+
+    <div class="lab">Ukuran</div>
+    <div class="c"><ul><li>Ukur angka dasar: telat, lengkap, menggantung</li></ul></div>
+    <div class="c"><ul><li>Kartu kendali bulanan per provinsi</li><li>Survei beban petugas</li></ul></div>
+    <div class="c"><ul><li>Siklus PDCA tiap triwulan</li><li>Target tercapai di semua provinsi</li></ul></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -18,7 +18,7 @@ import re
 from pathlib import Path
 
 RE_BULLET = re.compile(r'^(\s*)([-*+]|\d{1,3}[.)])\s+(.*)$')
-RE_CAP = re.compile(r'^(Tabel|Gambar)\s+(\d+(?:\.\d+)*)\.?\s+(.*)$', re.S)
+RE_CAP = re.compile(r'^(Tabel|Gambar)\s+((?:[A-Z]\.)?\d+(?:\.\d+)*)\.?\s+(.*)$', re.S)
 RE_HEAD = re.compile(r'^(#{1,4})\s+(.*?)\s*#*\s*$')
 RE_IMG = re.compile(r'^!\[(.*?)\]\((.*?)\)\s*$')
 RE_SEP = re.compile(r'^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$')
@@ -234,7 +234,7 @@ def _pasang_keterangan(blok):
     i = 0
     while i < len(blok):
         b = blok[i]
-        if b[0] == 'p' and RE_CAP.match(b[1]) and re.match(r'^(Tabel|Gambar)\s+\d+(\.\d+)*\.\s', b[1]) and i + 1 < len(blok) and blok[i + 1][0] in ('tabel', 'gambar'):
+        if b[0] == 'p' and RE_CAP.match(b[1]) and re.match(r'^(Tabel|Gambar)\s+(?:[A-Z]\.)?\d+(\.\d+)*\.\s', b[1]) and i + 1 < len(blok) and blok[i + 1][0] in ('tabel', 'gambar'):
             m = RE_CAP.match(b[1])
             nb = dict(blok[i + 1][1])
             nb['no'], nb['judul'] = m.group(2), m.group(3).strip()

@@ -78,6 +78,7 @@ const _HALAMAN = [
   ...T("staf", [
     ["/bnpb", "Ruang koordinasi", "daftar", "pantau"],
     ["/bnpb/dalops", "Pantau Dalops", "banjir", "pantau"],
+    ["/bnpb/dalops-v2", "Pantau Dalops v2", "banjir", "pantau"],   // data/kajian-bnpb/dalops-v2: halaman Pantau Dalops yang sama, panel kiri menu ringkas (RINGKAS); berdampingan dengan v1 sampai Q1
     ["/admin/pantau", "Meja pantau", "meja", "pantau", "sesi", "pantau"],
     ["/lapor/meja", "Meja laporan", "daftar", "pantau", "sesi", null, null, false, ["instansi"]],
     ["/admin/pengingat", "Pengingat", "kalender", "pantau"],
@@ -184,7 +185,21 @@ const _HALAMAN = [
 const ADMIN_SAJA = new Set(["statistik", "pesan", "foto", "labelfoto", "sosmed", "kunci-api", "biaya-bot", "kontak", "akun", "pengingat", "gakkum", "pimpinan", "alun", "riset", "relawan", "meja", "pendataan"].map(k => "/admin/" + k));
 /* gerbang sendiri halaman (bukan kunci HALAMAN_STAF): /admin/segel = PERAN_BACA src/segel.js */
 const PERAN_SENDIRI = {"/admin/segel": ["pimpinan", "pusdalops"], "/bnpb/unit": ["unit", "pimpinan", "koordalops", "pusdalops", "operator_cc"]};   // /bnpb/unit = P_UNIT_BACA src/unit.js (dicocokkan tests/warga/unit.test.mjs)
-export const HALAMAN = _HALAMAN.map(e => ({...e, ...(ADMIN_SAJA.has(e.rute) ? {admin: true} : {}), ...(PERAN_SENDIRI[e.rute] ? {peran: PERAN_SENDIRI[e.rute]} : {})}));
+/* Menu ringkas Dalops v2 (data/kajian-bnpb/dalops-v2 K5-K7; pemilik 11 Des 2026: "kebanyakan jadinya user pusing banget", ECRS untuk menu): rute -> nama pendek,
+   urutan tampil = urutan HALAMAN. Panel kiri mode v2 hanya menampilkan butir ini yang boleh untuk sesinya; butir lain tetap terdaftar dan bisa diklik di "Halaman lain"
+   (K1 peta-situs tetap). Menu lama (v1) tidak berubah. Paling banyak 12 butir: gerbang tests/agen/gerbang-peta-situs.test.mjs. */
+export const RINGKAS = {
+  "/bnpb/dalops-v2": "Pantau Dalops", "/admin/pantau": "Meja pantau", "/lapor/meja": "Laporan warga", "/bnpb/logbook": "Logbook",
+  "/siklus/kejadian": "Buku besar kejadian",
+  "/bnpb/operasi": "Operasi", "/bnpb/operasi-lapangan": "Operasi lapangan", "/admin/omc": "Sortie OMC",
+  "/bnpb/bahan": "Bahan laporan", "/admin/laporan-karhutla": "Laporan bencana",
+  "/bnpb/perencanaan": "Perencanaan", "/bnpb/siaga": "Siaga",
+};
+/* halaman kembar: rute -> rute asli yang berkas HTML-nya disajikan apa adanya (Dalops v2 = dalops.html, route GET /bnpb/dalops-v2 di src/dalops.js; K4).
+   Dipakai server tinjau lokal (scripts/agents/tinjau_lokal.mjs) untuk berkas HTML dan butir menu sebelum Worker baru terbit. */
+export const HALAMAN_KEMBAR = {"/bnpb/dalops-v2": "/bnpb/dalops"};
+export const HALAMAN = _HALAMAN.map(e => ({...e, ...(ADMIN_SAJA.has(e.rute) ? {admin: true} : {}), ...(PERAN_SENDIRI[e.rute] ? {peran: PERAN_SENDIRI[e.rute]} : {}),
+  ...(e.pintu === "staf" && RINGKAS[e.rute] ? {ringkas: RINGKAS[e.rute]} : {})}));
 
 /* Menu untuk satu sesi (ALGORITMA "Penyaring menu"). sesi = {jenis: "admin"|"staf"|"instansi"|"petugas"|"kemitraan"|"pemirsa"|null, peran: []};
    boleh = bolehStaf dari src/admin_halaman.js (dilewatkan, bukan diimpor: menghindari impor melingkar).

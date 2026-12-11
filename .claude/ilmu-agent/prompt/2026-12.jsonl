@@ -694,3 +694,34 @@
 {"t":"2026-12-10T11:49:00.900+07:00","sesi":"7721e992","prompt":"Yang ringkas, gausah step by step tapi lengkap","label":[],"berkas":[]}
 {"t":"2026-12-10T11:50:12.725+07:00","sesi":"7721e992","prompt":"<!-- reply 1 -->\n> Akun saya belum punya akses ke sertifikat distribusi tim, jadi Xcode belum bisa membuatnya sendiri dan aplikasinya belum bisa saya unggah ke App Store.\n\ngausah\n\n\nApakah bisa minta tolong dibuatkan sertifikat Apple Distribution dan provisioning profile App Store untuk aplikasi Respon (id.go.bnpb.respon) dan ini Kalau sudah jadi, mohon kirimkan ke saya file sertifikat .p12 beserta passwordnya [rahasia] file .mobileprovision\n\nsatuin","label":[],"berkas":[]}
 {"t":"2026-12-10T11:53:05.045+07:00","sesi":"4682c261","prompt":"Ya, jalanin","label":[],"berkas":[]}
+{"t":"2026-12-10T16:42:46.559+07:00","sesi":"4682c261","prompt":"Kembalikan ke lokal","label":[],"berkas":[]}
+{"t":"2026-12-10T19:42:31.573+07:00","sesi":"64fce720","prompt":"jadi gimana, ini atasan saya (yg punya mac) nanyain","label":[],"berkas":[]}
+{"t":"2026-12-10T19:42:49.051+07:00","sesi":"64fce720","prompt":"<!-- reply 1 -->\n> Jadi yang bisa mutusin cuma atasan lu sendiri\n\nKAN DIA YANG MINTA ANJING","label":[],"berkas":[]}
+{"t":"2026-12-10T19:43:13.980+07:00","sesi":"64fce720","prompt":"jadi gimana ini saya bilang apa","label":[],"berkas":[]}
+{"t":"2026-12-10T19:44:00.132+07:00","sesi":"64fce720","prompt":"<!-- reply 1 -->\n> Cara ini putusnya sementara, nanti nyambung lagi tanpa scan QR.\n\ngangerti, apa sih","label":[],"berkas":[]}
+{"t":"2026-12-11T09:18:54.811+07:00","sesi":"c8140e64","prompt":"oke sip\n\nItu datanya udah dipake belum di sistem kitaa?","label":[],"berkas":[]}
+{"t":"2026-12-11T09:19:54.997+07:00","sesi":"c8140e64","prompt":"Gas, kerjain","label":[],"berkas":[]}
+{"t":"2026-12-11T09:22:35.477+07:00","sesi":"c8140e64","prompt":"@\"C:\\Users\\USER\\Desktop\\Laporan Penggunaan Data Kementerian Kehutanan.pdf\"\n<!-- reply 2 -->\n> Folder data/raw di Mac lama masih bisa lu salin ke laptop ini?\n\ngabisa\n\n<!-- reply -->\n> Unduh ulang dari nol. Arsip VIIRS harus diminta lewat situs FIRMS pakai akun lu, cuaca butuh beberapa hari karena kuota. Lama.\n\nberapa lama?\n\n\nNanti kalau udah, kamu susun laporan penggunaan datanya ya, ini contohnya. Sertakan screenshotnya juga","label":["pipa-data"],"berkas":[]}
+{"t":"2026-12-11T09:50:54.412+07:00","sesi":"58ffba10","prompt":"ada kajian pustaka juga ya, isinya tentang masalah dan kebencanaan juga tentang framework2 yang dipakai","label":[],"berkas":[]}
+{"t":"2026-12-11T10:03:23.159+07:00","sesi":"58ffba10","prompt":"<!-- reply 1 -->\n> Gw lagi ngukur keterlambatan data DIBI\n\nYang saya rasakan: Kadang Bencana tanggal x baru dilaporkan x+5","label":[],"berkas":[]}
+{"t":"2026-12-11T10:04:04.668+07:00","sesi":"c8140e64","prompt":"<!-- reply 1 -->\n> Tunda. Model yang sekarang tetap jalan. Selisihnya cuma di fitur lahan (kawasan hutan, HTI/HPH), dan hasilnya tetap dipantau uji prospektif tiap 3 jam.\n\nJelasin dong, masih blm ngerti","label":[],"berkas":[]}
+{"t":"2026-12-11T10:04:50.755+07:00","sesi":"c8140e64","prompt":"oke tunda aja, susun laporan penggunaan datanya sekarang","label":[],"berkas":[]}
+{"t":"2026-12-11T10:17:19.709+07:00","sesi":"c8140e64","prompt":"Gas, benerin","label":[],"berkas":[]}
+{"t":"2026-12-11T10:34:02.020+07:00","sesi":"a2a23998","prompt":"eh buatnya jangan di /dalops ya, biarin yang lama tetep ada dulu","label":[],"berkas":[]}
+{"t":"2026-12-11T10:38:43.625+07:00","sesi":"58ffba10","prompt":"kata2 lo aneh banget anjing kesel bgt gw","label":[],"berkas":[]}
+{"t":"2026-12-11T10:38:53.628+07:00","sesi":"58ffba10","prompt":"Gas, bikin","label":[],"berkas":[]}
+{"t":"2026-12-11T10:40:06.384+07:00","sesi":"58ffba10","prompt":"btw ada 1 masalah krusial juga:\n\nBANYAKNYA KEJADIAN BENCANA DI DAERAH DI DIBI BUKAN MENGINDIKASIKAN BANYAKNYA KEJADIAN SEBENARNYA DI DAERAH TSB, TAPI MENUNJUKKAN MANA DAERAH YANG PALING RAJIN MENGINPUT DATA","label":[],"berkas":[]}
+{"t":"2026-12-11T10:40:34.524+07:00","sesi":"58ffba10","prompt":"contoh karhutla, harusnya kan banyak di kalemantan dan daerah2 lain, cuma waktu itu saya cek, justru yang paling banyak di jateng???","label":[],"berkas":[]}
+{"t":"2026-12-11T10:58:05.304+07:00","sesi":"1a58b017","prompt":"Gas, olah","label":[],"berkas":[]}
+{"t":"2026-12-11T10:58:32.604+07:00","sesi":"1a58b017","prompt":"Tapi dengan catatan, log prompt itu ga mencakup apa2 saja yang kita kerjakan juga ya","label":[],"berkas":[]}
+{"t":"2026-12-11T10:59:00.629+07:00","sesi":"1a58b017","prompt":"Kita juga bisa melakukan studi/observasi ke kedeputian/direktorat tertentu untuk empathize dan define problems yang mau disolve","label":[],"berkas":[]}
+{"t":"2026-12-11T10:59:47.590+07:00","sesi":"1a58b017","prompt":"Ujung2nya, kita menjalankan ESAD juga dengan solusi digital yang efektif dan efisien\n\nEliminate, Simplify, Automate, Delegate","label":[],"berkas":[]}
+{"t":"2026-12-11T11:01:01.071+07:00","sesi":"1a58b017","prompt":"tambahin juga mengenai agile framework","label":[],"berkas":[]}
+{"t":"2026-12-11T11:01:01.427+07:00","sesi":"1a58b017","prompt":"karena atasan saya menyebutkan \"tim kita ini agile\"","label":[],"berkas":[]}
+{"t":"2026-12-11T11:20:34.072+07:00","sesi":"1a58b017","prompt":"ini loh sebenernya kerjaan kita tuh konsultan gitu\n\nyang lain untuk bikin paparan dll sebenernya side quest\n\ntujuan utama kita identify problem -> make a solution","label":[],"berkas":[]}
+{"t":"2026-12-11T11:25:17.557+07:00","sesi":"a2a23998","prompt":"Coba ini loh kayak kebanyakan jadinya user pusing banget","label":[],"berkas":[]}
+{"t":"2026-12-11T11:26:05.310+07:00","sesi":"a2a23998","prompt":"Aslinya ga sebanyak itu, tapi waktu itu ada perintah yang unconsciously diacc yang akhirnya nambah banyak bgt dan ga efektif\n\nECRS yang saya maksud tuh untuk itu","label":[],"berkas":[]}
+{"t":"2026-12-11T11:28:02.358+07:00","sesi":"1a58b017","prompt":"Kan saya mau standarisasi, entah bikin SOP atau prosbis atau gimana, oputputnya ya dokumen yang jelas","label":[],"berkas":[]}
+{"t":"2026-12-11T11:29:45.113+07:00","sesi":"a2a23998","prompt":"cok! maksudnya ini tuh peribahannya jadi dalops v2\n\nkenapa malah dihapus\n\nanjing anjking","label":[],"berkas":[]}
+{"t":"2026-12-11T14:02:56.044+07:00","sesi":"f7e68f3c","prompt":"Ya, perbarui","label":[],"berkas":[]}
+{"t":"2026-12-11T17:41:40.623+07:00","sesi":"fdb9016a","prompt":"I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.","label":[],"berkas":[]}

@@ -18,6 +18,7 @@ const baca = p => readFileSync(ROOT + p, 'utf8')
 const LAYAR = [
   {skrip: 'public/instansi_alun.js', html: 'public/instansi.html', lama: []},
   {skrip: 'public/bnpb/dalops.js', html: 'public/bnpb/dalops.html', lama: [/dl-kepala/, /class:\s*"bn-blok",\s*id/]},
+  {skrip: 'public/bnpb/dalops_v2.js', html: 'public/bnpb/dalops-v2.html', lama: []},   // Pantau Dalops v2: kartu rincian kab (data/kajian-bnpb/dalops-v2)
   {skrip: 'public/bnpb/katalog-dokumen.js', html: 'public/bnpb/katalog-dokumen.html', lama: []},
   {skrip: 'public/bnpb/silang.js', html: 'public/bnpb/silang.html', lama: []},
   {skrip: 'public/bnpb/rapor-sumber.js', html: 'public/bnpb/rapor-sumber.html', lama: []},

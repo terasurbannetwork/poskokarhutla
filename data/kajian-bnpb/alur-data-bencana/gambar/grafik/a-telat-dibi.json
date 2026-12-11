@@ -1,0 +1,74 @@
+{
+ "jenis": "batang",
+ "kategori": [
+  "Jan 25",
+  "Feb 25",
+  "Mar 25",
+  "Apr 25",
+  "Mei 25",
+  "Jun 25",
+  "Jul 25",
+  "Agu 25",
+  "Sep 25",
+  "Okt 25",
+  "Nov 25",
+  "Des 25",
+  "Jan 26",
+  "Feb 26",
+  "Mar 26",
+  "Apr 26",
+  "Mei 26",
+  "Jun 26",
+  "Jul 26",
+  "Agu 26",
+  "Sep 26",
+  "Okt 26",
+  "Nov 26"
+ ],
+ "seri": [
+  {
+   "nama": "Baris yang masuk 5 hari atau lebih sesudah kejadian",
+   "nilai": [
+    94.9,
+    95.1,
+    93.5,
+    88.7,
+    87.3,
+    30.2,
+    52.8,
+    34.3,
+    29.0,
+    45.9,
+    44.3,
+    31.9,
+    15.3,
+    7.6,
+    5.7,
+    3.4,
+    5.6,
+    7.9,
+    11.7,
+    12.0,
+    6.1,
+    5.7,
+    4.8
+   ],
+   "warna": "navy"
+  }
+ ],
+ "satuan": "%",
+ "tampilkan_nilai": true,
+ "tinggi": 380,
+ "lebar": 1000,
+ "penanda": [
+  {
+   "x": "Jun 25",
+   "teks": "Juni 2025: 4.367 baris kejadian Januari sampai Mei 2025 diinput dalam satu bulan"
+  },
+  {
+   "x": "Jan 26",
+   "teks": "Sejak Januari 2026 median telat stabil 2 hari"
+  }
+ ],
+ "catatan": "Bulan kejadian. Desember 2026 tidak ditampilkan karena baris yang belum dientri belum terlihat."
+}

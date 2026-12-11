@@ -208,6 +208,7 @@ def pusat(f):
 GLIF_LOKAL = {
     'jam': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
     'cek': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    'verif': '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
     'baju': '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
     'bayi': '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/>'
             '<path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
@@ -446,7 +447,9 @@ def halaman2(prs):
     # pemilik 6 Desember: data bisa bolong, garis waktu memberi kesan lengkap)
     X2, W2, Y = 50, 435, 161
     st = d['status_td']
-    HK = 178
+    kt = d.get('kegiatan_tim')
+    LEBAR_STATUS = len(st) > 9 and kt   # status panjang (10 Desember): kolom kiri penuh
+    HK = 452 - Y if LEBAR_STATUS else 178
     y = kartu(k, X2, Y, W2, HK, 'tanggap-darurat', 'Status tanggap darurat per wilayah')
     kol = [('WILAYAH', 138), ('STATUS', 88), ('PERIODE', 72), ('DASAR', 121)]
     k.bulat(X2 + 8, y + 6, W2 - 16, 20, NAVY, radius=3)
@@ -465,6 +468,7 @@ def halaman2(prs):
         # pil status berikon (pemilik 7 Desember): sirene untuk tanggap darurat, jam untuk belum ada data, centang untuk nihil
         ikon_st, isi_st, teks_st, warna_st = {'td': ('lucide:siren', NAVY, 'Tanggap darurat', PUTIH),
                                               'belum': ('jam', ABU_PIL, 'Belum ada data', TEKS3),
+                                              'verif': ('verif', ABU_PIL, 'Perlu verifikasi', TEKS3),
                                               'nihil': ('cek', ABU_PIL, 'Nihil kejadian', TEKS3)}[status]
         yp = y + (rh - 14) / 2
         k.bulat(xx + 6, yp, wp, 14, isi_st, radius=7)
@@ -481,8 +485,9 @@ def halaman2(prs):
     # ---- kiri bawah: kegiatan Tim BNPB berfoto (8 Desember), atau langkah keamanan Nabire pada hari sebelumnya
     YS = Y + HK + 8
     HS = 452 - YS
-    kt = d.get('kegiatan_tim')
-    if kt:
+    if LEBAR_STATUS:
+        pass
+    elif kt:
         y = kartu(k, X2, YS, W2, HS, 'lembaga', kt['judul'], kt['tanggal'])
         nf = len(kt['foto'])
         fw = (W2 - 16 - 8 * (nf - 1)) / nf
@@ -498,6 +503,19 @@ def halaman2(prs):
 
     # ---- kanan atas: evakuasi udara per asal
     X, Wk = 497, 412
+    if LEBAR_STATUS:
+        HE = 150
+        y = kartu(k, X, Y, Wk, HE, 'lembaga', kt['judul'], kt['tanggal'])
+        nf = len(kt['foto'])
+        fw = (Wk - 16 - 8 * (nf - 1)) / nf
+        fh = HE - 24 - 8 - 6 - 22
+        for i, (nm, cap) in enumerate(kt['foto']):
+            fx = X + 8 + i * (fw + 8)
+            ft = foto_potong(nm, fw, fh, kt.get('foto_tanggal', '2026-12-08'))
+            if ft:
+                k.gambar(ft, fx, y + 8, fw, fh)
+            k.teks(fx, y + 8 + fh + 2, fw, 22, [(cap, 7.5, TEKS)], rata='c', jangkar='t', spasi=0.95)
+        return halaman2_layanan(k, X, Y, Wk, HE, d, s)
     HE = 24 + 28 + 19 * len(d['evakuasi']) + 4
     y = kartu(k, X, Y, Wk, HE, 'lucide:truck', 'Evakuasi korban terdampak')
     kol = [('ASAL', 134, 'l'), ('TANGGAL', 70, 'l'), ('ANGKUTAN', 108, 'l'), ('WARGA', 42, 'c'), ('JENAZAH', 42, 'c')]
@@ -518,6 +536,10 @@ def halaman2(prs):
         if n < len(d['evakuasi']) - 1:
             k.garis(X + 12, y, X + Wk - 12, y, 'E5E9EF', 0.5)
 
+    return halaman2_layanan(k, X, Y, Wk, HE, d, s)
+
+
+def halaman2_layanan(k, X, Y, Wk, HE, d, s):
     # ---- kanan bawah: layanan dan bantuan untuk pengungsi
     YL = Y + HE + 8
     HL = 452 - YL
@@ -590,7 +612,7 @@ def halaman3(prs):
         tiba_t = sum(b[3].get('tenda_p', 0) for b in pr['baris'] if b[0] == 'tiba')
         wam_t = sum(b[3].get('tenda_p', 0) for b in pr['baris'] if b[0] == 'wamena')
         s, k = bingkai(prs, 3, 'Logistik', f'Distribusi Bantuan Logistik BNPB per {d["tanggal_panjang"]}',
-                       f'[{tiba_t} set tenda] tiba di Provinsi Papua dan [{wam_t} set tenda] menuju Wamena, bantuan lain masih di Jayapura dan Padang',
+                       pr.get('sub') or f'[{tiba_t} set tenda] tiba di Provinsi Papua dan [{wam_t} set tenda] menuju Wamena, bantuan lain masih di Jayapura dan Padang',
                        f'Sumber: progres pengiriman logistik BNPB, {pr["jam"]}; usulan distribusi, {lg["tanggal"]}; pengungsi dari Kogabwilhan III' + (' dan Tim BNPB' if d.get('tambah_sumber') else f', {d.get("sumber_tanggal", d["tanggal_panjang"])}'))
     elif ds:
         rc, tb, jl = (sum(b[i] for b in ds['baris']) for i in (1, 2, 3))
@@ -766,14 +788,15 @@ def progres_tahap(k, X, YJ, Wk, H, XT, WT, pr, d):
     """Progres pengiriman per provinsi dan barang; warna angka menurut tahap, sel campuran ditulis a + b (8 Desember)."""
     y = kartu(k, X, YJ, Wk, H, 'lucide:truck', 'Progres pengiriman per provinsi')
     # keterangan warna tahap di kanan kepala kartu
-    lebar = [12 + len(t) * 3.7 for _, _, t in TAHAP]
+    lebar = [12 + len(pr.get('label', {}).get(kd, t)) * 3.7 for kd, _, t in TAHAP]
     lx = X + Wk - 10 - sum(lebar) - 10 * (len(TAHAP) - 1)
     for (kd, w, t), li in zip(TAHAP, lebar):
+        t = pr.get('label', {}).get(kd, t)
         k.kotak(lx, YJ + 8.5, 7, 7, w, bentuk=MSO_SHAPE.OVAL)
         k.teks(lx + 10, YJ, li, 24, [(t, 7, TEKS, True)], bungkus=False)
         lx += li + 10
-    kol = [('PROVINSI', None, 100), ('TENDA PENGUNGSI|SET', 'tenda_p', 52), ('MATRAS|LEMBAR', 'matras', 60), ('KASUR|LEMBAR', 'kasur', 50),
-           ('VELBED|UNIT', 'velbed', 40), ('PAKAIAN|POTONG', 'pakaian', 46), ('HANDUK|POTONG', 'handuk', 44), ('KELAMBU|POTONG', 'kelambu', 44),
+    kol = [('PROVINSI', None, 100), ('TENDA PENGUNGSI|SET', 'tenda_p', 52), ('MATRAS|LEMBAR', 'matras', 56), ('KASUR|LEMBAR', 'kasur', 62),
+           ('VELBED|UNIT', 'velbed', 40), ('PAKAIAN|POTONG', 'pakaian', 46), ('HANDUK|POTONG', 'handuk', 40), ('KELAMBU|POTONG', 'kelambu', 40),
            ('OBAT|PAKET', 'obat', 36), ('PEMBALUT|PAK', 'pembalut', 50), ('SUSU BUBUK|PAK', 'susu', WT - 522)]
     k.bulat(XT, y + 5, WT, 24, NAVY, radius=3)
     xx = XT

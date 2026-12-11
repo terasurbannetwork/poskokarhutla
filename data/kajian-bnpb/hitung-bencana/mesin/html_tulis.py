@@ -100,7 +100,8 @@ class Penyaji:
 
     def _butir(self, it, tingkat):
         pen = f'<span class="no">{e(it["no"])}.</span>' if it['jenis'] == 'ol' else '<span class="bt">&bull;</span>'
-        return f'<div class="li s{tingkat}">{pen}<div>{ih(it["teks"])}</div></div>'
+        kiri = ' kiri' if 'http' in it['teks'] else ''   # butir bertautan rata kiri: URL panjang merenggangkan baris rata kanan-kiri
+        return f'<div class="li s{tingkat}{kiri}">{pen}<div>{ih(it["teks"])}</div></div>'
 
     def b_tabel(self, b):
         d = b[1]

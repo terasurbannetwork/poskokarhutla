@@ -58,8 +58,11 @@
     ["kl-fill", "kl-pt", "kl-pt3"].forEach(l => { peta.on("mousemove", l, kom); peta.on("mouseleave", l, () => tip.classList.remove("on")); });
     /* lapisan konsesi: warna per jenis + nama pemegang, grup, bendera saat disorot */
     const warnai = () => { if (!peta.getLayer("konsesi")) return;
-      const w = ["match", ["get", "jenis"], ...Object.entries(JN).flatMap(([k, v]) => [k, v[1]]), "#888"];
+      /* izin HTI/HPH lama yang tak lagi ada di PBPH Kemenhut Mei 2026 (aktif=false) tampil abu tipis sebagai riwayat */
+      const lama = ["==", ["get", "aktif"], false];
+      const w = ["case", lama, "#9a9a9a", ["match", ["get", "jenis"], ...Object.entries(JN).flatMap(([k, v]) => [k, v[1]]), "#888"]];
       peta.setPaintProperty("konsesi", "fill-color", w); peta.setPaintProperty("konsesi-line", "line-color", w);
+      peta.setPaintProperty("konsesi", "fill-opacity", ["case", lama, .06, .18]);
       if (peta._ksTip) return; peta._ksTip = 1;
       peta.on("mousemove", "konsesi", e => { if (peta.queryRenderedFeatures(e.point, {layers: ["kl-fill", "kl-pt", "kl-pt3"].filter(l => peta.getLayer(l))}).length) return;
         const p = e.features[0].properties; tip.innerHTML = window.Aktor?.kartuPoligon && p.nama ? window.Aktor.kartuPoligon(p) /* nama, grup, bendera (aktor.js) */

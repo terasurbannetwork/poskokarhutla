@@ -906,9 +906,9 @@ uji("cc gerbang: sesi staf operator_cc melihat halaman terkunci centurisk97.id (
   }
   assert.equal((await situs("/monitor", {cookie: pPeta.h.cookie})).headers.get("location"), "/peta");
   /* menu Pusdalops + peta utama: staf pusdalops/koordalops/pimpinan (akun Dirdalops) lolos; tmc dan kemitraan tidak */
-  for (const j of ["/", "/bnpb/dalops", "/bnpb/logbook", "/bnpb/dokumen", "/bnpb/operasi", "/bnpb/siaga", "/bnpb/perencanaan"])
+  for (const j of ["/", "/bnpb/dalops", "/bnpb/dalops-v2", "/bnpb/logbook", "/bnpb/dokumen", "/bnpb/operasi", "/bnpb/siaga", "/bnpb/perencanaan"])
     for (const [nama, h] of [["pusdalops", pusd.cookie], ["koordalops", koord.cookie], ["pimpinan", pim.cookie]]) assert.notEqual((await situs(j, {cookie: h})).status, 303, `${nama} ${j}`);
-  for (const h of [tmc.cookie, kampus.cookie, ""]) assert.equal((await situs("/bnpb/dalops", h ? {cookie: h} : {})).status, 303);
+  for (const h of [tmc.cookie, kampus.cookie, ""]) for (const j of ["/bnpb/dalops", "/bnpb/dalops-v2"]) assert.equal((await situs(j, h ? {cookie: h} : {})).status, 303, j);
   assert.equal((await situs("/bnpb/hukum", {cookie: pim.cookie})).status, 303, "halaman di luar menu tetap terkunci");
   /* sesi staf yang dicabut atau kedaluwarsa tidak lagi lolos */
   await DB.prepare("UPDATE staf_sesi SET kedaluwarsa = 2 WHERE staf_id = ?").bind(op2.id).run(); assert.equal((await situs("/monitor", {cookie: op2.cookie})).status, 303);

@@ -8,7 +8,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {PUBLIK_TANPA_SESI} from "../../src/worker.js";
 import {bolehStaf, SEMUA_PERAN} from "../../src/admin_halaman.js";
-import {HALAMAN, menuUntuk} from "../../src/peta_situs.js";
+import {HALAMAN, HALAMAN_KEMBAR, RINGKAS, menuUntuk} from "../../src/peta_situs.js";
 import {AKAR, norm, nyata, tab} from "./fixtures/peta_situs_nyata.mjs";
 
 const tokenEntri = e => e.akses === "token" || e.token;
@@ -46,6 +46,24 @@ test("tiap entri non-token tampil di menu minimal satu sesi (host tak terkunci)"
   const {tanpaMenu} = periksa(NYATA());
   assert.deepEqual(tanpaMenu, [], f("Entri non-token yang tak pernah tampil di menuUntuk", tanpaMenu) +
     "\nAkibat: halaman tercatat tapi tak terjangkau lewat menu pintu mana pun.\nPerbaiki: betulkan pintu/grup/hak/peran entrinya di src/peta_situs.js, atau beri akses \"token\" bila memang tautan bertoken.");
+});
+/* Menu ringkas Dalops v2 (data/kajian-bnpb/dalops-v2 K5-K7; pemilik 11 Des 2026: "kebanyakan jadinya user pusing banget", menu awal 12 butir membengkak
+   jadi 77 sesudah PS-04): panel kiri v2 paling banyak 12 butir, tiap butirnya halaman staf yang memang tampil di menu, dan halaman kembar menunjuk halaman nyata.
+   Halaman di luar menu ringkas TIDAK dihapus dari registri: tetap terjangkau lewat "Halaman lain" (K1 peta-situs). */
+test("menu ringkas Dalops v2: paling banyak 12 butir, semuanya halaman staf yang tampil di menu", () => {
+  const ringkas = HALAMAN.filter(e => e.ringkas);
+  assert.ok(ringkas.length >= 1 && ringkas.length <= 12, `menu ringkas ${ringkas.length} butir (batas 12).\nAkibat: panel kiri kembali kebanyakan, pengguna pusing.\nPerbaiki: kurangi RINGKAS di src/peta_situs.js; halaman lain tetap terjangkau lewat "Halaman lain".`);
+  const staf = menuUntuk({jenis: "admin", peran: []}, bolehStaf, false).find(p => p.pintu === "staf");
+  const rute = new Set(staf.grup.flatMap(g => g.butir.map(e => e.rute)));
+  const salah = Object.keys(RINGKAS).filter(r => !rute.has(r) || !HALAMAN.some(e => e.rute === r && e.ringkas === RINGKAS[r]));
+  assert.deepEqual(salah, [], f("RINGKAS menunjuk rute yang bukan butir menu staf", salah) + "\nPerbaiki: pakai rute staf yang terdaftar di src/peta_situs.js.");
+  const nama = Object.values(RINGKAS);
+  assert.equal(new Set(nama).size, nama.length, "nama ringkas harus unik supaya dua butir panel kiri tidak bernama sama");
+  for (const [k, asli] of Object.entries(HALAMAN_KEMBAR)) assert.ok(rute.has(k) && rute.has(asli), `halaman kembar ${k} -> ${asli} harus sama-sama terdaftar di menu staf`);
+  for (const p of ["pusdalops", "koordalops", "pimpinan"]) {   // peran Dalops: Pantau Dalops v2 ada di menu ringkasnya
+    const m = menuUntuk({jenis: "staf", peran: [p]}, bolehStaf, true).find(x => x.pintu === "staf");
+    assert.ok(m?.grup.some(g => g.butir.some(e => e.rute === "/bnpb/dalops-v2" && e.ringkas)), `peran ${p} harus melihat Pantau Dalops di menu ringkas`);
+  }
 });
 test("akses tamu sama persis dengan kunci PUBLIK_TANPA_SESI", () => {
   const {tamuBeda} = periksa(NYATA());

@@ -845,6 +845,17 @@ Sebelum menyentuh kelas bahaya di titik lokasi pengguna, jenis langganan `jenis_
 
 Aturan berhentinya sama dengan §2.1. Satu mesin per kemampuan, tanpa salinan: pemicu gempa dan tsunami `src/peringatan.js`, radius `src/ews.js` `nilaiGempa`, kenaikan gunung api `src/gunungapi.js`, kelas IRBI `public/bnpb/inarisk_hitung.js`, pencari desa, kelas desa, pengirim push, mesin percakapan; model guncangan hanya di peramban dan berpil hipotesis; status gempa dan tsunami hanya BMKG, gunung api hanya PVMBG, diteruskan apa adanya dan terpisah dari perkiraan model; tindakan hanya dari butir bersumber, tanpa kalimat buatan AI; GPS tidak disimpan, tidak dicatat, tidak di URL; kelas kosong "belum terukur", tidak pernah rendah atau 0; laporan kegiatan tidak publik, tidak membuat kejadian, tanpa "pelaku" atau "penyebab"; tanpa jadwal cron baru; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/lapor/`.
 
+### 2.62 Dalops v2 (`/bnpb/dalops-v2`: halaman Pantau Dalops yang sama, panel kiri Pusdalops ringkas hasil ECRS): baca dulu, baru bangun
+
+Sebelum menyentuh Dalops versi 2 (menu ringkas `RINGKAS` dan halaman kembar `HALAMAN_KEMBAR` di registri, mode `mp-versi` dan lipatan "Halaman lain" di panel kiri, penempel menu di server tinjau), baca dokumen di
+`data/kajian-bnpb/dalops-v2/` dengan urutan otoritas ini (rute `GET /bnpb/dalops-v2` di `src/dalops.js`, `src/peta_situs.js`, `petaSitus` di `src/worker.js`, `src/gerbang_halaman.js` milik `warga-api`; `public/bnpb/menu_pusdalops.js` milik `ruang-bnpb`; `scripts/agents/tinjau_lokal.mjs` milik `mekanik-mesin`; gerbang `tests/agen/gerbang-peta-situs.test.mjs` milik `penulis-gerbang`):
+
+1. `KEPUTUSAN-DALOPS-V2.md`: keputusan pemilik K4-K7 (11 Des 2026) yang berlaku, ECRS panel kiri, rancangan D12-D18, pertanyaan terbuka Q1 dan Q8-Q10 dengan bawaan sementara; menang atas semuanya. K1-K3 dan D1-D11 (layar peta tunggal) arsip yang ditolak.
+2. `RISET.md`, 3. `PRD.md` (F-10..F-14), 4. `ALUR.md`, 5. `ALGORITMA.md`, 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md` (U11-U15), 10. `TIKET.md` (`DV-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Halaman Pantau Dalops (`public/bnpb/dalops.html`, `dalops.js`, `dalops_*.js`, `dalops.css`) tidak diubah (pemilik 11 Des 2026: "Pokoknya yang pantau dalops gausah diubah2 lagi"); v2 menyajikan berkas yang sama, tanpa salinan. `/bnpb/dalops` dengan menu lengkap tetap ada sampai Q1. Menu ringkas paling banyak 12 butir dan hanya dari registri, tanpa daftar tulisan tangan; halaman di luar menu ringkas tidak dihapus dan tetap bisa diklik di "Halaman lain"; menu bukan penjaga hak. Berkas layar peta tunggal yang ditolak tidak dihapus sebelum Q8 dijawab. Tinjau di `http://localhost:8800/bnpb/dalops-v2`.
+
 ## 3. Bentuk kerja
 
 ### 3.2 Verifier wajib konteks bersih

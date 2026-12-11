@@ -779,9 +779,9 @@ async function sesiMenu(env, req, kini) {
   return null;
 }
 async function petaSitus(env, req, url, kini) {
-  /* hanya yang dibutuhkan peramban untuk menggambar menu: hak, peran, akses, admin, token, juga tetap di server */
+  /* hanya yang dibutuhkan peramban untuk menggambar menu: hak, peran, akses, admin, token, juga tetap di server; ringkas = nama pendek menu ringkas Dalops v2 */
   const menu = menuUntuk(await sesiMenu(env, req, kini), bolehStaf, hostTerkunci(url.hostname))
-    .map(p => ({pintu: p.pintu, nama: p.nama, beranda: p.beranda, grup: p.grup.map(g => ({id: g.id, nama: g.nama, butir: g.butir.map(({rute, nama, ikon, grup, induk}) => ({rute, nama, ikon, grup, induk}))}))}));
+    .map(p => ({pintu: p.pintu, nama: p.nama, beranda: p.beranda, grup: p.grup.map(g => ({id: g.id, nama: g.nama, butir: g.butir.map(({rute, nama, ikon, grup, induk, ringkas}) => ({rute, nama, ikon, grup, induk, ...(ringkas && p.pintu === "staf" ? {ringkas} : {})}))}))}));
   const r = json(menu, 200, {"cache-control": "private, no-store", vary: "cookie"});
   return req.method === "HEAD" ? new Response(null, {status: r.status, headers: r.headers}) : r;
 }

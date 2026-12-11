@@ -38,9 +38,9 @@
   const ruteAman = r => typeof r === "string" && /^\/(?![\/\\])[^\s"'<>\\:]*$/.test(r);
   const ikonAman = k => typeof k === "string" && Object.hasOwn(IKON, k);
   const saring = G => (Array.isArray(G) ? G : []).filter(g => Array.isArray(g) && typeof g[0] === "string" && ikonAman(g[1]) && Array.isArray(g[2]))
-    .map(g => [g[0], g[1], g[2].filter(b => Array.isArray(b) && ruteAman(b[0]) && typeof b[1] === "string" && ikonAman(b[2])).map(b => [b[0], b[1], b[2]])]).filter(g => g[2].length);
+    .map(g => [g[0], g[1], g[2].filter(b => Array.isArray(b) && ruteAman(b[0]) && typeof b[1] === "string" && ikonAman(b[2])).map(b => typeof b[3] === "string" && b[3] ? [b[0], b[1], b[2], b[3]] : [b[0], b[1], b[2]])]).filter(g => g[2].length);
   const dariPeta = m => saring((m.find(p => p && p.pintu === "staf")?.grup || []).map(g => [g?.nama, IKON_GRUP[g?.id] || "daftar",
-    (Array.isArray(g?.butir) ? g.butir : []).map(b => [b?.rute, b?.nama, ikonAman(b?.ikon) ? b.ikon : "daftar"])]));
+    (Array.isArray(g?.butir) ? g.butir : []).map(b => [b?.rute, b?.nama, ikonAman(b?.ikon) ? b.ikon : "daftar", ...(typeof b?.ringkas === "string" ? [b.ringkas] : [])])]));   // ringkas = nama menu ringkas Dalops v2 (src/peta_situs.js RINGKAS)
   /* halaman yang memuat menu ini; tautan lain membuka dashboard lain (kerangka sendiri) dan diberi ikon panah keluar (pemilik 25 Nov 2026) */
   /* satu sistem tampilan (pemilik 26 Nov 2026 "Satukan sistem tampilan semua. gw ga mau beda"): semua halaman staf memuat menu ini, jadi panel
      kiri tetap saat pindah halaman. Panah "membuka dashboard lain" hanya untuk halaman peta publik yang berkerangka sendiri. */
@@ -53,6 +53,10 @@
   if (!kepala || kepala.querySelector(".mp-menu")) return;
   kepala.querySelector(".ad-sep")?.remove();
   const kini = location.pathname.replace(/\/$/, "").replace(/\.html$/, "");
+  /* Dalops v2 (data/kajian-bnpb/dalops-v2 K4-K7; pemilik 11 Des 2026 "perubahannya jadi dalops v2"): membuka /bnpb/dalops-v2 menyalakan menu ringkas di peramban ini,
+     membuka /bnpb/dalops (v1) mematikannya; halaman Pusdalops lain mengikuti pilihan terakhir. Tanpa nama ringkas dari API (Worker lama) menu lengkap tetap dipakai. */
+  const V2 = (() => { try { if (kini === "/bnpb/dalops-v2") localStorage.setItem("mp-versi", "2"); else if (kini === "/bnpb/dalops") localStorage.removeItem("mp-versi");
+    return localStorage.getItem("mp-versi") === "2"; } catch (e) { return kini === "/bnpb/dalops-v2"; } })();
   const nav = document.createElement("nav");
   nav.className = "mp-menu"; nav.setAttribute("aria-label", "Halaman Pusdalops");
   const tandaLuar = (a, href, teks) => { if (DALAM(href)) return a; const s = ikon("luar"); s.classList.add("mp-luar-ik"); a.classList.add("mp-luar"); a.append(s);
@@ -129,13 +133,42 @@
       d.append(ringkas, anak); isi.append(d);
     }
   };
+  /* menu ringkas (ECRS, pemilik 11 Des 2026 "kebanyakan jadinya user pusing banget"): butir bernama ringkas per grup tanpa lipatan, lalu "Halaman lain" terlipat berisi
+     semua halaman lain yang boleh untuk sesi ini (K1 peta-situs: tetap bisa diklik, tanpa mengetik alamat) dan tautan kembali ke menu lama */
+  const LAMA = "/bnpb/dalops";
+  const ringkasDari = G => G.map(g => [g[0], g[1], g[2].filter(m => m[3]).map(m => [m[0], m[3], m[2]])]).filter(g => g[2].length);
+  const lainDari = G => G.map(g => [g[0], g[1], g[2].filter(m => !m[3] && m[0] !== LAMA)]).filter(g => g[2].length);
+  const gambarRingkas = (R, L, lama) => {
+    daun.length = 0; isi.replaceChildren();
+    const pasang = (wadah, href, teks, ik) => { const a = butir(href, teks, ik, false); daun.push([a, href]); wadah.append(a); if (href === kini) wadah.append(slot); };
+    for (const g of R) {
+      if (g[2].length > 1) isi.append(kepalaGrup(g[0], g[1]));   // grup satu butir: butirnya saja, tanpa kepala
+      for (const [href, teks, ik] of g[2]) pasang(isi, href, teks, ik);
+    }
+    const n = L.reduce((t, g) => t + g[2].length, 0);
+    if (!n && !lama) return;
+    const d = el("details", "mp-g mp-lain"), sm = el("summary", "db-nav-b mp-g-kepala"), i = el("i", "db-nav-ik"); i.append(ikon("daftar"));
+    sm.append(i, el("span", "db-nav-t", n ? `Halaman lain (${n})` : "Halaman lain"), panah());
+    const anak = el("div", "mp-anak");
+    for (const g of L) { anak.append(kepalaGrup(g[0], g[1])); for (const [href, teks, ik] of g[2]) pasang(anak, href, teks, ik); }
+    if (lama) pasang(anak, LAMA, "Kembali ke menu lama", "daftar");
+    const otomatis = L.some(g => g[2].some(m => m[0] === kini));   // halaman yang sedang dibuka ada di dalamnya: terbuka sendiri, tidak dicatat sebagai pilihan pengguna
+    d.open = otomatis || bacaSesi("mp-lain", false) === true;
+    d.addEventListener("toggle", () => { if (!(otomatis && d.open)) simpanSesi("mp-lain", d.open); });
+    d.append(sm, anak); isi.append(d);
+  };
   const kaki = el("div", "db-nav-kaki");
   samping.append(merek, isi, kaki);
   /* halaman aktif navy selama seksinya kosong; bila seksi terisi, seksi yang navy dan halaman ditebalkan saja */
   const tandai = () => { const kosong = !slot.childElementCount; for (const [a, href] of daun) { a.setAttribute("aria-current", String(kosong && href === kini)); a.hidden = false; } };   /* butir halaman tidak pernah disembunyikan (pemilik 25 Nov 2026: "tombol logbook malah jadi gaada") */   /* seksi terisi: butir halaman itu sendiri tidak ditampilkan (pemilik 11 Nov 2026 "ngapain ada Pantau kejadian"), seksinya langsung di bawah grup */
   /* satu titik gambar: jawaban peta situs terakhir di tab ini dulu, lalu jawaban baru begitu API menjawab. Beranda di merek = /bnpb bila peran ini boleh membukanya */
-  const gambar = G => { const grup = G.find(g => g[2].some(m => m[0] === kini)), rute = G.flatMap(g => g[2].map(m => m[0]));
-    gambarAtas(G, grup); gambarSamping(G, grup); tandai(); merekA.href = rute.includes("/bnpb") || !rute.length ? "/bnpb" : rute[0]; };
+  const gambar = G => { const rute = G.flatMap(g => g[2].map(m => m[0])); merekA.href = rute.includes("/bnpb") || !rute.length ? "/bnpb" : rute[0];
+    const R = V2 ? ringkasDari(G) : [];
+    if (R.length) {   // mode v2: panel kiri dan menu atas layar sempit sama-sama ringkas; "Halaman lain" di layar sempit = pintu /bnpb bila boleh
+      gambarAtas(R, R.find(g => g[2].some(m => m[0] === kini))); if (rute.includes("/bnpb")) nav.append(tautan("/bnpb", "Halaman lain", "daftar", kini === "/bnpb"));
+      gambarRingkas(R, lainDari(G), rute.includes(LAMA)); tandai(); return; }
+    const grup = G.find(g => g[2].some(m => m[0] === kini));
+    gambarAtas(G, grup); gambarSamping(G, grup); tandai(); };
   /* simpanan = menu staf hasil dariPeta (bukan seluruh jawaban API). Gagal tanpa simpanan: satu pesan polos + tautan ke pintu /bnpb, bukan menu kosong */
   const simpanan = saring(bacaSesi("mp-peta", null)), adaSimpan = simpanan.length > 0;
   /* keluar (tombol #keluar dari /inti/keluar.js, data-staf-keluar, atau form /admin/keluar): simpanan menu tab ini dibuang sebelum sesi dicabut */
