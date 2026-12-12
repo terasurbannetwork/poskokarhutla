@@ -166,7 +166,7 @@ def bingkai(prs, no, bagian, judul, sub, sumber):
 
 def ubin(k, x, y, w, warna, konsep, label, nilai, satuan):
     k.bulat(x, y, w, 40, warna, radius=4)
-    k.gambar(ikon(konsep), x + 10, y + 10.5, 19, 19)
+    k.gambar(ikon_bebas(konsep, PUTIH) if konsep.startswith('lucide:') else ikon(konsep), x + 10, y + 10.5, 19, 19)
     bar = label.split('|')
     runs = [(bar[0], 8.5, PUTIH, True)] + ([BARU, (bar[1], 7.5, 'DCE3EB', False)] if len(bar) > 1 else [])
     k.teks(x + 35, y, w - 40, 40, runs, bungkus=False)
@@ -433,12 +433,18 @@ def halaman2(prs):
     d = DATA
     warga = sum(e['warga'] or 0 for e in d['evakuasi'])
     jenazah = sum(e['jenazah'] or 0 for e in d['evakuasi'])
+    # tonase bantuan BNPB dari laporan harian Tim BNPB (11 Desember), pengganti angka evakuasi 2–4 Desember yang sudah lama
+    tn = d.get('tonase')
+    ton = lambda kg: f'{kg / 1000:.1f}'.replace('.', ',')
     s, k = bingkai(prs, 2, 'Penanganan', f'Penanganan Bencana Sosial di Tanah Papua per {d["tanggal_panjang"]}',
+                   f'BNPB sudah mengirim [{ton(tn["tiba_kg"])} ton bantuan] ke {tn["tiba_prov"]} provinsi, sementara [{ton(tn["kirim_kg"])} ton] lagi masih dalam pengiriman' if tn else
                    f'Sebanyak [{warga} warga] dan [{jenazah} jenazah] dievakuasi lewat udara, sementara [{d["dapur"]} dapur lapangan] di Wamena melayani [{ribu(d["dilayani_dapur"])} pengungsi]',
                    d.get('sumber_penanganan') or f'Sumber: Kogabwilhan III, pembaruan {d.get("sumber_tanggal", d["tanggal_panjang"])} pukul {d["jam_update"]}; SK Gubernur Papua Tengah, SK Bupati Nabire, dan BPBD Kabupaten Nabire')
     W4 = (873.6 - 14 - 3 * 8) / 4
     for j, (w, kon, lab, v) in enumerate([(NAVY, 'wilayah', f'LOKASI PENAMPUNGAN|posko TNI dan Polri di {sum(1 for w in d["wilayah"] for kb in w["kab"] if (w["rinci"].get("per_kab", {}).get(kb, {"pengungsi": w["pengungsi"]})["pengungsi"]))} kab/kota', str(d['lokasi_penampungan'])),
+                                          (SLATE, 'lucide:package', f'BANTUAN BNPB TIBA|ton, di {tn["tiba_prov"]} provinsi', ton(tn['tiba_kg'])) if tn else
                                           (SLATE, 'pengungsi', 'WARGA DIEVAKUASI|lewat udara, 2–4 Desember', str(warga)),
+                                          (MERAH, 'lucide:truck', f'BANTUAN DALAM PENGIRIMAN|ton, ke {tn["kirim_prov"]} provinsi', ton(tn['kirim_kg'])) if tn else
                                           (MERAH, 'jiwa', 'JENAZAH DIEVAKUASI|lewat udara, 2–4 Desember', str(jenazah)),
                                           (ORANYE, 'lembaga', 'PERSONEL TNI|pengamanan di 4 Kodam', ribu(d['personel_tni']))]):
         ubin(k, 50 + j * (W4 + 8), 113.4, W4, w, kon, lab, v, '')
@@ -469,6 +475,7 @@ def halaman2(prs):
         ikon_st, isi_st, teks_st, warna_st = {'td': ('lucide:siren', NAVY, 'Tanggap darurat', PUTIH),
                                               'belum': ('jam', ABU_PIL, 'Belum ada data', TEKS3),
                                               'verif': ('verif', ABU_PIL, 'Perlu verifikasi', TEKS3),
+                                              'konflik': ('lucide:siren', SLATE, 'Keadaan konflik', PUTIH),
                                               'nihil': ('cek', ABU_PIL, 'Nihil kejadian', TEKS3)}[status]
         yp = y + (rh - 14) / 2
         k.bulat(xx + 6, yp, wp, 14, isi_st, radius=7)
@@ -1074,8 +1081,8 @@ def lampiran_permohonan_hari(prs, no):
     pa, pb, pc = DATA['permohonan_hari']
     nj = sum(len(b) for nm, b in pa['kelompok'] if nm != 'Dana dan permakanan')
     s, k = bingkai(prs, no, 'Lampiran', f'Lampiran: Permohonan Bantuan dari Daerah ({N_PERMOHONAN()} dari {N_PERMOHONAN()})',
-                   f'[Pegunungan Bintang] meminta [Dana Siap Pakai] dan [{nj} jenis bantuan] untuk [776 pengungsi] di Oksibil',
-                   f'Sumber: surat {pa["dari"]}, {pa["tanggal"]}; kaji cepat Tim BNPB dan pesan {pc["dari"]}, {pc["tanggal"]}')
+                   DATA.get('permohonan_sub') or f'[Pegunungan Bintang] meminta [Dana Siap Pakai] dan [{nj} jenis bantuan] untuk [776 pengungsi] di Oksibil',
+                   DATA.get('permohonan_sumber') or f'Sumber: surat {pa["dari"]}, {pa["tanggal"]}; kaji cepat Tim BNPB dan pesan {pc["dari"]}, {pc["tanggal"]}')
     Y0, BAWAH = 114, 494
 
     def info(x, y, baris):
@@ -1126,15 +1133,20 @@ def lampiran_permohonan_hari(prs, no):
     # ---- kartu B: kaji cepat Tim BNPB di Jayapura
     XB, WB = 488, 422
     HKB = 236
-    y = kartu(k, XB, Y0, WB, HKB, 'lucide:clipboard-check', pb['dari'], pb['tanggal'])
-    y = info(XB, y, [f'Kepada {pb["kepada"]} lewat {pb["nomor"]}', f'Untuk {pb["untuk"]}'])
+    jml = isinstance(pb['daftar'][0], list)   # surat berjumlah (Gubernur Papua, 11 Desember): kolom jumlah di kanan
+    y = kartu(k, XB, Y0, WB, HKB, 'lembaga' if jml else 'lucide:clipboard-check', pb['dari'], pb['tanggal'])
+    y = info(XB, y, [f'Kepada {pb["kepada"]}, nomor {pb["nomor"]}' if jml else f'Kepada {pb["kepada"]} lewat {pb["nomor"]}', f'Untuk {pb["untuk"]}'])
     x, w = XB + 8, WB - 16
-    y = kepala(x, y, w, [('NO', 30), ('KEBUTUHAN MENDESAK', w - 30)])
+    WJ = 110 if jml else 0
+    y = kepala(x, y, w, [('NO', 30), ('KEBUTUHAN', w - 30 - WJ), ('JUMLAH', WJ)] if jml else [('NO', 30), ('KEBUTUHAN MENDESAK', w - 30)])
     HC = 30
     rh = (Y0 + HKB - 6 - HC - 2 - y) / len(pb['daftar'])
     for m, nama in enumerate(pb['daftar']):
         k.teks(x, y, 30, rh, [(str(m + 1), 7.5, TEKS3)], rata='c', bungkus=False)
-        k.teks(x + 30, y, w - 30, rh, [(nama, 7.5, TEKS)], kiri=8, bungkus=False)
+        if jml:
+            nama, n = nama
+            k.teks(x + w - WJ, y, WJ, rh, [(n, 7.5, TEKS)], rata='c', bungkus=False)
+        k.teks(x + 30, y, w - 30 - WJ, rh, [(nama, 7.5, TEKS)], kiri=8, bungkus=False)
         y += rh
         k.garis(x + 6, y, x + w, y, 'E5E9EF', 0.4)
     k.bulat(x, y + 2, w, HC, 'EEF3F9', radius=3)
@@ -1142,9 +1154,9 @@ def lampiran_permohonan_hari(prs, no):
 
     # ---- kartu C: usulan BPBD Papua Barat Daya
     YC = Y0 + HKB + 8
-    y = kartu(k, XB, YC, WB, BAWAH - YC, 'lucide:truck', pc['dari'], pc['tanggal'])
-    y = info(XB, y, [f'Kepada {pc["kepada"]} lewat {pc["nomor"]}', f'Tentang {pc["untuk"]}'])
-    baris = [('Usulan', pc['usul']), ('Alasan', pc['alasan']), ('Tindak lanjut', pc['tindak'])]
+    y = kartu(k, XB, YC, WB, BAWAH - YC, pc.get('ikon', 'lucide:truck'), pc['dari'], pc['tanggal'])
+    y = info(XB, y, [f'Kepada {pc["kepada"]} lewat {pc["nomor"]}', f'{pc.get("awal", "Tentang")} {pc["untuk"]}'])
+    baris = pc.get('baris') or [('Usulan', pc['usul']), ('Alasan', pc['alasan']), ('Tindak lanjut', pc['tindak'])]
     hb = (BAWAH - 6 - y) / len(baris)
     for m, (lab, isi) in enumerate(baris):
         k.teks(XB + 8, y, 90, hb, [(lab, 7.5, TEKS, True)], kiri=8, spasi=0.95)
@@ -1198,6 +1210,9 @@ def baris_lampiran():
                     x['n'] += math.ceil(kurang / len(grup))
     for b in out:
         b['h'] = max(18, b['n'] * LH_L + PAD_L)
+    # jumlah pengungsi di lampiran wajib sama dengan halaman 1 (9 dan 10 Desember Jayapura terhitung dua kali)
+    l, h = sum(b['pg'] or 0 for b in out), sum(w['pengungsi'] or 0 for w in d['wilayah'])
+    assert l == h, f'pengungsi lampiran {l} tidak sama dengan halaman 1 {h}, lengkapi rinci.per_kab'
     return out
 
 
