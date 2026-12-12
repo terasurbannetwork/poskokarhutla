@@ -33,30 +33,6 @@ test('kompat membaca tanggal dan bendera wrangler.jsonc', () => {
   assert.ok(kompat(readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8')).compatibilityDate, 'wrangler.jsonc tanpa compatibility_date: gerbang buta')
 })
 
-/* Bundel rusak gagal mulai setiap kali; workerd di Windows yang berebut CPU dengan uji:warga gagal sesekali (12 Des 2026, push ditolak,
-   bundel yang sama lolos saat dijalankan sendiri). Jadi coba sampai 3 kali, dan merah bila ketiganya gagal. */
-export async function nyalakan(Miniflare, opsi, kali = 3) {
-  let galat
-  for (let i = 0; i < kali; i++) {
-    const mf = new Miniflare(opsi)
-    try {
-      await mf.ready
-      const r = await mf.dispatchFetch('http://gerbang.lokal/api/status')
-      await r.arrayBuffer()
-      return { status: r.status }
-    } catch (e) { galat = e || new Error('gagal tanpa pesan') } finally { await mf.dispose().catch(() => {}) }
-  }
-  return { galat }
-}
-
-test('bundel yang modulnya gagal mulai tetap merah sesudah semua percobaan', { skip: !ada && !process.env.CI && 'wrangler/miniflare belum terpasang (npm ci)', timeout: 300000 }, async () => {
-  const { Miniflare } = await import(pathToFileURL(MF).href)
-  const opsi = skrip => ({ modules: true, script: skrip, compatibilityDate: '2026-01-01' })
-  const ekspor = 'export default { fetch() { return new Response("ok") } }'
-  assert.ok((await nyalakan(Miniflare, opsi(`await new Promise(() => {});\n${ekspor}`))).galat, 'await tingkat atas yang tak selesai harus ditolak')
-  assert.equal((await nyalakan(Miniflare, opsi(ekspor))).status, 200)
-})
-
 /* CI wajib menjalankannya; di mesin tanpa dependensi terpasang dilewati dengan alasan jelas */
 test('bundel wrangler (dry-run) menyala di workerd tanpa galat mulai', { skip: !ada && !process.env.CI && 'wrangler/miniflare belum terpasang (npm ci)', timeout: 600000 }, async () => {
   assert.ok(ada, 'CI tanpa wrangler/miniflare: gerbang buta')
@@ -71,8 +47,15 @@ test('bundel wrangler (dry-run) menyala di workerd tanpa galat mulai', { skip: !
     const k = kompat(readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8'))
     /* workerd lokal bisa lebih tua dari tanggal wrangler.jsonc: pakai yang lebih awal dari keduanya (perilaku mulai modul tidak bergantung tanggal) */
     if (supportedCompatibilityDate && k.compatibilityDate > supportedCompatibilityDate) k.compatibilityDate = supportedCompatibilityDate
-    const g = await nyalakan(Miniflare, { modules: true, scriptPath: skrip, ...k, d1Databases: ['DB'], r2Buckets: ['MEDIA'] })
-    if (g.galat) assert.fail(`Worker hasil bundel gagal mulai di workerd (Cloudflare akan menolak terbit): ${String(g.galat?.message || g.galat).slice(0, 400)}. Cari await tingkat atas atau import() dinamis yang melingkar ke src/worker.js.`)
-    assert.ok(g.status >= 200 && g.status < 600, `jawaban tidak sah ${g.status}`)
+    /* modulesRoot = folder bundel: tanpa ini nama modul dihitung dari cwd dan memuat '../' bila repo dan folder temp bersebelahan
+       (salinan uji pre-push), yang ditolak workerd di Windows (12 Des 2026) */
+    const mf = new Miniflare({ modules: true, modulesRoot: keluar, scriptPath: skrip, ...k, d1Databases: ['DB'], r2Buckets: ['MEDIA'] })
+    try {
+      let r
+      try { await mf.ready; r = await mf.dispatchFetch('http://gerbang.lokal/api/status') }
+      catch (e) { assert.fail(`Worker hasil bundel gagal mulai di workerd (Cloudflare akan menolak terbit): ${String(e?.message || e).slice(0, 400)}. Cari await tingkat atas atau import() dinamis yang melingkar ke src/worker.js.`) }
+      assert.ok(r.status >= 200 && r.status < 600, `jawaban tidak sah ${r.status}`)
+      await r.arrayBuffer()
+    } finally { await mf.dispose().catch(() => {}) }
   } finally { rmSync(keluar, { recursive: true, force: true }) }
 })
