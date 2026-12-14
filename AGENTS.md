@@ -5,6 +5,10 @@ gemah-ripah (15 Okt 2026) dan disesuaikan ke stack repo ini: Cloudflare Worker
 + D1, layar vanilla JS tanpa build step, pipeline Python 3.12 stdlib di GitHub
 Actions yang meng-commit JSON ke `public/data`.
 
+**Baca dulu, di harness mana pun:** `docs/pedoman-kerja/PEDOMAN-KERJA.md` (selera dan aturan pemilik untuk semua
+kerja). Berkas ini panjang dan terpotong di Codex dan agy, jadi buka juga sisanya mulai `## 3. Bentuk kerja` sampai akhir.
+Ringkasnya: kerja hanya di `main`, tanpa branch atau worktree.
+
 ## 0. Gerbang konteks, sebelum tool apa pun
 
 1. Baris modulnya di peta modul §2.
@@ -25,7 +29,7 @@ tidak) · BUKTI SIAP (perintah yang membuktikan selesai).
 | Kartu, pop-up, angka di layar                      | `layar-peta` → `selera-angka` + `inp-reviewer` |
 | Tombol, form, dialog, menu di layar mana pun       | pengerja pemilik layarnya → `akses-layar`   |
 | Layar `/pipa` (SIPPA), uji `tests/sippa`           | `sippa` → `inp-reviewer` + `selera-angka`   |
-| Slide, PPT, deck, paparan, presentasi              | Skill `ppt-konsultan` (`~/.claude/skills/ppt-konsultan`, mesin `bnpb/scripts/deck.py`): sampul + penyaji, daftar isi, pembatas seksi, logo KRIS di tiap slide; PPTX apa pun wajib lolos `bnpb/scripts/aturan_slide.py` sebelum dikirim. Skill `deck-bnpb` dan `ppt-format-bnpb` PENSIUN; bukan HTML |
+| Slide, PPT, deck, paparan, presentasi              | **Baca dan ikuti `docs/pedoman-deck/RESEP-DECK.md`, berlaku di harness mana pun** (jalur per jenis deck, `npm run deck`, selera terbaru). Skill `ppt-konsultan` (`~/.claude/skills/ppt-konsultan`, mesin `bnpb/scripts/deck.py`): sampul + penyaji, daftar isi, pembatas seksi, logo KRIS di tiap slide; PPTX apa pun wajib lolos `bnpb/scripts/aturan_slide.py` sebelum dikirim. Skill `deck-bnpb` dan `ppt-format-bnpb` PENSIUN; bukan HTML |
 | Surat dinas BNPB (audiensi, undangan, permohonan)  | Skill `surat-bnpb` (`data/kajian-bnpb/skill/surat-bnpb`, mesin `scripts/buat_surat.py`): Word berkop, tujuan ke unit kerja sama bukan Rektor, nomor HP tidak masuk repo |
 | Aturan baru butuh gerbang / uji integrasi          | `penulis-gerbang`                           |
 | Dokumentasi situs, halaman `/docs`, metode untuk pembaca | `docs-situs` → `inp-reviewer` + `selera-angka` |

@@ -6,7 +6,9 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, existsSync, realpathSync} from "node:fs";
+import {spawnSync} from "node:child_process";
 import {POLA, PESAN} from "../../scripts/agents/pengingat-deck.mjs";
+import {ikut, namaSah} from "../../scripts/agents/deck.mjs";
 import {fileURLToPath} from "node:url";
 import {baca, nyata} from "./fixtures/lintas.mjs";
 
@@ -60,4 +62,28 @@ test("skill lama deck-bnpb dan ppt-format-bnpb mengumumkan pensiun di descriptio
     const desc = (baca(nyata(AKAR, jalur)).match(/^description: (.*)$/m) || [])[1] || "";
     assert.match(desc, /^PENSIUN .*JANGAN DIPAKAI.*ppt-konsultan/, `${jalur} description harus diawali PENSIUN dan menunjuk ppt-konsultan`);
   }
+});
+
+// Pemilik 14 Des 2026: "harness apapun yang dipakai, outputnya sama". Hook ini diam di Windows sejak dipasang karena pola `file://` + argv[1].
+test("hook pengingat-deck benar-benar bersuara saat dijalankan sebagai proses", () => {
+  const jalan = prompt => spawnSync(process.execPath, [AKAR + "scripts/agents/pengingat-deck.mjs"], {input: JSON.stringify({prompt}), encoding: "utf8"}).stdout;
+  assert.match(jalan("Sekarang coba update paparan ini"), /RESEP-DECK\.md/);
+  assert.equal(jalan("hitung firespot"), "");
+});
+
+test("resep deck bersama ditunjuk router dan npm run deck menjalankan pintunya", () => {
+  const baris = baca(AKAR + "AGENTS.md").split("\n").find(l => l.startsWith("| Slide, PPT, deck, paparan, presentasi"));
+  assert.match(baris, /docs\/pedoman-deck\/RESEP-DECK\.md/);
+  assert.equal(JSON.parse(baca(AKAR + "package.json")).scripts.deck, "node scripts/agents/deck.mjs");
+  const resep = baca(AKAR + "docs/pedoman-deck/RESEP-DECK.md");
+  for (const aksi of ["mulai", "bangun", "serah", "periksa"]) assert.ok(resep.includes(`npm run deck -- ${aksi}`), `resep tanpa perintah ${aksi}`);
+  for (const [, p] of resep.matchAll(/`(data\/[^`<*]+)`/g)) assert.ok(existsSync(AKAR + p), `resep menunjuk berkas yang tidak ada: ${p}`);
+});
+
+test("salinan proyek acuan membawa pola, bukan hasil bangunnya", () => {
+  const html = '<div class="fig" id="g-titik"></div>';
+  for (const rel of ["", "spek/bangun_spek.py", "foto/g-kris.png", "foto/foto-asap.jpg", "gambar/gambar.mjs"]) assert.ok(ikut(rel, html), rel);
+  for (const rel of ["keluaran", "keluaran/x.pptx", "naskah/ss", "foto/g-titik.png", "spek/a.py.bak-v1", "gambar\\__pycache__"]) assert.ok(!ikut(rel, html), rel);
+  assert.ok(namaSah("respon-bencana-151226"));
+  for (const n of ["", "../x", "A b"]) assert.ok(!namaSah(n), n);
 });
