@@ -1,0 +1,16 @@
+{
+ "sumber": "MAGMA Indonesia, PVMBG (Badan Geologi, KESDM)",
+ "dibuat": "2026-12-13T11:08:56+07:00",
+ "gunung": [
+  {
+   "nama": "Kaba",
+   "prov": "Bengkulu",
+   "level": 1,
+   "lat": -3.52,
+   "lon": 102.62,
+   "tinggi": 1952,
+   "laporan": "https://magma.esdm.go.id/v1/gunung-api/laporan/332968",
+   "kode": "KAB"
+  }
+ ]
+}

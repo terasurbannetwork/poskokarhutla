@@ -441,7 +441,8 @@ def halaman2(prs):
                    f'Sebanyak [{warga} warga] dan [{jenazah} jenazah] dievakuasi lewat udara, sementara [{d["dapur"]} dapur lapangan] di Wamena melayani [{ribu(d["dilayani_dapur"])} pengungsi]',
                    d.get('sumber_penanganan') or f'Sumber: Kogabwilhan III, pembaruan {d.get("sumber_tanggal", d["tanggal_panjang"])} pukul {d["jam_update"]}; SK Gubernur Papua Tengah, SK Bupati Nabire, dan BPBD Kabupaten Nabire')
     W4 = (873.6 - 14 - 3 * 8) / 4
-    for j, (w, kon, lab, v) in enumerate([(NAVY, 'wilayah', f'LOKASI PENAMPUNGAN|posko TNI dan Polri di {sum(1 for w in d["wilayah"] for kb in w["kab"] if (w["rinci"].get("per_kab", {}).get(kb, {"pengungsi": w["pengungsi"]})["pengungsi"]))} kab/kota', str(d['lokasi_penampungan'])),
+    for j, (w, kon, lab, v) in enumerate([(NAVY, 'wilayah', *d['ubin_lokasi']) if d.get('ubin_lokasi') else
+                                          (NAVY, 'wilayah', f'LOKASI PENAMPUNGAN|posko TNI dan Polri di {sum(1 for w in d["wilayah"] for kb in w["kab"] if (w["rinci"].get("per_kab", {}).get(kb, {"pengungsi": w["pengungsi"]})["pengungsi"]))} kab/kota', str(d['lokasi_penampungan'])),
                                           (SLATE, 'lucide:package', f'BANTUAN BNPB TIBA|ton, di {tn["tiba_prov"]} provinsi', ton(tn['tiba_kg'])) if tn else
                                           (SLATE, 'pengungsi', 'WARGA DIEVAKUASI|lewat udara, 2–4 Desember', str(warga)),
                                           (MERAH, 'lucide:truck', f'BANTUAN DALAM PENGIRIMAN|ton, ke {tn["kirim_prov"]} provinsi', ton(tn['kirim_kg'])) if tn else
@@ -644,7 +645,7 @@ def halaman3(prs):
     RH = 15 if (ds or pr) else 17
     HT = 24 + 34 + RH * 5 + 6
     y = kartu(k, X, Y, Wk, HT, 'lucide:package', 'Sebaran rencana bantuan per provinsi')
-    kol = [('PROVINSI', None, 118, 'l'), ('PENGUNGSI|JIWA', 'peng', 54, 'c'), ('TENDA|SET', 'tenda', 42, 'c'),
+    kol = [('PROVINSI', None, 110, 'l'), ('PENGUNGSI|JIWA', 'peng', 54, 'c'), ('TENDA|SET', 'tenda', 42, 'c'),
            ('MATRAS|LEMBAR', 'matras', 46, 'c'), ('KASUR|LEMBAR', 'kasur', 46, 'c'), ('VELBED|UNIT', 'velbed', 42, 'c'),
            ('SELIMUT|LEMBAR', 'selimut', 46, 'c'), ('TERPAL|LEMBAR', 'terpal', 44, 'c'), ('FAMILY KIT|PAKET', 'kit', 46, 'c'),
            ('PAKAIAN|POTONG', 'pakaian', 46, 'c'), ('OBAT|PAKET', 'obat', 37, 'c')]
@@ -795,16 +796,17 @@ def progres_tahap(k, X, YJ, Wk, H, XT, WT, pr, d):
     """Progres pengiriman per provinsi dan barang; warna angka menurut tahap, sel campuran ditulis a + b (8 Desember)."""
     y = kartu(k, X, YJ, Wk, H, 'lucide:truck', 'Progres pengiriman per provinsi')
     # keterangan warna tahap di kanan kepala kartu
-    lebar = [12 + len(pr.get('label', {}).get(kd, t)) * 3.7 for kd, _, t in TAHAP]
-    lx = X + Wk - 10 - sum(lebar) - 10 * (len(TAHAP) - 1)
-    for (kd, w, t), li in zip(TAHAP, lebar):
+    ada = [x for x in TAHAP if any(b[0] == x[0] for b in pr['baris'])]   # tahap tanpa kiriman tidak masuk legenda
+    lebar = [12 + len(pr.get('label', {}).get(kd, t)) * 3.7 for kd, _, t in ada]
+    lx = X + Wk - 10 - sum(lebar) - 10 * (len(ada) - 1)
+    for (kd, w, t), li in zip(ada, lebar):
         t = pr.get('label', {}).get(kd, t)
         k.kotak(lx, YJ + 8.5, 7, 7, w, bentuk=MSO_SHAPE.OVAL)
         k.teks(lx + 10, YJ, li, 24, [(t, 7, TEKS, True)], bungkus=False)
         lx += li + 10
-    kol = [('PROVINSI', None, 100), ('TENDA PENGUNGSI|SET', 'tenda_p', 52), ('MATRAS|LEMBAR', 'matras', 56), ('KASUR|LEMBAR', 'kasur', 62),
+    kol = [('PROVINSI', None, 88), ('TENDA PENGUNGSI|SET', 'tenda_p', 52), ('MATRAS|LEMBAR', 'matras', 56), ('KASUR|LEMBAR', 'kasur', 62),
            ('VELBED|UNIT', 'velbed', 40), ('PAKAIAN|POTONG', 'pakaian', 46), ('HANDUK|POTONG', 'handuk', 40), ('KELAMBU|POTONG', 'kelambu', 40),
-           ('OBAT|PAKET', 'obat', 36), ('PEMBALUT|PAK', 'pembalut', 50), ('SUSU BUBUK|PAK', 'susu', WT - 522)]
+           ('OBAT|PAKET', 'obat', 36), ('PEMBALUT|PAK', 'pembalut', 50), ('SUSU BUBUK|PAK', 'susu', WT - 510)]
     k.bulat(XT, y + 5, WT, 24, NAVY, radius=3)
     xx = XT
     for t, _, w in kol:
@@ -1226,7 +1228,7 @@ def lampiran_semua(prs, hal_awal):
     nihil = list(d.get('nihil_ket', {}).items())
     halaman, cur, tinggi = [], [], HK
     for pv, bs in blok:
-        t = HB + sum(b['h'] for b in bs)
+        t = HB + sum(b['h'] for b in bs) + (len(nihil) * (HB + 18) if pv == prov_urut[-1] else 0)   # wilayah nihil menempel di halaman terakhir
         if cur and tinggi + t > BAWAH - Y0 - 16:
             halaman.append(cur); cur, tinggi = [], HK
         cur.append((pv, bs)); tinggi += t
@@ -1239,10 +1241,10 @@ def lampiran_semua(prs, hal_awal):
         for _, bs in isi:
             for b in bs:
                 b['h'] = b.get('h0', b['h']) * fak
-        nama = [pv for pv, _ in isi] + ([nm for nm, _ in nihil] if ih == n_hal - 1 else [])
+        nama = [pv for pv, _ in isi] + ([nm for nm, _ in nihil] if ih == n_hal - 1 and len(isi) < 3 else [])
         daftar = nama[0] if len(nama) == 1 else ', '.join(nama[:-1]) + (',' if len(nama) > 2 else '') + ' dan ' + nama[-1]
         s, k = bingkai(prs, hal_awal + ih, 'Lampiran', f'Lampiran: Data Lengkap Dampak per Provinsi ({ih + 1} dari {n_hal})',
-                       f'Rincian korban, pengungsian, kerusakan, kejadian utama, dan penanganan di [{daftar}]',
+                       f'Rincian korban, pengungsian, kerusakan, {"" if len(nama) > 2 else "kejadian utama, "}dan penanganan di [{daftar}]',
                        f'Sumber: Kogabwilhan III, ' + ('' if d.get('sumber_ringkas') else 'pembaruan ') + f'{d.get("sumber_tanggal", d["tanggal_panjang"])} pukul {d["jam_update"]}{("; " + d["tambah_sumber"]) if d.get("tambah_sumber") else ""}; ' + ('SK status darurat' if d.get('sumber_ringkas') else 'SK status darurat provinsi dan kabupaten'))
         X = 50
         WT = sum(w for _, w, _, _, _ in KOL_LAMP)
@@ -1308,6 +1310,7 @@ def lampiran_semua(prs, hal_awal):
                 y += HB
                 k.teks(X, y, WT, 18, [(t, 7.5, TEKS)], kiri=PAD_L, bungkus=False)
                 y += 18
+        assert y + 15 <= 500, f'lampiran 1 halaman {ih + 1} melewati batas bawah ({y:.0f})'
         k.teks(X, y + 3, WT, 12, [('–', 8, 'A9B4C2', True), (' tanpa angka dari Kogabwilhan III. Sel korban, kejadian, dan penanganan yang menurun dua baris dilaporkan sumber sebagai gabungan dua kab/kota.', 7, TEKS3)],
                bungkus=False)
     return hal_awal + n_hal

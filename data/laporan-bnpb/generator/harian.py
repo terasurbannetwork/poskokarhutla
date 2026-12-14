@@ -602,6 +602,7 @@ class Deck:
             dd_ = 64008 * k; o += s.kotak(x2 - dd_ / 2, y2 - dd_ / 2, dd_, dd_, '4B4F58', 'ellipse', ln='FFFFFF', lw=6350)
         terisi = [(cx - besar(per[p]) / 2, cy - besar(per[p]) / 2, cx + besar(per[p]) / 2, cy + besar(per[p]) / 2) for p, (cx, cy) in titik.items()]
         # 14 Nov: ruang nama gunung selebar teksnya (bukan selebar segitiga); label "Jabar" sempat menimpa "Anak Krakatau"
+        LT_ = getattr(s, 'LABEL_TITIK', None) or {}
         GL_ = getattr(s, 'GUNUNG_LABEL', None) or {}   # 22 Nov: {nama: 'kiri'} label gunung di kiri segitiga (bawaan di bawah)
         terisi += [((gx - dg / 2 - 18288 - len(nm_g) * 46000 * k, gy - dg / 2, gx + dg / 2, gy + dg / 2) if GL_.get(nm_g) == 'kiri' else
                     (gx - max(dg, len(nm_g) * 46000 * k) / 2, gy - dg / 2, gx + max(dg, len(nm_g) * 46000 * k) / 2, gy + dg / 2 + 137160)) for nm_g, gx, gy, _w in GA_T]
@@ -626,7 +627,8 @@ class Deck:
             d = besar(xs)
             o += s.kotak(cx - d / 2, cy - d / 2, d, d, warna, bj(uj[0]), ln='FFFFFF', lw=19050, adj=22000 if bj(uj[0]) == 'roundRect' else None) + s.tx(cx - d / 2, cy - d / 2, d, d, [str(utama)], sz=int(850 * k), b=True, c='FFFFFF', al='ctr', an='ctr')
             for (sdx, sdy), j in zip(((1, 1), (-1, 1), (-1, -1), (1, -1)), lain_j):   # kanan-atas terakhir: tempat tanda seru (bukan versi 3)
-                q = 155448 * k; bx, by = cx + sdx * d * .42 - q / 2, cy + sdy * d * .42 - q / 2
+                sk_ = (getattr(s, 'SKALA_LINGKARAN', None) or {}).get(p, 1); q = 155448 * k * min(1, max(.8, sk_)); ge_ = .42 if sk_ >= 1 else .5   # 13 Des: lingkaran yang dikecilkan, lencananya ikut kecil dan lebih ke luar supaya angka utama terbaca
+                bx, by = cx + sdx * d * ge_ - q / 2, cy + sdy * d * ge_ - q / 2
                 o += s.kotak(bx, by, q, q, wj(j), bj(j), ln='FFFFFF', lw=12700, adj=22000 if bj(j) == 'roundRect' else None) + s.tx(bx, by, q, q, [str(hit[j])], sz=int(650 * k), b=True, c='FFFFFF', al='ctr', an='ctr')
             np_ = 0 if V3 else sum(1 for x in xs if x['perhatian'])
             if np_:   # 3 Nov atasan ("perlu perhatiannya 7, disini cuma 6 tanda seru"): satu tanda seru per kejadian, berjajar ke kanan
@@ -635,6 +637,10 @@ class Deck:
                 o += (s.kotak(ex, cy - d * .42 - q / 2, qw, q, MERAH, 'ellipse' if np_ == 1 else 'roundRect', ln='FFFFFF', lw=12700, adj=None if np_ == 1 else 50000)
                       + s.tx(ex, cy - d * .42 - q / 2, qw, q, ['!' if np_ == 1 else f'{np_}!'], sz=700, b=True, c='FFFFFF', al='ctr', an='ctr', wrap='none'))
             nm = PENDEK(p); lw = k * (60000 + len(nm) * 52000)
+            # 13 Des: LABEL_TITIK = {prov atau nama gunung: (lon, lat)} memasang pusat nama tepat di titik itu, untuk provinsi yang rapat (Jawa)
+            if p in LT_:
+                (lx_, ly_) = geo_(*LT_[p]); terisi.append((lx_ - lw / 2, ly_ - 73152, lx_ + lw / 2, ly_ + 73152))
+                o += s.tx(lx_ - 731520, ly_ - 73152, 1463040, 146304, [nm], sz=int(750 * k), b=True, al='ctr', an='ctr', wrap='none'); continue
             yb = max(d / 2 + 27432, d * .42 + 77724 + 18288 if lain_j else 0)
             calon = {'kanan': (cx + d / 2 + 54864, cy - 73152, cx + d / 2 + 54864 + lw, cy + 73152), 'kiri': (cx - d / 2 - 54864 - lw, cy - 73152, cx - d / 2 - 54864, cy + 73152),
                      'bawah': (cx - lw / 2, cy + yb, cx + lw / 2, cy + yb + 146304), 'atas': (cx - lw / 2, cy - d / 2 - 173736, cx + lw / 2, cy - d / 2 - 27432)}
@@ -650,7 +656,8 @@ class Deck:
                   else s.tx(r[0], cy - 73152, 1463040, 146304, [nm], sz=int(750 * k), b=True, an='ctr'))
         for nm_g, gx, gy, w_g in GA_T:
             o += s.kotak(gx - dg / 2, gy - dg / 2, dg, dg, w_g, 'triangle', ln='FFFFFF', lw=12700)   # 10 Nov pemilik: "cukup segitiga warna oren untuk siaga dan merah untuk awas"
-            if GL_.get(nm_g) == 'kiri': o += s.tx(gx - dg / 2 - 18288 - 914400, gy - 68580, 914400, 137160, [nm_g], sz=int(700 * k), b=True, c=w_g, al='r', an='ctr', wrap='none')
+            if nm_g in LT_: (lx_, ly_) = geo_(*LT_[nm_g]); o += s.tx(lx_ - 457200, ly_ - 68580, 914400, 137160, [nm_g], sz=int(700 * k), b=True, c=w_g, al='ctr', an='ctr', wrap='none')
+            elif GL_.get(nm_g) == 'kiri': o += s.tx(gx - dg / 2 - 18288 - 914400, gy - 68580, 914400, 137160, [nm_g], sz=int(700 * k), b=True, c=w_g, al='r', an='ctr', wrap='none')
             else: o += s.tx(gx - 457200, gy + dg / 2, 914400, 137160, [nm_g], sz=int(700 * k), b=True, c=w_g, al='ctr', an='ctr', wrap='none')
         for gx, gy, lab_, c_, sisi_, lw_ in PD_T:
             ik_ = ('asapsolid' if 'PM2' in lab_ else 'anginsolid' if 'ngin' in lab_ else 'hujansolid') + ('_merah' if c_ == MERAH else '_oranye')   # 10 Nov pemilik: lingkaran besar berisi ikon bahaya, lencana kecil bertanda seru di kanan atas
@@ -676,7 +683,7 @@ class Deck:
             ent = ([('rect', ORG, 'karhutla', False)] if s.KH else []) + ([('ellipse', KER, 'kekeringan', False)] if s.KR else []) + [('ellipse', v[2], v[0][0].lower() + v[0][1:], False) for k_, v in lain_ent] + [('ellipse', MERAH, 'perlu perhatian', True)]
         qe = lambda b_: 128016 if b_ == 'rect' else 146304
         JEDA = 118872 if V3 else 228600
-        lb = lambda t_: len(t_) * (46000 if V3 else 52000) * kl + JEDA * kl
+        lb = lambda t_: max(len(t_) * (46000 if V3 else 52000) * kl, s.lebar_runs([(t_, TEKS, False)], int(750 * kl)) * 1.04) + JEDA * kl   # 13 Des: "kebakaran permukiman" lebih lebar dari taksiran per huruf
         if V3: lx = MX + (MW - (sum(qe(b_) + 54864 + lb(t_) for b_, _w, t_, _s in ent) - JEDA * kl)) / 2
         for bentuk, w, t, seru in ent:
             q = qe(bentuk)
