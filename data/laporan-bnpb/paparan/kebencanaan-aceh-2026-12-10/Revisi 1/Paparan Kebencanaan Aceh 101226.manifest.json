@@ -1,0 +1,5990 @@
+{
+ "spek": "banjir-aceh",
+ "pesan_kunci": "Banjir dan longsor 2025 menelan korban terbesar di Aceh; di awal musim hujan 2026 banjir kembali melanda dan kecamatan berstatus banjir perlu disiapkan.",
+ "slide": [
+  {
+   "nomor": 1,
+   "jenis": "sampul",
+   "asal": "banjir-aceh#1",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    158.16,
+    410.0,
+    109.68,
+    3
+   ],
+   "peta": null,
+   "struktur": [
+    "Foto: Tim LindungiHutan, CC BY 4.0, Wikimedia Commons",
+    "Fokus Banjir",
+    "Dipresentasikan oleh",
+    "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "Kepala Badan Nasional Penanggulangan Bencana",
+    "© 2026 Badan Nasional Penanggulangan Bencana",
+    "Ketangguhan Bangsa dalam Menghadapi Bencana"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "7F93AA",
+     "garis"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "garis"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": [
+    43.2,
+    279.84000000000003,
+    410.0,
+    19.5
+   ]
+  },
+  {
+   "nomor": 2,
+   "jenis": "daftar-isi",
+   "asal": "banjir-aceh#2",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "Paparan Kebencanaan Aceh",
+    "01",
+    "3–4",
+    "02",
+    "5–9",
+    "03",
+    "10–12",
+    "2"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 3,
+   "jenis": "pembatas-seksi",
+   "asal": "banjir-aceh#3",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "01",
+    "01",
+    "3–4",
+    "02",
+    "5–9",
+    "03",
+    "10–12",
+    "3"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 4,
+   "jenis": "tabel-peringkat",
+   "asal": "banjir-aceh#4",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    21.6,
+    706.1335877862596,
+    65,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "4",
+    "01  ",
+    "02  ",
+    "03  ",
+    "DIBI BNPB, Nov 2026"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "angka-judul"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "EEF5FC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Banjir dan Longsor 2025: {{angka:wb.ac.25.m|satuan}} Meninggal dan Hilang di {{angka:wb.ac.25.kab|satuan}} Aceh",
+   "pesan": "Banjir dan longsor 2025",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "tabel"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon"
+   ],
+   "panel": [
+    [
+     43.2,
+     137,
+     541.6,
+     363,
+     "Dampak per kabupaten dan kota, 2025, urut korban"
+    ],
+    [
+     595.6,
+     137,
+     321.2,
+     363,
+     "Sorotan dampak",
+     "grafik"
+    ]
+   ],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 5,
+   "jenis": "pembatas-seksi",
+   "asal": "banjir-aceh#5",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "02",
+    "01",
+    "3–4",
+    "02",
+    "5–9",
+    "03",
+    "10–12",
+    "5"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 6,
+   "jenis": "impor",
+   "asal": "banjir-aceh#6",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "6",
+    "Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+    "01  ",
+    "02  ",
+    "03  "
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "impor"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "impor"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "1B5A93",
+     "impor"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "8A4B2A",
+     "impor"
+    ],
+    [
+     "B08A3E",
+     "impor"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C8102E",
+     "impor"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D3DBE5",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "DCEBF8",
+     "impor"
+    ],
+    [
+     "E8894A",
+     "impor"
+    ],
+    [
+     "EEF5FC",
+     "impor"
+    ],
+    [
+     "F8DDE0",
+     "impor"
+    ],
+    [
+     "FBE7D6",
+     "impor"
+    ],
+    [
+     "FDF1E8",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 7,
+   "jenis": "impor",
+   "asal": "banjir-aceh#7",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "7",
+    "Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Logbook Pusdalops BNPB",
+    "01  ",
+    "02  ",
+    "03  "
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "impor"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "impor"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "1B5A93",
+     "impor"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C8102E",
+     "impor"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D3DBE5",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "DCEBF8",
+     "impor"
+    ],
+    [
+     "F8DDE0",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "ikon",
+    "ikon",
+    "peta",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 8,
+   "jenis": "impor",
+   "asal": "banjir-aceh#8",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "8",
+    "Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+    "01  ",
+    "02  ",
+    "03  "
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "impor"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "impor"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "1B5A93",
+     "impor"
+    ],
+    [
+     "2F86D1",
+     "impor"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "impor"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "8F3F07",
+     "impor"
+    ],
+    [
+     "A4CAEE",
+     "impor"
+    ],
+    [
+     "BFC5CC",
+     "impor"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D3DBE5",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "E8894A",
+     "impor"
+    ],
+    [
+     "F4C3A0",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 9,
+   "jenis": "impor",
+   "asal": "banjir-aceh#9",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "9",
+    "ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+    "01  ",
+    "02  ",
+    "03  "
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "impor"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "impor"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "1B5A93",
+     "impor"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "8A4B2A",
+     "impor"
+    ],
+    [
+     "8F3F07",
+     "impor"
+    ],
+    [
+     "B08A3E",
+     "impor"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C8102E",
+     "impor"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D3DBE5",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "impor"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "DCEBF8",
+     "impor"
+    ],
+    [
+     "E8894A",
+     "impor"
+    ],
+    [
+     "F8DDE0",
+     "impor"
+    ],
+    [
+     "FBE7D6",
+     "impor"
+    ],
+    [
+     "FDF1E8",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "impor"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "ikon",
+    "ikon",
+    "peta",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 10,
+   "jenis": "pembatas-seksi",
+   "asal": "banjir-aceh#10",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "03",
+    "01",
+    "3–4",
+    "02",
+    "5–9",
+    "03",
+    "10–12",
+    "10"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 11,
+   "jenis": "temuan-grafik",
+   "asal": "banjir-aceh#11",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    21.6,
+    706.1335877862596,
+    65,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "11",
+    "01  ",
+    "02  ",
+    "03  ",
+    "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "AEBBCB",
+     "skala.netral"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "angka-judul"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "EEF5FC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Gempa dan Tsunami: Skor risiko tertinggi {{angka:wb.ac.g.top}} di Simeulue; korban {{angka:wb.ac.g.m|satuan}} sejak 2008",
+   "pesan": "Gempa dan tsunami",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "grafik",
+   "judul_bentuk": "temuan",
+   "seri": null,
+   "visual": [
+    "grafik",
+    "tabel"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "ikon",
+    "ikon"
+   ],
+   "panel": [
+    [
+     43.2,
+     137,
+     454.3,
+     363,
+     "Skor risiko gempa, dua belas tertinggi",
+     "grafik"
+    ],
+    [
+     508.3,
+     137,
+     408.5,
+     363,
+     "Gempa dan korban"
+    ]
+   ],
+   "terisi": [
+    [
+     53.2,
+     145.0,
+     434.3,
+     345.0
+    ]
+   ],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 12,
+   "jenis": "temuan-visual",
+   "asal": "banjir-aceh#12",
+   "keluarga": [
+    "api"
+   ],
+   "judul": [
+    43.2,
+    21.6,
+    706.1335877862596,
+    65,
+    2
+   ],
+   "peta": {
+    "legenda": true,
+    "unsur_peta": {
+     "sumber_batas": "olahan BNPB",
+     "sistem_referensi": "WGS84",
+     "catatan": "batas wilayah ilustratif dan tidak resmi"
+    },
+    "resmi": false,
+    "batas": [
+     53.2,
+     145.0,
+     574.8320000000001,
+     365.04999999999995
+    ],
+    "label": [
+     {
+      "teks": "Aceh Selatan",
+      "kotak": [
+       314.10688600491,
+       291.67477671233064,
+       390.25532350491,
+       302.47477671233065
+      ]
+     },
+     {
+      "teks": "Aceh Barat",
+      "kotak": [
+       257.1385633211621,
+       228.84802660020284,
+       325.4666883211621,
+       239.64802660020285
+      ]
+     },
+     {
+      "teks": "Nagan Raya",
+      "kotak": [
+       271.3277132687952,
+       242.95362729963094,
+       342.9683382687952,
+       253.75362729963095
+      ]
+     },
+     {
+      "teks": "Aceh Jaya",
+      "kotak": [
+       237.36231589765327,
+       210.4819305645752,
+       296.5341908976533,
+       221.28193056457522
+      ]
+     },
+     {
+      "teks": "Aceh Timur",
+      "kotak": [
+       329.60500058399333,
+       220.30758984502782,
+       393.10500058399333,
+       231.10758984502783
+      ]
+     },
+     {
+      "teks": "Kota Subulussalam",
+      "kotak": [
+       330.81391012779164,
+       312.6297427252296,
+       421.98578512779164,
+       323.42974272522963
+      ]
+     },
+     {
+      "teks": "Aceh Besar",
+      "kotak": [
+       228.26940008248152,
+       184.32579321400178,
+       291.1287750824815,
+       195.1257932140018
+      ]
+     },
+     {
+      "teks": "Gayo Lues",
+      "kotak": [
+       350.4724037389865,
+       251.7789889306571,
+       409.7497474889865,
+       262.5789889306571
+      ]
+     }
+    ],
+    "ukuran_label_pt": 8.0
+   },
+   "struktur": [
+    "12",
+    "01  ",
+    "02  ",
+    "03  ",
+    "Sumber batas: olahan BNPB; WGS84; batas wilayah ilustratif dan tidak resmi",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "NASA FIRMS, diolah BNPB, 9 Des 2026; MAGMA Indonesia, PVMBG, 9 Des 2026; DIBI BNPB, Nov 2026"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "angka-judul"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "8F3F07",
+     "skala.api"
+    ],
+    [
+     "A9B4C2",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "D9600B",
+     "skala.api"
+    ],
+    [
+     "DCE3EB",
+     "garis"
+    ],
+    [
+     "E8894A",
+     "skala.api"
+    ],
+    [
+     "EEF5FC",
+     "permukaan"
+    ],
+    [
+     "F1F3F6",
+     "inti"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "F4C3A0",
+     "skala.api"
+    ],
+    [
+     "FBE7D6",
+     "skala.api"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Karhutla dan Gunung Api: Seluas {{angka:wb.ac.k.luas|satuan}} lahan terbakar sepanjang 2026; tidak ada gunung api di atas Normal",
+   "pesan": "Karhutla dan gunung api",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "temuan",
+   "seri": null,
+   "visual": [
+    "grafik",
+    "tabel"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "ikon",
+    "ikon",
+    "ikon",
+    "peta",
+    "ikon"
+   ],
+   "panel": [
+    [
+     43.2,
+     137,
+     541.6,
+     287.4,
+     "Perkiraan luas terbakar per kabupaten dan kota, 2026",
+     "grafik"
+    ],
+    [
+     595.6,
+     137,
+     321.2,
+     287.4,
+     "Data Karhutla"
+    ]
+   ],
+   "terisi": [
+    [
+     53.2,
+     145.0,
+     521.6,
+     269.4
+    ]
+   ],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 13,
+   "jenis": "penutup",
+   "asal": "banjir-aceh#13",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    168,
+    410.0,
+    64.32000000000001,
+    3
+   ],
+   "peta": null,
+   "struktur": [
+    "Foto: Tim LindungiHutan, CC BY 4.0, Wikimedia Commons",
+    "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "Kepala Badan Nasional Penanggulangan Bencana",
+    "117",
+    "Graha BNPB, Jl. Pramuka Kav. 38, Jakarta Timur 13120",
+    "021 2982 7793",
+    "persuratan@bnpb.go.id",
+    "www.bnpb.go.id",
+    "Satu Data Bencana",
+    "@BNPB_Indonesia",
+    "@infoBencanaBNPB",
+    "BNPB Indonesia",
+    "@bnpbindonesia",
+    "© 2026 Badan Nasional Penanggulangan Bencana",
+    "Ketangguhan Bangsa dalam Menghadapi Bencana"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "7F93AA",
+     "garis"
+    ],
+    [
+     "E6EAF0",
+     "garis"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  }
+ ],
+ "angka": [
+  {
+   "kunci": "wb.ac.25.m",
+   "opsi": "|satuan",
+   "tampil": "596 jiwa",
+   "nilai": 596,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.kab",
+   "opsi": "|satuan",
+   "tampil": "15 kabupaten dan kota",
+   "nilai": 15,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "251",
+   "nilai": 251.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "304.631",
+   "nilai": 304631.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "91.289",
+   "nilai": 91289.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "101",
+   "nilai": 101.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "262.087",
+   "nilai": 262087.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "40.733",
+   "nilai": 40733.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "58",
+   "nilai": 58.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "204.867",
+   "nilai": 204867.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "22.714",
+   "nilai": 22714.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "46",
+   "nilai": 46.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "38.650",
+   "nilai": 38650.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "1.974",
+   "nilai": 1974.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "45",
+   "nilai": 45.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "17.563",
+   "nilai": 17563.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "8.859",
+   "nilai": 8859.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "29",
+   "nilai": 29.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "20.139",
+   "nilai": 20139.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "10.736",
+   "nilai": 10736.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "28",
+   "nilai": 28.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "35.896",
+   "nilai": 35896.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "4.567",
+   "nilai": 4567.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "15",
+   "nilai": 15.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "5.633",
+   "nilai": 5633.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "4.460",
+   "nilai": 4460.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "5",
+   "nilai": 5.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "19.906",
+   "nilai": 19906.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "5.557",
+   "nilai": 5557.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "5",
+   "nilai": 5.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "1.100",
+   "nilai": 1100.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "91",
+   "nilai": 91.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "5",
+   "nilai": 5.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "138",
+   "nilai": 138.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "1.240",
+   "nilai": 1240.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csvteks:data/sumut-aceh/ac/banjir25.csv#kab",
+   "tampil": "Lainnya (11 kabupaten dan kota)",
+   "nilai": null,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#korban",
+   "tampil": "8",
+   "nilai": 8.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#mengungsi",
+   "tampil": "36.656",
+   "nilai": 36656.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/banjir25.csv#rumah",
+   "tampil": "5.429",
+   "nilai": 5429.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "turunan:banjir-aceh#4#jumlah:korban",
+   "tampil": "596",
+   "nilai": 596.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari DIBI BNPB, Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#4#jumlah:mengungsi",
+   "tampil": "947.266",
+   "nilai": 947266.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari DIBI BNPB, Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#4#jumlah:rumah",
+   "tampil": "197.649",
+   "nilai": 197649.0,
+   "naskah": "banjir-aceh#4",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari DIBI BNPB, Nov 2026",
+   "dari": []
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.top",
+   "opsi": "|",
+   "tampil": "251",
+   "nilai": 251,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topu",
+   "opsi": "|",
+   "tampil": "304.631",
+   "nilai": 304631,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.topr",
+   "opsi": "|",
+   "tampil": "91.289",
+   "nilai": 91289,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.u",
+   "opsi": "|",
+   "tampil": "947.266",
+   "nilai": 947266,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "wb.ac.25.r",
+   "opsi": "|",
+   "tampil": "197.649",
+   "nilai": 197649,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#4"
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor1.1",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor3.0",
+   "tampil": "17.540",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor5.1",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor7.1",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor9.1",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor9.4",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor11.0",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor13.0",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor15.0",
+   "tampil": "17.540",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor17.0",
+   "tampil": "61.895",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor19.0",
+   "tampil": "245",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor23.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor25.0",
+   "tampil": "80",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor38.6",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor41.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor43.0",
+   "tampil": "8.475",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor44.0",
+   "tampil": "28.460",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor47.0",
+   "tampil": "19",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor47.7",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor53.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor55.0",
+   "tampil": "2.666",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor56.0",
+   "tampil": "11.035",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor57.0",
+   "tampil": "18",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor59.0",
+   "tampil": "31",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor59.7",
+   "tampil": "2027",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor65.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor67.0",
+   "tampil": "1.142",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor68.0",
+   "tampil": "2.274",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor71.0",
+   "tampil": "31",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor71.7",
+   "tampil": "2027",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor77.0",
+   "tampil": "29",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor79.0",
+   "tampil": "89",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor80.0",
+   "tampil": "356",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor83.0",
+   "tampil": "31",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor83.7",
+   "tampil": "2027",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor89.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor91.0",
+   "tampil": "34",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor92.0",
+   "tampil": "36",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor93.0",
+   "tampil": "36",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor95.0",
+   "tampil": "31",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor95.7",
+   "tampil": "2027",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor101.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor103.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor104.0",
+   "tampil": "77",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor105.0",
+   "tampil": "69",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor107.0",
+   "tampil": "31",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor107.7",
+   "tampil": "2027",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor113.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor115.0",
+   "tampil": "20",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor125.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor131.0",
+   "tampil": "31",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor131.7",
+   "tampil": "2027",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor133.0",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor134.0",
+   "tampil": "81",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor137.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor143.0",
+   "tampil": "31",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor143.7",
+   "tampil": "2027",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor149.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor155.0",
+   "tampil": "31",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor155.7",
+   "tampil": "2027",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor161.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor162.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor163.0",
+   "tampil": "5.063",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor164.0",
+   "tampil": "19.537",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor165.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor173.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor174.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor175.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor176.0",
+   "tampil": "120",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor177.0",
+   "tampil": "120",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor179.0",
+   "tampil": "4",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor179.6",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor183.2",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#6#impor184.0",
+   "tampil": "6",
+   "nilai": null,
+   "naskah": "banjir-aceh#6",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor1.1",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor5.0",
+   "tampil": "17.540",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor6.18",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor6.35",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor6.46",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor7.0",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor9.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor21.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor23.0",
+   "tampil": "8.475",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor28.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor30.0",
+   "tampil": "2.666",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor31.0",
+   "tampil": "18",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor35.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor37.0",
+   "tampil": "1.142",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor42.0",
+   "tampil": "29",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor44.0",
+   "tampil": "89",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor49.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor51.0",
+   "tampil": "34",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor52.0",
+   "tampil": "36",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor56.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor58.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor59.0",
+   "tampil": "69",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor63.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor65.0",
+   "tampil": "20",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor70.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor77.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor84.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor90.0",
+   "tampil": "6",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor91.0",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor92.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor93.0",
+   "tampil": "5.063",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor94.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor98.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor99.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor100.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor101.0",
+   "tampil": "120",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor103.6",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor104.1",
+   "tampil": "6",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor105.0",
+   "tampil": "17.540",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor106.0",
+   "tampil": "245",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor111.0",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor114.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor117.0",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor119.2",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#7#impor120.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#7",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026; Pengolahan data sistem BNPB dari Logbook Pusdalops BNPB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor1.1",
+   "tampil": "6.193",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor2.2",
+   "tampil": "26",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor3.1",
+   "tampil": "17.540",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor4.2",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor5.1",
+   "tampil": "8.680",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor7.1",
+   "tampil": "11",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor9.1",
+   "tampil": "28",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor29.0",
+   "tampil": "306",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor32.0",
+   "tampil": "27",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor33.0",
+   "tampil": "75",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor34.0",
+   "tampil": "204",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor36.0",
+   "tampil": "2.010",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor39.0",
+   "tampil": "2.010",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor42.4",
+   "tampil": "4",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor44.0",
+   "tampil": "1.142",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor47.0",
+   "tampil": "1.142",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor49.0",
+   "tampil": "89",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor52.0",
+   "tampil": "89",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor55.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor56.0",
+   "tampil": "14",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor57.0",
+   "tampil": "14",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor58.0",
+   "tampil": "7",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor60.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor63.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor65.0",
+   "tampil": "19",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor68.0",
+   "tampil": "6",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor69.0",
+   "tampil": "13",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor71.4",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor81.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor88.0",
+   "tampil": "5.063",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor89.0",
+   "tampil": "4",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor90.0",
+   "tampil": "14",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor91.0",
+   "tampil": "5.063",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor92.0",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor93.0",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor94.4",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor96.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor99.0",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor100.6",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor101.0",
+   "tampil": "8.680",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor102.0",
+   "tampil": "11",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor103.0",
+   "tampil": "28",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor104.2",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#8#impor105.0",
+   "tampil": "8",
+   "nilai": null,
+   "naskah": "banjir-aceh#8",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Dit. Koordalops BNPB, 26 Nov s.d. 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor1.1",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor5.1",
+   "tampil": "1",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor7.1",
+   "tampil": "80",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor8.14",
+   "tampil": "3",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor9.0",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor9.3",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor11.0",
+   "tampil": "0",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor14.16",
+   "tampil": "120",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor14.92",
+   "tampil": "20",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor15.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor18.16",
+   "tampil": "80",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor18.40",
+   "tampil": "30",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor18.80",
+   "tampil": "50",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor18.150",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor19.0",
+   "tampil": "80",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor22.16",
+   "tampil": "40",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor22.40",
+   "tampil": "20",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor22.87",
+   "tampil": "2",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor25.4",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor26.4",
+   "tampil": "11",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor27.4",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor32.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor36.0",
+   "tampil": "81",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor37.0",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor119.0",
+   "tampil": "11",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor120.0",
+   "tampil": "5",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor121.2",
+   "tampil": "2026",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#9#impor122.0",
+   "tampil": "9",
+   "nilai": null,
+   "naskah": "banjir-aceh#9",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari ECMWF IFS, GloFAS, InaRISK BNPB, 9 Des 2026 14.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "wb.ac.g.top",
+   "opsi": "|",
+   "tampil": "80",
+   "nilai": 80,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025",
+   "naskah": "banjir-aceh#11"
+  },
+  {
+   "kunci": "wb.ac.g.m",
+   "opsi": "|satuan",
+   "tampil": "165 jiwa",
+   "nilai": 165,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, Nov 2026",
+   "naskah": "banjir-aceh#11"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "80",
+   "nilai": 80.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "57",
+   "nilai": 57.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "56",
+   "nilai": 56.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "53",
+   "nilai": 53.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "53",
+   "nilai": 53.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "53",
+   "nilai": 53.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "52",
+   "nilai": 52.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "52",
+   "nilai": 52.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "50",
+   "nilai": 50.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "49",
+   "nilai": 49.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "48",
+   "nilai": 48.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_kab.csv#skor",
+   "tampil": "47",
+   "nilai": 47.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "9,1",
+   "nilai": 9.1,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "29",
+   "nilai": 29.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "5",
+   "nilai": 5.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "7,2",
+   "nilai": 7.2,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "28",
+   "nilai": 28.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "0",
+   "nilai": 0.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "6,9",
+   "nilai": 6.9,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "45",
+   "nilai": 45.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "7",
+   "nilai": 7.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "7,0",
+   "nilai": 7.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "38",
+   "nilai": 38.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "0",
+   "nilai": 0.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "6,9",
+   "nilai": 6.9,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "25",
+   "nilai": 25.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "0",
+   "nilai": 0.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "7,2",
+   "nilai": 7.2,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "27",
+   "nilai": 27.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "0",
+   "nilai": 0.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "8,6",
+   "nilai": 8.6,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "12",
+   "nilai": 12.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "1",
+   "nilai": 1.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "6,9",
+   "nilai": 6.9,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "40",
+   "nilai": 40.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "1",
+   "nilai": 1.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "6,9",
+   "nilai": 6.9,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "19",
+   "nilai": 19.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "7",
+   "nilai": 7.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "7,8",
+   "nilai": 7.8,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "11",
+   "nilai": 11.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "0",
+   "nilai": 0.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "7,2",
+   "nilai": 7.2,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "16",
+   "nilai": 16.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "1",
+   "nilai": 1.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#mmaks",
+   "tampil": "7,1",
+   "nilai": 7.1,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#n",
+   "tampil": "12",
+   "nilai": 12.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/gempa_tabel.csv#korban",
+   "tampil": "0",
+   "nilai": 0.0,
+   "naskah": "banjir-aceh#11",
+   "keyakinan": "resmi",
+   "sumber": "USGS, diolah BNPB, 2025; DIBI BNPB, Nov 2026"
+  },
+  {
+   "kunci": "wb.ac.k.luas",
+   "opsi": "|satuan",
+   "tampil": "11.976 ha",
+   "nilai": 11976,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "naskah": "banjir-aceh#12"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/luas_kab.csv#luas",
+   "tampil": "2.378",
+   "nilai": 2378.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/luas_kab.csv#luas",
+   "tampil": "764",
+   "nilai": 764.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/luas_kab.csv#luas",
+   "tampil": "1.432",
+   "nilai": 1432.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/luas_kab.csv#luas",
+   "tampil": "615",
+   "nilai": 615.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/luas_kab.csv#luas",
+   "tampil": "551",
+   "nilai": 551.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/luas_kab.csv#luas",
+   "tampil": "882",
+   "nilai": 882.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/luas_kab.csv#luas",
+   "tampil": "1.286",
+   "nilai": 1286.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/luas_kab.csv#luas",
+   "tampil": "621",
+   "nilai": 621.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-ambang-0-100",
+   "tampil": "100",
+   "nilai": 100,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-ambang-1-100",
+   "tampil": "100",
+   "nilai": 100,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-ambang-1-299",
+   "tampil": "299",
+   "nilai": 299,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-ambang-2-300",
+   "tampil": "300",
+   "nilai": 300,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-ambang-2-599",
+   "tampil": "599",
+   "nilai": 599,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-ambang-3-600",
+   "tampil": "600",
+   "nilai": 600,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-ambang-3-999",
+   "tampil": "999",
+   "nilai": 999,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-ambang-4-1.000",
+   "tampil": "1.000",
+   "nilai": 1000,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-skala-utama-0",
+   "tampil": "0",
+   "nilai": 0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-skala-utama-1",
+   "tampil": "100",
+   "nilai": 100.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#12#peta-skala-utama-2",
+   "tampil": "200",
+   "nilai": 200,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari NASA FIRMS, diolah BNPB, 9 Des 2026",
+   "dari": []
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "1.375",
+   "nilai": 1375.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "2.378",
+   "nilai": 2378.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "802",
+   "nilai": 802.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "1.432",
+   "nilai": 1432.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "650",
+   "nilai": 650.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "1.286",
+   "nilai": 1286.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "585",
+   "nilai": 585.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "882",
+   "nilai": 882.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "486",
+   "nilai": 486.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "764",
+   "nilai": 764.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "405",
+   "nilai": 405.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "621",
+   "nilai": 621.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "421",
+   "nilai": 421.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "615",
+   "nilai": 615.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "358",
+   "nilai": 358.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "551",
+   "nilai": 551.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "363",
+   "nilai": 363.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "494",
+   "nilai": 494.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "292",
+   "nilai": 292.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "478",
+   "nilai": 478.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "246",
+   "nilai": 246.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "389",
+   "nilai": 389.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#hotspot",
+   "tampil": "230",
+   "nilai": 230.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "csv:data/sumut-aceh/ac/karhutla.csv#luas",
+   "tampil": "352",
+   "nilai": 352.0,
+   "naskah": "banjir-aceh#12",
+   "keyakinan": "resmi",
+   "sumber": "NASA FIRMS, diolah BNPB, 9 Des 2026"
+  },
+  {
+   "kunci": "turunan:banjir-aceh#13#kontak:call-center",
+   "tampil": "117",
+   "nilai": null,
+   "naskah": "banjir-aceh#13",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Situs resmi BNPB, bnpb.go.id",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:banjir-aceh#13#kontak:telepon",
+   "tampil": "021 2982 7793",
+   "nilai": null,
+   "naskah": "banjir-aceh#13",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Situs resmi BNPB, bnpb.go.id",
+   "dari": []
+  }
+ ],
+ "catatan": [
+  [
+   "banjir-aceh#1",
+   "judul_baris",
+   2
+  ],
+  [
+   "banjir-aceh#4",
+   "judul_baris",
+   2
+  ],
+  [
+   "banjir-aceh#6",
+   "impor_warna",
+   {
+    "EEF3F9": "EEF5FC",
+    "FDF3E7": "FDF1E8",
+    "C98A4B": "B08A3E",
+    "9A5B1E": "8A4B2A",
+    "D5DBE3": "D3DBE5",
+    "B84E08": "D9600B"
+   }
+  ],
+  [
+   "banjir-aceh#7",
+   "impor_warna",
+   {
+    "D5DBE3": "D3DBE5"
+   }
+  ],
+  [
+   "banjir-aceh#8",
+   "impor_warna",
+   {
+    "4F86C6": "2F86D1",
+    "9CC3E6": "A4CAEE",
+    "F3C9A0": "F4C3A0",
+    "B8C2CF": "BFC5CC",
+    "D5DBE3": "D3DBE5"
+   }
+  ],
+  [
+   "banjir-aceh#9",
+   "impor_warna",
+   {
+    "FDF3E7": "FDF1E8",
+    "C98A4B": "B08A3E",
+    "9A5B1E": "8A4B2A",
+    "D5DBE3": "D3DBE5"
+   }
+  ],
+  [
+   "banjir-aceh#11",
+   "judul_baris",
+   2
+  ],
+  [
+   "banjir-aceh#12",
+   "judul_baris",
+   2
+  ]
+ ],
+ "keputusan": [],
+ "peringatan": [],
+ "masukan": {
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\logo-bersama\\kris.png": "d0c25d345951e4c4a3e4444be49d0a41bf58ce3ad1d2be1cc78608ad51ab0c25",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\data\\angka.json": "1c6b7be1801643a58554bc833643ed9c5bd47ca15122d4912d32a5d7054fed4e",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\data\\sumut-aceh\\ac\\banjir25.csv": "4663f14ad9893e60d5584ab6299ea356342051a1143105e228fd974e52ace1d7",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\data\\sumut-aceh\\ac\\gempa_kab.csv": "ca78a47505be2f185438f3d26408bc9c6b96ed466261741dabfcc55b30769546",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\data\\sumut-aceh\\ac\\gempa_tabel.csv": "c7c0131cd00a350388d4389c59e9775df0677f9061f64a698b5c5bd3cbaf9d84",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\data\\sumut-aceh\\ac\\karhutla.csv": "193263e32601864b65a1202034847f85f5fdb951934a66e264be0eaa56753c66",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\data\\sumut-aceh\\ac\\luas_kab.csv": "64000aedac7cf5daf300cc1bd3fb6c64f439deecf7c67531a68f26e22f4edb05",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\data\\sumut-aceh\\impor\\aceh.pptx": "c0566385a6d188f37505d666d0bd51b19ec4c98134a7eb9142ce831365124445",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\foto\\bencana-rob.jpg": "3635f50f1523ac94bf6be84f50ab167587cdc12f482a04bb28dbfe6196573635",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\geo\\kabupaten\\11.json": "8bef0afc2603fd516d24c7ad73ab1ba7f782a334b0c5adcc6dc83eabd92564fc",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\geo\\provinsi.json": "aeec8694cb5dc8991707bbdc9acc24682b5dbf4a8e27d84f4b98473e3a425344",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\logo\\sumber-bnpb.png": "40625fac249ac73b97d4b25bcd29b48961037a80bf49ae2a789877db29bacb64",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\peta\\peta-d7e8e4c3aa5c.png": "96b9cf60f6d1f074a1548930581f22d025e84aee762363cee91b41dfe3f357eb",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\spek\\banjir-aceh.json": "e36bbe5c7456bcea74e7fc07f38422807142197ff82627ccb8bafe2ef1666726",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-wilayah\\tema.json": "362aacc0890695229ea0891445956a90794b0fda6dd20f975edd6cade2e6a6b3",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\templat-bnpb.pptx": "acf66a00eb40f6c1e49e9baed26e2b7837924ab78d56061c797f2da8bba94262"
+ }
+}

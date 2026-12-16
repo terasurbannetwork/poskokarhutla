@@ -67,4 +67,15 @@ Seluruh paket masuk dalam satu commit, 4719f2c37 (118 berkas, termasuk `public/i
 | CW-10 | selesai | `src/operasi_udara.js`, `tests/warga/cakupan_operasi.test.mjs` |
 | CW-11 | selesai | `public/laporan.js`, `public/paparan.js` |
 
-Tertahan pada pemilik: tinjauan layar di `http://localhost:8800`, jawaban Q1 sampai Q12 (bawaan sementara berlaku), 3 PIC aktif pada akun uji BPBD. Setelah CW-01 terbit, PIC yang sedang masuk memasukkan PIN sekali lagi.
+## Keadaan 11 Des 2026
+
+Q1 sampai Q13 sudah dijawab pemilik (KEPUTUSAN-CAKUPAN K9 sampai K11, 26 Nov 2026). Q14 dan Q15 masih memakai bawaan sementara. Tidak ada commit baru untuk paket ini sesudah 4719f2c37.
+
+Hitungan agregat di D1 produksi `poskowarga`: 553 akun BPBD masih `belum_klaim` dan belum ada akun dengan 3 PIC aktif. Artinya cakupan wilayah belum pernah dipakai PIC sungguhan; tinjauan layar baru bisa dilakukan lewat akun uji.
+
+Tertahan pada pemilik:
+
+- Meninjau layar di `http://localhost:8800/instansi/dalops`, `http://localhost:8800/`, dan halaman peta bencana dengan sesi PIC BPBD.
+- Menyiapkan 3 PIC aktif pada satu akun uji BPBD untuk tinjauan itu (alurnya di paket profil-bpbd).
+- Menjawab Q14 dan Q15 bila bawaannya ingin diubah.
+- Setelah CW-01 terbit, PIC yang sedang masuk memasukkan PIN sekali lagi.

@@ -1,0 +1,8927 @@
+{
+ "spek": "rendis",
+ "pesan_kunci": "Peralatan dibagi ulang di dalam provinsi menurut keseringan bencana; total provinsi tetap.",
+ "slide": [
+  {
+   "nomor": 1,
+   "jenis": "sampul",
+   "asal": "rendis#1",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    154.92000000000002,
+    410.0,
+    116.16,
+    3
+   ],
+   "peta": null,
+   "struktur": [
+    "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+    "Dipresentasikan oleh",
+    "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "Kepala Badan Nasional Penanggulangan Bencana",
+    "Jakarta, 1 Desember 2026",
+    "© 2026 Badan Nasional Penanggulangan Bencana",
+    "Ketangguhan Bangsa dalam Menghadapi Bencana"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "pil"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "7F93AA",
+     "garis"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "garis"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": [
+    43.2,
+    283.08000000000004,
+    410.0,
+    19.5
+   ]
+  },
+  {
+   "nomor": 2,
+   "jenis": "daftar-isi",
+   "asal": "rendis#2",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "Distribusi Peralatan Penanggulangan Bencana per Provinsi",
+    "01",
+    "3–23",
+    "02",
+    "24–34",
+    "03",
+    "35–45",
+    "04",
+    "46–58",
+    "05",
+    "59–63",
+    "06",
+    "64–76",
+    "07",
+    "77–83",
+    "2"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 3,
+   "jenis": "pembatas-seksi",
+   "asal": "rendis#3",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "01",
+    "01",
+    "3–23",
+    "02",
+    "24–34",
+    "03",
+    "35–45",
+    "04",
+    "46–58",
+    "05",
+    "59–63",
+    "06",
+    "64–76",
+    "07",
+    "77–83",
+    "3"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 4,
+   "jenis": "bebas",
+   "asal": "rendis#4",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "4",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Aceh}}",
+   "pesan": "Aceh: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 5,
+   "jenis": "temuan-visual",
+   "asal": "rendis#5",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "5",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Aceh}}",
+   "pesan": "Aceh: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 6,
+   "jenis": "bebas",
+   "asal": "rendis#6",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "6",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sumatera Utara}}",
+   "pesan": "Sumatera Utara: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 7,
+   "jenis": "temuan-visual",
+   "asal": "rendis#7",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "7",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Sumatera Utara}}",
+   "pesan": "Sumatera Utara: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 8,
+   "jenis": "bebas",
+   "asal": "rendis#8",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "8",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sumatera Barat}}",
+   "pesan": "Sumatera Barat: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 9,
+   "jenis": "temuan-visual",
+   "asal": "rendis#9",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "9",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Sumatera Barat}}",
+   "pesan": "Sumatera Barat: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 10,
+   "jenis": "bebas",
+   "asal": "rendis#10",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "10",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Riau}}",
+   "pesan": "Riau: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 11,
+   "jenis": "temuan-visual",
+   "asal": "rendis#11",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "11",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Riau}}",
+   "pesan": "Riau: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 12,
+   "jenis": "bebas",
+   "asal": "rendis#12",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "12",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Jambi}}",
+   "pesan": "Jambi: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 13,
+   "jenis": "temuan-visual",
+   "asal": "rendis#13",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "13",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Jambi}}",
+   "pesan": "Jambi: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 14,
+   "jenis": "bebas",
+   "asal": "rendis#14",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "14",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sumatera Selatan}}",
+   "pesan": "Sumatera Selatan: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 15,
+   "jenis": "temuan-visual",
+   "asal": "rendis#15",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "15",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Sumatera Selatan}}",
+   "pesan": "Sumatera Selatan: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 16,
+   "jenis": "bebas",
+   "asal": "rendis#16",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "16",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Bengkulu}}",
+   "pesan": "Bengkulu: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 17,
+   "jenis": "temuan-visual",
+   "asal": "rendis#17",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "17",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Bengkulu}}",
+   "pesan": "Bengkulu: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 18,
+   "jenis": "bebas",
+   "asal": "rendis#18",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "18",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Lampung}}",
+   "pesan": "Lampung: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 19,
+   "jenis": "temuan-visual",
+   "asal": "rendis#19",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "19",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Lampung}}",
+   "pesan": "Lampung: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 20,
+   "jenis": "bebas",
+   "asal": "rendis#20",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "20",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kepulauan Bangka Belitung}}",
+   "pesan": "Kepulauan Bangka Belitung: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 21,
+   "jenis": "temuan-visual",
+   "asal": "rendis#21",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "21",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Kepulauan Bangka Belitung}}",
+   "pesan": "Kepulauan Bangka Belitung: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 22,
+   "jenis": "bebas",
+   "asal": "rendis#22",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "22",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kepulauan Riau}}",
+   "pesan": "Kepulauan Riau: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 23,
+   "jenis": "temuan-visual",
+   "asal": "rendis#23",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "23",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Kepulauan Riau}}",
+   "pesan": "Kepulauan Riau: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 24,
+   "jenis": "pembatas-seksi",
+   "asal": "rendis#24",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "02",
+    "01",
+    "3–23",
+    "02",
+    "24–34",
+    "03",
+    "35–45",
+    "04",
+    "46–58",
+    "05",
+    "59–63",
+    "06",
+    "64–76",
+    "07",
+    "77–83",
+    "24"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 25,
+   "jenis": "bebas",
+   "asal": "rendis#25",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "25",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Jawa Barat}}",
+   "pesan": "Jawa Barat: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 26,
+   "jenis": "temuan-visual",
+   "asal": "rendis#26",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "26",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Jawa Barat}}",
+   "pesan": "Jawa Barat: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 27,
+   "jenis": "bebas",
+   "asal": "rendis#27",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "27",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Jawa Tengah}}",
+   "pesan": "Jawa Tengah: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 28,
+   "jenis": "temuan-visual",
+   "asal": "rendis#28",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "28",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Jawa Tengah}}",
+   "pesan": "Jawa Tengah: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 29,
+   "jenis": "bebas",
+   "asal": "rendis#29",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "29",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:D.I. Yogyakarta}}",
+   "pesan": "D.I. Yogyakarta: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 30,
+   "jenis": "temuan-visual",
+   "asal": "rendis#30",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "30",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:D.I. Yogyakarta}}",
+   "pesan": "D.I. Yogyakarta: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 31,
+   "jenis": "bebas",
+   "asal": "rendis#31",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "31",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Jawa Timur}}",
+   "pesan": "Jawa Timur: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 32,
+   "jenis": "temuan-visual",
+   "asal": "rendis#32",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "32",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Jawa Timur}}",
+   "pesan": "Jawa Timur: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 33,
+   "jenis": "bebas",
+   "asal": "rendis#33",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "33",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Banten}}",
+   "pesan": "Banten: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 34,
+   "jenis": "temuan-visual",
+   "asal": "rendis#34",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "34",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Banten}}",
+   "pesan": "Banten: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 35,
+   "jenis": "pembatas-seksi",
+   "asal": "rendis#35",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "03",
+    "01",
+    "3–23",
+    "02",
+    "24–34",
+    "03",
+    "35–45",
+    "04",
+    "46–58",
+    "05",
+    "59–63",
+    "06",
+    "64–76",
+    "07",
+    "77–83",
+    "35"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 36,
+   "jenis": "bebas",
+   "asal": "rendis#36",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "36",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Barat}}",
+   "pesan": "Kalimantan Barat: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 37,
+   "jenis": "temuan-visual",
+   "asal": "rendis#37",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "37",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Barat}}",
+   "pesan": "Kalimantan Barat: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 38,
+   "jenis": "bebas",
+   "asal": "rendis#38",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "38",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Tengah}}",
+   "pesan": "Kalimantan Tengah: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 39,
+   "jenis": "temuan-visual",
+   "asal": "rendis#39",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "39",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Tengah}}",
+   "pesan": "Kalimantan Tengah: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 40,
+   "jenis": "bebas",
+   "asal": "rendis#40",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "40",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Selatan}}",
+   "pesan": "Kalimantan Selatan: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 41,
+   "jenis": "temuan-visual",
+   "asal": "rendis#41",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "41",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Selatan}}",
+   "pesan": "Kalimantan Selatan: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 42,
+   "jenis": "bebas",
+   "asal": "rendis#42",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "42",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Timur}}",
+   "pesan": "Kalimantan Timur: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 43,
+   "jenis": "temuan-visual",
+   "asal": "rendis#43",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "43",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Timur}}",
+   "pesan": "Kalimantan Timur: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 44,
+   "jenis": "bebas",
+   "asal": "rendis#44",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "44",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Kalimantan Utara}}",
+   "pesan": "Kalimantan Utara: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 45,
+   "jenis": "temuan-visual",
+   "asal": "rendis#45",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "45",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Kalimantan Utara}}",
+   "pesan": "Kalimantan Utara: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 46,
+   "jenis": "pembatas-seksi",
+   "asal": "rendis#46",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "04",
+    "01",
+    "3–23",
+    "02",
+    "24–34",
+    "03",
+    "35–45",
+    "04",
+    "46–58",
+    "05",
+    "59–63",
+    "06",
+    "64–76",
+    "07",
+    "77–83",
+    "46"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 47,
+   "jenis": "bebas",
+   "asal": "rendis#47",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "47",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Utara}}",
+   "pesan": "Sulawesi Utara: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 48,
+   "jenis": "temuan-visual",
+   "asal": "rendis#48",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "48",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Utara}}",
+   "pesan": "Sulawesi Utara: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 49,
+   "jenis": "bebas",
+   "asal": "rendis#49",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "49",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Tengah}}",
+   "pesan": "Sulawesi Tengah: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 50,
+   "jenis": "temuan-visual",
+   "asal": "rendis#50",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "50",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Tengah}}",
+   "pesan": "Sulawesi Tengah: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 51,
+   "jenis": "bebas",
+   "asal": "rendis#51",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "51",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Selatan}}",
+   "pesan": "Sulawesi Selatan: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 52,
+   "jenis": "temuan-visual",
+   "asal": "rendis#52",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "52",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Selatan}}",
+   "pesan": "Sulawesi Selatan: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 53,
+   "jenis": "bebas",
+   "asal": "rendis#53",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "53",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Tenggara}}",
+   "pesan": "Sulawesi Tenggara: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 54,
+   "jenis": "temuan-visual",
+   "asal": "rendis#54",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "54",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Tenggara}}",
+   "pesan": "Sulawesi Tenggara: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 55,
+   "jenis": "bebas",
+   "asal": "rendis#55",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "55",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Gorontalo}}",
+   "pesan": "Gorontalo: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 56,
+   "jenis": "temuan-visual",
+   "asal": "rendis#56",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "56",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Gorontalo}}",
+   "pesan": "Gorontalo: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 57,
+   "jenis": "bebas",
+   "asal": "rendis#57",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "57",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Sulawesi Barat}}",
+   "pesan": "Sulawesi Barat: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 58,
+   "jenis": "temuan-visual",
+   "asal": "rendis#58",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "58",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Sulawesi Barat}}",
+   "pesan": "Sulawesi Barat: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 59,
+   "jenis": "pembatas-seksi",
+   "asal": "rendis#59",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "05",
+    "01",
+    "3–23",
+    "02",
+    "24–34",
+    "03",
+    "35–45",
+    "04",
+    "46–58",
+    "05",
+    "59–63",
+    "06",
+    "64–76",
+    "07",
+    "77–83",
+    "59"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 60,
+   "jenis": "bebas",
+   "asal": "rendis#60",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "60",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Maluku}}",
+   "pesan": "Maluku: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 61,
+   "jenis": "temuan-visual",
+   "asal": "rendis#61",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "61",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Maluku}}",
+   "pesan": "Maluku: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 62,
+   "jenis": "bebas",
+   "asal": "rendis#62",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "62",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Maluku Utara}}",
+   "pesan": "Maluku Utara: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 63,
+   "jenis": "temuan-visual",
+   "asal": "rendis#63",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "63",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Maluku Utara}}",
+   "pesan": "Maluku Utara: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 64,
+   "jenis": "pembatas-seksi",
+   "asal": "rendis#64",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "06",
+    "01",
+    "3–23",
+    "02",
+    "24–34",
+    "03",
+    "35–45",
+    "04",
+    "46–58",
+    "05",
+    "59–63",
+    "06",
+    "64–76",
+    "07",
+    "77–83",
+    "64"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 65,
+   "jenis": "bebas",
+   "asal": "rendis#65",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "65",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua}}",
+   "pesan": "Papua: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 66,
+   "jenis": "temuan-visual",
+   "asal": "rendis#66",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "66",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Papua}}",
+   "pesan": "Papua: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 67,
+   "jenis": "bebas",
+   "asal": "rendis#67",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "67",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Barat}}",
+   "pesan": "Papua Barat: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 68,
+   "jenis": "temuan-visual",
+   "asal": "rendis#68",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "68",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Barat}}",
+   "pesan": "Papua Barat: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 69,
+   "jenis": "bebas",
+   "asal": "rendis#69",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "69",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Selatan}}",
+   "pesan": "Papua Selatan: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 70,
+   "jenis": "temuan-visual",
+   "asal": "rendis#70",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "70",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Selatan}}",
+   "pesan": "Papua Selatan: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 71,
+   "jenis": "bebas",
+   "asal": "rendis#71",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "71",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Tengah}}",
+   "pesan": "Papua Tengah: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 72,
+   "jenis": "temuan-visual",
+   "asal": "rendis#72",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "72",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Tengah}}",
+   "pesan": "Papua Tengah: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 73,
+   "jenis": "bebas",
+   "asal": "rendis#73",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "73",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Pegunungan}}",
+   "pesan": "Papua Pegunungan: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 74,
+   "jenis": "temuan-visual",
+   "asal": "rendis#74",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "74",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Pegunungan}}",
+   "pesan": "Papua Pegunungan: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 75,
+   "jenis": "bebas",
+   "asal": "rendis#75",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "75",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Papua Barat Daya}}",
+   "pesan": "Papua Barat Daya: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 76,
+   "jenis": "temuan-visual",
+   "asal": "rendis#76",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "76",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Papua Barat Daya}}",
+   "pesan": "Papua Barat Daya: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 77,
+   "jenis": "pembatas-seksi",
+   "asal": "rendis#77",
+   "keluarga": [],
+   "judul": null,
+   "peta": null,
+   "struktur": [
+    "07",
+    "01",
+    "3–23",
+    "02",
+    "24–34",
+    "03",
+    "35–45",
+    "04",
+    "46–58",
+    "05",
+    "59–63",
+    "06",
+    "64–76",
+    "07",
+    "77–83",
+    "77"
+   ],
+   "warna": [
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "D9600B",
+     "aksen"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "F3F5F8",
+     "permukaan"
+    ],
+    [
+     "FDF4EC",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  },
+  {
+   "nomor": 78,
+   "jenis": "bebas",
+   "asal": "rendis#78",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "78",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Bali}}",
+   "pesan": "Bali: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 79,
+   "jenis": "temuan-visual",
+   "asal": "rendis#79",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "79",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Bali}}",
+   "pesan": "Bali: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 80,
+   "jenis": "bebas",
+   "asal": "rendis#80",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "80",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Nusa Tenggara Barat}}",
+   "pesan": "Nusa Tenggara Barat: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 81,
+   "jenis": "temuan-visual",
+   "asal": "rendis#81",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "81",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Nusa Tenggara Barat}}",
+   "pesan": "Nusa Tenggara Barat: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 82,
+   "jenis": "bebas",
+   "asal": "rendis#82",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "82",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "DIBI BNPB, 2016 sampai 23 Oktober 2026; batas wilayah Kemendagri"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Peta Keseringan Bencana Kab/Kota di {{tempat:Nusa Tenggara Timur}}",
+   "pesan": "Nusa Tenggara Timur: peta keseringan bencana dan peringkat kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "peta",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 83,
+   "jenis": "temuan-visual",
+   "asal": "rendis#83",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    31.35,
+    706.1335877862596,
+    30.799999999999997,
+    2
+   ],
+   "peta": null,
+   "struktur": [
+    "83",
+    "01  ",
+    "02  ",
+    "03  ",
+    "04  ",
+    "05  ",
+    "06  ",
+    "07  ",
+    "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026; DIBI BNPB, 2016 sampai 23 Oktober 2026"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "4A9BE0",
+     "aksen"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "BFC5CC",
+     "inti"
+    ],
+    [
+     "C9D1E3",
+     "aksen"
+    ],
+    [
+     "D9600B",
+     "pil"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "Perubahan Peralatan Kab/Kota di {{tempat:Nusa Tenggara Timur}}",
+   "pesan": "Nusa Tenggara Timur: perubahan peralatan per kab/kota",
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": "tabel",
+   "judul_bentuk": "deskriptif",
+   "seri": null,
+   "visual": [
+    "foto"
+   ],
+   "gambar": [
+    "logo",
+    "logo",
+    "foto"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 14.299999999999997,
+   "subjudul": null
+  },
+  {
+   "nomor": 84,
+   "jenis": "penutup",
+   "asal": "rendis#84",
+   "keluarga": [],
+   "judul": [
+    43.2,
+    168,
+    410.0,
+    64.32000000000001,
+    3
+   ],
+   "peta": null,
+   "struktur": [
+    "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+    "Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)",
+    "Kepala Badan Nasional Penanggulangan Bencana",
+    "117",
+    "Graha BNPB, Jl. Pramuka Kav. 38, Jakarta Timur 13120",
+    "021 2982 7793",
+    "persuratan@bnpb.go.id",
+    "www.bnpb.go.id",
+    "Satu Data Bencana",
+    "@BNPB_Indonesia",
+    "@infoBencanaBNPB",
+    "BNPB Indonesia",
+    "@bnpbindonesia",
+    "© 2026 Badan Nasional Penanggulangan Bencana",
+    "Ketangguhan Bangsa dalam Menghadapi Bencana"
+   ],
+   "warna": [
+    [
+     "00499D",
+     "aksen"
+    ],
+    [
+     "051C2C",
+     "inti"
+    ],
+    [
+     "1A1A1A",
+     "inti"
+    ],
+    [
+     "2E3440",
+     "inti"
+    ],
+    [
+     "6B7280",
+     "inti"
+    ],
+    [
+     "7F93AA",
+     "garis"
+    ],
+    [
+     "E6EAF0",
+     "garis"
+    ],
+    [
+     "E6EAF0",
+     "permukaan"
+    ],
+    [
+     "FFFFFF",
+     "inti"
+    ]
+   ],
+   "judul_spek": "",
+   "pesan": null,
+   "pembatas": false,
+   "kontras": null,
+   "jenis_slide": null,
+   "judul_bentuk": null,
+   "seri": null,
+   "visual": [],
+   "gambar": [
+    "foto",
+    "logo",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "ikon",
+    "logo"
+   ],
+   "panel": [],
+   "terisi": [],
+   "naik": 0,
+   "subjudul": null
+  }
+ ],
+ "angka": [
+  {
+   "kunci": "turunan:rendis#1#kredit:logistik-sumbar.jpg",
+   "tampil": "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+   "nilai": null,
+   "naskah": "rendis#1",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data BNPB dari Wikimedia Commons, atribusi foto",
+   "dari": []
+  },
+  {
+   "kunci": "aceh.tot",
+   "opsi": "|",
+   "tampil": "198",
+   "nilai": 198,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#4"
+  },
+  {
+   "kunci": "aceh.n",
+   "opsi": "|",
+   "tampil": "23",
+   "nilai": 23,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#4"
+  },
+  {
+   "kunci": "aceh.naik",
+   "opsi": "|",
+   "tampil": "15",
+   "nilai": 15,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#5"
+  },
+  {
+   "kunci": "sumatera-utara.tot",
+   "opsi": "|",
+   "tampil": "199",
+   "nilai": 199,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#6"
+  },
+  {
+   "kunci": "sumatera-utara.n",
+   "opsi": "|",
+   "tampil": "33",
+   "nilai": 33,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#6"
+  },
+  {
+   "kunci": "sumatera-utara.naik",
+   "opsi": "|",
+   "tampil": "23",
+   "nilai": 23,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#7"
+  },
+  {
+   "kunci": "sumatera-barat.tot",
+   "opsi": "|",
+   "tampil": "130",
+   "nilai": 130,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#8"
+  },
+  {
+   "kunci": "sumatera-barat.n",
+   "opsi": "|",
+   "tampil": "19",
+   "nilai": 19,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#8"
+  },
+  {
+   "kunci": "sumatera-barat.naik",
+   "opsi": "|",
+   "tampil": "11",
+   "nilai": 11,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#9"
+  },
+  {
+   "kunci": "riau.tot",
+   "opsi": "|",
+   "tampil": "124",
+   "nilai": 124,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#10"
+  },
+  {
+   "kunci": "riau.n",
+   "opsi": "|",
+   "tampil": "12",
+   "nilai": 12,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#10"
+  },
+  {
+   "kunci": "riau.naik",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#11"
+  },
+  {
+   "kunci": "jambi.tot",
+   "opsi": "|",
+   "tampil": "66",
+   "nilai": 66,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#12"
+  },
+  {
+   "kunci": "jambi.n",
+   "opsi": "|",
+   "tampil": "11",
+   "nilai": 11,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#12"
+  },
+  {
+   "kunci": "jambi.naik",
+   "opsi": "|",
+   "tampil": "9",
+   "nilai": 9,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#13"
+  },
+  {
+   "kunci": "sumatera-selatan.tot",
+   "opsi": "|",
+   "tampil": "104",
+   "nilai": 104,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#14"
+  },
+  {
+   "kunci": "sumatera-selatan.n",
+   "opsi": "|",
+   "tampil": "17",
+   "nilai": 17,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#14"
+  },
+  {
+   "kunci": "sumatera-selatan.naik",
+   "opsi": "|",
+   "tampil": "12",
+   "nilai": 12,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#15"
+  },
+  {
+   "kunci": "bengkulu.tot",
+   "opsi": "|",
+   "tampil": "32",
+   "nilai": 32,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#16"
+  },
+  {
+   "kunci": "bengkulu.n",
+   "opsi": "|",
+   "tampil": "10",
+   "nilai": 10,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#16"
+  },
+  {
+   "kunci": "bengkulu.naik",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#17"
+  },
+  {
+   "kunci": "lampung.tot",
+   "opsi": "|",
+   "tampil": "77",
+   "nilai": 77,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#18"
+  },
+  {
+   "kunci": "lampung.n",
+   "opsi": "|",
+   "tampil": "15",
+   "nilai": 15,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#18"
+  },
+  {
+   "kunci": "lampung.naik",
+   "opsi": "|",
+   "tampil": "11",
+   "nilai": 11,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#19"
+  },
+  {
+   "kunci": "kepulauan-bangka-belitung.tot",
+   "opsi": "|",
+   "tampil": "55",
+   "nilai": 55,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#20"
+  },
+  {
+   "kunci": "kepulauan-bangka-belitung.n",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#20"
+  },
+  {
+   "kunci": "kepulauan-bangka-belitung.naik",
+   "opsi": "|",
+   "tampil": "3",
+   "nilai": 3,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#21"
+  },
+  {
+   "kunci": "kepulauan-riau.tot",
+   "opsi": "|",
+   "tampil": "82",
+   "nilai": 82,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#22"
+  },
+  {
+   "kunci": "kepulauan-riau.n",
+   "opsi": "|",
+   "tampil": "7",
+   "nilai": 7,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#22"
+  },
+  {
+   "kunci": "kepulauan-riau.naik",
+   "opsi": "|",
+   "tampil": "4",
+   "nilai": 4,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#23"
+  },
+  {
+   "kunci": "jawa-barat.tot",
+   "opsi": "|",
+   "tampil": "679",
+   "nilai": 679,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#25"
+  },
+  {
+   "kunci": "jawa-barat.n",
+   "opsi": "|",
+   "tampil": "26",
+   "nilai": 26,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#25"
+  },
+  {
+   "kunci": "jawa-barat.naik",
+   "opsi": "|",
+   "tampil": "8",
+   "nilai": 8,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#26"
+  },
+  {
+   "kunci": "jawa-tengah.tot",
+   "opsi": "|",
+   "tampil": "686",
+   "nilai": 686,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#27"
+  },
+  {
+   "kunci": "jawa-tengah.n",
+   "opsi": "|",
+   "tampil": "35",
+   "nilai": 35,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#27"
+  },
+  {
+   "kunci": "jawa-tengah.naik",
+   "opsi": "|",
+   "tampil": "14",
+   "nilai": 14,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#28"
+  },
+  {
+   "kunci": "d-i-yogyakarta.tot",
+   "opsi": "|",
+   "tampil": "64",
+   "nilai": 64,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#29"
+  },
+  {
+   "kunci": "d-i-yogyakarta.n",
+   "opsi": "|",
+   "tampil": "5",
+   "nilai": 5,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#29"
+  },
+  {
+   "kunci": "jawa-timur.tot",
+   "opsi": "|",
+   "tampil": "410",
+   "nilai": 410,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#31"
+  },
+  {
+   "kunci": "jawa-timur.n",
+   "opsi": "|",
+   "tampil": "38",
+   "nilai": 38,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#31"
+  },
+  {
+   "kunci": "jawa-timur.naik",
+   "opsi": "|",
+   "tampil": "17",
+   "nilai": 17,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#32"
+  },
+  {
+   "kunci": "banten.tot",
+   "opsi": "|",
+   "tampil": "93",
+   "nilai": 93,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#33"
+  },
+  {
+   "kunci": "banten.n",
+   "opsi": "|",
+   "tampil": "8",
+   "nilai": 8,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#33"
+  },
+  {
+   "kunci": "banten.naik",
+   "opsi": "|",
+   "tampil": "2",
+   "nilai": 2,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#34"
+  },
+  {
+   "kunci": "kalimantan-barat.tot",
+   "opsi": "|",
+   "tampil": "66",
+   "nilai": 66,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#36"
+  },
+  {
+   "kunci": "kalimantan-barat.n",
+   "opsi": "|",
+   "tampil": "14",
+   "nilai": 14,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#36"
+  },
+  {
+   "kunci": "kalimantan-barat.naik",
+   "opsi": "|",
+   "tampil": "8",
+   "nilai": 8,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#37"
+  },
+  {
+   "kunci": "kalimantan-tengah.tot",
+   "opsi": "|",
+   "tampil": "100",
+   "nilai": 100,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#38"
+  },
+  {
+   "kunci": "kalimantan-tengah.n",
+   "opsi": "|",
+   "tampil": "14",
+   "nilai": 14,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#38"
+  },
+  {
+   "kunci": "kalimantan-tengah.naik",
+   "opsi": "|",
+   "tampil": "7",
+   "nilai": 7,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#39"
+  },
+  {
+   "kunci": "kalimantan-selatan.tot",
+   "opsi": "|",
+   "tampil": "171",
+   "nilai": 171,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#40"
+  },
+  {
+   "kunci": "kalimantan-selatan.n",
+   "opsi": "|",
+   "tampil": "13",
+   "nilai": 13,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#40"
+  },
+  {
+   "kunci": "kalimantan-selatan.naik",
+   "opsi": "|",
+   "tampil": "8",
+   "nilai": 8,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#41"
+  },
+  {
+   "kunci": "kalimantan-timur.tot",
+   "opsi": "|",
+   "tampil": "120",
+   "nilai": 120,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#42"
+  },
+  {
+   "kunci": "kalimantan-timur.n",
+   "opsi": "|",
+   "tampil": "10",
+   "nilai": 10,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#42"
+  },
+  {
+   "kunci": "kalimantan-timur.naik",
+   "opsi": "|",
+   "tampil": "4",
+   "nilai": 4,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#43"
+  },
+  {
+   "kunci": "kalimantan-utara.tot",
+   "opsi": "|",
+   "tampil": "33",
+   "nilai": 33,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#44"
+  },
+  {
+   "kunci": "kalimantan-utara.n",
+   "opsi": "|",
+   "tampil": "5",
+   "nilai": 5,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#44"
+  },
+  {
+   "kunci": "kalimantan-utara.naik",
+   "opsi": "|",
+   "tampil": "2",
+   "nilai": 2,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#45"
+  },
+  {
+   "kunci": "sulawesi-utara.tot",
+   "opsi": "|",
+   "tampil": "34",
+   "nilai": 34,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#47"
+  },
+  {
+   "kunci": "sulawesi-utara.n",
+   "opsi": "|",
+   "tampil": "15",
+   "nilai": 15,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#47"
+  },
+  {
+   "kunci": "sulawesi-utara.naik",
+   "opsi": "|",
+   "tampil": "11",
+   "nilai": 11,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#48"
+  },
+  {
+   "kunci": "sulawesi-tengah.tot",
+   "opsi": "|",
+   "tampil": "84",
+   "nilai": 84,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#49"
+  },
+  {
+   "kunci": "sulawesi-tengah.n",
+   "opsi": "|",
+   "tampil": "13",
+   "nilai": 13,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#49"
+  },
+  {
+   "kunci": "sulawesi-tengah.naik",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#50"
+  },
+  {
+   "kunci": "sulawesi-selatan.tot",
+   "opsi": "|",
+   "tampil": "175",
+   "nilai": 175,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#51"
+  },
+  {
+   "kunci": "sulawesi-selatan.n",
+   "opsi": "|",
+   "tampil": "24",
+   "nilai": 24,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#51"
+  },
+  {
+   "kunci": "sulawesi-selatan.naik",
+   "opsi": "|",
+   "tampil": "19",
+   "nilai": 19,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#52"
+  },
+  {
+   "kunci": "sulawesi-tenggara.tot",
+   "opsi": "|",
+   "tampil": "38",
+   "nilai": 38,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#53"
+  },
+  {
+   "kunci": "sulawesi-tenggara.n",
+   "opsi": "|",
+   "tampil": "17",
+   "nilai": 17,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#53"
+  },
+  {
+   "kunci": "sulawesi-tenggara.naik",
+   "opsi": "|",
+   "tampil": "10",
+   "nilai": 10,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#54"
+  },
+  {
+   "kunci": "gorontalo.tot",
+   "opsi": "|",
+   "tampil": "34",
+   "nilai": 34,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#55"
+  },
+  {
+   "kunci": "gorontalo.n",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#55"
+  },
+  {
+   "kunci": "gorontalo.naik",
+   "opsi": "|",
+   "tampil": "5",
+   "nilai": 5,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#56"
+  },
+  {
+   "kunci": "sulawesi-barat.tot",
+   "opsi": "|",
+   "tampil": "26",
+   "nilai": 26,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#57"
+  },
+  {
+   "kunci": "sulawesi-barat.n",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#57"
+  },
+  {
+   "kunci": "sulawesi-barat.naik",
+   "opsi": "|",
+   "tampil": "3",
+   "nilai": 3,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#58"
+  },
+  {
+   "kunci": "maluku.tot",
+   "opsi": "|",
+   "tampil": "37",
+   "nilai": 37,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#60"
+  },
+  {
+   "kunci": "maluku.n",
+   "opsi": "|",
+   "tampil": "11",
+   "nilai": 11,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#60"
+  },
+  {
+   "kunci": "maluku.naik",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#61"
+  },
+  {
+   "kunci": "maluku-utara.tot",
+   "opsi": "|",
+   "tampil": "45",
+   "nilai": 45,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#62"
+  },
+  {
+   "kunci": "maluku-utara.n",
+   "opsi": "|",
+   "tampil": "10",
+   "nilai": 10,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#62"
+  },
+  {
+   "kunci": "maluku-utara.naik",
+   "opsi": "|",
+   "tampil": "9",
+   "nilai": 9,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#63"
+  },
+  {
+   "kunci": "papua.tot",
+   "opsi": "|",
+   "tampil": "14",
+   "nilai": 14,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#65"
+  },
+  {
+   "kunci": "papua.n",
+   "opsi": "|",
+   "tampil": "9",
+   "nilai": 9,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#65"
+  },
+  {
+   "kunci": "papua.naik",
+   "opsi": "|",
+   "tampil": "4",
+   "nilai": 4,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#66"
+  },
+  {
+   "kunci": "papua-barat.tot",
+   "opsi": "|",
+   "tampil": "8",
+   "nilai": 8,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#67"
+  },
+  {
+   "kunci": "papua-barat.n",
+   "opsi": "|",
+   "tampil": "7",
+   "nilai": 7,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#67"
+  },
+  {
+   "kunci": "papua-barat.naik",
+   "opsi": "|",
+   "tampil": "4",
+   "nilai": 4,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#68"
+  },
+  {
+   "kunci": "papua-selatan.tot",
+   "opsi": "|",
+   "tampil": "1",
+   "nilai": 1,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#69"
+  },
+  {
+   "kunci": "papua-selatan.n",
+   "opsi": "|",
+   "tampil": "3",
+   "nilai": 3,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#69"
+  },
+  {
+   "kunci": "papua-selatan.naik",
+   "opsi": "|",
+   "tampil": "2",
+   "nilai": 2,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#70"
+  },
+  {
+   "kunci": "papua-tengah.tot",
+   "opsi": "|",
+   "tampil": "3",
+   "nilai": 3,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#71"
+  },
+  {
+   "kunci": "papua-tengah.n",
+   "opsi": "|",
+   "tampil": "8",
+   "nilai": 8,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#71"
+  },
+  {
+   "kunci": "papua-tengah.naik",
+   "opsi": "|",
+   "tampil": "4",
+   "nilai": 4,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#72"
+  },
+  {
+   "kunci": "papua-pegunungan.tot",
+   "opsi": "|",
+   "tampil": "3",
+   "nilai": 3,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#73"
+  },
+  {
+   "kunci": "papua-pegunungan.n",
+   "opsi": "|",
+   "tampil": "7",
+   "nilai": 7,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#73"
+  },
+  {
+   "kunci": "papua-pegunungan.naik",
+   "opsi": "|",
+   "tampil": "4",
+   "nilai": 4,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#74"
+  },
+  {
+   "kunci": "papua-barat-daya.tot",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#75"
+  },
+  {
+   "kunci": "papua-barat-daya.n",
+   "opsi": "|",
+   "tampil": "6",
+   "nilai": 6,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#75"
+  },
+  {
+   "kunci": "papua-barat-daya.naik",
+   "opsi": "|",
+   "tampil": "3",
+   "nilai": 3,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#76"
+  },
+  {
+   "kunci": "bali.tot",
+   "opsi": "|",
+   "tampil": "67",
+   "nilai": 67,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#78"
+  },
+  {
+   "kunci": "bali.n",
+   "opsi": "|",
+   "tampil": "9",
+   "nilai": 9,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#78"
+  },
+  {
+   "kunci": "bali.naik",
+   "opsi": "|",
+   "tampil": "4",
+   "nilai": 4,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#79"
+  },
+  {
+   "kunci": "nusa-tenggara-barat.tot",
+   "opsi": "|",
+   "tampil": "102",
+   "nilai": 102,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#80"
+  },
+  {
+   "kunci": "nusa-tenggara-barat.n",
+   "opsi": "|",
+   "tampil": "10",
+   "nilai": 10,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#80"
+  },
+  {
+   "kunci": "nusa-tenggara-barat.naik",
+   "opsi": "|",
+   "tampil": "9",
+   "nilai": 9,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#81"
+  },
+  {
+   "kunci": "nusa-tenggara-timur.tot",
+   "opsi": "|",
+   "tampil": "71",
+   "nilai": 71,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#82"
+  },
+  {
+   "kunci": "nusa-tenggara-timur.n",
+   "opsi": "|",
+   "tampil": "22",
+   "nilai": 22,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "naskah": "rendis#82"
+  },
+  {
+   "kunci": "nusa-tenggara-timur.naik",
+   "opsi": "|",
+   "tampil": "14",
+   "nilai": 14,
+   "rendah": null,
+   "tinggi": null,
+   "keyakinan": "resmi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "naskah": "rendis#83"
+  },
+  {
+   "kunci": "turunan:rendis#84#kredit:logistik-sumbar.jpg",
+   "tampil": "Foto: BNPB, pemuatan bantuan ke pesawat TNI AU untuk Sumatera Barat, November 2025",
+   "nilai": null,
+   "naskah": "rendis#84",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data BNPB dari Wikimedia Commons, atribusi foto",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:rendis#84#kontak:call-center",
+   "tampil": "117",
+   "nilai": null,
+   "naskah": "rendis#84",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data BNPB dari Situs resmi BNPB, bnpb.go.id",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:rendis#84#kontak:telepon",
+   "tampil": "021 2982 7793",
+   "nilai": null,
+   "naskah": "rendis#84",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data BNPB dari Situs resmi BNPB, bnpb.go.id",
+   "dari": []
+  }
+ ],
+ "catatan": [
+  [
+   "rendis#1",
+   "judul_baris",
+   3
+  ],
+  [
+   "rendis#4",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#5",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#6",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#7",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#8",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#9",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#10",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#11",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#12",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#13",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#14",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#15",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#16",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#17",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#18",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#19",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#20",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#21",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#22",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#23",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#25",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#26",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#27",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#28",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#29",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#30",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#31",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#32",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#33",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#34",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#36",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#37",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#38",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#39",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#40",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#41",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#42",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#43",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#44",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#45",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#47",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#48",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#49",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#50",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#51",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#52",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#53",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#54",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#55",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#56",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#57",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#58",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#60",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#61",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#62",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#63",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#65",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#66",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#67",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#68",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#69",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#70",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#71",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#72",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#73",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#74",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#75",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#76",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#78",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#79",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#80",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#81",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#82",
+   "judul_baris",
+   1
+  ],
+  [
+   "rendis#83",
+   "judul_baris",
+   1
+  ]
+ ],
+ "keputusan": [],
+ "peringatan": [],
+ "masukan": {
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\logo-bersama\\kris.png": "d0c25d345951e4c4a3e4444be49d0a41bf58ce3ad1d2be1cc78608ad51ab0c25",
+  "C:\\Users\\USER\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\templat-bnpb.pptx": "acf66a00eb40f6c1e49e9baed26e2b7837924ab78d56061c797f2da8bba94262",
+  "..\\data\\angka.json": "ee3f28120970e70ffaa8c39d0ddfa2f7a702aaeffcf5ae6e1126261653ee795f",
+  "..\\foto\\g-aceh-logpal.png": "6c2f5617d92d09dffdbb33bbeb7b47e3f95ecd820815040421d3e3bc31045a1b",
+  "..\\foto\\g-aceh-peta.png": "b9f9cb6b864ca303058d67898df6969dce307450d9474d8cb6bb99f48a9d758b",
+  "..\\foto\\g-bali-logpal.png": "2607d913a350f4305f746063d2cd4bd39d2e4c6a6f3f11a65c7b27d80a988414",
+  "..\\foto\\g-bali-peta.png": "f0c821ebc70b046d23ac7f566ca643c3c1bfadfbc86203a2c588924023cb73f4",
+  "..\\foto\\g-banten-logpal.png": "33f64273effea530b1ceac1aecaf519d69c882db27c25de1acc2f243b58dfaca",
+  "..\\foto\\g-banten-peta.png": "83db7283bb0d8578fe96e742b9a2fe9bcebba8e822323347abc3dd1c02673bd0",
+  "..\\foto\\g-bengkulu-logpal.png": "17b477d07fe31db30e7502d2a6727338604245d5313d8e90e4f5eaed89eec4f4",
+  "..\\foto\\g-bengkulu-peta.png": "3906c10e0a760b6529afd4d6afd774691d4220c00e8ea3874c0f9d9505baaa6b",
+  "..\\foto\\g-d-i-yogyakarta-logpal.png": "849fb7ee8258328331bf9a0ac4d78c3fe29952787221b8f7b4c63d6e6efb405d",
+  "..\\foto\\g-d-i-yogyakarta-peta.png": "e9151bf6d7fb7efa42ea706f591e40947ba51fc6fb26e0e5ce1a78c5a182ecf8",
+  "..\\foto\\g-gorontalo-logpal.png": "f8fc937158205ec0c353d925be58aaff005b9b577b746827a51ba8aa4f6d3516",
+  "..\\foto\\g-gorontalo-peta.png": "3e62cb24eb671255d0759039571ecf7ef150e66e39de6cf83344fc5283a2a083",
+  "..\\foto\\g-jambi-logpal.png": "977f43eae4aee09182079f0ef880f9a5b246282314451823ec93f5d6a76f5753",
+  "..\\foto\\g-jambi-peta.png": "0457971e1d32f52a3c6d99dbd8662f3d26e5a71894d30c5c588048196032ba00",
+  "..\\foto\\g-jawa-barat-logpal.png": "74b22603cbe2e7dcb8256c109a6e4e73d48cdefcf9f5477b62827ea94ef6a193",
+  "..\\foto\\g-jawa-barat-peta.png": "440406229ab152fe9c49d2c9f83e3436c6e6f51e3fc6815c9a890a8c3b85de19",
+  "..\\foto\\g-jawa-tengah-logpal.png": "27efa958712c6aaeb310c39ee331b537d2fc6e8ab15769199dae4659896563bf",
+  "..\\foto\\g-jawa-tengah-peta.png": "f6b6791d67fe81bcc87671599296109d1146c3a8c6ef32d4ee41e5a3c9f93da3",
+  "..\\foto\\g-jawa-timur-logpal.png": "76dfd6500403446cca7a51bdec28865688a27e623f6e4fc47b8d7ed94328d984",
+  "..\\foto\\g-jawa-timur-peta.png": "5a3d513a50276d3108c9e7cafea663988d1b443c53b9b6b0305db163f7291017",
+  "..\\foto\\g-kalimantan-barat-logpal.png": "67eb880d7dad511df840125a670dcc80365964911c01cb06a5189b2058c0789b",
+  "..\\foto\\g-kalimantan-barat-peta.png": "55af90735cacc5547c3dbd5be3e845f13cda1e42b3cface1cdb7192cab33a7e8",
+  "..\\foto\\g-kalimantan-selatan-logpal.png": "4c91a185a7e4faa2e0c55cc7938130ac1c6ee7555e4f5d8e10e7c8c8aa42d80b",
+  "..\\foto\\g-kalimantan-selatan-peta.png": "6f66bd3899c72eaf5da6b30dbc35f422179e8129de6fed9828e9036af3ad6dad",
+  "..\\foto\\g-kalimantan-tengah-logpal.png": "b3a0c297e0514dc7d30a79071531b9972cb2ea810c115b171e5ef10422e2ba64",
+  "..\\foto\\g-kalimantan-tengah-peta.png": "0911069a6526c9644b51ea9074420dd1b1da49546be593615fdc2bd4fd3560a5",
+  "..\\foto\\g-kalimantan-timur-logpal.png": "ada5db5c71f9fd318cca4af56d711cd66422dbc6eed50c38558d1771526ee976",
+  "..\\foto\\g-kalimantan-timur-peta.png": "aee21c658b236b75ed13e3275a5ba8fe699e69d1cd370c08883feca75a2866e0",
+  "..\\foto\\g-kalimantan-utara-logpal.png": "b59af918a7d560acbde589755d055169e4e2b04a8d1530dd36854abc2a91ef83",
+  "..\\foto\\g-kalimantan-utara-peta.png": "76e07db72eac9ab6e536430af8b6c35769a16d041faf68c8220a9df16cf2e772",
+  "..\\foto\\g-kepulauan-bangka-belitung-logpal.png": "58e7525f62c0a39cc7d930f601e78965487c0ac97e8a1ebe98fd597eecaad043",
+  "..\\foto\\g-kepulauan-bangka-belitung-peta.png": "f23758659ea35c7263b079062f325d87f7767f8f174c82d1fcec699282d93a0e",
+  "..\\foto\\g-kepulauan-riau-logpal.png": "20ea804d77eb5474fa4940f01f7f1f51932d5227c0d59dcf385cf991d88531b6",
+  "..\\foto\\g-kepulauan-riau-peta.png": "d570f9b3a0dbeae82743124575ac839889a21e86106295623ac343085fe45609",
+  "..\\foto\\g-lampung-logpal.png": "66034eebf6c3f57b194ddee62ad376ab6317c09b5955cc2383ca7d5217e001fd",
+  "..\\foto\\g-lampung-peta.png": "97e9cc1150011d3888d609e9edda136ec7d87ecd69b54c9de5e69ae88a4d0151",
+  "..\\foto\\g-maluku-logpal.png": "ee0b7aa1990ad20db24af93dd2b45918257e3fc04d6a5280c70d720234eafb6c",
+  "..\\foto\\g-maluku-peta.png": "eef62d397bb7da4d954987a6f05eccda2f0ee99cca3a60a62fc5d582ce113f60",
+  "..\\foto\\g-maluku-utara-logpal.png": "95ee7a1ec2a0f43fd08c9bf37be6b8cbc42eb8404306db98530ce6e70896c6c0",
+  "..\\foto\\g-maluku-utara-peta.png": "cf3435c8260fc5872a9530cc1944004d996a735e177ca00e1b738542a2f03139",
+  "..\\foto\\g-nusa-tenggara-barat-logpal.png": "e28ac266c0148a9552082840dd4e855b35c10d49121ad1225b11aae54c3b428e",
+  "..\\foto\\g-nusa-tenggara-barat-peta.png": "fa7dcbcb2f940dc32978d7d1972c0bb5ae3a893542d16e578dc41a5b7834b9fd",
+  "..\\foto\\g-nusa-tenggara-timur-logpal.png": "d939282edc8670dbb77807c24761887440435531c7931d6a18031d5f45b3bc46",
+  "..\\foto\\g-nusa-tenggara-timur-peta.png": "7191d138f19d32ef90e02cffba410d165b5d32725c2ac5d2387aecb0e69d17a2",
+  "..\\foto\\g-papua-barat-daya-logpal.png": "d14185bd9dae81bd9427eea1d0836f7d985e1edf18fdb10a522a6a17951983fe",
+  "..\\foto\\g-papua-barat-daya-peta.png": "21fe96334eca13381201376caea34d5a206ea2d5d5bc0968f9b5b5b094d0268e",
+  "..\\foto\\g-papua-barat-logpal.png": "facea123e76b575e234d24a6762dbad7ca6ed5656a56efd8183e5263f59bb537",
+  "..\\foto\\g-papua-barat-peta.png": "ef2dfba8f48ae680abc0abcaf95f724cfee6b96d06a3f581e6be873522e110cf",
+  "..\\foto\\g-papua-logpal.png": "33f0f1785653b39618276317531c774c2e4d3160ae2c14acea27c9f30a26c385",
+  "..\\foto\\g-papua-pegunungan-logpal.png": "bdd7086f96ff284321d42f059c0947bd7ed6fd3da08a7056ce14d9494176aed2",
+  "..\\foto\\g-papua-pegunungan-peta.png": "ee11ac3349593c3fe8d941c8ab0c6f33156aa608f891ecd541d06099b574a9a7",
+  "..\\foto\\g-papua-peta.png": "d51e2c36d566586d9d0e93df8b5d1f94e95d619a4cea55ffc6436ae87f782a3c",
+  "..\\foto\\g-papua-selatan-logpal.png": "9bbc07bbc053f37b0211028c3a61e054be845a1e34d1ea7e310afc7b6b2a429c",
+  "..\\foto\\g-papua-selatan-peta.png": "92a94cb9768dce200cb4886cd13c6b87c88df775caafd8e94506b01386c820ab",
+  "..\\foto\\g-papua-tengah-logpal.png": "84a53f0c94ae57a6f349c88870923db042ad1c122550268c81b19b979b0fbd6d",
+  "..\\foto\\g-papua-tengah-peta.png": "58c9b491671495272e5b540f559412ba84868241bbf86c46d73e7af238979eaa",
+  "..\\foto\\g-riau-logpal.png": "a7a625f4878bff2ad9d3ffc349961681868b9b8b05276f34fed2a875a1fa8abf",
+  "..\\foto\\g-riau-peta.png": "7b13ae801b1958ceee9d90c831f5bec4e3acaf46b3fdfaeb1bbf9f0aa1b67097",
+  "..\\foto\\g-sulawesi-barat-logpal.png": "0414d27e88dbae61a6825b5afac5bef221d9c92b2f8f8455d37504fb9fe66f97",
+  "..\\foto\\g-sulawesi-barat-peta.png": "d6ae451ff354756f8a681535b7bd27d88947a7c57bf2b9fcbcb974e1c7a0ec5a",
+  "..\\foto\\g-sulawesi-selatan-logpal.png": "65abfe1edaf337abd29cb4063ba06ac55fec63dcd379921e8696dc096ec5224e",
+  "..\\foto\\g-sulawesi-selatan-peta.png": "cba7e0ff2d82ca76d60a68e007c48da1f65ad558b437f60f43ade68fcabb27ed",
+  "..\\foto\\g-sulawesi-tengah-logpal.png": "aed5fa03068ee66eff184e2be0a1a4fb3ff5ad49d637952fcb6dbf21d4b02454",
+  "..\\foto\\g-sulawesi-tengah-peta.png": "dc2ee3f2052e9165e528f21f9134e0e2cc79a2f6e5989fa7b4b8914faeb1ced9",
+  "..\\foto\\g-sulawesi-tenggara-logpal.png": "e1f4e800cc85940c9681e1057e2ce5f4f583da2a13adedc3c372b580c0958b3b",
+  "..\\foto\\g-sulawesi-tenggara-peta.png": "8cb27a80b8f0a9d8699eccb0780691a9847ae20b1365fbc667a20b171a9070f3",
+  "..\\foto\\g-sulawesi-utara-logpal.png": "a7b5de6b0a50c82030b6b43a1ef23bca91e1efde642c0b8ebe77f24e1eaa9169",
+  "..\\foto\\g-sulawesi-utara-peta.png": "0f4831e9c0cb4c2d6b3fe2655731f931864efd13845c912d72f275a116266a19",
+  "..\\foto\\g-sumatera-barat-logpal.png": "6e19aa2a5446b57e9df43ae092b3fdd3fa6559d456c67eba4f5ef37ec887babc",
+  "..\\foto\\g-sumatera-barat-peta.png": "9e2fcf0abbcf9f1c5e99b2f7d41c467afdda156acaaef3d12574b24799930d55",
+  "..\\foto\\g-sumatera-selatan-logpal.png": "13190654c1eb61effb0b0fec6933a8bf56c5ac685cf561f91d92695dfbbf2dd2",
+  "..\\foto\\g-sumatera-selatan-peta.png": "3e795f2ef76b6d7c2b176af777594e7dac043b001ee4b3e62c325ae8f4a71adc",
+  "..\\foto\\g-sumatera-utara-logpal.png": "c3903faf495871d36b6117979af92b1bc33ea24e68b38ebf1f90467a0526f8b3",
+  "..\\foto\\g-sumatera-utara-peta.png": "e760cf61db70a96a49f138b41612158673b645858bcea6de258201b982e60907",
+  "..\\foto\\logistik-sumbar.jpg": "f02cc40104a44f1042d8b1b9977e490b5100185864e6f28cafd11685690b7633",
+  "..\\logo\\sumber-bnpb.png": "40625fac249ac73b97d4b25bcd29b48961037a80bf49ae2a789877db29bacb64",
+  "..\\spek\\rendis.json": "ea483e32dbb5089f1f68b9f25dc462627c8e72613ede4ffc0a320f8e3ee1408d",
+  "..\\tema.json": "9f2b16f19c9832ec26a6c3a417fa64c33cc3a2119b037fb0ebae616a96459b26"
+ }
+}

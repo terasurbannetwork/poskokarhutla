@@ -6,7 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-process.env.HOME = fs.mkdtempSync(path.join(os.tmpdir(), "lapor-lokal-"));
+process.env.HOME = process.env.USERPROFILE = fs.mkdtempSync(path.join(os.tmpdir(), "lapor-lokal-"));   // Windows: os.homedir() membaca USERPROFILE, bukan HOME
 const L = await import("../../scripts/lapor/lokal_data.mjs");
 
 test("berkas-uji lalu masuk dengan tautan ketua dan baca berkas", async () => {

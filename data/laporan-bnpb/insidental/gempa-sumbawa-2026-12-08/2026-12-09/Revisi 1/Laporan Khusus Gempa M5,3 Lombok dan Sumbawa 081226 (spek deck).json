@@ -1,0 +1,23 @@
+{
+ "format": "kajian",
+ "pesan_kunci": "Laporan Khusus Gempa Bumi M5,3 Lombok dan Sumbawa, 08-12-2026.",
+ "judul_dokumen": "Laporan Khusus Gempa Bumi M5,3 Lombok dan Sumbawa",
+ "kajian": "rehab",
+ "tanggal": "2026-12-08",
+ "slide": [
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\insidental\\gempa-sumbawa-2026-12-08\\2026-12-09\\Revisi 1\\Laporan Khusus Gempa M5,3 Lombok dan Sumbawa 081226 (isi).pptx",
+   "halaman": 1,
+   "sumber": "BMKG 8 Des 2026; BPBD lewat Pusdalops BNPB; MMI model; penduduk WorldPop 2026"
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\insidental\\gempa-sumbawa-2026-12-08\\2026-12-09\\Revisi 1\\Laporan Khusus Gempa M5,3 Lombok dan Sumbawa 081226 (isi).pptx",
+   "halaman": 2,
+   "sumber": "Model susulan Reasenberg-Jones (USGS); BPBD lewat Pusdalops BNPB; katalog gempa merusak BMKG; logbook Pusdalops"
+  }
+ ],
+ "subjek_dokumen": "Laporan Khusus Gempa Bumi M5,3 Lombok dan Sumbawa",
+ "tanpa_alur": "laporan khusus dua halaman"
+}

@@ -1,0 +1,1107 @@
+[
+ {
+  "slide": 1,
+  "shape": "s1_subjudul",
+  "angka": "ringkasan"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_kpi_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_kpi_hotspot_label",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_kpi_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_kpi_firespot_label",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_kpi_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_kpi_luas_terbakar_label",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_kpi_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_kpi_belum_padam_label",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_kepala_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_kepala_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_kepala_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_kepala_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b1_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b1_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b1_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b1_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b2_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b2_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b2_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b2_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b3_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b3_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b3_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b3_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b4_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b4_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b4_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b4_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b5_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b5_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b5_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b5_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b6_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b6_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b6_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b6_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b7_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b7_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b7_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b7_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b8_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b8_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b8_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b8_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b9_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b9_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b9_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b9_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b10_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b10_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b10_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 1,
+  "shape": "s1_tabel_b10_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_subjudul",
+  "angka": "ringkasan"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_hotspot_d1",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_hotspot_d2",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_hotspot_d3",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_firespot_d1",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_firespot_d2",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_firespot_d3",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_luas_terbakar_d1",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_luas_terbakar_d2",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_luas_terbakar_d3",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_belum_padam_d1",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_belum_padam_d2",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_belum_padam_d3",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_hotspot",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_firespot",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_luas_terbakar",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_kepala_belum_padam",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_hotspot_d1",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_hotspot_d2",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_hotspot_d3",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_firespot_d1",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_firespot_d2",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_firespot_d3",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_luas_terbakar_d1",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_luas_terbakar_d2",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_luas_terbakar_d3",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_belum_padam_d1",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_belum_padam_d2",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_jumlah_belum_padam_d3",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_hotspot_d1",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_hotspot_d1_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_hotspot_d2",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_hotspot_d2_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_hotspot_d3",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_hotspot_d3_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_firespot_d1",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_firespot_d2",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_firespot_d2_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_firespot_d3",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_firespot_d3_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_luas_terbakar_d1",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_luas_terbakar_d1_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_luas_terbakar_d2",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_luas_terbakar_d2_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_luas_terbakar_d3",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_luas_terbakar_d3_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_belum_padam_d1",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_belum_padam_d1_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_belum_padam_d2",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_belum_padam_d2_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_belum_padam_d3",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b1_belum_padam_d3_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_hotspot_d1",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_hotspot_d1_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_hotspot_d2",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_hotspot_d2_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_hotspot_d3",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_hotspot_d3_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_firespot_d1",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_firespot_d1_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_firespot_d2",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_firespot_d2_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_firespot_d3",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_firespot_d3_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_luas_terbakar_d1",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_luas_terbakar_d1_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_luas_terbakar_d2",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_luas_terbakar_d2_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_luas_terbakar_d3",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_luas_terbakar_d3_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_belum_padam_d1",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_belum_padam_d1_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_belum_padam_d2",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_belum_padam_d2_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_belum_padam_d3",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b2_belum_padam_d3_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_hotspot_d1",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_hotspot_d1_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_hotspot_d2",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_hotspot_d2_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_hotspot_d3",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_hotspot_d3_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_firespot_d1",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_firespot_d2",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_firespot_d2_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_firespot_d3",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_luas_terbakar_d1",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_luas_terbakar_d1_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_luas_terbakar_d2",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_luas_terbakar_d2_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_luas_terbakar_d3",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_luas_terbakar_d3_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_belum_padam_d1",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_belum_padam_d1_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_belum_padam_d2",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_belum_padam_d2_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_belum_padam_d3",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b3_belum_padam_d3_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_hotspot_d1",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_hotspot_d1_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_hotspot_d2",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_hotspot_d2_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_hotspot_d3",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_hotspot_d3_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_firespot_d1",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_firespot_d1_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_firespot_d2",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_firespot_d3",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_firespot_d3_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_luas_terbakar_d1",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_luas_terbakar_d1_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_luas_terbakar_d2",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_luas_terbakar_d2_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_luas_terbakar_d3",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_luas_terbakar_d3_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_belum_padam_d1",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_belum_padam_d1_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_belum_padam_d2",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_belum_padam_d2_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_belum_padam_d3",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b4_belum_padam_d3_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_hotspot_d1",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_hotspot_d1_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_hotspot_d2",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_hotspot_d2_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_hotspot_d3",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_hotspot_d3_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_firespot_d1",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_firespot_d1_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_firespot_d2",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_firespot_d2_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_firespot_d3",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_firespot_d3_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_luas_terbakar_d1",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_luas_terbakar_d1_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_luas_terbakar_d2",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_luas_terbakar_d2_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_luas_terbakar_d3",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_luas_terbakar_d3_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_belum_padam_d1",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_belum_padam_d1_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_belum_padam_d2",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_belum_padam_d2_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_belum_padam_d3",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b5_belum_padam_d3_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_hotspot_d1",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_hotspot_d1_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_hotspot_d2",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_hotspot_d2_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_hotspot_d3",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_hotspot_d3_ubah",
+  "angka": "hotspot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_firespot_d1",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_firespot_d1_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_firespot_d2",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_firespot_d3",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_firespot_d3_ubah",
+  "angka": "firespot"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_luas_terbakar_d1",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_luas_terbakar_d1_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_luas_terbakar_d2",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_luas_terbakar_d2_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_luas_terbakar_d3",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_luas_terbakar_d3_ubah",
+  "angka": "luas_terbakar"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_belum_padam_d1",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_belum_padam_d1_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_belum_padam_d2",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_belum_padam_d2_ubah",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_belum_padam_d3",
+  "angka": "belum_padam"
+ },
+ {
+  "slide": 2,
+  "shape": "s2_tabel_b6_belum_padam_d3_ubah",
+  "angka": "belum_padam"
+ }
+]

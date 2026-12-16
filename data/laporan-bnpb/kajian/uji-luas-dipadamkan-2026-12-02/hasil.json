@@ -1,0 +1,154 @@
+{
+ "hari_data": [
+  "2026-10-11",
+  "2026-10-26",
+  "2026-10-27",
+  "2026-10-28",
+  "2026-10-29",
+  "2026-10-30",
+  "2026-10-31",
+  "2026-11-01",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-07",
+  "2026-11-08",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-14",
+  "2026-11-15",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-20",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27"
+ ],
+ "padam_harian_6prov": {
+  "2026-10-11": 451.39,
+  "2026-10-26": 360.68,
+  "2026-10-27": 320.97,
+  "2026-10-28": 201.51,
+  "2026-10-29": 119.57,
+  "2026-10-30": 117.67,
+  "2026-10-31": 88.84,
+  "2026-11-01": 115.19,
+  "2026-11-02": 141.57,
+  "2026-11-03": 164.43,
+  "2026-11-04": 147.29,
+  "2026-11-05": 116.33,
+  "2026-11-07": 96.88,
+  "2026-11-08": 80.23,
+  "2026-11-10": 41.34,
+  "2026-11-11": 39.01,
+  "2026-11-12": 59.61,
+  "2026-11-13": 13.5,
+  "2026-11-14": 33.7,
+  "2026-11-15": 258.4,
+  "2026-11-16": 16.7,
+  "2026-11-17": 30.79,
+  "2026-11-20": 3.0,
+  "2026-11-22": 8.0,
+  "2026-11-23": 2.83,
+  "2026-11-24": 0.02,
+  "2026-11-25": 0.59,
+  "2026-11-26": 3.5,
+  "2026-11-27": 3.0
+ },
+ "prov": {
+  "61": {
+   "nama": "Kalimantan Barat",
+   "klaim_ha": 51108,
+   "hotspot_1jan_11okt": 168705,
+   "n_hari_rasio": 6,
+   "rasio_ha_per_titik_median": 0.0418,
+   "estimasi_ha": 7056,
+   "selang95": [
+    4591,
+    10064
+   ],
+   "klaim_per_hotspot": 0.3029,
+   "kelipatan_klaim_vs_estimasi": 7.2
+  },
+  "62": {
+   "nama": "Kalimantan Tengah",
+   "klaim_ha": 22780,
+   "hotspot_1jan_11okt": 251329,
+   "n_hari_rasio": 14,
+   "rasio_ha_per_titik_median": 0.0476,
+   "estimasi_ha": 11964,
+   "selang95": [
+    6235,
+    18621
+   ],
+   "klaim_per_hotspot": 0.0906,
+   "kelipatan_klaim_vs_estimasi": 1.9
+  },
+  "63": {
+   "nama": "Kalimantan Selatan",
+   "klaim_ha": 22034,
+   "hotspot_1jan_11okt": 51942,
+   "n_hari_rasio": 12,
+   "rasio_ha_per_titik_median": 0.0507,
+   "estimasi_ha": 2632,
+   "selang95": [
+    1385,
+    3396
+   ],
+   "klaim_per_hotspot": 0.4242,
+   "kelipatan_klaim_vs_estimasi": 8.4
+  },
+  "14": {
+   "nama": "Riau",
+   "klaim_ha": 20689,
+   "hotspot_1jan_11okt": 13395,
+   "n_hari_rasio": 0,
+   "rasio_ha_per_titik_median": 0.0668,
+   "estimasi_ha": 894,
+   "selang95": [
+    679,
+    1039
+   ],
+   "klaim_per_hotspot": 1.5445,
+   "kelipatan_klaim_vs_estimasi": 23.1
+  },
+  "16": {
+   "nama": "Sumatera Selatan",
+   "klaim_ha": 8402,
+   "hotspot_1jan_11okt": 84483,
+   "n_hari_rasio": 11,
+   "rasio_ha_per_titik_median": 0.1736,
+   "estimasi_ha": 14670,
+   "selang95": [
+    6297,
+    20128
+   ],
+   "klaim_per_hotspot": 0.0995,
+   "kelipatan_klaim_vs_estimasi": 0.6
+  },
+  "15": {
+   "nama": "Jambi",
+   "klaim_ha": 4245,
+   "hotspot_1jan_11okt": 14416,
+   "n_hari_rasio": 5,
+   "rasio_ha_per_titik_median": 0.1859,
+   "estimasi_ha": 2680,
+   "selang95": [
+    1086,
+    4237
+   ],
+   "klaim_per_hotspot": 0.2945,
+   "kelipatan_klaim_vs_estimasi": 1.6
+  }
+ },
+ "klaim_total_6prov": 129258,
+ "estimasi_total_6prov": 39896,
+ "produktivitas_ha_per_personel_hari": 0.00133,
+ "hari_kerja_perlu": 1611
+}

@@ -11,6 +11,7 @@ Berkas ini menang atas semua dokumen lain di folder `peta-situs`.
 | K3 | Pintu Publik dan pintu Warga melapor digabung jadi satu pintu Publik. | "Publik dan warga melapor samain aja digabung" (25 Nov 2026) |
 | K4 | BNPB, BPBD, petugas lapangan, kampus, dan mitra masuk lewat satu halaman `centurisk97.id/masuk`. | "loginnya mereka sama aja via centurisk97.id/masuk" (25 Nov 2026). Dicatat juga sebagai K21 di `data/kajian-bnpb/pintu-masuk/KEPUTUSAN-MASUK.md` (bagian Jawaban pemilik 25 Nov 2026). |
 | K5 | Pekerjaan diurutkan menurut prioritas; paket ini P0. | "kerjakan semua berdasarkan prioritas" (25 Nov 2026) |
+| K6 | Panel kiri staf yang memuat semua halaman (77 butir untuk admin, 11 Des 2026) terlalu banyak. Dalops v2 memakai menu ringkas paling banyak 12 butir (`RINGKAS` di `src/peta_situs.js`); halaman lain tetap terdaftar dan bisa diklik di lipatan "Halaman lain", jadi K1 tetap terpenuhi. Menu lengkap tetap untuk Dalops lama sampai pemilik memutuskan (Q1 paket `dalops-v2`). | "Coba ini loh kayak kebanyakan jadinya user pusing banget"; "waktu itu ada perintah yang unconsciously diacc yang akhirnya nambah banyak bgt dan ga efektif. ECRS yang saya maksud tuh untuk itu" (11 Des 2026). Rincian di `data/kajian-bnpb/dalops-v2/KEPUTUSAN-DALOPS-V2.md` K4-K7. |
 
 ## Keputusan rancangan
 

@@ -7,8 +7,9 @@ import assert from "node:assert/strict";
 import {readFileSync, readdirSync, statSync} from "node:fs";
 import {spawnSync} from "node:child_process";
 import {join} from "node:path";
+import {fileURLToPath} from "node:url";
 
-const AKAR = new URL("../../", import.meta.url).pathname;
+const AKAR = fileURLToPath(new URL("../../", import.meta.url));
 const py = (...a) => spawnSync("python3", ["-I", ...a], {cwd: AKAR, encoding: "utf-8"});
 
 test("self-check misi_udara.py dan zona_terbang.py hijau", () => {

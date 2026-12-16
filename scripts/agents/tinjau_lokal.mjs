@@ -24,6 +24,23 @@ async function berkas(publik, jalur) {
   if (!p.startsWith(publik + path.sep)) return null;   // tolak ../
   try { const s = await fs.stat(p); return s.isFile() ? p : null; } catch { return null; }
 }
+/* Menu staf sebelum registri baru terbit (data/kajian-bnpb/dalops-v2): jawaban hulu GET /api/peta-situs + registri lokal src/peta_situs.js. MURNI.
+   Nama ringkas (menu ringkas Dalops v2) diambil dari registri lokal untuk tiap butir hulu; halaman kembar lokal disisipkan
+   sesudah halaman aslinya HANYA bila halaman asli itu ada di jawaban hulu (HALAMAN_KEMBAR src/peta_situs.js). Hak tetap dari hulu: butir lain tidak pernah ditambahkan. */
+export function tempelMenuLokal(menu, halaman, kembar = {}) {
+  if (!Array.isArray(menu)) return menu;
+  const lokal = new Map(halaman.filter(e => e.pintu === "staf").map(e => [e.rute, e]));
+  const isi = e => ({rute: e.rute, nama: e.nama, ikon: e.ikon, grup: e.grup, induk: e.induk ?? null, ...(e.ringkas ? {ringkas: e.ringkas} : {})});
+  return menu.map(p => p?.pintu !== "staf" || !Array.isArray(p.grup) ? p : {...p, grup: p.grup.map(g => {
+    const butir = [];
+    for (const b of Array.isArray(g?.butir) ? g.butir : []) {
+      const {ringkas: _, ...dasar} = b || {}, e = lokal.get(dasar.rute);
+      butir.push(e?.ringkas ? {...dasar, ringkas: e.ringkas} : dasar);
+      for (const [rute, asli] of Object.entries(kembar)) if (asli === dasar.rute && lokal.has(rute) && !p.grup.some(x => x?.butir?.some(y => y?.rute === rute))) butir.push(isi(lokal.get(rute)));
+    }
+    return {...g, butir};
+  })});
+}
 /* jalur /data/ di mana pun = keluaran pipeline: selalu produksi, salinan di folder kerja bisa basi */
 const jalurData = j => /(^|\/)data\//.test(j);
 
@@ -54,11 +71,14 @@ async function biayaBotLokal(req, res, jalur, H, akar) {
 
 export async function buatServer({hulu = "https://centurisk97.id", akar = AKAR, rute = null} = {}) {
   const publik = path.join(akar, "public");
+  let kembar = {};   // halaman kembar dari registri (modul daun, tanpa impor worker.js)
+  try { ({HALAMAN_KEMBAR: kembar = {}} = await import(pathToFileURL(path.join(akar, "src/peta_situs.js")).href)); } catch { kembar = {}; }
   if (!rute) { try { const w = await import(pathToFileURL(path.join(akar, "src/worker.js")).href);
     /* halaman Ruang Koordinasi dilayani lewat jalur bersih BNPB_BERSIH (/sitrep, /bnpb/logbook, ...), bukan HTML_RUTE */
     /* halaman modul yang dilayani Worker modulnya sendiri (layaniKm, layaniSk, LogPal, SIPPA) */
     const MODUL = [["/kemitraan", "/kemitraan.html"], ["/kemitraan/masuk", "/kemitraan/masuk.html"], ["/kemitraan/daftar", "/kemitraan/daftar.html"], ["/kemitraan/buku", "/kemitraan/buku.html"], ["/kemitraan/panduan", "/kemitraan/panduan.html"], ["/siklus", "/siklus/index.html"], ["/instansi", "/instansi.html"], ["/instansi/logpal", "/logpal/index.html"], ["/instansi/data-bencana", "/bnpb/data-bencana.html"], ["/instansi/dalops", "/bnpb/dalops.html"], ["/pipa", "/pipa/index.html"], ["/masuk", "/masuk.html"], ["/lapor", "/lapor/index.html"]];
-    rute = [...w.HTML_RUTE, ...Object.entries(w.BNPB_BERSIH || {}).map(([k, j]) => [{test: p => p === j || p === j + "/"}, `/bnpb/${k}.html`]),
+    rute = [...w.HTML_RUTE, ...Object.entries(kembar).map(([j, asli]) => [{test: p => p === j || p === j + "/"}, asli + ".html"]),   // halaman kembar = berkas halaman aslinya (Dalops v2 = dalops.html)
+      ...Object.entries(w.BNPB_BERSIH || {}).map(([k, j]) => [{test: p => p === j || p === j + "/"}, `/bnpb/${k}.html`]),
       ...MODUL.map(([j, f]) => [{test: p => p === j || p === j + "/"}, f]),
       [{test: p => /^\/siklus\/[a-z-]+\/?$/.test(p)}, "/siklus/index.html"],   // bagian Siklus satu ruas (/siklus/kejadian, /siklus/paparan, ...) = cangkang yang sama; /siklus/kejadian/KJ-... tetap hulu
       [{test: p => p === "/rumah-rusak" || p === "/rumah-rusak/"}, "/rumah_rusak.html"], [{test: p => p === "/meja" || p === "/meja/"}, "/bnpb/meja.html"],
@@ -135,6 +155,11 @@ export async function buatServer({hulu = "https://centurisk97.id", akar = AKAR, 
       if (kuki.length) keluar["set-cookie"] = kuki;
       const loc = r.headers.get("location"); if (loc) keluar.location = loc.replace(H.origin, asal);
       let isi = Buffer.from(await r.arrayBuffer());
+      /* menu staf: nama ringkas dan halaman kembar dari registri lokal sebelum Worker baru terbit (tempelMenuLokal di atas) */
+      if (r.ok && req.method === "GET" && jalur === "/api/peta-situs") try {
+        const {HALAMAN} = await import(pathToFileURL(path.join(akar, "src/peta_situs.js")).href);
+        isi = Buffer.from(JSON.stringify(tempelMenuLokal(JSON.parse(isi.toString("utf8")), HALAMAN, kembar))); keluar["x-tinjau"] = "lokal-menu";
+      } catch { /* registri lokal gagal dimuat: jawaban hulu apa adanya */ }
       /* keluaran Peluang semai sebelum rutenya terbit (data/kajian-bnpb/semai-awan SA-08): hulu 404 -> data/raw/semai/keluar lokal */
       const semai = r.status === 404 && req.method === "GET" && /^\/api\/operasi\/semai\/berkas\/((?:arsip\/\d{10}\.json)|[a-z_]+(?:_\d{1,2})?\.(?:json|png))$/.exec(jalur);
       if (semai) {

@@ -42,6 +42,12 @@ def pasang(nama=NAMA):
                          ("kw = ((11094415 - 2 * 109728) if V3 else 8359811)", "kw = ((LBR_K - 2 * 109728) if V3 else 8359811)")):   # pemilik 10 Nov: lebar kartu sama dengan peta
                 assert x in kode, x
                 kode = kode.replace(x, y)
+            x = "'gunung': 'gunung_merah'}"   # 4 Des: jenis konflik sosial berikon segitiga awas
+            assert x in kode, x
+            kode = kode.replace(x, "'gunung': 'gunung_merah'}")
+            x = "[(IKK[v[1]], v[3]"
+            assert x in kode, x
+            kode = kode.replace(x, "[(('awas' if j == 'lainnya' else IKK[v[1]]), v[3]")
             x = '    kw = (('
             assert x in kode, x
             kode = kode.replace(x, '    T = kartu_alt(s, T)\n' + x, 1)

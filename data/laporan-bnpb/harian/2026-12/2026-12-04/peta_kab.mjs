@@ -12,7 +12,7 @@ const { nama: NAMA, pw: PW, ph: PH, bbox: b, R, lok: L } = SP;
 const KE = path.resolve(AKAR, SP.ke);
 const GEO = new URL('../../../../../public/geo/', import.meta.url);
 // warna sama dengan JENIS_LAIN yang ditimpa jalan.py 20 Nov (pemilik: banjir, cuaca, gempa "mirip2"); palet tema BNPB
-const WARNA = {banjir: ['#2F86D1', '#B9D6F0'], cuaca: ['#3D6B5A', '#BCD5C9'], angin: ['#3D6B5A', '#BCD5C9'], longsor: ['#A07A32', '#E3D3B0'], gempabumi: ['#4B4F58', '#C8CBD1']};
+const WARNA = {banjir: ['#2F86D1', '#B9D6F0'], cuaca: ['#3D6B5A', '#BCD5C9'], angin: ['#3D6B5A', '#BCD5C9'], longsor: ['#A07A32', '#E3D3B0'], gempabumi: ['#4B4F58', '#C8CBD1'], lainnya: ['#7A2E3B', '#E2C2C8']};
 const polys = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
 const kotak = g => { let k = [999, 999, -999, -999]; for (const p of polys(g)) for (const [x, y] of p[0]) k = [Math.min(k[0], x), Math.min(k[1], y), Math.max(k[2], x), Math.max(k[3], y)]; return k; };
 const kena = k => !(k[2] < b[0] || k[0] > b[2] || k[3] < b[1] || k[1] > b[3]);

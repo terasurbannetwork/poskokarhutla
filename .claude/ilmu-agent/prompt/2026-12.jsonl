@@ -332,3 +332,555 @@
 {"t":"2026-12-15T18:11:31.602+07:00","sesi":"acc89855","prompt":"pake data terbaru di web","label":[],"berkas":[]}
 {"t":"2026-12-16T18:52:09.997+07:00","sesi":"acc89855","prompt":"buat laporan harian karhutla hari ini data sesuaikan dengan web","label":[],"berkas":[]}
 {"t":"2026-12-16T18:57:16.465+07:00","sesi":"acc89855","prompt":"push dan commit","label":[],"berkas":[]}
+{"t":"2026-12-02T16:09:10.756+07:00","sesi":"a2f97e3b","prompt":"udah sampe mana","label":[],"berkas":[]}
+{"t":"2026-12-02T16:36:59.997+07:00","sesi":"a2f97e3b","prompt":"lama banget ini apaan","label":[],"berkas":[]}
+{"t":"2026-12-02T16:40:12.767+07:00","sesi":"81092cca","prompt":"Sy Pandu dari D2 mas,\nPimpinan kami mau hadir Rapat Koordinasi Implementasi Instruksi Presiden Nomor 11 Tahun 2026 tentang Penguatan Penegakan Larangan Pembukaan Lahan dgn Cara Membakar dan Pengendalian karhutla di kalteng. Apa ad update bahan kepala terkait kebijakan/arahan yg terkait🙏🏻\n\nTolong buat","label":[],"berkas":[]}
+{"t":"2026-12-02T16:51:01.011+07:00","sesi":"81092cca","prompt":"Bikin slidenya\n\nPercantik dan bagusin dengan alur yang mengalir. Jangan gunakan frasa/klausa nanggung, instead gunakan kalimat lengkap","label":[],"berkas":[]}
+{"t":"2026-12-02T16:53:48.195+07:00","sesi":"81092cca","prompt":"referensi2 slide ada di folder masterpiece ya","label":[],"berkas":[]}
+{"t":"2026-12-02T17:44:41.279+07:00","sesi":"81092cca","prompt":"Pastiin data hotspotnya udah yang difilter ya","label":[],"berkas":[]}
+{"t":"2026-12-02T17:44:57.344+07:00","sesi":"81092cca","prompt":"kasih icon","label":[],"berkas":[]}
+{"t":"2026-12-02T17:45:18.340+07:00","sesi":"81092cca","prompt":"ini rapihin dan bagusin","label":[],"berkas":[]}
+{"t":"2026-12-02T17:46:10.696+07:00","sesi":"81092cca","prompt":"Di kondisi karhutla coba tambah slide yang ada peta hotspotnya ya\n\nPercantik tampilannya","label":[],"berkas":[]}
+{"t":"2026-12-02T17:47:07.044+07:00","sesi":"81092cca","prompt":"bagusin","label":[],"berkas":[]}
+{"t":"2026-12-02T17:48:08.186+07:00","sesi":"81092cca","prompt":"ini apa saya ga ngerti, kenapa tiba2 ada bahasan kearifan lokal, coba kasih konteks di slidenya","label":[],"berkas":[]}
+{"t":"2026-12-02T17:49:55.530+07:00","sesi":"81092cca","prompt":"watermark nomornya jadi di kanan bawah dengan ukuran lebih besar dan lebih bold tp opacity rendah","label":[],"berkas":[]}
+{"t":"2026-12-02T17:50:40.742+07:00","sesi":"81092cca","prompt":"ini apa maksudnya no context","label":[],"berkas":[]}
+{"t":"2026-12-02T17:51:06.902+07:00","sesi":"81092cca","prompt":"coba buat kolom baru isinya penjelasan","label":[],"berkas":[]}
+{"t":"2026-12-02T17:52:30.097+07:00","sesi":"81092cca","prompt":"jangan cuma ini, cari juga yang lebih \"BNPB\"","label":[],"berkas":[]}
+{"t":"2026-12-02T17:52:59.992+07:00","sesi":"81092cca","prompt":"cari wording yang lebih netral, jangan  terkesan menyuruh langsung buat yg ini","label":[],"berkas":[]}
+{"t":"2026-12-02T17:53:41.174+07:00","sesi":"81092cca","prompt":"1. yakin bagi korporasi doang? apa bagi semua pihak","label":[],"berkas":[]}
+{"t":"2026-12-02T17:53:49.868+07:00","sesi":"81092cca","prompt":"ini masih ada putih2nya","label":[],"berkas":[]}
+{"t":"2026-12-02T17:56:56.735+07:00","sesi":"81092cca","prompt":"Ubah jadi 4 desember","label":[],"berkas":[]}
+{"t":"2026-12-02T17:59:11.549+07:00","sesi":"81092cca","prompt":"Ini ubah jadi\n\nKedeputian Bidang Pencegahan \nBadan Penanggulangan Bencana Nasional","label":[],"berkas":[]}
+{"t":"2026-12-02T18:00:09.099+07:00","sesi":"a2f97e3b","prompt":"ya tambahin gerbangnya","label":[],"berkas":[]}
+{"t":"2026-12-02T18:01:31.037+07:00","sesi":"81092cca","prompt":"agak gedein lagi dikit","label":[],"berkas":[]}
+{"t":"2026-12-02T18:10:02.131+07:00","sesi":"81092cca","prompt":"ini agak keatasin, spacenya kegedean sama yg di atasnya","label":[],"berkas":[]}
+{"t":"2026-12-02T18:10:17.372+07:00","sesi":"81092cca","prompt":"kasih icon","label":[],"berkas":[]}
+{"t":"2026-12-02T18:11:22.143+07:00","sesi":"81092cca","prompt":"provinsi lain tampilin juga batas admnya tapi jangan terlalu standout","label":[],"berkas":[]}
+{"t":"2026-12-02T18:11:42.760+07:00","sesi":"81092cca","prompt":"Labelnya bagusin lagi, ini ga sesuai standar kita","label":[],"berkas":[]}
+{"t":"2026-12-02T18:12:31.648+07:00","sesi":"81092cca","prompt":"tampilkan top 10\n\nGausah pake progress bar\n\nBikin tabel yang cantik dan bagus\n\nIsinya Hotspot dan Luas terbakar","label":["pipa-data"],"berkas":[]}
+{"t":"2026-12-02T18:13:24.608+07:00","sesi":"81092cca","prompt":"ini penjelasannya tetep top 5 ya, pertahankan","label":[],"berkas":[]}
+{"t":"2026-12-02T18:13:25.128+07:00","sesi":"81092cca","prompt":"ini jelek, bagusin","label":[],"berkas":[]}
+{"t":"2026-12-02T18:13:25.587+07:00","sesi":"81092cca","prompt":"pakai simbol matematis","label":[],"berkas":[]}
+{"t":"2026-12-02T18:18:05.829+07:00","sesi":"81092cca","prompt":"Ini spacingnya bikin proporsional\n\nTerus backgroundnya jangan polos, tambahin bg foto dengan gradient transparent","label":[],"berkas":[]}
+{"t":"2026-12-02T18:18:06.272+07:00","sesi":"81092cca","prompt":"ini jelek","label":[],"berkas":[]}
+{"t":"2026-12-02T18:18:06.670+07:00","sesi":"81092cca","prompt":"pastikan header tabel tuh center, ini aturan deck kita","label":[],"berkas":[]}
+{"t":"2026-12-02T18:18:20.045+07:00","sesi":"81092cca","prompt":"cari yang lain","label":[],"berkas":[]}
+{"t":"2026-12-02T18:18:58.106+07:00","sesi":"a2f97e3b","prompt":"apalagi ya","label":[],"berkas":[]}
+{"t":"2026-12-02T18:30:39.508+07:00","sesi":"81092cca","prompt":"Untuk tampilin data sebenernya bagus hotspot apa firespot? Bedanya apa?","label":["pipa-data"],"berkas":[]}
+{"t":"2026-12-02T18:32:40.234+07:00","sesi":"81092cca","prompt":"Ya, tambahkan","label":[],"berkas":[]}
+{"t":"2026-12-02T19:06:34.353+07:00","sesi":"a2f97e3b","prompt":"Ya, cek","label":[],"berkas":[]}
+{"t":"2026-12-02T19:07:28.099+07:00","sesi":"81092cca","prompt":"ini hapus di slide 5","label":[],"berkas":[]}
+{"t":"2026-12-02T19:10:27.277+07:00","sesi":"81092cca","prompt":"** bikin di line baru","label":[],"berkas":[]}
+{"t":"2026-12-02T19:10:27.619+07:00","sesi":"81092cca","prompt":"center","label":[],"berkas":[]}
+{"t":"2026-12-02T19:18:07.130+07:00","sesi":"81092cca","prompt":"luas terbakarnya hapus","label":[],"berkas":[]}
+{"t":"2026-12-02T19:19:18.123+07:00","sesi":"a2f97e3b","prompt":"sambil nunggu, beresin tulisan Pantau Bencana di /lapor","label":[],"berkas":[]}
+{"t":"2026-12-02T19:20:50.541+07:00","sesi":"a2f97e3b","prompt":"Tetap Pantau Bencana","label":[],"berkas":[]}
+{"t":"2026-12-02T19:21:07.306+07:00","sesi":"a2f97e3b","prompt":"eh gimana sih ini sbnrnya masalahnya apa","label":[],"berkas":[]}
+{"t":"2026-12-02T19:21:36.446+07:00","sesi":"a2f97e3b","prompt":"<!-- reply 1 -->\n> 21 Nov 2026 (keputusan K75, paket Lapor Bencana): nama aplikasi \\/lapor ditetapkan \"Pantau Bencana\" (Pelaporan Ancaman dan Tanggap Darurat Bencana). Nama ini menggantikan \"Lapor Bencana\" di /lapor, meja, lacak, bot, dan dokumen.\n> (App note, not part of the quote: The app added one backslash at the start of words or after `>`, as in `\\/tmp` for `/tmp` or `\\\\/x` for `\\/x`, and one hyphen in ultra-think, ultra-code, ultra-plan, and ultra-review. The original text does not have them.)\n\nikuti keputusan terbaru","label":[],"berkas":[]}
+{"t":"2026-12-02T19:22:30.549+07:00","sesi":"81092cca","prompt":"Buatkan naskahnya, judulnya jadi Usulan Naskah\n\nPanjangnya mid ya","label":[],"berkas":[]}
+{"t":"2026-12-02T19:27:11.874+07:00","sesi":"81092cca","prompt":"hapus kalimat permohonan maaf Kepala","label":[],"berkas":[]}
+{"t":"2026-12-02T19:28:52.493+07:00","sesi":"81092cca","prompt":"ini benerin","label":[],"berkas":[]}
+{"t":"2026-12-02T19:55:07.398+07:00","sesi":"81092cca","prompt":"Buat 1 slide lagi, isinya slide 5-7 digabung tapi pake data nasional\n\nPercantik ya","label":[],"berkas":[]}
+{"t":"2026-12-02T20:04:28.288+07:00","sesi":"a2f97e3b","prompt":"Ya, push","label":[],"berkas":[]}
+{"t":"2026-12-02T20:20:16.944+07:00","sesi":"149756a7","prompt":"@\"C:\\Users\\USER\\Desktop\\Paparan Kepala BNPB Kesiapsiagaan Hidromet Basah 301126-3.pdf\"\nini pptnya dimana ya","label":[],"berkas":[]}
+{"t":"2026-12-02T20:21:01.041+07:00","sesi":"149756a7","prompt":"coba cek ini versi yg mana","label":[],"berkas":[]}
+{"t":"2026-12-02T20:39:10.548+07:00","sesi":"149756a7","prompt":"coba liat perbedaannya apa aja","label":[],"berkas":[]}
+{"t":"2026-12-02T20:45:44.601+07:00","sesi":"149756a7","prompt":"berikan ppt revisi terakhir","label":[],"berkas":[]}
+{"t":"2026-12-02T20:48:41.275+07:00","sesi":"81092cca","prompt":"jangan nutupin daerahnya","label":[],"berkas":[]}
+{"t":"2026-12-02T21:27:00.679+07:00","sesi":"81092cca","prompt":"ini kan slide untuk kalteng, coba bikin versi lain, untuk nasional\n\ngambar covernya ganti","label":[],"berkas":[]}
+{"t":"2026-12-02T21:37:15.523+07:00","sesi":"0d5dabba","prompt":"Apakah ada catatan kenapa hotspot diputuskan menggunakan perhitungan yang berbeda dari firespot/sipongi?","label":["pipa-data"],"berkas":[]}
+{"t":"2026-12-02T21:37:42.018+07:00","sesi":"81092cca","prompt":"ini kira2 ada yg lebih jos ga ya?","label":[],"berkas":[]}
+{"t":"2026-12-02T21:38:39.421+07:00","sesi":"81092cca","prompt":"Pakai nomor 1","label":[],"berkas":[]}
+{"t":"2026-12-02T21:40:54.863+07:00","sesi":"81092cca","prompt":"ini ada data terbaru ga ya?","label":[],"berkas":[]}
+{"t":"2026-12-02T21:43:59.283+07:00","sesi":"81092cca","prompt":"<!-- reply 1 -->\n> dari 12 Oktober\n\nada info ga ini cara ngintungnya gimana? dan ada di dokumen apa? apa memang langsung ditulis begitu?\n\nCoba kalau diakumulasiin pake data2 harian jadi berapa, bisa diuji gitu ga ya? misal secara statistik gitu logis ga, coba deep analysis","label":[],"berkas":[]}
+{"t":"2026-12-02T21:44:28.773+07:00","sesi":"a2f97e3b","prompt":"apalagi","label":[],"berkas":[]}
+{"t":"2026-12-02T21:45:54.790+07:00","sesi":"0d5dabba","prompt":"Coba bikin penjelasan singkat untuk ditaro di deck\n\nDefinisi hotspot dan def firespot\n\nJangan terlalu teknikal","label":["pipa-data"],"berkas":[]}
+{"t":"2026-12-02T21:46:36.933+07:00","sesi":"0d5dabba","prompt":"kepanjangan","label":[],"berkas":[]}
+{"t":"2026-12-02T21:47:16.116+07:00","sesi":"0d5dabba","prompt":"kata2 blm tentu kebakaran jangan\n\npake alesan yang lebih kuat dong misal untuk mendeteksi gambut yang xxx atau apa gitu\n\npinter dikit deh kamu","label":[],"berkas":[]}
+{"t":"2026-12-02T21:48:59.682+07:00","sesi":"0d5dabba","prompt":"ada kata2 identifikasi api yang terbakar di lahan gambut xx\n\nsatu lokasi xxx gausah","label":[],"berkas":[]}
+{"t":"2026-12-02T21:50:35.986+07:00","sesi":"81092cca","prompt":"Tambahin ini di bagian sini, percantik. mungkin pakai 2 card bericon\n\nheight/widthnya pastiin proporsionalya, spacingnya juga\n\n[tempelan 306 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-02T21:53:09.161+07:00","sesi":"c0684bb3","prompt":"@\"C:\\Users\\USER\\Desktop\\Und-136 FGD Penguatan Alur Koordinasi Operasional EWS Banjir.pdf\"\napa yang harus saya pahami atau persiapkan?","label":["banjir"],"berkas":[]}
+{"t":"2026-12-02T21:57:57.959+07:00","sesi":"81092cca","prompt":"<!-- reply 1 -->\n> Hasil uji dengan data harian resmi\n\nberikan kesimpulan rinkas jdnya gimana","label":[],"berkas":[]}
+{"t":"2026-12-02T21:58:37.860+07:00","sesi":"81092cca","prompt":"kepanjangan","label":[],"berkas":[]}
+{"t":"2026-12-02T21:58:54.797+07:00","sesi":"81092cca","prompt":"terus ada data sampai november?","label":[],"berkas":[]}
+{"t":"2026-12-02T21:59:33.869+07:00","sesi":"81092cca","prompt":"masuk akal ga?","label":[],"berkas":[]}
+{"t":"2026-12-02T22:01:08.494+07:00","sesi":"81092cca","prompt":"gausah ubah apa2 dlu aja selain ini hapus","label":[],"berkas":[]}
+{"t":"2026-12-02T22:02:33.462+07:00","sesi":"c0684bb3","prompt":"Catatan 1 halaman","label":[],"berkas":[]}
+{"t":"2026-12-02T22:05:49.633+07:00","sesi":"81092cca","prompt":"kegedean fontnya\n\njadi jelek spacing antara teks dan logo bnpbnya\n\nagak kecilin dan sesuain\n\nbuat juga naskahnya","label":[],"berkas":[]}
+{"t":"2026-12-03T05:55:34.951+07:00","sesi":"81092cca","prompt":"yang nasional dan kalteng versi terakhir masukan folder masterpiece\n\nTerus rapihin itu foldernya","label":[],"berkas":[]}
+{"t":"2026-12-03T06:16:23.410+07:00","sesi":"dae5890b","prompt":"ada anak itb ga kira2","label":[],"berkas":[]}
+{"t":"2026-12-03T06:16:25.200+07:00","sesi":"dae5890b","prompt":"coba kamu research","label":[],"berkas":[]}
+{"t":"2026-12-03T06:20:29.729+07:00","sesi":"dae5890b","prompt":"Dr. Andri Ramdhani merupakan profesional di bidang meteorologi yang menyelesaikan pendidikan Diploma Meteorologi pada tahun 1998, Sarjana di bidang Teknologi Informasi pada tahun 2004, serta Magister Sains Kelautan dari Universitas Indonesia pada tahun 2009. Ia kemudian meraih gelar Doktor di bidang Sains Atmosfer dan Oseanografi dari Institut Teknologi Bandung \n\nIni bahkan ada di sumber yang kamu kasih anjing","label":[],"berkas":[]}
+{"t":"2026-12-03T06:20:38.286+07:00","sesi":"dae5890b","prompt":"GOBLOK","label":[],"berkas":[]}
+{"t":"2026-12-03T06:20:50.773+07:00","sesi":"dae5890b","prompt":"COBA RISET YANG BENER ANJING","label":[],"berkas":[]}
+{"t":"2026-12-03T06:20:51.935+07:00","sesi":"dae5890b","prompt":"CEK MEDSOS2/LINKEDIN","label":[],"berkas":[]}
+{"t":"2026-12-03T06:21:35.080+07:00","sesi":"81092cca","prompt":"Commit the working tree changes with a sensible message.","label":[],"berkas":[]}
+{"t":"2026-12-03T07:32:20.934+07:00","sesi":"a0c4d520","prompt":"coba fetch, laporan bencana 5 hari lalu ada ga","label":[],"berkas":[]}
+{"t":"2026-12-03T07:37:28.575+07:00","sesi":"a0c4d520","prompt":"coba cek ada yg berulang ga","label":[],"berkas":[]}
+{"t":"2026-12-03T07:38:13.951+07:00","sesi":"a0c4d520","prompt":"sama aceh singkil itu belum surut?\n\n[tempelan 15569 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-03T07:38:14.653+07:00","sesi":"a0c4d520","prompt":"sama aceh singkil itu belum surut?\n\n[tempelan 15569 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-03T07:40:35.236+07:00","sesi":"c0684bb3","prompt":"Coba bikin decknya\n\nutilize tabel analisis kondisi aktual, ideal, gap, usulan\n\nterus jelasin juga pertanyaan yg ditujukan ke tim it, kalau ada yang berkaitan sama platform, jelasin juga di platform kita menjawabnya gimana beserta SS-nya dan alur/workflownya, mungkin bikin diagram","label":[],"berkas":[]}
+{"t":"2026-12-03T07:41:26.036+07:00","sesi":"a0c4d520","prompt":"<!-- reply 1 -->\n> coba cek ada yg berulang ga\n\nmaksudnya ada yg berulang yg ditemukan di laphar2 hari sebelumnya","label":[],"berkas":[]}
+{"t":"2026-12-03T07:42:59.524+07:00","sesi":"a0c4d520","prompt":"dari slidenya ya maksudnya","label":[],"berkas":[]}
+{"t":"2026-12-03T07:43:12.580+07:00","sesi":"a0c4d520","prompt":"ada yg berulang jika dibandingkan slide2 laphar hr sebelumnya ga","label":[],"berkas":[]}
+{"t":"2026-12-03T07:43:29.393+07:00","sesi":"a0c4d520","prompt":"cepetan anjing","label":[],"berkas":[]}
+{"t":"2026-12-03T07:44:12.242+07:00","sesi":"a0c4d520","prompt":"apa jelasinm itu bencana apa dongo","label":[],"berkas":[]}
+{"t":"2026-12-03T07:45:29.359+07:00","sesi":"a0c4d520","prompt":"kalau ini?","label":[],"berkas":[]}
+{"t":"2026-12-03T07:57:37.831+07:00","sesi":"c0684bb3","prompt":"Coba kerangkanya dlu gimana","label":[],"berkas":[]}
+{"t":"2026-12-03T08:05:53.706+07:00","sesi":"c0684bb3","prompt":"uji balik apaan? emang itu istilah lazim?","label":[],"berkas":[]}
+{"t":"2026-12-03T08:09:27.553+07:00","sesi":"c0684bb3","prompt":"Ya, ganti","label":[],"berkas":[]}
+{"t":"2026-12-03T08:09:40.585+07:00","sesi":"c0684bb3","prompt":"update juga docxnya","label":[],"berkas":[]}
+{"t":"2026-12-03T08:21:49.348+07:00","sesi":"1c13ec04","prompt":"data dari kemenhut udah ada di sistem kita blm ya?","label":[],"berkas":[]}
+{"t":"2026-12-03T08:57:06.172+07:00","sesi":"1c13ec04","prompt":"@\"C:\\Users\\USER\\Downloads\\Compressed\\12112026 Kawasan Hutan dan PBPH-20261203T014705Z-1-001.zip\"\nyang ini","label":[],"berkas":[]}
+{"t":"2026-12-03T09:00:42.805+07:00","sesi":"4d0a2cc6","prompt":"@\"C:\\Users\\USER\\Desktop\\BNPB 03122026_v7 Raker Komisi VIII DPR RI (TTD + tanpa lamp).pdf\"","label":[],"berkas":[]}
+{"t":"2026-12-03T09:04:34.371+07:00","sesi":"4d0a2cc6","prompt":"Ya, tarik DIBI","label":[],"berkas":[]}
+{"t":"2026-12-03T09:04:59.453+07:00","sesi":"4d0a2cc6","prompt":"di sistem kita, angka yang kayak gini2 hanya dari DIBI ya? Atau kita punya sistem sendiri untuk dapet jumlah bencana?","label":[],"berkas":[]}
+{"t":"2026-12-03T09:07:31.530+07:00","sesi":"4d0a2cc6","prompt":"Coba bandingkan datanya dengan sistem perhitungan kita","label":[],"berkas":[]}
+{"t":"2026-12-03T09:10:27.703+07:00","sesi":"4d0a2cc6","prompt":"Izinkan baca Buku Besar","label":[],"berkas":[]}
+{"t":"2026-12-03T09:13:07.565+07:00","sesi":"4d0a2cc6","prompt":"Ya, muat","label":[],"berkas":[]}
+{"t":"2026-12-03T09:33:57.770+07:00","sesi":"b2e0d9c8","prompt":"saya lagi zoom sbg participant, apakah ada ai note taking app yg bisa catat meeting b. indo?\n\nyang gratis atau opensource","label":[],"berkas":[]}
+{"t":"2026-12-03T09:35:09.661+07:00","sesi":"b2e0d9c8","prompt":"Pasang Meetily","label":[],"berkas":[]}
+{"t":"2026-12-03T10:07:09.004+07:00","sesi":"67bc0ae6","prompt":"@\"C:\\Users\\USER\\Desktop\\BNPB 03122026_v7 Raker Komisi VIII DPR RI (TTD + tanpa lamp).pdf\"\nCoba recreate pake desain di sistem kita","label":[],"berkas":[]}
+{"t":"2026-12-03T10:09:50.464+07:00","sesi":"81092cca","prompt":"Ya, push","label":[],"berkas":[]}
+{"t":"2026-12-03T11:01:46.092+07:00","sesi":"67bc0ae6","prompt":"<!-- reply 2 -->\n> Evaluasi Kinerja dan Anggaran BNPB Tahun 2026\n\npake ini\n\n<!-- reply -->\n> Isu Aktual Tahun 2026\n\ndari apa? judul2nya itu malah dibuat manusia, benerin lagi\n\n\nya\n\nterus benerin gelarnya s sos","label":[],"berkas":[]}
+{"t":"2026-12-03T11:45:02.592+07:00","sesi":"4d0a2cc6","prompt":"jadi ini belum?","label":[],"berkas":[]}
+{"t":"2026-12-03T11:45:56.916+07:00","sesi":"4d0a2cc6","prompt":"sudah masuk\n\nCoba cocokkan, bikin tabel aja, yang ringkas ya gausah panjang2 jelasinnya kamu anjing","label":[],"berkas":[]}
+{"t":"2026-12-03T13:10:16.649+07:00","sesi":"4d0a2cc6","prompt":"coba buat infografis ini, yg DIBI gausah\n bikin kolom tambah/kurangnya berapa antara infog dan BB\n\nterus jelasin masing2 bencana ambil sumbernya darimana dan apakah unique","label":[],"berkas":[]}
+{"t":"2026-12-03T13:13:42.323+07:00","sesi":"4d0a2cc6","prompt":"eh ada tabelnya\n\nbikin 1 slide aja gaya kita","label":[],"berkas":[]}
+{"t":"2026-12-03T13:22:20.772+07:00","sesi":"4d0a2cc6","prompt":"gausah","label":[],"berkas":[]}
+{"t":"2026-12-03T13:23:34.836+07:00","sesi":"4d0a2cc6","prompt":"bagusin, kasih merah dan biru dan icon plus atau minus","label":[],"berkas":[]}
+{"t":"2026-12-03T13:35:33.779+07:00","sesi":"4d0a2cc6","prompt":"mana selisih yg harus dipercaya?","label":[],"berkas":[]}
+{"t":"2026-12-03T13:38:00.040+07:00","sesi":"4d0a2cc6","prompt":"mana bencana dengan selisih yang bisa kita percaya dan laporkan?","label":[],"berkas":[]}
+{"t":"2026-12-03T13:39:43.113+07:00","sesi":"4d0a2cc6","prompt":"coba berikan tabelnya dichat aja\n\nkolomnya\n\ninfografis\nsistem\nselisih\nbisa dipercaya?\nalasan","label":[],"berkas":[]}
+{"t":"2026-12-03T13:46:20.207+07:00","sesi":"4d0a2cc6","prompt":"logo kris dimana ya","label":[],"berkas":[]}
+{"t":"2026-12-03T13:47:05.645+07:00","sesi":"4d0a2cc6","prompt":"yang bg putih ada ga","label":[],"berkas":[]}
+{"t":"2026-12-03T16:16:10.953+07:00","sesi":"444955ef","prompt":"coba bikin WA ke bu irma buat FU terkait surat ini","label":[],"berkas":[]}
+{"t":"2026-12-03T16:19:52.997+07:00","sesi":"444955ef","prompt":"<!-- reply 1 -->\n> Kalau mau lebih singkat\n\nya","label":[],"berkas":[]}
+{"t":"2026-12-03T16:22:42.216+07:00","sesi":"c8000c48","prompt":"temen saya bingung mau subs chatgpt atau claude, gimana ya\n\ncoba objektif","label":[],"berkas":[]}
+{"t":"2026-12-03T16:23:15.753+07:00","sesi":"c8000c48","prompt":"coba cek internet","label":[],"berkas":[]}
+{"t":"2026-12-04T09:10:03.001+07:00","sesi":"0eea7b12","prompt":"[tempelan 11871 karakter]\n\nBuat laporan bencana hari ini","label":[],"berkas":[]}
+{"t":"2026-12-04T09:10:43.342+07:00","sesi":"0eea7b12","prompt":"cari bagaimana revisi terakhir laphar kemarin dibuat","label":[],"berkas":[]}
+{"t":"2026-12-04T09:12:08.130+07:00","sesi":"0eea7b12","prompt":"row content provinsi rata kiri","label":[],"berkas":[]}
+{"t":"2026-12-04T09:14:15.554+07:00","sesi":"0eea7b12","prompt":"perbedaannya di sini, gaada kerusakan/dampak","label":[],"berkas":[]}
+{"t":"2026-12-04T09:17:35.950+07:00","sesi":"0eea7b12","prompt":"<!-- reply 1 -->\n> Laphar 3 Des tidak ada di mesin ini maupun Drive\n\nbiasain fetch dari repo juga lah","label":[],"berkas":[]}
+{"t":"2026-12-04T09:28:04.043+07:00","sesi":"0eea7b12","prompt":"yang di slide 3 agar dibikin center aja","label":[],"berkas":[]}
+{"t":"2026-12-04T09:29:11.227+07:00","sesi":"0eea7b12","prompt":"ini agar rata kiri dan gausah ada alternting color di rownya","label":[],"berkas":[]}
+{"t":"2026-12-04T09:31:23.980+07:00","sesi":"0eea7b12","prompt":"yg kyk gini tuh bencana baru, bukan cuma banjir","label":["banjir"],"berkas":[]}
+{"t":"2026-12-04T09:31:24.479+07:00","sesi":"0eea7b12","prompt":"konflik sosial gausa masuk","label":[],"berkas":[]}
+{"t":"2026-12-04T09:39:42.669+07:00","sesi":"0eea7b12","prompt":"coba di sini nama provinsinya yg lengkap","label":[],"berkas":[]}
+{"t":"2026-12-04T09:41:07.643+07:00","sesi":"0eea7b12","prompt":"OMC di sumut ada berapa","label":[],"berkas":[]}
+{"t":"2026-12-04T09:43:04.126+07:00","sesi":"0eea7b12","prompt":"yang slide 5 bisa pake lambang daerahnya ga ya, coba bagusin dan rapihin, jgn asal tempel","label":[],"berkas":[]}
+{"t":"2026-12-04T09:52:04.865+07:00","sesi":"0eea7b12","prompt":"commit dan push","label":[],"berkas":[]}
+{"t":"2026-12-04T10:02:29.723+07:00","sesi":"0eea7b12","prompt":"ini bisa ditambahin garis rute ga ya darimana ke mana gitu\n\ntapi opacitynya agak rendahin aja","label":[],"berkas":[]}
+{"t":"2026-12-04T10:08:44.919+07:00","sesi":"0eea7b12","prompt":"gausah diterapkan perubahannya","label":[],"berkas":[]}
+{"t":"2026-12-05T16:37:04.244+07:00","sesi":"26866bf8","prompt":"[tempelan 1628 karakter]\n\n[tempelan 518 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-05T17:33:24.515+07:00","sesi":"26866bf8","prompt":"buat desk tuh maksudnya buat deck","label":[],"berkas":[]}
+{"t":"2026-12-05T17:36:53.283+07:00","sesi":"26866bf8","prompt":"kok pake yang gempa sih anjing?? ga relevan kocak","label":["gempa"],"berkas":[]}
+{"t":"2026-12-05T17:36:56.310+07:00","sesi":"26866bf8","prompt":"udah bikin baru aja gausah cari pola yg ada","label":[],"berkas":[]}
+{"t":"2026-12-05T17:37:13.485+07:00","sesi":"26866bf8","prompt":"coba liat lagi itu arahan bang ghozi","label":[],"berkas":[]}
+{"t":"2026-12-05T17:37:17.935+07:00","sesi":"26866bf8","prompt":"cermati","label":[],"berkas":[]}
+{"t":"2026-12-05T18:15:28.874+07:00","sesi":"26866bf8","prompt":"coba buat deck terpisah tentang format data harian","label":[],"berkas":[]}
+{"t":"2026-12-05T18:15:43.673+07:00","sesi":"0fc81dfc","prompt":"coba buat deck terpisah tentang format data","label":[],"berkas":[]}
+{"t":"2026-12-05T18:19:02.074+07:00","sesi":"0fc81dfc","prompt":"ribet bgt bacanya, bikin simpel tp ttp cantik","label":[],"berkas":[]}
+{"t":"2026-12-05T18:24:41.307+07:00","sesi":"da5b8f10","prompt":"ini gausah kan udah ada di peta","label":[],"berkas":[]}
+{"t":"2026-12-05T18:25:02.601+07:00","sesi":"da5b8f10","prompt":"Pokoknya slide 1 isinya fokus pada data dampaknya\n\nslide 2 fokus di penanganan\n\nCoba rombak lagi dan sesuain lagi","label":[],"berkas":[]}
+{"t":"2026-12-05T18:33:24.148+07:00","sesi":"da5b8f10","prompt":"File2 format pendataan sama laporan penanganan jgn 1 folder yg sama, pisah, jadi masing2nyaa da forlder revisinya sendiri","label":[],"berkas":[]}
+{"t":"2026-12-05T18:35:02.167+07:00","sesi":"0fc81dfc","prompt":"<cross-session-message from=\"[token]\" from-name=\"Bencana konflik sosial Kabupaten Mimika (fork)\">\nFolder konflik-mimika-2026-12-05 sudah dipisah per permintaan pemilik; jalur lama tidak dipakai lagi.\n- format-pendataan/: bangun_format.py, buat_deck_format.py, Revisi 1-3 (deck format + xlsx di Revisi 3). bangun_format KELUAR sekarang ke format-pendataan/Revisi 3; buat_deck_format menulis ke folder sendiri dan mengimpor buat_deck lewat sys.path ke ../laporan-penanganan.\n- laporan-penanganan/: buat_deck.py (REPO = parents[4]), bahan/, Revisi 1-3.\nRevisi berikutnya: folder Revisi N baru di dalam subfolder masing-masing. Di folder induk masih ada salinan lama yang terkunci (PDF di Revisi 1-3 lama dan xlsx yang terbuka di Excel); hapus setelah ditutup, jangan ditulis lagi.\n</cross-session-message>","label":[],"berkas":["bangun_format.py","buat_deck_format.py","buat_deck.py"]}
+{"t":"2026-12-05T18:40:00.617+07:00","sesi":"da5b8f10","prompt":"Ya, hapus","label":[],"berkas":[]}
+{"t":"2026-12-05T18:40:16.253+07:00","sesi":"0eea7b12","prompt":"push dong","label":[],"berkas":[]}
+{"t":"2026-12-05T18:40:31.088+07:00","sesi":"da5b8f10","prompt":"udah di sesi induk y?","label":[],"berkas":[]}
+{"t":"2026-12-05T18:42:42.195+07:00","sesi":"0fc81dfc","prompt":"Bikin yang bagus, efektiff, dan efisien ya\n\nIni dimasukkin ke halaman awal","label":[],"berkas":[]}
+{"t":"2026-12-05T18:50:35.891+07:00","sesi":"da5b8f10","prompt":"double info inii\n\ncoba sesuain lagi","label":[],"berkas":[]}
+{"t":"2026-12-05T18:53:21.434+07:00","sesi":"da5b8f10","prompt":"ASTAGA ANJING ANJING\n\nTABELNYA TTP LENGKAP DONGG\n\nSESUAIN YANG ATASNYA AJA JADI APA KEK","label":[],"berkas":[]}
+{"t":"2026-12-05T18:54:06.474+07:00","sesi":"da5b8f10","prompt":"ini center atas bawah","label":[],"berkas":[]}
+{"t":"2026-12-05T18:54:06.725+07:00","sesi":"da5b8f10","prompt":"hapus","label":[],"berkas":[]}
+{"t":"2026-12-05T18:58:53.819+07:00","sesi":"da5b8f10","prompt":"aneh bahasanya ni","label":[],"berkas":[]}
+{"t":"2026-12-05T18:59:18.305+07:00","sesi":"da5b8f10","prompt":"ini bisa dibagusin lagi ga tabelnya","label":[],"berkas":[]}
+{"t":"2026-12-05T19:00:08.921+07:00","sesi":"da5b8f10","prompt":"bagian kanan card langsung angka aja","label":[],"berkas":[]}
+{"t":"2026-12-05T19:15:24.311+07:00","sesi":"0fc81dfc","prompt":"ini gausah","label":[],"berkas":[]}
+{"t":"2026-12-05T19:15:52.299+07:00","sesi":"0fc81dfc","prompt":"ini janga  ada kata2 cuttoff\n\ncari padanann lain","label":[],"berkas":[]}
+{"t":"2026-12-05T19:17:36.428+07:00","sesi":"0fc81dfc","prompt":"ini gausah","label":[],"berkas":[]}
+{"t":"2026-12-05T19:18:44.305+07:00","sesi":"0fc81dfc","prompt":"in di ppt hapus","label":[],"berkas":[]}
+{"t":"2026-12-05T19:19:56.086+07:00","sesi":"da5b8f10","prompt":"ininya benerin jing kok cuma 1 padahal ada 2 anjing anjing","label":[],"berkas":[]}
+{"t":"2026-12-05T19:22:03.070+07:00","sesi":"da5b8f10","prompt":"ini taronya di bagian peta anjing jgn di keseluruhan","label":[],"berkas":[]}
+{"t":"2026-12-05T19:22:03.310+07:00","sesi":"da5b8f10","prompt":"Slide 2 saya masih pusinng liatnya. Coba bagusin lagi","label":[],"berkas":[]}
+{"t":"2026-12-05T19:22:15.182+07:00","sesi":"da5b8f10","prompt":"Jumlah unit\n\nTerus kata \"unit\" di sini hapus","label":[],"berkas":[]}
+{"t":"2026-12-05T19:22:25.342+07:00","sesi":"0fc81dfc","prompt":"Udah, timpa","label":[],"berkas":[]}
+{"t":"2026-12-05T19:23:39.700+07:00","sesi":"0fc81dfc","prompt":"isian sumber ini maksudnya apa deh?","label":[],"berkas":[]}
+{"t":"2026-12-05T19:24:14.403+07:00","sesi":"0fc81dfc","prompt":"hapus aja anjing","label":[],"berkas":[]}
+{"t":"2026-12-05T19:24:57.096+07:00","sesi":"da5b8f10","prompt":"memanjang anjing jgn stack gini nutupin peta","label":[],"berkas":[]}
+{"t":"2026-12-05T19:25:02.826+07:00","sesi":"0fc81dfc","prompt":"terus wordnya bikin portrait lah jgn landscape anjing","label":[],"berkas":[]}
+{"t":"2026-12-05T19:25:43.167+07:00","sesi":"da5b8f10","prompt":"ini ffont sizenya berubah2 aneh bgt anjing\n\ncoba yg di dalem row biru itu pake pill","label":[],"berkas":[]}
+{"t":"2026-12-05T19:27:03.760+07:00","sesi":"da5b8f10","prompt":"kok di atas sih\n\ntaro bawahnya anjinggg","label":[],"berkas":[]}
+{"t":"2026-12-05T19:27:30.498+07:00","sesi":"da5b8f10","prompt":"ini kasih icon","label":[],"berkas":[]}
+{"t":"2026-12-05T19:27:53.228+07:00","sesi":"da5b8f10","prompt":"coba utilize container2 untuk slide 2 biar ga terlalu nyampur2 dan pusing, sesuain mana yg disatukan dalam 1 container mana yg dipisah","label":[],"berkas":[]}
+{"t":"2026-12-05T19:32:26.819+07:00","sesi":"da5b8f10","prompt":"WOI ANJINGH GAUSAH ADA KATA2 TOTAL KAN SAYA CUMA NYRUUH PAKE PILL AJA ANJING GOBLOK DONGO BANGSAT","label":[],"berkas":[]}
+{"t":"2026-12-05T19:33:52.069+07:00","sesi":"da5b8f10","prompt":"INI PAKE HEADER TABEL KAYAK BIASA LAH ANJING KOK JD GINI","label":[],"berkas":[]}
+{"t":"2026-12-05T19:34:31.087+07:00","sesi":"da5b8f10","prompt":"COBA INI CARI PADANAN LAIN 1 KALIMAT LENGKAP, JANGAN PAKAI ;","label":[],"berkas":[]}
+{"t":"2026-12-05T19:35:06.185+07:00","sesi":"da5b8f10","prompt":"ini hapus","label":[],"berkas":[]}
+{"t":"2026-12-05T19:39:12.294+07:00","sesi":"0fc81dfc","prompt":"masing2 bagian A B C itu halaman sendiri2, jgn nyampur","label":[],"berkas":[]}
+{"t":"2026-12-05T19:41:42.517+07:00","sesi":"0fc81dfc","prompt":"Udah, timpa","label":[],"berkas":[]}
+{"t":"2026-12-05T19:42:12.466+07:00","sesi":"0fc81dfc","prompt":"Udah, timpa","label":[],"berkas":[]}
+{"t":"2026-12-05T19:44:02.330+07:00","sesi":"da5b8f10","prompt":"ini kenapa -?","label":[],"berkas":[]}
+{"t":"2026-12-05T19:44:28.472+07:00","sesi":"da5b8f10","prompt":"Pil Menunggu data","label":[],"berkas":[]}
+{"t":"2026-12-05T19:44:56.572+07:00","sesi":"da5b8f10","prompt":"tuker posisinya\n\nyang di kiri jadi di kanan, vice versa","label":[],"berkas":[]}
+{"t":"2026-12-05T19:48:17.518+07:00","sesi":"0fc81dfc","prompt":"Ya, rapiin A dan B","label":[],"berkas":[]}
+{"t":"2026-12-05T19:49:06.259+07:00","sesi":"0fc81dfc","prompt":"ini nnyaru bgt warnanya jd susah bedain","label":[],"berkas":[]}
+{"t":"2026-12-05T19:49:51.989+07:00","sesi":"0fc81dfc","prompt":"ini apasih ga rapih banget coba jangan biasain ubah2 font size tiba2 gitu\n\nterus warnanya samain","label":[],"berkas":[]}
+{"t":"2026-12-05T19:50:57.736+07:00","sesi":"0fc81dfc","prompt":"Udah, timpa","label":[],"berkas":[]}
+{"t":"2026-12-05T19:54:39.506+07:00","sesi":"da5b8f10","prompt":"@\"C:\\Users\\USER\\Desktop\\UPDATE KERUSUHAN KOGAB III update 5 Des pagi ok.pdf\"\nBuat ulang deck dengan tambahan data ini (kayaknya ini bakal ada tiap hari)\n\nBiasakan masukan file/input sumber ke folder di reponya","label":[],"berkas":[]}
+{"t":"2026-12-05T20:09:52.353+07:00","sesi":"da5b8f10","prompt":"coba bikin lampiran untuk data lengkapnya, grouping per provinsi","label":[],"berkas":[]}
+{"t":"2026-12-05T20:10:09.139+07:00","sesi":"da5b8f10","prompt":"bikin yang bagus dan cantik, jgn asal","label":[],"berkas":[]}
+{"t":"2026-12-05T20:10:36.980+07:00","sesi":"0fc81dfc","prompt":"ini jgn ada yg kepotong2 gitu","label":[],"berkas":[]}
+{"t":"2026-12-05T20:11:21.299+07:00","sesi":"0fc81dfc","prompt":"ini jgn turun","label":[],"berkas":[]}
+{"t":"2026-12-05T20:14:54.033+07:00","sesi":"da5b8f10","prompt":"itu di lampiran bikin pake tabel aja, jgn kayak gitu, isi tabelnya lengkap","label":[],"berkas":[]}
+{"t":"2026-12-05T20:15:29.083+07:00","sesi":"da5b8f10","prompt":"Lampiran gausah masuk tab indicator di atas","label":[],"berkas":[]}
+{"t":"2026-12-05T20:18:01.334+07:00","sesi":"da5b8f10","prompt":"ini bagusin","label":[],"berkas":[]}
+{"t":"2026-12-05T20:18:38.313+07:00","sesi":"da5b8f10","prompt":"ini hapus","label":[],"berkas":[]}
+{"t":"2026-12-05T20:18:58.832+07:00","sesi":"da5b8f10","prompt":"kan ini konteksnya tanah papua, knp masih papteng sih anjing","label":[],"berkas":[]}
+{"t":"2026-12-05T20:19:19.907+07:00","sesi":"da5b8f10","prompt":"ini hapus","label":[],"berkas":[]}
+{"t":"2026-12-05T20:19:39.179+07:00","sesi":"da5b8f10","prompt":"ini juga pastiin infonya emang tanah papua, bukan papteng","label":[],"berkas":[]}
+{"t":"2026-12-05T20:19:39.421+07:00","sesi":"da5b8f10","prompt":"ni juga","label":[],"berkas":[]}
+{"t":"2026-12-05T20:19:54.345+07:00","sesi":"da5b8f10","prompt":"mikir lah anjingg harus koheren anjing","label":[],"berkas":[]}
+{"t":"2026-12-05T20:22:34.086+07:00","sesi":"da5b8f10","prompt":"BIASAIN HEADER TABEL TUH CENTER ANJING ANJING SAYA UDAH BERBUSA RATUSAN KALI NGOMONG ANJING BANGSAT","label":[],"berkas":[]}
+{"t":"2026-12-05T20:23:11.097+07:00","sesi":"da5b8f10","prompt":"HAPUS","label":[],"berkas":[]}
+{"t":"2026-12-05T20:23:43.966+07:00","sesi":"da5b8f10","prompt":"TAMBAHIN LAMBANG DAERAH","label":[],"berkas":[]}
+{"t":"2026-12-05T20:29:47.902+07:00","sesi":"da5b8f10","prompt":"COBA CENTER","label":[],"berkas":[]}
+{"t":"2026-12-05T20:31:16.989+07:00","sesi":"da5b8f10","prompt":"balikin lagi rata kiri dan gausah pake lambang","label":[],"berkas":[]}
+{"t":"2026-12-05T20:31:36.903+07:00","sesi":"da5b8f10","prompt":"ini bisa ada informasi penanganannya ga?","label":[],"berkas":[]}
+{"t":"2026-12-05T22:48:12.080+07:00","sesi":"c5bf357d","prompt":"apa yang belum dicommit dan push","label":[],"berkas":[]}
+{"t":"2026-12-06T01:04:57.480+07:00","sesi":"c5bf357d","prompt":"Gas, commit dan push","label":[],"berkas":[]}
+{"t":"2026-12-06T12:11:24.393+07:00","sesi":"c5bf357d","prompt":"jadi gimana udah belum","label":[],"berkas":[]}
+{"t":"2026-12-06T12:12:46.048+07:00","sesi":"c5bf357d","prompt":"<!-- reply 1 -->\n> Folder Mimika juga masih nunggu keputusan lu, dan memang tidak ikut ke-14 commit itu.\n\nikut","label":[],"berkas":[]}
+{"t":"2026-12-06T12:16:08.959+07:00","sesi":"c5bf357d","prompt":"ini apaan deh","label":[],"berkas":[]}
+{"t":"2026-12-06T12:43:41.788+07:00","sesi":"c5bf357d","prompt":"ini apaan","label":[],"berkas":[]}
+{"t":"2026-12-06T12:44:30.895+07:00","sesi":"7aa688c2","prompt":"@\"C:\\Users\\USER\\Desktop\\Surat Undangan Luring Rapat Koordinasi Persiapan Penyelenggaraan Angkutan Nataru 2026 2027.pdf\"","label":[],"berkas":[]}
+{"t":"2026-12-06T13:03:16.262+07:00","sesi":"7aa688c2","prompt":"Pastikan yang jadi referensi itu revisi terakhirnya ya yg kayak gini\n\nsaya liat yang kamu bikin masih pake revisi lama","label":[],"berkas":[]}
+{"t":"2026-12-06T13:07:28.640+07:00","sesi":"7aa688c2","prompt":"<!-- reply 1 -->\n> Oke, gw cocokkan dulu generator yang disalin dengan sumber Revisi 11 di repo, karena render ringkasan tadi masih versi lama dengan slide KRIS di halaman 3.\n\nyaampunn dongo bangettt\n\nkenapa sih bodoh banget\n\nitu common sense kalau saya nyuruh refer ya refer versi terakhir kocakkk\n\nanjing banget lu anjing bodoh tolol bangsat anak haram","label":[],"berkas":[]}
+{"t":"2026-12-06T14:22:26.999+07:00","sesi":"7aa688c2","prompt":"<!-- reply 1 -->\n> semua tenggat keputusan digeser ke 10 Des 2026.\n\nkenapa","label":[],"berkas":[]}
+{"t":"2026-12-06T14:23:49.326+07:00","sesi":"7aa688c2","prompt":"benerin yug kyk gini2\npas-in kiri kanannya, jangan malah jadi mengecil","label":[],"berkas":[]}
+{"t":"2026-12-06T19:03:29.477+07:00","sesi":"da5b8f10","prompt":"@\"C:\\Users\\USER\\Desktop\\#356 SK Penetapan Status Tanggap Darurat Bencana Sosial Di Kabupaten Nabire.pdf\" @\"C:\\Users\\USER\\Desktop\\hasil data kerusuhan konflik sosial di kab Nabire.pdf\"\nIni saya kasih inputan baru, kamu cermatin, siapa tau ada yang bisa jadi update di slide kita\n\n---\n\n[tempelan 7657 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-06T19:07:43.190+07:00","sesi":"4d6f469f","prompt":"@\"C:\\Users\\USER\\Desktop\\21112026 NASKAH SIDANG TERBUKA DISERTASI AN KRISTOMEI SIANTURI.docx\" @\"C:\\Users\\USER\\Desktop\\Sinopsis_Disertasi_Kristomei_ 05122026.pdf\" @\"C:\\Users\\USER\\Desktop\\Sidang Terbuka_Kristomei_Yonif_TP.pdf\"\nSaya disuruh bikin slide untuk sidang pak kepala karena slide yang dibikin terlalu militer\n\nBisa ga kamu bikinin slide yang lebih bagus dan professional tapi masih ada sedikit kesan militer, fontnya jangan terlalu kecil, gunakan grafik2 dan layout yang bagus juga\n\nPenjelasannya juga perhatikan, jangan bertele2, harus jelas main point di setiap slide apa\n\nCoba fusion juga dengan gaya kita di BNPB\n\nCoba buat 4 arah visualnya dulu untuk masing2nya ada 2 slide: cover dan contoh isi\n\nBuat yang bagus, jangan karena saya nyuruh langsung buat 4 kamu jadi asal selesai, kalau mau juga gunakan subagent atau apa lah, gausah peduliin limit atau token dulu","label":[],"berkas":[]}
+{"t":"2026-12-06T19:09:15.249+07:00","sesi":"da5b8f10","prompt":"Gas Revisi 27","label":[],"berkas":[]}
+{"t":"2026-12-06T19:12:10.223+07:00","sesi":"4d6f469f","prompt":"Btw sebenernya konten2 di slide yang saya kasih itu udah bagus dan on point, segitu lah kira2 wording dan bobot paparan di tiap slidenya, masalahnya itu di visualnya","label":[],"berkas":[]}
+{"t":"2026-12-06T19:12:10.525+07:00","sesi":"4d6f469f","prompt":"paling kalau ada saran konten dari bahan lain yg saya kasih itu, kamu boleh kasi tau","label":[],"berkas":[]}
+{"t":"2026-12-06T19:17:06.595+07:00","sesi":"da5b8f10","prompt":"hapus","label":[],"berkas":[]}
+{"t":"2026-12-06T19:17:25.345+07:00","sesi":"da5b8f10","prompt":"ehh bikin file baru yang tanggalnya 6 desember ya","label":[],"berkas":[]}
+{"t":"2026-12-06T19:17:26.408+07:00","sesi":"da5b8f10","prompt":"ini update harian","label":[],"berkas":[]}
+{"t":"2026-12-06T19:19:36.806+07:00","sesi":"da5b8f10","prompt":"Kalau kita restruktur slidenya sesuai semua data yang kita punya, kira2 jadi gimana ya","label":[],"berkas":[]}
+{"t":"2026-12-06T19:20:21.614+07:00","sesi":"da5b8f10","prompt":"Gas bangun","label":[],"berkas":[]}
+{"t":"2026-12-06T19:33:19.083+07:00","sesi":"4d6f469f","prompt":"gausah ada kek gini2","label":[],"berkas":[]}
+{"t":"2026-12-06T19:34:34.814+07:00","sesi":"4d6f469f","prompt":"tambahin logo unhan","label":[],"berkas":[]}
+{"t":"2026-12-06T19:38:06.846+07:00","sesi":"4d6f469f","prompt":"gausah ada bultean putih anjing langsung logo","label":[],"berkas":[]}
+{"t":"2026-12-06T19:41:16.331+07:00","sesi":"4d6f469f","prompt":"Saya suka arah C, yang lainnya hapus\n\nBuat 4 explorasi desain lagi dari situ (masukkin beserta yang udah ada), color palette hijau emas seperti di referensi yang ada depth-nya entah shadow atau shiny, percantik lagi desainnya","label":[],"berkas":[]}
+{"t":"2026-12-06T19:45:18.947+07:00","sesi":"4d6f469f","prompt":"pokoknya itu ya color palettenya, hijau emas dan aksen merah","label":[],"berkas":[]}
+{"t":"2026-12-06T19:45:34.570+07:00","sesi":"4d6f469f","prompt":"ini juga bisa jadi aksen deng tapi aksen utamanya yang merah, pokoknya aturan warna dari slide referensi","label":[],"berkas":[]}
+{"t":"2026-12-06T19:58:12.950+07:00","sesi":"4d6f469f","prompt":"tambahin ini","label":[],"berkas":[]}
+{"t":"2026-12-06T19:58:35.645+07:00","sesi":"4d6f469f","prompt":"jadinya fokus untuk desain yang ini, bikin file baru buat explore desain versi ini","label":[],"berkas":[]}
+{"t":"2026-12-06T19:58:44.520+07:00","sesi":"4d6f469f","prompt":"tambahin tab indicator di atasnya","label":[],"berkas":[]}
+{"t":"2026-12-06T19:59:23.928+07:00","sesi":"4d6f469f","prompt":"klo bisa tambahin ornamen2 militer","label":[],"berkas":[]}
+{"t":"2026-12-06T19:59:39.080+07:00","sesi":"4d6f469f","prompt":"itu covernya masih jelek banget, coba bener2 bagusin lagi dan percantik","label":[],"berkas":[]}
+{"t":"2026-12-06T20:00:32.228+07:00","sesi":"4d6f469f","prompt":"sama ini benerin logonya, udah bener transparent tapi yang di dalem itu malah jadi transparent, harusnya ada putih2nya","label":[],"berkas":[]}
+{"t":"2026-12-06T20:02:05.918+07:00","sesi":"da5b8f10","prompt":"bisa tambahin peta ga di kiri, ada titik2 gudang dan rute terbang\n\nyang lainnya gausah dihapus, sesuain aja ukuran/layoutnya","label":[],"berkas":[]}
+{"t":"2026-12-06T20:08:52.235+07:00","sesi":"4d6f469f","prompt":"jelek bgt ini, samain lah kayak yg di referensi","label":[],"berkas":[]}
+{"t":"2026-12-06T20:10:57.773+07:00","sesi":"da5b8f10","prompt":"ini tuh sebenernya agak ga valid karena ada kemungkinan bolong2 atau gap data\nkira2 klo bagian ini diganti jadi apa ya","label":[],"berkas":[]}
+{"t":"2026-12-06T20:12:08.677+07:00","sesi":"da5b8f10","prompt":"Pilihan 1","label":[],"berkas":[]}
+{"t":"2026-12-06T20:12:58.124+07:00","sesi":"da5b8f10","prompt":"ini hapus aja, balikin lagi kayak yg sebelumnya","label":[],"berkas":[]}
+{"t":"2026-12-06T20:13:34.681+07:00","sesi":"4d6f469f","prompt":"masih jelek banget ini, rounded bgtt dan melengkung, kurang gagah\n\nbener2 usahain buat samain coba sayapnya\n\nklo ga juga bikin yang kokoh, gausah melengkung","label":[],"berkas":[]}
+{"t":"2026-12-06T20:15:18.548+07:00","sesi":"4d6f469f","prompt":"saya suka 2 ini, ini jadi baseline\n\ncoba explore2 lagi juga buat covernya, improve dari masing2 ini, terus ada juga yang coba difusion","label":[],"berkas":[]}
+{"t":"2026-12-06T20:18:41.373+07:00","sesi":"4d6f469f","prompt":"gausah miring ini, coba bikin yang kek gini2","label":[],"berkas":[]}
+{"t":"2026-12-06T20:19:01.083+07:00","sesi":"4d6f469f","prompt":"gausah miring ini, coba bikin yang kek gini2","label":[],"berkas":[]}
+{"t":"2026-12-06T20:20:27.439+07:00","sesi":"4d6f469f","prompt":"desain isi saya prefer yg ini\n\nterus coba sidebar kyk gini2 gausah, sangat ai slop\n\nterus ini tuker, tulisan dulu baru bintang","label":[],"berkas":[]}
+{"t":"2026-12-06T20:21:14.846+07:00","sesi":"4d6f469f","prompt":"ini juga bagian bawahnya saya suka, coba fusion, gausah full width juga gapapa, kayak ada di container rounded juga oke kayaknya","label":[],"berkas":[]}
+{"t":"2026-12-06T20:22:09.569+07:00","sesi":"4d6f469f","prompt":"saya pilih ini, cuma sayapnya agak geser lagi ke dalem, jangan ada celah spt yang saya lingkari","label":[],"berkas":[]}
+{"t":"2026-12-06T20:26:42.574+07:00","sesi":"4d6f469f","prompt":"eh jadinya gini aja deng gausah ada indikator\n\ncuma gayanya tetep gini emas\n\nterus urutannya juga janlup teks dulu baru bintang 3","label":[],"berkas":[]}
+{"t":"2026-12-06T20:29:36.180+07:00","sesi":"4d6f469f","prompt":"Cover di akhir aja nanti, masih diskusi saya\n\nSekarang buat dulu kontennya","label":[],"berkas":[]}
+{"t":"2026-12-06T20:30:09.678+07:00","sesi":"4d6f469f","prompt":"Pastikasn pptnya yang bisa diedit ya, bukan full gambar ditaro di ppt","label":[],"berkas":[]}
+{"t":"2026-12-06T20:31:13.445+07:00","sesi":"4d6f469f","prompt":"cover jadinya yang ini\n\nLangsung Kristomei Sianturi aja tanpa gelar apapun","label":[],"berkas":[]}
+{"t":"2026-12-06T20:31:50.288+07:00","sesi":"4d6f469f","prompt":"tambahin slide daftar isi ya","label":[],"berkas":[]}
+{"t":"2026-12-06T20:45:38.075+07:00","sesi":"4d6f469f","prompt":"tanggal","label":[],"berkas":[]}
+{"t":"2026-12-06T20:46:45.510+07:00","sesi":"4d6f469f","prompt":"hapus","label":[],"berkas":[]}
+{"t":"2026-12-06T20:46:45.901+07:00","sesi":"4d6f469f","prompt":"ini keatasin, center atas bawah jir","label":[],"berkas":[]}
+{"t":"2026-12-06T20:46:46.257+07:00","sesi":"4d6f469f","prompt":"ini juga ga proporsional spacingnya","label":[],"berkas":[]}
+{"t":"2026-12-06T20:46:54.318+07:00","sesi":"4d6f469f","prompt":"ini juga, dan bagusin lagi yang ini","label":[],"berkas":[]}
+{"t":"2026-12-06T20:47:25.114+07:00","sesi":"4d6f469f","prompt":"ini juga kurang atas cokk\n\ncenter atas bawah","label":[],"berkas":[]}
+{"t":"2026-12-06T20:47:49.478+07:00","sesi":"4d6f469f","prompt":"ini juga yang di dalem kotak ga proporsional\n\nbagusin lagi juga","label":[],"berkas":[]}
+{"t":"2026-12-06T20:52:24.753+07:00","sesi":"4d6f469f","prompt":"rapihin dong foldernya, berantakan banget","label":[],"berkas":[]}
+{"t":"2026-12-06T21:09:21.126+07:00","sesi":"da5b8f10","prompt":"masukin ini\n\nSelamat malam  plh Dep 3\n\nMhn ijin kami share rencana garis besar pengiriman logpal sbb:\n\n- jam 21.00 malam ini rencana dg pesawat Air nesia diberangkat 12 Ton tenda pengungsi dari Halim ke Jayapura utk Rencana distribusi ke Papua Tengah, Papua Pengunungan, Papua Barat, Papua Barat Daya, Papua dan Sorong\n- jam 01.00 nanti malam rencana dg pesawat ECA airlines dari Cengkareng ke Jayapura akan diberangkatkan Tenda ,  Susu serta pembalut \n- jam 05.00 besok pagi dg pesawat Rimbun air akan dikirimkan sisa tenda dari jakarta, selanjutnya pesawat ke padang utk mengangkut dukungan matras, pakaian , obat2an dan velbed dr UPT Padang\n\nPengiriman akan melalui Jayapura, ditampung di gudang JNE jayapura utk selanjutnya dikirim ke wil Papua. Pegunungan, Barat,  Barat Daya, Tengah\n\nTerkait hal tsb mhn bantuan pers yg di Jayapura utk membantu pengendalian pengiriman dr Gud JNE jayapura ke masing2 wilayah\n\nMhn juk & arahan","label":[],"berkas":[]}
+{"t":"2026-12-06T21:18:18.838+07:00","sesi":"4d6f469f","prompt":"ngerti ga?","label":[],"berkas":[]}
+{"t":"2026-12-06T21:20:28.577+07:00","sesi":"4d6f469f","prompt":"ada lagi","label":[],"berkas":[]}
+{"t":"2026-12-06T21:27:21.946+07:00","sesi":"4d6f469f","prompt":"baca lg disertasinya\n\nambil main point","label":[],"berkas":[]}
+{"t":"2026-12-06T22:19:36.297+07:00","sesi":"4d6f469f","prompt":"mana pptnya?","label":[],"berkas":[]}
+{"t":"2026-12-06T22:26:07.350+07:00","sesi":"4d6f469f","prompt":"naskah jd pdf","label":[],"berkas":[]}
+{"t":"2026-12-06T22:36:43.710+07:00","sesi":"4d6f469f","prompt":"slide 25 takedown","label":[],"berkas":[]}
+{"t":"2026-12-06T23:50:42.978+07:00","sesi":"4d6f469f","prompt":"Bisa bikin scriptnya ga, yang lengkap ya scriptnya","label":[],"berkas":[]}
+{"t":"2026-12-06T23:51:05.331+07:00","sesi":"4d6f469f","prompt":"jangan hanya sekilas maksudnya","label":[],"berkas":[]}
+{"t":"2026-12-06T23:51:05.591+07:00","sesi":"4d6f469f","prompt":"pastikan apa yang ada di slide bukan cuma pajangan","label":[],"berkas":[]}
+{"t":"2026-12-07T00:48:16.734+07:00","sesi":"4d6f469f","prompt":"cok biasa kita bikin script gimana anjir formatnya kok gitu","label":[],"berkas":[]}
+{"t":"2026-12-07T09:48:26.811+07:00","sesi":"4d6f469f","prompt":"@\"C:\\Users\\USER\\Desktop\\21112026 NASKAH SIDANG TERBUKA DISERTASI AN KRISTOMEI SIANTURI 11232.docx\"\nbikin file baru","label":[],"berkas":[]}
+{"t":"2026-12-07T09:57:13.177+07:00","sesi":"4d6f469f","prompt":"bisa diperkaya lagi ga informasinya","label":[],"berkas":[]}
+{"t":"2026-12-07T10:04:05.730+07:00","sesi":"4d6f469f","prompt":"bagusin lagi","label":[],"berkas":[]}
+{"t":"2026-12-07T10:07:22.729+07:00","sesi":"4d6f469f","prompt":"kata2 di sini perjelas dong jangan nanggung","label":[],"berkas":[]}
+{"t":"2026-12-07T10:08:08.831+07:00","sesi":"4d6f469f","prompt":"tiga kesenjangan struktural","label":[],"berkas":[]}
+{"t":"2026-12-07T10:12:49.552+07:00","sesi":"4d6f469f","prompt":"jangan pasiff\n\nhindari kalimat2 pasif","label":[],"berkas":[]}
+{"t":"2026-12-07T10:16:00.429+07:00","sesi":"4d6f469f","prompt":"ini ada di revisi berapa","label":[],"berkas":[]}
+{"t":"2026-12-07T10:19:01.982+07:00","sesi":"c5bf357d","prompt":"coba cek lagi","label":[],"berkas":[]}
+{"t":"2026-12-07T10:19:45.500+07:00","sesi":"c5bf357d","prompt":"Gas commit","label":[],"berkas":[]}
+{"t":"2026-12-07T10:39:19.154+07:00","sesi":"c5bf357d","prompt":"udah?","label":[],"berkas":[]}
+{"t":"2026-12-07T12:46:40.514+07:00","sesi":"357e8d22","prompt":"rapihin desktop saya","label":[],"berkas":[]}
+{"t":"2026-12-07T13:12:26.611+07:00","sesi":"357e8d22","prompt":"Ya, kumpulin","label":[],"berkas":[]}
+{"t":"2026-12-07T13:24:35.235+07:00","sesi":"4d6f469f","prompt":"@\"C:\\Users\\USER\\Desktop\\PPT 20092026 Sidang Tertutup Kristomei.pdf\" @\"C:\\Users\\USER\\Desktop\\Sinopsis_Disertasi_Kristomei_ 05122026.pdf\" @\"C:\\Users\\USER\\Desktop\\7122026 NASKAH SIDANG TERBUKA DISERTASI AN KRISTOMEI SIANTURI.pdf\"\nbuat file baru lagi coba","label":[],"berkas":[]}
+{"t":"2026-12-07T13:37:01.647+07:00","sesi":"4d6f469f","prompt":"segera, kirim pptx nya","label":[],"berkas":[]}
+{"t":"2026-12-07T13:38:13.207+07:00","sesi":"4d6f469f","prompt":"ini ada popup libbreoffice the app cannot be started","label":[],"berkas":[]}
+{"t":"2026-12-07T13:38:43.177+07:00","sesi":"4d6f469f","prompt":"Ya, lewat PowerPoint","label":[],"berkas":[]}
+{"t":"2026-12-07T16:27:25.675+07:00","sesi":"4d6f469f","prompt":"ini ada di slide kita ga?","label":[],"berkas":[]}
+{"t":"2026-12-07T16:30:35.796+07:00","sesi":"4d6f469f","prompt":"coba bikin dengan konten per slide yang disamain kayak yang di ppt sidang tertutup","label":[],"berkas":[]}
+{"t":"2026-12-07T16:49:52.939+07:00","sesi":"4d6f469f","prompt":"saya udah offtrack ini, overwhelmed sama ppt2 yang ada\n\nbedanya ini dengan yang sebelumnya apa? terus bedanya dengan yang sebelum saya perintahkan dan input ppt sidang tertutup apa\n\ncoba bikin side by side comparison","label":[],"berkas":[]}
+{"t":"2026-12-07T17:12:44.420+07:00","sesi":"4d6f469f","prompt":"coba fusion deh, bikin yang paling bagus dan lengkap, pastiin main point di naskah semuanya ada dan gaada yang terlewat","label":[],"berkas":[]}
+{"t":"2026-12-07T17:13:53.529+07:00","sesi":"4d6f469f","prompt":"baseline utamanya tetep yang ppt sidang tertutup, tapi kalau ada yang bisa ditambah atau lebih bagus dari ppt revisi sebelumnya, pake yang itu","label":[],"berkas":[]}
+{"t":"2026-12-07T17:14:26.878+07:00","sesi":"4d6f469f","prompt":"dan ini","label":[],"berkas":[]}
+{"t":"2026-12-07T17:21:37.547+07:00","sesi":"4d6f469f","prompt":"Waduh, ini terlalu padet, sebentar ya","label":[],"berkas":[]}
+{"t":"2026-12-07T17:24:09.907+07:00","sesi":"4d6f469f","prompt":"@\"C:\\Users\\USER\\Desktop\\Sidang Promosi Doktor Kristomei Sianturi 071226 fx.pdf\"\nPerbaiki baseline kita\n\nIni yang menjadi baseline, belum ada kan di kita yang ini? Ini update terakhir. Dari sini dulu buat ulang PPT-nya dan PDF sehingga ada di repo kita, saya hanya punya PDF-nya","label":[],"berkas":[]}
+{"t":"2026-12-07T17:32:22.183+07:00","sesi":"4d6f469f","prompt":"Buat ini","label":[],"berkas":[]}
+{"t":"2026-12-07T17:34:37.347+07:00","sesi":"4d6f469f","prompt":"Pembatas halaman hapus","label":[],"berkas":[]}
+{"t":"2026-12-07T17:39:18.686+07:00","sesi":"4d6f469f","prompt":"ini hapus","label":[],"berkas":[]}
+{"t":"2026-12-07T17:41:23.539+07:00","sesi":"4d6f469f","prompt":"Bagian ini samain, research gap hapus","label":[],"berkas":[]}
+{"t":"2026-12-07T17:43:15.386+07:00","sesi":"4d6f469f","prompt":"1. Gausah\n2. Ya, explore desainnya yang bagus\n3. Ya\n4. Ya\n5. Ya\n6. Ya\n7. Ya\n8. Ya","label":[],"berkas":[]}
+{"t":"2026-12-07T17:45:13.508+07:00","sesi":"4d6f469f","prompt":"Slide 8 agar selengkap ini dengan desain dan diagram yang bagus","label":[],"berkas":[]}
+{"t":"2026-12-07T17:45:47.823+07:00","sesi":"4d6f469f","prompt":"Soalnya slide 8 kita desainnya udah bagus, meskipun nanti lebih padat, masukin materinya jangan ngasal tanpa desain bagus, gitu maksudnya","label":[],"berkas":[]}
+{"t":"2026-12-07T17:47:46.876+07:00","sesi":"4d6f469f","prompt":"Slide 9 juga sama, desainnya udah bagus, tapi agar informasinya selengkap ini","label":[],"berkas":[]}
+{"t":"2026-12-07T17:49:33.099+07:00","sesi":"4d6f469f","prompt":"Slide 10 agar selengkap ini dan desainnya dibagusin","label":[],"berkas":[]}
+{"t":"2026-12-07T17:50:57.524+07:00","sesi":"4d6f469f","prompt":"btw saya ngomong urutan nomor slide itu berdasarkan slide revisi 20 ya","label":[],"berkas":[]}
+{"t":"2026-12-07T17:50:57.736+07:00","sesi":"4d6f469f","prompt":"memastikan aja","label":[],"berkas":[]}
+{"t":"2026-12-07T17:50:57.914+07:00","sesi":"4d6f469f","prompt":"takutnya kamu salah tangkep","label":[],"berkas":[]}
+{"t":"2026-12-07T17:51:51.722+07:00","sesi":"4d6f469f","prompt":"Slide 17 juga sama, coba fusion","label":[],"berkas":[]}
+{"t":"2026-12-07T17:53:16.445+07:00","sesi":"4d6f469f","prompt":"Bagian kesimpulan coba fusion antara tertutup dan rev 20, cek lagi naskahnya juga\n\nrapihin dan bagusin","label":[],"berkas":[]}
+{"t":"2026-12-07T17:54:33.284+07:00","sesi":"4d6f469f","prompt":"Yang saran juga sama","label":[],"berkas":[]}
+{"t":"2026-12-07T17:59:42.543+07:00","sesi":"4d6f469f","prompt":"Gimana maksudnya? Saya blm bisa liat filenya dlu","label":[],"berkas":[]}
+{"t":"2026-12-07T17:59:52.449+07:00","sesi":"4d6f469f","prompt":"Yang ini maksudnya","label":[],"berkas":[]}
+{"t":"2026-12-07T18:01:01.091+07:00","sesi":"4d6f469f","prompt":"Buangnya yg slide 8 lah gimana sih? Aman kah?","label":[],"berkas":[]}
+{"t":"2026-12-07T18:01:49.484+07:00","sesi":"4d6f469f","prompt":"ADuh gangerti anjing\n\nPokoknya hanya bikin 1 slide yg isinya bener dengan layout slide 7","label":[],"berkas":[]}
+{"t":"2026-12-07T18:07:35.546+07:00","sesi":"4d6f469f","prompt":"Ini ada yang kayak gini, coba kamu QC keseluruhan biar ga nabrak2/sesak","label":[],"berkas":[]}
+{"t":"2026-12-07T18:18:17.496+07:00","sesi":"4d6f469f","prompt":"ini loh mepet banget","label":[],"berkas":[]}
+{"t":"2026-12-07T19:44:55.994+07:00","sesi":"da5b8f10","prompt":"@\"C:\\Users\\USER\\Desktop\\PENANGANAN BENCANA SOSIAL (KONFLIK SOSIAL) DI PAPUA TENGAH.pdf\" @\"C:\\Users\\USER\\Desktop\\SURAT PERMOHONAN BANTUAN LOGPAL 4 DESEMBER OK.pdf\"\n\n[tempelan 2592 karakter]\n\n---\n\nBikin slide 7 des","label":[],"berkas":[]}
+{"t":"2026-12-07T19:56:24.988+07:00","sesi":"da5b8f10","prompt":"ini satuan2nya pake tanda kurung","label":[],"berkas":[]}
+{"t":"2026-12-07T19:57:02.151+07:00","sesi":"da5b8f10","prompt":"ini cari alternatifnya gimana, gausah bilang belum tercantum anjing","label":[],"berkas":[]}
+{"t":"2026-12-07T19:57:59.148+07:00","sesi":"da5b8f10","prompt":"ini gausah dibold\n\ntambahkan total per provinsi di row biru, itu baru bold","label":[],"berkas":[]}
+{"t":"2026-12-07T19:59:21.425+07:00","sesi":"da5b8f10","prompt":"Ganti juga","label":[],"berkas":[]}
+{"t":"2026-12-07T20:00:46.176+07:00","sesi":"da5b8f10","prompt":"ini tambahin pill daerahnya","label":[],"berkas":[]}
+{"t":"2026-12-07T20:01:10.493+07:00","sesi":"da5b8f10","prompt":"tambahin juga keterangan tanggap darurat di pillnya","label":[],"berkas":[]}
+{"t":"2026-12-07T20:04:08.755+07:00","sesi":"da5b8f10","prompt":"Tanggap darurat aja\n\nbagusin lg pillnya","label":[],"berkas":[]}
+{"t":"2026-12-07T20:04:46.494+07:00","sesi":"da5b8f10","prompt":"pake icon","label":[],"berkas":[]}
+{"t":"2026-12-07T20:04:54.095+07:00","sesi":"da5b8f10","prompt":"hapus","label":[],"berkas":[]}
+{"t":"2026-12-07T20:05:54.318+07:00","sesi":"da5b8f10","prompt":"tabelnya bisa dibagusin lg ga","label":[],"berkas":[]}
+{"t":"2026-12-07T20:05:54.537+07:00","sesi":"da5b8f10","prompt":"ini juga","label":[],"berkas":[]}
+{"t":"2026-12-07T20:11:21.490+07:00","sesi":"da5b8f10","prompt":"jangan pake sampai","label":[],"berkas":[]}
+{"t":"2026-12-07T20:12:12.948+07:00","sesi":"da5b8f10","prompt":"Des -> Desember","label":[],"berkas":[]}
+{"t":"2026-12-07T20:17:03.808+07:00","sesi":"da5b8f10","prompt":"baguisn lg slidenya","label":[],"berkas":[]}
+{"t":"2026-12-07T21:21:00.502+07:00","sesi":"4d6f469f","prompt":"[tempelan 862 karakter]\n\nini gimana ya","label":[],"berkas":[]}
+{"t":"2026-12-07T21:24:30.040+07:00","sesi":"4d6f469f","prompt":"Gas, siapin","label":[],"berkas":[]}
+{"t":"2026-12-07T21:28:27.219+07:00","sesi":"4d6f469f","prompt":"Jadi setelah ini apa yang harus dilakukan bang ghozi? Kirim pesan format WA ke saya supaya saya kirim ke bg ghozi, step by step ya sampai dia bisa pakai dan kerja","label":[],"berkas":[]}
+{"t":"2026-12-07T21:31:27.056+07:00","sesi":"4d6f469f","prompt":"push aja ini ke repo, jd bg ghozi tinggal mainkan di claudenya","label":[],"berkas":[]}
+{"t":"2026-12-07T21:32:44.798+07:00","sesi":"4d6f469f","prompt":"gajadi, saya ikut usul kamu aja","label":[],"berkas":[]}
+{"t":"2026-12-07T21:33:01.608+07:00","sesi":"4d6f469f","prompt":"mana format wanya\n\nyg bisa saya copas","label":[],"berkas":[]}
+{"t":"2026-12-07T21:36:14.758+07:00","sesi":"4d6f469f","prompt":"step 2, 3, 4, 5, 6, langsung lempar ke claude bisa?","label":[],"berkas":[]}
+{"t":"2026-12-07T21:37:13.634+07:00","sesi":"4d6f469f","prompt":"udah saya kirim","label":[],"berkas":[]}
+{"t":"2026-12-07T21:38:00.408+07:00","sesi":"4d6f469f","prompt":"itu klo mau bikin slide baru juga otomatis pake desain kita kan?","label":[],"berkas":[]}
+{"t":"2026-12-07T21:45:39.950+07:00","sesi":"4d6f469f","prompt":"berapa lama kira2?","label":[],"berkas":[]}
+{"t":"2026-12-07T21:46:10.941+07:00","sesi":"4d6f469f","prompt":"<!-- reply 1 -->\n> Mau gw tambahin aturan itu dan kirim zip baru?\n\napa claudenya aja?","label":[],"berkas":[]}
+{"t":"2026-12-07T21:46:53.038+07:00","sesi":"4d6f469f","prompt":"anjing\n\nmaksudnya km kirim file claude br ke saya, saya kirim ke ghozi, trs dia lempar ke claudenya","label":[],"berkas":[]}
+{"t":"2026-12-07T21:48:42.552+07:00","sesi":"4d6f469f","prompt":"ini gimana\n\nbg ghozi ini bukan org tech jadi instruksinya yg bisa dia lempar ke claude","label":[],"berkas":[]}
+{"t":"2026-12-07T21:49:11.649+07:00","sesi":"4d6f469f","prompt":"kepanjangan anjing\n\n\"suruh claudenya xxx bang\"","label":[],"berkas":[]}
+{"t":"2026-12-07T23:36:00.937+07:00","sesi":"da5b8f10","prompt":"Update tanggal 7\n\n[tempelan 6147 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-08T00:52:43.868+07:00","sesi":"439272ea","prompt":"hitung ada berapa kata anjing di repo ini","label":[],"berkas":[]}
+{"t":"2026-12-08T00:53:03.933+07:00","sesi":"439272ea","prompt":"dan variasinya","label":[],"berkas":[]}
+{"t":"2026-12-08T00:54:03.581+07:00","sesi":"439272ea","prompt":"termasuk yang panjang kayak anjiiing dll","label":[],"berkas":[]}
+{"t":"2026-12-08T00:54:58.352+07:00","sesi":"439272ea","prompt":"dan yang terhapit dll pokoknya semuanya","label":[],"berkas":[]}
+{"t":"2026-12-08T00:57:11.752+07:00","sesi":"439272ea","prompt":"termasuk kapital dan nonkapital dll","label":[],"berkas":[]}
+{"t":"2026-12-08T12:42:06.817+07:00","sesi":"2cff934a","prompt":"@\"C:\\Users\\USER\\Desktop\\Paparan Kepala BNPB Rakor Angkutan Nataru 071226.pdf\"","label":[],"berkas":[]}
+{"t":"2026-12-08T12:43:56.322+07:00","sesi":"b4e4f61d","prompt":"Buat laporan banjir sepekan","label":["banjir"],"berkas":[]}
+{"t":"2026-12-08T12:51:59.837+07:00","sesi":"2cff934a","prompt":"ada data terbaru ga ya?","label":[],"berkas":[]}
+{"t":"2026-12-08T12:56:05.579+07:00","sesi":"2cff934a","prompt":"dasarian II maksudnya apa?","label":[],"berkas":[]}
+{"t":"2026-12-08T12:57:06.226+07:00","sesi":"2cff934a","prompt":"oh jadi yg di paparan tuh bulanan untuk desember ya?","label":[],"berkas":[]}
+{"t":"2026-12-08T12:58:23.072+07:00","sesi":"2cff934a","prompt":"coba bagusin lagi dong, bisa tampilinnya per pulau aja ga ya?\n\nbuat 3 style: pake pill, number dan tabel, 1 lagi eksplor siapa tau ada layout yg lebih bagus","label":[],"berkas":[]}
+{"t":"2026-12-08T13:08:33.389+07:00","sesi":"2cff934a","prompt":"ini pillnya jangan kejauhan coba tersebar di sekitarnya tapi ga nutupin area merah","label":[],"berkas":[]}
+{"t":"2026-12-08T13:08:57.472+07:00","sesi":"2cff934a","prompt":"warna2 selain awas juga masuk","label":[],"berkas":[]}
+{"t":"2026-12-08T13:10:30.497+07:00","sesi":"2cff934a","prompt":"ini bagus sebenernya, tp jgn keliatan bngt card in card gt bisa ga ya","label":[],"berkas":[]}
+{"t":"2026-12-08T13:11:50.966+07:00","sesi":"2cff934a","prompt":"buset ini jgan saling menyilang anjir","label":[],"berkas":[]}
+{"t":"2026-12-08T13:18:00.417+07:00","sesi":"2cff934a","prompt":"ini agar ngikutin garis pulaunya, jangan sejajar","label":[],"berkas":[]}
+{"t":"2026-12-08T13:18:44.088+07:00","sesi":"2cff934a","prompt":"rapihin lagi coba, taro di luar pulau tapi jangan di ujung frame banget","label":[],"berkas":[]}
+{"t":"2026-12-08T13:18:44.771+07:00","sesi":"2cff934a","prompt":"rapihin lagi coba, taro di luar pulau tapi jangan di ujung frame banget","label":[],"berkas":[]}
+{"t":"2026-12-08T13:19:30.108+07:00","sesi":"b4e4f61d","prompt":"ini jangan saling menyilang anjing","label":[],"berkas":[]}
+{"t":"2026-12-08T13:21:52.900+07:00","sesi":"2cff934a","prompt":"yang tabel gayanya yg sebelumnya aja tapi tetap tunjukkan selain awas","label":[],"berkas":[]}
+{"t":"2026-12-08T13:22:25.451+07:00","sesi":"2cff934a","prompt":"jangan numpuk di tenggara","label":[],"berkas":[]}
+{"t":"2026-12-08T13:29:00.918+07:00","sesi":"2cff934a","prompt":"udah blm anjing","label":[],"berkas":[]}
+{"t":"2026-12-08T13:34:12.165+07:00","sesi":"2cff934a","prompt":"bikin pptnya","label":[],"berkas":[]}
+{"t":"2026-12-08T13:36:12.873+07:00","sesi":"2cff934a","prompt":"yang pil bikin versi hanya awas di petanya","label":[],"berkas":[]}
+{"t":"2026-12-08T13:40:17.577+07:00","sesi":"2cff934a","prompt":"eh maksudnya yg label langsung","label":[],"berkas":[]}
+{"t":"2026-12-08T13:42:48.558+07:00","sesi":"2cff934a","prompt":"fokus 2 file gaya label: batas adm provinsi","label":[],"berkas":[]}
+{"t":"2026-12-08T19:46:58.103+07:00","sesi":"ddcdf7c8","prompt":"[tempelan 1358 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-08T19:47:22.806+07:00","sesi":"ddcdf7c8","prompt":"[tempelan 1358 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-08T19:53:21.934+07:00","sesi":"ddcdf7c8","prompt":"kenapa nanya tipe pesawat?","label":[],"berkas":[]}
+{"t":"2026-12-08T19:59:27.032+07:00","sesi":"ddcdf7c8","prompt":"Hercules C-130J","label":[],"berkas":[]}
+{"t":"2026-12-08T19:59:49.845+07:00","sesi":"ddcdf7c8","prompt":"bikin dokumennya dongg","label":[],"berkas":[]}
+{"t":"2026-12-08T20:47:03.440+07:00","sesi":"ddcdf7c8","prompt":"gausah","label":[],"berkas":[]}
+{"t":"2026-12-08T20:49:04.787+07:00","sesi":"ddcdf7c8","prompt":"[tempelan 398 karakter]\n\nSesuaikan","label":[],"berkas":[]}
+{"t":"2026-12-08T20:49:08.800+07:00","sesi":"ddcdf7c8","prompt":"agar ada petanya dengan rute","label":[],"berkas":[]}
+{"t":"2026-12-08T20:49:10.068+07:00","sesi":"ddcdf7c8","prompt":"gausah","label":[],"berkas":[]}
+{"t":"2026-12-08T20:57:16.588+07:00","sesi":"ddcdf7c8","prompt":"Gausah ada \"tim menyarankan\" \"tim menghitung\" anjing\n\nnetral aja","label":[],"berkas":[]}
+{"t":"2026-12-08T20:59:31.116+07:00","sesi":"ddcdf7c8","prompt":"Coba hilangkan informasi ttg opsi, pure dari versi pertama tapi perubahan wording lainnya tetap kerjakan","label":[],"berkas":[]}
+{"t":"2026-12-08T21:02:36.576+07:00","sesi":"ddcdf7c8","prompt":"peta rute hapus","label":[],"berkas":[]}
+{"t":"2026-12-08T21:04:32.275+07:00","sesi":"ddcdf7c8","prompt":"seberapa akurat modelnya?","label":[],"berkas":[]}
+{"t":"2026-12-08T21:10:39.514+07:00","sesi":"ddcdf7c8","prompt":"dimasukin ke dokumen ga?","label":[],"berkas":[]}
+{"t":"2026-12-08T21:17:30.712+07:00","sesi":"ddcdf7c8","prompt":"hapus","label":[],"berkas":[]}
+{"t":"2026-12-08T21:17:40.928+07:00","sesi":"ddcdf7c8","prompt":"mainin bold/formatting di bagian kesimpulan biar enak dibaca/scan","label":[],"berkas":[]}
+{"t":"2026-12-09T07:18:20.198+07:00","sesi":"da5b8f10","prompt":"@\"C:\\Users\\USER\\Desktop\\SK GUBERNUR TENTANG PEMBENTUKAN POSKO.pdf\" @\"C:\\Users\\USER\\Desktop\\SK GUBERNUR TENTANG PENETAPAN KEADAAN DARURAT.pdf\" @\"C:\\Users\\USER\\Desktop\\SK GUBERNUR TENTANG PENETAPAN STATUS KEADAAN .pdf\" @\"C:\\Users\\USER\\Desktop\\SURAT PERMOHONAN DUKUNGAN BNPB DARI GUBERNUR.pdf\" @\"C:\\Users\\USER\\Desktop\\RENOPS DARI BPBD PBD UNTUK BNPB.pdf\" @\"C:\\Users\\USER\\Desktop\\LAPORAN kEJADIAN BENCANA DARI BPBD UNTUK BNPB .pdf\" @\"C:\\Users\\USER\\Desktop\\SURAT BUPATI JAYAWIJAYA KE BNPB.pdf\"\nUpdate tanggal 8\n\n[tempelan 6097 karakter]\n\n[tempelan 10220 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-09T07:33:28.362+07:00","sesi":"da5b8f10","prompt":"<!-- reply 1 -->\n> Laporan 8 Desember udah jadi di Revisi 47\n\nJANGAN KAYAK GINI GOBLOG!!!!!\n\nPISAHIN PER TANGGAL LAH ANJING BODOH BANGSAT BAJINGAN","label":[],"berkas":[]}
+{"t":"2026-12-09T07:37:09.650+07:00","sesi":"da5b8f10","prompt":"Pakai Tim BNPB","label":[],"berkas":[]}
+{"t":"2026-12-09T07:43:54.288+07:00","sesi":"da5b8f10","prompt":"hapus","label":[],"berkas":[]}
+{"t":"2026-12-09T07:45:05.277+07:00","sesi":"da5b8f10","prompt":"Lampiran pakai nomor itu lampiran berapa anjing","label":[],"berkas":[]}
+{"t":"2026-12-09T07:45:42.694+07:00","sesi":"da5b8f10","prompt":"slide 7 sama 8, 1 judul aja goblok! bangsat!","label":[],"berkas":[]}
+{"t":"2026-12-09T08:27:47.554+07:00","sesi":"bb6ddebd","prompt":"bagaimana menurutmu tentang repo ini?","label":[],"berkas":[]}
+{"t":"2026-12-09T08:33:15.109+07:00","sesi":"bb6ddebd","prompt":"LFS apa anjing","label":[],"berkas":[]}
+{"t":"2026-12-09T08:33:37.580+07:00","sesi":"bb6ddebd","prompt":"rapikan dlu rootnya","label":[],"berkas":[]}
+{"t":"2026-12-09T09:01:54.255+07:00","sesi":"7721e992","prompt":"tolong susun wa untuk mas atang","label":[],"berkas":[]}
+{"t":"2026-12-09T09:02:17.612+07:00","sesi":"7721e992","prompt":"pakai apakah bisa xxx karena xxx","label":[],"berkas":[]}
+{"t":"2026-12-09T09:02:38.923+07:00","sesi":"7721e992","prompt":"maaf ganggu waktunya","label":[],"berkas":[]}
+{"t":"2026-12-09T09:03:12.595+07:00","sesi":"7721e992","prompt":"SELAMAT PAGI ANJING MANA\n\nJELEK BANGET SIH LU DONGO TOLOL BANGSAT BAJINGAN BODOH","label":[],"berkas":[]}
+{"t":"2026-12-09T10:17:10.006+07:00","sesi":"87622147","prompt":"@\"C:\\Users\\USER\\Desktop\\Laporan Kejadian Bencana Hariaan 091226.pdf\" @\"C:\\Users\\USER\\Desktop\\Laporan Kejadian Bencana Hariaan 091226.pptx\"\nini benerin lah spacingnya anjing\n\nitu juga kebakaran jadi kebakaran pemukiman biar ga ambigu, spacingnya yang bener","label":[],"berkas":[]}
+{"t":"2026-12-09T10:17:15.256+07:00","sesi":"87622147","prompt":"jangan nabrak2 bawahnya anjing","label":[],"berkas":[]}
+{"t":"2026-12-09T10:17:56.786+07:00","sesi":"7800b8f2","prompt":"buat laporan gempa\n\n[tempelan 9180 karakter]","label":["gempa"],"berkas":[]}
+{"t":"2026-12-09T10:26:23.491+07:00","sesi":"87622147","prompt":"kenapa malah jadi ga proporsional!!! widthnya beda2 jadi jelek anjing!!!","label":[],"berkas":[]}
+{"t":"2026-12-09T10:32:11.811+07:00","sesi":"7800b8f2","prompt":"kenapa antara model dan bmkg jauh\n\nada yang VI ke III","label":[],"berkas":[]}
+{"t":"2026-12-09T10:34:14.443+07:00","sesi":"7800b8f2","prompt":"coba kalau petanya jadi MMI per kecamatan dengan pembatas kab/kot yang jelas","label":[],"berkas":[]}
+{"t":"2026-12-09T10:34:45.175+07:00","sesi":"7800b8f2","prompt":"ini jadi MMI MAX MODEL","label":[],"berkas":[]}
+{"t":"2026-12-09T10:35:52.957+07:00","sesi":"7800b8f2","prompt":"ini jarak centroid apa jarak boundary?","label":[],"berkas":[]}
+{"t":"2026-12-09T14:31:44.727+07:00","sesi":"6d9040b6","prompt":"Coba bikin paparan tentang ini\n\n[tempelan 4759 karakter]\n\nTanggal 14 Desember 2026 akan dilaks Rakor Tingkat Menteri yang dimana mengangkat permasalahan mekanisme kebijakan ruang dan ekosistem nasional. Untuk BNPB adalah kesempatan menjelaskan nilai guna Inarisk dan Centurisk untuk menjadi bagian dari ekosistem tersebut. Ini juga kesempatan untuk nge spill rencana kedepan satu data  bencana BNPB yang menggunakan centurisk97, respon bencana, dan inarisk.\n\nCoba utilize diagrams dan screenshots juga","label":[],"berkas":[]}
+{"t":"2026-12-09T14:40:00.458+07:00","sesi":"6d9040b6","prompt":"Sekarang, buka","label":[],"berkas":[]}
+{"t":"2026-12-09T15:46:17.271+07:00","sesi":"6d9040b6","prompt":"Gas, perbaiki","label":[],"berkas":[]}
+{"t":"2026-12-09T15:49:39.535+07:00","sesi":"6d9040b6","prompt":"ini apaan pedang? masa ada pedang anjir","label":[],"berkas":[]}
+{"t":"2026-12-09T15:49:39.755+07:00","sesi":"6d9040b6","prompt":"jangan pakai desain2 kayak gini anjing ai slop banget","label":[],"berkas":[]}
+{"t":"2026-12-09T15:51:28.522+07:00","sesi":"6d9040b6","prompt":"gausah","label":[],"berkas":[]}
+{"t":"2026-12-09T18:04:49.065+07:00","sesi":"088001cc","prompt":"apakah ada paparan tentang aceh?","label":[],"berkas":[]}
+{"t":"2026-12-09T18:05:57.316+07:00","sesi":"088001cc","prompt":"<!-- reply 2 -->\n> Paparan Kebencanaan Aceh 161126\n> \n> - Versi banjir-aceh\n> - Revisi 1, dengan berkas asalnya di folder sumber/\n\nini\n\n<!-- reply -->\n> Situasi banjir Aceh\n> \n> - Situasi Banjir Aceh 141126\n> - Situasi Banjir Aceh Singkil dan Aceh 151126\n> - Situasi Banjir Aceh 151126 (lengkap)\n> - Situasi Banjir Aceh 161126 (lengkap)\n\ndengan ini\n\n\nbedanya apa?","label":["banjir"],"berkas":[]}
+{"t":"2026-12-09T18:21:55.240+07:00","sesi":"088001cc","prompt":"buat paparan kebencanaan aceh untuk besok","label":[],"berkas":[]}
+{"t":"2026-12-09T18:42:51.014+07:00","sesi":"088001cc","prompt":"Pakai yang ini","label":[],"berkas":[]}
+{"t":"2026-12-09T20:43:25.426+07:00","sesi":"088001cc","prompt":"WOI GOBLOK! LO PAKE REFERENSI YANG MANA SIH KOK JELEK ANJING GAK SAMA ANJING GOBLOK EMOSI BGT GW ANJING ANJING ANJING","label":[],"berkas":[]}
+{"t":"2026-12-09T20:47:02.162+07:00","sesi":"088001cc","prompt":"<!-- reply 1 -->\n> Maaf, itu salah gw\n\nLO JANGAN GOBLOK2 LAH KE DEPANNYA TOLOL!!!!","label":[],"berkas":[]}
+{"t":"2026-12-09T20:47:12.186+07:00","sesi":"088001cc","prompt":"GW GAMAU LAGI LIAT LO DONGO","label":[],"berkas":[]}
+{"t":"2026-12-09T21:06:49.904+07:00","sesi":"088001cc","prompt":"saya ga ngerti, katanya 1 kab/kota siaga darurat, tapi ini banyak","label":[],"berkas":[]}
+{"t":"2026-12-09T21:08:16.377+07:00","sesi":"088001cc","prompt":"aduhh anjingg","label":[],"berkas":[]}
+{"t":"2026-12-09T21:08:16.988+07:00","sesi":"088001cc","prompt":"coba cek2 lagi deh slidenya jgn bikin bingung","label":[],"berkas":[]}
+{"t":"2026-12-09T21:15:16.067+07:00","sesi":"088001cc","prompt":"korban sekitar 72 kali rerata kenapa muncul lg anjing? bukannyabudh dihapus?","label":[],"berkas":[]}
+{"t":"2026-12-09T21:17:32.774+07:00","sesi":"088001cc","prompt":"kasih pdf sama pptnya jingx","label":[],"berkas":[]}
+{"t":"2026-12-09T21:20:01.483+07:00","sesi":"088001cc","prompt":"slide 4 rapihin lah soacing headernya anjing dongo banget anjing anjing anjing","label":[],"berkas":[]}
+{"t":"2026-12-09T22:04:58.333+07:00","sesi":"da5b8f10","prompt":"@\"C:\\Users\\USER\\Desktop\\permohonan pembuatan Bencana kebakaran ke kementerian BNPB .pdf\" @\"C:\\Users\\USER\\Desktop\\PERMOHONAN BANTUAN KENDARAAN RESCUE.pdf\" @\"C:\\Users\\USER\\Desktop\\Srt. Laporan Kejadian Kebakaran di Kab Pegunungan Bintang BNPB.pdf\" @\"C:\\Users\\USER\\Desktop\\Srt. Laporan Kejadian Kebakaran di Kab Pegunungan Bintang KEMENSOS.pdf\" @\"C:\\Users\\USER\\Desktop\\SK KEADAAN DARURAT OKSIBIL.pdf\" @\"C:\\Users\\USER\\Desktop\\Srt. Laporan Kejadian Kebakaran di Kab Pegunungan Bintang BNPB.pdf\" @\"C:\\Users\\USER\\Desktop\\Srt. Laporan Kejadian Kebakaran di Kab Pegunungan Bintang KEMENSOS.pdf\" @\"C:\\Users\\USER\\Desktop\\SK KEADAAN DARURAT OKSIBIL.pdf\" @\"C:\\Users\\USER\\Desktop\\permohonan pembuatan Bencana kebakaran ke kementerian BNPB .pdf\" @\"C:\\Users\\USER\\Desktop\\SURAT PERMOHONAN BANTUAN LOGPAL 4 DESEMBER OK.pdf\" @\"C:\\Users\\USER\\Desktop\\PENANGANAN BENCANA SOSIAL (KONFLIK SOSIAL) DI PAPUA TENGAH.pdf\" @\"C:\\Users\\USER\\Desktop\\SURAT BUPATI JAYAWIJAYA KE BNPB.pdf\" @\"C:\\Users\\USER\\Desktop\\SK GUBERNUR TENTANG PEMBENTUKAN POSKO.pdf\" @\"C:\\Users\\USER\\Desktop\\SK GUBERNUR TENTANG PENETAPAN KEADAAN DARURAT.pdf\" @\"C:\\Users\\USER\\Desktop\\SK GUBERNUR TENTANG PENETAPAN STATUS KEADAAN .pdf\" @\"C:\\Users\\USER\\Desktop\\SURAT PERMOHONAN DUKUNGAN BNPB DARI GUBERNUR.pdf\" @\"C:\\Users\\USER\\Desktop\\RENOPS DARI BPBD PBD UNTUK BNPB.pdf\" @\"C:\\Users\\USER\\Desktop\\LAPORAN kEJADIAN BENCANA DARI BPBD UNTUK BNPB .pdf\" @\"C:\\Users\\USER\\Desktop\\PERMOHONAN BANTUAN KENDARAAN RESCUE.pdf\"\nUpdate hari ini\n\n[tempelan 2377 karakter]\n\n[tempelan 2556 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-09T22:16:50.366+07:00","sesi":"da5b8f10","prompt":"Try again","label":[],"berkas":[]}
+{"t":"2026-12-09T22:34:56.820+07:00","sesi":"da5b8f10","prompt":"baiknya gimana ya","label":[],"berkas":[]}
+{"t":"2026-12-09T22:36:51.600+07:00","sesi":"da5b8f10","prompt":"<!-- reply 3 -->\n> Tambrauw. Biarin pakai angka Kogab dulu. BPBD baru ngusulin lewat WA dan masih nunggu arahan BNPB. Kalau nanti diputusin dialihkan, baru barisnya kita ubah.\n\nbpbd lah kan itu sumber data kita anjing\n\n<!-- reply -->\n> Pengungsi Jayapura (risiko dobel), ini yang paling penting. Saran gw, angka 2.841 jangan dimasukin ke total dulu. Tampilin sebagai baris terpisah di bawah tabel: \"Pengungsi eksodus di Jayapura 2.841 jiwa, masih diverifikasi Tim BNPB\". Total balik ke 19.596. Laporan Tim BNPB sendiri bilang datanya masih sementara dan lagi dicek biar gak dobel. Kalau udah masuk total terus ternyata dobel, angka di depan pimpinan harus diturunin lagi, dan itu lebih jelek daripada nambahin belakangan.\n\nya\n\n<!-- reply -->\n> Ubin \"Lokasi penampungan 25\" sekarang gak cocok lagi sama isi slide. Saran gw ganti jadi gabungan: 25 posko Kogab, 7 lokasi di Jayapura, 7 titik di Oksibil, jadi 39. Labelnya \"di 11 kab/kota\". Cara lain, keterangan di bawah angka diganti jadi \"data Kogabwilhan III, 5 Desember\".\n\nga ngerti anjing","label":[],"berkas":[]}
+{"t":"2026-12-09T22:48:34.816+07:00","sesi":"da5b8f10","prompt":"pokoknya kalau ada beda, pake yang paling besar","label":[],"berkas":[]}
+{"t":"2026-12-09T22:53:00.134+07:00","sesi":"da5b8f10","prompt":"yang tanggap darurat buletan angkanya merah, kasih legenda juga","label":[],"berkas":[]}
+{"t":"2026-12-09T22:54:57.431+07:00","sesi":"da5b8f10","prompt":"ininya hapus lah babi","label":[],"berkas":[]}
+{"t":"2026-12-10T07:05:10.483+07:00","sesi":"e535f95f","prompt":"buat laporan bencana hari ini\n\n[tempelan 25103 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-10T07:23:34.846+07:00","sesi":"e535f95f","prompt":"ini kebakaran apaan?","label":[],"berkas":[]}
+{"t":"2026-12-10T07:23:35.223+07:00","sesi":"e535f95f","prompt":"yang jelas","label":[],"berkas":[]}
+{"t":"2026-12-10T07:29:53.093+07:00","sesi":"e535f95f","prompt":"banjir dan cuaca ekstrem yang tertampil di sini itu masih berlangsung/belum surut atau gimana?","label":["banjir"],"berkas":[]}
+{"t":"2026-12-10T07:54:03.004+07:00","sesi":"e535f95f","prompt":"pokoknya yang tampil itu yang masih berlangsung atau ada kejadian baru, kalau yang berlangsung hanya penanganan, gausah","label":[],"berkas":[]}
+{"t":"2026-12-10T07:55:04.574+07:00","sesi":"e535f95f","prompt":"itu cuaca ekstrem anjing","label":[],"berkas":[]}
+{"t":"2026-12-10T07:55:04.993+07:00","sesi":"e535f95f","prompt":"kan penanganan yang lanjut di cuaca ekstrem goblog?","label":[],"berkas":[]}
+{"t":"2026-12-10T07:55:05.490+07:00","sesi":"e535f95f","prompt":"terus yang udah surut juga gausah masuk","label":[],"berkas":[]}
+{"t":"2026-12-10T08:01:28.217+07:00","sesi":"e535f95f","prompt":"yang sudah surut tapi kejadian baru tetep masukin anjing","label":[],"berkas":[]}
+{"t":"2026-12-10T08:03:24.577+07:00","sesi":"e535f95f","prompt":"Masukkan juga","label":[],"berkas":[]}
+{"t":"2026-12-10T08:06:23.457+07:00","sesi":"e535f95f","prompt":"rapihin","label":[],"berkas":[]}
+{"t":"2026-12-10T08:06:23.657+07:00","sesi":"e535f95f","prompt":"jangan terlalu numpuk sampe menghalangi banget, tapi jgn ditaro di laut juga anjing ya","label":[],"berkas":[]}
+{"t":"2026-12-10T08:13:01.748+07:00","sesi":"e535f95f","prompt":"cuaca ekstrem pacitan kenapa masuk?","label":[],"berkas":[]}
+{"t":"2026-12-10T08:13:30.055+07:00","sesi":"e535f95f","prompt":"banjir rokan hilir dari 15 nov emang blm surut?","label":["banjir"],"berkas":[]}
+{"t":"2026-12-10T08:13:58.646+07:00","sesi":"e535f95f","prompt":"<!-- reply 1 -->\n> Pacitan sebenarnya sudah masuk laporan 9 Des (mulai 8 Des), jadi ini pengkinian yang di WA salah ditandai \"Kejadian Baru\". Kondisinya juga tinggal evakuasi dan pembersihan pohon tumbang. Gw buang.\n\nDARI AWAL HARUSNYA GOBLOK YANG GITU2 TUH ANJING ANJING ANJING","label":[],"berkas":[]}
+{"t":"2026-12-10T08:15:17.666+07:00","sesi":"e535f95f","prompt":"<!-- reply 1 -->\n> ini salah gw\n\nLO SALAH MULU ANJING!!!!! GOBLOK!!!! KAPAN PINTERNYA BODOH!! BANGSAT ANAK HARAM AI TOLOL MENDING GPT GEMINI ANJING ANJING PADAHAL LO OPUS GOBLOG","label":[],"berkas":[]}
+{"t":"2026-12-10T08:17:35.707+07:00","sesi":"e535f95f","prompt":"berapa menit total waktu proses kamu dari awal","label":[],"berkas":[]}
+{"t":"2026-12-10T08:18:47.165+07:00","sesi":"e535f95f","prompt":"kebakaran pertokoan gayo lues masih emang?","label":[],"berkas":[]}
+{"t":"2026-12-10T08:19:13.918+07:00","sesi":"e535f95f","prompt":"coba cek berita","label":[],"berkas":[]}
+{"t":"2026-12-10T08:20:21.741+07:00","sesi":"e535f95f","prompt":"benerin","label":[],"berkas":[]}
+{"t":"2026-12-10T08:24:17.604+07:00","sesi":"e535f95f","prompt":"cek lagi banjir, yang udah surut ga masuk laporan kan?","label":["banjir"],"berkas":[]}
+{"t":"2026-12-10T08:26:21.694+07:00","sesi":"e535f95f","prompt":"commit dan push\n\nbesok2 meski dibuat device lain, desainnya seperti ini, ada lambang daerah dll","label":[],"berkas":[]}
+{"t":"2026-12-10T11:46:59.543+07:00","sesi":"7721e992","prompt":"<!-- reply 1 -->\n> Kalau nggak mau kasih akses itu, dia bisa bikinin sertifikat Apple Distribution plus provisioning profile App Store untuk id.go.bnpb.respon, terus kirim file .p12 dan profilnya ke lu.\n\nini gimana","label":[],"berkas":[]}
+{"t":"2026-12-10T11:48:41.942+07:00","sesi":"7721e992","prompt":"<!-- reply 1 -->\n> Kalau nggak mau kasih akses itu, dia bisa bikinin sertifikat Apple Distribution plus provisioning profile App Store untuk id.go.bnpb.respon, terus kirim file .p12 dan profilnya ke lu.\n\nbuat kata2 WA yang lengkap untuk ini","label":[],"berkas":[]}
+{"t":"2026-12-10T11:49:00.900+07:00","sesi":"7721e992","prompt":"Yang ringkas, gausah step by step tapi lengkap","label":[],"berkas":[]}
+{"t":"2026-12-10T11:50:12.725+07:00","sesi":"7721e992","prompt":"<!-- reply 1 -->\n> Akun saya belum punya akses ke sertifikat distribusi tim, jadi Xcode belum bisa membuatnya sendiri dan aplikasinya belum bisa saya unggah ke App Store.\n\ngausah\n\n\nApakah bisa minta tolong dibuatkan sertifikat Apple Distribution dan provisioning profile App Store untuk aplikasi Respon (id.go.bnpb.respon) dan ini Kalau sudah jadi, mohon kirimkan ke saya file sertifikat .p12 beserta passwordnya [rahasia] file .mobileprovision\n\nsatuin","label":[],"berkas":[]}
+{"t":"2026-12-10T11:53:05.045+07:00","sesi":"4682c261","prompt":"Ya, jalanin","label":[],"berkas":[]}
+{"t":"2026-12-10T16:42:46.559+07:00","sesi":"4682c261","prompt":"Kembalikan ke lokal","label":[],"berkas":[]}
+{"t":"2026-12-10T19:42:31.573+07:00","sesi":"64fce720","prompt":"jadi gimana, ini atasan saya (yg punya mac) nanyain","label":[],"berkas":[]}
+{"t":"2026-12-10T19:42:49.051+07:00","sesi":"64fce720","prompt":"<!-- reply 1 -->\n> Jadi yang bisa mutusin cuma atasan lu sendiri\n\nKAN DIA YANG MINTA ANJING","label":[],"berkas":[]}
+{"t":"2026-12-10T19:43:13.980+07:00","sesi":"64fce720","prompt":"jadi gimana ini saya bilang apa","label":[],"berkas":[]}
+{"t":"2026-12-10T19:44:00.132+07:00","sesi":"64fce720","prompt":"<!-- reply 1 -->\n> Cara ini putusnya sementara, nanti nyambung lagi tanpa scan QR.\n\ngangerti, apa sih","label":[],"berkas":[]}
+{"t":"2026-12-11T09:18:54.811+07:00","sesi":"c8140e64","prompt":"oke sip\n\nItu datanya udah dipake belum di sistem kitaa?","label":[],"berkas":[]}
+{"t":"2026-12-11T09:19:54.997+07:00","sesi":"c8140e64","prompt":"Gas, kerjain","label":[],"berkas":[]}
+{"t":"2026-12-11T09:22:35.477+07:00","sesi":"c8140e64","prompt":"@\"C:\\Users\\USER\\Desktop\\Laporan Penggunaan Data Kementerian Kehutanan.pdf\"\n<!-- reply 2 -->\n> Folder data/raw di Mac lama masih bisa lu salin ke laptop ini?\n\ngabisa\n\n<!-- reply -->\n> Unduh ulang dari nol. Arsip VIIRS harus diminta lewat situs FIRMS pakai akun lu, cuaca butuh beberapa hari karena kuota. Lama.\n\nberapa lama?\n\n\nNanti kalau udah, kamu susun laporan penggunaan datanya ya, ini contohnya. Sertakan screenshotnya juga","label":["pipa-data"],"berkas":[]}
+{"t":"2026-12-11T09:50:54.412+07:00","sesi":"58ffba10","prompt":"ada kajian pustaka juga ya, isinya tentang masalah dan kebencanaan juga tentang framework2 yang dipakai","label":[],"berkas":[]}
+{"t":"2026-12-11T10:03:23.159+07:00","sesi":"58ffba10","prompt":"<!-- reply 1 -->\n> Gw lagi ngukur keterlambatan data DIBI\n\nYang saya rasakan: Kadang Bencana tanggal x baru dilaporkan x+5","label":[],"berkas":[]}
+{"t":"2026-12-11T10:04:04.668+07:00","sesi":"c8140e64","prompt":"<!-- reply 1 -->\n> Tunda. Model yang sekarang tetap jalan. Selisihnya cuma di fitur lahan (kawasan hutan, HTI/HPH), dan hasilnya tetap dipantau uji prospektif tiap 3 jam.\n\nJelasin dong, masih blm ngerti","label":[],"berkas":[]}
+{"t":"2026-12-11T10:04:50.755+07:00","sesi":"c8140e64","prompt":"oke tunda aja, susun laporan penggunaan datanya sekarang","label":[],"berkas":[]}
+{"t":"2026-12-11T10:17:19.709+07:00","sesi":"c8140e64","prompt":"Gas, benerin","label":[],"berkas":[]}
+{"t":"2026-12-11T10:34:02.020+07:00","sesi":"a2a23998","prompt":"eh buatnya jangan di /dalops ya, biarin yang lama tetep ada dulu","label":[],"berkas":[]}
+{"t":"2026-12-11T10:38:43.625+07:00","sesi":"58ffba10","prompt":"kata2 lo aneh banget anjing kesel bgt gw","label":[],"berkas":[]}
+{"t":"2026-12-11T10:38:53.628+07:00","sesi":"58ffba10","prompt":"Gas, bikin","label":[],"berkas":[]}
+{"t":"2026-12-11T10:40:06.384+07:00","sesi":"58ffba10","prompt":"btw ada 1 masalah krusial juga:\n\nBANYAKNYA KEJADIAN BENCANA DI DAERAH DI DIBI BUKAN MENGINDIKASIKAN BANYAKNYA KEJADIAN SEBENARNYA DI DAERAH TSB, TAPI MENUNJUKKAN MANA DAERAH YANG PALING RAJIN MENGINPUT DATA","label":[],"berkas":[]}
+{"t":"2026-12-11T10:40:34.524+07:00","sesi":"58ffba10","prompt":"contoh karhutla, harusnya kan banyak di kalemantan dan daerah2 lain, cuma waktu itu saya cek, justru yang paling banyak di jateng???","label":[],"berkas":[]}
+{"t":"2026-12-11T10:58:05.304+07:00","sesi":"1a58b017","prompt":"Gas, olah","label":[],"berkas":[]}
+{"t":"2026-12-11T10:58:32.604+07:00","sesi":"1a58b017","prompt":"Tapi dengan catatan, log prompt itu ga mencakup apa2 saja yang kita kerjakan juga ya","label":[],"berkas":[]}
+{"t":"2026-12-11T10:59:00.629+07:00","sesi":"1a58b017","prompt":"Kita juga bisa melakukan studi/observasi ke kedeputian/direktorat tertentu untuk empathize dan define problems yang mau disolve","label":[],"berkas":[]}
+{"t":"2026-12-11T10:59:47.590+07:00","sesi":"1a58b017","prompt":"Ujung2nya, kita menjalankan ESAD juga dengan solusi digital yang efektif dan efisien\n\nEliminate, Simplify, Automate, Delegate","label":[],"berkas":[]}
+{"t":"2026-12-11T11:01:01.071+07:00","sesi":"1a58b017","prompt":"tambahin juga mengenai agile framework","label":[],"berkas":[]}
+{"t":"2026-12-11T11:01:01.427+07:00","sesi":"1a58b017","prompt":"karena atasan saya menyebutkan \"tim kita ini agile\"","label":[],"berkas":[]}
+{"t":"2026-12-11T11:20:34.072+07:00","sesi":"1a58b017","prompt":"ini loh sebenernya kerjaan kita tuh konsultan gitu\n\nyang lain untuk bikin paparan dll sebenernya side quest\n\ntujuan utama kita identify problem -> make a solution","label":[],"berkas":[]}
+{"t":"2026-12-11T11:25:17.557+07:00","sesi":"a2a23998","prompt":"Coba ini loh kayak kebanyakan jadinya user pusing banget","label":[],"berkas":[]}
+{"t":"2026-12-11T11:26:05.310+07:00","sesi":"a2a23998","prompt":"Aslinya ga sebanyak itu, tapi waktu itu ada perintah yang unconsciously diacc yang akhirnya nambah banyak bgt dan ga efektif\n\nECRS yang saya maksud tuh untuk itu","label":[],"berkas":[]}
+{"t":"2026-12-11T11:28:02.358+07:00","sesi":"1a58b017","prompt":"Kan saya mau standarisasi, entah bikin SOP atau prosbis atau gimana, oputputnya ya dokumen yang jelas","label":[],"berkas":[]}
+{"t":"2026-12-11T11:29:45.113+07:00","sesi":"a2a23998","prompt":"cok! maksudnya ini tuh peribahannya jadi dalops v2\n\nkenapa malah dihapus\n\nanjing anjking","label":[],"berkas":[]}
+{"t":"2026-12-11T14:02:56.044+07:00","sesi":"f7e68f3c","prompt":"Ya, perbarui","label":[],"berkas":[]}
+{"t":"2026-12-11T17:41:40.623+07:00","sesi":"fdb9016a","prompt":"I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.","label":[],"berkas":[]}
+{"t":"2026-12-11T18:33:11.896+07:00","sesi":"36b4855f","prompt":">Faiz dari tim kami sudah mengirimkan file suratnya ke Ibu pada 3 Desember\n\nGOBLOK, ngapain mention itu anjing, itu kan file yang BU IRMA BIKIN ANJING","label":[],"berkas":[]}
+{"t":"2026-12-11T18:33:29.072+07:00","sesi":"36b4855f","prompt":"GW CUMA REMIND ITU SURATNYA ANJING BEGO ANJING ANJING KONTOL","label":[],"berkas":[]}
+{"t":"2026-12-11T18:33:52.234+07:00","sesi":"36b4855f","prompt":"WOI ANJING, LU SADAR GA LO BEGO? ANJING","label":[],"berkas":[]}
+{"t":"2026-12-11T18:34:40.991+07:00","sesi":"36b4855f","prompt":"ANJING GUA CUMA NANYA ANJING BUKAN REQUEST BENERIN ANJING ANJING ANJING DONGO KONTOL","label":[],"berkas":[]}
+{"t":"2026-12-11T18:35:33.017+07:00","sesi":"36b4855f","prompt":"LO BENER2 GAADA KATA MAAF ANJING SETAN","label":[],"berkas":[]}
+{"t":"2026-12-11T18:35:46.453+07:00","sesi":"36b4855f","prompt":"BIASAIN MINTA MAAF GOBLOK!","label":[],"berkas":[]}
+{"t":"2026-12-12T10:00:52.899+07:00","sesi":"da5b8f10","prompt":"coba yg lain","label":[],"berkas":[]}
+{"t":"2026-12-12T10:02:07.961+07:00","sesi":"da5b8f10","prompt":"<!-- reply 1 -->\n> Pengungsi didata Tim BNPB\t10.820\tWamena 8.886 dan Jayapura 1.934\n\nbentrok sama slde 1\n\n\nblm ada yg pas","label":[],"berkas":[]}
+{"t":"2026-12-12T10:15:34.322+07:00","sesi":"da5b8f10","prompt":"Ya, pasang","label":[],"berkas":[]}
+{"t":"2026-12-12T17:35:48.382+07:00","sesi":"fdb9016a","prompt":"Betulkan uji dulu","label":[],"berkas":[]}
+{"t":"2026-12-12T17:37:09.818+07:00","sesi":"b6ead9d7","prompt":"ngerti ga?","label":[],"berkas":[]}
+{"t":"2026-12-12T17:43:26.867+07:00","sesi":"b6ead9d7","prompt":"Ya, mulai","label":[],"berkas":[]}
+{"t":"2026-12-12T17:55:29.080+07:00","sesi":"fdb9016a","prompt":"commit dan push juga laporan Mimika 11 Des","label":[],"berkas":[]}
+{"t":"2026-12-12T17:56:28.596+07:00","sesi":"fdb9016a","prompt":"cek apakah push sudah masuk","label":[],"berkas":[]}
+{"t":"2026-12-12T17:56:41.889+07:00","sesi":"fdb9016a","prompt":"kok masih banyak","label":[],"berkas":[]}
+{"t":"2026-12-12T17:57:04.749+07:00","sesi":"fdb9016a","prompt":"kira2 jam berapa","label":[],"berkas":[]}
+{"t":"2026-12-12T19:10:10.491+07:00","sesi":"b6ead9d7","prompt":"jangan gini wordingnya, to the point sebagaimana judul","label":[],"berkas":[]}
+{"t":"2026-12-12T19:10:10.803+07:00","sesi":"b6ead9d7","prompt":"yang professional dong coba cek2 lagi\n\njangan \"dulu\" anjing","label":[],"berkas":[]}
+{"t":"2026-12-12T19:10:11.105+07:00","sesi":"b6ead9d7","prompt":"tambahin pil ringkasan di atas judul","label":[],"berkas":[]}
+{"t":"2026-12-12T19:10:23.517+07:00","sesi":"b6ead9d7","prompt":"usulan di kanan aja","label":[],"berkas":[]}
+{"t":"2026-12-12T19:14:08.539+07:00","sesi":"b6ead9d7","prompt":"coba bikin slide baru alternatif yang lebih singkat, cuma 2-3x laporan triwulan, the less the better","label":[],"berkas":[]}
+{"t":"2026-12-12T19:16:46.050+07:00","sesi":"b6ead9d7","prompt":"ini juga sesuain berarti sama timelinenya\n\nterus coba bikin ini jangan terlalu loncat jauh sama slide timeline, sesuai lagi urutannya biar enak dan ga pusing2 ga loncat2 anjing","label":[],"berkas":[]}
+{"t":"2026-12-12T19:17:37.487+07:00","sesi":"b6ead9d7","prompt":"OH ATAU GA GINI\n\nbikin 2 file\n\nfile 1 dengan timeline yang kamu buat di awal\nflie 2 yang lebih cepat timelinenya","label":[],"berkas":[]}
+{"t":"2026-12-12T21:11:47.489+07:00","sesi":"b6ead9d7","prompt":"ini bagus tapi bingung apa maksudnya\n\nyg di pill tuh produk apa gimana atau apa, kenapa tb2 peta aceh 2025, bingung","label":[],"berkas":[]}
+{"t":"2026-12-12T21:13:32.247+07:00","sesi":"b6ead9d7","prompt":"kiri ada kolom nomor\n\nusulan pakai icon","label":[],"berkas":[]}
+{"t":"2026-12-12T21:45:43.638+07:00","sesi":"b6ead9d7","prompt":"ini di 6 bulan gaada?","label":[],"berkas":[]}
+{"t":"2026-12-12T21:47:05.199+07:00","sesi":"b6ead9d7","prompt":"Ya, tambahin","label":[],"berkas":[]}
+{"t":"2026-12-13T09:47:38.976+07:00","sesi":"b28b99c8","prompt":"kamu inget ga sih apa aturan kita untuk masukin bencana? perasaan kemaren2 udah sempet bilang anjing","label":[],"berkas":[]}
+{"t":"2026-12-13T09:49:27.550+07:00","sesi":"b28b99c8","prompt":"<!-- reply 1 -->\n> Kejadian baru masuk semua, walaupun sudah surut, termasuk cuaca ekstrem.\n\nBUKAN ANIJG GOBLOGGGG GOBLOGGGG\n\nADUH ANJING KESEL BGT GUA BANGSAT SUMPAH ANJING BAJINGAN TOLOL\n\n\n* KEJADIAN BARU MASUK SEMUA ANJING","label":[],"berkas":[]}
+{"t":"2026-12-13T10:08:59.344+07:00","sesi":"da5b8f10","prompt":"buat tanggal 12\n\n[tempelan 13473 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-13T10:13:08.989+07:00","sesi":"da5b8f10","prompt":"kalau ada data baru pake yg terbaru, siapa tau emang berkurang atau bertambah","label":[],"berkas":[]}
+{"t":"2026-12-13T15:14:06.957+07:00","sesi":"3a450759","prompt":"bukan cuma dari hasil akhir ya, tapi dari inputnya juga\n\nitulah kenapa saya waktu itu minta kamu untuk simpen inputnya juga","label":[],"berkas":[]}
+{"t":"2026-12-13T15:16:38.689+07:00","sesi":"3a450759","prompt":"kok judul chatnya obsidian sih","label":[],"berkas":[]}
+{"t":"2026-12-13T20:01:09.713+07:00","sesi":"d730c17b","prompt":"udah sampe mana?","label":[],"berkas":[]}
+{"t":"2026-12-13T20:01:23.990+07:00","sesi":"3a450759","prompt":"I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.","label":[],"berkas":[]}
+{"t":"2026-12-13T20:15:00.462+07:00","sesi":"3a450759","prompt":"coba buat grafiknya dong saya masih blm ngerti","label":[],"berkas":[]}
+{"t":"2026-12-13T20:22:33.175+07:00","sesi":"0fd3a2b2","prompt":"agak pusing ya liatnya, gimana ya alternatifnya, pake line?","label":[],"berkas":[]}
+{"t":"2026-12-13T20:26:18.668+07:00","sesi":"3a450759","prompt":"maksudnya di kota masing2 dulu, terus keluar wamena, terus keluar papua?","label":[],"berkas":[]}
+{"t":"2026-12-14T09:59:28.496+07:00","sesi":"c0b08d83","prompt":"jadi laphar mana aja yang gaada?","label":[],"berkas":[]}
+{"t":"2026-12-14T10:16:38.730+07:00","sesi":"5ad0a16e","prompt":"<!-- reply 4 -->\n> Prakiraan hujan WRF 3 km dan 1 km, 36 jam\tKisi sekitar 28 km, tanpa WRF\tAda, kalau terbukti akurat\n\nJelaskan lebih lanjut\n\nSistem kita gimana, pake aja aja, metodenya gimana, mereka gimana\n\nWRF itu apa\n\nApakah kita bisa buat\n\n<!-- reply -->\n> Perkiraan hujan 3 jam ke depan dari Himawari\tHimawari baru dipakai untuk awan dingin dan awan tumbuh\tMungkin ada\n\nJelasin lebih lanjut\n\n<!-- reply -->\n> Peluang hujannya kasar. Modelnya cuma 3 anggota, sedangkan ansambel ECMWF yang kita pakai punya 51.\n\nanggota tuh maksudnya apa?\n\n<!-- reply -->\n> Klaim soal prakiraan regional kurang tepat. BMKG sudah punya prakiraan sampai tingkat desa/kelurahan.\n\nEmang klaimnya apa?","label":[],"berkas":[]}
+{"t":"2026-12-14T11:00:23.021+07:00","sesi":"c0b08d83","prompt":"<!-- reply 1 -->\n> Laphar 10, 11, dan 13 Des belum ada\n\nemg aman klo blm ada?","label":[],"berkas":[]}
+{"t":"2026-12-14T11:01:52.698+07:00","sesi":"c0b08d83","prompt":"[tempelan 14446 karakter]\n\n[tempelan 12041 karakter]\n\n[tempelan 7978 karakter]","label":[],"berkas":[]}
+{"t":"2026-12-14T13:19:52.869+07:00","sesi":"85688432","prompt":"Commit dan push semuanya","label":[],"berkas":[]}
+{"t":"2026-12-16T07:53:31.217+07:00","sesi":"d86455fc","prompt":"commit dan push","label":[],"berkas":[]}

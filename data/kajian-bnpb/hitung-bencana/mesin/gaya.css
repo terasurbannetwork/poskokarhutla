@@ -88,6 +88,7 @@ blockquote p{margin:0}
 pre{font-family:Consolas,'Courier New',monospace;font-size:8pt;background:var(--tint);padding:6pt 9pt;border-radius:3pt;white-space:pre-wrap;margin:7pt 0}
 /* daftar */
 .li{display:flex;gap:5pt;margin:0 0 4pt 0;text-align:justify}
+.li.kiri{text-align:left}
 .li .no{flex:0 0 14pt;font-weight:700;color:var(--oranye)}
 .li .bt{flex:0 0 8pt;color:var(--oranye);font-weight:700}
 .li>div{flex:1 1 auto;min-width:0}

@@ -14,10 +14,10 @@
    .githooks/pre-push, atau berkas pemilih/pencatat ini. Gagal ke arah PENUH: yang dikorbankan waktu, bukan mutu.
    Suite PENUH tetap dijalankan terbit.yml di GitHub sebelum deploy; risiko "hijau di lokal, merah di CI" diterima pemilik seperti di pangantara. */
 import {execFileSync, spawnSync} from "node:child_process";
-import {existsSync, globSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from "node:fs";
+import {existsSync, globSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join, posix, resolve} from "node:path";
-import {pathToFileURL} from "node:url";
+import {join, posix, resolve, sep} from "node:path";
+import {fileURLToPath, pathToFileURL} from "node:url";
 
 const AKAR = process.cwd(), HARI = 864e5, JENDELA_INTI = 60 * HARI, BATAS_BERUBAH = 300;
 const PEMICU_PENUH = new Set(["package.json", "package-lock.json", ".githooks/pre-push", "scripts/agents/uji_pilih.mjs", "scripts/agents/uji_jejak.mjs"]);
@@ -72,13 +72,13 @@ export function gabung(peta, catatan, kini = Date.now()) {
   return peta;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {   // bukan URL.pathname: di Windows itu '/D:/...' dan skrip diam tanpa menguji apa pun
   const sk = JSON.parse(readFileSync(join(AKAR, "package.json"), "utf8")).scripts?.[skrip] || "";
   const kata = sk.trim().split(/\s+/);
-  const penuhNpm = () => { const r = spawnSync("npm", ["run", skrip], {cwd: AKAR, stdio: "inherit"}); process.exit(r.status ?? 1); };
+  const penuhNpm = () => { const r = spawnSync("npm", ["run", skrip], {cwd: AKAR, stdio: "inherit", shell: process.platform === "win32"}); process.exit(r.status ?? 1); };
   if (kata[0] !== "node" || kata[1] !== "--test" || /[;&|]/.test(sk)) penuhNpm();
   const flag = kata.slice(1).filter(k => k.startsWith("--")), pola = kata.slice(1).filter(k => !k.startsWith("--"));
-  const semua = [...new Set(pola.flatMap(p => globSync(p, {cwd: AKAR})))].sort();
+  const semua = [...new Set(pola.flatMap(p => globSync(p, {cwd: AKAR}).map(f => f.split(sep).join("/"))))].sort();
   let peta = {}; try { peta = petaF && existsSync(petaF) ? JSON.parse(readFileSync(petaF, "utf8")) : {}; } catch { peta = {}; }
   const r = process.env.UJI_PENUH === "1" ? {penuh: "UJI_PENUH=1", uji: semua} : pilih(semua, dasar ? berubah(dasar, sampai) : null, peta);
   console.log(`uji_pilih ${skrip}: ${r.penuh ? `PENUH (${r.penuh})` : `${r.uji.length} dari ${semua.length} uji terdampak`}`);
@@ -99,7 +99,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       const catatan = readdirSync(dir).flatMap(f => { try { return [JSON.parse(readFileSync(join(dir, f), "utf8"))]; } catch { return []; } });
       let kini = {}; try { kini = existsSync(petaF) ? JSON.parse(readFileSync(petaF, "utf8")) : {}; } catch {}   // baca ulang: suite lain menulis bersamaan
       writeFileSync(petaF + ".baru." + process.pid, JSON.stringify(gabung(kini, catatan)));
-      execFileSync("mv", [petaF + ".baru." + process.pid, petaF]);
+      renameSync(petaF + ".baru." + process.pid, petaF);
     } catch (e) { console.error("uji_pilih: peta tidak tersimpan:", e.message); }
   }
   rmSync(dir, {recursive: true, force: true});

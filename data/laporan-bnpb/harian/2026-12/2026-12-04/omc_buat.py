@@ -1,5 +1,4 @@
-"""Render konten slide OMC Aceh laporan harian 4 Des 2026 (penerbangan 3 Des), format 1-ke-1 harian/2026-12/2026-12-02/omc_buat.py
-(tim, 2 Des) dan bangun_sumut laporan resmi 30 Nov. Hujan dari omc_hujan.py (ECMWF IFS lewat Open-Meteo)."""
+"""Render konten slide OMC Aceh 4 Des 2026 (data penerbangan 3 Des) (1456x640 HTML -> PNG x3), format 1-to-1 laporan 26-27 Nov 2026."""
 import json, math, os, subprocess
 
 S = os.path.dirname(os.path.abspath(__file__))
@@ -217,12 +216,12 @@ def bangun_aceh():
         dict(op='PT Smart Cakrawala Aviation', pes='Cessna Caravan 208B', reg='PK-SNK', per='18 Nov–3 Des', jam='91 jam 11 menit', sorti='39', kg='36.400', satuan='kg bahan semai', base='Bandara Sultan Iskandar Muda'),
         dict(op='BMKG dan TNI AU', pes='CASA 212-200', reg='A-2103', per='21 Nov–3 Des', jam='35 jam 35 menit', sorti='17', kg='13.600', satuan='kg bahan semai', base='Lanud Soewondo, Medan'),
     ]
-    sorti = [   # Laporan Tim Pendampingan OMC Aceh, penerbangan 3 Des 2026
+    sorti = [
         ('Cessna Caravan PK-SNK', 'Sorti 1', 1, 'Pidie', '7.000', '1.000 kg CaO'),
         ('Cessna Caravan PK-SNK', 'Sorti 2', 2, 'Aceh Jaya, Aceh Barat, dan Nagan Raya', '7.000', '1.000 kg CaO'),
         ('Cessna Caravan PK-SNK', 'Sorti 3', 3, 'Aceh Barat', '7.000', '1.000 kg CaO'),
         ('CASA 212-200 A-2103', 'Sorti 1', 4, 'Perairan timur Aceh Timur', '10.000', '800 kg NaCl'),
-        ('CASA 212-200 A-2103', 'Sorti 2', 5, 'Overhead Simalungun, Danau Toba, dan Pulau Samosir', '10.000', '800 kg NaCl'),
+        ('CASA 212-200 A-2103', 'Sorti 2', 5, 'Simalungun, Danau Toba, dan Pulau Samosir', '10.000', '800 kg NaCl'),
     ]
     kiri = f'''<div style="width:918px;flex:none;display:flex;flex-direction:column;gap:12px">
       <div class="kp" style="padding-left:2px">ARMADA, KUMULATIF SELAMA OPERASI</div>
@@ -236,27 +235,27 @@ def bangun_aceh():
         (94.7, 99.4, 2.0, 6.05),
         [('12.json', '#F3F4F6', '#DADDE2', 0.6), ('11.json', '#FFFFFF', '#C4CAD2', 0.9)],
         [(95.42, 5.52), (98.67, 3.56)],
-        [(96.05, 5.05, 1), (95.70, 4.70, 2), (96.25, 4.30, 3), (98.60, 5.05, 4), (98.60, 2.90, 5)],
+        [(96.15, 5.15, 1), (95.55, 4.75, 2), (96.30, 4.15, 3), (98.20, 5.05, 4), (98.85, 2.65, 5)],
         [
-            (97.45, 3.80, 'ACEH', 14, '#9AA3AE', False, 3),
-            (99.70, 2.15, 'SUMUT', 11.5, '#B0B7C0', False, 2),
+            (96.95, 4.25, 'ACEH', 14, '#9AA3AE', False, 3),
+            (98.95, 2.95, 'SUMUT', 11.5, '#B0B7C0', False, 2),
             (95.25, 2.65, 'Samudra Hindia', 11.5, '#8FA9C4', True, 0),
             (98.78, 5.65, 'Selat Malaka', 11.5, '#8FA9C4', True, 0),
         ],
     )
 
     jendela = [
+        ('Dini hari', '01.00–03.00', 1, 3, True),
         ('Semai pagi', '09.00–12.00', 9, 12, True),
         ('Semai siang', '13.00–16.00', 13, 16, True),
-        ('Sesudah semai', '17.00–18.00', 17, 18, False),
-        ('Semai malam', '19.00–21.00', 19, 21, True),
+        ('Semai malam', '19.00–22.00', 19, 22, True),
     ]
     baris_kab = [
         ('Kab. Pidie', 'Pidie', 'Sasaran semai #1'),
         ('Kab. Aceh Jaya', 'Aceh Jaya', 'Sasaran semai #2'),
         ('Kab. Aceh Barat', 'Aceh Barat', 'Sasaran semai #2 dan #3'),
-        ('Kab. Aceh Timur', 'Aceh Timur', 'Pesisir sasaran #4'),
-        ('Kab. Simalungun', 'Simalungun', 'Sasaran semai #5'),
+        ('Kab. Nagan Raya', 'Nagan Raya', 'Sasaran semai #2'),
+        ('Kab. Aceh Timur', 'Aceh Timur', 'Semai di perairan timur #4'),
     ]
     kanan_bawah = matriks_hujan(
         'HUJAN DI KABUPATEN SASARAN OMC, 3 DESEMBER',
@@ -265,7 +264,7 @@ def bangun_aceh():
         baris_kab,
         [
             ('Hujan', 'model ECMWF IFS (Open-Meteo); nilai tertinggi per jam dalam tiap waktu'),
-            ('Bahan', '3 Des: 3.000 kg CaO + 1.600 kg NaCl; kumulatif 40.000 kg NaCl + 10.000 kg CaO, 56 sorti'),
+            ('Bahan', '3 Des: 1.600 kg NaCl + 3.000 kg CaO; kumulatif 40.000 kg NaCl + 10.000 kg CaO'),
         ],
     )
 
@@ -292,81 +291,5 @@ def bangun_aceh():
     return render_html(bungkus(kiri, kanan), 'omc_aceh.html', 'omc_aceh_isi.png')
 
 
-
-def bangun_sumut():
-    """OMC Sumut (Tim Pendampingan OMC BNPB Prov. Sumatera Utara), penerbangan 2 Des 2026; operator PT SCA dicukupkan 2 Des (rekomendasi BMKG)."""
-    armada = dict(op='PT Smart Cakrawala Aviation', pes='Cessna Grand Caravan 208B', reg='PK-SNM', per='28 Nov–2 Des', jam='27 jam 11 menit',
-                  sorti='12', kg='11.800', satuan='kg bahan semai', base='Bandara Silangit, Sumut')
-    sorti = [
-        ('Cessna Caravan PK-SNM', 'Sorti 1', 1, 'Overhead Samosir, Humbang Hasundutan, dan Toba', '9.000', '1.000 kg CaO'),
-        ('Cessna Caravan PK-SNM', 'Sorti 2', 2, 'Perairan Barat Sumatera Utara', '11.000', '800 kg NaCl'),
-    ]
-    kiri = f'''<div style="width:918px;flex:none;display:flex;flex-direction:column;gap:12px">
-      <div class="kp" style="padding-left:2px">ARMADA, KUMULATIF SELAMA OPERASI</div>
-      {kartu_armada(armada)}
-      {tabel_penerbangan(sorti, '2 sorti', '1.800 kg')}
-    </div>'''
-
-    peta_svg = peta_geo(
-        486, 140,
-        (96.8, 100.8, 0.9, 4.2),
-        [('11.json', '#F3F4F6', '#DADDE2', 0.6), ('12.json', '#FFFFFF', '#C4CAD2', 0.9)],
-        [(98.99, 2.26), (98.88, 3.64)],
-        [(98.62, 2.75, 1), (97.80, 1.65, 2)],
-        [
-            (100.05, 2.55, 'SUMUT', 14, '#9AA3AE', False, 3),
-            (97.55, 3.85, 'ACEH', 11.5, '#B0B7C0', False, 2),
-            (97.25, 1.10, 'Samudra Hindia', 11.5, '#8FA9C4', True, 0),
-            (100.15, 4.05, 'Selat Malaka', 11.5, '#8FA9C4', True, 0),
-        ],
-    )
-
-    jendela = [
-        ('Sebelum semai', '10.00–13.00', 10, 13, False),
-        ('Semai siang', '14.00–17.00', 14, 17, True),
-        ('Sesudah semai', '17.00–19.00', 17, 19, False),
-        ('Semai malam', '20.00–23.00', 20, 23, True),
-    ]
-    baris_kab = [
-        ('Kab. Samosir', 'Samosir', 'Sasaran semai #1'),
-        ('Kab. Humbang Hasundutan', 'Humbang Hasundutan', 'Sasaran #1, radar PAC tinggi'),
-        ('Kab. Toba', 'Toba', 'Sasaran semai #1'),
-        ('Kab. Dairi', 'Dairi', 'Radar PAC tertinggi'),
-        ('Kab. Tapanuli Utara', 'Tapanuli Utara', 'Radar PAC tertinggi'),
-    ]
-    kanan_bawah = matriks_hujan(
-        'HUJAN DI KABUPATEN SASARAN OMC, 3 DESEMBER',
-        'OMC meredistribusi curah hujan untuk memutus suplai awan potensial menuju wilayah banjir dan longsor Sumut.',
-        jendela,
-        baris_kab,
-        [
-            ('Hujan', 'model ECMWF IFS (Open-Meteo); Radar PAC 24 jam 2 Des 22.52 WIB'),
-            ('Kondisi', 'OMC operator PT SCA di Sumut dicukupkan 2 Des 2026 sesuai rekomendasi BMKG'),
-        ],
-    )
-
-    kanan = f'''<div class="panel" style="flex:1;padding:14px 18px 12px;display:flex;flex-direction:column;gap:8px;min-width:0">
-      <div class="kp">POSKO DAN WILAYAH SEMAI</div>
-      <div style="display:flex;gap:8px">
-        <div style="flex:1;background:{T_NAVY};border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:8px">
-          {bulat('pesawat', NAVY, '#fff', 26, 14)}
-          <div><div style="font-size:12px;font-weight:700;color:{NAVY}">Bandara Silangit (utama)</div><div style="font-size:11px;color:{ABU}">Kabupaten Tapanuli Utara, Sumut</div></div>
-        </div>
-        <div style="flex:1;background:{T_NAVY};border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:8px">
-          {bulat('pesawat', NAVY, '#fff', 26, 14)}
-          <div><div style="font-size:12px;font-weight:700;color:{NAVY}">Bandara Kualanamu</div><div style="font-size:11px;color:{ABU}">Siaga penerbangan malam</div></div>
-        </div>
-      </div>
-      {peta_svg}
-      <div style="display:flex;align-items:center;gap:12px;font-size:11px;color:{TEKS}">
-        <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:{NAVY};border-radius:2px;transform:rotate(45deg);display:inline-block"></span>posko OMC</span>
-        <span style="display:flex;align-items:center;gap:5px"><span style="width:14px;height:14px;border-radius:50%;background:{ORG};color:#fff;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">1</span>nomor urutan wilayah semai di tabel kiri</span>
-      </div>
-      {kanan_bawah}
-    </div>'''
-
-    return render_html(bungkus(kiri, kanan), 'omc_sumut.html', 'omc_sumut_isi.png')
-
-
 if __name__ == '__main__':
-    print('ok', bangun_aceh(), bangun_sumut())
+    print('ok', bangun_aceh())

@@ -162,6 +162,7 @@ export const RUTE_DALOPS = {
   ...RUTE_TINDAK,   // log tindak lanjut Usulan langkah (data/kajian-bnpb/tindak-langkah/), staf dan BPBD
   ...RUTE_DALOPS_BPBD,
   "GET /bnpb/dalops": (env, req, url) => halamanBnpbPublik(env, url, "dalops", {pribadi: true, bingkai: true}),   // layar staf; boleh dibingkai /admin/laporan
+  "GET /bnpb/dalops-v2": (env, req, url) => halamanBnpbPublik(env, url, "dalops", {pribadi: true, bingkai: true}),   // Dalops v2 (data/kajian-bnpb/dalops-v2 K4-K7): halaman Pantau Dalops yang SAMA (dalops.html), panel kirinya menu ringkas
   ...Object.fromEntries(JENIS_DALOPS.map(j => [`GET /api/dalops/${j}`, (env, req) => data(env, req, j)])),
   "GET /api/dalops/laporan": (env, req, url) => bacaLaporan(env, req, url, data),   // Laporan Masuk: ringkasan rekap WA 07.00 (src/dalops_laporan.js)
   "GET /api/dalops/lapor": (env, req, url, kini) => titikLaporan(env, req, url, kini),   // titik Lapor Bencana untuk peta (PK-4)

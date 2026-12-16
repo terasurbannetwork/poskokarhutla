@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta permintaan tim</title>
+<meta name="claude:search" content="Laporan internal yang memetakan jenis permintaan kerja sebuah tim, kerja ulang per jenis keluaran, jam datangnya permintaan, dan unit yang layak diobservasi. Pembaca membaca grafik batang, grafik titik revisi, papan Kanban contoh, dan tabel usulan Kaizen, Agile, dan ESAD. Tampil seperti lembar kajian berkepala biru tua dengan grafik batang biru dan oranye. Disebut juga peta kerja ulang, baseline Kaizen, atau analisis beban kerja tim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<style>
+/* VOICE kerja: lembar kajian internal tim kepala, rapi seperti meja grafis koran
+   IDEA papan kendali pos komando: lembar temuan di atas, papan Kanban di tengah, ukuran awal di bawah
+   PICTURE grafik batang jam kerja per jenis permintaan, penuh lebar di layar pertama
+   COLOUR token Centurisk97: kepala biru tua, dasar putih, biru untuk tanda data, oranye untuk di luar jam
+   TYPE Plus Jakarta Sans 800 untuk judul, Inter untuk isi
+   LAYOUT kepala biru tua: judul dan kesimpulan kiri, empat angka kunci kanan; grafik utama tepat di bawahnya; di ponsel semua bertumpuk */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0b1626);--card:light-dark(#fff,#0d1c30);--ink:light-dark(#062246,#e9eef6);--ink2:light-dark(#53647d,#a9b7cc);--line:light-dark(#dfe5ee,#23354f);--soft:light-dark(#eef3f9,#13243c);--head:#062246;--onhead2:#c9d6ea;--hl:#f3a46a;--biru:light-dark(#256bb1,#5e9ce0);--oranye:light-dark(#ce6a1e,#dc7d36);--ok:light-dark(#1d7f46,#4cc27f);--warn:light-dark(#8a5d00,#e0b040);--bad:light-dark(#b8372a,#ef6f61)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800}
+h2{font-size:clamp(21px,2.4vw,26px);line-height:1.15;font-weight:800;margin-bottom:6px}
+h3{font-size:18px;line-height:1.25;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.kepala{background:var(--head);color:#fff;padding-bottom:28px}
+.kepala .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.kepala p{color:var(--onhead2);font-size:17px}
+.kepala .simpul{color:#fff;font-size:clamp(17px,1.7vw,20px);line-height:1.45;margin-top:16px}
+.angka{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#20406b;border:1px solid #20406b;border-radius:14px;overflow:hidden}
+.angka div{background:var(--head);padding:16px}
+.angka b{display:block;font:800 clamp(28px,3.2vw,40px)/1 "Plus Jakarta Sans",sans-serif;color:var(--hl);white-space:nowrap}
+.angka div>span{display:block;font-size:13.5px;color:var(--onhead2);margin-top:6px;line-height:1.35}
+.navi{display:flex;gap:8px;overflow-x:auto;padding:16px 0 0;margin-top:20px;border-top:1px solid #20406b}
+.navi a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid #2f5585;border-radius:999px}
+.navi a:hover,.navi a:focus-visible{background:#163a66;outline:none}
+.kartu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
+section+section{margin-top:22px}
+.ket{font-size:13.5px;color:var(--ink2)}
+.hl{color:var(--oranye);font-weight:700}
+@media(min-width:700px){p.rata{text-align:justify;hyphens:auto}}
+/* grafik batang baris */
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(0,3fr) repeat(3,minmax(64px,.55fr));gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.br.kep{font-size:13px;font-weight:700;color:var(--ink2);text-align:center;border-bottom:2px solid var(--line)}
+.br.kep>div:first-child{text-align:left}
+.br .n{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.trek{display:flex;align-items:center;gap:8px}
+.isi{height:20px;border-radius:0 4px 4px 0;background:var(--biru);min-width:3px}
+.trek em{font-style:normal;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-tip]{cursor:default}
+[data-tip]:focus-visible{outline:2px solid var(--oranye);outline-offset:2px}
+.br:hover{background:var(--soft)}
+@media(max-width:640px){.br{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.br>div:first-child,.br .trek{grid-column:1/-1}.br.kep{display:none}.br .n::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--ink2)}}
+/* grafik titik revisi */
+.strip{display:grid;grid-template-columns:minmax(140px,1.1fr) minmax(0,3fr) repeat(3,minmax(58px,.5fr));gap:10px;align-items:center;border-bottom:1px solid var(--line);min-height:56px}
+.strip.kep{font-size:13px;font-weight:700;color:var(--ink2);text-align:center;border-bottom:2px solid var(--line);min-height:0;padding-bottom:6px}
+.strip.kep>div:first-child{text-align:left}
+.strip .n{text-align:center;font-variant-numeric:tabular-nums}
+.sumbu{position:relative;height:48px}
+.sumbu i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--biru);box-shadow:0 0 0 2px var(--card)}
+.sumbu u{position:absolute;top:4px;bottom:4px;width:2px;margin-left:-1px;background:var(--ink)}
+.skala{position:relative;height:20px;font-size:12.5px;color:var(--ink2)}
+.skala span{position:absolute;transform:translateX(-50%)}
+@media(max-width:640px){.strip{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 0}.strip>div:first-child,.strip .sumbu{grid-column:1/-1}.strip.kep{display:none}.strip .n::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--ink2)}.skala.lebar{display:none}}
+/* jam */
+.dua{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.kolom{display:flex;align-items:flex-end;gap:3px;height:220px;border-bottom:1px solid var(--ink2);padding-top:8px}
+.kolom i{flex:1;border-radius:3px 3px 0 0;background:var(--oranye)}
+.kolom i.kantor{background:var(--biru)}
+.jamlabel{display:flex;gap:3px;font-size:12px;color:var(--ink2)}
+.jamlabel span{flex:1;text-align:center}
+.legenda{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;font-size:13.5px;margin-top:10px}
+.legenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.fakta{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fakta div{background:var(--card);padding:12px 14px}
+.fakta b{font:800 26px/1.1 "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.fakta div>span{display:block;font-size:13.5px;color:var(--ink2)}
+/* tabel */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{background:var(--head);color:#fff;font-weight:700;font-size:13.5px;text-align:center;padding:10px 12px;vertical-align:middle}
+thead tr th:first-child{border-top-left-radius:10px}
+thead tr th:last-child{border-top-right-radius:10px}
+td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+td:first-child{text-align:left;font-weight:600}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.st svg{width:16px;height:16px}
+.st.ok{color:var(--ok)}.st.sb{color:var(--warn)}.st.bl{color:var(--bad)}
+.esad{display:inline-block;font-weight:700;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--soft)}
+@media(max-width:640px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink2);font-weight:400;font-size:12.5px}}
+/* kanban */
+.papan{display:grid;grid-template-columns:110px repeat(4,minmax(150px,1fr));gap:8px;min-width:760px}
+.papan .h{font-size:13px;font-weight:700;text-align:center;color:var(--ink2);padding:6px}
+.papan .lajur{font-weight:700;font-size:14px;padding:10px 8px;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;justify-content:center}
+.papan .lajur small{font-weight:400;color:var(--ink2);font-size:12.5px}
+.sel{background:var(--soft);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:64px}
+.tugas{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.35}
+.ritme{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.ritme div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ritme b{display:block;font-size:15px}
+.ritme span{font-size:14px;color:var(--ink2)}
+/* unit */
+.unit3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.unit3 article{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.unit3 h3{margin:0;font-size:17px}
+.unit3 .lbl{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:4px}
+.unit3 p{font-size:14.5px;margin:0}
+.genba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.genba div{border-top:3px solid var(--ink);padding-top:10px}
+.genba ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.genba li{margin-bottom:6px}
+/* siklus */
+.rute{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-top:18px}
+.rute::before{content:"";position:absolute;left:8%;right:8%;top:15px;height:6px;border-radius:3px;background:var(--biru)}
+.rute div{position:relative;text-align:center;padding:0 6px}
+.rute i{display:block;width:30px;height:30px;margin:0 auto 10px;border-radius:50%;background:var(--card);border:6px solid var(--biru)}
+.rute div:first-child i,.rute div:last-child i{border-color:var(--oranye)}
+.rute b{display:block;font-size:15px;line-height:1.25}
+.rute span{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+@media(max-width:860px){.kepala .grid,.dua{grid-template-columns:1fr}.unit3,.genba{grid-template-columns:1fr}.ritme{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.rute{grid-template-columns:1fr;gap:14px}.rute::before{left:13px;right:auto;top:8px;bottom:8px;width:6px;height:auto}.rute div{display:grid;grid-template-columns:30px 1fr;column-gap:12px;text-align:left;padding:0}.rute i{margin:0;grid-row:span 2}.ritme{grid-template-columns:1fr}.angka b{font-size:28px}}
+#tip{position:fixed;z-index:20;pointer-events:none;max-width:280px;background:var(--ink);color:var(--card);font-size:13.5px;line-height:1.4;padding:8px 10px;border-radius:8px;box-shadow:0 6px 20px rgb(0 0 0/.25);opacity:0;transition:opacity .12s}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+code{font-size:13.5px;overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--ink2);text-align:center;padding:24px 16px 40px}
+</style>
+</head>
+<body>
+<header class="band kepala">
+ <div class="wrap">
+  <div class="grid">
+   <div>
+    <h1>Peta permintaan tim</h1>
+    <p class="simpul">Sekitar sepertiga permintaan ke tim berupa koreksi atas hasil yang sudah jadi, dan separuhnya datang di luar jam kantor. Dua angka ini jadi titik awal Kaizen: kurangi kerja ulang dulu, baru tambah kecepatan.</p>
+    <p>Data <span data-v="periode"></span>, dari log prompt, folder keluaran di repo, Drive tim IT, dan riwayat commit. Langkah pertama Kaizen: amati proses sebelum mengubahnya.</p>
+   </div>
+   <div class="angka">
+    <div><b data-v="nPrompt"></b><span>permintaan dalam <span data-v="nSesi"></span> sesi kerja selama <span data-v="nHari"></span> hari</span></div>
+    <div><b>±1/3</b><span>permintaan berupa koreksi atau minta ulang</span></div>
+    <div><b data-v="luarJam"></b><span>permintaan datang di luar jam kantor</span></div>
+    <div><b data-v="sesiHari"></b><span>sesi per hari (median), <span data-v="jenisHari"></span> jenis kerja berbeda</span></div>
+   </div>
+  </div>
+  <nav class="navi" aria-label="Bagian halaman">
+   <a href="#waktu">Waktu</a><a href="#ulang">Kerja ulang</a><a href="#jam">Jam dan beban</a><a href="#agile">Agile</a><a href="#esad">ESAD</a><a href="#unit">Observasi unit</a><a href="#siklus">Satu putaran</a><a href="#ukuran">Ukuran awal</a><a href="#sumber">Sumber</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band" style="padding-top:22px">
+<div class="wrap">
+
+<section class="kartu" id="waktu">
+ <h2>Sistem dan paparan menyerap <span class="hl" data-v="porsiDua"></span> jam kerja percakapan</h2>
+ <p class="ket">Jam kerja percakapan per jenis permintaan. Arahkan kursor ke baris untuk rinciannya.</p>
+ <div class="br kep"><div>Jenis permintaan</div><div>Jam kerja percakapan</div><div title="Jumlah sesi Claude">Sesi</div><div title="Porsi prompt yang berupa koreksi atau minta ulang, dari penanda kata kunci">Koreksi</div><div title="Porsi prompt di luar Senin sampai Jumat 07.30 sampai 16.00 WIB">Luar jam</div></div>
+ <div id="grafikJenis"></div>
+ <p class="ket" style="margin-top:12px">Jam kerja percakapan menjumlah jeda antarprompt dalam satu sesi; jeda lebih dari 20 menit dipotong. Jenis ditentukan dari kata kunci; dari 45 sesi acak yang dicek manual, sekitar tiga dari empat tergolong tepat.</p>
+</section>
+
+<section class="kartu" id="ulang">
+ <h2>Laporan harian dan paparan menanggung revisi terbanyak</h2>
+ <p class="ket">Tiap titik satu keluaran yang punya folder Revisi. Garis tegak menandai median.</p>
+ <div class="strip kep"><div>Jenis keluaran</div><div>Jumlah putaran revisi per keluaran</div><div title="Satu rangkaian = satu folder keluaran yang berisi folder Revisi. Laporan Mimika dihitung per hari.">Rangkaian revisi</div><div>Median</div><div>Total revisi</div></div>
+ <div id="grafikRevisi"></div>
+ <div class="strip" style="border:0;min-height:0"><div></div><div class="skala lebar" id="skalaRevisi"></div><div></div><div></div><div></div></div>
+
+ <h3>Koreksi paling banyak soal tampilan dan pemangkasan, bukan angka yang salah</h3>
+ <div class="dua">
+  <div id="grafikKoreksi"></div>
+  <div>
+   <p>Standar visual dan batas isi belum dipegang sejak awal pekerjaan, jadi baru dibetulkan sesudah hasil terlihat. Kerja ulang jenis ini bisa dihapus lewat templat dan pemeriksa otomatis, bukan dengan meminta orang lebih teliti.</p>
+   <p><b data-v="nSamar"></b> permintaan hanya berbunyi "bagusin", "jelek", atau "rapihin" tanpa rincian, sekitar <b data-v="samarPekan"></b> per pekan. Tiap permintaan seperti ini memaksa satu putaran tebak-tebakan.</p>
+  </div>
+ </div>
+</section>
+
+<section class="kartu" id="jam">
+ <h2>Separuh permintaan datang di luar jam kantor, sampai lewat tengah malam</h2>
+ <div class="dua">
+  <div>
+   <p class="ket">Jumlah permintaan per jam (WIB), semua hari.</p>
+   <div class="kolom" id="grafikJam" role="img" aria-label="Jumlah permintaan per jam dalam sehari"></div>
+   <div class="jamlabel" id="labelJam"></div>
+   <div class="legenda"><span style="--c:var(--biru)">Jam kantor, 08.00 sampai 15.59</span><span style="--c:var(--oranye)">Di luar jam kantor</span></div>
+  </div>
+  <div class="fakta">
+   <div><b data-v="luarJam"></b><span>permintaan di luar jam kantor (Senin sampai Jumat, 07.30 sampai 16.00)</span></div>
+   <div><b data-v="akhirPekan"></b><span>permintaan di hari Sabtu dan Minggu</span></div>
+   <div><b data-v="paparanLuar"></b><span>permintaan paparan dikerjakan di luar jam kantor</span></div>
+   <div><b data-v="sesiHari"></b><span>sesi per hari (median); 1 dari 10 hari mencapai <span data-v="sesiP90"></span> sesi, puncaknya <span data-v="sesiMaks"></span></span></div>
+  </div>
+ </div>
+ <p class="rata" style="margin-top:16px">Satu sesi Claude belum tentu satu tugas. Tetapi <span data-v="jenisHari"></span> jenis pekerjaan berbeda per hari (puncaknya <span data-v="jenisMaks"></span>) berarti tim sering berpindah konteks, dan setiap perpindahan memakan waktu sebelum kerja kembali lancar.</p>
+</section>
+
+<section class="kartu" id="agile">
+ <h2>Tim sudah cepat, tetapi praktik agile yang menahan kerja ulang belum berjalan</h2>
+ <p class="rata">Agile bukan sekadar cepat menanggapi; itu baru separuhnya. Separuh lainnya adalah satu daftar prioritas, batas kerja paralel, kriteria selesai yang disepakati sebelum mulai, dan evaluasi rutin. Tabel ini memeriksa tiap praktik dengan data di atas.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Praktik agile</th><th>Kondisi sekarang</th><th>Status</th><th>Usulan</th></tr></thead><tbody id="tabelAgile"></tbody></table></div>
+ <h3>Usulan: Kanban, bukan Scrum</h3>
+ <p class="rata">Scrum mengunci isi kerja selama dua pekan. Tim yang menerima perintah Kepala kapan saja akan terus membongkar kunci itu. Kanban cocok untuk kerja yang datang tak terduga: satu papan, kerja dibagi per lajur layanan, dan tiap lajur punya batas kerja yang sedang dikerjakan. Batas di bawah adalah usulan awal; sesuaikan sesudah dua pekan berjalan.</p>
+ <div class="scroll"><div class="papan" id="papan"></div></div>
+ <p class="ket" style="margin-top:6px">Contoh isi papan, diambil dari pekerjaan tim pekan ini.</p>
+ <div class="ritme">
+  <div><b>Pagi, 10 menit</b><span>Apa yang macet, siapa butuh bantuan. Tanpa laporan panjang.</span></div>
+  <div><b>Senin, 20 menit</b><span>Pilih prioritas pekan dari satu daftar permintaan.</span></div>
+  <div><b>Jumat, 30 menit</b><span>Kaizen: tiap orang bawa satu kerja ulang pekan ini, pilih satu untuk diperbaiki.</span></div>
+  <div><b>Bulanan</b><span>Tinjau ukuran awal di halaman ini bersama atasan.</span></div>
+ </div>
+</section>
+
+<section class="kartu" id="esad">
+ <h2>Tiap jenis permintaan punya satu langkah ESAD pertama</h2>
+ <p class="rata">Urutan ESAD sengaja dimulai dari Eliminate: langkah yang seharusnya dihapus jangan diotomatiskan. Kolom ESAD menunjuk langkah pertama yang paling besar hasilnya menurut data, bukan satu-satunya langkah.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Jenis permintaan</th><th>Temuan</th><th>ESAD</th><th>Langkah digital</th></tr></thead><tbody id="tabelEsad"></tbody></table></div>
+</section>
+
+<section class="kartu" id="unit">
+ <h2>Dit. KPOD, Logistik, dan Rehabilitasi Rekonstruksi layak diobservasi duluan</h2>
+ <p class="rata">Riset unit di repo (5 November 2026) menulis sendiri batasnya: tidak mewawancarai pegawai unit. Observasi lapangan mengisi celah itu, sesuai tahap empathize dan define. Urutan di bawah menimbang dua hal: seberapa sering tim bersinggungan dengan unit itu, dan seberapa besar masalah yang diduga riset meja.</p>
+ <div class="dua">
+  <div>
+   <div class="br kep" style="grid-template-columns:minmax(150px,1.6fr) minmax(0,2fr)"><div>Unit BNPB</div><div>Sesi yang menyebut unit ini</div></div>
+   <div id="grafikUnit"></div>
+  </div>
+  <div class="fakta">
+   <div><b data-v="bpbdSesi"></b><span>sesi menyebut BPBD, pihak luar yang paling sering disinggung</span></div>
+   <div><b data-v="kepalaSesi"></b><span>sesi menyebut Kepala BNPB atau atasan</span></div>
+   <div><span>Sebutan dihitung dari kata kunci nama unit dan pekerjaannya, jadi menandai persinggungan, bukan beban kerja unit itu.</span></div>
+  </div>
+ </div>
+ <div class="unit3">
+  <article>
+   <h3>Dit. Koordinasi Pengendalian Operasi Darurat (eks Pusdalops)</h3>
+   <div class="lbl">Yang sudah dibangun</div><p>Pantau Dalops, logbook Pusdalops, mesin laporan harian.</p>
+   <div class="lbl">Dugaan masalah (riset meja, belum dicek ke orangnya)</div><p>Fungsi Pusdalops lama tidak lagi punya rumah yang jelas di OTK Perban 11/2025. Laporan harian masih dirangkai dari WA dan logbook, dengan median <span data-v="medHarian"></span> putaran revisi per hari.</p>
+   <div class="lbl">Yang diikuti saat observasi</div><p>Satu kejadian, dari laporan pertama BPBD sampai masuk laporan harian Kepala.</p>
+  </article>
+  <article>
+   <h3>Deputi Logistik dan Peralatan</h3>
+   <div class="lbl">Yang sudah dibangun</div><p>Inventori LogPal untuk stok gudang BNPB dan BPBD.</p>
+   <div class="lbl">Dugaan masalah (riset meja, belum dicek ke orangnya)</div><p>Belum ada neraca stok penyangga per kab/kota. Permohonan hibah dari BPBD masuk lewat E-Prologpal, lalu direkap dan dinilai manual sebelum Keputusan Deputi.</p>
+   <div class="lbl">Yang diikuti saat observasi</div><p>Satu permohonan hibah BPBD, dari pengajuan sampai berita acara serah terima.</p>
+  </article>
+  <article>
+   <h3>Deputi Rehabilitasi dan Rekonstruksi</h3>
+   <div class="lbl">Yang sudah dibangun</div><p>Pelacak Rumah Dihuni dan Jitupasna di Siklus Bencana.</p>
+   <div class="lbl">Dugaan masalah (riset meja, belum dicek ke orangnya)</div><p>Angka rumah rusak Sumatra 2025 punya tiga versi: DIBI 228.006, BNPB sekitar 147.000, Kementerian PKP 189.308. Di Nagekeo, 4.079 rumah rusak berat dilaporkan dan 314 lolos verifikasi.</p>
+   <div class="lbl">Yang diikuti saat observasi</div><p>Satu rumah, dari laporan rusak sampai dana stimulan cair.</p>
+  </article>
+ </div>
+ <p class="ket" style="margin-top:12px">Berikutnya: Deputi Pencegahan (Renstra mencatat peringatan dini baru menjangkau sekitar 6% masyarakat terpapar di kawasan berisiko tinggi) dan Deputi Sistem dan Strategi (LAKIP 2025 mencatat bukti IKD dari daerah belum sesuai ketentuan).</p>
+ <h3>Panduan observasi satu halaman</h3>
+ <div class="genba">
+  <div><b>Sebelum</b><ul><li>Pilih satu proses dan satu pertanyaan, misalnya "di mana laporan kejadian paling lama menunggu?"</li><li>Minta izin unit lewat jalur Kepala, tetapi datang sebagai pembelajar, bukan pemeriksa.</li><li>Berangkat berdua: satu bertanya, satu mencatat.</li></ul></div>
+  <div><b>Saat</b><ul><li>Ikuti satu berkas atau satu laporan dari awal sampai akhir.</li><li>Catat tiap langkah: siapa, alat apa, berapa lama menunggu.</li><li>Tandai entri ganda, salin tempel, Excel atau WA tambahan, dan tanda tangan yang ditunggu.</li><li>Di titik macet, tanya "kenapa" sampai lima kali. Jangan menawarkan solusi di tempat.</li></ul></div>
+  <div><b>Sesudah</b><ul><li>Gambar peta proses dengan waktu tiap langkah.</li><li>Tulis masalah sebagai "Bagaimana kita bisa ..." dan pilih satu.</li><li>Tentukan langkah ESAD, uji kecil selama dua pekan, ukur sebelum dan sesudah.</li><li>Laporkan hasilnya kembali ke unit, termasuk yang gagal.</li></ul></div>
+ </div>
+</section>
+
+<section class="kartu" id="siklus">
+ <h2>Kaizen, Agile, observasi, dan ESAD adalah satu putaran kerja</h2>
+ <p class="rata">Istilah yang dipakai atasan tidak perlu jadi empat program terpisah. Observasi menemukan masalah, ESAD memilih langkah, Kanban mengatur pengerjaannya, dan Kaizen memastikan hasilnya jadi standar. Putaran ini dipakai untuk tim sendiri dulu, baru untuk unit lain.</p>
+ <div class="rute">
+  <div><i></i><b>Amati di tempat kerja</b><span>Kaizen: amati proses. Design thinking: empathize.</span></div>
+  <div><i></i><b>Rumuskan masalah</b><span>Design thinking: define. Satu kalimat "Bagaimana kita bisa ..."</span></div>
+  <div><i></i><b>Pilih langkah ESAD</b><span>Hapus dulu, sederhanakan, baru otomatiskan atau serahkan.</span></div>
+  <div><i></i><b>Kerjakan di papan</b><span>Agile Kanban. PDCA: Do.</span></div>
+  <div><i></i><b>Ukur hasilnya</b><span>PDCA: Check. Bandingkan dengan ukuran awal.</span></div>
+  <div><i></i><b>Jadikan standar</b><span>Kaizen: standardize. Aturan yang bisa dicek mesin jadi pemeriksa otomatis.</span></div>
+ </div>
+</section>
+
+<section class="kartu" id="ukuran">
+ <h2>Tujuh ukuran awal, dihitung ulang tiap bulan dengan skrip yang sama</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Ukuran</th><th>Sekarang</th><th>Arah</th><th>Cara hitung</th></tr></thead><tbody id="tabelUkuran"></tbody></table></div>
+</section>
+
+<section class="kartu" id="sumber">
+ <h2>Sumber, cara hitung, dan titik buta</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Sumber</th><th>Isi yang dipakai</th><th>Batas</th></tr></thead><tbody id="tabelSumber"></tbody></table></div>
+ <h3>Yang tidak tercatat di sumber mana pun</h3>
+ <ul>
+  <li>Perintah lisan Kepala, rapat, telepon, dan pesan WA yang tidak berlanjut ke Claude.</li>
+  <li>Kerja anggota tim di komputer tanpa pencatat prompt, dan kerja manual yang tidak meninggalkan berkas.</li>
+  <li>Waktu menunggu, misalnya tanda tangan atau data dari daerah. Ini justru sasaran utama observasi lapangan.</li>
+  <li>Satu sesi Claude bukan satu tugas: satu tugas bisa beberapa sesi, satu sesi bisa beberapa tugas.</li>
+ </ul>
+ <p class="ket">Penanda koreksi dicek pada 50 tangkapan acak: sekitar empat dari lima memang koreksi, dan sebagian koreksi lolos dari penanda. Karena itu angka kepala ditulis sekitar sepertiga, bukan angka penanda <span data-v="korPersen"></span>. Teks prompt tidak pernah ditulis keluar; halaman ini hanya memuat angka agregat. Skrip olah dan hasil hitungnya tersimpan bersama halaman ini di folder kajian repo.</p>
+</section>
+
+</div>
+</main>
+<footer>Disusun <span data-v="dibuat"></span>. Angka dihitung ulang tiap bulan dari sumber yang sama.</footer>
+<div id="tip" role="tooltip"></div>
+<script>
+/*DATA*/const D={"dibuat": "2026-12-11T11:34+07:00", "prompt": {"periode": ["2026-10-29", "2026-12-11"], "hari": 44, "baris_log": 10233, "prompt_pemilik": 9640, "derau_dibuang": 593, "sesi": 617, "per_jenis": [{"jenis": "sistem", "sesi": 174, "prompt": 4768, "jam_aktif": 362.4, "median_prompt_per_sesi": 12.0, "persen_koreksi": 31.7, "persen_samar": 10.1, "persen_luar_jam": 40.8}, {"jenis": "paparan", "sesi": 93, "prompt": 2297, "jam_aktif": 174.2, "median_prompt_per_sesi": 10, "persen_koreksi": 33.3, "persen_samar": 3.3, "persen_luar_jam": 60.6}, {"jenis": "tanya_cepat", "sesi": 164, "prompt": 507, "jam_aktif": 67.0, "median_prompt_per_sesi": 2.0, "persen_koreksi": 18.1, "persen_samar": 4.7, "persen_luar_jam": 60.4}, {"jenis": "laporan_rutin", "sesi": 68, "prompt": 645, "jam_aktif": 65.9, "median_prompt_per_sesi": 6.5, "persen_koreksi": 25.1, "persen_samar": 1.4, "persen_luar_jam": 50.5}, {"jenis": "mesin_kerja", "sesi": 45, "prompt": 365, "jam_aktif": 44.5, "median_prompt_per_sesi": 5, "persen_koreksi": 19.5, "persen_samar": 1.1, "persen_luar_jam": 61.6}, {"jenis": "bot_otomasi", "sesi": 23, "prompt": 413, "jam_aktif": 39.9, "median_prompt_per_sesi": 5, "persen_koreksi": 21.8, "persen_samar": 4.4, "persen_luar_jam": 50.1}, {"jenis": "kajian", "sesi": 15, "prompt": 229, "jam_aktif": 30.1, "median_prompt_per_sesi": 11, "persen_koreksi": 21.0, "persen_samar": 3.9, "persen_luar_jam": 49.8}, {"jenis": "data", "sesi": 12, "prompt": 222, "jam_aktif": 27.0, "median_prompt_per_sesi": 8.5, "persen_koreksi": 20.3, "persen_samar": 2.7, "persen_luar_jam": 68.0}, {"jenis": "surat_koordinasi", "sesi": 15, "prompt": 111, "jam_aktif": 13.4, "median_prompt_per_sesi": 5, "persen_koreksi": 15.3, "persen_samar": 0.0, "persen_luar_jam": 25.2}, {"jenis": "insidental", "sesi": 8, "prompt": 83, "jam_aktif": 8.3, "median_prompt_per_sesi": 8.0, "persen_koreksi": 27.7, "persen_samar": 3.6, "persen_luar_jam": 39.8}], "per_kelompok": [{"kelompok": "Cari dan rumuskan masalah", "jenis": ["kajian", "data"], "jam_aktif": 57.1, "persen": 6.9}, {"kelompok": "Bangun solusi", "jenis": ["sistem", "bot_otomasi"], "jam_aktif": 402.3, "persen": 48.3}, {"kelompok": "Side quest: paparan, laporan, surat", "jenis": ["paparan", "laporan_rutin", "insidental", "surat_koordinasi"], "jam_aktif": 261.8, "persen": 31.4}, {"kelompok": "Lain-lain: tanya cepat, urus alat", "jenis": ["tanya_cepat", "mesin_kerja"], "jam_aktif": 111.5, "persen": 13.4}], "koreksi_total": 2824, "koreksi_persen": 29.3, "koreksi_subjenis": {"tampilan": 1611, "kurangi": 800, "umum": 320, "isi_angka": 146, "diulang": 123}, "samar_total": 629, "sesi_per_hari": {"median": 14.5, "p90": 34, "maks": 56}, "jenis_per_hari": {"median": 5.0, "maks": 10}, "persen_luar_jam_kantor": 49.1, "persen_akhir_pekan": 13.9, "prompt_per_jam": {"0": 238, "1": 61, "2": 16, "3": 37, "4": 35, "5": 28, "6": 56, "7": 168, "8": 492, "9": 621, "10": 622, "11": 713, "12": 810, "13": 604, "14": 580, "15": 732, "16": 711, "17": 756, "18": 567, "19": 450, "20": 472, "21": 316, "22": 271, "23": 284}, "unit_internal": [{"nama": "Penanganan Darurat (KPOD, Pusdalops)", "prompt": 116, "sesi": 78}, {"nama": "Kepala BNPB", "prompt": 68, "sesi": 46}, {"nama": "Pencegahan (Peringatan Dini, Kesiapsiagaan, Mitigasi)", "prompt": 53, "sesi": 30}, {"nama": "Logistik dan Peralatan", "prompt": 65, "sesi": 28}, {"nama": "Pusdatinkom", "prompt": 37, "sesi": 22}, {"nama": "Sistem dan Strategi (risiko, InaRISK)", "prompt": 30, "sesi": 17}, {"nama": "Rehabilitasi dan Rekonstruksi", "prompt": 15, "sesi": 13}, {"nama": "Sestama (biro)", "prompt": 10, "sesi": 7}, {"nama": "Pusdiklat", "prompt": 4, "sesi": 4}, {"nama": "Inspektorat Utama", "prompt": 2, "sesi": 2}], "pihak_luar": [{"nama": "BPBD", "prompt": 131, "sesi": 56}, {"nama": "Kampus", "prompt": 112, "sesi": 30}, {"nama": "BMKG", "prompt": 47, "sesi": 26}, {"nama": "TNI / Polri", "prompt": 25, "sesi": 16}, {"nama": "Presiden / Istana", "prompt": 10, "sesi": 10}, {"nama": "Kemenhut / KLHK", "prompt": 5, "sesi": 5}, {"nama": "PVMBG / Badan Geologi", "prompt": 15, "sesi": 4}, {"nama": "DPR", "prompt": 2, "sesi": 2}]}, "keluaran": {"per_kategori": [{"kategori": "Laporan harian kejadian bencana", "keluaran": 42, "rantai_revisi": 24, "total_revisi": 186, "median_revisi": 5.0, "maks_revisi": 37}, {"kategori": "Paparan pimpinan", "keluaran": 50, "rantai_revisi": 18, "total_revisi": 133, "median_revisi": 4.0, "maks_revisi": 29}, {"kategori": "Laporan insidental", "keluaran": 10, "rantai_revisi": 11, "total_revisi": 74, "median_revisi": 4, "maks_revisi": 27}, {"kategori": "Laporan penanganan karhutla", "keluaran": 35, "rantai_revisi": 19, "total_revisi": 48, "median_revisi": 2, "maks_revisi": 7}, {"kategori": "Laporan mingguan", "keluaran": 10, "rantai_revisi": 6, "total_revisi": 31, "median_revisi": 5.5, "maks_revisi": 8}, {"kategori": "Kajian dan dokumen", "keluaran": 9, "rantai_revisi": 5, "total_revisi": 10, "median_revisi": 2, "maks_revisi": 3}, {"kategori": "Laporan penanganan lain", "keluaran": 2, "rantai_revisi": 2, "total_revisi": 2, "median_revisi": 1.0, "maks_revisi": 1}, {"kategori": "Kemitraan dan MoU", "keluaran": 3, "rantai_revisi": 0, "total_revisi": 0, "median_revisi": 0, "maks_revisi": 0}, {"kategori": "Laporan bulanan", "keluaran": 1, "rantai_revisi": 0, "total_revisi": 0, "median_revisi": 0, "maks_revisi": 0}], "rantai_terpanjang": [{"folder": "harian/2026-11/2026-11-11", "revisi": 37}, {"folder": "harian/2026-11/2026-11-20", "revisi": 29}, {"folder": "paparan/kesiapsiagaan-hidromet-basah-2026-11-30", "revisi": 29}, {"folder": "insidental/konflik-mimika-2026-12-05/laporan-penanganan/2026-12-05", "revisi": 27}, {"folder": "paparan/sidang-disertasi-kristomei-2026-12-06", "revisi": 25}, {"folder": "harian/2026-11/2026-11-22", "revisi": 15}, {"folder": "paparan/papsel-2026-11-17", "revisi": 15}, {"folder": "harian/2026-11/2026-11-10", "revisi": 14}, {"folder": "insidental/konflik-mimika-2026-12-05/laporan-penanganan/2026-12-07", "revisi": 13}, {"folder": "paparan/rakor-nataru-2026-12-01", "revisi": 11}], "rantai": {"Laporan harian kejadian bencana": [37, 29, 15, 14, 10, 10, 8, 8, 6, 6, 6, 5, 5, 5, 4, 3, 3, 3, 2, 2, 2, 1, 1, 1], "Laporan insidental": [27, 13, 6, 6, 5, 4, 4, 4, 2, 2, 1], "Kajian dan dokumen": [3, 3, 2, 1, 1], "Laporan mingguan": [8, 7, 6, 5, 3, 2], "Paparan pimpinan": [29, 25, 15, 11, 9, 9, 8, 5, 5, 3, 2, 2, 2, 2, 2, 2, 1, 1], "Laporan penanganan lain": [1, 1], "Laporan penanganan karhutla": [7, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]}, "tanggal_paparan": ["2026-11-16", "2026-11-08", "2026-11-16", "2026-11-03", "2026-11-19", "2026-12-03", "2026-11-15", "2026-11-16", "2026-11-09", "2026-10-24", "2026-10-25", "2026-10-31", "2026-11-16", "2026-12-10", "2026-11-24", "2026-11-23", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-16", "2026-11-16", "2026-11-19", "2026-11-30", "2026-10-24", "2026-11-04", "2026-11-15", "2026-10-29", "2026-11-17", "2026-11-18", "2026-12-03", "2026-12-07", "2026-11-09", "2026-11-30", "2026-12-02", "2026-12-14", "2026-12-01", "2026-12-01", "2026-11-15", "2026-11-18", "2026-12-06", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-15", "2026-11-15", "2026-11-16", "2026-11-17"], "catatan": "Folder Revisi N wajib sejak 9 Nov 2026; laporan harian juga naik revisi saat data sore masuk."}, "drive": {"tersambung": true, "folder": {"1. Laporan Harian": 5, "2. PPT Pertemuan": 10, "3. Dokumen Kajian": 5, "Gas": 9}, "ppt_pertemuan_terakhir": "2026-11-25", "paparan_repo_sesudahnya": 11}, "git": {"commit_otomatis_data": 1036, "commit_lain": 2809, "commit_per_area": {"sistem (layar, Worker, D1)": 1424, "mesin kerja dan gerbang": 1143, "pipeline data": 773, "paket rancangan dan kajian": 562, "keluaran laporan dan paparan": 254}}, "mesin": {"gerbang_agen": 122, "paket_keputusan": 68}, "paket": {"paket": 68, "dengan_riset_meja": 64, "dengan_observasi_unit": 0, "dengan_bagian_ukuran_berhasil": 16, "catatan": "Bagian Ukuran berhasil bercampur: sebagian ukuran hasil bagi pengguna (akun instansi aktif, balasan resmi atas kebutuhan), sebagian ukuran teknis (layar tidak beku, uji golden)."}};/*AKHIR*/
+{
+const nf=new Intl.NumberFormat('id-ID');
+const f=(x,d=0)=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}).format(x);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const tgl=s=>{const [y,m,d]=s.split('-').map(Number);return d+' '+BLN[m-1]+' '+y};
+const P=D.prompt,K=D.keluaran,G=D.git||{},DR=D.drive||{},M=D.mesin||{};
+const NAMA={sistem:'Sistem (layar dan fitur)',paparan:'Paparan pimpinan',tanya_cepat:'Tanya cepat',laporan_rutin:'Laporan rutin (harian, penanganan)',mesin_kerja:'Urus alat kerja (Claude, laptop, repo)',bot_otomasi:'Bot WA dan otomasi',kajian:'Kajian dan rekomendasi',data:'Olah data',surat_koordinasi:'Surat dan koordinasi',insidental:'Laporan insidental'};
+const J=Object.fromEntries(P.per_jenis.map(r=>[r.jenis,r]));
+const KAT=Object.fromEntries(K.per_kategori.map(r=>[r.kategori,r]));
+const totJam=P.per_jenis.reduce((a,r)=>a+r.jam_aktif,0);
+const nKor=Object.values(P.koreksi_subjenis).reduce((a,b)=>a+b,0);
+const V={
+ periode:tgl(P.periode[0])+' sampai '+tgl(P.periode[1]),nPrompt:nf.format(P.prompt_pemilik),nSesi:nf.format(P.sesi),nHari:nf.format(P.hari),
+ luarJam:f(P.persen_luar_jam_kantor)+'%',akhirPekan:f(P.persen_akhir_pekan)+'%',paparanLuar:f(J.paparan.persen_luar_jam)+'%',
+ sesiHari:f(P.sesi_per_hari.median,P.sesi_per_hari.median%1?1:0),sesiP90:nf.format(P.sesi_per_hari.p90),sesiMaks:nf.format(P.sesi_per_hari.maks),
+ jenisHari:nf.format(P.jenis_per_hari.median),jenisMaks:nf.format(P.jenis_per_hari.maks),
+ porsiDua:f(100*(J.sistem.jam_aktif+J.paparan.jam_aktif)/totJam)+'%',
+ nSamar:nf.format(P.samar_total),samarPekan:nf.format(Math.round(P.samar_total/(P.hari/7))),
+ korPersen:f(P.koreksi_persen,1)+'%',medHarian:f(KAT['Laporan harian kejadian bencana'].median_revisi),
+ bpbdSesi:nf.format((P.pihak_luar.find(x=>x.nama==='BPBD')||{}).sesi||0),kepalaSesi:nf.format((P.unit_internal.find(x=>x.nama==='Kepala BNPB')||{}).sesi||0),
+ dibuat:tgl(D.dibuat.slice(0,10))
+};
+document.querySelectorAll('[data-v]').forEach(e=>{if(V[e.dataset.v]!=null)e.textContent=V[e.dataset.v]});
+
+/* grafik jenis */
+const maxJam=Math.max(...P.per_jenis.map(r=>r.jam_aktif));
+document.getElementById('grafikJenis').innerHTML=P.per_jenis.map(r=>{
+ const nm=NAMA[r.jenis]||r.jenis;
+ const tip=`${nm}: ${nf.format(r.sesi)} sesi, ${nf.format(r.prompt)} prompt, ${f(r.jam_aktif)} jam (${f(100*r.jam_aktif/totJam)}% dari total). Median ${f(r.median_prompt_per_sesi)} prompt per sesi. ${f(r.persen_koreksi,1)}% koreksi, ${f(r.persen_samar,1)}% samar, ${f(r.persen_luar_jam,1)}% di luar jam kantor.`;
+ return `<div class="br" tabindex="0" data-tip="${esc(tip)}"><div>${esc(nm)}</div><div class="trek"><div class="isi" style="width:${(78*r.jam_aktif/maxJam).toFixed(1)}%"></div><em>${f(r.jam_aktif)} jam</em></div><div class="n" data-l="Sesi">${nf.format(r.sesi)}</div><div class="n" data-l="Koreksi">${f(r.persen_koreksi)}%</div><div class="n" data-l="Luar jam">${f(r.persen_luar_jam)}%</div></div>`}).join('');
+
+/* grafik titik revisi */
+const URUT=['Laporan harian kejadian bencana','Paparan pimpinan','Laporan insidental','Laporan mingguan','Laporan penanganan karhutla','Kajian dan dokumen'];
+const maxRev=Math.max(...Object.values(K.rantai).flat(),1);
+const skalaMax=Math.ceil(maxRev/10)*10;
+const pos=n=>(100*n/skalaMax).toFixed(2);
+document.getElementById('grafikRevisi').innerHTML=URUT.filter(k=>K.rantai[k]).map(k=>{
+ const xs=K.rantai[k],r=KAT[k],hit={},cacah={};
+ xs.forEach(n=>cacah[n]=(cacah[n]||0)+1);
+ const tinggi=Math.max(48,Math.max(...Object.values(cacah))*9+14);
+ const titik=xs.map(n=>{const i=hit[n]=(hit[n]||0)+1;const dy=(i%2?1:-1)*Math.floor(i/2)*9;
+  return `<i style="left:${pos(n)}%;top:calc(50% + ${dy}px)" tabindex="0" data-tip="${esc(k)}: satu keluaran dengan ${n} putaran revisi"></i>`}).join('');
+ return `<div class="strip"><div>${esc(k)}</div><div class="sumbu" style="height:${tinggi}px">${titik}<u style="left:${pos(r.median_revisi)}%" data-tip="Median ${esc(f(r.median_revisi,r.median_revisi%1?1:0))} putaran"></u></div><div class="n" data-l="Rangkaian revisi" data-tip="${esc(k)}: ${nf.format(r.keluaran)} keluaran di repo, ${nf.format(r.rantai_revisi)} rangkaian revisi">${nf.format(r.rantai_revisi)}</div><div class="n" data-l="Median">${f(r.median_revisi,r.median_revisi%1?1:0)}</div><div class="n" data-l="Total">${nf.format(r.total_revisi)}</div></div>`}).join('');
+document.getElementById('skalaRevisi').innerHTML=Array.from({length:skalaMax/10+1},(_,i)=>`<span style="left:${pos(i*10)}%">${i*10}</span>`).join('');
+
+/* koreksi per subjenis */
+const SUB={tampilan:'Tampilan: tata letak, warna, ikon, judul',kurangi:'Minta dihapus atau dikurangi',umum:'Minta diperbaiki tanpa rincian jenis',isi_angka:'Isi atau angka keliru',diulang:'Mengulang instruksi yang sudah pernah diberi'};
+const maxSub=Math.max(...Object.values(P.koreksi_subjenis));
+document.getElementById('grafikKoreksi').innerHTML=Object.entries(P.koreksi_subjenis).map(([k,n])=>`<div class="br" style="grid-template-columns:minmax(140px,1.4fr) minmax(0,2fr)" tabindex="0" data-tip="${esc(SUB[k]||k)}: ${nf.format(n)} prompt, ${f(100*n/P.koreksi_total)}% dari prompt bertanda koreksi"><div>${esc(SUB[k]||k)}</div><div class="trek"><div class="isi" style="width:${(70*n/maxSub).toFixed(1)}%"></div><em>${nf.format(n)}</em></div></div>`).join('')+`<p class="ket" style="margin-top:8px">Satu prompt bisa masuk lebih dari satu jenis. Total ${nf.format(P.koreksi_total)} prompt bertanda koreksi.</p>`;
+
+/* jam */
+const jam=Array.from({length:24},(_,h)=>P.prompt_per_jam[String(h)]||0),maxJ=Math.max(...jam);
+document.getElementById('grafikJam').innerHTML=jam.map((n,h)=>`<i class="${h>=8&&h<16?'kantor':''}" style="height:${(100*n/maxJ).toFixed(1)}%" tabindex="0" data-tip="Pukul ${String(h).padStart(2,'0')}.00 sampai ${String(h).padStart(2,'0')}.59: ${nf.format(n)} permintaan"></i>`).join('');
+document.getElementById('labelJam').innerHTML=jam.map((_,h)=>`<span>${h%3===0?String(h).padStart(2,'0'):''}</span>`).join('');
+
+/* agile */
+const ST={ok:['ok','Sudah','M3 8l3 3 7-7'],sb:['sb','Sebagian','M3 8h10'],bl:['bl','Belum','M4 4l8 8M12 4l-8 8']};
+const st=k=>`<span class="st ${ST[k][0]}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${ST[k][2]}"/></svg>${ST[k][1]}</span>`;
+const pTampil=f(100*P.koreksi_subjenis.tampilan/P.koreksi_total)+'%';
+const AG=[
+ ['Iterasi pendek, umpan balik langsung',`Paparan dan laporan selesai di hari yang sama; median ${f(J.paparan.median_prompt_per_sesi)} prompt per sesi paparan`,'ok','Pertahankan'],
+ ['Satu daftar prioritas',DR.ppt_pertemuan_terakhir?`Permintaan masuk lewat chat, WA, dan rapat. Arsip Drive paparan berhenti ${tgl(DR.ppt_pertemuan_terakhir)}; ${nf.format(DR.paparan_repo_sesudahnya)} paparan sesudahnya hanya di repo`:'Permintaan masuk lewat chat, WA, dan rapat','bl','Satu pintu pencatatan permintaan dan satu arsip keluaran'],
+ ['Batas kerja paralel',`Median ${V.sesiHari} sesi dan ${V.jenisHari} jenis kerja per hari, puncak ${V.sesiMaks} sesi`,'bl','Batas per lajur di papan Kanban'],
+ ['Kriteria siap dan kriteria selesai',`${V.nSamar} permintaan samar; sekitar sepertiga permintaan berupa koreksi`,'bl','Lembar pesanan sebelum mulai, daftar periksa sebelum serah'],
+ ['Kualitas bawaan',`${nf.format(M.gerbang_agen||0)} gerbang uji otomatis di sistem dan pemeriksa aturan slide; tampilan tetap ${pTampil} dari koreksi`,'sb','Tiap koreksi berulang jadi aturan pemeriksa, juga untuk paparan'],
+ ['Ritme kerja yang bisa dijaga',`${V.luarJam} permintaan di luar jam kantor, ${V.akhirPekan} di akhir pekan`,'bl','Lajur Segera dibatasi; kerja Rencana di jam kantor'],
+ ['Evaluasi rutin (retrospektif)','Belum terlihat di catatan mana pun','bl','Kaizen Jumat 30 menit']];
+document.getElementById('tabelAgile').innerHTML=AG.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${st(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+/* kanban */
+const LAJUR=[['Segera','perintah Kepala, insidental; maks 2 dikerjakan',[['Laporan penanganan Mimika hari ini'],['Paparan Rakor Kresna 14 Des'],[],[]]],
+ ['Rutin','laporan harian, mingguan; otomatis dulu',[[],['Laporan harian 11 Des'],['Laporan mingguan banjir dan longsor'],['Laporan harian 10 Des']]],
+ ['Rencana','sistem, kajian, observasi; maks 3 dikerjakan',[['Observasi Dit. KPOD'],['Pantau Dalops v2','Kajian penggunaan data Kemenhut'],[],['Peta permintaan tim']]]];
+document.getElementById('papan').innerHTML='<div></div>'+['Masuk','Dikerjakan','Ditinjau','Selesai'].map(h=>`<div class="h">${h}</div>`).join('')+LAJUR.map(([n,ket,sel])=>`<div class="lajur">${esc(n)}<small>${esc(ket)}</small></div>`+sel.map(xs=>`<div class="sel">${xs.map(x=>`<div class="tugas">${esc(x)}</div>`).join('')}</div>`).join('')).join('');
+
+/* esad */
+const kh=KAT['Laporan harian kejadian bencana'],kp=KAT['Paparan pimpinan'],ki=KAT['Laporan insidental'];
+const ES=[
+ [NAMA.laporan_rutin,`${nf.format(kh.rantai_revisi)} hari bertanda revisi, median ${f(kh.median_revisi)} putaran, terpanjang ${nf.format(kh.maks_revisi)}`,'Automate','Bahan daerah masuk satu format lewat bot WA; jam potong data baku; data sore keluar sebagai versi baru otomatis'],
+ [NAMA.paparan,`${nf.format(kp.keluaran)} paparan, median ${f(kp.median_revisi)} revisi, terpanjang ${nf.format(kp.maks_revisi)}; ${V.paparanLuar} di luar jam kantor`,'Simplify','Lembar pesanan satu halaman sebelum mulai: audiens, durasi, tiga pesan kunci, data wajib, tenggat'],
+ [NAMA.sistem,`${f(J.sistem.jam_aktif)} jam, ${f(J.sistem.persen_koreksi)}% koreksi, ${f(J.sistem.persen_samar)}% permintaan samar`,'Simplify','Tiket memuat kriteria terima sebelum dikerjakan; tinjau lokal memakai daftar periksa yang sama'],
+ [NAMA.insidental,`Terpanjang ${nf.format(ki.maks_revisi)} putaran dalam satu hari`,'Automate','Templat per jenis kejadian, seperti laporan gempa yang sudah otomatis'],
+ [NAMA.tanya_cepat,`${nf.format(J.tanya_cepat.sesi)} sesi, median ${f(J.tanya_cepat.median_prompt_per_sesi)} prompt`,'Delegate','Jawaban baku dan glosarium di Docs Centurisk97, supaya anggota tim dan unit lain menjawab sendiri'],
+ [NAMA.kajian,`${nf.format(J.kajian.sesi)} sesi, median ${f(J.kajian.median_prompt_per_sesi)} prompt per sesi`,'Simplify','Memo rekomendasi baku dan register tindak lanjut: diputuskan apa, jalan atau tidak, hasilnya'],
+ [NAMA.surat_koordinasi,`${nf.format(J.surat_koordinasi.sesi)} sesi, koreksi terendah ${f(J.surat_koordinasi.persen_koreksi)}%`,'Delegate','Skill surat dinas dan templat pesan WA; anggota tim mana pun bisa menyusun'],
+ [NAMA.mesin_kerja,`${f(J.mesin_kerja.jam_aktif)} jam mengurus alat, bukan kerja untuk pimpinan`,'Eliminate','Pemasangan baku per komputer dan satu orang pemegang mesin'],
+ [NAMA.data,`${f(J.data.persen_luar_jam)}% di luar jam kantor`,'Automate','Tarikan data yang diminta berulang dijadwalkan'],
+ [NAMA.bot_otomasi,`${f(J.bot_otomasi.jam_aktif)} jam`,'Automate','Ini mesin Automate untuk baris lain; tahan fitur baru sampai laporan rutin beres']];
+document.getElementById('tabelEsad').innerHTML=ES.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="esad">${esc(r[2])}</span></td><td>${esc(r[3])}</td></tr>`).join('');
+
+/* unit */
+const un=P.unit_internal.filter(x=>x.nama!=='Kepala BNPB'),maxU=Math.max(...un.map(x=>x.sesi),1);
+document.getElementById('grafikUnit').innerHTML=un.map(x=>`<div class="br" style="grid-template-columns:minmax(150px,1.6fr) minmax(0,2fr)" tabindex="0" data-tip="${esc(x.nama)}: disebut di ${nf.format(x.sesi)} sesi, ${nf.format(x.prompt)} prompt"><div>${esc(x.nama)}</div><div class="trek"><div class="isi" style="width:${(75*x.sesi/maxU).toFixed(1)}%"></div><em>${nf.format(x.sesi)}</em></div></div>`).join('');
+
+/* ukuran */
+const UK=[
+ ['Median revisi laporan harian',`${f(kh.median_revisi)} putaran`,'Turun','Folder Revisi per tanggal'],
+ ['Median revisi paparan',`${f(kp.median_revisi)} putaran`,'Turun','Folder Revisi per paparan'],
+ ['Porsi permintaan berupa koreksi',`${V.korPersen} (penanda)`,'Turun','Penanda kata kunci pada log prompt'],
+ ['Permintaan samar per pekan',V.samarPekan,'Turun','Prompt pendek "bagusin", "jelek", "rapihin"'],
+ ['Porsi permintaan di luar jam kantor',V.luarJam,'Turun','Waktu prompt, Senin sampai Jumat 07.30 sampai 16.00'],
+ ['Jenis kerja berbeda per hari',`${V.jenisHari} (median)`,'Turun','Jenis sesi per tanggal'],
+ ['Paparan di satu arsip',DR.ppt_pertemuan_terakhir?`${nf.format(DR.paparan_repo_sesudahnya)} paparan sesudah ${tgl(DR.ppt_pertemuan_terakhir)} tidak ada di Drive`:'belum terukur','Semua di satu tempat','Folder paparan repo lawan Drive tim IT']];
+document.getElementById('tabelUkuran').innerHTML=UK.map(r=>`<tr><td>${esc(r[0])}</td><td style="white-space:nowrap">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+/* sumber */
+const totKel=K.per_kategori.reduce((a,r)=>a+r.keluaran,0),totRan=K.per_kategori.reduce((a,r)=>a+r.rantai_revisi,0);
+const area=Object.entries(G.commit_per_area||{}).map(([k,n])=>`${k} ${nf.format(n)}`).join(', ');
+const SB=[
+ ['Log prompt',`${V.nPrompt} permintaan, ${V.nSesi} sesi, ${V.periode}`,`Hanya permintaan yang lewat Claude dengan pencatat aktif; ${nf.format(P.derau_dibuang)} baris pesan sistem dibuang`],
+ ['Folder keluaran repo',`${nf.format(totKel)} keluaran, ${nf.format(totRan)} rantai revisi`,'Folder Revisi wajib sejak 9 Nov 2026; revisi laporan harian juga menghitung data sore yang menyusul'],
+ ['Drive tim IT',DR.tersambung?`Laporan Harian ${nf.format(DR.folder['1. Laporan Harian']||0)} jenis, PPT Pertemuan ${nf.format(DR.folder['2. PPT Pertemuan']||0)} acara, Dokumen Kajian ${nf.format(DR.folder['3. Dokumen Kajian']||0)} dokumen`:'Tidak tersambung saat dihitung','Hanya struktur folder yang dibaca'],
+ ['Riwayat commit',`${nf.format(G.commit_lain||0)} commit kerja dan ${nf.format(G.commit_otomatis_data||0)} commit data otomatis. Per area: ${area}`,'Satu commit bisa menyentuh beberapa area'],
+ ['Riset unit BNPB (5 Nov 2026)','Tugas dan fungsi, kerja nyata, dan dugaan masalah enam kelompok unit','Riset meja dari peraturan, Renstra, dan LAKIP, tanpa wawancara pegawai']];
+document.getElementById('tabelSumber').innerHTML=SB.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+/* label sel tabel untuk ponsel */
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=h[i]||''))});
+
+/* tooltip */
+const tip=document.getElementById('tip');
+const tampil=(el,x,y)=>{tip.textContent=el.dataset.tip;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+14))+'px';tip.style.top=Math.max(8,y-h-12)+'px'};
+document.addEventListener('pointermove',e=>{const el=e.target.closest('[data-tip]');if(el)tampil(el,e.clientX,e.clientY);else tip.style.opacity=0});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(!el)return;const r=el.getBoundingClientRect();tampil(el,r.left,r.top)});
+document.addEventListener('focusout',()=>{tip.style.opacity=0});
+}
+</script>
+</body>
+</html>

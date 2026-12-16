@@ -3553,3 +3553,9 @@ export const poIngatKlaim = async (env, ids, kini) => {
 };
 export const poIngatAntre = (env, daftar, kini) => daftar.length ? env.DB.batch(daftar.map(a => stmtAntreWa(env, {id: a.id, tujuan: a.tujuan, pesan: a.pesan, jenis: a.jenis, rujukan: a.rujukan, kini}))) : null;
 export const poIngatGagal = async env => (await env.DB.prepare(PO_SQL.ingatGagal).all()).results.map(r => r.rujukan);
+/* ================================================================ Laporan gempa otomatis (src/gempa_laporan.js, pemilik 1 Des 2026)
+   Cron sistem membaca gempa BMKG layak lapor (M5 ke atas atau dirasakan) dalam jendela waktu; indeks gempa_t (0009). Baca saja, tanpa kolom wilayah orang. */
+Object.assign(MATRIKS, {gempa: {sistem: ["baca"]}});
+export const gempaLayakLapor = async (env, p, dari, sampai) => (await sedia(env, p, "gempa", "baca",
+  "SELECT id, t, m, sumber, dirasakan FROM gempa WHERE t >= ?1 AND t <= ?2 AND sumber != 'usgs' AND (m >= 5 OR dirasakan IS NOT NULL) ORDER BY t DESC LIMIT 30")   // terbaru dulu: gempa beruntun > 30 tidak menenggelamkan yang baru
+  .bind(dari, sampai).all()).results;

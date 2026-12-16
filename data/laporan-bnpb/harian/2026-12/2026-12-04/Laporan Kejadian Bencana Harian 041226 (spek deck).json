@@ -22,7 +22,7 @@
   {
    "jenis": "impor",
    "pptx": "data\\laporan-bnpb\\harian\\2026-12\\2026-12-04\\Laporan Kejadian Bencana Harian 041226 (isi).pptx",
-   "sumber": "Tim Pendampingan OMC Aceh (Posko Bandara SIM & Lanud Soewondo), laporan 3 Des 2026; hujan model ECMWF IFS (Open-Meteo), 3 Des 2026",
+   "sumber": "Tim Pendampingan OMC Aceh (Posko Bandara SIM & Lanud Soewondo), 3 Des 2026; infografis OMC Aceh, 3 Des 2026",
    "halaman": 6,
    "bagian": 3
   },
@@ -50,7 +50,7 @@
    ]
   },
   {
-   "judul": "Operasi Modifikasi Cuaca",
+   "judul": "OMC",
    "label": "OMC",
    "halaman_tetap": [
     3

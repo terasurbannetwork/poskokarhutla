@@ -1,0 +1,93 @@
+
+/* ============ Alur kini (peta alur nilai) ============ */
+.vs{display:grid;grid-template-columns:repeat(7,1fr);gap:0;align-items:stretch}
+.vs .mu{height:58px;display:flex;align-items:flex-end;justify-content:center;padding:0 5px 6px}
+.vs .mu span{background:var(--oranye-muda);color:var(--oranye-tua);border-radius:8px;padding:3px 8px;font-size:12.4px;font-weight:700;text-align:center;line-height:1.2}
+.vs .st{position:relative;margin:0 10px;border:1.8px solid var(--navy);border-radius:12px;background:#fff;display:flex;flex-direction:column;min-height:150px}
+.vs .st::after{content:"";position:absolute;right:-18px;top:50%;width:14px;height:14px;border-top:2.5px solid var(--teks3);border-right:2.5px solid var(--teks3);transform:translateY(-50%) rotate(45deg)}
+.vs .st:last-child::after,.vs .st.akhir::after{display:none}
+.vs .st .no{background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:5px 9px;border-radius:10px 10px 0 0}
+.vs .st .j{font-weight:700;font-size:14.6px;color:var(--navy);padding:7px 9px 2px;line-height:1.2}
+.vs .st .d{font-size:12.8px;color:var(--teks2);padding:2px 9px 8px;flex:1}
+.vs .st.merah{border-color:var(--oranye)} .vs .st.merah .no{background:var(--oranye)}
+.vs .akt{margin:8px 10px 0;text-align:center;font-size:12.2px;color:var(--teks3);background:var(--tint);border-radius:8px;padding:4px 4px}
+.vs .lad{grid-column:1/-1;margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vs .lad div{border-radius:12px;padding:10px 12px;background:var(--navy);color:#fff}
+.vs .lad div b{display:block;font-size:24px;color:#FFB27A;line-height:1.1}
+.vs .lad div span{font-size:13px;opacity:.92}
+
+/* ============ Tulang ikan ============ */
+.ti{position:relative;height:560px}
+.ti svg{position:absolute;left:0;top:0;width:996px;height:560px}
+.ti .kep{position:absolute;right:0;top:205px;width:205px;height:150px;background:var(--oranye);color:#fff;border-radius:14px;padding:12px 14px;font-weight:700;font-size:15.5px;display:flex;align-items:center;line-height:1.3}
+.ti .tl{position:absolute;width:236px}
+.ti .tl .h{display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;border-radius:8px;padding:4px 12px;margin-bottom:6px}
+.ti .tl ul{margin:0;padding:0;list-style:none}
+.ti .tl li{font-size:12.9px;color:var(--teks2);margin:3px 0;padding:3px 8px;border-radius:7px;background:var(--tint);line-height:1.25}
+.ti .tl li.du{background:#fff;border:1.4px dashed var(--garis)}
+.ti .tl li b{color:var(--navy)}
+
+/* ============ Tiga M ============ */
+.tm{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px}
+.tm .k{border-radius:14px;border:1.8px solid var(--navy);overflow:hidden;display:flex;flex-direction:column}
+.tm .k .h{background:var(--navy);color:#fff;padding:9px 14px}
+.tm .k .h b{font-size:19px;display:block}
+.tm .k .h span{font-size:13px;opacity:.9}
+.tm .k.o{border-color:var(--oranye)} .tm .k.o .h{background:var(--oranye)}
+.tm .k.b{border-color:var(--biru-tua)} .tm .k.b .h{background:var(--biru-tua)}
+.tm .k .isi{padding:9px 10px;display:grid;gap:6px;flex:1;align-content:start}
+.tm .it{background:var(--tint);border-radius:9px;padding:6px 10px;font-size:13.2px;color:var(--teks2);line-height:1.3}
+.tm .it b{color:var(--navy);display:block;font-size:13.6px}
+
+/* ============ Alur baru ============ */
+.ab .jalur{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.ab .s{margin:0 9px;position:relative;border-radius:12px;background:var(--navy);color:#fff;padding:10px 10px;min-height:128px;display:flex;flex-direction:column}
+.ab .s::after{content:"";position:absolute;right:-17px;top:50%;width:13px;height:13px;border-top:2.5px solid var(--navy);border-right:2.5px solid var(--navy);transform:translateY(-50%) rotate(45deg)}
+.ab .s:last-child::after{display:none}
+.ab .s .n{font-size:12px;font-weight:700;color:#FFB27A;letter-spacing:.3px}
+.ab .s .j{font-weight:700;font-size:15px;line-height:1.2;margin:2px 0 4px}
+.ab .s .d{font-size:12.6px;opacity:.93;line-height:1.3}
+.ab .s.o{background:var(--oranye)} .ab .s.o .n{color:#fff}
+.ab .ecrs{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:8px}
+.ab .ecrs div{margin:0 9px;font-size:12.4px;border-radius:9px;padding:5px 8px;background:var(--oranye-muda);color:var(--oranye-tua);font-weight:500;line-height:1.25}
+.ab .ecrs div b{font-weight:700}
+.ab .bawah2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.ab .kotak{border:1.8px solid var(--garis);border-radius:14px;padding:10px 12px}
+.ab .kotak .h{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px}
+.ab .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ab .chips span{background:var(--tint);border-radius:99px;padding:4px 11px;font-size:13px;color:var(--teks2)}
+.ab .chips span.k{background:var(--biru-muda);color:var(--biru-tua);font-weight:500}
+
+/* ============ Arsitektur platform ============ */
+.ar{display:grid;grid-template-columns:150px 1fr 1fr 1fr 1fr 1fr;gap:8px}
+.ar .lap{background:var(--navy);color:#fff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.ar .lap small{font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
+.ar .m{border-radius:10px;padding:7px 9px;font-size:12.8px;color:var(--teks2);background:#fff;border:1.6px solid var(--garis);line-height:1.25;position:relative}
+.ar .m b{display:block;color:var(--navy);font-size:13.4px;margin-bottom:1px}
+.ar .m .tg{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px}
+.tg.ada{background:#DFF0E3;color:#1E6B34} .tg.sebagian{background:var(--biru-muda);color:var(--biru-tua)} .tg.baru{background:var(--oranye-muda);color:var(--oranye-tua)}
+.ar .lebar2{grid-column:span 2} .ar .lebar3{grid-column:span 3} .ar .lebar5{grid-column:span 5}
+.ar .pemisah{grid-column:1/-1;height:2px;background:repeating-linear-gradient(90deg,var(--garis) 0 8px,transparent 8px 14px);margin:2px 0}
+
+/* ============ Siklus status ============ */
+.sk .baris{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:6px}
+.sk .st{margin:0 12px;position:relative;border-radius:999px;color:#fff;text-align:center;padding:12px 8px;font-weight:700;font-size:15px;line-height:1.15}
+.sk .st small{display:block;font-weight:400;font-size:12px;opacity:.9;margin-top:2px}
+.sk .st::after{content:"";position:absolute;right:-21px;top:50%;width:12px;height:12px;border-top:2.5px solid var(--teks3);border-right:2.5px solid var(--teks3);transform:translateY(-50%) rotate(45deg)}
+.sk .st:last-child::after{display:none}
+.sk .s1{background:var(--teks3)} .sk .s2{background:var(--biru-tua)} .sk .s3{background:var(--oranye)} .sk .s4{background:var(--navy3)} .sk .s5{background:var(--navy)}
+.sk .aturan{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:10px}
+.sk .aturan div{margin:0 8px;font-size:12.8px;color:var(--teks2);background:var(--tint);border-radius:10px;padding:7px 9px;line-height:1.3}
+.sk .aturan div b{color:var(--navy);display:block;font-size:13px}
+.sk .alarm{margin-top:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sk .alarm div{border:1.8px solid var(--oranye);border-radius:12px;padding:8px 12px;font-size:13.4px;color:var(--teks2)}
+.sk .alarm div b{color:var(--oranye-tua);display:block;font-size:14.5px}
+
+/* ============ Peta jalan ============ */
+.pj{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:8px}
+.pj .fh{border-radius:10px;color:#fff;padding:9px 12px;font-weight:700;font-size:16px;line-height:1.15}
+.pj .fh small{display:block;font-weight:400;font-size:12.5px;opacity:.9}
+.pj .f1{background:var(--navy2)} .pj .f2{background:var(--biru-tua)} .pj .f3{background:var(--oranye)}
+.pj .lab{background:var(--tint);border-radius:10px;padding:8px 10px;font-weight:700;font-size:13.6px;color:var(--navy);display:flex;align-items:center}
+.pj .c{border:1.5px solid var(--garis);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--teks2)}
+.pj .c ul{margin:0;padding-left:16px} .pj .c li{margin:2px 0}

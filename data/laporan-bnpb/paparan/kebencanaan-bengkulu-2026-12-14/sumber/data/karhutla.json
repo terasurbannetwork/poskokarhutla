@@ -1,0 +1,48 @@
+{
+ "dibuat": "2026-12-13T11:07+07:00",
+ "hari_akhir": "2026-12-12",
+ "luas_prov": 4164,
+ "hotspot_prov": 2794,
+ "kab": {
+  "Bengkulu Selatan": {
+   "luas": 329,
+   "hotspot": 217
+  },
+  "Bengkulu Tengah": {
+   "luas": 366,
+   "hotspot": 257
+  },
+  "Bengkulu Utara": {
+   "luas": 753,
+   "hotspot": 510
+  },
+  "Kaur": {
+   "luas": 1174,
+   "hotspot": 788
+  },
+  "Kepahiang": {
+   "luas": 48,
+   "hotspot": 32
+  },
+  "Kota Bengkulu": {
+   "luas": 6,
+   "hotspot": 6
+  },
+  "Lebong": {
+   "luas": 316,
+   "hotspot": 211
+  },
+  "Muko Muko": {
+   "luas": 281,
+   "hotspot": 191
+  },
+  "Rejang Lebong": {
+   "luas": 413,
+   "hotspot": 305
+  },
+  "Seluma": {
+   "luas": 407,
+   "hotspot": 277
+  }
+ }
+}

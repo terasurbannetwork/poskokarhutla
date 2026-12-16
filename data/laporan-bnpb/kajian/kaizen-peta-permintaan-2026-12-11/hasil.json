@@ -1,0 +1,599 @@
+{
+ "dibuat": "2026-12-11T11:34+07:00",
+ "prompt": {
+  "periode": [
+   "2026-10-29",
+   "2026-12-11"
+  ],
+  "hari": 44,
+  "baris_log": 10233,
+  "prompt_pemilik": 9640,
+  "derau_dibuang": 593,
+  "sesi": 617,
+  "per_jenis": [
+   {
+    "jenis": "sistem",
+    "sesi": 174,
+    "prompt": 4768,
+    "jam_aktif": 362.4,
+    "median_prompt_per_sesi": 12.0,
+    "persen_koreksi": 31.7,
+    "persen_samar": 10.1,
+    "persen_luar_jam": 40.8
+   },
+   {
+    "jenis": "paparan",
+    "sesi": 93,
+    "prompt": 2297,
+    "jam_aktif": 174.2,
+    "median_prompt_per_sesi": 10,
+    "persen_koreksi": 33.3,
+    "persen_samar": 3.3,
+    "persen_luar_jam": 60.6
+   },
+   {
+    "jenis": "tanya_cepat",
+    "sesi": 164,
+    "prompt": 507,
+    "jam_aktif": 67.0,
+    "median_prompt_per_sesi": 2.0,
+    "persen_koreksi": 18.1,
+    "persen_samar": 4.7,
+    "persen_luar_jam": 60.4
+   },
+   {
+    "jenis": "laporan_rutin",
+    "sesi": 68,
+    "prompt": 645,
+    "jam_aktif": 65.9,
+    "median_prompt_per_sesi": 6.5,
+    "persen_koreksi": 25.1,
+    "persen_samar": 1.4,
+    "persen_luar_jam": 50.5
+   },
+   {
+    "jenis": "mesin_kerja",
+    "sesi": 45,
+    "prompt": 365,
+    "jam_aktif": 44.5,
+    "median_prompt_per_sesi": 5,
+    "persen_koreksi": 19.5,
+    "persen_samar": 1.1,
+    "persen_luar_jam": 61.6
+   },
+   {
+    "jenis": "bot_otomasi",
+    "sesi": 23,
+    "prompt": 413,
+    "jam_aktif": 39.9,
+    "median_prompt_per_sesi": 5,
+    "persen_koreksi": 21.8,
+    "persen_samar": 4.4,
+    "persen_luar_jam": 50.1
+   },
+   {
+    "jenis": "kajian",
+    "sesi": 15,
+    "prompt": 229,
+    "jam_aktif": 30.1,
+    "median_prompt_per_sesi": 11,
+    "persen_koreksi": 21.0,
+    "persen_samar": 3.9,
+    "persen_luar_jam": 49.8
+   },
+   {
+    "jenis": "data",
+    "sesi": 12,
+    "prompt": 222,
+    "jam_aktif": 27.0,
+    "median_prompt_per_sesi": 8.5,
+    "persen_koreksi": 20.3,
+    "persen_samar": 2.7,
+    "persen_luar_jam": 68.0
+   },
+   {
+    "jenis": "surat_koordinasi",
+    "sesi": 15,
+    "prompt": 111,
+    "jam_aktif": 13.4,
+    "median_prompt_per_sesi": 5,
+    "persen_koreksi": 15.3,
+    "persen_samar": 0.0,
+    "persen_luar_jam": 25.2
+   },
+   {
+    "jenis": "insidental",
+    "sesi": 8,
+    "prompt": 83,
+    "jam_aktif": 8.3,
+    "median_prompt_per_sesi": 8.0,
+    "persen_koreksi": 27.7,
+    "persen_samar": 3.6,
+    "persen_luar_jam": 39.8
+   }
+  ],
+  "per_kelompok": [
+   {
+    "kelompok": "Cari dan rumuskan masalah",
+    "jenis": [
+     "kajian",
+     "data"
+    ],
+    "jam_aktif": 57.1,
+    "persen": 6.9
+   },
+   {
+    "kelompok": "Bangun solusi",
+    "jenis": [
+     "sistem",
+     "bot_otomasi"
+    ],
+    "jam_aktif": 402.3,
+    "persen": 48.3
+   },
+   {
+    "kelompok": "Side quest: paparan, laporan, surat",
+    "jenis": [
+     "paparan",
+     "laporan_rutin",
+     "insidental",
+     "surat_koordinasi"
+    ],
+    "jam_aktif": 261.8,
+    "persen": 31.4
+   },
+   {
+    "kelompok": "Lain-lain: tanya cepat, urus alat",
+    "jenis": [
+     "tanya_cepat",
+     "mesin_kerja"
+    ],
+    "jam_aktif": 111.5,
+    "persen": 13.4
+   }
+  ],
+  "koreksi_total": 2824,
+  "koreksi_persen": 29.3,
+  "koreksi_subjenis": {
+   "tampilan": 1611,
+   "kurangi": 800,
+   "umum": 320,
+   "isi_angka": 146,
+   "diulang": 123
+  },
+  "samar_total": 629,
+  "sesi_per_hari": {
+   "median": 14.5,
+   "p90": 34,
+   "maks": 56
+  },
+  "jenis_per_hari": {
+   "median": 5.0,
+   "maks": 10
+  },
+  "persen_luar_jam_kantor": 49.1,
+  "persen_akhir_pekan": 13.9,
+  "prompt_per_jam": {
+   "0": 238,
+   "1": 61,
+   "2": 16,
+   "3": 37,
+   "4": 35,
+   "5": 28,
+   "6": 56,
+   "7": 168,
+   "8": 492,
+   "9": 621,
+   "10": 622,
+   "11": 713,
+   "12": 810,
+   "13": 604,
+   "14": 580,
+   "15": 732,
+   "16": 711,
+   "17": 756,
+   "18": 567,
+   "19": 450,
+   "20": 472,
+   "21": 316,
+   "22": 271,
+   "23": 284
+  },
+  "unit_internal": [
+   {
+    "nama": "Penanganan Darurat (KPOD, Pusdalops)",
+    "prompt": 116,
+    "sesi": 78
+   },
+   {
+    "nama": "Kepala BNPB",
+    "prompt": 68,
+    "sesi": 46
+   },
+   {
+    "nama": "Pencegahan (Peringatan Dini, Kesiapsiagaan, Mitigasi)",
+    "prompt": 53,
+    "sesi": 30
+   },
+   {
+    "nama": "Logistik dan Peralatan",
+    "prompt": 65,
+    "sesi": 28
+   },
+   {
+    "nama": "Pusdatinkom",
+    "prompt": 37,
+    "sesi": 22
+   },
+   {
+    "nama": "Sistem dan Strategi (risiko, InaRISK)",
+    "prompt": 30,
+    "sesi": 17
+   },
+   {
+    "nama": "Rehabilitasi dan Rekonstruksi",
+    "prompt": 15,
+    "sesi": 13
+   },
+   {
+    "nama": "Sestama (biro)",
+    "prompt": 10,
+    "sesi": 7
+   },
+   {
+    "nama": "Pusdiklat",
+    "prompt": 4,
+    "sesi": 4
+   },
+   {
+    "nama": "Inspektorat Utama",
+    "prompt": 2,
+    "sesi": 2
+   }
+  ],
+  "pihak_luar": [
+   {
+    "nama": "BPBD",
+    "prompt": 131,
+    "sesi": 56
+   },
+   {
+    "nama": "Kampus",
+    "prompt": 112,
+    "sesi": 30
+   },
+   {
+    "nama": "BMKG",
+    "prompt": 47,
+    "sesi": 26
+   },
+   {
+    "nama": "TNI / Polri",
+    "prompt": 25,
+    "sesi": 16
+   },
+   {
+    "nama": "Presiden / Istana",
+    "prompt": 10,
+    "sesi": 10
+   },
+   {
+    "nama": "Kemenhut / KLHK",
+    "prompt": 5,
+    "sesi": 5
+   },
+   {
+    "nama": "PVMBG / Badan Geologi",
+    "prompt": 15,
+    "sesi": 4
+   },
+   {
+    "nama": "DPR",
+    "prompt": 2,
+    "sesi": 2
+   }
+  ]
+ },
+ "keluaran": {
+  "per_kategori": [
+   {
+    "kategori": "Laporan harian kejadian bencana",
+    "keluaran": 42,
+    "rantai_revisi": 24,
+    "total_revisi": 186,
+    "median_revisi": 5.0,
+    "maks_revisi": 37
+   },
+   {
+    "kategori": "Paparan pimpinan",
+    "keluaran": 50,
+    "rantai_revisi": 18,
+    "total_revisi": 133,
+    "median_revisi": 4.0,
+    "maks_revisi": 29
+   },
+   {
+    "kategori": "Laporan insidental",
+    "keluaran": 10,
+    "rantai_revisi": 11,
+    "total_revisi": 74,
+    "median_revisi": 4,
+    "maks_revisi": 27
+   },
+   {
+    "kategori": "Laporan penanganan karhutla",
+    "keluaran": 35,
+    "rantai_revisi": 19,
+    "total_revisi": 48,
+    "median_revisi": 2,
+    "maks_revisi": 7
+   },
+   {
+    "kategori": "Laporan mingguan",
+    "keluaran": 10,
+    "rantai_revisi": 6,
+    "total_revisi": 31,
+    "median_revisi": 5.5,
+    "maks_revisi": 8
+   },
+   {
+    "kategori": "Kajian dan dokumen",
+    "keluaran": 9,
+    "rantai_revisi": 5,
+    "total_revisi": 10,
+    "median_revisi": 2,
+    "maks_revisi": 3
+   },
+   {
+    "kategori": "Laporan penanganan lain",
+    "keluaran": 2,
+    "rantai_revisi": 2,
+    "total_revisi": 2,
+    "median_revisi": 1.0,
+    "maks_revisi": 1
+   },
+   {
+    "kategori": "Kemitraan dan MoU",
+    "keluaran": 3,
+    "rantai_revisi": 0,
+    "total_revisi": 0,
+    "median_revisi": 0,
+    "maks_revisi": 0
+   },
+   {
+    "kategori": "Laporan bulanan",
+    "keluaran": 1,
+    "rantai_revisi": 0,
+    "total_revisi": 0,
+    "median_revisi": 0,
+    "maks_revisi": 0
+   }
+  ],
+  "rantai_terpanjang": [
+   {
+    "folder": "harian/2026-11/2026-11-11",
+    "revisi": 37
+   },
+   {
+    "folder": "harian/2026-11/2026-11-20",
+    "revisi": 29
+   },
+   {
+    "folder": "paparan/kesiapsiagaan-hidromet-basah-2026-11-30",
+    "revisi": 29
+   },
+   {
+    "folder": "insidental/konflik-mimika-2026-12-05/laporan-penanganan/2026-12-05",
+    "revisi": 27
+   },
+   {
+    "folder": "paparan/sidang-disertasi-kristomei-2026-12-06",
+    "revisi": 25
+   },
+   {
+    "folder": "harian/2026-11/2026-11-22",
+    "revisi": 15
+   },
+   {
+    "folder": "paparan/papsel-2026-11-17",
+    "revisi": 15
+   },
+   {
+    "folder": "harian/2026-11/2026-11-10",
+    "revisi": 14
+   },
+   {
+    "folder": "insidental/konflik-mimika-2026-12-05/laporan-penanganan/2026-12-07",
+    "revisi": 13
+   },
+   {
+    "folder": "paparan/rakor-nataru-2026-12-01",
+    "revisi": 11
+   }
+  ],
+  "rantai": {
+   "Laporan harian kejadian bencana": [
+    37,
+    29,
+    15,
+    14,
+    10,
+    10,
+    8,
+    8,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    4,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "Laporan insidental": [
+    27,
+    13,
+    6,
+    6,
+    5,
+    4,
+    4,
+    4,
+    2,
+    2,
+    1
+   ],
+   "Kajian dan dokumen": [
+    3,
+    3,
+    2,
+    1,
+    1
+   ],
+   "Laporan mingguan": [
+    8,
+    7,
+    6,
+    5,
+    3,
+    2
+   ],
+   "Paparan pimpinan": [
+    29,
+    25,
+    15,
+    11,
+    9,
+    9,
+    8,
+    5,
+    5,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Laporan penanganan lain": [
+    1,
+    1
+   ],
+   "Laporan penanganan karhutla": [
+    7,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "tanggal_paparan": [
+   "2026-11-16",
+   "2026-11-08",
+   "2026-11-16",
+   "2026-11-03",
+   "2026-11-19",
+   "2026-12-03",
+   "2026-11-15",
+   "2026-11-16",
+   "2026-11-09",
+   "2026-10-24",
+   "2026-10-25",
+   "2026-10-31",
+   "2026-11-16",
+   "2026-12-10",
+   "2026-11-24",
+   "2026-11-23",
+   "2026-11-21",
+   "2026-11-22",
+   "2026-11-23",
+   "2026-11-16",
+   "2026-11-16",
+   "2026-11-19",
+   "2026-11-30",
+   "2026-10-24",
+   "2026-11-04",
+   "2026-11-15",
+   "2026-10-29",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-12-03",
+   "2026-12-07",
+   "2026-11-09",
+   "2026-11-30",
+   "2026-12-02",
+   "2026-12-14",
+   "2026-12-01",
+   "2026-12-01",
+   "2026-11-15",
+   "2026-11-18",
+   "2026-12-06",
+   "2026-11-14",
+   "2026-11-15",
+   "2026-11-16",
+   "2026-11-15",
+   "2026-11-15",
+   "2026-11-16",
+   "2026-11-17"
+  ],
+  "catatan": "Folder Revisi N wajib sejak 9 Nov 2026; laporan harian juga naik revisi saat data sore masuk."
+ },
+ "drive": {
+  "tersambung": true,
+  "folder": {
+   "1. Laporan Harian": 5,
+   "2. PPT Pertemuan": 10,
+   "3. Dokumen Kajian": 5,
+   "Gas": 9
+  },
+  "ppt_pertemuan_terakhir": "2026-11-25",
+  "paparan_repo_sesudahnya": 11
+ },
+ "git": {
+  "commit_otomatis_data": 1036,
+  "commit_lain": 2809,
+  "commit_per_area": {
+   "sistem (layar, Worker, D1)": 1424,
+   "mesin kerja dan gerbang": 1143,
+   "pipeline data": 773,
+   "paket rancangan dan kajian": 562,
+   "keluaran laporan dan paparan": 254
+  }
+ },
+ "mesin": {
+  "gerbang_agen": 122,
+  "paket_keputusan": 68
+ },
+ "paket": {
+  "paket": 68,
+  "dengan_riset_meja": 64,
+  "dengan_observasi_unit": 0,
+  "dengan_bagian_ukuran_berhasil": 16,
+  "catatan": "Bagian Ukuran berhasil bercampur: sebagian ukuran hasil bagi pengguna (akun instansi aktif, balasan resmi atas kebutuhan), sebagian ukuran teknis (layar tidak beku, uji golden)."
+ }
+}

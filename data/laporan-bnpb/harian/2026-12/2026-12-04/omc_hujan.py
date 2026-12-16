@@ -1,37 +1,20 @@
-"""Hujan per jam 3 Des 2026 (WIB) di kabupaten sasaran OMC Aceh dan Sumut, model ECMWF IFS lewat Open-Meteo, format sama dengan
-harian/2026-12/2026-12-02/kerja-021226/omc_hujan01.json ({tanggal, sumber, kab: {nama: [24 nilai mm/jam]}}). Titik = titik tengah poligon
-daratan terbesar kabupaten (public/geo/kabupaten/11.json dan 12.json)."""
+"""Hujan per jam 3 Des 2026 (WIB) di pusat kab sasaran OMC, model ECMWF IFS 0,25 derajat (Open-Meteo historical-forecast-api), rata-rata kisi 3x3
+(+-0,25 derajat) di sekitar pusat kotak kab. Perkiraan model, bukan pengukuran. Keluaran kerja-041226/omc_hujan03.json (format sama dengan omc_hujan01.json 021226)."""
 import json, os, urllib.request
-
-S = os.path.dirname(os.path.abspath(__file__))
-AKAR = os.path.normpath(os.path.join(S, '..', '..', '..', '..', '..'))
-HARI = '2026-12-03'
-KAB = {   # nama tampil di omc_buat.py -> (berkas provinsi, nama di geo)
-    'Kab. Pidie': ('11', 'Pidie'), 'Kab. Aceh Jaya': ('11', 'Aceh Jaya'), 'Kab. Aceh Barat': ('11', 'Aceh Barat'),
-    'Kab. Nagan Raya': ('11', 'Nagan Raya'), 'Kab. Aceh Timur': ('11', 'Aceh Timur'), 'Kab. Simalungun': ('12', 'Simalungun'),
-}
-
-
-def titik_tengah(g):
-    polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
-    luas = lambda r: abs(sum(r[i][0] * r[i - 1][1] - r[i - 1][0] * r[i][1] for i in range(len(r))))
-    ring = max((p[0] for p in polys), key=luas)
-    return sum(c[1] for c in ring) / len(ring), sum(c[0] for c in ring) / len(ring)
-
-
-geo = {}
-for pv in ('11', '12'):
-    for f in json.load(open(os.path.join(AKAR, 'public', 'geo', 'kabupaten', f'{pv}.json'), encoding='utf-8'))['features']:
-        geo[(pv, f['properties']['kab'])] = f['geometry']
+S = os.path.dirname(os.path.abspath(__file__)); AKAR = os.path.normpath(os.path.join(S, '..', '..', '..', '..', '..'))
+KAB = ['Pidie', 'Aceh Jaya', 'Aceh Barat', 'Nagan Raya', 'Aceh Timur']
+fs = {f['properties']['kab']: f['geometry'] for f in json.load(open(os.path.join(AKAR, 'public', 'geo', 'kabupaten', '11.json'), encoding='utf-8'))['features']}
+def pusat(g):
+    cs = [p for poly in ([g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']) for p in poly[0]]
+    return (min(c[0] for c in cs) + max(c[0] for c in cs)) / 2, (min(c[1] for c in cs) + max(c[1] for c in cs)) / 2
+pts = [(lo + dx, la + dy) for k in KAB for lo, la in [pusat(fs[k])] for dx in (-.25, 0, .25) for dy in (-.25, 0, .25)]
+url = ('https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=' + ','.join(f'{la:.2f}' for _, la in pts) + '&longitude=' + ','.join(f'{lo:.2f}' for lo, _ in pts)
+       + '&hourly=precipitation&models=ecmwf_ifs025&start_date=2026-12-03&end_date=2026-12-03&timezone=Asia%2FJakarta')
+r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read())
 out = {}
-for nama, (pv, k) in KAB.items():
-    g = geo.get((pv, k)) or geo.get((pv, k.replace('Kota ', ''))) or next(v for (p, n), v in geo.items() if p == pv and n.startswith(k))
-    lat, lon = titik_tengah(g)
-    url = (f'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude={lat:.4f}&longitude={lon:.4f}&hourly=precipitation'
-           f'&models=ecmwf_ifs025&start_date={HARI}&end_date={HARI}&timezone=Asia%2FJakarta')
-    d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read())
-    out[nama] = [v or 0.0 for v in d['hourly']['precipitation']][:24]
-    print(nama, f'{lat:.3f},{lon:.3f}', 'maks', max(out[nama]), 'mm/jam')
+for i, k in enumerate(KAB):
+    b = r[i * 9:(i + 1) * 9]
+    out[f'Kab. {k}'] = [round(sum((x['hourly']['precipitation'][h] or 0) for x in b) / 9, 1) for h in range(24)]
 os.makedirs(os.path.join(S, 'kerja-041226'), exist_ok=True)
-json.dump({'tanggal': HARI, 'sumber': 'Open-Meteo ECMWF IFS 0,25 derajat, per jam WIB', 'kab': out},
-          open(os.path.join(S, 'kerja-041226', 'omc_hujan03.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump({'tanggal': '2026-12-03', 'sumber': 'Open-Meteo ECMWF IFS 0.25 deg (WIB)', 'kab': out}, open(os.path.join(S, 'kerja-041226', 'omc_hujan03.json'), 'w', encoding='utf-8'), indent=1)
+print({k: max(v) for k, v in out.items()})

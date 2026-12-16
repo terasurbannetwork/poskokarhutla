@@ -12,7 +12,8 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { lf } from './fixtures/lintas.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const PY = join(ROOT, 'scripts/umum')
@@ -37,8 +38,8 @@ const bangkit = (r) =>
 const idGanda = (r) => r.bencana.map((b) => b.id).filter((id, i, a) => a.indexOf(id) !== i)
 const halamanHilang = (r, akar) =>
   r.bencana.filter((b) => b.status !== 'mati' && !existsSync(join(akar, 'public', b.rute, 'index.html'))).map((b) => `${b.id}: public${b.rute}index.html`)
-const basi = (akar) =>
-  readFileSync(join(akar, 'src/bencana.generated.js'), 'utf8') !== bangkit(JSON.parse(readFileSync(join(akar, 'public/bencana.json'), 'utf8')))
+const basi = (akar) =>   // lf(): stdout Python di Windows menerjemahkan LF jadi CRLF; bandingkan isi seperti di indeks git
+  lf(readFileSync(join(akar, 'src/bencana.generated.js'), 'utf8')) !== lf(bangkit(JSON.parse(readFileSync(join(akar, 'public/bencana.json'), 'utf8'))))
 
 test('cek: skema registry sah (python3 scripts/umum/bencana.py cek hijau)', () => {
   assert.deepEqual(skema(reg()), [])
@@ -171,7 +172,7 @@ test('PB-04: kemampuan menyala punya pemakai nyata di src/ atau public/', () => 
 const PENGECUALIAN_LOGBOOK = []
 
 test('PB-04: JENIS_LOGBOOK_KE_BENCANA menunjuk id registri yang ada', async () => {
-  const { JENIS_LOGBOOK_KE_BENCANA: peta } = await import(join(ROOT, 'src/bencana.generated.js'))
+  const { JENIS_LOGBOOK_KE_BENCANA: peta } = await import(pathToFileURL(join(ROOT, 'src/bencana.generated.js')).href)
   const id = new Set(reg().bencana.map((b) => b.id))
   const liar = Object.entries(peta).filter(([, v]) => !id.has(v)).map(([j, v]) => `${j} -> ${v}`)
   assert.deepEqual(liar.map((s) => s.split(' -> ')[1]).sort(), PENGECUALIAN_LOGBOOK, `pemetaan logbook ke id tak terdaftar: ${liar.join(', ')}; daftarkan bencananya di public/bencana.json (jangan menambah pengecualian)`)

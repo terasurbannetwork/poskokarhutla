@@ -1,0 +1,1076 @@
+{
+ "angka": {
+  "aceh.tot": {
+   "nilai": 198,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "aceh.n": {
+   "nilai": 23,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "aceh.naik": {
+   "nilai": 15,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-utara.tot": {
+   "nilai": 199,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-utara.n": {
+   "nilai": 33,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-utara.naik": {
+   "nilai": 23,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-barat.tot": {
+   "nilai": 130,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-barat.n": {
+   "nilai": 19,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-barat.naik": {
+   "nilai": 11,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "riau.tot": {
+   "nilai": 124,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "riau.n": {
+   "nilai": 12,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "riau.naik": {
+   "nilai": 6,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jambi.tot": {
+   "nilai": 66,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jambi.n": {
+   "nilai": 11,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jambi.naik": {
+   "nilai": 9,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-selatan.tot": {
+   "nilai": 104,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-selatan.n": {
+   "nilai": 17,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sumatera-selatan.naik": {
+   "nilai": 12,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "bengkulu.tot": {
+   "nilai": 32,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "bengkulu.n": {
+   "nilai": 10,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "bengkulu.naik": {
+   "nilai": 6,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "lampung.tot": {
+   "nilai": 77,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "lampung.n": {
+   "nilai": 15,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "lampung.naik": {
+   "nilai": 11,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kepulauan-bangka-belitung.tot": {
+   "nilai": 55,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kepulauan-bangka-belitung.n": {
+   "nilai": 6,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kepulauan-bangka-belitung.naik": {
+   "nilai": 3,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kepulauan-riau.tot": {
+   "nilai": 82,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kepulauan-riau.n": {
+   "nilai": 7,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kepulauan-riau.naik": {
+   "nilai": 4,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-barat.tot": {
+   "nilai": 679,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-barat.n": {
+   "nilai": 26,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-barat.naik": {
+   "nilai": 8,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-tengah.tot": {
+   "nilai": 686,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-tengah.n": {
+   "nilai": 35,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-tengah.naik": {
+   "nilai": 14,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "d-i-yogyakarta.tot": {
+   "nilai": 64,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "d-i-yogyakarta.n": {
+   "nilai": 5,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-timur.tot": {
+   "nilai": 410,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-timur.n": {
+   "nilai": 38,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "jawa-timur.naik": {
+   "nilai": 17,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "banten.tot": {
+   "nilai": 93,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "banten.n": {
+   "nilai": 8,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "banten.naik": {
+   "nilai": 2,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-barat.tot": {
+   "nilai": 66,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-barat.n": {
+   "nilai": 14,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-barat.naik": {
+   "nilai": 8,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-tengah.tot": {
+   "nilai": 100,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-tengah.n": {
+   "nilai": 14,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-tengah.naik": {
+   "nilai": 7,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-selatan.tot": {
+   "nilai": 171,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-selatan.n": {
+   "nilai": 13,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-selatan.naik": {
+   "nilai": 8,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-timur.tot": {
+   "nilai": 120,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-timur.n": {
+   "nilai": 10,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-timur.naik": {
+   "nilai": 4,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-utara.tot": {
+   "nilai": 33,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-utara.n": {
+   "nilai": 5,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "kalimantan-utara.naik": {
+   "nilai": 2,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-utara.tot": {
+   "nilai": 34,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-utara.n": {
+   "nilai": 15,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-utara.naik": {
+   "nilai": 11,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-tengah.tot": {
+   "nilai": 84,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-tengah.n": {
+   "nilai": 13,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-tengah.naik": {
+   "nilai": 6,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-selatan.tot": {
+   "nilai": 175,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-selatan.n": {
+   "nilai": 24,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-selatan.naik": {
+   "nilai": 19,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-tenggara.tot": {
+   "nilai": 38,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-tenggara.n": {
+   "nilai": 17,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-tenggara.naik": {
+   "nilai": 10,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "gorontalo.tot": {
+   "nilai": 34,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "gorontalo.n": {
+   "nilai": 6,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "gorontalo.naik": {
+   "nilai": 5,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-barat.tot": {
+   "nilai": 26,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-barat.n": {
+   "nilai": 6,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "sulawesi-barat.naik": {
+   "nilai": 3,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "maluku.tot": {
+   "nilai": 37,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "maluku.n": {
+   "nilai": 11,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "maluku.naik": {
+   "nilai": 6,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "maluku-utara.tot": {
+   "nilai": 45,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "maluku-utara.n": {
+   "nilai": 10,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "maluku-utara.naik": {
+   "nilai": 9,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua.tot": {
+   "nilai": 14,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua.n": {
+   "nilai": 9,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua.naik": {
+   "nilai": 4,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-barat.tot": {
+   "nilai": 8,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-barat.n": {
+   "nilai": 7,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-barat.naik": {
+   "nilai": 4,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-selatan.tot": {
+   "nilai": 1,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-selatan.n": {
+   "nilai": 3,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-selatan.naik": {
+   "nilai": 2,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-tengah.tot": {
+   "nilai": 3,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-tengah.n": {
+   "nilai": 8,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-tengah.naik": {
+   "nilai": 4,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-pegunungan.tot": {
+   "nilai": 3,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-pegunungan.n": {
+   "nilai": 7,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-pegunungan.naik": {
+   "nilai": 4,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-barat-daya.tot": {
+   "nilai": 6,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-barat-daya.n": {
+   "nilai": 6,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "papua-barat-daya.naik": {
+   "nilai": 3,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "bali.tot": {
+   "nilai": 67,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "bali.n": {
+   "nilai": 9,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "bali.naik": {
+   "nilai": 4,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nusa-tenggara-barat.tot": {
+   "nilai": 102,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nusa-tenggara-barat.n": {
+   "nilai": 10,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nusa-tenggara-barat.naik": {
+   "nilai": 9,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nusa-tenggara-timur.tot": {
+   "nilai": 71,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nusa-tenggara-timur.n": {
+   "nilai": 22,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nusa-tenggara-timur.naik": {
+   "nilai": 14,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nas.velbed": {
+   "nilai": 5000,
+   "satuan": "unit",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nas.perahu": {
+   "nilai": 2000,
+   "satuan": "unit",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "nas.kab": {
+   "nilai": 504,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "BNPB, Lampiran Rendis Kemhan, 1 Desember 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.sumatra.tot": {
+   "nilai": 1067,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.sumatra.kab": {
+   "nilai": 153,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.sumatra.prov": {
+   "nilai": 10,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.jawa.tot": {
+   "nilai": 1932,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.jawa.kab": {
+   "nilai": 112,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.jawa.prov": {
+   "nilai": 5,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.kalimantan.tot": {
+   "nilai": 490,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.kalimantan.kab": {
+   "nilai": 56,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.kalimantan.prov": {
+   "nilai": 5,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.sulawesi.tot": {
+   "nilai": 391,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.sulawesi.kab": {
+   "nilai": 81,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.sulawesi.prov": {
+   "nilai": 6,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.maluku.tot": {
+   "nilai": 81,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.maluku.kab": {
+   "nilai": 21,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.maluku.prov": {
+   "nilai": 2,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.papua.tot": {
+   "nilai": 34,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.papua.kab": {
+   "nilai": 40,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.papua.prov": {
+   "nilai": 6,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.bali-dan-nusa-tenggara.tot": {
+   "nilai": 241,
+   "satuan": "kejadian per tahun",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.bali-dan-nusa-tenggara.kab": {
+   "nilai": 41,
+   "satuan": "kab/kota",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  },
+  "pulau.bali-dan-nusa-tenggara.prov": {
+   "nilai": 3,
+   "satuan": "provinsi",
+   "pustaka": "dibi",
+   "sumber": "DIBI BNPB, 2016 sampai 23 Oktober 2026",
+   "keyakinan": "resmi",
+   "tanggal_data": "2026-10-23"
+  }
+ }
+}

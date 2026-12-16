@@ -1,11 +1,12 @@
 /* SP-014: gerbang larangan teks dan angka SIPPA (PRD §9.12.2, RU §2.8 butir 1-6 dan 8), tanpa basis data.
    Butir 6 (handler INP per handler) menyusul di SP-055. Tiap aturan punya fixture pelanggaran: gerbang yang tidak pernah bisa merah tidak dihitung. */
+import {fileURLToPath} from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, readdirSync, statSync, existsSync} from "node:fs";
 import {join, relative} from "node:path";
 
-const AKAR = new URL("../../", import.meta.url).pathname;
+const AKAR = fileURLToPath(new URL("../../", import.meta.url));   // bukan .pathname: di Windows itu "/D:/..."
 
 function berkasDi(dir, hasil = []) {
   if (!existsSync(dir)) return hasil;
@@ -22,7 +23,7 @@ const sumber = () => [
   ...(existsSync(join(AKAR, "src")) ? readdirSync(join(AKAR, "src")).filter(n => /^sippa.*\.js$/.test(n)).map(n => join(AKAR, "src", n)) : []),
 ];
 const TEKS = /\.(js|css|html|md|txt)$/;
-const rel = p => relative(AKAR, p);
+const rel = p => relative(AKAR, p).replaceAll("\\", "/");
 
 /* aturan: (jalur, isi) -> daftar pesan pelanggaran; jalur memungkinkan aturan per berkas */
 const ATURAN = {

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<!-- UBAH TEKS DI SINI -->
+<script>
+window.SAMPUL = {
+  label: 'Pedoman BNPB',   // label kecil di atas judul; kosong ('') = tidak tampil
+  judul: 'Pedoman Menghadapi Bencana\nHidrometeorologi Basah',   // \n = pindah baris; ukuran huruf menyesuaikan lebar sendiri
+  sorot: 'Hidrometeorologi Basah',   // bagian judul berwarna oranye
+  subjudul: 'Bagi Pemerintah Provinsi dan Kabupaten/Kota',
+  bencana: ['Banjir', 'Banjir bandang', 'Tanah longsor', 'Cuaca ekstrem', 'Gelombang ekstrem'],
+  lembaga: 'Badan Nasional Penanggulangan Bencana',
+  tahun: '2026',
+  // foto: berkas di foto/, keterangan tampil di pojok foto
+  foto: [
+    { f: 'c2.jpg', k: 'Banjir', pos: '72% 0%', size: 'auto 118%' },
+    { f: 'c6.jpg', k: 'Banjir bandang', pos: '30% 60%' },
+    { f: 'c5.jpg', k: 'Tanah longsor', pos: '50% 45%' },
+    { f: 'c7.jpg', k: 'Cuaca ekstrem', pos: '50% 45%' }
+  ],
+  kredit: 'Foto: Sumatera Barat dan Sumatera Utara 2025 serta Bandung, lewat Wikimedia Commons. Banjir dari udara (Dispenau TNI AU, domain publik); banjir bandang Tapanuli Utara dan longsor Agam (BNPB, domain publik); hujan lebat Ujungberung (Yopee saturdae, CC0).'
+};
+</script>
+<style>
+@font-face{font-family:R;src:url({FR});font-weight:400}
+@font-face{font-family:R;src:url({FM});font-weight:500}
+@font-face{font-family:R;src:url({FB});font-weight:700}
+:root{--navy:#051C2C;--oranye:#D9600B;--oranye-muda:#FBE7D6;--biru:#2F86D1;--putih:#fff;--teks-2:#2E3440;--abu:#AEBBCB}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:794px;height:1123px;background:#fff;font-family:R,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hal{position:relative;width:794px;height:1123px;overflow:hidden;background:#fff}
+.busur{position:absolute;right:0;top:0;width:220px;height:220px}
+.bnpb{position:absolute;left:56px;top:52px;width:92px;height:92px}
+.isi{position:absolute;left:56px;right:56px;top:236px}
+.label{font-weight:700;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--oranye);margin-bottom:16px}
+h1{font-weight:700;font-size:54px;white-space:nowrap;line-height:1.08;color:var(--navy);letter-spacing:-.01em}
+h1 .br{display:block} h1 em{font-style:normal;color:var(--oranye)}
+.sub{margin-top:18px;font-weight:400;font-size:21px;line-height:1.35;color:var(--teks-2)}
+.bencana{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.bencana span{font-weight:500;font-size:13px;color:var(--navy);border:1px solid var(--abu);border-radius:999px;padding:6px 13px}
+.grid{position:absolute;left:56px;right:56px;top:500px;height:430px;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:10px}
+.sel{position:relative;border-radius:14px;overflow:hidden;background-repeat:no-repeat}
+.sel.besar{grid-row:1/4}
+.sel span{position:absolute;left:12px;bottom:12px;background:var(--navy);color:#fff;font-weight:500;font-size:12.5px;padding:6px 11px;border-radius:999px}
+.kredit{position:absolute;left:56px;right:56px;top:940px;font-size:8.5px;line-height:1.35;color:#6B7280}
+.kaki{position:absolute;left:0;right:0;bottom:0;height:140px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 56px}
+.kaki .lb{font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;line-height:1.35;white-space:nowrap}
+.kaki .lb b{display:block;font-size:30px;letter-spacing:.04em;color:#fff;margin-top:2px}
+.logo{background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;height:62px;padding:11px 16px}
+.logo img{height:40px}
+</style></head><body>
+<div class="hal">
+  <svg class="busur" id="busur" viewBox="0 0 220 220"></svg>
+  <img class="bnpb" src="{LOGO:bnpb}">
+  <div class="isi">
+    <div class="label" id="label"></div>
+    <h1 id="judul"></h1>
+    <div class="sub" id="sub"></div>
+    <div class="bencana" id="bencana"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="kredit" id="kredit"></div>
+  <div class="kaki">
+    <div class="lb"><span id="lembaga"></span><b id="tahun"></b></div>
+    <div class="logo"><img src="{LOGO:kris}"></div>
+  </div>
+</div>
+<script>
+const S=window.SAMPUL,$=id=>document.getElementById(id);
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+$('label').textContent=S.label;if(!S.label)$('label').style.display='none';
+$('judul').innerHTML=S.judul.split('\n').map(b=>{let h=esc(b);if(S.sorot)h=h.replace(esc(S.sorot),'<em>'+esc(S.sorot)+'</em>');return `<span class="br">${h}</span>`}).join('');
+const J=$('judul'),W=J.parentElement.clientWidth;let fs=54;while(J.scrollWidth>W&&fs>30){fs-=1;J.style.fontSize=fs+'px'}
+$('sub').textContent=S.subjudul;$('lembaga').textContent=S.lembaga+' (BNPB)';$('tahun').textContent=S.tahun;$('kredit').textContent=S.kredit;
+$('bencana').innerHTML=S.bencana.map(b=>`<span>${esc(b)}</span>`).join('');
+const IMG={'c1.jpg':'{IMG:c1.jpg}','c6.jpg':'{IMG:c6.jpg}','c7.jpg':'{IMG:c7.jpg}','c2.jpg':'{IMG:c2.jpg}','c3.jpg':'{IMG:c3.jpg}','c4.jpg':'{IMG:c4.jpg}','c5.jpg':'{IMG:c5.jpg}'};
+$('grid').innerHTML=S.foto.map((x,i)=>`<div class="sel${i?'':' besar'}" style="background-image:url(${IMG[x.f]});background-position:${x.pos};background-size:${x.size||'cover'}"><span>${esc(x.k)}</span></div>`).join('');
+// Busur Perisai versi terang (latar putih): garis navy 7% jari-jari, celah 7%, garis oranye 7%; pusat di sudut kanan atas
+function busur(el,r,cx,cy){const p=[[1,.93,'#051C2C'],[.86,.79,'#D9600B']];
+ el.innerHTML=p.map(([a,b,w])=>`<circle cx="${cx}" cy="${cy}" r="${r*(a+b)/2}" fill="none" stroke="${w}" stroke-width="${r*(a-b)}"/>`).join('')}
+busur($("busur"),220,220,0);
+</script>
+</body></html>

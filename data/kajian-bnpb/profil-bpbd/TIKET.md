@@ -78,4 +78,21 @@ Diperiksa dari commit a23cb0af9 (berkas `src/profil.js`, `public/instansi_profil
 | PF-08 | selesai | `migrations/0167_lapor_ambil.sql`, 08c331018 |
 | PF-09 | selesai | `src/kontak.js`, `public/admin/kontak.js` |
 
-Tertahan pada pemilik: migrasi 0166 dan 0167 di D1 produksi, rahasia `PROFIL_KUNCI`, menjalankan buat massal di produksi, pertanyaan N dan Q yang masih bawaan sementara.
+## Keadaan produksi 11 Des 2026
+
+Diperiksa langsung ke D1 produksi `poskowarga` lewat `wrangler d1 migrations list` dan hitungan agregat, tanpa membaca data pribadi. Baris "tertahan pada pemilik" di status 1 Des sudah tidak berlaku untuk tiga butir pertamanya.
+
+| Hal | Keadaan |
+| --- | --- |
+| Migrasi `0166_profil_bpbd.sql` dan `0167_lapor_ambil.sql` | sudah diterapkan |
+| Rahasia `PROFIL_KUNCI` | sudah terpasang di Worker |
+| Buat massal akun pemda dan pemprov (PF-05) | sudah dijalankan: 553 akun (38 pemprov, 417 pemkab, 98 pemkot) |
+| Status akun | 553 akun masih `belum_klaim`; belum ada BPBD yang masuk |
+| Profil PIC | 1 profil berstatus `draf` (dibuat 26 Nov 2026, diduga akun uji); 0 akun dengan 3 PIC aktif |
+| Pertanyaan Q dan N | diputuskan sesuai bawaan (KEPUTUSAN-PROFIL, jawaban pemilik 25 Nov 2026) |
+
+Tertahan pada pemilik:
+
+- Mengirim username, sandi, dan teks undangan ke tiap BPBD, lalu memantau kemajuan di `/admin/aktivasi`. Kirim ulang lewat WA hanya jalan bila buku kontak memuat nomor BPBD tiap daerah (`kontak_pemangku` kategori `bpbd`).
+- Meninjau layar di `http://localhost:8800/instansi`, `/admin/instansi`, `/admin/aktivasi`, `/admin/kontak`, `/lapor/meja`.
+- Mencabut profil draf bila itu akun uji (PF-06).

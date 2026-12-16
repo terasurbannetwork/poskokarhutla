@@ -2,13 +2,13 @@
 // Menjalankan kode nyata: lajur menutup tiap sel, tidak terbang di atas celah antarsel, dipecah per baterai, KMZ berisi WPML yang sah sebagai XML.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath, pathToFileURL} from 'node:url'
 import path from 'node:path'
 
 const akar = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-await import(path.join(akar, 'public/admin/drone_rute.js'))
+await import(pathToFileURL(path.join(akar, 'public/admin/drone_rute.js')).href)
 globalThis.window ??= globalThis   // laporan_koordalops.js menulis window.LaporanKoordalops
-await import(path.join(akar, 'public/laporan_koordalops.js'))
+await import(pathToFileURL(path.join(akar, 'public/laporan_koordalops.js')).href)
 const R = globalThis.DroneRute
 const SEL = 0.003375   // derajat, titik_unik.SEL
 // kisi 4 x 3 sel 375 m di gambut Pulang Pisau, ditambah satu sel terpisah ~1,5 km ke timur (celah tidak boleh disapu)

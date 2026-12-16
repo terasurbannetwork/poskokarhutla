@@ -1,12 +1,13 @@
 /* SP-014: gerbang registri cakupan SIPPA (RU §7.3), tanpa basis data. Penemuan otomatis, bukan daftar tangan:
    fungsi SippaHitung, ekspor modul public/pipa/*.js, layar_*.js, dan scripts/data/sippa/*.py harus ada di
    tests/sippa/cakupan.json ('diuji' menunjuk nama uji yang nyata, atau 'dikecualikan' beralasan). */
+import {fileURLToPath, pathToFileURL} from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, readdirSync, existsSync} from "node:fs";
 import {join} from "node:path";
 
-const AKAR = new URL("../../", import.meta.url).pathname;
+const AKAR = fileURLToPath(new URL("../../", import.meta.url));   // bukan .pathname: di Windows itu "/D:/..."
 const DIR_PIPA = join(AKAR, "public/pipa");
 const DIR_UJI = join(AKAR, "tests/sippa");
 const DIR_PY = join(AKAR, "scripts/data/sippa");
@@ -20,7 +21,7 @@ export async function temukan() {
   const layar = [];
   // 1. fungsi SippaHitung (hitung.js adalah ES module: dimuat dengan import, yang mengisi globalThis.SippaHitung)
   if (existsSync(join(DIR_PIPA, "hitung.js"))) {
-    await import(join(DIR_PIPA, "hitung.js"));
+    await import(pathToFileURL(join(DIR_PIPA, "hitung.js")).href);
     for (const [k, v] of Object.entries(globalThis.SippaHitung || {})) if (typeof v === "function") ada.add(`SippaHitung.${k}`);
   }
   // 3. ekspor dan globalThis.<X> = pada modul lain
@@ -82,7 +83,7 @@ export function periksa(reg, temuan, barisUji, opsi = {}) {
 
 const reg = JSON.parse(readFileSync(join(DIR_UJI, "cakupan.json"), "utf8"));
 const temuan = await temukan();
-const {LAYAR} = await import(join(DIR_PIPA, "app.js"));
+const {LAYAR} = await import(pathToFileURL(join(DIR_PIPA, "app.js")).href);
 const nyata = periksa(reg, temuan, sumberUji(), {LAYAR});
 const gagal = k => assert.deepEqual(nyata[k], [], nyata[k].join("\n"));
 

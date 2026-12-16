@@ -10,11 +10,11 @@ export const pasangTabelRute = f => { tabelRute = f; };
 export const P_AKADEMISI = ["verifikator", "pusdalops", "analis_konsesi", "udara", "tmc", "koordalops", "pimpinan", "kemitraan", "direktori"];   // direktori: peran yang HANYA membuka Direktori (2 Nov 2026)
 export const PERAN_DALOPS = ["pusdalops", "koordalops", "pimpinan"];
 /* menu atas Pusdalops (public/bnpb/menu_pusdalops.js) + peta utama (tab Operasi lapangan di "/operasi"): staf Pusdalops, Koordalops, Pimpinan
-   (mis. akun Dirdalops) membuka halamannya di centurisk97.id; API tiap halaman tetap menjaga haknya sendiri (permintaan pemilik 3 Nov 2026) */
-const MENU_PUSDALOPS = /^\/(bnpb\/(dalops|logbook|bahan|saham|dokumen|operasi|siaga|perencanaan)\/?)?$/;
+   (mis. akun Dirdalops) membuka halamannya di centurisk97.id; API tiap halaman tetap menjaga haknya sendiri (permintaan pemilik 3 Nov 2026). dalops-v2 = Pantau Dalops versi 2 (data/kajian-bnpb/dalops-v2 D7), hak sama dengan dalops */
+const MENU_PUSDALOPS = /^\/(bnpb\/(dalops(-v2)?|logbook|bahan|saham|dokumen|operasi|siaga|perencanaan)\/?)?$/;
 /* Tab 'pusdalops' (9 Nov 2026) = MELIHAT semua menu Pusdalops (public/bnpb/menu_pusdalops.js), baca saja: halaman menu di bawah + "/?operasi" (peta utama, tab Operasi lapangan).
    Bukan tab peta, jadi tujuan alihnya /bnpb/dalops. Halaman /admin/* menjaga dirinya sendiri (halamanAdmin/kerangka lewat stafSesi); API: pemirsaLihat di src/staf.js. */
-const HALAMAN_PUSDALOPS = /^\/(bnpb\/(dalops|logbook|bahan|saham|dokumen|operasi|siaga|perencanaan)|laporan-bnpb|daftar-kontak)\/?$/;
+const HALAMAN_PUSDALOPS = /^\/(bnpb\/(dalops(-v2)?|logbook|bahan|saham|dokumen|operasi|siaga|perencanaan)|laporan-bnpb|daftar-kontak)\/?$/;
 const awalTab = t => t === "pusdalops" ? "/bnpb/dalops" : "/" + t;
 /* murni: halaman yang dibuka pemirsa -> null (boleh) atau alamat tab pertamanya. /kompleks bagian dari Insight; /sim/K0001 = tab sim.
    Banjir ikut tab yang sama (pemilik 28 Okt 2026): /banjir/ = peta, /banjir/<tab> = tab itu, selain itu ke /banjir/<tab pertama>. */

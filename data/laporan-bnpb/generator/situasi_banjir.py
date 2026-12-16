@@ -503,7 +503,8 @@ def grafik_tumpuk(sl, x, y, w, h, kategori, seri, judul_g):
         sr.format.fill.solid(); sr.format.fill.fore_color.rgb = warna(PALET[i % len(PALET)])
     for ax in (g.category_axis, g.value_axis):
         ax.tick_labels.font.size = Pt(7.5); ax.tick_labels.font.name = 'Roboto'; ax.format.line.color.rgb = warna(GARIS)
-    g.value_axis.tick_labels.number_format = '#,##0'; g.value_axis.tick_labels.number_format_is_linked = False
+    g.value_axis.tick_labels.number_format = '[>=1000000]#"."###"."##0;[>=1000]#"."##0;0';   # titik ribuan tanpa bergantung locale perender (Windows en-US menulis 20,000; D-16, 9 Des 2026)
+    g.value_axis.tick_labels.number_format_is_linked = False
     g.value_axis.major_gridlines.format.line.color.rgb = warna('E6EAF0')
     return g
 
@@ -519,15 +520,17 @@ def legenda(sl, x, y, w, nama, kolom=3, tinggi=.22):
 
 
 def butir_kerusakan(t):
-    """'27 unit rumah terdampak, 10 titik akses jalan terdampak dan 1 jembatan kayu rusak' -> [(ikon, butir)]."""
+    """'27 unit rumah terdampak, 10 titik akses jalan terdampak dan 1 jembatan kayu rusak' -> [(ikon, butir)].
+    Titik koma juga pemisah butir (WA Aceh Singkil dan Gayo Lues 8 Des 2026 menimpa baris berikutnya)."""
     t = rapi(t).rstrip('.')
     if t == '–': return []
     out = []
-    for b in re.split(r'(?<!\d),\s*(?![^()]*\))|,(?!\d)\s*(?![^()]*\))|\s+dan\s+(?=\d)', t):   # "494,5 ha" tidak dipecah (22 Nov 2026)
+    for b in re.split(r'\s*;\s*|(?<!\d),\s*(?![^()]*\))|,(?!\d)\s*(?![^()]*\))|\s+dan\s+(?=\d)', t):   # "494,5 ha" tidak dipecah (22 Nov 2026)
         b = re.sub(r'\s+', ' ', b).strip().rstrip('.')
         if len(b) > 45: b = re.sub(r'\s*\([^)]*\)', '', b)   # rincian dalam kurung membuat butir dua baris dan menimpa butir berikutnya (22 Nov 2026)
         if not b: continue
         if len(b) > 48: b = re.sub(r'\s*\([^)]*\)', '', b)   # keterangan berkurung dibuang bila butir terlalu panjang untuk satu baris
+        if len(b) > 48: b = re.sub(r'\s+(?:dengan panjang|sepanjang|dengan)\b.*$', '', b)   # keterangan ukuran di ekor butir (WA Gayo Lues 8 Des 2026)
         lb = b.lower()
         ik = 'jembatan-putih.png' if 'jembatan' in lb else 'jalan-putih.png' if re.search(r'jalan|akses', lb) else 'rumah-putih.png' if re.search(r'rumah|ruko|fas', lb) else 'awas-putih.png'
         out.append((ik, b[:1].upper() + b[1:]))
@@ -620,14 +623,14 @@ def slide_lengkap(L):
     cS = sum(v['s'] for v in kab_pr.values()); cA = sum(v['a'] for v in kab_pr.values()); cW = sum(v['w'] for v in kab_pr.values())
     surut_ = (['', ' semua sudah surut,'] if lap and not belum else [f' {len(belum)}', ' belum surut,'])   # "0 belum surut" janggal (23 Nov 2026)
     judul(sl, ['Banjir melanda', f' {len(lap)}', f' kab/kota {prov} (', rb(kk), ' KK);', *surut_,
-               f' {sum(1 for v in kab_pr.values() if v["s"] or v["a"])}', f' kabupaten/kota Siaga{"/Awas" if cA else ""} pada', f' {rentang}', ''])   # pemilik 23 Nov 2026: "ubah jadi 6 kabupaten/kota" (tabel per kab/kota)
+               '', ' prakiraan banjir Siaga' + ('/Awas' if cA else '') + ' di', f' {sum(1 for v in kab_pr.values() if v["s"] or v["a"])}', ' kab/kota pada', f' {rentang}', ''])   # pemilik 23 Nov 2026: "ubah jadi 6 kabupaten/kota"; 9 Des 2026: "katanya 1 kab/kota siaga darurat, tapi ini banyak" (prakiraan dibedakan dari status darurat)
     w4 = (12.13 - 3 * .07) / 4
     ub = [(rb(len(lap)), 'Kab/kota terdampak banjir', 'EEF3F9', NAVY, 'radius-putih.png'),
           (rb(len(belum)), 'Kab/kota belum surut', KONDISI['Belum surut'][0], KONDISI['Belum surut'][1], 'banjir-putih.png'),
           (rb(kk), 'KK terdampak', 'EEF3F9', NAVY, 'rumah-putih.png'), (rb(jiwa or None), 'Jiwa terdampak', 'EEF3F9', NAVY, 'orang-putih.png'),
           (rb(ungsi or None), 'Jiwa mengungsi', 'EEF3F9', NAVY, 'tenda-putih.png'),
-          (rb(hilang + md or None), 'Jiwa meninggal atau hilang' + (', ' + ', '.join(o['kab'] for o in lap if o.get('hilang') or o.get('meninggal')) if hilang + md else ''), KONDISI['Belum surut'][0], KONDISI['Belum surut'][1], 'hati-putih.png'),
-          (rb(cA + cS), 'Kecamatan Siaga dan Awas', LEVEL[2][0], LEVEL[2][1], 'awas-putih.png'), (rb(cW), 'Kecamatan Waspada', LEVEL[1][0], 'C98A4B', 'hujan-putih.png')]
+          (rb(hilang + md or None), 'Jiwa meninggal atau hilang' + (', ' + ', '.join(o['kab'] for o in lap if o.get('hilang') or o.get('meninggal')) if hilang + md else ', belum ada laporan'), KONDISI['Belum surut'][0], KONDISI['Belum surut'][1], 'hati-putih.png'),
+          (rb(cA + cS), 'Kecamatan prakiraan banjir Siaga dan Awas', LEVEL[2][0], LEVEL[2][1], 'awas-putih.png'), (rb(cW), 'Kecamatan prakiraan banjir Waspada', LEVEL[1][0], 'C98A4B', 'hujan-putih.png')]
     for i, (n_, ket, isi, tg, ik) in enumerate(ub):
         ubin(sl, .6 + (i % 4) * (w4 + .07), 1.45 + (i // 4) * .66, w4, .6, n_, ket, isi, tg, ik)
     nama = list(dict.fromkeys([o['kab'] for o in lap] + [v['kab'] for v in sorted(kab_pr.values(), key=lambda v: (-v['a'], -v['s'], -v['mm'])) if v['a'] or v['s']]))
@@ -643,6 +646,9 @@ def slide_lengkap(L):
         br.append([n, pil_kondisi(o['status']) if o else '–', tgl(o['mulai']) if o and o.get('mulai') else '–',
                    tgl(o['surut_tgl']) if o and o.get('surut_tgl') else '–', rb(o['kk']) if o else '–', rb(o.get('jiwa')) if o else '–', rb(o['ungsi']) if o else '–',
                    pd_, sd_, pil_level(lv), tgl(ms) if ms else '–', f"{round(v['mm'])} mm" if v['tgl'] else '–'])
+    if os.environ.get('SB_TANPA_MULAI'):   # pola deck Paparan Kebencanaan Aceh 161126 (pemilik 9 Des 2026: paparan Aceh harus sama dengan 161126)
+        kol = [k for i, k in enumerate(kol) if i not in (2, 3)]; br = [[c for i, c in enumerate(r) if i not in (2, 3)] for r in br]
+        kol = [(k[0], k[1] * 12.13 / sum(x[1] for x in kol), *k[2:]) for k in kol]
     tabel(sl, .6, 2.86, 12.13, kol, br, .4, 6.95)
     sumber(sl, f'{sk}; {gis}')
     # ---------- 3. perkembangan dan kerusakan
@@ -658,6 +664,7 @@ def slide_lengkap(L):
             nil.append(akhir)
         seri[o['kab']] = nil
     tot = [sum(v[i] for v in seri.values()) for i in range(len(hari_wa))]
+    seri = {k: v for k, v in seri.items() if any(v)}   # kab/kota tanpa angka KK tidak masuk grafik dan legenda (9 Des 2026: warna ganda membingungkan)
     i0 = next((i for i, x in enumerate(tot) if x), 0)
     kr = {o['kab']: angka_kerusakan((o.get('butir') or {}).get('Kerusakan')) for o in lap}
     rum, jem, jal = (sum(x[j] or 0 for x in kr.values()) for j in range(3))
@@ -842,8 +849,10 @@ def bangun(prov, n_hari, tanggal, keluar, wa=(), kab_fokus=None, provinsi_lain=F
     a, s_ = sum(v['a'] for v in kab), sum(v['s'] for v in kab); nk = sum(1 for v in kab if v['a'] or v['s'])
     w_ = sum(v['w'] for k, v in rk.items() if k[0] == kode)
     # potongan genap = teks, ganjil = angka oranye; '' menjaga urutannya
-    awal = (['Terdapat', f' {a}', ' kecamatan berstatus Awas,', f' {s_}', ' Siaga', ''] if a else ['Terdapat', f' {s_}', ' kecamatan berstatus Siaga', ''])
-    judul(sl, awal + [' di', f' {nk}', f' kab/kota {prov} dan', f' {w_}', f' Waspada pada {n_hari} hari ke depan (', rentang, ')'])
+    # 9 Des 2026: "berstatus Siaga" tertukar dengan status Siaga Darurat; judul menyebut prakiraan di depan
+    awal = ([f'Prakiraan banjir {n_hari} hari ke depan (', rentang, '):', f' {a}', ' kecamatan Awas,', f' {s_}', ' Siaga', ''] if a
+            else [f'Prakiraan banjir {n_hari} hari ke depan (', rentang, '):', f' {s_}', ' kecamatan Siaga', ''])
+    judul(sl, awal + [' di', f' {nk}', f' kab/kota {prov} dan', f' {w_}', ' kecamatan Waspada'])
     wr = {f'{kode}|{v["kab"]}': LEVEL[max(v['hari'])][1] for k, v in rk.items() if k[0] == kode and max(v['hari']) >= 1}
     # label peta: jumlah dan nama kecamatan Siaga/Awas (pemilik 15 Nov 2026: "kasih tau kecamatannya apa aja", "sama jumlahnya")
     kec_st = {}

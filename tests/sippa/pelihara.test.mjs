@@ -1,12 +1,13 @@
 /* SP-092: uji fungsi pemeliharaan murni public/pipa/pelihara.js (RU §2.3 Pemeliharaan P1-P6, DT §5.10, PRD §6.10).
    Tanpa DB. Yang salah DITOLAK: awalan BOM tanpa kelas, enum skor beda dari CHECK 0056, laju keluar rentang, sumur zona kritis tanpa rekomendasi. */
+import {fileURLToPath} from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, existsSync} from "node:fs";
 import {join} from "node:path";
 import {KELAS, KELAS_BOM, KELAS_ASET, KRITIS, STOK_LAJU, kelasDari, skorKeKondisi, jadwal, laikGelar, stokMin, biayaTahun, cekAset, keCsv} from "../../public/pipa/pelihara.js";
 
-const AKAR = new URL("../../", import.meta.url).pathname;
+const AKAR = fileURLToPath(new URL("../../", import.meta.url));   // bukan .pathname: di Windows itu "/D:/..."
 const HARI = 864e5, KINI = Date.UTC(2026, 9, 26, 3, 0, 0);
 const lalu = h => KINI - h * HARI;
 

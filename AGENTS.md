@@ -5,6 +5,10 @@ gemah-ripah (15 Okt 2026) dan disesuaikan ke stack repo ini: Cloudflare Worker
 + D1, layar vanilla JS tanpa build step, pipeline Python 3.12 stdlib di GitHub
 Actions yang meng-commit JSON ke `public/data`.
 
+**Baca dulu, di harness mana pun:** `docs/pedoman-kerja/PEDOMAN-KERJA.md` (selera dan aturan pemilik untuk semua
+kerja). Berkas ini panjang dan terpotong di Codex dan agy, jadi buka juga sisanya mulai `## 3. Bentuk kerja` sampai akhir.
+Ringkasnya: kerja hanya di `main`, tanpa branch atau worktree.
+
 ## 0. Gerbang konteks, sebelum tool apa pun
 
 1. Baris modulnya di peta modul §2.
@@ -25,7 +29,7 @@ tidak) · BUKTI SIAP (perintah yang membuktikan selesai).
 | Kartu, pop-up, angka di layar                      | `layar-peta` → `selera-angka` + `inp-reviewer` |
 | Tombol, form, dialog, menu di layar mana pun       | pengerja pemilik layarnya → `akses-layar`   |
 | Layar `/pipa` (SIPPA), uji `tests/sippa`           | `sippa` → `inp-reviewer` + `selera-angka`   |
-| Slide, PPT, deck, paparan, presentasi              | Skill `ppt-konsultan` (`~/.claude/skills/ppt-konsultan`, mesin `bnpb/scripts/deck.py`): sampul + penyaji, daftar isi, pembatas seksi, logo KRIS di tiap slide; PPTX apa pun wajib lolos `bnpb/scripts/aturan_slide.py` sebelum dikirim. Skill `deck-bnpb` dan `ppt-format-bnpb` PENSIUN; bukan HTML |
+| Slide, PPT, deck, paparan, presentasi              | **Baca dan ikuti `docs/pedoman-deck/RESEP-DECK.md`, berlaku di harness mana pun** (jalur per jenis deck, `npm run deck`, selera terbaru). Skill `ppt-konsultan` (`~/.claude/skills/ppt-konsultan`, mesin `bnpb/scripts/deck.py`): sampul + penyaji, daftar isi, pembatas seksi, logo KRIS di tiap slide; PPTX apa pun wajib lolos `bnpb/scripts/aturan_slide.py` sebelum dikirim. Skill `deck-bnpb` dan `ppt-format-bnpb` PENSIUN; bukan HTML |
 | Surat dinas BNPB (audiensi, undangan, permohonan)  | Skill `surat-bnpb` (`data/kajian-bnpb/skill/surat-bnpb`, mesin `scripts/buat_surat.py`): Word berkop, tujuan ke unit kerja sama bukan Rektor, nomor HP tidak masuk repo |
 | Aturan baru butuh gerbang / uji integrasi          | `penulis-gerbang`                           |
 | Dokumentasi situs, halaman `/docs`, metode untuk pembaca | `docs-situs` → `inp-reviewer` + `selera-angka` |
@@ -844,6 +848,17 @@ Sebelum menyentuh kelas bahaya di titik lokasi pengguna, jenis langganan `jenis_
 9. `RENCANA-UJI.md`, 10. `TIKET.md` (`PI-*`), `GLOSARIUM.md`.
 
 Aturan berhentinya sama dengan §2.1. Satu mesin per kemampuan, tanpa salinan: pemicu gempa dan tsunami `src/peringatan.js`, radius `src/ews.js` `nilaiGempa`, kenaikan gunung api `src/gunungapi.js`, kelas IRBI `public/bnpb/inarisk_hitung.js`, pencari desa, kelas desa, pengirim push, mesin percakapan; model guncangan hanya di peramban dan berpil hipotesis; status gempa dan tsunami hanya BMKG, gunung api hanya PVMBG, diteruskan apa adanya dan terpisah dari perkiraan model; tindakan hanya dari butir bersumber, tanpa kalimat buatan AI; GPS tidak disimpan, tidak dicatat, tidak di URL; kelas kosong "belum terukur", tidak pernah rendah atau 0; laporan kegiatan tidak publik, tidak membuat kejadian, tanpa "pelaku" atau "penyebab"; tanpa jadwal cron baru; tidak pernah menulis "aman"; tinjau di `http://localhost:8800/lapor/`.
+
+### 2.62 Dalops v2 (`/bnpb/dalops-v2`: halaman Pantau Dalops yang sama, panel kiri Pusdalops ringkas hasil ECRS): baca dulu, baru bangun
+
+Sebelum menyentuh Dalops versi 2 (menu ringkas `RINGKAS` dan halaman kembar `HALAMAN_KEMBAR` di registri, mode `mp-versi` dan lipatan "Halaman lain" di panel kiri, penempel menu di server tinjau), baca dokumen di
+`data/kajian-bnpb/dalops-v2/` dengan urutan otoritas ini (rute `GET /bnpb/dalops-v2` di `src/dalops.js`, `src/peta_situs.js`, `petaSitus` di `src/worker.js`, `src/gerbang_halaman.js` milik `warga-api`; `public/bnpb/menu_pusdalops.js` milik `ruang-bnpb`; `scripts/agents/tinjau_lokal.mjs` milik `mekanik-mesin`; gerbang `tests/agen/gerbang-peta-situs.test.mjs` milik `penulis-gerbang`):
+
+1. `KEPUTUSAN-DALOPS-V2.md`: keputusan pemilik K4-K7 (11 Des 2026) yang berlaku, ECRS panel kiri, rancangan D12-D18, pertanyaan terbuka Q1 dan Q8-Q10 dengan bawaan sementara; menang atas semuanya. K1-K3 dan D1-D11 (layar peta tunggal) arsip yang ditolak.
+2. `RISET.md`, 3. `PRD.md` (F-10..F-14), 4. `ALUR.md`, 5. `ALGORITMA.md`, 6. `DESIGN-SYSTEM.md`, 7. `DESAIN-TEKNIS.md`, 8. `KEAMANAN-PRIVASI.md`,
+9. `RENCANA-UJI.md` (U11-U15), 10. `TIKET.md` (`DV-*`), `GLOSARIUM.md`.
+
+Aturan berhentinya sama dengan §2.1. Halaman Pantau Dalops (`public/bnpb/dalops.html`, `dalops.js`, `dalops_*.js`, `dalops.css`) tidak diubah (pemilik 11 Des 2026: "Pokoknya yang pantau dalops gausah diubah2 lagi"); v2 menyajikan berkas yang sama, tanpa salinan. `/bnpb/dalops` dengan menu lengkap tetap ada sampai Q1. Menu ringkas paling banyak 12 butir dan hanya dari registri, tanpa daftar tulisan tangan; halaman di luar menu ringkas tidak dihapus dan tetap bisa diklik di "Halaman lain"; menu bukan penjaga hak. Berkas layar peta tunggal yang ditolak tidak dihapus sebelum Q8 dijawab. Tinjau di `http://localhost:8800/bnpb/dalops-v2`.
 
 ## 3. Bentuk kerja
 

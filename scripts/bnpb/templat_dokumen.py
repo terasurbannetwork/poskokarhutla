@@ -57,7 +57,7 @@ PPT = [
     ("Paparan Kerja Sama dengan Perguruan Tinggi", "data/kegiatan-bnpb/kunjungan-kampus/UGM/Paparan Kerja Sama BNPB dengan UGM 061126 (rev3).pptx", list(range(1, 32))),
     ("Paparan Grand Design", "data/kajian-bnpb/keluaran/final/Grand Design Ketahanan Air Pulau Jawa 2026-2030.pptx", None),
     ("Ajuan Program Flagship", "data/kegiatan-bnpb/ajuan-program-kampus-021126/Ringkasan Ajuan Program Flagship Campus-first 031126.pptx", None),
-    ("Paparan Karhutla per Wilayah", "Paparan Karhutla Papua Selatan - Merauke - Jagebob-Tanah Miring 311026.pptx", None),
+    ("Paparan Karhutla per Wilayah", "data/laporan-bnpb/paparan/karhutla-papua-selatan-merauke-2026-10-31/Paparan Karhutla Papua Selatan - Merauke - Jagebob-Tanah Miring 311026.pptx", None),
     ("Brief Narasi Publik", "data/laporan-bnpb/paparan/narasi-publik-karhutla-041126/Brief Narasi Publik Karhutla 041126.pptx", None),
     ("Laporan Kegiatan Operasi Modifikasi Cuaca", "data/laporan-bnpb/omc/OMC_Karhutla_16-27Okt2026.pptx", None),
     ("Paparan Pertemuan Bilateral", "docs/deck-bnpb/Pertemuan BNPB Malaysia 271026/Pertemuan BNPB Malaysia 271026.pptx", None),

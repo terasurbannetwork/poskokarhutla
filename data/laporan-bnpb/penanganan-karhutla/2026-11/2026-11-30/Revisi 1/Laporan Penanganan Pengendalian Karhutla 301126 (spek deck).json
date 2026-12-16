@@ -1,0 +1,35 @@
+{
+ "format": "penanganan",
+ "pesan_kunci": "Laporan Penanganan Pengendalian Karhutla, 30-11-2026.",
+ "judul_dokumen": "Laporan Penanganan Pengendalian Karhutla",
+ "kajian": "rehab",
+ "tanggal": "2026-11-30",
+ "slide": [
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\penanganan-karhutla\\2026-11\\2026-11-30\\Revisi 1\\Laporan Penanganan Pengendalian Karhutla 301126 (isi).pptx",
+   "halaman": 1,
+   "bagian": 1,
+   "sumber": "Satelit NASA FIRMS (VIIRS dan MODIS), 30 Nov 2026 18.00 WIB; luas terbakar hari utuh 29 Nov; firespot dihitung langsung dari FIRMS"
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\penanganan-karhutla\\2026-11\\2026-11-30\\Revisi 1\\Laporan Penanganan Pengendalian Karhutla 301126 (isi).pptx",
+   "halaman": 2,
+   "bagian": 1,
+   "sumber": "NASA FIRMS 30 Nov 18.00 WIB; luas terbakar hari utuh 29 Nov; PM2,5 CAMS 29 Nov; hujan model Open-Meteo, kelas BMKG"
+  }
+ ],
+ "bagian": [
+  {
+   "judul": "Situasi Hotspot dan Firespot",
+   "label": "Situasi",
+   "halaman_tetap": [
+    1,
+    2
+   ]
+  }
+ ],
+ "panel_sisi": "gelap",
+ "skala_logo_bnpb": 1.0
+}

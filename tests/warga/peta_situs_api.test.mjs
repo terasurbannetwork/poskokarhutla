@@ -12,7 +12,7 @@ import {AKAR, migrasi, pecah} from "./_bantu.mjs";
 import {profilAktif} from "./_profil.mjs";
 import "../../src/worker.js";
 import {bolehStaf} from "../../src/admin_halaman.js";
-import {HALAMAN, PINTU, menuUntuk} from "../../src/peta_situs.js";
+import {HALAMAN, PINTU, menuUntuk, RINGKAS} from "../../src/peta_situs.js";
 
 const sha = s => createHash("sha256").update(s).digest("hex");
 const TOKEN = new Set(HALAMAN.filter(e => e.akses === "token" || e.token).map(e => e.rute));
@@ -63,7 +63,10 @@ uji("peta situs API: tiap sesi (tamu, admin, staf pusdalops, staf direktori saja
     assert.deepEqual(rute(m), rute(penuh), `${nama} di ${host}: butir sama dengan menuUntuk`);
     assert.deepEqual(m.map(p => [p.pintu, p.nama, p.beranda, p.grup.map(g => [g.id, g.nama])]), penuh.map(p => [p.pintu, p.nama, p.beranda, p.grup.map(g => [g.id, g.nama])]));
     for (const p of m) { assert.deepEqual(Object.keys(p).sort(), ["beranda", "grup", "nama", "pintu"]); for (const g of p.grup) assert.deepEqual(Object.keys(g).sort(), ["butir", "id", "nama"]); }
-    for (const e of semua) assert.deepEqual(Object.keys(e).sort(), ["grup", "ikon", "induk", "nama", "rute"], `kunci butir ${e.rute}`);
+    /* ringkas (nama menu ringkas Dalops v2, RINGKAS src/peta_situs.js) hanya di pintu staf dan hanya untuk butir yang terdaftar ringkas */
+    for (const p of m) for (const e of p.grup.flatMap(g => g.butir)) { const r = p.pintu === "staf" ? RINGKAS[e.rute] : undefined;
+      assert.deepEqual(Object.keys(e).sort(), r ? ["grup", "ikon", "induk", "nama", "ringkas", "rute"] : ["grup", "ikon", "induk", "nama", "rute"], `kunci butir ${p.pintu} ${e.rute}`);
+      if (r) assert.equal(e.ringkas, r, `nama ringkas ${e.rute}`); }
     assert.deepEqual(rute(m).filter(x => TOKEN.has(x)), [], "rute bertoken tidak pernah tampil");
     const ADMIN = new Set(HALAMAN.filter(e => e.admin).map(e => e.rute));
     if (sesi?.jenis !== "admin") assert.deepEqual(rute(m).filter(x => ADMIN.has(x)), [], "butir admin bocor ke " + nama);

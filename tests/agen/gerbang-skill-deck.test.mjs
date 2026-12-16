@@ -6,18 +6,23 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, existsSync, realpathSync} from "node:fs";
+import {spawnSync} from "node:child_process";
 import {POLA, PESAN} from "../../scripts/agents/pengingat-deck.mjs";
+import {ikut, namaSah} from "../../scripts/agents/deck.mjs";
+import {fileURLToPath} from "node:url";
+import {baca, nyata} from "./fixtures/lintas.mjs";
 
-const AKAR = new URL("../../", import.meta.url).pathname;
+const AKAR = fileURLToPath(new URL("../../", import.meta.url));
 
 test("skill deck-bnpb dan ppt-format-bnpb terdaftar di .claude/skills dan menunjuk berkas asli", () => {
   for (const [jalur, asli, nama] of [
     [".claude/skills/deck-bnpb/SKILL.md", "data/kajian-bnpb/skill/deck-bnpb/SKILL.md", "deck-bnpb"],
     [".claude/skills/ppt-format-bnpb/SKILL.md", "docs/pedoman-deck/ppt-format-bnpb.md", "ppt-format-bnpb"],
   ]) {
-    assert.ok(existsSync(AKAR + jalur), `${jalur} tidak ada: skill tak terlihat agent`);
-    assert.equal(realpathSync(AKAR + jalur), realpathSync(AKAR + asli), `${jalur} harus symlink ke ${asli}, bukan salinan yang bisa basi`);
-    assert.match(readFileSync(AKAR + jalur, "utf8"), new RegExp(`^---\\nname: ${nama}\\n`), `${jalur} tanpa frontmatter name: ${nama}`);
+    const p = nyata(AKAR, jalur);   // symlink git diikuti juga di checkout Windows tanpa core.symlinks
+    assert.ok(p && existsSync(p), `${jalur} tidak ada: skill tak terlihat agent`);
+    assert.equal(realpathSync(p), realpathSync(AKAR + asli), `${jalur} harus symlink ke ${asli}, bukan salinan yang bisa basi`);
+    assert.match(baca(p), new RegExp(`^---\\nname: ${nama}\\n`), `${jalur} tanpa frontmatter name: ${nama}`);
   }
 });
 
@@ -46,7 +51,7 @@ test("pola menangkap permintaan slide pemilik, dan tidak menangkap prompt lain",
 });
 
 test("router AGENTS.md mengarahkan slide ke skill ppt-konsultan, bukan deck-bnpb", () => {
-  const baris = readFileSync(AKAR + "AGENTS.md", "utf8").split("\n").find(l => l.startsWith("| Slide, PPT, deck, paparan, presentasi"));
+  const baris = baca(AKAR + "AGENTS.md").split("\n").find(l => l.startsWith("| Slide, PPT, deck, paparan, presentasi"));
   assert.ok(baris, "baris router slide hilang dari AGENTS.md");
   assert.match(baris, /Skill `ppt-konsultan`/);
   assert.match(baris, /`deck-bnpb` dan `ppt-format-bnpb` PENSIUN/);
@@ -54,7 +59,31 @@ test("router AGENTS.md mengarahkan slide ke skill ppt-konsultan, bukan deck-bnpb
 
 test("skill lama deck-bnpb dan ppt-format-bnpb mengumumkan pensiun di description, supaya tidak dipilih agent", () => {
   for (const jalur of [".claude/skills/deck-bnpb/SKILL.md", ".claude/skills/ppt-format-bnpb/SKILL.md"]) {
-    const desc = (readFileSync(AKAR + jalur, "utf8").match(/^description: (.*)$/m) || [])[1] || "";
+    const desc = (baca(nyata(AKAR, jalur)).match(/^description: (.*)$/m) || [])[1] || "";
     assert.match(desc, /^PENSIUN .*JANGAN DIPAKAI.*ppt-konsultan/, `${jalur} description harus diawali PENSIUN dan menunjuk ppt-konsultan`);
   }
+});
+
+// Pemilik 14 Des 2026: "harness apapun yang dipakai, outputnya sama". Hook ini diam di Windows sejak dipasang karena pola `file://` + argv[1].
+test("hook pengingat-deck benar-benar bersuara saat dijalankan sebagai proses", () => {
+  const jalan = prompt => spawnSync(process.execPath, [AKAR + "scripts/agents/pengingat-deck.mjs"], {input: JSON.stringify({prompt}), encoding: "utf8"}).stdout;
+  assert.match(jalan("Sekarang coba update paparan ini"), /RESEP-DECK\.md/);
+  assert.equal(jalan("hitung firespot"), "");
+});
+
+test("resep deck bersama ditunjuk router dan npm run deck menjalankan pintunya", () => {
+  const baris = baca(AKAR + "AGENTS.md").split("\n").find(l => l.startsWith("| Slide, PPT, deck, paparan, presentasi"));
+  assert.match(baris, /docs\/pedoman-deck\/RESEP-DECK\.md/);
+  assert.equal(JSON.parse(baca(AKAR + "package.json")).scripts.deck, "node scripts/agents/deck.mjs");
+  const resep = baca(AKAR + "docs/pedoman-deck/RESEP-DECK.md");
+  for (const aksi of ["mulai", "bangun", "serah", "periksa"]) assert.ok(resep.includes(`npm run deck -- ${aksi}`), `resep tanpa perintah ${aksi}`);
+  for (const [, p] of resep.matchAll(/`(data\/[^`<*]+)`/g)) assert.ok(existsSync(AKAR + p), `resep menunjuk berkas yang tidak ada: ${p}`);
+});
+
+test("salinan proyek acuan membawa pola, bukan hasil bangunnya", () => {
+  const html = '<div class="fig" id="g-titik"></div>';
+  for (const rel of ["", "spek/bangun_spek.py", "foto/g-kris.png", "foto/foto-asap.jpg", "gambar/gambar.mjs"]) assert.ok(ikut(rel, html), rel);
+  for (const rel of ["keluaran", "keluaran/x.pptx", "naskah/ss", "foto/g-titik.png", "spek/a.py.bak-v1", "gambar\\__pycache__"]) assert.ok(!ikut(rel, html), rel);
+  assert.ok(namaSah("respon-bencana-151226"));
+  for (const n of ["", "../x", "A b"]) assert.ok(!namaSah(n), n);
 });

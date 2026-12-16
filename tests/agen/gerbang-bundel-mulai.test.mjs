@@ -47,7 +47,9 @@ test('bundel wrangler (dry-run) menyala di workerd tanpa galat mulai', { skip: !
     const k = kompat(readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8'))
     /* workerd lokal bisa lebih tua dari tanggal wrangler.jsonc: pakai yang lebih awal dari keduanya (perilaku mulai modul tidak bergantung tanggal) */
     if (supportedCompatibilityDate && k.compatibilityDate > supportedCompatibilityDate) k.compatibilityDate = supportedCompatibilityDate
-    const mf = new Miniflare({ modules: true, scriptPath: skrip, ...k, d1Databases: ['DB'], r2Buckets: ['MEDIA'] })
+    /* modulesRoot = folder bundel: tanpa ini nama modul dihitung dari cwd dan memuat '../' bila repo dan folder temp bersebelahan
+       (salinan uji pre-push), yang ditolak workerd di Windows (12 Des 2026) */
+    const mf = new Miniflare({ modules: true, modulesRoot: keluar, scriptPath: skrip, ...k, d1Databases: ['DB'], r2Buckets: ['MEDIA'] })
     try {
       let r
       try { await mf.ready; r = await mf.dispatchFetch('http://gerbang.lokal/api/status') }

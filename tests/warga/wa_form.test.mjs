@@ -51,7 +51,7 @@ import json, sys, datetime as dt
 sys.path.insert(0, sys.argv[1]); import wa_harian as H, wa_operasi as O
 t = json.load(sys.stdin); d = lambda o: o.isoformat() if isinstance(o, dt.date) else sorted(o) if isinstance(o, set) else str(o)
 print(json.dumps({'k': H.koordalops(t['rekap_koordalops_24']), 'bh': H.bmkg(t['bmkg_pagi']), 'bo': O.bmkg(t['bmkg_pagi']), 'p': H.pvmbg(t['pvmbg_pagi']), 'o': O.operasi(t['satgas'])}, default=d))`;
-  const r = JSON.parse(execFileSync("python3", ["-c", py, path.join(AKAR, "data/laporan-bnpb/generator")], {input: JSON.stringify(teks), encoding: "utf8"}));
+  const r = JSON.parse(execFileSync("python3", ["-c", py, path.join(AKAR, "data/laporan-bnpb/generator")], {input: JSON.stringify(teks), encoding: "utf8", env: {...process.env, PYTHONUTF8: "1"}}));
   const k = r.k;
   assert.equal(k.mulai, "2026-11-02 07.00"); assert.equal(k.sampai, "2026-11-03 07.00"); assert.equal(k.laporan, 26); assert.equal(k.menonjol, 7);
   const kej = Object.fromEntries(k.kejadian.map(x => [x.lokasi, x]));
@@ -89,7 +89,7 @@ print(json.dumps({'k': H.koordalops(t['rekap_koordalops_24']), 'bh': H.bmkg(t['b
 test("BMKG tanpa hujan, lebat, dan angin tetap terbaca (baris tidak ditulis)", () => {
   const r = susun("bmkg_pagi", {...ISI.bmkg_pagi, hujan: [], lebat: [], angin: [], periode: {mulai: "2026-11-02", selesai: "2026-11-05"}});
   const py = "import sys, json; sys.path.insert(0, sys.argv[1]); import wa_operasi as O, wa_harian as H; b = O.bmkg(sys.stdin.read()); print(json.dumps([sorted(b['hujan']), sorted(b['lebat']), sorted(b['angin']), b['periode']]))";
-  assert.deepEqual(JSON.parse(execFileSync("python3", ["-c", py, path.join(AKAR, "data/laporan-bnpb/generator")], {input: r.teks, encoding: "utf8"})), [[], [], [], "2–5 Nov"]);
+  assert.deepEqual(JSON.parse(execFileSync("python3", ["-c", py, path.join(AKAR, "data/laporan-bnpb/generator")], {input: r.teks, encoding: "utf8", env: {...process.env, PYTHONUTF8: "1"}})), [[], [], [], "2–5 Nov"]);
 });
 
 test("validasi menolak isian yang merusak pengurai", () => {

@@ -1,0 +1,14 @@
+gempa: 2026-12-10 17:53 WIB M3.6 Pusat gempa berada di laut 19 km barat laut Lombok Barat
+laphar: 1 berkas, 0 kab dengan laporan gempa
+laporan QA deck: /home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-10-175329/qa/deck-Laporan Khusus Gempa M3,6 Lombok Barat 101226.md (LOLOS)
+MMI maks: {'Lombok Barat': 3.53, 'Kota Mataram': 3.48, 'Lombok Utara': 2.94, 'Lombok Tengah': 2.36, 'Lombok Timur': 1.83, 'Karangasem': 1.65, 'Klungkung': 1.36, 'Bangli': 1.1, 'Gianyar': 1.02, 'Tabanan': 1.0}
+label otomatis: {'Lombok Barat': (105, 276), 'Kota Mataram': (122, 321), 'Lombok Tengah': (316, 340), 'Lombok Utara': (296, 208), 'Lombok Timur': (330, 234), 'Karangasem': (190, 212)}
+titik label: {'Lombok Barat': (260, 284), 'Kota Mataram': (262, 273), 'Lombok Tengah': (287, 292), 'Lombok Utara': (286, 240), 'Lombok Timur': (320, 265), 'Karangasem': (181, 243)} pusat: (252, 266)
+Laporan dibuat 10 Des 2026, pukul 18.14 WIB
+strip: nilai 8 pt, jeda 8.1
+tabel kondisi terlalu panjang untuk blok susulan di halaman 1: kembali ke dua halaman
+tabel kondisi: 3 baris, berakhir 340 ; jiwa MMI VI+ 0 ; kotak MMI 434
+susulan sejak gempa utama: 24 jam 0.0014 3 hari 0.0021 7 hari 0.0027 ; umur laporan 0.01 hari
+riwayat: baris tampil 3 dari 3
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-10-175329/Laporan Khusus Gempa M3,6 Lombok Barat 101226.pptx
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-10-175329/Laporan Khusus Gempa M3,6 Lombok Barat 101226.pptx

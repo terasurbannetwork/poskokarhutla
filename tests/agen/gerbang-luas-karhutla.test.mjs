@@ -8,7 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -83,7 +83,7 @@ test('angka.json: tak ada luas karhutla bersumber Buku Data 2024 / dokumen luar 
 test('angka 9.819 tidak muncul sebagai luas karhutla di angka.json, public, bangun', () => {
   const temuan = [];
   const periksa = (p) => {
-    if (cari9819(readFileSync(p, 'utf8')).length) temuan.push(relative(ROOT, p));
+    if (cari9819(readFileSync(p, 'utf8')).length) temuan.push(relative(ROOT, p).split(sep).join('/'));
   };
   // _catatan angka.json memang menyebut 9.819 sebagai larangan; periksa isi entrinya saja.
   if (cari9819(JSON.stringify(angkaJson.angka)).length) temuan.push('data/kajian-bnpb/data/angka.json (angka)');

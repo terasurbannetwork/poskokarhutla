@@ -1,13 +1,14 @@
 /* SP-026: kembar JS (public/pipa/hitung.js) dan Python (scripts/data/sippa/*.py lewat kembar_cli.py) terhadap
    tests/sippa/fixtures/acuan.json (RU §1.1 L2, §2.1). Tiap bahasa dalam 1% dari nilai harapan, JS dalam 0,1% dari Python;
    string, kode gerbang, dan vonis sama persis. Kasus baru berlabel `kembar: true` ikut otomatis. */
+import {fileURLToPath} from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {spawnSync} from "node:child_process";
 import * as H from "../../public/pipa/hitung.js";
 
-const AKAR = new URL("../../", import.meta.url).pathname;
+const AKAR = fileURLToPath(new URL("../../", import.meta.url));   // bukan .pathname: di Windows itu "/D:/..."
 const SEMUA = JSON.parse(readFileSync(new URL("./fixtures/acuan.json", import.meta.url), "utf8"));
 const KASUS = SEMUA.filter(k => k.kembar === true);
 const TOL_BAHASA = 0.01, TOL_JS_PY = 0.001;

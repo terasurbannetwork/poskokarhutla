@@ -35,7 +35,8 @@ uji("trigger 0116 menerima 'pusdalops', menolak tab asing; cekTab paling banyak 
 
 uji("arahPemirsa: menu Pusdalops terbuka, tujuan alih tab pertama pusdalops = /bnpb/dalops, pemirsa lain tidak berubah", () => {
   const p = {tab: ["pusdalops"]};
-  for (const j of ["/bnpb/dalops", "/bnpb/saham", "/laporan-bnpb", "/daftar-kontak"]) assert.equal(arahPemirsa(p, j), null, j);
+  for (const j of ["/bnpb/dalops", "/bnpb/dalops-v2", "/bnpb/saham", "/laporan-bnpb", "/daftar-kontak"]) assert.equal(arahPemirsa(p, j), null, j);
+  assert.equal(arahPemirsa({tab: ["berita"]}, "/bnpb/dalops-v2"), "/berita", "Dalops v2 tanpa tab pusdalops tetap dialihkan");
   assert.equal(arahPemirsa(p, "/", "?operasi"), null); assert.equal(arahPemirsa(p, "/"), "/bnpb/dalops");
   assert.equal(arahPemirsa(p, "/berita"), "/bnpb/dalops"); assert.equal(arahPemirsa(p, "/pusdalops"), "/bnpb/dalops"); assert.equal(arahPemirsa(p, "/banjir/"), "/bnpb/dalops");
   assert.equal(arahPemirsa({tab: ["pusdalops", "monitor"]}, "/banjir/"), "/monitor?bencana=banjir"); assert.equal(arahPemirsa({tab: ["monitor", "pusdalops"]}, "/banjir/rob"), "/monitor?bencana=banjir");

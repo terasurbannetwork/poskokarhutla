@@ -175,7 +175,13 @@ uji("perbaikan guard-api: zona[] tak dikenal ditolak; R2 sudah ada dengan isi sa
 
 uji("perbaikan guard-api: selesai tanpa header kunci ditolak sebelum badan dibaca dan dihitung per IP; hasil dibatasi laju", async () => {
   const besar = JSON.stringify({id: "0".repeat(16), status: "terbit", pad: "x".repeat(3e6)});
-  const r = await api("POST", "/api/pb/misi/selesai", besar, {}); assert.ok([403, 429].includes(r.s), String(r.s));   // content-length > 2,3 MB tanpa kunci
+  // content-length > 2,3 MB tanpa kunci. Worker menjawab tanpa membaca badan, dan Windows memutus soketnya (RST): badan jawaban putus, sesekali sebelum status tiba.
+  // Jadi hanya status yang dibaca; putus tanpa status diulang, dan status 403/429 tetap wajib diterima.
+  let st = null, putus; for (let i = 0; i < 6 && st === null; i++) {
+    try { const r = await mf.dispatchFetch("http://bnpb.lokal/api/pb/misi/selesai", {method: "POST", body: besar}); st = r.status; await r.body?.cancel().catch(() => {}); }
+    catch (e) { if (!["ECONNRESET", "EPIPE", "ECONNABORTED", "UND_ERR_SOCKET"].includes(e.cause?.code)) throw e; putus = e; }
+  }
+  assert.ok([403, 429].includes(st), `status ${st} ${putus?.cause?.code || ""}`);
   let s; for (let i = 0; i < 30; i++) { s = (await api("POST", "/api/pb/misi/selesai", {id: a.id, status: "terbit"}, {"cf-connecting-ip": "10.77.0.1"})).s; if (s === 429) break; assert.equal(s, 403); }
   assert.equal(s, 429, "kegagalan tanpa header dihitung per IP");
   let h; for (let i = 0; i < 70; i++) { h = (await api("POST", "/api/pb/misi/hasil", {id: "0".repeat(16), hasil: "terlaksana"}, {...MOD2, "cf-connecting-ip": "10.77.0.2"})).s; if (h === 429) break; }

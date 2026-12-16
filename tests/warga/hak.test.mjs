@@ -39,6 +39,7 @@ const SEL = {
   "staf_sesi.hapus": p => H.stmtSesiLain(env, p, ID, sha(TOK)),
   "laju_bnpb.baca": p => H.hitungLaju(env, p, "k", "a", 0),
   "laju_bnpb.tambah": p => H.stmtLaju(env, p, "kunci-uji", "staf.gagal_u", kini),
+  "gempa.baca": p => H.gempaLayakLapor(env, p, 0, kini),   // laporan gempa otomatis (src/gempa_laporan.js)
   "pantau_jejak.tambah": p => H.stmtJejak(env, p, p.peran === "diri" ? "staf:" + ID : "tes", "staf:" + ID, "uji", null, null, kini),
 };
 const AKSI = ["baca", "tambah", "ubah", "hapus"];

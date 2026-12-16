@@ -27,6 +27,7 @@ ROMAWI = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6, 'VII': 7, 'VIII':
 BMKG = 'https://data.bmkg.go.id/DataMKG/TEWS/{}.json'
 ARAH = {'utara': 'utara', 'selatan': 'selatan', 'barat': 'barat', 'timur': 'timur', 'baratdaya': 'barat daya', 'baratlaut': 'barat laut',
         'tenggara': 'tenggara', 'timurlaut': 'timur laut'}
+ARAH_RE = [r'Barat\s*Daya', r'Barat\s*Laut', r'Timur\s*Laut', 'Tenggara', 'Utara', 'Selatan', 'Barat', 'Timur']
 band = lambda m: int(m + 0.5)
 norm = lambda t: re.sub(r'[^a-z0-9]', '', (t or '').lower())
 
@@ -78,7 +79,10 @@ def daftar_gempa():
     return gabung
 
 
-def pilih_gempa(daftar, lokasi, tanggal, kab_dekat, nama_prov):
+def pilih_gempa(daftar, lokasi, tanggal, kab_dekat, nama_prov, waktu=None):
+    if waktu is not None:   # pemicu otomatis cloud (laporan-gempa.yml): satu gempa persis, selisih <= 2 menit, tanpa ambang M (gempa dirasakan M3 ikut)
+        dekat = [e for e in daftar if abs((e['t'] - waktu).total_seconds()) <= 120]
+        return min(dekat, key=lambda e: abs((e['t'] - waktu).total_seconds())) if dekat else None
     akhir = dt.datetime.combine(tanggal, dt.time(23, 59, 59), WIB)
     calon = [e for e in daftar if e['t'] <= akhir and e['t'] >= akhir - dt.timedelta(days=7) and e['m'] >= 4]
     if lokasi:
@@ -117,7 +121,8 @@ def prov_dekat(e, r=200):
 def urai_wilayah(area, kab_semua):
     """'Pusat gempa berada di laut 114 km Barat Daya Nias Barat' atau '114 km BaratDaya NIASBARAT-SUMUT' -> (laut|darat|None, km, arah, acuan)."""
     letak = 'laut' if 'di laut' in area.lower() else 'darat' if 'di darat' in area.lower() else None
-    m = re.search(r'(\d+)\s*km\s+([A-Za-z]+(?:\s+(?:Daya|Laut))?)\s+(.+)$', area.strip())
+    # 'km' boleh hilang: BMKG 1 Des 2026 menulis "33 timur Kota Jayapura"; tanpa ini acuan = seluruh teks dan strip parameter meluap
+    m = re.search(r'(\d+)\s*(?:km\s+)?(%s)\s+(.+)$' % '|'.join(sorted(ARAH_RE, key=len, reverse=True)), area.strip(), re.I)
     if not m:
         return letak, None, None, area.strip()
     km, arah, acuan = int(m.group(1)), ARAH.get(norm(m.group(2)), m.group(2).lower()), m.group(3).strip()
@@ -150,11 +155,18 @@ def urai_dirasakan(felt, e, kab_semua):
         if not m:
             continue
         mmi = ROMAWI.get(m.group(2) or m.group(1))
-        nama = re.sub(r'^(Kab\.|Kabupaten|Kota)\s+', '', m.group(3).strip())
-        kab = peta.get(norm(nama)) or peta.get(norm('Kota ' + nama))
+        awalan = re.match(r'^(Kab\.|Kabupaten|Kota)\s+', m.group(3).strip())
+        nama = m.group(3).strip()[awalan.end():] if awalan else m.group(3).strip()
+        # awalan BMKG menentukan kab atau kota bila namanya kembar ("II - III Kota Jayapura" bukan Kab. Jayapura, 1 Des 2026)
+        if awalan and awalan.group(1) == 'Kota':
+            kab = peta.get(norm('Kota ' + nama)) or peta.get(norm(nama))
+        elif awalan:
+            kab = next((v for v in set(peta.values()) if norm(v) == norm(nama)), None) or peta.get(norm(nama))
+        else:
+            kab = peta.get(norm(nama)) or peta.get(norm('Kota ' + nama))
         if kab and mmi:
             if mmi > hasil.get(kab, 0):
-                hasil[kab], tempat[kab] = mmi, nama   # nama tempat persis seperti di daftar BMKG ("Saumlaki")
+                hasil[kab], tempat[kab] = mmi, m.group(3).strip()   # nama tempat persis seperti di daftar BMKG ("Saumlaki", "Kota Jayapura")
         else:
             print(f'dirasakan tidak dikenali: {item.strip()}', file=sys.stderr)
     return hasil, tempat
@@ -191,11 +203,12 @@ def laporan_bpbd(e, provs):
 
 
 # ---------------------------------------------------------------- KONFIG
-def susun(lokasi, tanggal, out, berkas):
+def susun(lokasi, tanggal, out, berkas, waktu=None):
     nama_prov = prov_nama()
-    e = pilih_gempa(daftar_gempa(), lokasi, tanggal, kab_dekat, nama_prov)
+    e = pilih_gempa(daftar_gempa(), lokasi, tanggal, kab_dekat, nama_prov, waktu)
     if not e:
-        raise SystemExit(f'Tidak ada gempa yang cocok dengan "{lokasi or "M5 ke atas"}" dalam 7 hari sampai {tanggal}.')
+        raise SystemExit(f'Tidak ada gempa BMKG dalam 2 menit dari {waktu:%Y-%m-%d %H:%M:%S} WIB.' if waktu else
+                         f'Tidak ada gempa yang cocok dengan "{lokasi or "M5 ke atas"}" dalam 7 hari sampai {tanggal}.')
     print(f"gempa: {e['t']:%Y-%m-%d %H:%M} WIB M{e['m']} {e['area']}", file=sys.stderr)
     g = {'m': e['m'], 'dalam': e['dalam'], 'lat': e['lat'], 'lon': e['lon']}
     # MMI model semua kecamatan: provinsi terlibat, kab per kelas
@@ -301,7 +314,8 @@ def susun(lokasi, tanggal, out, berkas):
         'waktu_utama': (t.year, t.month, t.day, t.hour, t.minute, t.second), 'judul2': judul2,
         'bpbd': {b['kab'] for b in bpbd}, 'penanganan': [(f"BPBD {nama_kab(b['kab'])}", b['kondisi'] or '-') for b in bpbd],
         'kerusakan': kerusakan,
-        'judul_dokumen': f'Laporan Khusus Gempa Bumi M{m1} {acuan}', 'subjudul': sub, 'tanggal': t.date(),
+        # acuan BMKG yang bukan nama kab ("BOLAANGUKI-BOLSEL-SULUT" -> "Bolaanguki") diganti kab yang paling terguncang (1 Des 2026)
+        'judul_dokumen': f"Laporan Khusus Gempa Bumi M{m1} {acuan if acuan in kab_semua else target}", 'subjudul': sub, 'tanggal': t.date(),
         'sumber': f'BMKG {t.day} {BULAN[t.month - 1]} {t.year}; BPBD lewat Pusdalops BNPB; MMI model; penduduk WorldPop 2026',
     }
 
@@ -311,12 +325,16 @@ def main():
     a.add_argument('--tanggal', default=dt.datetime.now(WIB).date().isoformat())
     a.add_argument('--lokasi', default='')
     a.add_argument('--out', default=os.path.join(SINI, 'cache', 'gempa-bot'))
-    a.add_argument('--berkas', default=None)
+    a.add_argument('--berkas', default=None, help='nama berkas tanpa ekstensi; "auto" = dari judul dokumen')
     a.add_argument('--konfig', action='store_true', help='cetak KONFIG saja')
+    a.add_argument('--waktu', default='', help='waktu gempa ISO 8601 (mis. 2026-11-30T22:18:01+00:00); memilih gempa itu persis, --lokasi diabaikan')
     x = a.parse_args()
-    tgl = dt.date.fromisoformat(x.tanggal)
+    waktu = dt.datetime.fromisoformat(x.waktu.replace('Z', '+00:00')).astimezone(WIB) if x.waktu else None
+    tgl = waktu.date() if waktu else dt.date.fromisoformat(x.tanggal)
     berkas = x.berkas or f'Laporan Khusus Gempa {tgl:%d%m%y}'
-    c = susun(x.lokasi.strip(), tgl, os.path.abspath(x.out), berkas)
+    c = susun(x.lokasi.strip(), tgl, os.path.abspath(x.out), berkas, waktu)
+    if berkas == 'auto':   # laporan-gempa.yml: gaya nama baku "Laporan Khusus Gempa M5,4 Nias Barat 191126" dari judul dokumen
+        berkas = c['nama'] = re.sub(r'[\\/:*?"<>|]', '', c['judul_dokumen'].replace('Gempa Bumi', 'Gempa')) + f" {c['tanggal']:%d%m%y}"
     if x.konfig:
         print(json.dumps({k: (sorted(v) if isinstance(v, set) else v) for k, v in c.items()}, ensure_ascii=False, indent=1, default=str))
         return

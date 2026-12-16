@@ -1,0 +1,4632 @@
+{
+ "tanggal_data": null,
+ "kab": [
+  {
+   "kab4": "1101",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1102",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1103",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1104",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1105",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1106",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1107",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1108",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1109",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1110",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1111",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1112",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1113",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1114",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1115",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1116",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1117",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1118",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1171",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1172",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1173",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1174",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1175",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1201",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1202",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1203",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1204",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1205",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1206",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1207",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1208",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1209",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1210",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1211",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1212",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1213",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1214",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1215",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1216",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1217",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1218",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1219",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1220",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1221",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1222",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1223",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1224",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1225",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1271",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1272",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1273",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1274",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1275",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1276",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1277",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1278",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1301",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1302",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1303",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1304",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1305",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1306",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1307",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1308",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1309",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1310",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1311",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1312",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1371",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1372",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1373",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1374",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1375",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1376",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1377",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1401",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1402",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1403",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1404",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1405",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1406",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1407",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1408",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1409",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1410",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1471",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1472",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1501",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1502",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1503",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1504",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1505",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1506",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1507",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1508",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1509",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1571",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1572",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1601",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1602",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1603",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1604",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1605",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1606",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1607",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1608",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1609",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1610",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1611",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1612",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1613",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1671",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1672",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1673",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1674",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1701",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1702",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1703",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1704",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1705",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1706",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1707",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1708",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1709",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1771",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1801",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1802",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1803",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1804",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1805",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1806",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1807",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1808",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1809",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1810",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1811",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1812",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1813",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1871",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1872",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1901",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1902",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1903",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1904",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1905",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1906",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "1971",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "2101",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "2102",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "2103",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "2104",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "2105",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "2171",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "2172",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3101",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3171",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3172",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3173",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3174",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3175",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3201",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3202",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3203",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3204",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3205",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3206",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3207",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3208",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3209",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3210",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3211",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3212",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3213",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3214",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3215",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3216",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3217",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3218",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3271",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3272",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3273",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3274",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3275",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3276",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3277",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3278",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3279",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3301",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3302",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3303",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3304",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3305",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3306",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3307",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3308",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3309",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3310",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3311",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3312",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3313",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3314",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3315",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3316",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3317",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3318",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3319",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3320",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3321",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3322",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3323",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3324",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3325",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3326",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3327",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3328",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3329",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3371",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3372",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3373",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3374",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3375",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3376",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3401",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3402",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3403",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3404",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3471",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3501",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3502",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3503",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3504",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3505",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3506",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3507",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3508",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3509",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3510",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3511",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3512",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3513",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3514",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3515",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3516",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3517",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3518",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3519",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3520",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3521",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3522",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3523",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3524",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3525",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3526",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3527",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3528",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3529",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3571",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3572",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3573",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3574",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3575",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3576",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3577",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3578",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3579",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3601",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3602",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3603",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3604",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3671",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3672",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3673",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "3674",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5101",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5102",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5103",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5104",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5105",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5106",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5107",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5108",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5171",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5201",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5202",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5203",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5204",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5205",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5206",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5207",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5208",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5271",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5272",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5301",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5302",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5303",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5304",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5305",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5306",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5307",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5308",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5309",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5310",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5311",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5312",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5313",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5314",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5315",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5316",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5317",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5318",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5319",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5320",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5321",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "5371",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6101",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6102",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6103",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6104",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6105",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6106",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6107",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6108",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6109",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6110",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6111",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6112",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6171",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6172",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6201",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6202",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6203",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6204",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6205",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6206",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6207",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6208",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6209",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6210",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6211",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6212",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6213",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6271",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6301",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6302",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6303",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6304",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6305",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6306",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6307",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6308",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6309",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6310",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6311",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6371",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6372",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6401",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6402",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6403",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6407",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6408",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6409",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6411",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6471",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6472",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6474",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6501",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6502",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6503",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6504",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "6571",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7101",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7102",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7103",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7104",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7105",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7106",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7107",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7108",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7109",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7110",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7111",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7171",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7172",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7173",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7174",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7201",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7202",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7203",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7204",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7205",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7206",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7207",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7208",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7209",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7210",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7211",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7212",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7271",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7301",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7302",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7303",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7304",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7305",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7306",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7307",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7308",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7309",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7310",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7311",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7312",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7313",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7314",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7315",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7316",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7317",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7318",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7322",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7324",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7326",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7371",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7372",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7373",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7401",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7402",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7403",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7404",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7405",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7406",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7407",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7408",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7409",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7410",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7411",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7412",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7413",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7414",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7415",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7471",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7472",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7501",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7502",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7503",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7504",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7505",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7571",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7601",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7602",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7603",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7604",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7605",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "7606",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8101",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8102",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8103",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8104",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8105",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8106",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8107",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8108",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8109",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8171",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8172",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8201",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8202",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8203",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8204",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8205",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8206",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8207",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8208",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8271",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "8272",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9103",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9105",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9106",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9110",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9111",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9115",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9119",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9120",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9171",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9202",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9203",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9206",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9207",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9208",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9211",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9212",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9301",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9302",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9303",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9304",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9401",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9402",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9403",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9404",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9405",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9406",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9407",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9408",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9501",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9502",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9503",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9504",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9505",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9506",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9507",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9508",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9601",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9602",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9603",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9604",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9605",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  },
+  {
+   "kab4": "9671",
+   "terliput": false,
+   "n_osm": null,
+   "n_pembanding": null,
+   "rasio": null,
+   "kelas": null,
+   "catatan": null
+  }
+ ],
+ "catatan": "ohsome tidak tersedia"
+}

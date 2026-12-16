@@ -7,7 +7,7 @@ import http from "node:http";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import {buatServer} from "../../scripts/agents/tinjau_lokal.mjs";
+import {buatServer, tempelMenuLokal} from "../../scripts/agents/tinjau_lokal.mjs";
 
 const dengar = s => new Promise(ok => s.listen(0, "127.0.0.1", () => ok(s.address().port)));
 
@@ -43,6 +43,17 @@ test("tinjau lokal: kode dari folder kerja, data/API/login dari hulu", async () 
   } finally { lokal.close(); hulu.close(); }
 });
 
+test("tinjau lokal: menu staf hulu mendapat nama ringkas dan halaman kembar dari registri lokal, tanpa menambah hak", () => {
+  const halaman = [{pintu: "staf", rute: "/a", nama: "A panjang", ikon: "daftar", grup: "g", ringkas: "A"}, {pintu: "staf", rute: "/a-v2", nama: "A v2", ikon: "daftar", grup: "g", ringkas: "A baru"},
+    {pintu: "staf", rute: "/rahasia", nama: "Rahasia", ikon: "daftar", grup: "g"}, {pintu: "staf", rute: "/b-v2", nama: "B v2", ikon: "daftar", grup: "g"}];
+  const hulu = [{pintu: "publik", grup: [{id: "p", butir: [{rute: "/a", nama: "x"}]}]},
+    {pintu: "staf", grup: [{id: "g", nama: "G", butir: [{rute: "/a", nama: "A panjang", ikon: "daftar"}, {rute: "/c", nama: "C", ikon: "daftar", ringkas: "basi"}]}]}];
+  const hasil = tempelMenuLokal(hulu, halaman, {"/a-v2": "/a", "/b-v2": "/b"});
+  assert.deepEqual(hasil[0], hulu[0], "pintu selain staf tidak disentuh");
+  assert.deepEqual(hasil[1].grup[0].butir.map(b => [b.rute, b.ringkas ?? null]), [["/a", "A"], ["/a-v2", "A baru"], ["/c", null]],
+    "nama ringkas lokal menempel, ringkas basi hulu dibuang, kembar disisipkan sesudah aslinya; /rahasia dan /b-v2 (aslinya tidak di hulu) tidak ditambah");
+  assert.equal(tempelMenuLokal(null, halaman, {}), null, "jawaban hulu bukan larik dikembalikan apa adanya");
+});
 test("tinjau lokal: AGENTS.md mewajibkan tautan localhost:8800 sesudah perubahan layar", async () => {
   const a = await fs.readFile(new URL("../../AGENTS.md", import.meta.url), "utf8");
   assert.match(a, /localhost:8800/);

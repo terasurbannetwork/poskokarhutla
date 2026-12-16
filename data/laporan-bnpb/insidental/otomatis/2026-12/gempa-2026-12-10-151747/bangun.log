@@ -1,0 +1,12 @@
+gempa: 2026-12-10 15:17 WIB M3.3 Pusat gempa berada di darat 16 km utara Tanggamus
+laphar: 1 berkas, 0 kab dengan laporan gempa
+laporan QA deck: /home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-10-151747/qa/deck-Laporan Khusus Gempa M3,3 Tanggamus 101226.md (LOLOS)
+MMI maks: {'Tanggamus': 3.14, 'Pringsewu': 1.93, 'Lampung Barat': 1.69, 'Lampung Tengah': 1.66, 'Lampung Utara': 1.48, 'Pesisir Barat': 1.43, 'Pesawaran': 1.36, 'Kota Bandar Lampung': 1.0, 'Lampung Timur': 1.0, 'Tulang Bawang Barat': 1.0}
+label otomatis: {'Tanggamus': (114, 325), 'Pringsewu': (292, 257), 'Lampung Barat': (53, 217), 'Lampung Tengah': (339, 190)}
+titik label: {'Tanggamus': (240, 277), 'Pringsewu': (276, 265), 'Lampung Barat': (181, 225), 'Lampung Tengah': (323, 198)} pusat: (234, 265)
+Laporan dibuat 10 Des 2026, pukul 15.50 WIB
+strip: nilai 8 pt, jeda 14.1
+tabel kondisi: 1 baris, berakhir 240 ; jiwa MMI VI+ 0 ; kotak MMI 434
+blok susulan halaman 1: 250 sampai 426
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-10-151747/Laporan Khusus Gempa M3,3 Tanggamus 101226.pptx
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-10-151747/Laporan Khusus Gempa M3,3 Tanggamus 101226.pptx

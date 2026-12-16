@@ -1,0 +1,55 @@
+{
+ "jenis": "batang-mendatar",
+ "kategori": [
+  "Kalimantan Tengah",
+  "Kalimantan Barat",
+  "Papua Selatan",
+  "Sumatera Selatan",
+  "Kalimantan Timur",
+  "Kalimantan Selatan",
+  "Jawa Tengah",
+  "Jawa Timur",
+  "Sulawesi Selatan",
+  "Aceh",
+  "Sulawesi Tengah"
+ ],
+ "seri": [
+  {
+   "nama": "Porsi titik panas satelit nasional",
+   "nilai": [
+    24.5,
+    13.1,
+    12.9,
+    7.8,
+    5.7,
+    4.7,
+    0.6,
+    2.0,
+    1.7,
+    0.5,
+    2.0
+   ],
+   "warna": "navy"
+  },
+  {
+   "nama": "Porsi baris kebakaran hutan dan lahan di DIBI",
+   "nilai": [
+    5.6,
+    1.6,
+    0.4,
+    1.7,
+    5.7,
+    2.1,
+    17.3,
+    12.7,
+    8.5,
+    6.0,
+    6.0
+   ],
+   "warna": "oranye"
+  }
+ ],
+ "satuan": "%",
+ "tampilkan_nilai": true,
+ "lebar": 1000
+}

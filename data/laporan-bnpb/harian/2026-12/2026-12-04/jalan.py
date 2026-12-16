@@ -1,5 +1,6 @@
-"""Laporan harian 041226 (4 slide: Ringkasan, Rincian lokasi, OMC Aceh, Status siaga),
-data WA Koordalops 03-04 Des 07.00 WIB, BMKG & PVMBG 04 Des 06.00 WIB, OMC Aceh 03 Des 2026."""
+"""Laporan harian 041226 (4 slide: Ringkasan, Rincian lokasi, OMC, Status siaga), data WA Koordalops 03-04 Des 07.00 WIB,
+BMKG & PVMBG 04 Des 06.00 WIB, OMC Aceh 03 Des 2026. Disalin dari 021226 + arahan grup 3 Des (laphar 031226 tidak ada di repo):
+hanya laporan berlabel Kejadian Baru, kolom DAMPAK/KERUSAKAN dihapus, slide OMC satu. Pemilik 4 Des: isi provinsi rata kiri."""
 import datetime as dt, json, os, re as _re, shutil, subprocess, sys, zipfile as Z
 
 S = os.path.dirname(os.path.abspath(__file__))
@@ -16,6 +17,7 @@ if AWAL:
     import desain_kemarin
     desain_kemarin.pasang(('judul', 's2') if ALT2 else desain_kemarin.NAMA)
 
+harian.JENIS_LAIN['lainnya'] = ('Konflik sosial', 'api', '7A2E3B', 'F3E0E3')   # kunci ikon 'api' supaya kamus ikon generator tidak KeyError; kartu, tabel, rincian memakai ikon awas   # 4 Des: \"Bencana Non Alam Konflik Sosial\" (wa_harian -> 'lainnya')
 for _j, _w in (
     ('banjir', ('2F86D1', 'DCEBF8')),
     ('cuaca', ('3D6B5A', 'E3EDE8')),
@@ -32,15 +34,6 @@ harian.angka_karhutla = lambda kej, web, tanggal, jam: (T, '07:00', set(), lambd
 
 
 def wa_normal(t):
-    t = _re.sub(r'(?<=\S)  +(?=\S)', ' ', t)
-    # 4 Des: konflik sosial (bencana sosial, 5 entri) di luar laporan kejadian bencana alam; pemilik 3 Des: "fokus pada kejadian bencana saja"
-    t = _re.sub(r'\n\d+\. Bencana Non Alam Konflik Sosial.*?(?=\n\d+\. |\n\*[A-Z]\. |\nDemikian|\Z)', '', t, flags=_re.S)
-    t = _re.sub(r'\n\*[A-Z]\. Prov\.[^*\n]*\*\s*(?=\n\*[A-Z]\. |\nDemikian|\Z)', '', t)
-    t = t.replace('Kabupaten Administrasi Kepulauan Seribu', 'Kab. Adm. Kepulauan Seribu').replace('Kabupaten Meranti', 'Kab. Kepulauan Meranti')
-    t = t.replace(' di Kabupaten ', ' di Kab. ').replace('Bencana Alam Banjir dan Longsor', 'Bencana Alam Banjir').replace('Siaga Sarurat', 'Siaga Darurat')
-    t = t.replace('Bencana Alam Pergerakan Tanah', 'Bencana Alam Tanah Longsor').replace('Bencana Alam Angin Puting Beliung', 'Bencana Alam Cuaca Ekstrem')
-    t = t.replace('Labuhan Batu', 'Labuhanbatu')
-    t = _re.sub(r'\s*\(\d+ Kecamatan/\d+ Desa\)', '', t)
     t = _re.sub(r'\n(\d+) ?\.(?=Bencana)', r'\n\1. ', t)
     t = t.replace('- ⁠', '- ')
     t = _re.sub(r'\bKab (?=[A-Z])', 'Kab. ', t).replace('*(Pengkinian data)*', '(Pengkinian Data)').replace('*(Pengkinian Data*)', '(Pengkinian Data)')
@@ -78,29 +71,30 @@ D = harian.susun(wa, web, T, None)
 D['kejadian'] = [x for x in D['kejadian'] if x['jenis'] != 'karhutla']
 print('tanpa karhutla: laporan', wa['laporan'], 'menonjol', len(D['kejadian']))
 
-# Tanggal MULAI diverifikasi dari arsip harian & GIS BNPB 2026.
-BERLANGSUNG = {
-    ('banjir', 'Asahan'): '2026-12-02',
-    ('banjir', 'Rokan Hilir'): '2026-11-15',
-    ('banjir', 'Siak'): '2026-12-01',
-    ('banjir', 'Kota Pekanbaru'): '2026-12-01',
-    ('banjir', 'Pelalawan'): '2026-12-01',
-    ('banjir', 'Sambas'): '2026-11-24',
+# Arahan grup 3 Des (Farell, Alfatehan): fokus laporan berlabel Kejadian Baru; pengkinian tidak ditampilkan. Bila kab dan jenis yang sama
+# sudah pernah dilaporkan (laphar 2-3 Des), pil MULAI navy dengan tanggal laporan pertama; selain itu oranye, tanggal 3 Des.
+SUDAH = {
+    ('banjir', 'Langkat'): '2026-11-30',
+    ('banjir', 'Labuhanbatu Utara'): '2026-11-29',
+    ('banjir', 'Kuantan Singingi'): '2026-12-01',
+    ('cuaca', 'Bondowoso'): '2026-12-02',
 }
-KJ = lambda x: (x['jenis'], x.get('lokasi'))
-MULAI_BARU = {KJ(x): '2026-12-03' for x in D['kejadian'] if x.get('baru')}
-
-lama = [f"{x['jenis']} {x['lokasi'] or x['prov']}" for x in D['kejadian'] if not x.get('baru') and KJ(x) not in BERLANGSUNG]
-D['kejadian'] = [x for x in D['kejadian'] if x.get('baru') or KJ(x) in BERLANGSUNG]
-wa['kejadian'] = [x for x in wa['kejadian'] if x.get('baru') or KJ(x) in BERLANGSUNG]
+KJ = lambda x: ('cuaca' if x['jenis'] == 'angin' else x['jenis'], x.get('lokasi'))
+for x in D['kejadian'] + wa['kejadian']:
+    if x['jenis'] == 'angin': x['jenis'] = 'cuaca'   # puting beliung Kolaka Timur: satu kelompok Cuaca ekstrem
+# pemilik 4 Des: "konflik sosial gausa masuk" (Bencana Non Alam Konflik Sosial, wa_harian 'lainnya')
+D['kejadian'] = [x for x in D['kejadian'] if x['jenis'] != 'lainnya']
+wa['kejadian'] = [x for x in wa['kejadian'] if x['jenis'] != 'lainnya']
+lama = [f"{x['jenis']} {x['lokasi']}" for x in D['kejadian'] if not x.get('baru')]
+D['kejadian'] = [x for x in D['kejadian'] if x.get('baru')]
+wa['kejadian'] = [x for x in wa['kejadian'] if x.get('baru')]
 wa['laporan'] = len(D['kejadian'])
 for x in D['kejadian']:
-    x['baru'] = KJ(x) in MULAI_BARU
-    x['mulai'] = MULAI_BARU.get(KJ(x)) or BERLANGSUNG[KJ(x)]
-    # Samakan dengan Slide 2: angka KK dari baris Pengungsi (bukan Dampak) tidak dijumlah ke kolom DAMPAK.
-    if x['lokasi'] == 'Kuantan Singingi':
-        x['lok_teks'] = 'Kab. Kuansing'
-print('dibuang:', lama, '| tampil:', len(D['kejadian']))
+    x['baru'] = KJ(x) not in SUDAH
+    x['mulai'] = SUDAH.get(KJ(x), '2026-12-03')
+    if x['lokasi'] == 'Kuantan Singingi': x['lok_teks'] = 'Kab. Kuansing'
+    if x['lokasi'] == 'Meranti': x['lokasi'] = 'Kepulauan Meranti'   # nama geo kab
+print('dibuang (pengkinian):', lama, '| tampil:', len(D['kejadian']))
 
 json.dump({**D, 'kejadian': [{**x, 'perhatian': False} for x in D['kejadian']]}, open(os.path.join(ke, 'data.json'), 'w'), ensure_ascii=False, indent=1)
 if os.environ.get('UNGGAH_DALOPS') == '1':
@@ -120,11 +114,11 @@ dk.TANPA_BARU = False
 dk.V3 = dk.KRIS_ISI = True
 dk.ALT_RINCI = False
 dk.CD_PIL = 960120
+dk.JENIS_AKHIR = ('lainnya',)
 dk.INFO_PIL = True
 dk.LAMPIRAN = False
 dk.SIAGA = True
 dk.GA_GAYAS = ['lingkaran']
-dk.TANPA_DAMPAK = True   # pemilik 3 Des 2026: fokus pada kejadian bencana saja
 
 
 def pvmbg_normal(t):
@@ -147,36 +141,36 @@ if AWAL and ALT2:
     dk.KARTU_ALT = dk.SIAGA_INFO = dk.TINDAK_INFO = True
     dk.KOLOM_MULAI = False
     dk.INFO_Y = (1280160, 5010912)
-    dk.PERINGATAN_PETA = [
-        (96.60, 4.40, 'Aceh|Hujan lebat', 'oranye', 'kiri'),
-        (97.60, 1.00, '|Hujan lebat', 'oranye', 'kiri'),
-        (109.30, 1.00, '|Hujan lebat', 'oranye', 'kiri'),
-        (114.80, -0.30, '|Hujan lebat', 'oranye', 'kanan'),
-        (113.60, -7.55, '|Hujan lebat', 'oranye', 'kanan'),
-        (121.30, -9.30, 'NTT|Hujan lebat', 'oranye', 'kanan'),
-        (124.60, 0.90, 'Sulut|Hujan lebat', 'oranye', 'kanan'),
-        (121.00, -1.20, 'Sulteng|Hujan lebat', 'oranye', 'kanan'),
-        (119.20, -2.50, 'Sulbar|Hujan lebat', 'oranye', 'kiri'),
-        (120.10, -4.00, 'Sulsel|Hujan lebat', 'oranye', 'kiri'),
-        (139.40, -7.40, 'Papua Selatan|Hujan lebat', 'oranye', 'kiri'),
-        (106.30, -2.00, 'Kep. Babel|Angin kencang', 'oranye', 'kanan'),
-        (105.20, -6.30, '|Angin kencang', 'oranye', 'kiri'),
-        (115.00, -8.35, 'Bali|Angin kencang', 'oranye', 'kanan'),
-        (117.40, -8.60, 'NTB|Angin kencang', 'oranye', 'kanan'),
+    dk.PERINGATAN_PETA = [   # BMKG 4-6 Des: Siaga hujan lebat 11 provinsi, angin kencang 4 provinsi
+        (95.60, 4.60, 'Aceh|Hujan lebat', 'oranye', 'kiri'),
+        (99.60, 1.30, '|Hujan lebat', 'oranye', 'kanan'),
+        (110.40, 0.30, 'Kalbar|Hujan lebat', 'oranye', 'kiri'),
+        (113.40, -1.60, '|Hujan lebat', 'oranye', 'kanan'),
+        (112.60, -7.70, '|Hujan lebat', 'oranye', 'kanan'),
+        (121.00, -9.60, 'NTT|Hujan lebat', 'oranye', 'kanan'),
+        (124.40, 1.00, 'Sulut|Hujan lebat', 'oranye', 'kanan'),
+        (121.00, -1.30, 'Sulteng|Hujan lebat', 'oranye', 'kanan'),
+        (119.20, -2.60, 'Sulbar|Hujan lebat', 'oranye', 'kiri'),
+        (120.00, -4.10, 'Sulsel|Hujan lebat', 'oranye', 'kiri'),
+        (139.80, -7.30, 'Papua Selatan|Hujan lebat', 'oranye', 'kiri'),
+        (106.10, -2.40, 'Babel|Angin kencang', 'oranye', 'kanan'),
+        (106.00, -6.50, '|Angin kencang', 'oranye', 'kiri'),
+        (115.10, -8.40, 'Bali|Angin kencang', 'oranye', 'kanan'),
+        (117.40, -8.70, 'NTB|Angin kencang', 'oranye', 'kanan'),
     ]
     dk.JUDUL_STRIP = 'RENCANA AKSI'
     dk.STRIP_KARTU = [
-        ('banjir_putih', 'Banjir', 'Memantau banjir di 14 kab/kota di empat provinsi serta OMC Aceh.'),
-        ('angin_putih', 'Cuaca ekstrem', 'Mengkaji cepat kejadian angin kencang di 11 kab/kota di enam provinsi.'),
-        ('longsor_putih', 'Tanah longsor', 'Bersihkan material longsor di Kampar dan tangani darurat longsor di Magelang.'),
+        ('banjir_putih', 'Banjir', 'Memantau banjir baru di 8 kab/kota (Sumut, Riau, Kalteng) serta OMC Aceh.'),
+        ('angin_putih', 'Cuaca ekstrem', 'Mengkaji cepat rumah rusak di 11 kab/kota dan 3 korban luka (Majalengka, Lamongan).'),
+        ('longsor_putih', 'Tanah longsor', 'Memantau pembersihan material longsor di Kampar dan Magelang.'),
     ]
     dk.PERINGATAN_KET = True
-    dk.RES_T = 1380000
+    dk.RES_T = 1520000
     dk.PERINGATAN_BARIS = [
         (
             'hujansolid_oranye',
             'Hujan lebat',
-            'Aceh, Sumut, Jatim, NTT,\nKalbar, Kalteng, Sulut, Sulteng,\nSulbar, Sulsel, Papua Selatan',
+            'Aceh, Sumut, Jatim, NTT, Kalbar,\nKalteng, Sulut, Sulteng, Sulbar,\nSulsel, Papua Selatan',
             'Siaga',
             'oranye',
             '4–6 Desember',
@@ -184,7 +178,7 @@ if AWAL and ALT2:
         (
             'anginsolid_oranye',
             'Angin kencang',
-            'Kep. Babel, Banten,\nBali, NTB',
+            'Babel, Banten, Bali, NTB',
             'Berpotensi',
             'oranye',
             '4–6 Desember',
@@ -201,7 +195,7 @@ if AWAL and ALT2:
 
     def _judul_jenis(a):
         nm_ = lambda j: 'kekeringan' if j == 'kekeringan' else (lambda v: v[0][0].lower() + v[0][1:])(harian.JENIS_LAIN[j])
-        urut_ = ['banjir', 'cuaca', 'kekeringan'] + [j for j in harian.JENIS_LAIN if j not in ('banjir', 'cuaca')]
+        urut_ = ['banjir', 'cuaca', 'kekeringan'] + [j for j in harian.JENIS_LAIN if j not in ('banjir', 'cuaca', 'lainnya')] + ['lainnya']
         hit_ = [(n_, nm_(j)) for j in urut_ for n_ in [sum(1 for x in D['kejadian'] if x['jenis'] == j)] if n_]
         o_ = [(a[0][0].rstrip(': ') + ': Terdapat ', *a[0][1:]), a[1], (' kejadian bencana dengan rincian ', *a[0][1:])]
         for i_, (n_, l_) in enumerate(hit_):
@@ -214,6 +208,9 @@ if AWAL and ALT2:
     _jx = dk.judul_xml
     dk.judul_xml = lambda j_, sz_: _jx(j_, min(sz_, 1800))
 
+sys.path.insert(0, S)
+import info3
+info3.pasang(harian, lambda j: 'awas_putih' if j == 'lainnya' else harian.JENIS_LAIN[j][1] + '_putih')
 _ib = harian.Deck.info_bencana
 
 
@@ -243,12 +240,9 @@ harian.Deck.info_bencana = _info_gabung
 
 sys.path.insert(0, S)
 import rincian, omc_buat
-rincian.TANPA_DAMPAK = True
 
-_TIMPA = {}   # 3 Des pemilik: kolom dampak dan kerusakan dihapus (TANPA_DAMPAK)
+_TIMPA = {}
 _isi_r = rincian.siapkan(_WA_TEKS, _TIMPA)
-
-
 for x in D['kejadian']:
     a_ = x.get('angka') or {}
     if not a_.get('kk') and not a_.get('meninggal') and not x.get('dampak_pil'):
@@ -286,7 +280,7 @@ dk.HAL_TAMBAH = [
     ),
     (
         [
-            ('Operasi modifikasi cuaca pengurangan curah hujan Aceh: ', harian.INK, True),
+            ('Operasi modifikasi cuaca Aceh: ', harian.INK, True),
             ('5 sorti', harian.ORG, True),
             (' dan ', harian.INK, True),
             ('4.600 kg bahan semai', harian.ORG, True),
@@ -302,7 +296,7 @@ dk.POSISI_DARAT = {
     '32': (107.40, -7.20),
     '33': (108.95, -6.95),
     '34': (109.15, -8.35),
-    '35': (111.45, -7.15),
+    '35': (112.45, -7.50),
 }
 dk.LABEL_URUT = {'32': ['bawah'], '33': ['atas'], '34': ['bawah'], '35': ['atas']}
 
@@ -316,17 +310,17 @@ from pptx import Presentation as _P
 _hal = {i + 1: ' '.join(sh.text_frame.text for sh in sl.shapes if sh.has_text_frame) for i, sl in enumerate(_P(nama).slides)}
 H_RING = next(i for i, t in _hal.items() if 'INFORMASI BENCANA' in t)
 H_RINC = next(i for i, t in _hal.items() if 'RINCIAN LOKASI KEJADIAN' in t)
-H_OMCA = next(i for i, t in _hal.items() if 'curah hujan Aceh' in t)
+H_OMCA = next(i for i, t in _hal.items() if 'modifikasi cuaca Aceh' in t)
 H_SIAGA = next(i for i, t in _hal.items() if 'Status siaga bencana' in t)
 print('halaman generator: ringkasan', H_RING, 'rincian', H_RINC, 'omc aceh', H_OMCA, 'status siaga', H_SIAGA)
 
 SK = 'Laporan Harian Dit. Koordalops BNPB, 3 Des 2026 07.00 s.d. 4 Des 2026 07.00 WIB'
 SR = {'sumber': SK + '; BMKG & PVMBG, 4 Des 2026 06.00 WIB'}
-SOMCA = {'sumber': 'Tim Pendampingan OMC Aceh (Posko Bandara SIM & Lanud Soewondo), laporan 3 Des 2026; hujan model ECMWF IFS (Open-Meteo), 3 Des 2026'}
+SOMCA = {'sumber': 'Tim Pendampingan OMC Aceh (Posko Bandara SIM & Lanud Soewondo), 3 Des 2026; infografis OMC Aceh, 3 Des 2026'}
 SV = {'sumber': 'PVMBG Badan Geologi, 4 Des 2026 06.00 WIB; definisi status Permen ESDM 15/2011'}
 B_R = {'judul': 'Ringkasan Situasi', 'label': 'Ringkasan', 'halaman_tetap': [1]}
 B_D = {'judul': 'Rincian Lokasi', 'label': 'Rincian lokasi', 'halaman_tetap': [2]}
-B_OA = {'judul': 'Operasi Modifikasi Cuaca', 'label': 'OMC', 'halaman_tetap': [3]}
+B_OA = {'judul': 'OMC', 'label': 'OMC', 'halaman_tetap': [3]}   # grup 3 Des: indikator slide OMC jadi satu "OMC"
 B_S = {'judul': 'Status Siaga Bencana', 'label': 'Status siaga', 'halaman_tetap': [4]}
 
 lewat_deck.bingkai(

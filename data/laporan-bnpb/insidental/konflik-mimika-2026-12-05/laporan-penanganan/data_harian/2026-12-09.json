@@ -1,0 +1,2107 @@
+{
+ "_catatan": "Angka harian Bencana Sosial Tanah Papua. Sumber: Update Data Dampak Kogabwilhan III, Sabtu 5 Desember 2026 pukul 06.00 WIT (berkas sumber hanya lokal di ../masukan, di-gitignore). null = tidak tercantum di sumber, tidak pernah ditulis 0. Rincian gelar pasukan per pos sengaja tidak disalin. 7 Desember: data dampak tetap Kogab 5 Desember (belum ada pembaruan); distribusi dari laporan Dir PLP 7 Desember 16.00 WIB; permohonan dari surat BPBD Prov Papua Tengah 7 Desember dan BPBD Intan Jaya 4 Desember. Data 8 Desember: SK status dan surat Papua Barat Daya, surat Bupati Jayawijaya, laporan Tim D3 BNPB dan progres logistik 8 Desember pukul 20.00 WIB. Data 9 Desember: SK dan surat Bupati Pegunungan Bintang 8 Desember (pengungsi, kerusakan), kaji cepat Tim BNPB pengungsi Jayapura 9 Desember pukul 12.00 WIT, surat Sekda Papua Barat Daya 9 Desember. Tambrauw dihapus: BPBD Papua Barat Daya 9 Desember menyatakan tidak terdampak. Pengungsi Jayapura 2.841 ditampilkan di catatan, belum masuk jumlah. Pemilik 9 Desember: bila sumber berbeda, pakai angka terbesar; Tambrauw kembali ke angka Kogab (204), pengungsi Jayapura 2.841 masuk jumlah.",
+ "kode": "091226",
+ "tanggal_panjang": "9 Desember 2026",
+ "jam_update": "06.00 WIT",
+ "korban_aparat": {
+  "md": "1 TNI dan 1 Polri",
+  "luka": "4 TNI dan 10 Polri"
+ },
+ "wilayah": [
+  {
+   "prov": "Papua Pegunungan",
+   "nama": "Jayawijaya",
+   "kab": [
+    "Jayawijaya"
+   ],
+   "md": 39,
+   "luka": 31,
+   "pengungsi": 15481,
+   "bangunan": 100,
+   "kendaraan": 200,
+   "rinci": {
+    "kejadian": "Bacok, tusuk, panah, dan benda tumpul, korban termasuk balita",
+    "aparat": "1 TNI meninggal dan 1 TNI luka",
+    "penampungan": "Polres Jayawijaya, Kodim 1702, gereja, masjid, dan tempat pengungsian mandiri",
+    "rusak": [
+     [
+      "Jayawijaya",
+      100,
+      50,
+      150,
+      "rumah dan kios di 5 lokasi, gereja Tolmis"
+     ]
+    ],
+    "evakuasi": "534 warga dan 20 jenazah, 3–4 Desember, Hercules TNI AU dan Lion Air",
+    "penanganan": "Evakuasi udara 534 warga dan 20 jenazah, tim kesehatan di RSUD Wamena, 4 dapur lapangan melayani 5.138 pengungsi"
+   }
+  },
+  {
+   "prov": "Papua Pegunungan",
+   "nama": "Nduga",
+   "kab": [
+    "Nduga"
+   ],
+   "md": 4,
+   "luka": null,
+   "pengungsi": 633,
+   "bangunan": 0,
+   "kendaraan": 0,
+   "rinci": {
+    "kejadian": "Pembacokan oleh orang tak dikenal di Bundaran Salib Kenyam",
+    "aparat": "",
+    "penampungan": "Makodim 1706/Nduga dan Polres Nduga",
+    "rusak": [
+     [
+      "Nduga",
+      0,
+      0,
+      0,
+      "laporan menulis bangunan terbakar, jumlah tercatat 0"
+     ]
+    ],
+    "evakuasi": "4 jenazah, 2 Desember, Smart Air ke Timika",
+    "penanganan": "Evakuasi 4 jenazah ke Timika, bantuan Kemhan dan Kementan disalurkan lewat Timika"
+   }
+  },
+  {
+   "prov": "Papua Pegunungan",
+   "nama": "Pegunungan Bintang",
+   "kab": [
+    "Pegunungan Bintang"
+   ],
+   "md": null,
+   "luka": 2,
+   "pengungsi": 776,
+   "bangunan": 136,
+   "kendaraan": 33,
+   "rinci": {
+    "kejadian": "Pembakaran dan perusakan kios dan ruko di Jalan Balusu dan Pasar Baru, Oksibil, 2 Desember",
+    "aparat": "1 TNI luka",
+    "penampungan": "7 titik lokasi pengungsian di Distrik Oksibil",
+    "rusak": [
+     [
+      "Pegunungan Bintang",
+      136,
+      2,
+      31,
+      "kios, ruko, bengkel, dan 4 rumah dinas Bank Papua, kerugian sekitar Rp35 miliar"
+     ]
+    ],
+    "evakuasi": "30 warga, 3–4 Desember, CASA TNI AU",
+    "penanganan": "Evakuasi udara 30 warga, bantuan Kemhan dan Kementan disalurkan lewat Jayapura"
+   }
+  },
+  {
+   "prov": "Papua",
+   "nama": "Kota dan Kabupaten Jayapura",
+   "kab": [
+    "Kota Jayapura",
+    "Jayapura"
+   ],
+   "md": 6,
+   "luka": null,
+   "pengungsi": 2841,
+   "bangunan": 7,
+   "kendaraan": 0,
+   "rinci": {
+    "kejadian": "Pembacokan dan pembakaran rumah (Perumnas III Wamena), 1 anggota Polri meninggal karena serangan jantung saat evakuasi korban",
+    "aparat": "",
+    "penampungan": "Posko Tongkonan Kotaraja (1.027 orang), Posko Tabita Sentani (806 orang), Pos Auri (604 orang), Gedung Dinas Sosial (178 orang), Masjid Al-Aqsa (176 orang), Gedung Wale Wangko Entrop (50 orang), GOR Waringin",
+    "rusak": [
+     [
+      "Kota Jayapura",
+      7,
+      0,
+      0,
+      "Waena, USTJ, dan Angkasapura"
+     ],
+     [
+      "Jayapura",
+      null,
+      null,
+      null,
+      ""
+     ]
+    ],
+    "evakuasi": "3 jenazah, 3 Desember, Batik Air",
+    "penanganan": "Evakuasi 3 jenazah, dokter spesialis siaga di RS Jayapura"
+   }
+  },
+  {
+   "prov": "Papua Barat",
+   "nama": "Manokwari dan Teluk Bintuni",
+   "kab": [
+    "Manokwari",
+    "Teluk Bintuni"
+   ],
+   "md": 4,
+   "luka": 13,
+   "pengungsi": 116,
+   "bangunan": 26,
+   "kendaraan": 13,
+   "rinci": {
+    "kejadian": "Perusakan ruko, Polsek Amban, dan 2 unit mobil",
+    "aparat": "5 Polri luka",
+    "penampungan": "Makodam (37 orang) dan Kodim Manokwari (79 orang)",
+    "rusak": [
+     [
+      "Manokwari",
+      23,
+      6,
+      7,
+      "ruko, kios, Polsek Amban"
+     ],
+     [
+      "Teluk Bintuni",
+      3,
+      0,
+      0,
+      "pertokoan"
+     ]
+    ],
+    "evakuasi": "",
+    "per_kab": {
+     "Manokwari": {
+      "pengungsi": 116,
+      "penampungan": "Makodam (37 orang) dan Kodim Manokwari (79 orang)"
+     },
+     "Teluk Bintuni": {
+      "pengungsi": null,
+      "penampungan": ""
+     }
+    },
+    "penanganan": ""
+   }
+  },
+  {
+   "prov": "Papua Barat",
+   "nama": "Kaimana",
+   "kab": [
+    "Kaimana"
+   ],
+   "md": null,
+   "luka": null,
+   "pengungsi": 104,
+   "bangunan": 59,
+   "kendaraan": 0,
+   "rinci": {
+    "kejadian": "",
+    "aparat": "",
+    "penampungan": "Yon TP 864 (23 orang), Yon 764 (11 orang), dan Polres Kaimana (70 orang)",
+    "rusak": [
+     [
+      "Kaimana",
+      59,
+      0,
+      0,
+      "pertokoan dan kios"
+     ]
+    ],
+    "evakuasi": "",
+    "penanganan": ""
+   }
+  },
+  {
+   "prov": "Papua Barat Daya",
+   "nama": "Kota Sorong dan Sorong Selatan",
+   "kab": [
+    "Kota Sorong",
+    "Sorong Selatan"
+   ],
+   "md": 2,
+   "luka": 31,
+   "pengungsi": 619,
+   "bangunan": 111,
+   "kendaraan": 28,
+   "rinci": {
+    "kejadian": "Bakar ban, pemalangan jalan, dan pembakaran perumahan Polres Sorong Selatan",
+    "aparat": "5 Polri luka",
+    "penampungan": "Sorong Selatan: Koramil 01 Teminabuan (102 orang), MA 807 (250 orang), rumah warga (135 orang), Lapangan Futsal Karaka (132 orang)",
+    "rusak": [
+     [
+      "Kota Sorong",
+      93,
+      10,
+      15,
+      "pos lantas dan ruko"
+     ],
+     [
+      "Sorong Selatan",
+      18,
+      3,
+      0,
+      "perumahan Polres, jumlah masih didalami"
+     ]
+    ],
+    "evakuasi": "",
+    "per_kab": {
+     "Kota Sorong": {
+      "pengungsi": null,
+      "penampungan": ""
+     },
+     "Sorong Selatan": {
+      "pengungsi": 619,
+      "penampungan": "Koramil 01 Teminabuan (102 orang), MA 807 (250 orang), rumah warga (135 orang), Lapangan Futsal Karaka (132 orang)"
+     }
+    },
+    "penanganan": ""
+   }
+  },
+  {
+   "prov": "Papua Barat Daya",
+   "nama": "Sorong",
+   "kab": [
+    "Sorong"
+   ],
+   "md": null,
+   "luka": null,
+   "pengungsi": null,
+   "bangunan": 9,
+   "kendaraan": 7,
+   "rinci": {
+    "kejadian": "",
+    "aparat": "",
+    "penampungan": "",
+    "rusak": [
+     [
+      "Sorong",
+      9,
+      1,
+      6,
+      "ruko dan warung"
+     ]
+    ],
+    "evakuasi": "",
+    "penanganan": ""
+   }
+  },
+  {
+   "prov": "Papua Barat Daya",
+   "nama": "Maybrat",
+   "kab": [
+    "Maybrat"
+   ],
+   "md": null,
+   "luka": null,
+   "pengungsi": null,
+   "bangunan": 5,
+   "kendaraan": 0,
+   "rinci": {
+    "kejadian": "",
+    "aparat": "",
+    "penampungan": "",
+    "rusak": [
+     [
+      "Maybrat",
+      5,
+      0,
+      0,
+      "4 rumah dinas Koramil dan 1 gereja"
+     ]
+    ],
+    "evakuasi": "",
+    "penanganan": ""
+   }
+  },
+  {
+   "prov": "Papua Barat Daya",
+   "nama": "Tambrauw",
+   "kab": [
+    "Tambrauw"
+   ],
+   "md": null,
+   "luka": null,
+   "pengungsi": 204,
+   "bangunan": 0,
+   "kendaraan": 0,
+   "rinci": {
+    "kejadian": "",
+    "aparat": "",
+    "penampungan": "Kodim Tambrauw (204 orang)",
+    "rusak": [
+     [
+      "Tambrauw",
+      0,
+      0,
+      0,
+      "nihil"
+     ]
+    ],
+    "evakuasi": "",
+    "penanganan": ""
+   }
+  },
+  {
+   "prov": "Papua Tengah",
+   "nama": "Nabire",
+   "kab": [
+    "Nabire"
+   ],
+   "md": 4,
+   "luka": 15,
+   "pengungsi": 1663,
+   "bangunan": 90,
+   "kendaraan": 97,
+   "rinci": {
+    "kejadian": "Kerusuhan di Pasar Karang, Andaman, Kalibobo, dan Wonorejo",
+    "aparat": "",
+    "penampungan": "Makodam (36 orang), Makorem 173 (49 orang), Makodim 1705 (41 orang), Mayonif 753 (957 orang), Mapolres Nabire (580 orang)",
+    "rusak": [
+     [
+      "Nabire",
+      90,
+      16,
+      81,
+      "rumah huni, kios dan ruko, beberapa fasilitas umum"
+     ]
+    ],
+    "evakuasi": "",
+    "penanganan": "Status tanggap darurat kabupaten 2–15 Desember dan provinsi 3–9 Desember, Forkopimda sepakati 6 langkah keamanan termasuk pembatasan aktivitas mulai 20.00 WIT"
+   }
+  },
+  {
+   "prov": "Papua Tengah",
+   "nama": "Mimika",
+   "kab": [
+    "Mimika"
+   ],
+   "md": 3,
+   "luka": 12,
+   "pengungsi": null,
+   "bangunan": 14,
+   "kendaraan": 11,
+   "rinci": {
+    "kejadian": "Kerusuhan di KM 10 dan SP 2",
+    "aparat": "2 TNI luka",
+    "penampungan": "",
+    "rusak": [
+     [
+      "Mimika",
+      14,
+      4,
+      7,
+      "kendaraan dibakar dan dirusak"
+     ]
+    ],
+    "evakuasi": "",
+    "penanganan": "Masuk status tanggap darurat Provinsi Papua Tengah 3–9 Desember"
+   }
+  }
+ ],
+ "nihil": [
+  "Papua Selatan"
+ ],
+ "evakuasi": [
+  {
+   "asal": "Jayawijaya (Wamena)",
+   "tanggal": "3–4 Desember",
+   "angkutan": "Hercules TNI AU, Lion Air",
+   "warga": 534,
+   "jenazah": 20
+  },
+  {
+   "asal": "Pegunungan Bintang (Oksibil)",
+   "tanggal": "3–4 Desember",
+   "angkutan": "CASA TNI AU",
+   "warga": 30,
+   "jenazah": null
+  },
+  {
+   "asal": "Nduga (Kenyam)",
+   "tanggal": "2 Desember",
+   "angkutan": "Smart Air",
+   "warga": null,
+   "jenazah": 4
+  },
+  {
+   "asal": "Kota Jayapura",
+   "tanggal": "3 Desember",
+   "angkutan": "Batik Air",
+   "warga": null,
+   "jenazah": 3
+  }
+ ],
+ "layanan": [
+  [
+   "kesehatan",
+   "Kesehatan",
+   "Yonkes 2 Kostrad dan Kesdam XVII/Cenderawasih di RSUD Wamena dan poliklinik Kodim, dokter spesialis siaga di RS Jayapura"
+  ],
+  [
+   "lucide:cooking-pot",
+   "Dapur lapangan",
+   "4 dapur lapangan Yonbekang 2 Kostrad (100 personel) di Kodim 1702/Jayawijaya melayani 5.138 pengungsi"
+  ],
+  [
+   "lucide:package",
+   "Bantuan Kemhan dan Kementan",
+   "Sudah tiba di Wamena, disalurkan ke Nduga lewat Timika dan ke Pegunungan Bintang lewat Jayapura"
+  ],
+  [
+   "lucide:clipboard-check",
+   "Pendataan pengungsi",
+   "Tim BNPB mendata pengungsi di 7 lokasi di Jayapura, terbanyak di Posko Tongkonan Kotaraja dan Posko Tabita Sentani"
+  ],
+  [
+   "lucide:map-pin",
+   "Titik serah logistik",
+   "Jayawijaya di Gudang Pemda samping Lanud Wamena, Provinsi Papua Pegunungan di Kantor BPBD Jalan Bhayangkara"
+  ]
+ ],
+ "dapur": 4,
+ "dilayani_dapur": 5138,
+ "personel_tni": 7755,
+ "nihil_ket": {
+  "Papua Selatan": "Kondusif, nihil korban, pengungsi, dan kerusakan di seluruh kabupaten"
+ },
+ "lokasi_penampungan": 25,
+ "sumber_tanggal": "5 Desember 2026",
+ "sebab_md": "62 orang meninggal dunia terdiri atas 59 orang akibat kerusuhan dan 3 orang akibat penembakan",
+ "keamanan_nabire": [
+  "Penghentian sementara penjualan BBM eceran",
+  "Penutupan sementara penjualan minuman keras dan spiritus",
+  "Pembentukan pos keamanan di lingkungan",
+  "Larangan mobilisasi massa",
+  "Pembatasan aktivitas masyarakat mulai pukul 20.00 WIT",
+  "Penindakan aksi anarkis dan pihak yang melindungi pelakunya"
+ ],
+ "logistik": {
+  "tanggal": "6 Desember 2026",
+  "padang": {
+   "nama": "Gudang UPT Padang",
+   "angkut": "pesawat kargo lewat Jayapura",
+   "prov": [
+    "Papua Pegunungan",
+    "Papua Barat",
+    "Papua Barat Daya",
+    "Papua Tengah"
+   ],
+   "barang": [
+    [
+     "Celana panjang",
+     "lembar",
+     [
+      200,
+      60,
+      60,
+      200
+     ]
+    ],
+    [
+     "Matras",
+     "lembar",
+     [
+      2500,
+      500,
+      300,
+      1600
+     ]
+    ],
+    [
+     "Pakaian dalam pria",
+     "pcs",
+     [
+      200,
+      100,
+      100,
+      167
+     ]
+    ],
+    [
+     "Pakaian pria",
+     "pcs",
+     [
+      540,
+      100,
+      62,
+      330
+     ]
+    ],
+    [
+     "Pakaian wanita",
+     "pcs",
+     [
+      757,
+      146,
+      87,
+      466
+     ]
+    ],
+    [
+     "Velbed",
+     "unit",
+     [
+      456,
+      88,
+      52,
+      280
+     ]
+    ],
+    [
+     "Handuk",
+     "lembar",
+     [
+      1000,
+      200,
+      100,
+      610
+     ]
+    ],
+    [
+     "Kaos jersey",
+     "pcs",
+     [
+      180,
+      50,
+      50,
+      100
+     ]
+    ],
+    [
+     "Pakaian anak",
+     "pcs",
+     [
+      650,
+      120,
+      86,
+      400
+     ]
+    ],
+    [
+     "Pakaian dalam wanita",
+     "pcs",
+     [
+      650,
+      180,
+      88,
+      600
+     ]
+    ],
+    [
+     "Pakaian dewasa",
+     "pcs",
+     [
+      50,
+      10,
+      10,
+      30
+     ]
+    ],
+    [
+     "Kelambu",
+     "lembar",
+     [
+      237,
+      46,
+      27,
+      146
+     ]
+    ],
+    [
+     "Kasur busa kecil",
+     "lembar",
+     [
+      1731,
+      333,
+      199,
+      1065
+     ]
+    ],
+    [
+     "Kasur lipat",
+     "lembar",
+     [
+      731,
+      140,
+      81,
+      450
+     ]
+    ],
+    [
+     "Kaos BNPB",
+     "pcs",
+     [
+      600,
+      100,
+      84,
+      400
+     ]
+    ],
+    [
+     "Obat-obatan",
+     "paket",
+     [
+      400,
+      80,
+      70,
+      250
+     ]
+    ],
+    [
+     "Tenda keluarga",
+     "set",
+     [
+      164,
+      32,
+      19,
+      101
+     ]
+    ],
+    [
+     "Masker",
+     "kotak",
+     [
+      5200,
+      1000,
+      700,
+      3100
+     ]
+    ]
+   ]
+  },
+  "jatiasih": {
+   "nama": "Gudang Jatiasih",
+   "angkut": "pesawat kargo dari Halim dan Cengkareng lewat Jayapura",
+   "kolom": [
+    [
+     "TENDA",
+     "UNIT"
+    ],
+    [
+     "TERPAL",
+     "LEMBAR"
+    ],
+    [
+     "SELIMUT",
+     "LEMBAR"
+    ],
+    [
+     "MATRAS",
+     "LEMBAR"
+    ],
+    [
+     "KASUR LIPAT",
+     "LEMBAR"
+    ],
+    [
+     "FAMILY KIT",
+     "PAKET"
+    ],
+    [
+     "MASKER",
+     "LEMBAR"
+    ]
+   ],
+   "baris": [
+    [
+     "Papua Barat Daya",
+     "Tingkat provinsi",
+     [
+      4,
+      120,
+      160,
+      180,
+      60,
+      60,
+      400
+     ]
+    ],
+    [
+     "Papua Barat Daya",
+     "Kota Sorong",
+     [
+      null,
+      80,
+      120,
+      120,
+      45,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Barat Daya",
+     "Sorong",
+     [
+      4,
+      80,
+      120,
+      120,
+      45,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Barat Daya",
+     "Sorong Selatan",
+     [
+      null,
+      80,
+      120,
+      120,
+      85,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Barat Daya",
+     "Maybrat",
+     [
+      null,
+      80,
+      120,
+      120,
+      45,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Barat Daya",
+     "Tambrauw",
+     [
+      null,
+      80,
+      240,
+      210,
+      205,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Barat",
+     "Tingkat provinsi",
+     [
+      7,
+      160,
+      200,
+      210,
+      75,
+      90,
+      400
+     ]
+    ],
+    [
+     "Papua Barat",
+     "Manokwari",
+     [
+      null,
+      80,
+      200,
+      210,
+      200,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Barat",
+     "Manokwari Selatan",
+     [
+      null,
+      80,
+      160,
+      180,
+      155,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Barat",
+     "Kaimana",
+     [
+      null,
+      80,
+      160,
+      150,
+      130,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Tengah",
+     "Tingkat provinsi",
+     [
+      21,
+      120,
+      160,
+      180,
+      60,
+      60,
+      400
+     ]
+    ],
+    [
+     "Papua Tengah",
+     "Paniai",
+     [
+      null,
+      80,
+      120,
+      120,
+      45,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Tengah",
+     "Nabire",
+     [
+      null,
+      390,
+      1560,
+      1530,
+      1530,
+      390,
+      null
+     ]
+    ],
+    [
+     "Papua Tengah",
+     "Mimika",
+     [
+      null,
+      80,
+      120,
+      120,
+      45,
+      60,
+      null
+     ]
+    ],
+    [
+     "Papua Pegunungan",
+     "Tingkat provinsi",
+     [
+      37,
+      200,
+      280,
+      300,
+      105,
+      120,
+      400
+     ]
+    ],
+    [
+     "Papua Pegunungan",
+     "Jayawijaya",
+     [
+      null,
+      500,
+      2000,
+      2010,
+      2000,
+      150,
+      null
+     ]
+    ],
+    [
+     "Papua",
+     "Tingkat provinsi",
+     [
+      4,
+      120,
+      160,
+      180,
+      60,
+      60,
+      400
+     ]
+    ],
+    [
+     "Papua",
+     "Kota Jayapura",
+     [
+      null,
+      60,
+      80,
+      90,
+      30,
+      30,
+      null
+     ]
+    ]
+   ]
+  },
+  "foto": [
+   "foto-logistik-tiba-jayapura-tl.jpg",
+   "foto-logistik-tiba-jayapura-tr.jpg",
+   "foto-logistik-tiba-jayapura-bl.jpg"
+  ],
+  "distribusi": {
+   "jam": "7 Desember 2026 pukul 16.00 WIB",
+   "barang": "tenda pengungsi",
+   "baris": [
+    [
+     "Papua Pegunungan",
+     37,
+     20,
+     11,
+     "Express Cargo Airlines"
+    ],
+    [
+     "Papua Tengah",
+     21,
+     21,
+     0,
+     "Airnesia, Express Cargo Airlines"
+    ],
+    [
+     "Papua Barat",
+     7,
+     7,
+     0,
+     "Express Cargo Airlines"
+    ],
+    [
+     "Papua",
+     4,
+     4,
+     0,
+     "Airnesia"
+    ],
+    [
+     "Papua Barat Daya",
+     4,
+     4,
+     0,
+     "Airnesia"
+    ]
+   ],
+   "catatan": "Kiriman transit di Bandara Sentani sebelum diteruskan ke provinsi tujuan. Matras, pakaian, obat, dan velbed dari Gudang UPT Padang menyusul dengan Rimbun Air."
+  },
+  "padang_kirim": {
+   "jam": "7 Desember 2026",
+   "per_kab": {
+    "Jayawijaya": {
+     "prov": "Papua Pegunungan",
+     "matras": 2000,
+     "velbed": 356,
+     "pakaian": 3000,
+     "obat": 300,
+     "kasur": 907,
+     "tenda_kel": null,
+     "masker": null
+    },
+    "Nduga": {
+     "prov": "Papua Pegunungan",
+     "matras": 500,
+     "velbed": 100,
+     "pakaian": 827,
+     "obat": 100,
+     "kasur": null,
+     "tenda_kel": null,
+     "masker": null
+    },
+    "Manokwari": {
+     "prov": "Papua Barat",
+     "matras": 210,
+     "velbed": 36,
+     "pakaian": 356,
+     "obat": 33,
+     "kasur": null,
+     "tenda_kel": null,
+     "masker": null
+    },
+    "Manokwari Selatan": {
+     "prov": "Papua Barat",
+     "matras": 160,
+     "velbed": 28,
+     "pakaian": 279,
+     "obat": 26,
+     "kasur": null,
+     "tenda_kel": null,
+     "masker": null
+    },
+    "Kaimana": {
+     "prov": "Papua Barat",
+     "matras": 130,
+     "velbed": 23,
+     "pakaian": 226,
+     "obat": 21,
+     "kasur": null,
+     "tenda_kel": null,
+     "masker": null
+    },
+    "Sorong Selatan": {
+     "prov": "Papua Barat Daya",
+     "matras": 85,
+     "velbed": 15,
+     "pakaian": 178,
+     "obat": 20,
+     "kasur": null,
+     "tenda_kel": null,
+     "masker": null
+    },
+    "Tambrauw": {
+     "prov": "Papua Barat Daya",
+     "matras": 215,
+     "velbed": 37,
+     "pakaian": 449,
+     "obat": 50,
+     "kasur": 200,
+     "tenda_kel": null,
+     "masker": 500
+    },
+    "Nabire": {
+     "prov": "Papua Tengah",
+     "matras": 1600,
+     "velbed": 246,
+     "pakaian": 2529,
+     "obat": 250,
+     "kasur": 120,
+     "tenda_kel": null,
+     "masker": null
+    }
+   },
+   "rencana_berikut": {
+    "tanggal": "8 Desember",
+    "per_kab": {
+     "Jayawijaya": {
+      "prov": "Papua Pegunungan",
+      "kasur": 1068,
+      "tenda_kel": 132,
+      "masker": 4100
+     },
+     "Nduga": {
+      "prov": "Papua Pegunungan",
+      "kasur": 486,
+      "tenda_kel": 32,
+      "masker": 1100
+     },
+     "Manokwari": {
+      "prov": "Papua Barat",
+      "kasur": 195,
+      "tenda_kel": 13,
+      "masker": 412
+     },
+     "Manokwari Selatan": {
+      "prov": "Papua Barat",
+      "kasur": 153,
+      "tenda_kel": 10,
+      "masker": 324
+     },
+     "Kaimana": {
+      "prov": "Papua Barat",
+      "kasur": 125,
+      "tenda_kel": 9,
+      "masker": 264
+     },
+     "Sorong Selatan": {
+      "prov": "Papua Barat Daya",
+      "kasur": 80,
+      "tenda_kel": 5,
+      "masker": 200
+     },
+     "Tambrauw": {
+      "prov": "Papua Barat Daya",
+      "kasur": 200,
+      "tenda_kel": 14,
+      "masker": 500
+     },
+     "Nabire": {
+      "prov": "Papua Tengah",
+      "kasur": 1395,
+      "tenda_kel": 101,
+      "masker": 3100
+     }
+    }
+   }
+  },
+  "foto_tanggal": "2026-12-08",
+  "foto_judul": "Bantuan tiba di gudang Jayapura",
+  "foto_meta": "8 Desember",
+  "progres": {
+   "jam": "8 Desember 2026 pukul 20.00 WIB",
+   "baris": [
+    [
+     "tiba",
+     "Provinsi Papua",
+     "Papua",
+     {
+      "tenda_p": 4
+     }
+    ],
+    [
+     "wamena",
+     "Provinsi Papua Pegunungan",
+     "Papua Pegunungan",
+     {
+      "tenda_p": 20
+     }
+    ],
+    [
+     "wamena",
+     "Masjid Al-Mustaqin",
+     "Papua Pegunungan",
+     {
+      "pembalut": 795,
+      "susu": 225
+     }
+    ],
+    [
+     "wamena",
+     "Batalion 756 Wamena",
+     "Papua Pegunungan",
+     {
+      "pembalut": 150,
+      "susu": 45
+     }
+    ],
+    [
+     "wamena",
+     "Gereja GKI Efata",
+     "Papua Pegunungan",
+     {
+      "pembalut": 105,
+      "susu": 31
+     }
+    ],
+    [
+     "wamena",
+     "Masjid Serbaguna Lasmi Ningsih",
+     "Papua Pegunungan",
+     {
+      "pembalut": 45,
+      "susu": 13
+     }
+    ],
+    [
+     "wamena",
+     "Gereja GKI Home Home",
+     "Papua Pegunungan",
+     {
+      "pembalut": 40,
+      "susu": 32
+     }
+    ],
+    [
+     "wamena",
+     "Kotis Brimob Kompi 4 Wamena",
+     "Papua Pegunungan",
+     {
+      "pembalut": 120,
+      "susu": 45
+     }
+    ],
+    [
+     "wamena",
+     "Gereja GKI Betlehem Yalimo",
+     "Papua Pegunungan",
+     {
+      "pembalut": 831,
+      "susu": 157
+     }
+    ],
+    [
+     "wamena",
+     "Polres Jayawijaya",
+     "Papua Pegunungan",
+     {
+      "pembalut": 3840,
+      "susu": 408
+     }
+    ],
+    [
+     "wamena",
+     "Gereja Katolik Kristus Jaya",
+     "Papua Pegunungan",
+     {
+      "pembalut": 189,
+      "susu": 58
+     }
+    ],
+    [
+     "wamena",
+     "Polsek Wamena Kota",
+     "Papua Pegunungan",
+     {
+      "pembalut": 198,
+      "susu": 63
+     }
+    ],
+    [
+     "wamena",
+     "Aula Lapas Kelas IIB Wamena",
+     "Papua Pegunungan",
+     {
+      "pembalut": 120,
+      "susu": 38
+     }
+    ],
+    [
+     "wamena",
+     "Koramil Jayawijaya",
+     "Papua Pegunungan",
+     {
+      "pembalut": 120,
+      "susu": 38
+     }
+    ],
+    [
+     "wamena",
+     "Denpom Jayawijaya",
+     "Papua Pegunungan",
+     {
+      "pembalut": 228,
+      "susu": 66
+     }
+    ],
+    [
+     "wamena",
+     "Kodim 1702",
+     "Papua Pegunungan",
+     {
+      "pembalut": 42,
+      "susu": 33
+     }
+    ],
+    [
+     "wamena",
+     "Kabupaten Jayawijaya",
+     "Papua Pegunungan",
+     {
+      "pembalut": 1500,
+      "susu": 450
+     }
+    ],
+    [
+     "jpr",
+     "Nduga",
+     "Papua Pegunungan",
+     {
+      "pembalut": 363,
+      "susu": 109
+     }
+    ],
+    [
+     "jpr",
+     "Nabire",
+     "Papua Tengah",
+     {
+      "pembalut": 1146,
+      "susu": 109
+     }
+    ],
+    [
+     "jpr",
+     "Sorong Selatan",
+     "Papua Barat Daya",
+     {
+      "pembalut": 60,
+      "susu": 18
+     }
+    ],
+    [
+     "jpr",
+     "Manokwari",
+     "Papua Barat",
+     {
+      "pembalut": 264,
+      "susu": 68
+     }
+    ],
+    [
+     "jpr",
+     "Tambrauw",
+     "Papua Barat Daya",
+     {
+      "pembalut": 153,
+      "susu": 46
+     }
+    ],
+    [
+     "jpr",
+     "Provinsi Papua Tengah",
+     "Papua Tengah",
+     {
+      "tenda_p": 21
+     }
+    ],
+    [
+     "jpr",
+     "Provinsi Papua Barat Daya",
+     "Papua Barat Daya",
+     {
+      "tenda_p": 4
+     }
+    ],
+    [
+     "jpr",
+     "Provinsi Papua Barat",
+     "Papua Barat",
+     {
+      "tenda_p": 7
+     }
+    ],
+    [
+     "jpr",
+     "Provinsi Papua Pegunungan",
+     "Papua Pegunungan",
+     {
+      "tenda_p": 7
+     }
+    ],
+    [
+     "jpr",
+     "Sorong",
+     "Papua Barat Daya",
+     {
+      "tenda_p": 4
+     }
+    ],
+    [
+     "jpr",
+     "Sorong Selatan",
+     "Papua Barat Daya",
+     {
+      "matras": 85,
+      "velbed": 15,
+      "obat": 20,
+      "handuk": 28,
+      "kelambu": 8,
+      "pakaian": 178
+     }
+    ],
+    [
+     "jpr",
+     "Nabire",
+     "Papua Tengah",
+     {
+      "matras": 1600,
+      "velbed": 246,
+      "obat": 250,
+      "handuk": 610,
+      "kelambu": 146,
+      "pakaian": 2529,
+      "kasur": 75
+     }
+    ],
+    [
+     "jpr",
+     "Tambrauw",
+     "Papua Barat Daya",
+     {
+      "matras": 215,
+      "velbed": 37,
+      "obat": 50,
+      "handuk": 72,
+      "kelambu": 19,
+      "pakaian": 449
+     }
+    ],
+    [
+     "jpr",
+     "Kaimana",
+     "Papua Barat",
+     {
+      "matras": 130,
+      "velbed": 23,
+      "obat": 21,
+      "handuk": 53,
+      "kelambu": 7,
+      "pakaian": 226
+     }
+    ],
+    [
+     "jpr",
+     "Jayawijaya",
+     "Papua Pegunungan",
+     {
+      "matras": 250,
+      "velbed": 356,
+      "obat": 300,
+      "handuk": 800,
+      "kelambu": 190,
+      "pakaian": 3000
+     }
+    ],
+    [
+     "jpr",
+     "Manokwari Selatan",
+     "Papua Barat",
+     {
+      "matras": 160,
+      "velbed": 28,
+      "obat": 26,
+      "handuk": 65,
+      "kelambu": 8,
+      "pakaian": 279
+     }
+    ],
+    [
+     "jpr",
+     "Manokwari",
+     "Papua Barat",
+     {
+      "matras": 210,
+      "velbed": 36,
+      "obat": 33,
+      "handuk": 82,
+      "kelambu": 11,
+      "pakaian": 356
+     }
+    ],
+    [
+     "jpr",
+     "Nduga",
+     "Papua Pegunungan",
+     {
+      "matras": 500,
+      "velbed": 100,
+      "obat": 100,
+      "handuk": 200,
+      "kelambu": 47,
+      "pakaian": 827
+     }
+    ],
+    [
+     "padang",
+     "Nabire",
+     "Papua Tengah",
+     {
+      "kasur": 45
+     }
+    ],
+    [
+     "padang",
+     "Jayawijaya",
+     "Papua Pegunungan",
+     {
+      "kasur": 907,
+      "matras": 1750
+     }
+    ]
+   ],
+   "belum": "Tenda keluarga dan masker Gudang UPT Padang belum masuk laporan pengiriman 8 Desember."
+  }
+ },
+ "status_td": [
+  [
+   "Papua Pegunungan",
+   0,
+   "belum",
+   "",
+   ""
+  ],
+  [
+   "Kabupaten Jayawijaya",
+   1,
+   "td",
+   "mulai 2 Desember",
+   "SK Bupati No. 100.3.3.2/300.2.1/686"
+  ],
+  [
+   "Kabupaten Pegunungan Bintang",
+   1,
+   "td",
+   "2–15 Desember",
+   "SK Bupati No. 100.3.3.2/300.2.1/322"
+  ],
+  [
+   "Papua",
+   0,
+   "belum",
+   "",
+   ""
+  ],
+  [
+   "Papua Barat",
+   0,
+   "belum",
+   "",
+   ""
+  ],
+  [
+   "Papua Barat Daya",
+   0,
+   "td",
+   "1–14 Desember",
+   "SK Gubernur No. 360/1180"
+  ],
+  [
+   "Papua Tengah",
+   0,
+   "td",
+   "3–9 Desember",
+   "SK Gubernur No. 100.3.3.1/315"
+  ],
+  [
+   "Kabupaten Nabire",
+   1,
+   "td",
+   "2–15 Desember",
+   "SK Bupati No. 100.3.3.2-356"
+  ],
+  [
+   "Papua Selatan",
+   0,
+   "nihil",
+   "",
+   ""
+  ]
+ ],
+ "permohonan": [
+  {
+   "dari": "BPBD Provinsi Papua Tengah",
+   "kepada": "Kepala BNPB",
+   "tanggal": "7 Desember 2026",
+   "nomor": "400.9.9.1/378/BPBD,KP/2026",
+   "untuk": "pengungsi di Yonif 753/AVT dan Polres Nabire",
+   "kelompok": [
+    [
+     "Bahan makanan dan minuman",
+     [
+      [
+       "Beras 10 kg",
+       200,
+       "karung"
+      ],
+      [
+       "Mi instan",
+       150,
+       "karton"
+      ],
+      [
+       "Kopi 380 g",
+       250,
+       "bungkus"
+      ],
+      [
+       "Gula pasir 1 kg",
+       250,
+       "bungkus"
+      ],
+      [
+       "Teh celup",
+       250,
+       "bungkus"
+      ],
+      [
+       "Telur",
+       100,
+       "rak"
+      ],
+      [
+       "Ikan kaleng",
+       25,
+       "dus"
+      ],
+      [
+       "Susu kental manis",
+       150,
+       "buah"
+      ],
+      [
+       "Biskuit",
+       30,
+       "dus"
+      ],
+      [
+       "Minyak goreng",
+       60,
+       "liter"
+      ],
+      [
+       "Air mineral",
+       100,
+       "dus"
+      ],
+      [
+       "Ayam potong",
+       150,
+       "ekor"
+      ],
+      [
+       "Rempah-rempah",
+       1,
+       "paket"
+      ],
+      [
+       "Biskuit bayi",
+       50,
+       "dus"
+      ],
+      [
+       "Susu formula bayi",
+       150,
+       "dus"
+      ],
+      [
+       "Susu bubuk",
+       150,
+       "dus"
+      ],
+      [
+       "Susu cair",
+       100,
+       "karton"
+      ]
+     ]
+    ],
+    [
+     "Dapur umum",
+     [
+      [
+       "Panci besar",
+       12,
+       "buah"
+      ],
+      [
+       "Dandang besar",
+       12,
+       "buah"
+      ],
+      [
+       "Termos nasi",
+       12,
+       "buah"
+      ],
+      [
+       "Minyak tanah",
+       200,
+       "liter"
+      ],
+      [
+       "Kompor minyak tanah",
+       12,
+       "buah"
+      ],
+      [
+       "Kotak makanan",
+       12,
+       "paket"
+      ],
+      [
+       "Peralatan lain",
+       12,
+       "paket"
+      ]
+     ]
+    ],
+    [
+     "Peralatan makan dan minum",
+     [
+      [
+       "Piring",
+       100,
+       "lusin"
+      ],
+      [
+       "Sendok",
+       100,
+       "lusin"
+      ],
+      [
+       "Gelas",
+       100,
+       "lusin"
+      ]
+     ]
+    ],
+    [
+     "Perlengkapan pengungsi",
+     [
+      [
+       "Tenda atau terpal",
+       25,
+       "buah"
+      ],
+      [
+       "Senter",
+       50,
+       "unit"
+      ],
+      [
+       "Tikar",
+       50,
+       "unit"
+      ],
+      [
+       "Lampu cas",
+       50,
+       "unit"
+      ],
+      [
+       "Selimut",
+       1500,
+       "buah"
+      ],
+      [
+       "Popok bayi S",
+       100,
+       "pak"
+      ],
+      [
+       "Popok bayi M",
+       100,
+       "pak"
+      ],
+      [
+       "Popok bayi XL",
+       100,
+       "pak"
+      ],
+      [
+       "Popok dewasa",
+       50,
+       "pak"
+      ],
+      [
+       "Pembalut wanita",
+       350,
+       "pak"
+      ],
+      [
+       "Plastik sampah",
+       200,
+       "rol"
+      ]
+     ]
+    ],
+    [
+     "MCK darurat",
+     [
+      [
+       "Sabun mandi",
+       150,
+       "bungkus"
+      ],
+      [
+       "Sabun cuci",
+       100,
+       "bungkus"
+      ],
+      [
+       "Pasta gigi",
+       50,
+       "dus"
+      ],
+      [
+       "Kolam terpal",
+       20,
+       "buah"
+      ],
+      [
+       "Sikat gigi",
+       100,
+       "dus"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "dari": "BPBD Kabupaten Intan Jaya",
+   "kepada": "BPBD Provinsi Papua Tengah",
+   "tanggal": "4 Desember 2026",
+   "nomor": "300.2.1/40/BPBD-I.J/VII/2026",
+   "untuk": "kesiapsiagaan dan penanganan darurat",
+   "kelompok": [
+    [
+     "Logistik dan peralatan",
+     [
+      [
+       "Sembako",
+       500,
+       "paket"
+      ],
+      [
+       "Sarung tangan",
+       10,
+       "paket"
+      ],
+      [
+       "Drone",
+       2,
+       "unit"
+      ],
+      [
+       "Rompi lapangan",
+       100,
+       "paket"
+      ],
+      [
+       "Tenda atau terpal",
+       200,
+       "buah"
+      ],
+      [
+       "Tenda komando 4x6",
+       5,
+       "unit"
+      ],
+      [
+       "Tenda peleton 5x14",
+       5,
+       "unit"
+      ],
+      [
+       "Tenda pengungsi 6x12",
+       5,
+       "unit"
+      ],
+      [
+       "Motor trail 150 cc",
+       5,
+       "unit"
+      ],
+      [
+       "Mobil rescue",
+       1,
+       "unit"
+      ],
+      [
+       "Mobil tangki air atau damkar",
+       1,
+       "unit"
+      ],
+      [
+       "Selimut",
+       1000,
+       "buah"
+      ],
+      [
+       "Senter atau lampu surya",
+       200,
+       "unit"
+      ],
+      [
+       "Lampu cas",
+       500,
+       "unit"
+      ],
+      [
+       "Kantong jenazah",
+       1000,
+       "buah"
+      ],
+      [
+       "Genset",
+       20,
+       "unit"
+      ],
+      [
+       "Kotak P3K",
+       500,
+       "buah"
+      ],
+      [
+       "Matras atau kasur lipat",
+       500,
+       "buah"
+      ],
+      [
+       "Kolam terpal",
+       200,
+       "buah"
+      ],
+      [
+       "HT jangkauan 50 km",
+       50,
+       "buah"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "td_kab": [
+  "Jayawijaya",
+  "Pegunungan Bintang",
+  "Kota Sorong",
+  "Sorong",
+  "Sorong Selatan",
+  "Maybrat",
+  "Nabire",
+  "Mimika"
+ ],
+ "sumber_penanganan": "Sumber: Kogabwilhan III, pembaruan 5 Desember 2026 pukul 06.00 WIT; SK status darurat provinsi dan kabupaten; laporan Tim BNPB, 9 Desember 2026",
+ "kegiatan_tim": {
+  "judul": "Tempat pengungsian di Kabupaten Jayapura",
+  "tanggal": "9 Desember 2026",
+  "foto_tanggal": "2026-12-09",
+  "foto": [
+   [
+    "foto-pos-tabita-br.jpg",
+    "Pengungsi di Posko Tabita Sentani"
+   ],
+   [
+    "foto-pos-auri-tl.jpg",
+    "Pos pengungsian Auri di Sentani"
+   ],
+   [
+    "foto-pos-auri-br.jpg",
+    "Tenda dan bantuan makanan di Pos Auri"
+   ]
+  ]
+ },
+ "permohonan_baru": [
+  {
+   "dari": "Gubernur Papua Barat Daya",
+   "tanggal": "7 Desember 2026",
+   "kepada": "Kepala BNPB",
+   "nomor": "360/1181/GUB-PBD/XII/2026",
+   "untuk": "penanganan darurat 1–14 Desember di Kota Sorong, Kabupaten Sorong, Sorong Selatan, dan Maybrat",
+   "rab_judul": "Dana Siap Pakai untuk Pos Komando",
+   "rab": [
+    [
+     "Operasi, evakuasi, dan pengamanan",
+     110000000
+    ],
+    [
+     "Logistik dan peralatan",
+     380000000
+    ],
+    [
+     "Pengungsian dan perlindungan",
+     160000000
+    ],
+    [
+     "Kesehatan dan psikososial",
+     110000000
+    ],
+    [
+     "Data, informasi, dan humas",
+     30000000
+    ],
+    [
+     "Pemulihan dini sarana dan prasarana",
+     110000000
+    ],
+    [
+     "Administrasi, keuangan, dan operasional posko",
+     70000000
+    ],
+    [
+     "Relawan dan dunia usaha",
+     30000000
+    ]
+   ],
+   "lain": [
+    [
+     "Logistik dan peralatan",
+     "Makanan siap saji, paket sembako, air bersih, tenda pengungsi, selimut, matras, perlengkapan bayi dan kelompok rentan, serta obat-obatan"
+    ],
+    [
+     "Pendampingan",
+     "Tim Reaksi Cepat BNPB dan dukungan psikososial bagi warga dan anak-anak terdampak"
+    ]
+   ]
+  },
+  {
+   "dari": "Bupati Jayawijaya",
+   "tanggal": "3 Desember 2026",
+   "kepada": "Kepala BNPB",
+   "nomor": "460/4293/BUP",
+   "untuk": "sekitar 15.000 pengungsi di Polres Jayawijaya, Kodim 1702, gereja, dan lokasi lain di Wamena",
+   "daftar": [
+    "Tenda pengungsi",
+    "Selimut",
+    "Matras",
+    "Makanan siap saji",
+    "Paket sembako",
+    "Hygiene kit",
+    "Pakaian dewasa pria dan wanita",
+    "Pakaian anak",
+    "Makanan tambahan balita, ibu hamil, dan menyusui",
+    "Velbed",
+    "Perahu motor untuk evakuasi dan distribusi lewat Sungai Baliem"
+   ],
+   "tambahan": "Dana Siap Pakai bila memungkinkan"
+  },
+  {
+   "dari": "Sekda Papua Barat Daya",
+   "tanggal": "9 Desember 2026",
+   "kepada": "Kepala BNPB",
+   "nomor": "800/78/SRT-SETDA-PBD/XII/2026",
+   "untuk": "Tim Reaksi Cepat BPBD Provinsi Papua Barat Daya",
+   "daftar": [
+    "1 unit kendaraan rescue"
+   ],
+   "alasan": "Armada rescue BPBD terbatas dan mobil rescue BPBD Kota Sorong dibakar massa",
+   "tindak": "Meminta Deputi Bidang Logistik dan Peralatan BNPB berkoordinasi dengan BPBD Provinsi Papua Barat Daya"
+  }
+ ],
+ "tambah_sumber": "pengungsi dari Tim BNPB dan Bupati Pegunungan Bintang",
+ "ket_pengungsi": "jiwa di tempat pengungsian",
+ "permohonan_hari": [
+  {
+   "dari": "Bupati Pegunungan Bintang",
+   "tanggal": "8 Desember 2026",
+   "kepada": "Kepala BNPB",
+   "nomor": "300.2.2/665/BUP/2026",
+   "untuk": "776 pengungsi dan 400 jiwa terdampak kebakaran di Distrik Oksibil",
+   "kelompok": [
+    [
+     "Dana dan permakanan",
+     [
+      "Dana Siap Pakai untuk operasional penanganan darurat",
+      "Permakanan pengungsi selama masa tanggap darurat"
+     ]
+    ],
+    [
+     "Bahan makanan",
+     [
+      "Mi instan",
+      "Beras",
+      "Gula",
+      "Sarden",
+      "Garam",
+      "Minyak goreng",
+      "Kopi",
+      "Teh",
+      "Telur"
+     ]
+    ],
+    [
+     "Peralatan",
+     [
+      "Tenda pengungsian",
+      "Matras atau alat tidur",
+      "Kasur lipat atau velbed",
+      "Selimut",
+      "Terpal",
+      "Paket perlengkapan keluarga",
+      "Peralatan dapur umum",
+      "Peralatan makan dan memasak"
+     ]
+    ]
+   ]
+  },
+  {
+   "dari": "Tim BNPB di Jayapura",
+   "tanggal": "9 Desember 2026",
+   "kepada": "Kepala BNPB",
+   "nomor": "laporan kaji cepat",
+   "untuk": "pengungsi dari Wamena dan Oksibil di Kota dan Kabupaten Jayapura",
+   "daftar": [
+    "Kasur lipat",
+    "Matras",
+    "Selimut",
+    "Makanan siap saji",
+    "Toilet portabel",
+    "Tenda pengungsi di Bandara Wamena dan Bandara Sentani"
+   ],
+   "catatan": "Warga menunggu pesawat evakuasi di pelataran bandara, gedung terminal tidak cukup menampung pengungsi saat musim hujan"
+  },
+  {
+   "dari": "BPBD Provinsi Papua Barat Daya",
+   "tanggal": "9 Desember 2026",
+   "kepada": "BNPB",
+   "nomor": "pesan WhatsApp",
+   "untuk": "rencana distribusi logistik Kabupaten Tambrauw",
+   "usul": "Bantuan untuk Tambrauw dialihkan ke Kota Sorong",
+   "alasan": "Menurut BPBD, Tambrauw tidak terdampak, pengungsi berada di Kota Sorong dan Kabupaten Sorong Selatan",
+   "tindak": "Menunggu arahan BNPB"
+  }
+ ],
+ "sumber_ringkas": true
+}

@@ -1,0 +1,384 @@
+{
+ "hari": "2026-12-16",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Barat",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Gp. Lawet sekitarnya banjir berangsur surut sedangkan Gp. Mugo Cut dan sekitarnya banjir masih menggenangi beberapa rumah warga. Berdasarkan pengamatan di lapangan bahwa DAS Krueng Mereubo dan DAS Krueng Woyla debit air masih tinggi",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Aceh Barat"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Labuhanbatu Selatan",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 2229.0,
+    "rumah_dampak": 2229.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 2.229 KK (masih dalam pendataan)",
+    "status_darurat": "Transisi Darurat ke Pemulihan Provinsi TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Kec. Kampung Rakyat: Banjir masih berlangsung di lokasi terdampak, Kec. Kota Pinang: Banjir sudah mulai surut di sebagian lokasi terdampak, Kec. Torgamba: Banjir sudah mulai surut di sebagian lokasi terdampak",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-11-23",
+   "lokasi_asli": "Labuhanbatu Selatan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Tapanuli Tengah",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Transisi Darurat ke Pemulihan TMT 1/10/2026 s.d 31/12/2026",
+    "kondisi": "Kondisi di Ds. Aek Horsik air sudah mulai surut dan tim BPBD dan Satpol PP tetap Standby di lokasi antisipasi terjadi banjir susulan",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Tapanuli Tengah"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "12",
+   "lokasi": "Humbang Hasundutan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 12.0,
+    "rumah": 8
+   },
+   "teks": {
+    "dampak": "12 KK terdampak",
+    "status_darurat": "Transisi Darurat ke Pemulihan Provinsi TMT 01/10/2026 s.d 31/12/2027",
+    "kondisi": "Kondisi aman dan kondusif serta dalam pemantauan dan penanganan BPBD dan Dinas terkait Kab. Humbang Hasundutan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Humbang Hasundutan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Pasaman Barat",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat TMT 19/11/2026 s.d 17/01/2027",
+    "kondisi": "Air sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Pasaman Barat"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "31",
+   "lokasi": "DKI Jakarta",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 7.0,
+    "mengungsi": 21.0,
+    "rumah_dampak": 7.0
+   },
+   "teks": {
+    "dampak": "7 KK / 21 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "sebagian wilayah masih tergenang dengan TMA 20 - 140 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "lokasi_asli": "DKI Jakarta",
+   "lok_teks": "DKI Jakarta",
+   "mulai": "2026-12-15"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Kota Bandung",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 300.0
+   },
+   "teks": {
+    "dampak": "300 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 1/11/2026 s.d 30/04/2027",
+    "kondisi": "Masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Kota Bandung"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 15.0,
+    "rumah": 5.0
+   },
+   "teks": {
+    "dampak": "15 KK / 70 jiwa terdampak, 3 KK / 15 jiwa terancam",
+    "status_darurat": "Siaga Darurat Provinsi TMT 1/11/2026 s.d 30/04/2027",
+    "kondisi": "Saluran air di kali irigasi Desa Galuga masih tersumbat, karena material longsoran belum di bersihkan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "meninggal": 1.0
+   },
+   "teks": {
+    "dampak": "1 (satu) Jiwa MD",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Korban Jiwa sudah ditemukan oleh Tim SAR gabungan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 1.0,
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK / 3 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Dalam penanganan BPBD bersama pemerintah setempat",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 35.0,
+    "rumah_dampak": 35.0
+   },
+   "teks": {
+    "dampak": "±35 KK / 150 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Banjir sudah berangsur surut, rumah sudah ditempati oleh pemilik",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Grobogan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "2 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Korban sudah ditemukan dalam keadaan selamat dan telah kembali ke rumah",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Grobogan"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Banyumas",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "-",
+    "kondisi": "situasi sudah kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Banyumas"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Sragen",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "-",
+    "kondisi": "-",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Sragen"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Kota Madiun",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d 01/05/2027",
+    "kondisi": "Air sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Kota Madiun"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "61",
+   "lokasi": "Sintang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 90.0
+   },
+   "teks": {
+    "dampak": "90 KK / 200 jiwa terisolir",
+    "status_darurat": "-",
+    "kondisi": "Akses jembatan terputus sementara warga menggunakan perahu rakit, debit air sungai sudah kembali normal",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Sintang"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Kota Bima",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1669.0,
+    "rumah_dampak": 1669.0
+   },
+   "teks": {
+    "dampak": "± 1.669 KK / 6.484 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11",
+   "lokasi_asli": "Kota Bima"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Dompu",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 836.0,
+    "rumah_dampak": 836.0
+   },
+   "teks": {
+    "dampak": "± 836 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Masih diperlukan pemantauan dan pendataan lebih lanjut oleh petugas BPBD bersama pemerintah setempat",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-15",
+   "lokasi_asli": "Dompu"
+  }
+ ],
+ "prioritas_baru": []
+}

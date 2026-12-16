@@ -210,9 +210,12 @@ def _wildcard(rp):
     for e in rp.entries + ([rp.default_entry] if rp.default_entry else []):
         e.rulelines.sort(key=lambda r: (-len(urllib.parse.unquote(r.path)), not r.allowance))
         for r in e.rulelines:
-            pola = urllib.parse.unquote(r.path)
+            # Python 3.14.5 memindahkan '$' penutup dari r.path ke r.fullmatch; kembalikan supaya jangkarnya tidak hilang
+            pola = urllib.parse.unquote(r.path) + ("$" if getattr(r, "fullmatch", False) else "")
             if "*" in pola or pola.endswith("$"):
-                r.applies_to = lambda f, pola=pola: _glob(pola, urllib.parse.unquote(f))
+                # kembalikan panjang aturan + 1 (bukan True): Python 3.14.5 memilih aturan dengan nilai terbesar (terpanjang),
+                # sedangkan 3.12 cukup memeriksa benar-salah; True (= 1) akan kalah dari 'Allow: /' (= 2) di 3.14.5
+                r.applies_to = lambda f, pola=pola, n=len(r.path) + 1: n if _glob(pola, urllib.parse.unquote(f)) else 0
 
 
 def _glob(pola, s):

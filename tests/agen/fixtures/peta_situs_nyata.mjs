@@ -3,8 +3,9 @@
 import {readFileSync, readdirSync, statSync} from "node:fs";
 import {join} from "node:path";
 import {HTML_RUTE, BNPB_BERSIH} from "../../../src/worker.js";
+import {fileURLToPath} from "node:url";
 
-export const AKAR = new URL("../../../", import.meta.url).pathname;
+export const AKAR = fileURLToPath(new URL("../../../", import.meta.url));
 export const norm = r => r === "/" ? r : r.replace(/\/+$/, "");
 
 /* alias yang bukan halaman sendiri: kunci HTML_RUTE atau berkas yang disajikan lewat rute lain */
@@ -33,7 +34,7 @@ const DITAHAN = readFileSync(join(AKAR, "public", ".assetsignore"), "utf8").spli
 const ditahan = rel => DITAHAN.some(x => x.endsWith("/") ? rel.startsWith(x) : rel === x);
 (function jelajah(d) {
   for (const n of readdirSync(join(AKAR, "public", d))) {
-    const rel = join(d, n);
+    const rel = d ? d + "/" + n : n;   // garis miring maju: rute web, bukan jalur OS (join memberi "\\" di Windows)
     if (statSync(join(AKAR, "public", rel)).isDirectory()) { if (!/^(inti|og|data|img|admin)$/.test(n)) jelajah(rel); continue; }
     if (!n.endsWith(".html") || / 2\./.test(n) || ditahan(rel)) continue;
     const base = rel.replace(/\.html$/, "");

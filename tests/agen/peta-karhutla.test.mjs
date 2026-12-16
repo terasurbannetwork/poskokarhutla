@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 const akar = new URL('../../', import.meta.url)
 const win = {}
@@ -191,7 +192,7 @@ test('kontrol: ukuran dan jenis periode terbagi rata, tombol pilihan di luar dat
 })
 
 test('skrip sah secara sintaks (peta_karhutla.js, laporan.js)', () => {
-  for (const f of ['public/peta_karhutla.js', 'public/laporan.js']) execFileSync(process.execPath, ['--check', new URL(f, akar).pathname])
+  for (const f of ['public/peta_karhutla.js', 'public/laporan.js']) execFileSync(process.execPath, ['--check', fileURLToPath(new URL(f, akar))])
 })
 
 test('waktuBagian: kata depan dan label terpisah (label dibungkus sendiri di judul supaya terjemahan kalimat tetap)', () => {

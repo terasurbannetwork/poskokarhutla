@@ -1,0 +1,5933 @@
+{
+ "sumber": "gis.bnpb.go.id/databencana",
+ "diambil": "2026-12-13T13:11:07+07:00",
+ "kejadian": [
+  {
+   "kib": "1705101200501011",
+   "tanggal": "2005-01-01",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101200508211",
+   "tanggal": "2005-08-21",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 1,
+   "rumah_rusak": 1406,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101200511131",
+   "tanggal": "2005-11-13",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 100,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702101200512011",
+   "tanggal": "2005-12-01",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101200512011",
+   "tanggal": "2005-12-01",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701101200512011",
+   "tanggal": "2005-12-01",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101200512121",
+   "tanggal": "2005-12-12",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 100,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101200601131",
+   "tanggal": "2006-01-13",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771108200611201",
+   "tanggal": "2006-11-20",
+   "jenis": "GEMPABUMI",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705104200705171",
+   "tanggal": "2007-05-17",
+   "jenis": "GELOMBANG PASANG DAN ABRASI",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 1,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 35,
+   "terendam": 104,
+   "fasum_rusak": 32
+  },
+  {
+   "kib": "1771108200709121",
+   "tanggal": "2007-09-12",
+   "jenis": "GEMPABUMI",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 2,
+   "hilang": 0,
+   "luka": 11,
+   "rumah_rusak": 15025,
+   "terendam": null,
+   "fasum_rusak": 85
+  },
+  {
+   "kib": "1705108200709121",
+   "tanggal": "2007-09-12",
+   "jenis": "GEMPABUMI",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 420,
+   "terendam": null,
+   "fasum_rusak": 121
+  },
+  {
+   "kib": "1704108200709121",
+   "tanggal": "2007-09-12",
+   "jenis": "GEMPABUMI",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 12,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703108200709121",
+   "tanggal": "2007-09-12",
+   "jenis": "GEMPABUMI",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 6,
+   "hilang": 0,
+   "luka": 26,
+   "rumah_rusak": 32885,
+   "terendam": null,
+   "fasum_rusak": 784
+  },
+  {
+   "kib": "1702108200709121",
+   "tanggal": "2007-09-12",
+   "jenis": "GEMPABUMI",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 24
+  },
+  {
+   "kib": "1708108200709121",
+   "tanggal": "2007-09-12",
+   "jenis": "GEMPABUMI",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 426,
+   "terendam": null,
+   "fasum_rusak": 349
+  },
+  {
+   "kib": "1706108200709121",
+   "tanggal": "2007-09-12",
+   "jenis": "GEMPABUMI",
+   "kab": "MUKO MUKO",
+   "kec": [],
+   "meninggal": 7,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 10412,
+   "terendam": null,
+   "fasum_rusak": 559
+  },
+  {
+   "kib": "1707108200709121",
+   "tanggal": "2007-09-12",
+   "jenis": "GEMPABUMI",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 1,
+   "rumah_rusak": 31,
+   "terendam": null,
+   "fasum_rusak": 19
+  },
+  {
+   "kib": "1771106200808011",
+   "tanggal": "2008-08-01",
+   "jenis": "KEKERINGAN",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101200810011",
+   "tanggal": "2008-10-01",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701101200810181",
+   "tanggal": "2008-10-18",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 500,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1771101200901011",
+   "tanggal": "2009-01-01",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 30,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101200904011",
+   "tanggal": "2009-04-01",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707101200905171",
+   "tanggal": "2009-05-17",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 100,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1771106200907011",
+   "tanggal": "2009-07-01",
+   "jenis": "KEKERINGAN",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101200909301",
+   "tanggal": "2009-09-30",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 162,
+   "rumah_rusak": 0,
+   "terendam": 319,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101201008151",
+   "tanggal": "2010-08-15",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 45,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201009261",
+   "tanggal": "2010-09-26",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101201010061",
+   "tanggal": "2010-10-06",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 10,
+   "rumah_rusak": 0,
+   "terendam": 105,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703106201102011",
+   "tanggal": "2011-02-01",
+   "jenis": "KEKERINGAN",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701106201102011",
+   "tanggal": "2011-02-01",
+   "jenis": "KEKERINGAN",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704106201103011",
+   "tanggal": "2011-03-01",
+   "jenis": "KEKERINGAN",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703106201104011",
+   "tanggal": "2011-04-01",
+   "jenis": "KEKERINGAN",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701106201104011",
+   "tanggal": "2011-04-01",
+   "jenis": "KEKERINGAN",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701106201108011",
+   "tanggal": "2011-08-01",
+   "jenis": "KEKERINGAN",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706108201108061",
+   "tanggal": "2011-08-06",
+   "jenis": "GEMPABUMI",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 40,
+   "terendam": 0,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1706101201111061",
+   "tanggal": "2011-11-06",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 92,
+   "terendam": 368,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201111271",
+   "tanggal": "2011-11-27",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 6,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708101201112121",
+   "tanggal": "2011-12-12",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 10,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708101201112201",
+   "tanggal": "2011-12-20",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703108201202011",
+   "tanggal": "2012-02-01",
+   "jenis": "GEMPABUMI",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 54,
+   "terendam": 0,
+   "fasum_rusak": 9
+  },
+  {
+   "kib": "1707101201204201",
+   "tanggal": "2012-04-20",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 6,
+   "terendam": 553,
+   "fasum_rusak": 7
+  },
+  {
+   "kib": "1703101201204221",
+   "tanggal": "2012-04-22",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 26,
+   "fasum_rusak": 3
+  },
+  {
+   "kib": "1703102201204221",
+   "tanggal": "2012-04-22",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701101201205011",
+   "tanggal": "2012-05-01",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709106201209011",
+   "tanggal": "2012-09-01",
+   "jenis": "KEKERINGAN",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101201210011",
+   "tanggal": "2012-10-01",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709101201211031",
+   "tanggal": "2012-11-03",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 1,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709101201211041",
+   "tanggal": "2012-11-04",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 30,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771105201212121",
+   "tanggal": "2012-12-12",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1707101201212151",
+   "tanggal": "2012-12-15",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 10,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1704101201301011",
+   "tanggal": "2013-01-01",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101201301011",
+   "tanggal": "2013-01-01",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707101201303271",
+   "tanggal": "2013-03-27",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 75,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709101201303301",
+   "tanggal": "2013-03-30",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 5,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707102201305201",
+   "tanggal": "2013-05-20",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706105201308011",
+   "tanggal": "2013-08-01",
+   "jenis": "CUACA EKSTREM",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 10,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701104201309291",
+   "tanggal": "2013-09-29",
+   "jenis": "GELOMBANG PASANG DAN ABRASI",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 3
+  },
+  {
+   "kib": "1709105201311031",
+   "tanggal": "2013-11-03",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 12,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709102201311101",
+   "tanggal": "2013-11-10",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201311111",
+   "tanggal": "2013-11-11",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 8,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1707101201311111",
+   "tanggal": "2013-11-11",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 15,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702101201311151",
+   "tanggal": "2013-11-15",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 300,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709102201311151",
+   "tanggal": "2013-11-15",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1703102201311161",
+   "tanggal": "2013-11-16",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1709101201312141",
+   "tanggal": "2013-12-14",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 40,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708101201403171",
+   "tanggal": "2014-03-17",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 2,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 5,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1708101201404071",
+   "tanggal": "2014-04-07",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 92,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1708101201404211",
+   "tanggal": "2014-04-21",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101201408141",
+   "tanggal": "2014-08-14",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 50,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101201408281",
+   "tanggal": "2014-08-28",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 25,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708102201409021",
+   "tanggal": "2014-09-02",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1707105201409301",
+   "tanggal": "2014-09-30",
+   "jenis": "CUACA EKSTREM",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 21,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1708108201410281",
+   "tanggal": "2014-10-28",
+   "jenis": "GEMPABUMI",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 12,
+   "terendam": 0,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1705101201411071",
+   "tanggal": "2014-11-07",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 230,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706101201411131",
+   "tanggal": "2014-11-13",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 10,
+   "terendam": 614,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1708101201411131",
+   "tanggal": "2014-11-13",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708107201411181",
+   "tanggal": "2014-11-18",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701102201411211",
+   "tanggal": "2014-11-21",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701101201411261",
+   "tanggal": "2014-11-26",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 2,
+   "luka": 0,
+   "rumah_rusak": 139,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701102201411281",
+   "tanggal": "2014-11-28",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707101201501141",
+   "tanggal": "2015-01-14",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 50,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707102201501141",
+   "tanggal": "2015-01-14",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201501141",
+   "tanggal": "2015-01-14",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 12,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707102201501301",
+   "tanggal": "2015-01-30",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 1,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201502051",
+   "tanggal": "2015-02-05",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 66,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707101201502061",
+   "tanggal": "2015-02-06",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 100,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702102201502081",
+   "tanggal": "2015-02-08",
+   "jenis": "TANAH LONGSOR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 4,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703105201502161",
+   "tanggal": "2015-02-16",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707101201502161",
+   "tanggal": "2015-02-16",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201502181",
+   "tanggal": "2015-02-18",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708105201502241",
+   "tanggal": "2015-02-24",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 50,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708102201504041",
+   "tanggal": "2015-04-04",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1703101201504091",
+   "tanggal": "2015-04-09",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 52,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201504111",
+   "tanggal": "2015-04-11",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 210,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1706101201504141",
+   "tanggal": "2015-04-14",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201504151",
+   "tanggal": "2015-04-15",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702105201504201",
+   "tanggal": "2015-04-20",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 4,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708102201504201",
+   "tanggal": "2015-04-20",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704108201505311",
+   "tanggal": "2015-05-31",
+   "jenis": "GEMPABUMI",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706101201506061",
+   "tanggal": "2015-06-06",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706102201506061",
+   "tanggal": "2015-06-06",
+   "jenis": "TANAH LONGSOR",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703107201510201",
+   "tanggal": "2015-10-20",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708102201511051",
+   "tanggal": "2015-11-05",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708102201511101",
+   "tanggal": "2015-11-10",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1703102201511151",
+   "tanggal": "2015-11-15",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1708102201511171",
+   "tanggal": "2015-11-17",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703102201512011",
+   "tanggal": "2015-12-01",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1703102201512021",
+   "tanggal": "2015-12-02",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 3,
+   "hilang": 14,
+   "luka": 1,
+   "rumah_rusak": 20,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703102201512061",
+   "tanggal": "2015-12-06",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 3,
+   "hilang": 14,
+   "luka": 0,
+   "rumah_rusak": 20,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703102201512151",
+   "tanggal": "2015-12-15",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702101201512281",
+   "tanggal": "2015-12-28",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702105201601211",
+   "tanggal": "2016-01-21",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 44,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707102201602201",
+   "tanggal": "2016-02-20",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 4,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709105201603171",
+   "tanggal": "2016-03-17",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1704105201603181",
+   "tanggal": "2016-03-18",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 43,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707101201604081",
+   "tanggal": "2016-04-08",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 1,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709108201604101",
+   "tanggal": "2016-04-10",
+   "jenis": "GEMPABUMI",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 13,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704101201604111",
+   "tanggal": "2016-04-11",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 178,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707102201604281",
+   "tanggal": "2016-04-28",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 3,
+   "hilang": 3,
+   "luka": 3,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707102201605101",
+   "tanggal": "2016-05-10",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 1,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709102201605131",
+   "tanggal": "2016-05-13",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101201605291",
+   "tanggal": "2016-05-29",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 172,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706108201606021",
+   "tanggal": "2016-06-02",
+   "jenis": "GEMPABUMI",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 301,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1709101201607191",
+   "tanggal": "2016-07-19",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1707105201608251",
+   "tanggal": "2016-08-25",
+   "jenis": "CUACA EKSTREM",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702102201609111",
+   "tanggal": "2016-09-11",
+   "jenis": "TANAH LONGSOR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 1,
+   "hilang": 0,
+   "luka": 1,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707102201609231",
+   "tanggal": "2016-09-23",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 4,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707102201611211",
+   "tanggal": "2016-11-21",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702105201612041",
+   "tanggal": "2016-12-04",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 25,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707101201612051",
+   "tanggal": "2016-12-05",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 179,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706101201703071",
+   "tanggal": "2017-03-07",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 147,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702105201703081",
+   "tanggal": "2017-03-08",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 6,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702105201703091",
+   "tanggal": "2017-03-09",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 12,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707101201705051",
+   "tanggal": "2017-05-05",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 17,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702101201706161",
+   "tanggal": "2017-06-16",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1706108201708131",
+   "tanggal": "2017-08-13",
+   "jenis": "GEMPABUMI",
+   "kab": "MUKOMUKO",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 4,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771102201708211",
+   "tanggal": "2017-08-21",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 1,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702105201708221",
+   "tanggal": "2017-08-22",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101201709201",
+   "tanggal": "2017-09-20",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 143,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1707108201712061",
+   "tanggal": "2017-12-06",
+   "jenis": "GEMPABUMI",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 1,
+   "rumah_rusak": 247,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101201712221",
+   "tanggal": "2017-12-22",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 74,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702102201801091",
+   "tanggal": "2018-01-09",
+   "jenis": "TANAH LONGSOR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708101201804021",
+   "tanggal": "2018-04-02",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 9,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702101201804031",
+   "tanggal": "2018-04-03",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1705101201804241",
+   "tanggal": "2018-04-24",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101201805281",
+   "tanggal": "2018-05-28",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 37,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703101201807011",
+   "tanggal": "2018-07-01",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1704102201808281",
+   "tanggal": "2018-08-28",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101201808291",
+   "tanggal": "2018-08-29",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 475,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705101201810111",
+   "tanggal": "2018-10-11",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 432,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771101201812101",
+   "tanggal": "2018-12-10",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 300,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705102201812221",
+   "tanggal": "2018-12-22",
+   "jenis": "TANAH LONGSOR",
+   "kab": "SELUMA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 1,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-02-16",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Lubuk Sandi"
+   ],
+   "meninggal": 1,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-26",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Semidang Aalas Maras"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 40,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-26",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 19,
+   "hilang": 2,
+   "luka": 4,
+   "rumah_rusak": 465,
+   "terendam": 125,
+   "fasum_rusak": 54
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-26",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-26",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang"
+   ],
+   "meninggal": 1,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 2,
+   "terendam": null,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-27",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 18,
+   "terendam": null,
+   "fasum_rusak": 7
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-27",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 3,
+   "terendam": null,
+   "fasum_rusak": 5
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-27",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": null,
+   "hilang": 1,
+   "luka": null,
+   "rumah_rusak": 684,
+   "terendam": 850,
+   "fasum_rusak": 22
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-27",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 38,
+   "terendam": null,
+   "fasum_rusak": 3
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-27",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 942,
+   "fasum_rusak": 19
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-27",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [],
+   "meninggal": 2,
+   "hilang": 1,
+   "luka": null,
+   "rumah_rusak": 278,
+   "terendam": 356,
+   "fasum_rusak": 14
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-04-27",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [],
+   "meninggal": 3,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 476,
+   "terendam": 4660,
+   "fasum_rusak": 15
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-07-01",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Semidang Alas Maras (SAM)"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-07-08",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Selebar"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 54,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-08-18",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Enggano"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-09-11",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Curup"
+   ],
+   "meninggal": 1,
+   "hilang": null,
+   "luka": 3,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-09-13",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Enggano"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-09-16",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "Mukomuko Utara"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-10-28",
+   "jenis": "GELOMBANG PASANG DAN ABRASI",
+   "kab": "SELUMA",
+   "kec": [
+    "Semidang Alas Maras (SAM)"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 18,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-11-05",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "SELUMA",
+   "kec": [
+    "Ilir Talo"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-11-12",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Muara Kemumu"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 5,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-11-12",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Pondok Kelapa"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-12-10",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Muara Kemumu"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-12-14",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "Selagan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 25,
+   "terendam": 300,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2019-12-31",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Barat",
+    "Seluma",
+    "Lubuk Sandi"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 2,
+   "terendam": 169,
+   "fasum_rusak": 5
+  },
+  {
+   "kib": "1709 101 2020 01 011 1",
+   "tanggal": "2020-01-11",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "MERIGI SAKTI, DS. SUSUP"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 8
+  },
+  {
+   "kib": "1704 101 2020 01 019 1",
+   "tanggal": "2020-01-19",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Padang Guci Hulu"
+   ],
+   "meninggal": 10,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1705 102 2020 01 022 1",
+   "tanggal": "2020-01-22",
+   "jenis": "TANAH LONGSOR",
+   "kab": "SELUMA",
+   "kec": [
+    "AIR PERIUKAN, DS. AIR PERIUKAN"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2020 01 022 1",
+   "tanggal": "2020-01-22",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Barat",
+    "Seluma Kota"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 94,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1703 102 2020 01 025 1",
+   "tanggal": "2020-01-25",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "ARGA MAKMUR, DS. GUNUNG SELAN"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 105 2020 02 016 1",
+   "tanggal": "2020-02-16",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "PINO RAYA, DS. SELALI"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 2020 04 013 1",
+   "tanggal": "2020-04-13",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "SEBRANG MUSI, DS. AIR PESI"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 10,
+   "terendam": 25,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 104 2020 04 019 1",
+   "tanggal": "2020-04-19",
+   "jenis": "GELOMBANG PASANG DAN ABRASI",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Utara"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702 101 2020 04 023 1",
+   "tanggal": "2020-04-23",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Curup Tengah, ds. Kampung jawa"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707 101 2020 04 026 1",
+   "tanggal": "2020-04-26",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [
+    "URAM JAYA, DS. TANGUA LEMEU"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 105 2020 05 03 1",
+   "tanggal": "2020-05-03",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "KEDURANG, DS. NANJUNGAN , DS. PENANDINGAN"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 11,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2020 05 05 1",
+   "tanggal": "2020-05-05",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "SEMIDANG ALAS, DS. PADANG BAKUNG"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 19,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2020 05 08 1",
+   "tanggal": "2020-05-08",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "SEMIDANG ALAS, DS. MUARA MARAS"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 30,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 105 2020 05 010 1",
+   "tanggal": "2020-05-10",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Bermani Ulu Raya"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 12,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 102 2020 05 028 1",
+   "tanggal": "2020-05-28",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "ULU MANNA, DS. BATU AJI"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 101 2020 06 05 1",
+   "tanggal": "2020-06-05",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Tetap",
+    "Luas"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 260,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702 101 2020 06 023 1",
+   "tanggal": "2020-06-23",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2020 06 023 1",
+   "tanggal": "2020-06-23",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Barat",
+    "Seluma",
+    "Seluma Timur",
+    "Seluma Utara",
+    "Bermani Ulu Raya, Ds. Air Bening"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 18,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1706 101 2020 07 025 1",
+   "tanggal": "2020-07-25",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "Ipuh"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 236,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2020 09 05 1",
+   "tanggal": "2020-09-05",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Talo Kecil"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 322,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2020 09 010 1",
+   "tanggal": "2020-09-10",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Selebar",
+    "Ratu Agung"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 102 2020 09 011 1",
+   "tanggal": "2020-09-11",
+   "jenis": "TANAH LONGSOR",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "SUNGAI RUMBAI, DS. RETAK MUDIK"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 105 2020 09 026 1",
+   "tanggal": "2020-09-26",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Selebar"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 27,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1703 105 2020 010 02 1",
+   "tanggal": "2020-10-02",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Enggano"
+   ],
+   "meninggal": 2,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 3
+  },
+  {
+   "kib": "1703 101 2020 010 02 1",
+   "tanggal": "2020-10-02",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "BATIKNAU, DS. BATIKNAU, DS. PAGAR RUYUNG"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 16,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2020 010 05 1",
+   "tanggal": "2020-10-05",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Ulu Talo",
+    "Talo",
+    "Seluma",
+    "Ilir Talo",
+    "Seluma selatan",
+    "Semidang Alas Maras",
+    "Semidang"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 82,
+   "terendam": 0,
+   "fasum_rusak": 19
+  },
+  {
+   "kib": "1771 101 2020 010 06 1",
+   "tanggal": "2020-10-06",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Ratu Agung",
+    "Muara Bangkahulu",
+    "Sungai Serut"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 250,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2020 010 07 1",
+   "tanggal": "2020-10-07",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "SEMIDANG ALAS, DS. GUNUNG BANTAN, DS. TALANG ALAI, DS. TALANG KEMANG, JAMBAT AKAR, DS. GUNUNG KEMBANG, DS. SERIAN BANDUNG, DS. MUARO MARAS, DS. MARAS TENGAH, DS. MARAS BANTAN, DS. MARAS JAUH"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 1170,
+   "fasum_rusak": 12
+  },
+  {
+   "kib": "1771 102 2020 010 08 1",
+   "tanggal": "2020-10-08",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Selebar"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 101 2020 010 08 1",
+   "tanggal": "2020-10-08",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "Pino Raya"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 75,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2020 011 023 1",
+   "tanggal": "2020-11-23",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Ratu Agung",
+    "Singaran Pati",
+    "Gading Cempaka",
+    "Kampung Melayu",
+    "Selebar",
+    "Ratu Samban",
+    "Bangkahulu",
+    "Palaran"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 482,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 102 2020 011 023 1",
+   "tanggal": "2020-11-23",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "ULU MANNA, DS. MERAMBUNG, DS. BANDAR AGUNG"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1709 101 2020 011 024 1",
+   "tanggal": "2020-11-24",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "TABA PENANJUNG, DS. RINDUHATI"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 6,
+   "terendam": 6,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 105 2020 011 028 1",
+   "tanggal": "2020-11-28",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Gading Cempaka"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 9,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2020 011 029 1",
+   "tanggal": "2020-11-29",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "MUARABANGKAHULU, DS. BENTING"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 130,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 105 2020 012 011 1",
+   "tanggal": "2020-12-11",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Selembar"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 6,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 105 2020 012 011 1",
+   "tanggal": "2020-12-11",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU TENGAH",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 102 2021 02 1 1",
+   "tanggal": "2021-02-01",
+   "jenis": "TANAH LONGSOR",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Pasar baru"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 101 2021 02 12 1",
+   "tanggal": "2021-02-12",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Curup Timur ds. Samba Baru"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 105 2021 02 25 1",
+   "tanggal": "2021-02-25",
+   "jenis": "CUACA EKSTREM",
+   "kab": "SELUMA",
+   "kec": [
+    "Sukaraja"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 105 2021 03 3 1",
+   "tanggal": "2021-03-03",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Bermani Ulu"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 5
+  },
+  {
+   "kib": "1702 102 2021 03 23 1",
+   "tanggal": "2021-03-23",
+   "jenis": "TANAH LONGSOR",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Curup selatan"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1708 102 2021 03 24 1",
+   "tanggal": "2021-03-24",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang ds. Pelangkian"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 105 2021 04 1 1",
+   "tanggal": "2021-04-01",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kabawetan"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1708 105 2021 04 4 1",
+   "tanggal": "2021-04-04",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Tebat Monok dsn. 5"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 105 2021 04 16 1",
+   "tanggal": "2021-04-16",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Seberang"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 101 2021 05 17 1",
+   "tanggal": "2021-05-17",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "Teras Terunjam"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 227,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 2021 06 28 1",
+   "tanggal": "2021-06-28",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Seberang Musi, ds. Mekarsari"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 101 2021 06 29 1",
+   "tanggal": "2021-06-29",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Kaur Selatan, Ds. Padang Genteng, Ds. Tanjung Besar, Ds. Gedung Sako 1, Ds. Gedung Sako 2, Ds. Sawah Jangkung, Ds. Kepala Pasar, Ds. Suka Bandung"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 500,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 105 2021 07 11 1",
+   "tanggal": "2021-07-11",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang Ds. Tebat Monok"
+   ],
+   "meninggal": 2,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 2021 07 12 1",
+   "tanggal": "2021-07-12",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Seberang Musi Ds. Air Pesi"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 25,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2021 07 12 1",
+   "tanggal": "2021-07-12",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Lubuk Sandi"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 17,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1705 101 2021 07 13 1",
+   "tanggal": "2021-07-13",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Semidang Alas"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 147,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1771 101 2021 08 8 1",
+   "tanggal": "2021-08-08",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Ratu Samban"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 2,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 105 2021 08 14 1",
+   "tanggal": "2021-08-14",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Arga Makmur"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 25,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 105 2021 08 26 1",
+   "tanggal": "2021-08-26",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Put ds. Put"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 101 2021 08 31 1",
+   "tanggal": "2021-08-31",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Napal Putih"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 3
+  },
+  {
+   "kib": "1771 101 2021 09 1 1",
+   "tanggal": "2021-09-01",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Ratu Agung"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 46,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 101 2021 09 5 1",
+   "tanggal": "2021-09-05",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "Air Nipis"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702 105 2021 09 28 1",
+   "tanggal": "2021-09-28",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Selupu Rejang ds. Air duku"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2021 09 28 1",
+   "tanggal": "2021-09-28",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Talo Kecil"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 241,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 105 2021 09 28 1",
+   "tanggal": "2021-09-28",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kaba Wetan, Ds. Air Sempiang"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 101 2021 09 29 1",
+   "tanggal": "2021-09-29",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Tetap, Ds. Muara Tetap, Ds. Padang Binjai, Ds. Pagar Dewa, Ds. Tanjung Dalam"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 1501,
+   "fasum_rusak": 3
+  },
+  {
+   "kib": "1704 101 2021 010 3 1",
+   "tanggal": "2021-10-03",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Tetap, Ds. Kasuk Baru, Ds. Muara Tetap, Ds. Padang Binjai"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 140,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 102 2021 010 10 1",
+   "tanggal": "2021-10-10",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang, dsn. Kepahiang"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2021 010 14 1",
+   "tanggal": "2021-10-14",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Muara Bangka Hulu"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 165,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 101 2021 010 14 1",
+   "tanggal": "2021-10-14",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Talang Empat",
+    "Karang Tinggi"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 83,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2021 010 18 1",
+   "tanggal": "2021-10-18",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Sungai Serut, Kel. Semarang"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 1549,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 101 2021 010 19 1",
+   "tanggal": "2021-10-19",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Air Besi ds. Tanjung Genting, Talang Pungguk, Talang Renah, Talang Lembak, Sungai Pura",
+    "Batik Nau ds. Bintunan, ds. Batik Nau, ds. Pagar Ruyung",
+    "Ulok Kupai ds. Tanjung Harapan",
+    "Pinang Raya ds. Air sebayur"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 275,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2021 010 19 1",
+   "tanggal": "2021-10-19",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Muara Bangka Hulu",
+    "Ratu Agung",
+    "Sungai Serut"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 1499,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 101 2021 011 6 1",
+   "tanggal": "2021-11-06",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Pagarjati",
+    "Pondok Kelapa"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1708 102 2021 011 11 1",
+   "tanggal": "2021-11-11",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Muara Kemumu Ds. Batu kalung"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 2021 012 8 1",
+   "tanggal": "2021-12-08",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang ds. Kepahiang"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 14,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 102 2021 012 10 1",
+   "tanggal": "2021-12-10",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kabawetan",
+    "Kepahiang. Tebat monok"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 102 2021 012 11 1",
+   "tanggal": "2021-12-11",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707 101 2021 012 12 1",
+   "tanggal": "2021-12-12",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 101 2021 012 16 1",
+   "tanggal": "2021-12-16",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "Lubuk pinang ds. Lubuk pinang",
+    "Selagan Raya ds. Lubuk Bangko",
+    "Lubuk Pinang ds. Sukapindah",
+    "XIV Koto ds. Rajamulya, ds. Rawa Bangun",
+    "Kota Mukomuko ds. Pondok batu",
+    "Teras Terunjam, ds.teras terunjam"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 139,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 102 2021 012 17 1",
+   "tanggal": "2021-12-17",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Ujan mas"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 101 2021 012 18 1",
+   "tanggal": "2021-12-18",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Karang Tinggi"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 2,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 102 2021 012 21 1",
+   "tanggal": "2021-12-21",
+   "jenis": "TANAH LONGSOR",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Binduriang",
+    "Curup utara"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 2021 012 25 1",
+   "tanggal": "2021-12-25",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang dsn.Kepahiang"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 3,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 105 2021 012 27 1",
+   "tanggal": "2021-12-27",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Curup selatan"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 3,
+   "terendam": 0,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 101 2022 01 022 1",
+   "tanggal": "2022-01-22",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Kalem Tengah"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 26,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 101 2022 02 04 1",
+   "tanggal": "2022-02-04",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Ketahun"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 30,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2022 02 04 1",
+   "tanggal": "2022-02-04",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Utara"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 9,
+   "terendam": 56,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1704 101 2022 02 05 1",
+   "tanggal": "2022-02-05",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Luas",
+    "Tetap",
+    "Semidang Gumay",
+    "Kaur Utara",
+    "Padang Guci Hilir",
+    "Kaur Selatan",
+    "Meje",
+    "Nasal"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 80,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 101 2022 02 06 1",
+   "tanggal": "2022-02-06",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "Penarik"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 11,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2022 02 06 1",
+   "tanggal": "2022-02-06",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Semidang",
+    "Air Periukan",
+    "Seluma Selatan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 2,
+   "terendam": 59,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1771 101 2022 02 06 1",
+   "tanggal": "2022-02-06",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Muara Bangkahulu",
+    "Ratu Agung",
+    "Sungai Serut"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 679,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 101 2022 02 06 1",
+   "tanggal": "2022-02-06",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Air Besi",
+    "Ketahun",
+    "Marga Sakti Sebelat",
+    "Pinang Raya",
+    "Lais",
+    "Batiknau"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 396,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 101 2022 02 06 1",
+   "tanggal": "2022-02-06",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "Pino Raya"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 33,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 101 2022 02 06 1",
+   "tanggal": "2022-02-06",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Talang Empat",
+    "Pondok Kelapo",
+    "Bang Haji",
+    "Taba Penanjung"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": 96,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2022 02 017 1",
+   "tanggal": "2022-02-17",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Semidang Alas Maras"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": 372,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1707 105 2022 02 021 1",
+   "tanggal": "2022-02-21",
+   "jenis": "CUACA EKSTREM",
+   "kab": "LEBONG",
+   "kec": [
+    "Lebong Sakti"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 3,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 101 2022 03 011 1",
+   "tanggal": "2022-03-11",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Nasal"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 17,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2022 04 023 1",
+   "tanggal": "2022-04-23",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Muara Bangkahulu"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 15,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 101 2022 06 012 1",
+   "tanggal": "2022-06-12",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Lais",
+    "Batiknau"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": 58,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2022 06 029 1",
+   "tanggal": "2022-06-29",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Selatan",
+    "Talo Kecil",
+    "Sukaraja",
+    "Air Periukan",
+    "Lubuk Sandi",
+    "Semidang Alas Maras",
+    "Ilir Tara",
+    "Seluma Utara"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 2,
+   "terendam": 2484,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2022 06 029 1",
+   "tanggal": "2022-06-29",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Mura Bangkahulu",
+    "Sungai Serut",
+    "Ratu Agung",
+    "Selebar",
+    "Kampung Melayu"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 1727,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 101 2022 06 030 1",
+   "tanggal": "2022-06-30",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Talang Empat",
+    "Karang Tinggi",
+    "Pondok Kelapa"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 273,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 105 2022 06 030 1",
+   "tanggal": "2022-06-30",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang",
+    "Tebat Karai",
+    "Ujan Mas"
+   ],
+   "meninggal": 2,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 101 2022 06 030 1",
+   "tanggal": "2022-06-30",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "Pino Raya"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 33,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2022 08 021 1",
+   "tanggal": "2022-08-21",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Ratu Agung",
+    "Sungai Serut"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 1017,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 108 2022 08 023 1",
+   "tanggal": "2022-08-23",
+   "jenis": "GEMPABUMI",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": null,
+   "hilang": null,
+   "luka": 1,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1703 101 2022 08 029 1",
+   "tanggal": "2022-08-29",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Air Besi",
+    "Kota Arga Makmur",
+    "Pinang Raya",
+    "Batik Nau",
+    "Padang Jaya",
+    "Arma Jaya",
+    "Lais",
+    "Giri Mulya",
+    "Air Padang",
+    "Ketahun",
+    "Tanjung Agung Palik",
+    "Ulok Kupai",
+    "Air Napal",
+    "Kerkap"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 3,
+   "terendam": 2004,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 101 2022 08 029 1",
+   "tanggal": "2022-08-29",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Semidang Gumai",
+    "Tanjung Kemuning"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 120,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 101 2022 08 029 1",
+   "tanggal": "2022-08-29",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "Air Nipis",
+    "Seginim",
+    "Kedurang Ilir",
+    "Pino Raya",
+    "Ulu Manna",
+    "Kedurang",
+    "Manna",
+    "Pasar Manna",
+    "Kota Manna",
+    "Bunga Mas"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 518,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 101 2022 08 030 1",
+   "tanggal": "2022-08-30",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Talang Empat",
+    "Pondok Kubang",
+    "Karang Tinggi",
+    "Pondok Kelapa",
+    "Pagar Jati",
+    "Taba Penanjung",
+    "Bang Haji",
+    "Pematang Tiga",
+    "Semidang Lagan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 1311,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1706 101 2022 08 030 1",
+   "tanggal": "2022-08-30",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "Ipuh",
+    "Kota Mukomuko",
+    "Teras Terunjam",
+    "Air Rami"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": 360,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2022 08 030 1",
+   "tanggal": "2022-08-30",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Sukaraja",
+    "Seluma Selatan",
+    "Seluma",
+    "Seluma Barat",
+    "Talo Kecil",
+    "Semidang Alas Maras",
+    "Ilir Talo",
+    "Seluma Timur"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 2,
+   "terendam": 1076,
+   "fasum_rusak": 10
+  },
+  {
+   "kib": "1771 101 2022 08 030 1",
+   "tanggal": "2022-08-30",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Sungai Serut",
+    "Muara Bangkahulu",
+    "Ratu Agung",
+    "Kampung Melayu"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 2576,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 101 2022 09 01 1",
+   "tanggal": "2022-09-01",
+   "jenis": "BANJIR",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Curup"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": 3,
+   "rumah_rusak": 0,
+   "terendam": 45,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1705 101 2022 09 02 1",
+   "tanggal": "2022-09-02",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Air Periukan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 23,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 101 2022 09 018 1",
+   "tanggal": "2022-09-18",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Napal Putih",
+    "Ulok Kupai"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 2,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1709 105 2022 09 020 1",
+   "tanggal": "2022-09-20",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Karang Tinggi"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": 1,
+   "rumah_rusak": 28,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 102 2022 09 021 1",
+   "tanggal": "2022-09-21",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Napal Putih"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2022 010 01 1",
+   "tanggal": "2022-10-01",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Timur",
+    "Seluma Barat",
+    "Talo",
+    "Seluma",
+    "Ulu Talo",
+    "Talo Kecil"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 10,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702 105 2022 010 03 1",
+   "tanggal": "2022-10-03",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "Kampung Rakyat"
+   ],
+   "meninggal": 1,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2022 010 06 1",
+   "tanggal": "2022-10-06",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Air Periukan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 9,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 2022 010 013 1",
+   "tanggal": "2022-10-13",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Talo Kecil",
+    "Semidang Alas Ds. Maras"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 114,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 2022 010 024 1",
+   "tanggal": "2022-10-24",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Bermani"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 100,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 2022 011 09 1",
+   "tanggal": "2022-11-09",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kabawetan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 6,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 102 2022 011 013 1",
+   "tanggal": "2022-11-13",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KAUR",
+   "kec": [
+    "Tanjung kemuning",
+    "Maje",
+    "Nasal",
+    "Kaur selatan",
+    "tetap"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 101 2022 011 017 1",
+   "tanggal": "2022-11-17",
+   "jenis": "BANJIR",
+   "kab": "MUKOMUKO",
+   "kec": [
+    "Lubuk Pinang",
+    "XIV Koto",
+    "Ipuh"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 596,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": "1705 101 2022 012 07 1",
+   "tanggal": "2022-12-07",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Lubuk Sandi",
+    "Air Periukan",
+    "Seluma Barat"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 125,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 105 2022 012 011 1",
+   "tanggal": "2022-12-11",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Pondok Kelapa"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 105 2022 012 022 1",
+   "tanggal": "2022-12-22",
+   "jenis": "CUACA EKSTREM",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Selatan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 105 2023 01 05 1",
+   "tanggal": "2023-01-05",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "SELUPU REJANG DESA SAMBIREJO"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 2,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 108 2023 01 014 1",
+   "tanggal": "2023-01-14",
+   "jenis": "GEMPABUMI",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707 101 2023 01 017 1",
+   "tanggal": "2023-01-17",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [
+    "LEBONG TENGAH DESA SEMELAKO"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 102 2023 01 019 1",
+   "tanggal": "2023-01-19",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "KEPAHIANG DESA KELILIK"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 2023 01 022 1",
+   "tanggal": "2023-01-22",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Sungai Serut",
+    "Muara Bangkahulu",
+    "Ratuagung DESA Kecamatan Sungai Serut",
+    "Ratu Agung"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 2242,
+   "fasum_rusak": 6
+  },
+  {
+   "kib": "1703 101 2023 01 022 1",
+   "tanggal": "2023-01-22",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "'Batik Nau"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 3,
+   "terendam": 17,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1701 101 2023 01 022 1",
+   "tanggal": "2023-01-22",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "Seginim (Banjir Babatan Ulu DESA Babatan Ulu",
+    "Ulu Manna (Longsor)"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 101 2023 01 022 1",
+   "tanggal": "2023-01-22",
+   "jenis": "BANJIR",
+   "kab": "KAUR",
+   "kec": [
+    "Padang Guci Hilir DESA Talang Jawi 2"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 101 2023 01 022 1",
+   "tanggal": "2023-01-22",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "Talang Empat : 297 kk",
+    "Karang Tinggi : 283 kk",
+    "Pondok Kelapa : 272",
+    "Taba Penanjung : 54 kk",
+    "Bang Haji: 2 kk DESA Kecamatan Talang Empat Pulau Panggung",
+    "Pondok Kelapa (272 KK)",
+    "Bang Haji",
+    "Taba Penanjung Rindu Hati"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1702 105 2023 02 06 1",
+   "tanggal": "2023-02-06",
+   "jenis": "CUACA EKSTREM",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "BERMANI ULU DESA TEBAT TENONG"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 105 2023 02 06 1",
+   "tanggal": "2023-02-06",
+   "jenis": "CUACA EKSTREM",
+   "kab": "SELUMA",
+   "kec": [
+    "Seluma Selatan",
+    "Seluma Barat"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 6,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 105 2023 02 07 1",
+   "tanggal": "2023-02-07",
+   "jenis": "CUACA EKSTREM",
+   "kab": "SELUMA",
+   "kec": [
+    "SELUMA BARAT, SEMIDANG ALAS MARAS DESA PASAR AGUNG, MUARA MARAS"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 2,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 102 2023 02 023 1",
+   "tanggal": "2023-02-23",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kabawetan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 101 2023 03 024 1",
+   "tanggal": "2023-03-24",
+   "jenis": "BANJIR",
+   "kab": "MUKO MUKO",
+   "kec": [
+    "Lubuk Pinang"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 8,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707 102 2023 03 026 1",
+   "tanggal": "2023-03-26",
+   "jenis": "TANAH LONGSOR",
+   "kab": "LEBONG",
+   "kec": [
+    "TUBEI DESA TANJUNG AGIUNG"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1703 105 2023 05 08 1",
+   "tanggal": "2023-05-08",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Ketahun",
+    "Pinang Raya",
+    "batiknau",
+    "lais",
+    "Padang Jaya",
+    "Arga Makmur",
+    "giri Mulya"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 105 2023 05 08 1",
+   "tanggal": "2023-05-08",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "RATU AGUNG DESA LEMPUING"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1701 101 2023 05 010 1",
+   "tanggal": "2023-05-10",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [
+    "BUNGA MAS DESA TUMBUK TEBING, GUNUNG KAYO, PADANG BURNAI"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707 101 2023 05 026 1",
+   "tanggal": "2023-05-26",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [
+    "Lebong Selatan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 102 2023 06 021 1",
+   "tanggal": "2023-06-21",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KAUR",
+   "kec": [
+    "LUAS DESA DURIAN BESAR"
+   ],
+   "meninggal": 1,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 101 2023 06 030 1",
+   "tanggal": "2023-06-30",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "PONDOK KELAPA DESA KEMBANG AYUN"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1704 102 2023 07 011 1",
+   "tanggal": "2023-07-11",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KAUR",
+   "kec": [
+    "KINAL DESA GUNUNG MEGANG"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 105 2023 07 023 1",
+   "tanggal": "2023-07-23",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Giri Mulya"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 8,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 101 2023 08 018 1",
+   "tanggal": "2023-08-18",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Ketahun",
+    "Putri Hijau",
+    "Arga Makmur"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 4,
+   "terendam": null,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1709 107 2023 09 011 1",
+   "tanggal": "2023-09-11",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "BENGKULU TENGAH",
+   "kec": [
+    "PONDOK KUBANG DESA PONDOK KUBANG"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 107 2023 09 013 1",
+   "tanggal": "2023-09-13",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "BERMANI ILIR DESA TALANG PITO"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 106 2023 09 014 1",
+   "tanggal": "2023-09-14",
+   "jenis": "KEKERINGAN",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "Air Napal",
+    "Lais"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 107 2023 09 014 1",
+   "tanggal": "2023-09-14",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Bermani Ilir"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 107 2023 09 015 1",
+   "tanggal": "2023-09-15",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "BERMANI ILIR DESA PAGAR AGUNG"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 106 2023 09 016 1",
+   "tanggal": "2023-09-16",
+   "jenis": "KEKERINGAN",
+   "kab": "MUKO MUKO",
+   "kec": [
+    "IPUH Desa pasar ipuh Desa Pulau Makmur Desa Medan Jaya Desa Tanjung Harapan Desa Semundam Desa Semundam Marap"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 107 2023 09 016 1",
+   "tanggal": "2023-09-16",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "BERMANI ILIR DESA PAGAR AGUNG"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 107 2023 09 017 1",
+   "tanggal": "2023-09-17",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "BENGKULU UTARA",
+   "kec": [
+    "."
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 107 2023 09 026 1",
+   "tanggal": "2023-09-26",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 107 2023 09 027 1",
+   "tanggal": "2023-09-27",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "BERMANI ILIR DESA CINTO MANDI"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 107 2023 09 028 1",
+   "tanggal": "2023-09-28",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "REJANG LEBONG",
+   "kec": [
+    "CURUP SELATAN DESA LUBUK UBAR"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1702 107 2023 09 029 1",
+   "tanggal": "2023-09-29",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "REJANG LEBONG",
+   "kec": [],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 107 2023 09 029 1",
+   "tanggal": "2023-09-29",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "TEBAT KARAI DESA TABA AIR PAUH"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 102 2023 011 07 1",
+   "tanggal": "2023-11-07",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 102 20240103 1",
+   "tanggal": "2024-01-03",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Pekan Sabtu"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 5,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 20240112 1",
+   "tanggal": "2024-01-12",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang",
+    "Sebrangmusi"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 128,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 104 20240203 1",
+   "tanggal": "2024-02-03",
+   "jenis": "CUACA EKSTREM",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Ratu Agung"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1708 101 20240210 1",
+   "tanggal": "2024-02-10",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Ujan Mas"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 66,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1704 102 20240224 1",
+   "tanggal": "2024-02-24",
+   "jenis": "TANAH LONGSOR",
+   "kab": "KAUR",
+   "kec": [],
+   "meninggal": 1,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 107 20240323 1",
+   "tanggal": "2024-03-23",
+   "jenis": "GEMPABUMI",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 115,
+   "terendam": null,
+   "fasum_rusak": 3
+  },
+  {
+   "kib": "1708 101 20240408 1",
+   "tanggal": "2024-04-08",
+   "jenis": "BANJIR",
+   "kab": "KEPAHIANG",
+   "kec": [
+    "Kepahiang",
+    "Tebat Karai"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 132,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707 101 20240416 1",
+   "tanggal": "2024-04-16",
+   "jenis": "BANJIR",
+   "kab": "LEBONG",
+   "kec": [
+    "Topos",
+    "Rimbo",
+    "Bingin Kuning",
+    "Lebong Sakti",
+    "Uram Jaya",
+    "Amen",
+    "Lebong Utara"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 1,
+   "rumah_rusak": 344,
+   "terendam": 2970,
+   "fasum_rusak": 20
+  },
+  {
+   "kib": "1771 101 20240420 1",
+   "tanggal": "2024-04-20",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "."
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 80,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 20240706 1",
+   "tanggal": "2024-07-06",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Gading Cempaka",
+    "Singaran Pati",
+    "Ratu Agung",
+    "Nusa Indah",
+    "Selebar"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 340,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 101 20240706 1",
+   "tanggal": "2024-07-06",
+   "jenis": "BANJIR",
+   "kab": "SELUMA",
+   "kec": [
+    "Sukaraja"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 124,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": "1706 106 20240726 1",
+   "tanggal": "2024-07-26",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "MUKO MUKO",
+   "kec": [
+    "Air Manjunto"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 104 20240802 1",
+   "tanggal": "2024-08-02",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 13,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 102 20240910 1",
+   "tanggal": "2024-09-10",
+   "jenis": "TANAH LONGSOR",
+   "kab": "MUKO MUKO",
+   "kec": [
+    "V Koto"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 1,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 104 20240929 1",
+   "tanggal": "2024-09-29",
+   "jenis": "CUACA EKSTREM",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 14,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1701 101 20241003 1",
+   "tanggal": "2024-10-03",
+   "jenis": "BANJIR",
+   "kab": "BENGKULU SELATAN",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 25,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 102 20241122 1",
+   "tanggal": "2024-11-22",
+   "jenis": "TANAH LONGSOR",
+   "kab": "BENGKULU UTARA",
+   "kec": [],
+   "meninggal": 1,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 101 20241203 1",
+   "tanggal": "2024-12-03",
+   "jenis": "BANJIR",
+   "kab": "KOTA BENGKULU",
+   "kec": [
+    "Kampung Melayu",
+    "Muara Bangkahulu"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 46,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1707 101 20250218 1",
+   "tanggal": "2025-02-18",
+   "jenis": "BANJIR",
+   "kab": "Lebong",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": 20,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1703 107 20250523 1",
+   "tanggal": "2025-05-23",
+   "jenis": "GEMPABUMI",
+   "kab": "Bengkulu Utara",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1771 107 20250523 1",
+   "tanggal": "2025-05-23",
+   "jenis": "GEMPABUMI",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Selebar",
+    "Gading Cempaka",
+    "Teluk Segara",
+    "Singaran Pati",
+    "Kampung Melayu",
+    "Ratu Agung",
+    "Sungai Serut"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 2,
+   "rumah_rusak": 193,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1705 107 20250523 1",
+   "tanggal": "2025-05-23",
+   "jenis": "GEMPABUMI",
+   "kab": "Seluma",
+   "kec": [],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1709 107 20250523 1",
+   "tanggal": "2025-05-23",
+   "jenis": "GEMPABUMI",
+   "kab": "Bengkulu Tengah",
+   "kec": [
+    "Pondok Kelapa",
+    "Pondok Kubang",
+    "Talang 4"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": "1706 106 20250525 1",
+   "tanggal": "2025-05-25",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "Muko Muko",
+   "kec": [
+    "XIV Koto"
+   ],
+   "meninggal": 0,
+   "hilang": 0,
+   "luka": 0,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-07-26",
+   "jenis": "KEBAKARAN HUTAN DAN LAHAN",
+   "kab": "Kepahiang",
+   "kec": [
+    "Bermani Ilir"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-07-31",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Sukaraja",
+    "Air periukan",
+    "Lubuk Sandi",
+    "Seluma Barat",
+    "Seluma",
+    "Seluma Utara",
+    "Seluma Timur"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 385,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-08-01",
+   "jenis": "BANJIR",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Kampung Melayu",
+    "Muara Bangkahulu",
+    "Gading Cempaka",
+    "Singaran pati",
+    "Selebar",
+    "Ratu Agung"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 110,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-08-01",
+   "jenis": "TANAH LONGSOR",
+   "kab": "Seluma",
+   "kec": [
+    "Lubuk Sandi"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-08-02",
+   "jenis": "BANJIR",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Sungai Serut",
+    "Seleber",
+    "Ratu Agung",
+    "Gadung Cempaka"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 260,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-08-11",
+   "jenis": "BANJIR",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Ratu Agung"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 145,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-08-30",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Semidang Alas Mara",
+    "Semidang Alas"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 106,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-09-16",
+   "jenis": "BANJIR",
+   "kab": "Bengkulu Selatan",
+   "kec": [
+    "Pasar Manna",
+    "Pino Raya"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 33,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-09-28",
+   "jenis": "BANJIR",
+   "kab": "Bengkulu Utara",
+   "kec": [
+    "Batiknau",
+    "Pinang Raya",
+    "Giri Mulya",
+    "Lais",
+    "Arma Jaya"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 564,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-10-01",
+   "jenis": "GELOMBANG PASANG DAN ABRASI",
+   "kab": "Seluma",
+   "kec": [
+    "Seluma Selatan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-10-14",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Seluma Utara"
+   ],
+   "meninggal": 1,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-10-18",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Seluma",
+    "Seluma Utara",
+    "Seluma Barat"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 95,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-10-18",
+   "jenis": "TANAH LONGSOR",
+   "kab": "Seluma",
+   "kec": [
+    "Ulu Talo",
+    "Seluma Utara"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 3,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2025-12-30",
+   "jenis": "BANJIR",
+   "kab": "Rejang Lebong",
+   "kec": [
+    "Sindang Beliti Ilir"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 81,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-01-02",
+   "jenis": "BANJIR",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Muara Bangka Hulu",
+    "Sungai Serut",
+    "Ratu Agung"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 698,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-01-09",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Seluma Utara"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 14,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-01-20",
+   "jenis": "CUACA EKSTREM",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Muara Bangkahulu",
+    "Kampung Melayu",
+    "Singaran Pati",
+    "Sungai Serut",
+    "Tallo",
+    "Teluk Segara",
+    "Ratu Agung",
+    "Selebar",
+    "Ratu Samban"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-04-04",
+   "jenis": "CUACA EKSTREM",
+   "kab": "Rejang Lebong",
+   "kec": [
+    "Selupu Rejang"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 30,
+   "terendam": null,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-04-04",
+   "jenis": "BANJIR",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Singasaran Pati",
+    "Muara Bangkahulu",
+    "Ratu Agung",
+    "Selebar",
+    "Ratu Samban",
+    "Sungai Serut",
+    "Kampung Melayu",
+    "Gading Cempaka"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 2855,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-04-05",
+   "jenis": "BANJIR",
+   "kab": "Bengkulu Tengah",
+   "kec": [
+    "Karang Tinggi",
+    "Pondok Kubang",
+    "Talang Empat"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 231,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-04-05",
+   "jenis": "BANJIR",
+   "kab": "Lebong",
+   "kec": [
+    "Lebong Tengah",
+    "Lebong Utara",
+    "Amen",
+    "Uram Jaya",
+    "Lebong Selatan"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 1309,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-04-05",
+   "jenis": "BANJIR",
+   "kab": "Bengkulu Tengah",
+   "kec": [
+    "Talang Empat",
+    "Karang Tinggi",
+    "Pondok Kubang"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 219,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-04-06",
+   "jenis": "BANJIR",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Singasaran Pati",
+    "Muara Bangkahulu",
+    "Ratu Agung",
+    "Selebar",
+    "Ratu Samban",
+    "Sungai Serut",
+    "Kampung Melayu",
+    "Gading Cempaka"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 2881,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-04-06",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Ilir Talo",
+    "Lubuk Sandi"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 12,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-05-07",
+   "jenis": "BANJIR",
+   "kab": "Lebong",
+   "kec": [
+    "Amen",
+    "Uram Jaya",
+    "Lebong Sakti",
+    "Bingin Kuning",
+    "Lebong Selatan",
+    "Rimbo Pengadang",
+    "Topos",
+    "Lebong Atas",
+    "Lebong Utara"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 32,
+   "terendam": 1038,
+   "fasum_rusak": 2
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-05-21",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Seluma Barat"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 5,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-11-15",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Semidang Alas Maras"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 169,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-11-17",
+   "jenis": "BANJIR",
+   "kab": "Kota Bengkulu",
+   "kec": [
+    "Singaran Pati",
+    "Muara Bangkahulu",
+    "Ratu Samban",
+    "Ratu Agung",
+    "Sungai Serut",
+    "Selebar"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 2539,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-11-19",
+   "jenis": "BANJIR",
+   "kab": "Bengkulu Utara",
+   "kec": [
+    "Batiknau"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 230,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-11-19",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Sukaraja"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 66,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-11-30",
+   "jenis": "BANJIR",
+   "kab": "Bengkulu Utara",
+   "kec": [
+    "Air Besi",
+    "Batiknau",
+    "Air Padang",
+    "Arga Makmur"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 512,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-12-04",
+   "jenis": "BANJIR",
+   "kab": "Seluma",
+   "kec": [
+    "Seluma",
+    "Lubuk Sandi"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 0,
+   "terendam": 36,
+   "fasum_rusak": 1
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-12-04",
+   "jenis": "BANJIR",
+   "kab": "Lebong",
+   "kec": [
+    "Uram Jaya"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 5,
+   "terendam": 730,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-12-04",
+   "jenis": "BANJIR",
+   "kab": "Kepahiang",
+   "kec": [
+    "Seberang Musi",
+    "Bermani Ilir"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 19,
+   "terendam": 87,
+   "fasum_rusak": 0
+  },
+  {
+   "kib": null,
+   "tanggal": "2026-12-04",
+   "jenis": "BANJIR",
+   "kab": "Bengkulu Tengah",
+   "kec": [
+    "Karang",
+    "Taba",
+    "Pondok"
+   ],
+   "meninggal": null,
+   "hilang": null,
+   "luka": null,
+   "rumah_rusak": 3,
+   "terendam": 113,
+   "fasum_rusak": 0
+  }
+ ]
+}

@@ -6,9 +6,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {execSync} from 'node:child_process'
+import {execFileSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
 
-const ROOT = new URL('../..', import.meta.url).pathname
+const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 
 export function langgar(css) {
   const s = css.replace(/\/\*[\s\S]*?\*\//g, '')
@@ -36,7 +37,7 @@ test('pendeteksi mengenali pelanggaran dan membiarkan yang sah', () => {
 })
 
 test('CSS public/** mengikuti perataan tabel', () => {
-  const berkas = execSync("git ls-files 'public/*.css' 'public/**/*.css'", {cwd: ROOT}).toString().trim().split('\n').filter(f => f && !/ 2\./.test(f))
+  const berkas = execFileSync('git', ['ls-files', 'public/*.css', 'public/**/*.css'], {cwd: ROOT}).toString().trim().split('\n').filter(f => f && !/ 2\./.test(f))
   const salah = berkas.flatMap(f => langgar(readFileSync(ROOT + f, 'utf8')).map(x => `${f}: ${x}`))
   assert.deepEqual(salah, [], 'header tabel wajib rata tengah dan sel tidak boleh rata kanan (keputusan 30 Okt 2026)')
 })

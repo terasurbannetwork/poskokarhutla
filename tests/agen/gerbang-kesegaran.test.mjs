@@ -5,9 +5,10 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {lf} from "./fixtures/lintas.mjs";   // checkout Windows CRLF dibaca seperti di indeks git (LF)
 
 const W = ".github/workflows";
-const baca = f => readFileSync(`${W}/${f}`, "utf8");
+const baca = f => lf(readFileSync(`${W}/${f}`, "utf8"));
 const tanpaKomentar = s => s.split("\n").filter(b => !/^\s*#/.test(b)).join("\n");
 
 // jam UTC yang disebut kolom jam cron: "*/3", "6,18", "22-23,0-10", "2", "*"
@@ -25,7 +26,7 @@ function jam(f) {
 const jedaMaks = hs => hs.length === 1 ? 24 : Math.max(...hs.map((h, i) => (hs[(i + 1) % hs.length] - h + 24) % 24));
 
 test("batas umur kesegaran >= jeda cron sumber + 1 jam", () => {
-  const py = readFileSync("scripts/agents/kesegaran.py", "utf8");
+  const py = lf(readFileSync("scripts/agents/kesegaran.py", "utf8"));
   const baris = [...py.matchAll(/^\s*\("([^"]+)", "([^"]+)", "(\w+)", (\d+), "([\w_.-]+\.yml)/gm)];
   assert.ok(baris.length >= 14, `tabel TABEL terbaca ${baris.length} baris; regex buta`);
   const modul = new Set(baris.map(b => b[1]));

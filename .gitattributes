@@ -1,3 +1,8 @@
+# Akhir baris LF di semua checkout, termasuk Windows dengan core.autocrlf=true (pemilik 3 Des 2026).
+# Gerbang dan skrip membaca pola "\n"; CI Linux dan Mac sudah LF. Berkas yang sudah di-commit ber-CRLF
+# (CSV kajian, artefak) tidak diubah oleh text=auto, jadi isinya tetap sama byte demi byte.
+* text=auto eol=lf
+
 # Ingatan agent cuma ditambah baris: gabung dua cabang = ambil semua baris.
 .claude/ilmu-agent/prompt/*.jsonl merge=union
 .claude/ilmu-agent/jejak/*.jsonl merge=union
