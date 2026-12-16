@@ -1,0 +1,128 @@
+{
+ "hari": "2026-12-15",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "gelombang_pasang",
+   "prov": "14",
+   "lokasi": "Indragiri Hilir",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Abrasi/Gelombang Pantai",
+   "angka": {},
+   "teks": {
+    "dampak": "3 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "BPBD bersama OPD terkait masih melakukan Penanganan di lapangan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-14"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "36",
+   "lokasi": "Tangerang",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 110.0,
+    "rumah_dampak": 110.0
+   },
+   "teks": {
+    "dampak": "± 110 KK / 1.140 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir belum surut dengan TMA 40-60 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Kota Bogor",
+   "status": "belum",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK / 4 jiwa terancam",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Masih dilakukan penanganan oleh OPD terkait",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-14"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bandung",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 259.0,
+    "rumah_dampak": 250.0
+   },
+   "teks": {
+    "dampak": "259 KK / 799 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 1/11/2026 s.d 30/04/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-14"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 20.0,
+    "rumah_dampak": 20.0
+   },
+   "teks": {
+    "dampak": "20 KK / 92 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/4/2026",
+    "kondisi": "Material longsor yang terbawa banjir dan rumpun bambu belum dibersihkan dikarenakan cuaca yang kurang kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-14"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "51",
+   "lokasi": "Bangli",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "meninggal": 3.0
+   },
+   "teks": {
+    "dampak": "3 jiwa MD serta 1 Jiwa dalam Pencarian",
+    "status_darurat": "-",
+    "kondisi": "3 jiwa ditemukan dalam kondisi MD dan 1 jiwa masih dalam pencarian oleh BPBD dan OPD terkait",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-14"
+  }
+ ],
+ "prioritas_baru": []
+}

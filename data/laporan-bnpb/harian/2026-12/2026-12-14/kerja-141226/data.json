@@ -1,0 +1,259 @@
+{
+ "hari": "2026-12-14",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Selatan",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 16.0,
+    "mengungsi": 45.0,
+    "rumah_dampak": 16.0
+   },
+   "teks": {
+    "dampak": "16 KK / 45 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Air perlahan mulai surut. Pengungsi masih berada di Kompi Brimob Jeureuneh Trumon Tengah",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "12",
+   "lokasi": "Dairi",
+   "status": "belum",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Transisi Darurat ke Pemulihan Provinsi TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Masih dilakukan pembersihan jalan, sementara akses jalan sudah dapat dilalui kendaraan roda dua",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "36",
+   "lokasi": "Tangerang",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 90.0,
+    "rumah_dampak": 90.0
+   },
+   "teks": {
+    "dampak": "± 90 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir masih menggenang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "36",
+   "lokasi": "Tangerang",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 100.0,
+    "rumah_dampak": 100.0
+   },
+   "teks": {
+    "dampak": "± 100 KK terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Banjir belum surut TMA ± 40-50 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "36",
+   "lokasi": "Kota Tangerang Selatan",
+   "status": "belum",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "pendataan",
+    "status_darurat": "-",
+    "kondisi": "Masih dilakukan penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 2.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 jiwa LR, 2 KK / 6 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Rumah belum diperbaiki oleh pemiliknya. Korban luka sudah melakukan aktifitas seperti biasa nya",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Kota Bogor",
+   "status": "belum",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 3.0,
+    "rumah_dampak": 3.0
+   },
+   "teks": {
+    "dampak": "3 KK/13 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/11/2026 s.d 30/04/2027",
+    "kondisi": "Masih dilakukan penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "belum",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 6.0,
+    "mengungsi": 18.0
+   },
+   "teks": {
+    "dampak": "pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/11/2026 s.d 30/04/2027",
+    "kondisi": "Masih dilakukan penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Magelang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 6.0,
+    "rumah": 6.0
+   },
+   "teks": {
+    "dampak": "±6 KK terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "33",
+   "lokasi": "Karanganyar",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 7.0,
+    "mengungsi": 6.0,
+    "rumah": 6.0
+   },
+   "teks": {
+    "dampak": "7 KK terdampak terdampak",
+    "status_darurat": "-",
+    "kondisi": "Terpantau aman, lancar dan terkendali. Besok pagi akan dilakukan kerja bakti",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Jember",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 3.0,
+    "rumah_dampak": 3.0
+   },
+   "teks": {
+    "dampak": "3 KK terdampak (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d 01/05/2027",
+    "kondisi": "Perbaikan rumah warga terdampak secara gotong royong",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Jember",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 41.0,
+    "rumah": 41.0
+   },
+   "teks": {
+    "dampak": "± 41 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d 01/05/2027",
+    "kondisi": "Perbaikan rumah warga secara gotong royong",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-13"
+  }
+ ],
+ "prioritas_baru": []
+}
