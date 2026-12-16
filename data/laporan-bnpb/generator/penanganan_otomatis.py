@@ -20,6 +20,10 @@ belum padam), --isian opsional (ISIAN_PENANGANAN; mesin penamaan dan saring isia
 (mesin situs scripts/data/harian.py atas FIRMS langsung s.d. cut-off), tanpa menunggu situs refresh; keterangannya masuk baris sumber
 halaman 1 bila muat, kalau tidak 'PERINGATAN isian: firespot dihitung langsung dari FIRMS' di stderr (bot menaruhnya di catatan draf).
 Label cut-off dan kunci angka tidak berubah.
+
+--sumber firms (16 Des 2026, pemilik: "tarik langsung aja data dari FIRMS lalu olah sendiri"; situs basi sejak 15 Des 05.10 WIB):
+semua kolom D-2, D-1, D dihitung satelit.hitung (rumus website) dan firespot_hari.seri atas FIRMS langsung, tanpa berkas situs.
+Aturan kolom tetap: luas dan padam = hari utuh sebelumnya (9 Nov), belum padam = hari kalender. Memaksa --firespot firms.
 """
 import argparse, csv, datetime as dt, io, json, os, re, shutil, sys, types, urllib.request, zipfile
 from collections import Counter
@@ -142,6 +146,7 @@ def parser():
     ap.add_argument('--bmkg', help='diterima supaya pemanggil sama; pil cuaca dan PM2,5 dari data sistem (format 13 Nov)'); ap.add_argument('--out', default='.')
     ap.add_argument('--isian', help='JSON medan bahan hasil urai bot (BL-06); menimpa medan operasi yang sama, angka sistem dikunci')
     ap.add_argument('--firespot', choices=('situs', 'firms'), default='situs', help='K18: situs = kluster.json website (bawaan); firms = firespot_hari dari FIRMS langsung')
+    ap.add_argument('--sumber', choices=('situs', 'firms'), default='situs', help='16 Des 2026: firms = semua kolom dihitung dari FIRMS langsung, tanpa berkas situs')
     ap.add_argument('--ulang', action='store_true', help='bangun ulang hari lampau (1 Des 2026, deck 30 Nov): situs cukup MEMUAT hari D dan D-1, '
                     'firespot dipaksa firms karena kluster.json situs sudah hari lain')
     return ap
@@ -165,10 +170,16 @@ def utama():
     cuaca_riwayat.dt = types.SimpleNamespace(date=_Hari, timedelta=dt.timedelta)
 
     web = lambda f: unduh(f'https://centurisk97.id/data/{f}', os.path.join(S, 'web', f.replace('/', '-')))
-    P, H, HS, KL = web('peta_karhutla.json'), web('harian30.json'), web('hotspot.json'), web('kluster.json')
-    KH = {d: web(f'kluster_hari/{d}.json')['w'] for d in ((D - dt.timedelta(days=i)).isoformat() for i in (3, 2, 1))}
+    FIRMS_SAJA = g.sumber == 'firms'
+    if FIRMS_SAJA:
+        g.firespot = 'firms'; P = H = HS = KL = None; KH = {}
+        print('sumber: semua kolom dari FIRMS langsung (satelit.hitung + firespot_hari.seri), tanpa berkas situs')
+    else:
+        P, H, HS, KL = web('peta_karhutla.json'), web('harian30.json'), web('hotspot.json'), web('kluster.json')
+        KH = {d: web(f'kluster_hari/{d}.json')['w'] for d in ((D - dt.timedelta(days=i)).isoformat() for i in (3, 2, 1))}
     os.environ['PETA_CHOROPLETH'] = '1'   # pemilik 10 Nov 2026: peta choropleth
-    if g.ulang:
+    if FIRMS_SAJA: pass
+    elif g.ulang:
         if KEMARIN.isoformat() not in P['hari'] or D.isoformat() not in H['hari']:
             sys.exit(f'--ulang: situs tidak lagi memuat {KEMARIN} (peta_karhutla) atau {D} (harian30)')
         g.firespot = 'firms'
@@ -176,7 +187,7 @@ def utama():
         sys.exit(f"website peta_karhutla baru sampai {P['hari'][-1]}, belum {KEMARIN}; laporan ditunda")
     elif H['hari_ini'] != D.isoformat():
         sys.exit(f"website harian30 hari {H['hari_ini']}, bukan {D}; laporan ditunda")
-    print('website: harian30', H['dibuat'], '| peta_karhutla', P['dibuat'], '| hotspot.json titik terakhir', HS['acuan'])
+    if not FIRMS_SAJA: print('website: harian30', H['dibuat'], '| peta_karhutla', P['dibuat'], '| hotspot.json titik terakhir', HS['acuan'])
 
     # 30 Nov 2026: deck dibuat saat lintasan siang belum terbit di FIRMS (522 dari 606 titik). Selama belum TELAT jam sesudah cut-off,
     # tunggu lintasan siang (tarik ulang tiap 3 menit, paling lama 12 menit); masih kurang = deck tetap dibuat dengan peringatan di catatan draf.
@@ -192,10 +203,24 @@ def utama():
     asli = satelit.hitung
     SEGAR = asli(D, JAM, 2); iS = SEGAR['hari'].index(D.isoformat())
     print('SEGAR', D, 's.d.', JAM, {m: round(sum(o[m][iS] for o in SEGAR['prov'].values())) for m in ('hot', 'luas', 'belum', 'padam')})
-    try:   # situs tertinggal dari FIRMS = firespot D lebih lama dari hotspot D; dicatat, tidak menahan laporan
+    if FIRMS_SAJA: pass
+    else:
+     try:   # situs tertinggal dari FIRMS = firespot D lebih lama dari hotspot D; dicatat, tidak menahan laporan
         baru, total, porsi = segar_situs.porsi_tertinggal(segar_situs.waktu_titik(D, JAM), segar_situs.acuan_sensor(HS))
         print(f'situs tertinggal: {baru} dari {total} titik ({porsi:.0%})' + (' PERINGATAN: firespot hari ini dari data situs yang lebih lama' if porsi > segar_situs.AMBANG and g.firespot == 'situs' else ''))
-    except Exception as e: print('cek situs tertinggal gagal:', e)
+     except Exception as e: print('cek situs tertinggal gagal:', e)
+
+    def hitung_firms(t, jam, n, kunci=None):
+        # satu hari ekstra di depan supaya kolom pertama punya hari utuh sebelumnya; luas dan padam digeser ke d-1 (9 Nov), belum padam tetap
+        a = asli(t, jam, n + 1, kunci)
+        for tingkat in ('prov', 'kab', 'kec'):
+            for o in a[tingkat].values():
+                for m in o:
+                    o[m] = (o[m][:-1] if m in ('luas', 'padam') else o[m][1:])
+        for m in ('hot_mandiri', 'hot_mentah'):
+            a[m] = {k: v[1:] for k, v in a[m].items()}
+        a['hari'] = a['hari'][1:]
+        return a
 
     def hitung_web(t, jam, n, kunci=None):
         a = asli(t, jam, n, kunci)
@@ -247,7 +272,7 @@ def utama():
         if ar_pm: op.update(armada=ar_pm[0], pemilik={k: ar_pm[1][k] for k in URUT + sorted(ar_pm[1]) if k in ar_pm[1]})
         return terap_isian_operasi(op, isian) if isian else op
     penanganan.wa_operasi.operasi = operasi
-    satelit.hitung = hitung_web
+    satelit.hitung = hitung_firms if FIRMS_SAJA else hitung_web
     penanganan.satelit = satelit
     pasang_firespot(penanganan, g.firespot, firespot_web)
     # Pemilik 20 Nov 2026 ("kalau omc dan armada gaada 22nya, hapus aja slide itu"): tanpa armada udara dan tanpa OMC = deck tanpa slide Operasi
