@@ -200,7 +200,7 @@ def kartu_evaluasi():
       {bulat('hujan', T_ORG, ORG, 46, 26)}
       <div style="flex:1">
         <div class="kp" style="margin-bottom:3px">EVALUASI OMC (AUTOMATIC RAIN GAUGE &amp; AUTOMATIC WEATHER STATION)</div>
-        <div style="font-size:13px;color:{TEKS};line-height:1.35">Radar 17 Des: berawan hingga hujan lebat di sebagian wilayah Aceh.</div>
+        <div style="font-size:13px;color:{TEKS};line-height:1.35"><div style="display:flex;align-items:center"><span style="display:inline-flex;align-items:center;gap:5px;background:{T_NAVY};border-radius:12px;padding:2px 9px;font-size:11.5px;font-weight:700;color:{NAVY};margin-right:8px;flex:none">{ik("kalender", NAVY, 12)}Radar 17 Desember</span>Berawan hingga hujan lebat di sebagian wilayah Aceh.</div></div>
       </div>
       <div style="text-align:right;flex:none"><div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:30px;font-weight:700;color:{ORG};line-height:1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{ORG}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m5 13 7 7 7-7"/></svg>17,16%</div>
       <div style="font-size:12px;color:{ABU}">pengurangan curah hujan</div></div>
@@ -208,9 +208,9 @@ def kartu_evaluasi():
 
 
 def bangun_aceh():
-    SNK = dict(op='PT Smart Cakrawala Aviation', pes='Cessna Caravan 208B', reg='PK-SNK', per='18 Nov–17 Des', jam='189 jam 59 menit', sorti='80',
+    SNK = dict(op='PT Smart Cakrawala Aviation', pes='Cessna Caravan 208B', reg='PK-SNK', per='18 November–17 Desember', jam='189 jam 59 menit', sorti='80',
                kg='75.400', satuan='kg bahan semai', base='Bandara Sultan Iskandar Muda')
-    SNG = dict(op='PT Smart Cakrawala Aviation', pes='Cessna Caravan 208B', reg='PK-SNG', per='17 Des', jam='2 jam 27 menit', sorti='1',
+    SNG = dict(op='PT Smart Cakrawala Aviation', pes='Cessna Caravan 208B', reg='PK-SNG', per='17 Desember', jam='2 jam 27 menit', sorti='1',
                kg='1.000', satuan='kg bahan semai', base='Bandara Kualanamu')
     so = lambda n, r: f'Sorti {n}<div style="font-size:10.5px;font-weight:500;color:{ABU}">{r}</div>'
     sorti = [
