@@ -23,7 +23,9 @@
     if (!daftar) return;
     const kartu = [...document.querySelectorAll(".db-kanan .ex.ex-std")];
     io?.disconnect(); io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) daftar.querySelectorAll(".db-nav-b").forEach(b => b.setAttribute("aria-current", String(b.dataset.ke === e.target.id))); }, {rootMargin: "-15% 0px -70% 0px"});
-    daftar.replaceChildren(...kartu.map((k, i) => {
+    /* kartu ber-data-db-grup: judul kecil di daftar tiap kali grupnya berganti */
+    let grupLalu = "";
+    daftar.replaceChildren(...kartu.flatMap((k, i) => {
       k.id ||= "db-s" + i;
       const ey = k.querySelector(":scope>.ex-hd .ex-ey"), h3 = k.querySelector(":scope>.ex-hd .ex-jd>h3"), nama = (ey?.textContent || h3?.textContent || "Bagian").trim();
       if (h3 && ey && !k.dataset.dbNama) { k.dataset.dbNama = "1"; h3.title = h3.textContent.trim(); h3.replaceChildren(...(ey.querySelector("svg") ? [ey.querySelector("svg").cloneNode(true)] : []), document.createTextNode(nama)); ey.hidden = true; }
@@ -36,7 +38,9 @@
       const b = el("button", "db-nav-b"); b.type = "button"; b.dataset.ke = k.id;
       const ik = el("i", "db-nav-ik"), sv = (ey || h3)?.querySelector("svg"); if (sv) ik.append(sv.cloneNode(true));
       b.append(ik, el("span", "db-nav-t", nama)); b.addEventListener("click", () => k.scrollIntoView({behavior: "smooth", block: "start"}));
-      io.observe(k); return b;
+      io.observe(k);
+      const g = k.dataset.dbGrup || ""; if (!g || g === grupLalu) return [b];
+      grupLalu = g; return [el("p", "db-nav-sub", g), b];
     }));
   }
   /* pegangan tarik lebar panel kiri 200-320 px (PB-02): lebar = variabel --db-w di <html> (semua .db-a ikut), ditulis di rAF; disimpan per penonton, layar benar tanpa penyimpanan */

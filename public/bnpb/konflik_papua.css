@@ -330,7 +330,9 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-gw-c.ps-gw-ini-c{width:2px!important;height:14px!important;background:var(--brand-accent)}
 @media (max-width:900px){.ps-gw{--k1:150px;--k2:112px;--k3:0px;--kiri:calc(var(--k1) + var(--k2) + 12px)}.ps-gw-kepala,.ps-gw-baris{grid-template-columns:var(--k1) var(--k2) 1fr}.ps-gw-sk{display:none}.ps-gw-baris.ps-anak .ps-nama{padding-left:14px}.ps-gw-sumbu span:nth-child(even){display:none}}
 
-/* tabel rincian: baris provinsi bertitik warna, kab/kota menjorok dengan lambang di depan nama */
+/* tabel rincian (pemilik 18 Des 2026): kab/kota tidak menjorok; lambang di kotak selebar tetap, rata tengah, supaya nama sejajar */
+#tabel tr.ps-anak>td:first-child{padding-left:16px;color:var(--ink)}
+#tabel .ps-lambang-grup{width:46px;justify-content:center}
 #tabel tr.ps-anak .ps-nama>span:not(.ps-lambang-grup){display:grid}
 #tabel tr.ps-grup .ps-nama{gap:8px}
 #tabel tr.ps-grup .ps-nama>i{width:10px;height:10px;margin:0;border-radius:3px}

@@ -84,7 +84,10 @@
   const kelas = (v, batas) => v == null || v === 0 ? 0 : batas.reduce((a, b, i) => v >= b ? i + 1 : a, 0);
 
   /* ---------- kerangka ---------- */
-  const kartu = (id, ik, nama, isi, aksi = "") => `<section class="ex ex-std db-std ps-kartu" id="${id}"><header class="ex-hd"><span class="ex-ey">${svg(ik)}${nama}</span>
+  /* grup isi halaman (pemilik 18 Des 2026): situasi kejadian, penanganan, arsip */
+  const GRUP = {"s-peta": "Situasi", "s-tren": "Situasi", "s-wilayah": "Situasi", "s-status": "Situasi", "s-logistik": "Penanganan", "s-layanan": "Penanganan",
+    "s-evakuasi": "Penanganan", "s-permohonan": "Penanganan", "s-dokumentasi": "Arsip", "s-laporan": "Arsip"};
+  const kartu = (id, ik, nama, isi, aksi = "") => `<section class="ex ex-std db-std ps-kartu" id="${id}" data-db-grup="${GRUP[id] || ""}"><header class="ex-hd"><span class="ex-ey">${svg(ik)}${nama}</span>
     <div class="ex-jd"><h3>${nama}</h3>${aksi}</div></header><div class="ex-bd">${isi}</div></section>`;
   function kerangka() {
     const seg = Object.entries(UKUR).map(([k, u]) => `<button type="button" data-ukur="${k}" aria-pressed="${k === ukur}">${u.nama}</button>`).join("");
@@ -367,7 +370,7 @@
   }
 
   /* ---------- logistik ---------- */
-  let tabTujuan = "tiba", tujuanBuka = true;   // klik tahap yang sedang terbuka = sembunyikan daftarnya
+  let tabTujuan = "tiba", tujuanBuka = false;   // klik tahap yang sedang terbuka = sembunyikan daftarnya
   // logo lembaga penerima: lambang daerah bila wilayah, logo instansi bila satuan/lembaga (diunduh dari Wikimedia Commons)
   const LOGO_LEMBAGA = [[/brimob/i, "brimob"], [/kodim|koramil|batalion|batalyon|yonif|denpom/i, "tni-ad"], [/polres|polsek|polda/i, "polri"],
     [/lapas/i, "pemasyarakatan"], [/\bGKI\b/, "gki-tanah-papua"], [/katolik/i, "kwi"]];
@@ -473,7 +476,6 @@
     $(".ps-tgl").innerHTML = D.hari.slice(w0, w0 + 7).map((h, k) => `<button type="button" data-i="${w0 + k}" aria-pressed="${w0 + k === i}"><small>${HARI[new Date(h.tanggal + "T00:00:00").getDay()].slice(0, 3)}</small><b>${+h.tanggal.slice(8)}<span class="ps-tgl-bln"> ${BULAN[+h.tanggal.slice(5, 7) - 1].slice(0, 3)}</span></b></button>`).join("");
     $("#kal-label").textContent = `${HARI[new Date(H.tanggal + "T00:00:00").getDay()]}, ${tgl(H.tanggal)} ${H.tanggal.slice(0, 4)}`;
     document.querySelectorAll(".ps-tgl-panah").forEach(b => { b.disabled = +b.dataset.geser < 0 ? i === 0 : i === D.hari.length - 1; });
-    $(".bn-judul h1").textContent = `Bencana Sosial Tanah Papua per ${tgl(H.tanggal)} 2026`;
     document.querySelectorAll("#tren g[data-i]").forEach(g => g.classList.toggle("ini", +g.dataset.i === i));
     ubin(); warnaiPeta(); tabel(); garisWaktu(); logistik(); layanan(); dokumentasi(); laporan();
     DasborA.kaki([["var(--ok)", "Data terakhir", tgl(D.hari.at(-1).tanggal, true)], ["var(--brand2)", "Ditampilkan", tgl(H.tanggal, true)]]);
