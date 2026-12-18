@@ -304,7 +304,7 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 
 /* tabel rincian: kab/kota menjorok di bawah provinsi seperti status darurat; lambang ganda selebar tetap supaya nama sejajar */
 #tabel tr.ps-anak>td:first-child{padding-left:40px;color:var(--ink)}
-#tabel .ps-lambang-grup{width:46px}
+#tabel .ps-lambang-grup{width:46px;justify-content:center}
 #tabel tr.ps-anak .ps-nama>span:not(.ps-lambang-grup){display:grid}
 #tabel tr.ps-grup .ps-nama{gap:8px}
 #tabel tr.ps-grup .ps-nama>i{width:10px;height:10px;margin:0;border-radius:3px}
