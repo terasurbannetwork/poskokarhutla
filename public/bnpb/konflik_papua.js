@@ -34,6 +34,7 @@
     rapat: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.5c.6-.3 1.3-.5 2-.5 3.3 0 6 2 6 5"/>',
     foto: '<path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/>',
     laporan: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+    masjid: '<path d="M12 3c-3 2.5-5 4.5-5 7h10c0-2.5-2-4.5-5-7z"/><path d="M5 21V10M19 21V10M3 21h18M7 21v-6h10v6M10 21v-3a2 2 0 0 1 4 0v3"/>',
     unduh: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>'};
   /* ikon kartu layanan dari kata di judulnya */
   const IK_LAYANAN = [[/sehat|medis|rumah sakit|rsud/i, "medis"], [/dapur|makan/i, "dapur"], [/pangan|sembako|beras/i, "pangan"], [/transisi|pemulihan/i, "transisi"],
@@ -125,7 +126,9 @@
       document.querySelectorAll(".ps-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); warnaiPeta(); });
     $("#tabel").addEventListener("click", e => { const r = e.target.closest("tr[data-kab]"); if (!r) return; pilih = r.dataset.kab; warnaiPeta(); $("#s-peta").scrollIntoView({behavior: "smooth", block: "start"}); });
     $("#tabel").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("tr[data-kab]")) e.target.click(); });
-    $("#dokumentasi").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (b) lihat(+b.dataset.f); });
+    $("#dokumentasi").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (b) return lihat(+b.dataset.f);
+      const c = e.target.closest("button[data-dok]"); if (c) { dokPilih = c.dataset.dok; dokumentasi(); } });
+    $("#logistik").addEventListener("click", e => { const b = e.target.closest("button[data-tahap]"); if (b) { tabTujuan = b.dataset.tahap; logistik(); $(`#logistik [data-tahap="${tabTujuan}"]`)?.focus(); } });
     $("#lihat").addEventListener("click", e => { const b = e.target.closest("button[data-arah]"); if (b) lihat(iF + +b.dataset.arah); else if (e.target === e.currentTarget) e.currentTarget.close(); });
     $("#lihat").addEventListener("keydown", e => { if (e.key === "ArrowRight") lihat(iF + 1); if (e.key === "ArrowLeft") lihat(iF - 1); });
     $("#laporan").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) { setel(+b.dataset.i); $("#s-peta").scrollIntoView({behavior: "smooth", block: "start"}); } });
@@ -364,6 +367,17 @@
   }
 
   /* ---------- logistik ---------- */
+  let tabTujuan = "tiba";
+  // logo lembaga penerima: lambang daerah bila wilayah, logo instansi bila satuan/lembaga (diunduh dari Wikimedia Commons)
+  const LOGO_LEMBAGA = [[/brimob/i, "brimob"], [/kodim|koramil|batalion|batalyon|yonif|denpom/i, "tni-ad"], [/polres|polsek|polda/i, "polri"],
+    [/lapas/i, "pemasyarakatan"], [/\bGKI\b/, "gki-tanah-papua"], [/katolik/i, "kwi"]];
+  function logoTujuan(nama) {
+    const l = LOGO_LEMBAGA.find(([re]) => re.test(nama));
+    if (l) return `<img class="ps-logo-tujuan" src="/img/lembaga/${l[1]}.png" alt="" loading="lazy" decoding="async">`;
+    if (/masjid/i.test(nama)) return `<span class="ps-logo-tujuan ps-logo-ikon" aria-hidden="true">${svg("masjid")}</span>`;
+    const src = lambangSrc(nama);
+    return src ? `<img class="ps-logo-tujuan" src="${src}" alt="" loading="lazy" decoding="async">` : `<span class="ps-logo-tujuan ps-logo-ikon" aria-hidden="true">${svg("pangan")}</span>`;
+  }
   function logistik() {
     const ts = H.tonase, pr = H.progres;
     if (!pr.length) { $("#logistik").innerHTML = `<p class="ps-nil">Belum ada catatan progres pengiriman pada tanggal ini.</p>`; return; }
@@ -373,9 +387,11 @@
       const sel = kol.map(([k]) => { const per = ada.map(t => [t, pr.filter(b => b.prov === p && b.tahap === t).reduce((a, b) => a + (b.barang[k] || 0), 0)]).filter(x => x[1]);
         return `<td class="n">${per.length ? per.map(([t, v]) => `<span class="ps-th-${t}">${ribu(v)}</span>`).join(" + ") : kosong}</td>`; }).join("");
       return `<tr><td><span class="ps-nama">${lambang(p)}${p}</span></td>${sel}</tr>`; }).join("");
-    const tujuan = ada.map(t => { const bs = pr.filter(b => b.tahap === t);
-      return `<details class="db-lipat ps-tujuan"><summary><i class="ps-th-${t}"></i>${esc(label[t])}: ${bs.length} tujuan</summary><ul>${bs.map(b => `<li><b>${esc(b.tujuan)}</b><small>${esc(b.prov)}</small><span>${
-        BARANG.filter(([k]) => b.barang[k]).map(([k, nm, st]) => `${nm} ${ribu(b.barang[k])} ${st}`).join(", ")}</span></li>`).join("")}</ul></details>`; }).join("");
+    if (!ada.includes(tabTujuan)) tabTujuan = ada[0];
+    const tujuan = `<div class="ps-tab-tujuan" role="tablist" aria-label="Tahap pengiriman">${ada.map(t => { const nb = pr.filter(b => b.tahap === t).length;
+      return `<button type="button" role="tab" data-tahap="${t}" aria-selected="${t === tabTujuan}" class="ps-th-${t}"><i></i><span>${esc(label[t])}</span><b>${nb}</b><small>tujuan</small></button>`; }).join("")}</div>
+      <ul class="ps-tujuan-isi" role="tabpanel">${pr.filter(b => b.tahap === tabTujuan).map(b => `<li>${logoTujuan(b.tujuan)}<span class="ps-tujuan-teks"><b>${esc(b.tujuan)}</b><small>${esc(b.prov)}</small><span>${
+        BARANG.filter(([k]) => b.barang[k]).map(([k, nm, st]) => `${nm} ${ribu(b.barang[k])} ${st}`).join(", ")}</span></span></li>`).join("")}</ul>`;
     $("#logistik").innerHTML = `${ts ? `<div class="ps-ton"><div><small>Sudah tiba</small><b>${ton(ts.tiba_kg)} ton</b><span>di ${ts.tiba_prov} provinsi</span></div>
         <div><small>Masih dalam pengiriman</small><b>${ton(ts.kirim_kg)} ton</b><span>ke ${ts.kirim_prov} provinsi</span></div>
         <div class="ps-ton-bar" title="porsi berat yang sudah tiba"><i></i></div></div>` : ""}
@@ -400,17 +416,25 @@
   }
 
   /* ---------- dokumentasi (foto kegiatan Tim BNPB per hari) dan laporan harian ---------- */
-  let iF = 0;
+  let iF = 0, dokPilih = null, dokFoto = [];   // dokPilih: null = ikut tanggal terpilih, "semua", atau tanggal
   function dokumentasi() {
-    const dk = H.dokumentasi;
-    $("#dokumentasi").innerHTML = dk && dk.foto.length ? `<div class="ps-galeri">${dk.foto.map((f, i) => `<figure><button type="button" data-f="${i}" aria-label="Perbesar foto: ${esc(f.ket)}">
-        <img src="${esc(f.src)}" alt="${esc(f.ket)}" loading="lazy" decoding="async"></button><figcaption>${esc(f.ket)}</figcaption></figure>`).join("")}</div>`
-      : `<p class="ps-nil">Belum ada foto kegiatan Tim BNPB pada ${tgl(H.tanggal)}.</p>`;
+    const ada = D.hari.filter(h => h.dokumentasi?.foto.length), total = ada.reduce((a, h) => a + h.dokumentasi.foto.length, 0);
+    const pilihan = dokPilih || H.tanggal, semua = pilihan === "semua";
+    const tampil = semua ? [...ada].reverse() : ada.filter(h => h.tanggal === pilihan);
+    dokFoto = tampil.flatMap(h => h.dokumentasi.foto.map(f => ({...f, tanggal: h.tanggal})));
+    const pil = `<div class="ps-dok-pilih" role="group" aria-label="Pilih tanggal dokumentasi">
+      <button type="button" data-dok="semua" aria-pressed="${semua}"><b>Semua</b><small>${total} foto</small></button>
+      ${ada.map(h => `<button type="button" data-dok="${h.tanggal}" aria-pressed="${h.tanggal === pilihan}"><b>${tgl(h.tanggal, true)}</b><small>${h.dokumentasi.foto.length} foto</small></button>`).join("")}</div>`;
+    let k = 0;
+    const galeri = h => `<div class="ps-galeri">${h.dokumentasi.foto.map(f => { const i = k++; return `<figure><button type="button" data-f="${i}" aria-label="Perbesar foto: ${esc(f.ket)}">
+        <img src="${esc(f.src)}" alt="${esc(f.ket)}" loading="lazy" decoding="async"></button><figcaption>${esc(f.ket)}</figcaption></figure>`; }).join("")}</div>`;
+    $("#dokumentasi").innerHTML = pil + (!tampil.length ? `<p class="ps-nil">Belum ada foto kegiatan Tim BNPB pada ${tgl(pilihan)}.</p>`
+      : semua ? tampil.map(h => `<section class="ps-dok-hari"><h4>${tgl(h.tanggal)}<small>${h.dokumentasi.foto.length} foto</small></h4>${galeri(h)}</section>`).join("") : galeri(tampil[0]));
   }
   function lihat(i) {
-    const fs = H.dokumentasi?.foto || []; if (!fs.length) return;
+    const fs = dokFoto; if (!fs.length) return;
     iF = (i + fs.length) % fs.length;
-    $("#lihat-img").src = fs[iF].src; $("#lihat-img").alt = fs[iF].ket; $("#lihat-ket").textContent = `${fs[iF].ket} (${tgl(H.tanggal)}, ${iF + 1} dari ${fs.length})`;
+    $("#lihat-img").src = fs[iF].src; $("#lihat-img").alt = fs[iF].ket; $("#lihat-ket").textContent = `${fs[iF].ket} (${tgl(fs[iF].tanggal)}, ${iF + 1} dari ${fs.length})`;
     const d = $("#lihat"); if (!d.open) d.showModal();
   }
   function laporan() {
@@ -443,7 +467,7 @@
 
   /* ---------- ganti tanggal ---------- */
   function setel(i) {
-    iH = i; H = D.hari[i];
+    iH = i; H = D.hari[i]; dokPilih = null;
     /* deret 7 hari: jendela bergeser supaya tanggal terpilih selalu di dalamnya; awalnya 7 hari terakhir */
     w0 = Math.min(Math.max(0, D.hari.length - 7), Math.max(0, Math.min(w0, i), i - 6));
     $(".ps-tgl").innerHTML = D.hari.slice(w0, w0 + 7).map((h, k) => `<button type="button" data-i="${w0 + k}" aria-pressed="${w0 + k === i}"><small>${HARI[new Date(h.tanggal + "T00:00:00").getDay()].slice(0, 3)}</small><b>${+h.tanggal.slice(8)}<span class="ps-tgl-bln"> ${BULAN[+h.tanggal.slice(5, 7) - 1].slice(0, 3)}</span></b></button>`).join("");

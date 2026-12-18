@@ -4,7 +4,7 @@ Masukan: data/laporan-bnpb/insidental/konflik-mimika-2026-12-05/laporan-penangan
 (satu berkas per hari, ditulis saat deck harian dibuat). Keluaran: public/bnpb/data/konflik_papua.json.
 
 Yang ikut: angka agregat per kab/kota, status darurat, progres logistik, permohonan tanpa nomor surat, foto kegiatan
-Tim BNPB yang dipakai di deck harian (diperkecil ke public/bnpb/data/konflik-papua/foto/), dan deck harian revisi
+Tim BNPB kiriman pemilik, kolase dipecah jadi foto satuan (diperkecil ke public/bnpb/data/konflik-papua/foto/), dan deck harian revisi
 terakhir per tanggal (PPTX dan PDF, disalin ke public/bnpb/data/konflik-papua/laporan/; permintaan pemilik 18 Des 2026).
 Catatan kerja (_catatan), kronologi kejadian per kab, dan rincian korban aparat per kejadian tidak disalin.
 null tetap null (tidak tercantum di sumber), tidak pernah ditulis 0.
@@ -50,22 +50,93 @@ def permohonan(p):
     return {"dari": p["dari"], "tanggal": p["tanggal"], "untuk": p.get("untuk", ""), "isi": isi, "catatan": p.get("catatan", "")}
 
 
-def foto(d, tanggal, tulis):
-    """Foto kegiatan Tim BNPB di deck hari itu: [{src, ket}]. Sumber di masukan/<foto_tanggal>/ (gitignore)."""
-    k = d.get("kegiatan_tim") or {}
+# Semua foto kiriman pemilik per tanggal (permintaan 18 Des 2026: "dokumentasi ada banyak, masukin semua").
+# Kolase WA dipecah jadi foto satuan lewat celah putih; potongan deck (-tl, -br, foto-*.jpg kecil) dan tangkapan layar WA
+# tidak ikut karena isinya sudah ada di kolase. foto-151226 dan foto-161226 kiriman ulang kolase 11 dan 9 Des, tidak ikut.
+FOTO = {
+    "2026-12-06": [("22.webp", "Penyiapan logistik dan peralatan di gudang BNPB"), ("23.webp", "Penyiapan logistik dan peralatan di gudang BNPB"),
+                   ("24.webp", "Pemuatan logistik untuk Tanah Papua")],
+    "2026-12-08": [("foto-serah-simbolis-gubernur.webp", "Penyerahan simbolis bantuan kepada Gubernur Papua Pegunungan"),
+                   ("foto-kunjungan-pengungsian-mandiri.webp", "Kunjungan ke tempat pengungsian mandiri"),
+                   ("foto-tinjau-rumah-terbakar.webp", "Peninjauan rumah warga yang terbakar"),
+                   ("foto-logistik-tiba-jayapura.webp", "Dukungan logistik dan peralatan tiba di Jayapura")],
+    "2026-12-09": [("foto-pos-auri.webp", "Pos pengungsian Auri di Sentani"), ("foto-pos-tabita.webp", "Pos pengungsian Tabita di Sentani")],
+    "2026-12-10": [("foto-serah-bupati-jayawijaya.webp", "Penyerahan simbolis bantuan kepada Bupati Jayawijaya"),
+                   ("foto-pengungsian-mandiri.webp", "Tempat pengungsian mandiri di Wamena"),
+                   ("foto-pendampingan-pengungsi.webp", "Pendampingan pengungsi dari Wamena ke Posko Auri Sentani")],
+    "2026-12-11": [("foto-serah-papua-tengah.webp", "Penyerahan simbolis bantuan kepada Pemprov Papua Tengah"),
+                   ("foto-posko-polres-nabire.webp", "Posko pengungsian di Polres Nabire")],
+    "2026-12-12": [("foto-serah-papua-barat-daya.webp", "Pendampingan penanganan darurat dan penyerahan simbolis bantuan di Papua Barat Daya"),
+                   ("foto-terima-kota-sorong.webp", "Penerimaan logistik di Kota Sorong")],
+    "2026-12-13": [("foto-serah-papua-barat.webp", "Penyerahan simbolis bantuan kepada Pemprov Papua Barat"),
+                   ("foto-cek-papua-barat.webp", "Pengecekan logistik di gudang Papua Barat")],
+    "2026-12-14": [("foto-rakor-papua-barat.jpg", "Rapat koordinasi penanganan dampak konflik sosial di Kantor Gubernur Papua Barat")],
+    "2026-12-15": [("foto-kunjungan-tabita.png", "Tim BNPB di posko pengungsi Gedung Tabita Sentani")],
+    "2026-12-16": [("foto-kedatangan-kepala-bnpb.png", "Kedatangan Kepala BNPB dan Kasad di Lanud Silas Papare Sentani")],
+    "2026-12-17": [("foto-kunjungan-posko-lanud.png", "Kunjungan ke Posko Pengungsian Lanud Silas Papare Sentani"),
+                   ("foto-kunjungan-papua-barat-daya.png", "Kunjungan kerja Kepala BNPB ke Papua Barat Daya")],
+}
+DAFTAR_FOTO = ASET / "foto" / "daftar.json"   # nama berkas -> keterangan, supaya --cek jalan tanpa berkas masukan
+
+
+def pecah_kolase(im):
+    """Kotak foto satuan dalam kolase: belah berulang di baris/kolom yang hampir putih penuh. Satu foto -> satu kotak."""
+    import numpy as np
+    putih = np.asarray(im).min(axis=2) > 235
     hasil = []
-    for i, (nama, ket) in enumerate(k.get("foto") or [], 1):
-        sumber = INSIDEN / "masukan" / (k.get("foto_tanggal") or tanggal) / nama
-        tujuan = ASET / "foto" / f"{tanggal}-{i}.jpg"
-        if tulis and sumber.exists() and (not tujuan.exists() or tujuan.stat().st_mtime < sumber.stat().st_mtime):
-            from PIL import Image, ImageOps
-            tujuan.parent.mkdir(parents=True, exist_ok=True)
+
+    def belah(y0, y1, x0, x1):
+        sub = putih[y0:y1, x0:x1]
+        for sumbu in (0, 1):
+            garis = sub.mean(axis=1 - sumbu) > 0.97
+            seg, s = [], 0
+            for i, g in enumerate(list(garis) + [True]):
+                if g:
+                    if i - s >= 40:
+                        seg.append((s, i))
+                    s = i + 1
+            if not seg:
+                return
+            if len(seg) > 1 or seg[0][1] - seg[0][0] < len(garis) - 6:
+                for p, q in seg:
+                    belah(y0 + p, y0 + q, x0, x1) if sumbu == 0 else belah(y0, y1, x0 + p, x0 + q)
+                return
+        if y1 - y0 >= 180 and x1 - x0 >= 180 and sub.mean() < 0.35:
+            hasil.append((x0, y0, x1, y1))
+
+    belah(0, putih.shape[0], 0, putih.shape[1])
+    # potongan tinggi-sempit (kolase bertulisan di tengah) tidak terbaca utuh: pakai kolase apa adanya
+    if not hasil or any((b[3] - b[1]) > 1.6 * (b[2] - b[0]) for b in hasil):
+        return [(0, 0, im.width, im.height)]
+    return hasil
+
+
+def foto(d, tanggal, tulis):
+    """Semua foto kegiatan Tim BNPB hari itu: {judul, foto:[{src, ket}]}. Sumber di masukan/<tanggal>/ (gitignore)."""
+    daftar = json.loads(DAFTAR_FOTO.read_text(encoding="utf-8")) if DAFTAR_FOTO.exists() else {}
+    if tulis and tanggal in FOTO:
+        from PIL import Image, ImageOps
+        for lama in (ASET / "foto").glob(f"{tanggal}-*.jpg"):
+            lama.unlink()
+            daftar.pop(lama.name, None)
+        k = 0
+        for nama, ket in FOTO[tanggal]:
+            sumber = INSIDEN / "masukan" / tanggal / nama
+            if not sumber.exists():
+                continue
             with Image.open(sumber) as im:
                 im = ImageOps.exif_transpose(im).convert("RGB")
-                im.thumbnail((SISI_FOTO, SISI_FOTO))
-                im.save(tujuan, "JPEG", quality=82, optimize=True, progressive=True)
-        if tujuan.exists() or (not tulis and sumber.exists()):
-            hasil.append({"src": f"{URL_ASET}/foto/{tujuan.name}", "ket": ket})
+                for kotak in pecah_kolase(im):
+                    k += 1
+                    c = im.crop(kotak)
+                    c.thumbnail((SISI_FOTO, SISI_FOTO))
+                    tujuan = ASET / "foto" / f"{tanggal}-{k:02d}.jpg"
+                    tujuan.parent.mkdir(parents=True, exist_ok=True)
+                    c.save(tujuan, "JPEG", quality=82, optimize=True, progressive=True)
+                    daftar[tujuan.name] = ket
+        DAFTAR_FOTO.write_text(json.dumps(dict(sorted(daftar.items())), ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+    hasil = [{"src": f"{URL_ASET}/foto/{n}", "ket": ket} for n, ket in sorted(daftar.items()) if n.startswith(tanggal + "-")]
+    k = d.get("kegiatan_tim") or {}
     return {"judul": k.get("judul") or "Kegiatan Tim BNPB", "foto": hasil} if hasil else None
 
 
