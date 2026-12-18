@@ -310,7 +310,7 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-gw-kepala{align-items:end;text-align:center;padding:8px 0;border-bottom:2px solid var(--db-h2-garis);font-size:var(--fs-2);font-weight:800;color:var(--db-tx)}
 .ps-gw-tgl{display:grid;gap:4px;text-align:center}
 .ps-gw-sumbu{position:relative;height:18px}
-.ps-gw-sumbu span{position:absolute;left:calc(var(--a) + 50% / var(--n,17));top:0;transform:translateX(-50%);font-size:var(--fs-1);font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ps-gw-sumbu span{position:absolute;left:min(calc(var(--a) + 50% / var(--n,17)),calc(100% - 14px));top:0;transform:translateX(-50%);font-size:var(--fs-1);font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
 .ps-gw-sumbu span.ini{color:var(--on-head);background:var(--brand-accent);padding:0 4px;border-radius:4px}
 .ps-gw-baris{min-height:46px;padding:6px 0;border-bottom:1px solid var(--line)}
 .ps-gw-baris.ps-induk{background:var(--db-isi)}

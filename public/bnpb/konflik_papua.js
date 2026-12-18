@@ -9,6 +9,9 @@
   const ribu = v => v == null ? "–" : Number(v).toLocaleString("id-ID");
   const ton = kg => (kg / 1000).toLocaleString("id-ID", {minimumFractionDigits: 1, maximumFractionDigits: 1});
   const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  /* sumbu tanggal yang memanjang tiap hari: paling banyak `maks` label, tanggal terpilih selalu tampil, tetangganya mengalah */
+  const labelTampil = (n, k, kTerpilih, maks) => { const lk = Math.max(1, Math.ceil(n / maks)); return k === kTerpilih || (k % lk === 0 && (lk === 1 || Math.abs(k - kTerpilih) >= lk)); };
+  const tglSumbu = (iso, sebelum) => !sebelum || sebelum.slice(5, 7) !== iso.slice(5, 7) ? tgl(iso, true) : String(+iso.slice(8));
   const tgl = (s, pendek) => { const [, m, d] = s.split("-").map(Number); return pendek ? `${d} ${BULAN[m - 1].slice(0, 3)}` : `${d} ${BULAN[m - 1]}`; };
   const kosong = '<span class="ps-nil" title="tidak tercantum di sumber">–</span>';
   const n = v => v == null ? kosong : ribu(v);
@@ -222,7 +225,7 @@
     const x = i => ki + i * (W - ki - ka) / (n - 1), y = v => at + (Hh - at - bw) * (1 - v / mx);
     let g = "";
     for (let t = 0; t <= mx; t += langkah) g += `<line x1="${ki}" x2="${W - ka}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="ps-sumbu"/><text x="${ki - 6}" y="${(y(t) + 3.5).toFixed(1)}" class="ps-ylbl">${ribu(t)}</text>`;
-    seri.forEach((_, i) => { if (i % 2 === 0 || i === n - 1) g += `<text x="${x(i).toFixed(1)}" y="${Hh - 8}" class="ps-xlbl${i === iH ? " ini" : ""}">${tgl(D.hari[i].tanggal, true).split(" ")[0]}</text>`; });
+    let sblm = null; seri.forEach((_, i) => { if (labelTampil(n, i, iH, 7)) g += `<text x="${x(i).toFixed(1)}" y="${Hh - 8}" class="ps-xlbl${i === iH ? " ini" : ""}">${n > 20 ? tglSumbu(D.hari[i].tanggal, sblm) : +D.hari[i].tanggal.slice(8)}</text>`, sblm = D.hari[i].tanggal; });
     const d = ada.map(([i, v], j) => (j ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
     const area = d + `L${x(ada.at(-1)[0]).toFixed(1)},${y(0).toFixed(1)}L${x(ada[0][0]).toFixed(1)},${y(0).toFixed(1)}Z`;
     return `<figure class="ps-garis"><figcaption>Pengungsi per hari (jiwa), ${tgl(D.hari[0].tanggal, true)} sampai ${tgl(D.hari.at(-1).tanggal, true)}</figcaption>
@@ -271,7 +274,7 @@
         const v = h.wilayah.filter(w => w.prov === p).reduce((a, w) => a + (w.pengungsi || 0), 0); if (!v) return;
         g += `<rect x="${x.toFixed(1)}" y="${y(alas + v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(alas) - y(alas + v)).toFixed(1)}" class="ps-p${k}"/>`; alas += v;
       });
-      g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y(alas) - 6).toFixed(1)}" class="ps-tot">${ribu(alas)}</text><text x="${(x + bw / 2).toFixed(1)}" y="${Hh - 12}" class="ps-xlbl">${tgl(h.tanggal, true)}</text></g>`;
+      g += `${n <= 16 || i === iH ? `<text x="${(x + bw / 2).toFixed(1)}" y="${(y(alas) - 6).toFixed(1)}" class="ps-tot">${ribu(alas)}</text>` : ""}${labelTampil(n, i, iH, 16) ? `<text x="${(x + bw / 2).toFixed(1)}" y="${Hh - 12}" class="ps-xlbl">${tgl(h.tanggal, true)}</text>` : ""}</g>`;
     });
     const s = $("#tren"); s.setAttribute("viewBox", `0 0 ${W} ${Hh}`); s.innerHTML = g;
     $("#leg2").innerHTML = PROV.map((p, k) => `<span><i class="ps-p${k}"></i>${p}</span>`).join("");
@@ -332,21 +335,25 @@
   function garisWaktu() {
     const el = $("#garis-waktu");
     if (!H.status.length) { el.innerHTML = `<p class="ps-nil">Belum ada catatan status pada tanggal ini.</p>`; return; }
-    const hariKe = t => Number(t.slice(8, 10)), awal = 1, akhirSumbu = hariKe(D.hari.at(-1).tanggal) + 1, rentang = akhirSumbu - awal;
+    const dasar = Date.parse(D.hari[0].tanggal.slice(0, 8) + "01T00:00:00Z"), blnDasar = +D.hari[0].tanggal.slice(5, 7) - 1, thDasar = +D.hari[0].tanggal.slice(0, 4);
+    const hariKe = t => Math.round((Date.parse(t + "T00:00:00Z") - dasar) / 864e5) + 1, isoKe = d => new Date(dasar + (d - 1) * 864e5).toISOString().slice(0, 10);
+    const keHari = (hr, bln) => { const b = bln ? BULAN.findIndex(x => x.slice(0, 3).toLowerCase() === bln.slice(0, 3).toLowerCase()) : blnDasar, bb = b < 0 ? blnDasar : b;
+      return hariKe(`${thDasar + (bb < blnDasar ? 1 : 0)}-${String(bb + 1).padStart(2, "0")}-${String(hr).padStart(2, "0")}`); };
+    const awal = 1, akhirSumbu = hariKe(D.hari.at(-1).tanggal) + 1, rentang = akhirSumbu - awal;
     const pos = d => ((d - awal) / rentang * 100).toFixed(2);
     const sampai = hariKe(H.tanggal);
     const riwayat = nama => D.hari.slice(0, iH + 1).map(h => [hariKe(h.tanggal), h.status.find(x => x.wilayah === nama)?.status]);
     const baris = H.status.map(st => {
-      const m = /(\d+)\s*[–-]\s*(\d+)/.exec(st.periode), mm = /mulai\s+(\d+)/.exec(st.periode);
-      const a = m ? +m[1] : mm ? +mm[1] : null;
+      const m = /(\d+)(?:\s+([A-Za-z]+))?\s*(?:[–-]|sampai)\s*(\d+)(?:\s+([A-Za-z]+))?/.exec(st.periode || ""), mm = /mulai\s+(\d+)(?:\s+([A-Za-z]+))?/.exec(st.periode || "");
+      const a = m ? keHari(+m[1], m[2] || m[4]) : mm ? keHari(+mm[1], mm[2]) : null;
       let isi = "", ket = st.periode || "periode tidak tercantum";
       if (a != null) {
-        if (m) { const b = +m[2] + 1; isi = `<i class="ps-gw-bar ps-st-${st.status === "akhir" ? "td" : esc(st.status)}" data-a="${pos(a)}" data-b="${pos(Math.min(b, akhirSumbu))}"></i>`; }
+        if (m) { const b = keHari(+m[3], m[4]) + 1; isi = `<i class="ps-gw-bar ps-st-${st.status === "akhir" ? "td" : esc(st.status)}" data-a="${pos(a)}" data-b="${pos(Math.min(b, akhirSumbu))}"></i>`; }
         else if (st.status === "akhir") {
           const rw = riwayat(st.wilayah), pertama = rw.find(([, x]) => x === "akhir")?.[0] ?? sampai, aktif = rw.filter(([d, x]) => x !== "akhir" && d < pertama).map(([d]) => d).pop();
           const pasti = aktif ?? a;
           isi = `<i class="ps-gw-bar ps-st-td" data-a="${pos(a)}" data-b="${pos(pasti + 1)}"></i><i class="ps-gw-bar ps-gw-ragu" data-a="${pos(pasti + 1)}" data-b="${pos(pertama + 1)}"></i>`;
-          ket = `${st.periode}; laporan harian pertama kali mencatat berakhir pada ${pertama} Desember${aktif ? `, laporan ${aktif} Desember masih tanggap darurat` : ""}`;
+          ket = `${st.periode}; laporan harian pertama kali mencatat berakhir pada ${tgl(isoKe(pertama))}${aktif ? `, laporan ${tgl(isoKe(aktif))} masih tanggap darurat` : ""}`;
         } else isi = `<i class="ps-gw-bar ps-st-${esc(st.status)} ps-gw-jalan" data-a="${pos(a)}" data-b="${pos(sampai + 1)}"></i>`;
       }
       return `<div class="ps-gw-baris ${st.tingkat ? "ps-anak" : "ps-induk"}" title="${esc(st.wilayah + ": " + (STATUS[st.status] || st.status) + ", " + ket)}">
@@ -355,7 +362,8 @@
         <span class="ps-gw-sk">${st.dasar ? `<b>${esc(st.dasar)}</b>` : ""}${st.periode ? `<small>${esc(st.periode)}</small>` : st.dasar ? "" : kosong}</span>
         <div class="ps-gw-lajur">${isi || (st.status === "nihil" ? "" : `<span class="ps-gw-kosong">Belum ada SK tercatat</span>`)}</div></div>`;
     }).join("");
-    let sumbu = ""; for (let d = awal; d < akhirSumbu; d++) sumbu += `<span data-a="${pos(d)}" class="${d === sampai ? "ini" : ""}">${d}</span>`;
+    let sumbu = "", sblm = null; for (let d = awal; d < akhirSumbu; d++) { if (!labelTampil(rentang, d - awal, sampai - awal, 20)) continue; const iso = isoKe(d);
+      sumbu += `<span data-a="${pos(d)}" class="${d === sampai ? "ini" : ""}">${rentang > 20 ? tglSumbu(iso, sblm) : +iso.slice(8)}</span>`; sblm = iso; }
     el.innerHTML = `<div class="ps-gw-kepala"><span class="ps-gw-nm">Daerah</span><span class="ps-gw-st">Status</span><span class="ps-gw-sk">SK</span><div class="ps-gw-tgl"><span>Tanggal</span><div class="ps-gw-sumbu">${sumbu}</div></div></div>${baris}
       <div class="ps-gw-garis-ini" data-a="${pos(sampai + 0.5)}" aria-hidden="true"></div>
       <div class="ps-leg"><span><i class="ps-gw-c ps-st-td"></i>Tanggap darurat</span><span><i class="ps-gw-c ps-st-konflik"></i>Keadaan konflik</span><span><i class="ps-gw-c ps-gw-ragu"></i>Berakhir, tanggal pasti tidak tercantum</span><span><i class="ps-gw-c ps-gw-ini-c"></i>Tanggal ditampilkan (${tgl(H.tanggal)})</span></div>`;
@@ -379,7 +387,7 @@
   /* grafik harian berat bantuan: batang bertumpuk tiba + dalam pengiriman per tanggal laporan (pemilik 18 Des 2026) */
   /* grafik batang bertumpuk harian; seri = [[kelas, label, nilai(h)]] dari bawah ke atas, atas(h) = teks di puncak batang */
   function batangHarian(jenis, judul, hs, seri, atas, satuan) {
-    const W = 560, Hh = 250, L = 30, R = 4, T = 22, B = 26, maks = Math.max(...hs.map(([h]) => seri.reduce((a, s) => a + s[2](h), 0)));
+    const W = 560, Hh = 250, L = 30, R = 18, T = 22, B = 26, maks = Math.max(...hs.map(([h]) => seri.reduce((a, s) => a + s[2](h), 0)));
     const lang = [1, 2, 5, 10, 20, 25, 50].find(x => maks / x <= 4) || 100, puncak = Math.ceil(maks / lang) * lang;
     const y = v => T + (Hh - T - B) * (1 - v / puncak), lebar = (W - L - R) / hs.length, bw = Math.min(40, lebar * 0.64);
     let g = "";
@@ -387,8 +395,8 @@
     g += hs.map(([h, i], k) => { const x = L + lebar * k + (lebar - bw) / 2; let dasar = 0;
       const rect = seri.map(([kl, , f]) => { const v = f(h); if (!v) return ""; const r = `<rect class="ps-bt-${kl}" x="${x}" y="${y(dasar + v)}" width="${bw}" height="${y(dasar) - y(dasar + v)}"/>`; dasar += v; return r; }).join("");
       return `<g data-i="${i}" data-g="${jenis}" class="${i === iH ? "ini" : ""}"><rect class="ps-bt-hit" x="${L + lebar * k}" y="${T - 18}" width="${lebar}" height="${Hh - T - B + 18}"/>
-        <g class="ps-bt-tumpuk">${rect}</g><text class="ps-bt-atas" x="${x + bw / 2}" y="${y(dasar) - 6}" text-anchor="middle">${atas(h)}</text>
-        <text class="ps-xlbl${i === iH ? " ini" : ""}" x="${x + bw / 2}" y="${Hh - 8}" text-anchor="middle">${tgl(h.tanggal, true)}</text></g>`; }).join("");
+        <g class="ps-bt-tumpuk">${rect}</g>${hs.length <= 12 || i === iH ? `<text class="ps-bt-atas" x="${x + bw / 2}" y="${y(dasar) - 6}" text-anchor="middle">${atas(h)}</text>` : ""}
+        ${labelTampil(hs.length, k, hs.findIndex(([, j]) => j === iH), 9) ? `<text class="ps-xlbl${i === iH ? " ini" : ""}" x="${x + bw / 2}" y="${Hh - 8}" text-anchor="middle">${tgl(h.tanggal, true)}</text>` : ""}</g>`; }).join("");
     return `<figure class="ps-garis ps-ton-grafik" data-satuan="${satuan}"><figcaption>${judul}</figcaption><div class="ps-garis-wadah">
       <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${judul}">${g}</svg><div class="ps-tip ps-tip-garis" hidden></div></div>
       <div class="ps-leg">${seri.map(([kl, nm]) => `<span><i class="ps-bt-c ps-bt-${kl}"></i>${nm}</span>`).join("")}</div></figure>`;
@@ -534,7 +542,7 @@
   function setel(i) {
     iH = i; H = D.hari[i]; dokPilih = null;
     pilihUtama();
-    document.querySelectorAll("#tren g[data-i]").forEach(g => g.classList.toggle("ini", +g.dataset.i === i));
+    tren();
     ubin(); warnaiPeta(); tabel(); garisWaktu(); logistik(); layanan(); dokumentasi(); laporan();
     DasborA.kaki([["var(--ok)", "Data terakhir", tgl(D.hari.at(-1).tanggal, true)], ["var(--brand2)", "Ditampilkan", tgl(H.tanggal, true)]]);
   }
