@@ -181,11 +181,12 @@ def laporan(tanggal, tulis):
         b = sorted(rev[-1].glob(f"*.{jenis}"))
         if not b:
             continue
-        tujuan = ASET / "laporan" / b[0].name
+        # nama berkas di public/ tanpa spasi (gerbang-terbit); nama asli deck tetap dipakai saat diunduh (atribut download)
+        tujuan = ASET / "laporan" / (re.sub(r"[^a-z0-9.]+", "-", b[0].stem.lower()).strip("-") + b[0].suffix.lower())
         if tulis and (not tujuan.exists() or tujuan.stat().st_size != b[0].stat().st_size or tujuan.stat().st_mtime < b[0].stat().st_mtime):
             tujuan.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(b[0], tujuan)
-        hasil[jenis] = {"url": f"{URL_ASET}/laporan/{b[0].name.replace(' ', '%20')}", "nama": b[0].name, "kb": round(b[0].stat().st_size / 1024)}
+        hasil[jenis] = {"url": f"{URL_ASET}/laporan/{tujuan.name}", "nama": b[0].name, "kb": round(b[0].stat().st_size / 1024)}
     return hasil
 
 
