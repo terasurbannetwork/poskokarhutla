@@ -159,11 +159,14 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-tab-tujuan{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:4px;padding:4px;border-radius:14px;background:var(--db-isi);box-shadow:inset 0 0 0 1px var(--db-h2-garis)}
 .ps-tab-tujuan button{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--ink2);font:600 var(--fs-3) var(--font);cursor:pointer;transition:background var(--dur-2) var(--ease)}
 .ps-tab-tujuan button:hover{background:var(--card)}
-.ps-tab-tujuan button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.ps-tab-tujuan button[aria-expanded=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .ps-tab-tujuan button:focus-visible{outline:2px solid var(--brand2);outline-offset:1px}
 .ps-tab-tujuan i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--k)}
 .ps-tab-tujuan b{font-size:var(--fs-4);color:var(--ink)}
 .ps-tab-tujuan small{font-weight:500;color:var(--ink2)}
+.ps-tab-tujuan em{width:7px;height:7px;margin-left:2px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-2) var(--ease)}
+.ps-tab-tujuan button[aria-expanded=true] em{transform:rotate(-135deg) translateY(-2px)}
+.ps-tujuan-isi[hidden]{display:none}
 .ps-tujuan-isi{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
 .ps-tujuan-isi li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--db-isi);box-shadow:inset 0 0 0 1px var(--db-h2-garis);font-size:var(--fs-2)}
 .ps-logo-tujuan{flex:none;width:34px;height:34px;object-fit:contain}

@@ -128,7 +128,7 @@
     $("#tabel").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("tr[data-kab]")) e.target.click(); });
     $("#dokumentasi").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (b) return lihat(+b.dataset.f);
       const c = e.target.closest("button[data-dok]"); if (c) { dokPilih = c.dataset.dok; dokumentasi(); } });
-    $("#logistik").addEventListener("click", e => { const b = e.target.closest("button[data-tahap]"); if (b) { tabTujuan = b.dataset.tahap; logistik(); $(`#logistik [data-tahap="${tabTujuan}"]`)?.focus(); } });
+    $("#logistik").addEventListener("click", e => { const b = e.target.closest("button[data-tahap]"); if (b) { tujuanBuka = !(tujuanBuka && b.dataset.tahap === tabTujuan); tabTujuan = b.dataset.tahap; logistik(); $(`#logistik [data-tahap="${tabTujuan}"]`)?.focus(); } });
     $("#lihat").addEventListener("click", e => { const b = e.target.closest("button[data-arah]"); if (b) lihat(iF + +b.dataset.arah); else if (e.target === e.currentTarget) e.currentTarget.close(); });
     $("#lihat").addEventListener("keydown", e => { if (e.key === "ArrowRight") lihat(iF + 1); if (e.key === "ArrowLeft") lihat(iF - 1); });
     $("#laporan").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) { setel(+b.dataset.i); $("#s-peta").scrollIntoView({behavior: "smooth", block: "start"}); } });
@@ -367,7 +367,7 @@
   }
 
   /* ---------- logistik ---------- */
-  let tabTujuan = "tiba";
+  let tabTujuan = "tiba", tujuanBuka = true;   // klik tahap yang sedang terbuka = sembunyikan daftarnya
   // logo lembaga penerima: lambang daerah bila wilayah, logo instansi bila satuan/lembaga (diunduh dari Wikimedia Commons)
   const LOGO_LEMBAGA = [[/brimob/i, "brimob"], [/kodim|koramil|batalion|batalyon|yonif|denpom/i, "tni-ad"], [/polres|polsek|polda/i, "polri"],
     [/lapas/i, "pemasyarakatan"], [/\bGKI\b/, "gki-tanah-papua"], [/katolik/i, "kwi"]];
@@ -388,9 +388,9 @@
         return `<td class="n">${per.length ? per.map(([t, v]) => `<span class="ps-th-${t}">${ribu(v)}</span>`).join(" + ") : kosong}</td>`; }).join("");
       return `<tr><td><span class="ps-nama">${lambang(p)}${p}</span></td>${sel}</tr>`; }).join("");
     if (!ada.includes(tabTujuan)) tabTujuan = ada[0];
-    const tujuan = `<div class="ps-tab-tujuan" role="tablist" aria-label="Tahap pengiriman">${ada.map(t => { const nb = pr.filter(b => b.tahap === t).length;
-      return `<button type="button" role="tab" data-tahap="${t}" aria-selected="${t === tabTujuan}" class="ps-th-${t}"><i></i><span>${esc(label[t])}</span><b>${nb}</b><small>tujuan</small></button>`; }).join("")}</div>
-      <ul class="ps-tujuan-isi" role="tabpanel">${pr.filter(b => b.tahap === tabTujuan).map(b => `<li>${logoTujuan(b.tujuan)}<span class="ps-tujuan-teks"><b>${esc(b.tujuan)}</b><small>${esc(b.prov)}</small><span>${
+    const tujuan = `<div class="ps-tab-tujuan" role="group" aria-label="Tahap pengiriman, klik untuk tampilkan atau sembunyikan daftar tujuan">${ada.map(t => { const nb = pr.filter(b => b.tahap === t).length;
+      return `<button type="button" data-tahap="${t}" aria-expanded="${tujuanBuka && t === tabTujuan}" aria-controls="tujuan-isi" class="ps-th-${t}"><i></i><span>${esc(label[t])}</span><b>${nb}</b><small>tujuan</small><em class="ps-chev" aria-hidden="true"></em></button>`; }).join("")}</div>
+      <ul class="ps-tujuan-isi" id="tujuan-isi"${tujuanBuka ? "" : " hidden"}>${pr.filter(b => b.tahap === tabTujuan).map(b => `<li>${logoTujuan(b.tujuan)}<span class="ps-tujuan-teks"><b>${esc(b.tujuan)}</b><small>${esc(b.prov)}</small><span>${
         BARANG.filter(([k]) => b.barang[k]).map(([k, nm, st]) => `${nm} ${ribu(b.barang[k])} ${st}`).join(", ")}</span></span></li>`).join("")}</ul>`;
     $("#logistik").innerHTML = `${ts ? `<div class="ps-ton"><div><small>Sudah tiba</small><b>${ton(ts.tiba_kg)} ton</b><span>di ${ts.tiba_prov} provinsi</span></div>
         <div><small>Masih dalam pengiriman</small><b>${ton(ts.kirim_kg)} ton</b><span>ke ${ts.kirim_prov} provinsi</span></div>
