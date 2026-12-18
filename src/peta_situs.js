@@ -105,6 +105,7 @@ const _HALAMAN = [
     ["/bnpb/dokumen", "Dokumen Pusdalops", "simpan", "laporan"],
     ["/dokumen", "Generator dokumen", "simpan", "laporan"],
     ["/bnpb/katalog-dokumen", "Katalog dokumen", "daftar", "laporan", "tamu"],
+    ["/bnpb/konflik-papua", "Bencana Sosial Tanah Papua", "pin", "laporan", "tamu", null, null, true],   // dashboard berdiri sendiri (pemilik 18 Des 2026): tidak tampil di menu
     ["/admin/laporan", "Ruang laporan", "daftar", "laporan", "sesi", "laporan"],
     ["/admin/gakkum", "Berkas Gakkum", "daftar", "laporan"],
     ["/admin/segel", "Segel dokumen", "simpan", "laporan"],

@@ -63,6 +63,7 @@ export const RUTE_BNPB = {
   /* Operasi udara pindah ke peta utama (pemilik 3 Nov 2026): tab Operasi di "/" (public/operasi_peta.js); alamat lama dialihkan */
   "GET /bnpb/operasi-lapangan": () => new Response(null, {status: 302, headers: {location: "/operasi", "cache-control": "no-store"}}),   // layar staf: peta operasi udara harian (OP-3), data dari /api/operasi/peta
   "GET /bnpb/dokumen": (env, req, url) => halamanBnpbPublik(env, url, "dokumen", {pribadi: true}),   // layar staf: BAST, Laporan Menonjol, Shift, Rekap Mingguan dari logbook
+  "GET /bnpb/konflik-papua": (env, req, url) => halamanBnpbPublik(env, url, "konflik-papua", {pribadi: true}),   // dashboard berdiri sendiri bencana sosial Tanah Papua, tanpa login (permintaan pemilik 18 Des 2026), noindex; data JSON statis dari laporan harian Tim D3
   "GET /bnpb/katalog-dokumen": (env, req, url) => halamanBnpbPublik(env, url, "katalog-dokumen", {pribadi: true, pratinjau: true}),   // katalog dokumen repo, terbuka tanpa login sementara, noindex; isi lewat /api/bnpb/katalog-dokumen
   "GET /bnpb/bahan": (env, req, url) => halamanBnpbPublik(env, url, "bahan", {pribadi: true}),   // layar staf: bahan laporan harian dari logbook, kirim ke WA (menu Pusdalops)
   "GET /bnpb/inarisk": (env, req, url) => halamanBnpbPublik(env, url, "inarisk", {pribadi: true, citra: true, gambar: "https://inarisk2.bnpb.go.id"}),   // peta InaRISK; data lewat proksi /api/inarisk/* (src/inarisk.js)

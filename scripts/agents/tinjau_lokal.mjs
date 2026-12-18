@@ -16,7 +16,8 @@ import {fileURLToPath, pathToFileURL} from "node:url";
 const AKAR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const JENIS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
-  ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json"};
+  ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json",
+  ".pdf": "application/pdf", ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation"};
 const BUANG = new Set(["content-encoding", "content-length", "transfer-encoding", "connection", "strict-transport-security", "alt-svc"]);
 
 async function berkas(publik, jalur) {
