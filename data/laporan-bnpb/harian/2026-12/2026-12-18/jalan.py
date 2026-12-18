@@ -194,8 +194,8 @@ if AWAL and ALT2:
     _SINGKAT = {'Kalimantan Timur': 'Kaltim', 'Sulawesi Tengah': 'Sulteng', 'Sulawesi Utara': 'Sulut', 'Sumatera Selatan': 'Sumsel', 'Kep. Bangka Belitung': 'Kep. Babel', 'Kalimantan Utara': 'Kaltara',
                 'Kalimantan Tengah': 'Kalteng', 'Nusa Tenggara Timur': 'NTT',
                 'Sulawesi Barat': 'Sulbar', 'Kalimantan Selatan': 'Kalsel', 'Sulawesi Selatan': 'Sulsel'}   # 18 Des: tiga label ini bertumpuk   # label peta panjang menabrak label tetangga (laporan 9 Des memakai singkatan)
-    _TEMPAT = {'94': (137.6, -3.0, 'kiri'), '95': (139.2, -4.6, 'kiri'), '75': (122.6, 0.6, 'kiri'),
-               '63': (115.5, -2.9, 'kiri'), '76': (119.2, -2.4, 'kiri'), '73': (120.1, -4.1, 'kiri')}   # 18 Des: Kalsel, Sulbar, Sulsel dipisah   # Papua Tengah dan Pegunungan bertumpuk
+    _TEMPAT = {'94': (137.4, -3.45, 'kiri'), '95': (139.2, -4.6, 'kiri'), '75': (122.6, 0.6, 'kiri'),
+               '63': (115.5, -2.9, 'kiri'), '76': (119.2, -2.4, 'kiri'), '73': (120.1, -4.1, 'kiri'), '91': (140.3, -2.0, 'kiri')}   # 18 Des: label Papua terpotong tepi kanan peta   # 18 Des: Kalsel, Sulbar, Sulsel dipisah   # Papua Tengah dan Pegunungan bertumpuk
     # pemilik 10 Des: "jangan terlalu numpuk sampe menghalangi, tapi jgn ditaro di laut". 13 Des: 15 provinsi hujan lebat, jadi peringatan di provinsi
     # yang punya kejadian digambar sebagai lencana kecil menempel di lingkaran kejadiannya; Banten dan DIY (tanpa kejadian, daratan sempit) digambar kecil
     _KECIL = {'36': (105.92, -6.68), '34': (111.02, -8.02)}; _LENCANA = {}

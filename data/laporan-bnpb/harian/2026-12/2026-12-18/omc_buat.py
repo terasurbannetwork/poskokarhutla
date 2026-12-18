@@ -200,9 +200,9 @@ def kartu_evaluasi():
       {bulat('hujan', T_ORG, ORG, 46, 26)}
       <div style="flex:1">
         <div class="kp" style="margin-bottom:3px">EVALUASI OMC (AUTOMATIC RAIN GAUGE &amp; AUTOMATIC WEATHER STATION)</div>
-        <div style="font-size:13px;color:{TEKS};line-height:1.35">Pengurangan intensitas curah hujan di Aceh hingga hari kemarin, menurut laporan tim.<br>Radar 17 Des: berawan hingga hujan lebat di sebagian wilayah Aceh.</div>
+        <div style="font-size:13px;color:{TEKS};line-height:1.35">Radar 17 Des: berawan hingga hujan lebat di sebagian wilayah Aceh.</div>
       </div>
-      <div style="text-align:right;flex:none"><div style="font-size:30px;font-weight:700;color:{ORG};line-height:1">17,16%</div>
+      <div style="text-align:right;flex:none"><div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:30px;font-weight:700;color:{ORG};line-height:1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{ORG}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m5 13 7 7 7-7"/></svg>17,16%</div>
       <div style="font-size:12px;color:{ABU}">pengurangan curah hujan</div></div>
     </div>"""
 
