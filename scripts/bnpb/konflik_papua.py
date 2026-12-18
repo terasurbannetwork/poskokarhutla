@@ -200,8 +200,21 @@ def rakit(tulis=False):
     }
 
 
+def bersih(o, kunci=""):
+    """Teks tampil tanpa "nihil" (pemilik 18 Des 2026: pakai "tidak ada") dan tanpa "aman". Kode status tetap."""
+    if isinstance(o, dict):
+        return {k: bersih(v, k) for k, v in o.items()}
+    if isinstance(o, list):
+        return [bersih(v, kunci) for v in o]
+    if isinstance(o, str) and kunci != "status":
+        o = re.sub(r"^Aman dan kondusif\b", "Kondusif", o)
+        o = re.sub(r"\bnihil\b", "tidak ada", o)
+        return re.sub(r"\bNihil\b", "Tidak ada", o) if o != "tidak ada" else "Tidak ada"
+    return o
+
+
 def main():
-    data = json.dumps(rakit(tulis="--cek" not in sys.argv), ensure_ascii=False, separators=(",", ":")) + "\n"
+    data = json.dumps(bersih(rakit(tulis="--cek" not in sys.argv)), ensure_ascii=False, separators=(",", ":")) + "\n"
     if "--cek" in sys.argv:
         lama = KELUAR.read_text(encoding="utf-8") if KELUAR.exists() else ""
         if lama != data:
