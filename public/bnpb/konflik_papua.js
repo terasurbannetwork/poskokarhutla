@@ -128,7 +128,7 @@
     $("#laporan").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) { setel(+b.dataset.i); $("#s-peta").scrollIntoView({behavior: "smooth", block: "start"}); } });
     $("#detail").addEventListener("pointermove", e => tunjukGaris(e));
     $("#logistik").addEventListener("pointermove", tunjukTon);
-    $("#logistik").addEventListener("pointerleave", () => { const t = $("#logistik .ps-tip-garis"); if (t) t.hidden = true; });
+    $("#logistik").addEventListener("pointerleave", () => document.querySelectorAll("#logistik .ps-tip-garis").forEach(t => { t.hidden = true; }));
     $("#detail").addEventListener("pointerleave", () => { const t = $("#detail .ps-tip-garis"); if (t) t.hidden = true; document.querySelectorAll("#detail .ps-garis circle.aktif").forEach(c => c.classList.remove("aktif")); });
     statis();
   }
@@ -377,27 +377,39 @@
     return src ? `<img class="ps-logo-tujuan" src="${src}" alt="" loading="lazy" decoding="async">` : `<span class="ps-logo-tujuan ps-logo-ikon" aria-hidden="true">${svg("pangan")}</span>`;
   }
   /* grafik harian berat bantuan: batang bertumpuk tiba + dalam pengiriman per tanggal laporan (pemilik 18 Des 2026) */
-  function grafikTon() {
-    const hs = D.hari.map((h, i) => [h, i]).filter(([h]) => h.tonase); if (!hs.length) return "";
-    const W = 1000, Hh = 210, L = 40, R = 8, T = 10, B = 26, maks = Math.max(...hs.map(([h]) => (h.tonase.tiba_kg + h.tonase.kirim_kg) / 1000));
-    const lang = [1, 2, 5, 10, 20, 25, 50].find(x => maks / x <= 5) || 100, atas = Math.ceil(maks / lang) * lang;
-    const y = v => T + (Hh - T - B) * (1 - v / atas), lebar = (W - L - R) / hs.length, bw = Math.min(46, lebar * 0.6);
+  /* grafik batang bertumpuk harian; seri = [[kelas, label, nilai(h)]] dari bawah ke atas, atas(h) = teks di puncak batang */
+  function batangHarian(jenis, judul, hs, seri, atas, satuan) {
+    const W = 560, Hh = 250, L = 30, R = 4, T = 22, B = 26, maks = Math.max(...hs.map(([h]) => seri.reduce((a, s) => a + s[2](h), 0)));
+    const lang = [1, 2, 5, 10, 20, 25, 50].find(x => maks / x <= 4) || 100, puncak = Math.ceil(maks / lang) * lang;
+    const y = v => T + (Hh - T - B) * (1 - v / puncak), lebar = (W - L - R) / hs.length, bw = Math.min(40, lebar * 0.64);
     let g = "";
-    for (let v = 0; v <= atas; v += lang) g += `<line class="ps-sumbu" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ps-ylbl" x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
-    g += hs.map(([h, i], k) => { const x = L + lebar * k + (lebar - bw) / 2, a = h.tonase.tiba_kg / 1000, b = h.tonase.kirim_kg / 1000;
-      return `<g data-i="${i}" class="${i === iH ? "ini" : ""}"><rect class="ps-bt-hit" x="${L + lebar * k}" y="${T}" width="${lebar}" height="${Hh - T - B}"/>
-        <rect class="ps-bt-tiba" x="${x}" y="${y(a)}" width="${bw}" height="${y(0) - y(a)}" rx="3"/><rect class="ps-bt-kirim" x="${x}" y="${y(a + b)}" width="${bw}" height="${y(a) - y(a + b)}" rx="3"/>
+    for (let v = 0; v <= puncak; v += lang) g += `<line class="ps-sumbu" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ps-ylbl" x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
+    g += hs.map(([h, i], k) => { const x = L + lebar * k + (lebar - bw) / 2; let dasar = 0;
+      const rect = seri.map(([kl, , f]) => { const v = f(h); if (!v) return ""; const r = `<rect class="ps-bt-${kl}" x="${x}" y="${y(dasar + v)}" width="${bw}" height="${y(dasar) - y(dasar + v)}"/>`; dasar += v; return r; }).join("");
+      return `<g data-i="${i}" data-g="${jenis}" class="${i === iH ? "ini" : ""}"><rect class="ps-bt-hit" x="${L + lebar * k}" y="${T - 18}" width="${lebar}" height="${Hh - T - B + 18}"/>
+        <g class="ps-bt-tumpuk">${rect}</g><text class="ps-bt-atas" x="${x + bw / 2}" y="${y(dasar) - 6}" text-anchor="middle">${atas(h)}</text>
         <text class="ps-xlbl${i === iH ? " ini" : ""}" x="${x + bw / 2}" y="${Hh - 8}" text-anchor="middle">${tgl(h.tanggal, true)}</text></g>`; }).join("");
-    return `<figure class="ps-garis ps-ton-grafik"><figcaption>Berat bantuan per hari laporan (ton)</figcaption><div class="ps-garis-wadah">
-      <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Berat bantuan BNPB yang sudah tiba dan masih dikirim per hari">${g}</svg><div class="ps-tip ps-tip-garis" hidden></div></div>
-      <div class="ps-leg"><span><i class="ps-bt-c ps-bt-tiba"></i>Sudah tiba</span><span><i class="ps-bt-c ps-bt-kirim"></i>Masih dalam pengiriman</span></div></figure>`;
+    return `<figure class="ps-garis ps-ton-grafik" data-satuan="${satuan}"><figcaption>${judul}</figcaption><div class="ps-garis-wadah">
+      <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${judul}">${g}</svg><div class="ps-tip ps-tip-garis" hidden></div></div>
+      <div class="ps-leg">${seri.map(([kl, nm]) => `<span><i class="ps-bt-c ps-bt-${kl}"></i>${nm}</span>`).join("")}</div></figure>`;
+  }
+  const SERI_TON = [["tiba", "Sudah tiba", h => h.tonase.tiba_kg / 1000], ["wamena", "Masih dalam pengiriman", h => h.tonase.kirim_kg / 1000]];
+  const SERI_TAHAP = () => ["tiba", "wamena", "jpr", "padang"].map(t => [t, TAHAP[t], h => (h.progres || []).filter(b => b.tahap === t).length]);
+  function grafikTon() {
+    const hsT = D.hari.map((h, i) => [h, i]).filter(([h]) => h.tonase), hsP = D.hari.map((h, i) => [h, i]).filter(([h]) => h.progres?.length);
+    const a = hsT.length ? batangHarian("ton", "Berat bantuan per hari laporan (ton)", hsT, SERI_TON, h => ton(h.tonase.tiba_kg + h.tonase.kirim_kg), "ton") : "";
+    const b = hsP.length ? batangHarian("tahap", "Tujuan pengiriman per tahap (tiba/jumlah tujuan)", hsP, SERI_TAHAP(), h => `${h.progres.filter(x => x.tahap === "tiba").length}/${h.progres.length}`, "tujuan") : "";
+    return a || b ? `<div class="ps-ton-dua">${b}${a}</div>` : "";
   }
   function tunjukTon(e) {
-    const g = e.target.closest?.(".ps-ton-grafik g[data-i]"), tip = $("#logistik .ps-ton-grafik .ps-tip-garis"); if (!tip) return;
-    if (!g) { tip.hidden = true; return; }
-    const h = D.hari[+g.dataset.i], t = h.tonase, wadah = tip.parentElement, rw = wadah.getBoundingClientRect(), rb = g.querySelector(".ps-bt-kirim").getBoundingClientRect();
-    tip.innerHTML = `<b>${tgl(h.tanggal)}</b><span>Sudah tiba<b>${ton(t.tiba_kg)} ton</b></span><span>Masih dikirim<b>${ton(t.kirim_kg)} ton</b></span>`;
+    const g = e.target.closest?.(".ps-ton-grafik g[data-i]");
+    document.querySelectorAll("#logistik .ps-ton-grafik .ps-tip-garis").forEach(t => { if (!g || !g.closest("figure").contains(t)) t.hidden = true; });
+    if (!g) return;
+    const fig = g.closest("figure"), tip = fig.querySelector(".ps-tip-garis"), h = D.hari[+g.dataset.i];
+    const seri = g.dataset.g === "ton" ? SERI_TON : SERI_TAHAP(), st = fig.dataset.satuan;
+    tip.innerHTML = `<b>${tgl(h.tanggal)}</b>${seri.map(([kl, nm, f]) => { const v = f(h); return v ? `<span>${nm}<b>${st === "ton" ? v.toLocaleString("id-ID", {minimumFractionDigits: 1, maximumFractionDigits: 1}) : ribu(v)} ${st}</b></span>` : ""; }).join("")}`;
     tip.hidden = false;
+    const wadah = tip.parentElement, rw = wadah.getBoundingClientRect(), rb = g.querySelector(".ps-bt-tumpuk").getBoundingClientRect();
     tip.style.setProperty("--x", Math.min(Math.max(0, rb.left - rw.left + rb.width / 2 - tip.offsetWidth / 2), rw.width - tip.offsetWidth) + "px");
     tip.style.setProperty("--y", Math.max(0, rb.top - rw.top - tip.offsetHeight - 8) + "px");
   }

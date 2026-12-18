@@ -378,14 +378,22 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
   .ps-gw-kepala>span{display:none}.ps-gw-tgl,.ps-gw-lajur{grid-column:1/-1}.ps-gw-garis-ini{display:none}}
 
 /* grafik harian berat bantuan logistik */
-.ps-ton-grafik{margin:14px 0 4px;display:grid;gap:6px}
+.ps-ton-dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin:14px 0 4px}
+.ps-ton-grafik{display:grid;gap:6px;padding:14px;border:1px solid var(--db-h2-garis);border-radius:14px;background:var(--card)}
+.ps-ton-grafik figcaption{text-align:center}
 .ps-ton-grafik .ps-bt-tiba{fill:var(--ok)}
-.ps-ton-grafik .ps-bt-kirim{fill:var(--info)}
+.ps-ton-grafik .ps-bt-wamena{fill:var(--info)}
+.ps-ton-grafik .ps-bt-jpr{fill:var(--kat-tsunami)}
+.ps-ton-grafik .ps-bt-padang{fill:var(--f2)}
+.ps-ton-grafik .ps-bt-tumpuk rect{stroke:var(--card);stroke-width:1.5}
 .ps-ton-grafik .ps-bt-hit{fill:transparent}
+.ps-ton-grafik .ps-bt-atas{font:700 0.75rem var(--font);fill:var(--ink)}
 .ps-ton-grafik g[data-i]{cursor:default}
-.ps-ton-grafik g[data-i]:hover .ps-bt-hit{fill:var(--db-isi)}
-.ps-ton-grafik g.ini .ps-bt-tiba,.ps-ton-grafik g.ini .ps-bt-kirim{stroke:var(--ink);stroke-width:1.5}
+.ps-ton-grafik g[data-i]:hover .ps-bt-hit,.ps-ton-grafik g.ini .ps-bt-hit{fill:var(--db-isi)}
+.ps-ton-grafik g.ini .ps-bt-atas{fill:var(--brand-accent)}
 .ps-ton-grafik .ps-leg{justify-content:center}
 .ps-bt-c{display:inline-block;width:10px;height:10px;border-radius:3px}
 .ps-bt-c.ps-bt-tiba{background:var(--ok)}
-.ps-bt-c.ps-bt-kirim{background:var(--info)}
+.ps-bt-c.ps-bt-wamena{background:var(--info)}
+.ps-bt-c.ps-bt-jpr{background:var(--kat-tsunami)}
+.ps-bt-c.ps-bt-padang{background:var(--f2)}
