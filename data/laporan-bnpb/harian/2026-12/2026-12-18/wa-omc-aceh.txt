@@ -1,0 +1,13 @@
+Laporan OMC Aceh 17 Desember 2026 (Tim Pendampingan Operasi Modifikasi Cuaca Provinsi Aceh), ringkas:
+Posko OMC Bandar Udara Sultan Iskandar Muda dan Posko OMC Bandar Udara Kualanamu.
+PK-SNK (Cessna Caravan 208B), 4 sorti:
+- Sorti 1: 12.11 - 14.19 WIB, Aceh Tengah, 8.000 feet, CaO 1.000 kg
+- Sorti 2: 15.06 - 17.43 WIB, Perairan Barat Aceh, 10.500 feet, NaCl 1.000 kg
+- Sorti 3: 18.18 - 20.04 WIB, Aceh Besar, Pidie, Pidie Jaya, 10.000 feet, CaO 1.000 kg
+- Sorti 4: 21.51 - 00.18 WIB, Perairan Utara Aceh, 9.000 feet, NaCl 1.000 kg
+PK-SNG (Cessna Caravan 208B), 1 sorti:
+- Sorti 1: 22.13 - 00.40 WIB, Aceh Singkil, 8.000 feet, CaO 1.000 kg
+Evaluasi: Posko SIM total 80 sorti, 39.200 kg NaCl dan 36.200 kg CaO, 189 jam 59 menit; posko kedua 1 sorti, 1.000 kg CaO, 2 jam 27 menit
+(teks WA menulis "Sultan Iskandar Muda" untuk keduanya; infografis: PK-SNG base Bandara Kualanamu).
+Pengurangan intensitas curah hujan hingga hari kemarin (ARG dan AWS): 17.16%.
+Radar: berawan hingga hujan lebat di sebagian wilayah Aceh.

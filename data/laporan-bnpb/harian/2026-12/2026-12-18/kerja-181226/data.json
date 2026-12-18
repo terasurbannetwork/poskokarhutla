@@ -1,0 +1,491 @@
+{
+ "hari": "2026-12-18",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Pidie Jaya",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam Pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 11/11/2026 s.d. 31/01/2027",
+    "kondisi": "Banjir sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Pidie Jaya"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Pidie",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Transisi Darurat Ke Pemulihan TMT 07/07/2026 s.d 31/12/2026",
+    "kondisi": "Banjir belum surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Pidie"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Mandailing Natal",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 1/10/2026 s.d. 31/12/2026",
+    "kondisi": "Banjir belum surut, Warga sebagian sudah mengungsi ke daerah yang lebih tinggi.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Mandailing Natal"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Agam",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir dan Longsor",
+   "angka": {
+    "kk": 100.0,
+    "rumah_dampak": 100.0
+   },
+   "teks": {
+    "dampak": "± 100 KK terdampak (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d. 18/01/2027",
+    "kondisi": "Akses jalan sudah bisa dilalui kendaraan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Agam"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Pasaman Barat",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir dan Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "masih dalam pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d. 18/01/2027",
+    "kondisi": "Beberapa Rumah warga terendam banjir & arus lalu lintas terganggu",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Pasaman Barat"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Sijunjung",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Masih dalam pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d. 18/01/2027",
+    "kondisi": "Beberapa rumah warga terendam banjir",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Sijunjung"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "13",
+   "lokasi": "Padang Pariaman",
+   "status": "belum",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "rumah_dampak": 500.0
+   },
+   "teks": {
+    "dampak": "1 orang luka-luka",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d 18/01/2027",
+    "kondisi": "Debit air berangsur surut, Genangan air pada ruas jalan telah surut, Masyarakat mulai melakukan pembersihan rumah dari lumpur dan material sisa banjir",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Padang Pariaman"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "17",
+   "lokasi": "Bengkulu Utara",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 254.0,
+    "rumah_dampak": 254.0
+   },
+   "teks": {
+    "dampak": "±254 KK / 1.016 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir berangsur surut sudah bisa dilalui kendaraan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Bengkulu Utara"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "16",
+   "lokasi": "Musi Rawas Utara",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "Banjir di Kecamatan Rawas Ulu sudah surut, namun di Kecamatan Rupit masih sebagian Desa terendam banjir",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Musi Rawas Utara"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "18",
+   "lokasi": "Pesisir Barat",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Masih dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "Air masih menggenangi pemukiman dan area persawahan warga.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Pesisir Barat"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "31",
+   "lokasi": "Kota Jakarta Selatan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 4.0,
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "4 KK / 10 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan BPBD DKI Jakarta",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Kota Administrasi Jakarta Selatan"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Kota Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 2.0,
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "2 KK / 5 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dalam Penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-16",
+   "lokasi_asli": "Kota Bogor"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 13.0,
+    "rumah": 13
+   },
+   "teks": {
+    "dampak": "13 KK / 49 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d. 30/04/2027",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-16",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bandung",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 641.0,
+    "mengungsi": 60.0,
+    "rumah_dampak": 641.0
+   },
+   "teks": {
+    "dampak": "±641 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d. 30/04/2027",
+    "kondisi": "Masih terdapat genangan di beberapa wilayah dengan ketinggian bervariasi",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Bandung"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Bandung",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kejadian Alam Tanah Longsor",
+   "angka": {
+    "kk": 9.0,
+    "rumah_dampak": 9.0
+   },
+   "teks": {
+    "dampak": "9 KK / 25 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Masih dalam penanganan dan bangunan rusak belum diperbaiki",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Bandung"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Wonogiri",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 12.0,
+    "rumah": 12.0
+   },
+   "teks": {
+    "dampak": "±12 KK terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Warga bergotong royong melakukan pemulihan dan perbaikan kerusakan akibat angin kencang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Wonogiri"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "33",
+   "lokasi": "Blora",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 490.0,
+    "rumah_dampak": 490.0
+   },
+   "teks": {
+    "dampak": "490 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir telah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Blora"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "35",
+   "lokasi": "Kota Batu",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 1.0,
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 2/12/2026 s.d 2/05/2027",
+    "kondisi": "Dalam Penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Kota Batu"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Mojokerto",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 179.0,
+    "rumah_dampak": 179.0
+   },
+   "teks": {
+    "dampak": "±179 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 2/12/2026 s.d 2/05/2027",
+    "kondisi": "Banjir surut total",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Mojokerto"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Pasuruan",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 2/12/2026 s.d 2/05/2027",
+    "kondisi": "Banjir belum surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Pasuruan"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Jember",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 4.0,
+    "rumah": 4.0
+   },
+   "teks": {
+    "dampak": "± 4 KK terdampak (pendataan), 2 jiwa luka-luka",
+    "status_darurat": "Siaga Darurat TMT 09/12/2026 s.d 07/05/2027",
+    "kondisi": "Dalam Penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Jember"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "61",
+   "lokasi": "Landak",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 15.0,
+    "rumah_dampak": 15.0
+   },
+   "teks": {
+    "dampak": "15 KK / 75 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 19/10/2026 s.d. 31/01/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Landak"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Dompu",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 2357.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "±2.357 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 24/11/2026 s.d. 30/04/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-17",
+   "lokasi_asli": "Dompu"
+  }
+ ],
+ "prioritas_baru": []
+}
