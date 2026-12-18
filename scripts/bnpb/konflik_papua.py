@@ -41,6 +41,36 @@ def wilayah(w):
     }
 
 
+# Surat permohonan di masukan/ yang belum tercatat di data deck (pemilik 18 Des 2026: "masukin semuanya"); dibaca dari surat aslinya,
+# tanpa nomor surat dan tanpa nama atau nomor telepon narahubung. Barang tanpa jumlah di surat ditulis tanpa jumlah.
+PERMOHONAN_TAMBAH = [
+    {"dari": "Bupati Jayawijaya", "tanggal": "3 Desember 2026", "urut": "2026-12-03",
+     "untuk": "sekitar 15.000 pengungsi di Polres Jayawijaya, Kodim 1702, Gereja Betlehem Wamena, Gereja Efata, Muai, dan titik lain",
+     "kelompok": [["Logistik", [["Tenda pengungsi", ""], ["Selimut", ""], ["Matras", ""], ["Makanan siap saji", ""], ["Paket sembako", ""], ["Hygiene kit", ""],
+                                ["Pakaian dewasa pria dan wanita", ""], ["Pakaian anak", ""], ["Makanan tambahan bayi, balita, ibu hamil, dan ibu menyusui", ""], ["Velbed", ""]]],
+                  ["Peralatan", [["Perahu motor untuk evakuasi dan distribusi bantuan lewat Sungai Baliem", ""]]],
+                  ["Dana", [["Dana Siap Pakai bila memungkinkan", ""]]]]},
+    {"dari": "Gubernur Papua Barat Daya", "tanggal": "7 Desember 2026", "urut": "2026-12-07",
+     "untuk": "Kota Sorong, Kabupaten Sorong, Sorong Selatan, dan Maybrat (Distrik Kumurkek)",
+     "kelompok": [["Dana", [["Dana Siap Pakai untuk Pos Komando, evakuasi, kebutuhan dasar pengungsi, dan pemulihan dini", "Rp1 miliar", "(RAB Pos Komando)"]]],
+                  ["Logistik dan peralatan darurat", [["Makanan siap saji", ""], ["Paket sembako", ""], ["Air bersih", ""], ["Tenda pengungsi", ""], ["Selimut", ""],
+                                                     ["Matras", ""], ["Perlengkapan bayi dan kelompok rentan", ""], ["Obat-obatan", ""]]],
+                  ["Pendampingan", [["Tim Reaksi Cepat (TRC)", ""], ["Dukungan psikososial (trauma healing) bagi warga dan anak-anak", ""]]]]},
+    {"dari": "Bupati Pegunungan Bintang", "tanggal": "8 Desember 2026", "urut": "2026-12-08",
+     "untuk": "korban kebakaran di Oksibil (776 pengungsi, 136 bangunan terbakar)",
+     "daftar": [["Dana Siap Pakai untuk operasional penanganan darurat dan kebutuhan dasar pengungsi", ""], ["Logistik dan peralatan", ""],
+                ["Permakanan pengungsi selama masa tanggap darurat", ""]]},
+    {"dari": "Sekretariat Daerah Provinsi Papua Barat Daya", "tanggal": "9 Desember 2026", "urut": "2026-12-09",
+     "untuk": "mobilisasi TRC BPBD Provinsi Papua Barat Daya",
+     "daftar": [["Kendaraan rescue", 1, "unit"]]},
+    {"dari": "Gubernur Papua", "tanggal": "Desember 2026, diterima 11 Desember", "urut": "2026-12-11",
+     "untuk": "pengungsi di posko Tabitha, Auri, Tongkonan, Dok IX, GOR Waringin, dan Waliwangko",
+     "daftar": [["Tenda pengungsi", 15, "buah"], ["Kasur lipat", 4000, "buah"], ["Selimut", 4000, "buah"], ["Matras gulung", 4000, "buah"], ["Velbed", 2000, "buah"],
+                ["Biaya operasional", "Rp2,5 miliar"]]},
+]
+URUT_DECK = {"7 Desember 2026": "2026-12-07", "4 Desember 2026": "2026-12-04"}
+
+
 def permohonan(p):
     isi = []
     for nama, daftar in p.get("kelompok", []):
@@ -194,7 +224,8 @@ def rakit(tulis=False):
         "sebab_md": akhir.get("sebab_md", ""),
         "evakuasi": akhir.get("evakuasi", []),
         "rencana": {"padang": g.get("padang"), "jatiasih": g.get("jatiasih")},
-        "permohonan": [permohonan(p) for p in akhir.get("permohonan", [])],
+        "permohonan": [permohonan(p) for p in sorted(akhir.get("permohonan", []) + PERMOHONAN_TAMBAH,
+                                                     key=lambda p: p.get("urut") or URUT_DECK.get(p["tanggal"], ""), reverse=True)],
         "sumber": "Kogabwilhan III (5 Desember 2026), SK status darurat provinsi dan kabupaten, surat pemerintah daerah, dan laporan harian Tim BNPB",
         "hari": [hari(d, t, tulis) for t, d in semua],
     }

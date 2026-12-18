@@ -57,7 +57,7 @@
   /* ---------- lambang daerah (public/lambang): provinsi per kode, kab/kota per "kode|nama" ---------- */
   function lambangSrc(nama) {
     if (!LAMBANG) return null;
-    const t = String(nama).replace(/^BPBD\s+/i, "").replace(/^Provinsi\s+/i, "").trim();
+    const t = String(nama).replace(/^(BPBD|Bupati|Gubernur|Wali Kota|Sekretariat Daerah)\s+/i, "").replace(/^Provinsi\s+/i, "").trim();
     if (D.kode_prov[t]) return `/lambang/provinsi/${D.kode_prov[t]}.png`;
     const k = t.replace(/^Kabupaten\s+/i, "");
     for (const kode of Object.values(D.kode_prov)) { const slug = LAMBANG[`${kode}|${k}`]; if (slug) return `/lambang/kabkota/${slug}.png`; }
@@ -127,6 +127,8 @@
     $("#lihat").addEventListener("keydown", e => { if (e.key === "ArrowRight") lihat(iF + 1); if (e.key === "ArrowLeft") lihat(iF - 1); });
     $("#laporan").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) { setel(+b.dataset.i); $("#s-peta").scrollIntoView({behavior: "smooth", block: "start"}); } });
     $("#detail").addEventListener("pointermove", e => tunjukGaris(e));
+    $("#logistik").addEventListener("pointermove", tunjukTon);
+    $("#logistik").addEventListener("pointerleave", () => { const t = $("#logistik .ps-tip-garis"); if (t) t.hidden = true; });
     $("#detail").addEventListener("pointerleave", () => { const t = $("#detail .ps-tip-garis"); if (t) t.hidden = true; document.querySelectorAll("#detail .ps-garis circle.aktif").forEach(c => c.classList.remove("aktif")); });
     statis();
   }
@@ -372,6 +374,31 @@
     const src = lambangSrc(nama);
     return src ? `<img class="ps-logo-tujuan" src="${src}" alt="" loading="lazy" decoding="async">` : `<span class="ps-logo-tujuan ps-logo-ikon" aria-hidden="true">${svg("pangan")}</span>`;
   }
+  /* grafik harian berat bantuan: batang bertumpuk tiba + dalam pengiriman per tanggal laporan (pemilik 18 Des 2026) */
+  function grafikTon() {
+    const hs = D.hari.map((h, i) => [h, i]).filter(([h]) => h.tonase); if (!hs.length) return "";
+    const W = 1000, Hh = 210, L = 40, R = 8, T = 10, B = 26, maks = Math.max(...hs.map(([h]) => (h.tonase.tiba_kg + h.tonase.kirim_kg) / 1000));
+    const lang = [1, 2, 5, 10, 20, 25, 50].find(x => maks / x <= 5) || 100, atas = Math.ceil(maks / lang) * lang;
+    const y = v => T + (Hh - T - B) * (1 - v / atas), lebar = (W - L - R) / hs.length, bw = Math.min(46, lebar * 0.6);
+    let g = "";
+    for (let v = 0; v <= atas; v += lang) g += `<line class="ps-sumbu" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ps-ylbl" x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
+    g += hs.map(([h, i], k) => { const x = L + lebar * k + (lebar - bw) / 2, a = h.tonase.tiba_kg / 1000, b = h.tonase.kirim_kg / 1000;
+      return `<g data-i="${i}" class="${i === iH ? "ini" : ""}"><rect class="ps-bt-hit" x="${L + lebar * k}" y="${T}" width="${lebar}" height="${Hh - T - B}"/>
+        <rect class="ps-bt-tiba" x="${x}" y="${y(a)}" width="${bw}" height="${y(0) - y(a)}" rx="3"/><rect class="ps-bt-kirim" x="${x}" y="${y(a + b)}" width="${bw}" height="${y(a) - y(a + b)}" rx="3"/>
+        <text class="ps-xlbl${i === iH ? " ini" : ""}" x="${x + bw / 2}" y="${Hh - 8}" text-anchor="middle">${tgl(h.tanggal, true)}</text></g>`; }).join("");
+    return `<figure class="ps-garis ps-ton-grafik"><figcaption>Berat bantuan per hari laporan (ton)</figcaption><div class="ps-garis-wadah">
+      <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Berat bantuan BNPB yang sudah tiba dan masih dikirim per hari">${g}</svg><div class="ps-tip ps-tip-garis" hidden></div></div>
+      <div class="ps-leg"><span><i class="ps-bt-c ps-bt-tiba"></i>Sudah tiba</span><span><i class="ps-bt-c ps-bt-kirim"></i>Masih dalam pengiriman</span></div></figure>`;
+  }
+  function tunjukTon(e) {
+    const g = e.target.closest?.(".ps-ton-grafik g[data-i]"), tip = $("#logistik .ps-ton-grafik .ps-tip-garis"); if (!tip) return;
+    if (!g) { tip.hidden = true; return; }
+    const h = D.hari[+g.dataset.i], t = h.tonase, wadah = tip.parentElement, rw = wadah.getBoundingClientRect(), rb = g.querySelector(".ps-bt-kirim").getBoundingClientRect();
+    tip.innerHTML = `<b>${tgl(h.tanggal)}</b><span>Sudah tiba<b>${ton(t.tiba_kg)} ton</b></span><span>Masih dikirim<b>${ton(t.kirim_kg)} ton</b></span>`;
+    tip.hidden = false;
+    tip.style.setProperty("--x", Math.min(Math.max(0, rb.left - rw.left + rb.width / 2 - tip.offsetWidth / 2), rw.width - tip.offsetWidth) + "px");
+    tip.style.setProperty("--y", Math.max(0, rb.top - rw.top - tip.offsetHeight - 8) + "px");
+  }
   function logistik() {
     const ts = H.tonase, pr = H.progres;
     if (!pr.length) { $("#logistik").innerHTML = `<p class="ps-nil">Belum ada catatan progres pengiriman pada tanggal ini.</p>`; return; }
@@ -388,7 +415,7 @@
         BARANG.filter(([k]) => b.barang[k]).map(([k, nm, st]) => `${nm} ${ribu(b.barang[k])} ${st}`).join(", ")}</span></span></li>`).join("")}</ul>`;
     $("#logistik").innerHTML = `${ts ? `<div class="ps-ton"><div><small>Sudah tiba</small><b>${ton(ts.tiba_kg)} ton</b><span>di ${ts.tiba_prov} provinsi</span></div>
         <div><small>Masih dalam pengiriman</small><b>${ton(ts.kirim_kg)} ton</b><span>ke ${ts.kirim_prov} provinsi</span></div>
-        <div class="ps-ton-bar" title="porsi berat yang sudah tiba"><i></i></div></div>` : ""}
+        <div class="ps-ton-bar" title="porsi berat yang sudah tiba"><i></i></div></div>` : ""}${grafikTon()}
       <div class="ps-leg ps-leg-kiri">${ada.map(t => `<span><i class="ps-th-${t}"></i>${esc(label[t])}</span>`).join("")}</div>
       <div class="db-tabel-wadah"><table class="db-tabel ps-tabel"><thead><tr><th>Provinsi</th>${kol.map(([, nm, st]) => `<th title="${st}">${nm}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>
       ${H.progres_catatan ? `<p class="ps-catat">${esc(H.progres_catatan)}</p>` : ""}<div class="ps-tujuan-wadah">${tujuan}</div>`;
@@ -403,8 +430,8 @@
     $("#evakuasi").innerHTML = `<thead><tr><th>Asal</th><th>Tanggal</th><th>Angkutan</th><th>Warga</th><th>Jenazah</th></tr></thead><tbody>${D.evakuasi.map(e =>
       `<tr><td><span class="ps-nama">${lambang(String(e.asal).replace(/\s*\(.*\)\s*$/, ""))}${esc(e.asal)}</span></td><td class="n">${esc(e.tanggal)}</td><td>${esc(e.angkutan)}</td><td class="n">${n(e.warga)}</td><td class="n">${n(e.jenazah)}</td></tr>`).join("")}</tbody>`;
     $("#permohonan").innerHTML = D.permohonan.map(p => {
-      const grup = new Map(); for (const [g, x] of p.isi) { const k = Array.isArray(x) ? g : ""; (grup.get(k) || grup.set(k, []).get(k)).push(Array.isArray(x) ? x : [g, x]); }
-      return `<details class="ps-mohon-daerah"><summary>${lambang(p.dari, "ps-lambang-besar")}<span><b>${esc(p.dari)}</b><small>${esc(p.tanggal)}, ${p.isi.length} jenis barang${p.untuk ? ", untuk " + esc(p.untuk) : ""}</small></span><i class="ps-chev" aria-hidden="true"></i></summary>
+      const grup = new Map(); for (const e of p.isi) { const [g, x] = e, k = Array.isArray(x) ? g : ""; (grup.get(k) || grup.set(k, []).get(k)).push(Array.isArray(x) ? x : e); }
+      return `<details class="ps-mohon-daerah"><summary>${lambang(p.dari, "ps-lambang-besar")}<span><b>${esc(p.dari)}</b><small>${esc(p.tanggal)}, ${p.isi.length} butir permintaan${p.untuk ? ", untuk " + esc(p.untuk) : ""}</small></span><i class="ps-chev" aria-hidden="true"></i></summary>
         <div class="ps-mohon-isi">${[...grup].map(([g, xs]) => `<section>${g ? `<h5>${esc(g)}</h5>` : ""}<ul>${xs.map(x => `<li><span>${esc(x[0])}</span>${x[1] !== "" && x[1] != null ? `<b>${esc(typeof x[1] === "number" ? ribu(x[1]) : x[1])}${x[2] ? " " + esc(x[2]) : ""}</b>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>
         ${p.catatan ? `<p class="ps-catat">${esc(p.catatan)}</p>` : ""}</details>`; }).join("");
   }
