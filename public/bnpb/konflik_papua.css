@@ -24,7 +24,15 @@
 .ps-luar{--k:var(--surface)}
 
 /* pemilih tanggal: satu deret rata ujung ke ujung */
-.ps-tgl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(58px,1fr);gap:4px;padding:4px;border:1px solid var(--db-h2-garis);border-radius:14px;background:var(--card);overflow-x:auto;scrollbar-width:thin}
+.ps-tgl-wadah{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;gap:4px;padding:4px;border:1px solid var(--db-h2-garis);border-radius:14px;background:var(--card)}
+.ps-tgl{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.ps-tgl::-webkit-scrollbar{display:none}
+.ps-tgl button{scroll-snap-align:center}
+.ps-tgl-panah{display:grid;place-items:center;width:40px;border:0;border-radius:10px;background:var(--db-h2);color:var(--db-tx);cursor:pointer}
+.ps-tgl-panah svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ps-tgl-panah:hover:not(:disabled){background:var(--db-navy);color:var(--on-head)}
+.ps-tgl-panah:disabled{opacity:.35;cursor:default}
+.ps-tgl-panah:focus-visible{outline:2px solid var(--brand2);outline-offset:1px}
 .ps-tgl button{display:grid;justify-items:center;gap:1px;min-width:52px;padding:6px 4px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}
 .ps-tgl small{font-size:var(--fs-1);color:var(--ink2);font-weight:600}
 .ps-tgl b{font-size:var(--fs-3);font-weight:800;white-space:nowrap}
@@ -182,7 +190,7 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-sumber{margin:0;font-size:var(--fs-2);color:var(--ink2);text-align:center}
 
 @media (max-width:1100px){.ps-peta-grid{grid-template-columns:1fr}}
-@media (max-width:640px){.ps-unduh .ps-lebar{display:none}.ps-unduh-grup{flex-direction:column}.ps-galeri{grid-template-columns:1fr}.ps-tgl{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}.ps-tgl button{min-width:0;padding:5px 2px}.ps-tgl b{font-size:var(--fs-2)}.ps-ton{grid-template-columns:1fr}.ps-det-angka{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ps-unduh .ps-lebar{display:none}.ps-unduh-grup{flex-direction:column}.ps-galeri{grid-template-columns:1fr}.ps-tgl-baris{grid-template-columns:1fr}.ps-tgl-panah{width:30px}.ps-tgl button{min-width:0;padding:6px 0}.ps-tgl b{font-size:var(--fs-2)}.ps-ton{grid-template-columns:1fr}.ps-det-angka{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.ps-kab{transition:none}}
 
 /* lambang daerah (public/lambang) */
@@ -261,9 +269,13 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-btn-lihat[aria-current=true]{background:var(--db-navy);border-color:var(--db-navy);color:var(--on-head)}
 
 /* timeline status darurat */
-.ps-gw{position:relative;display:grid;gap:0;--kiri:300px}
+.ps-gw{position:relative;display:grid;gap:0;--k1:230px;--k2:132px;--k3:210px;--kiri:calc(var(--k1) + var(--k2) + var(--k3) + 24px)}
 .ps-gw[hidden]{display:none}
-.ps-gw-kepala,.ps-gw-baris{display:grid;grid-template-columns:var(--kiri) 1fr;align-items:center;gap:12px}
+.ps-gw-kepala,.ps-gw-baris{display:grid;grid-template-columns:var(--k1) var(--k2) var(--k3) 1fr;align-items:center;gap:12px}
+.ps-gw-st{text-align:center}
+.ps-gw-sk{display:grid;gap:1px;font-size:var(--fs-1);color:var(--ink2);text-align:center}
+.ps-gw-sk b{font-weight:600;color:var(--ink)}
+.ps-gw-kepala .ps-gw-sk,.ps-gw-kepala .ps-gw-st{font-size:var(--fs-2);color:var(--db-tx)}
 .ps-gw-kepala{padding:8px 0;border-bottom:2px solid var(--db-h2-garis);font-size:var(--fs-2);font-weight:800;color:var(--db-tx)}
 .ps-gw-sumbu{position:relative;height:18px}
 .ps-gw-sumbu span{position:absolute;left:var(--a);top:0;font-size:var(--fs-1);font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -288,4 +300,47 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-gw-c.ps-st-konflik{background:var(--brand2)}
 .ps-gw-c.ps-gw-ragu{background:repeating-linear-gradient(90deg,color-mix(in oklch,var(--db-navy) 45%,var(--card)) 0 4px,transparent 4px 7px)}
 .ps-gw-c.ps-gw-ini-c{width:2px!important;height:14px!important;background:var(--brand-accent)}
-@media (max-width:640px){.ps-gw{--kiri:130px}.ps-gw-baris .ps-nama small{display:none}.ps-gw-sumbu span:nth-child(even){display:none}}
+@media (max-width:900px){.ps-gw{--k1:150px;--k2:112px;--k3:0px;--kiri:calc(var(--k1) + var(--k2) + 12px)}.ps-gw-kepala,.ps-gw-baris{grid-template-columns:var(--k1) var(--k2) 1fr}.ps-gw-sk{display:none}.ps-gw-baris.ps-anak .ps-nama{padding-left:14px}.ps-gw-sumbu span:nth-child(even){display:none}}
+
+/* tabel rincian: kab/kota menjorok di bawah provinsi seperti status darurat; lambang ganda selebar tetap supaya nama sejajar */
+#tabel tr.ps-anak>td:first-child{padding-left:40px;color:var(--ink)}
+#tabel .ps-lambang-grup{width:46px}
+#tabel tr.ps-anak .ps-nama>span:not(.ps-lambang-grup){display:grid}
+#tabel tr.ps-grup .ps-nama{gap:8px}
+#tabel tr.ps-grup .ps-nama>i{width:10px;height:10px;margin:0;border-radius:3px}
+#tabel tr.ps-grup .ps-nama>i.ps-p-nihil{background:var(--line)}
+
+/* pemilih tanggal: deret 7 hari + kalender */
+.ps-tgl-baris{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch}
+.ps-kal-wadah{position:relative;display:grid}
+.ps-kal-tombol{display:flex;align-items:center;gap:12px;padding:8px 16px;border:1px solid var(--db-h2-garis);border-radius:14px;background:var(--card);color:var(--db-tx);font:inherit;cursor:pointer;text-align:left}
+.ps-kal-tombol>svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ps-kal-tombol span{display:grid}
+.ps-kal-tombol small{font-size:var(--fs-1);font-weight:600;color:var(--ink2)}
+.ps-kal-tombol b{font-size:var(--fs-4);font-weight:800;white-space:nowrap}
+.ps-kal-tombol .ps-chev{margin-left:8px}
+.ps-kal-tombol[aria-expanded=true] .ps-chev{transform:rotate(-135deg)}
+.ps-kal-tombol:hover{background:var(--db-h2)}
+.ps-kal-tombol:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.ps-kal{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:320px;padding:14px;border:1px solid var(--db-h2-garis);border-radius:16px;background:var(--card);box-shadow:var(--shadow-lg)}
+.ps-kal[hidden]{display:none}
+.ps-kal header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ps-kal header b{font:800 var(--fs-5) var(--display);color:var(--db-tx)}
+.ps-kal header button{width:32px;height:32px;border:0;border-radius:50%;background:var(--db-h2);color:var(--db-tx);font:700 1.125rem/1 var(--font);cursor:pointer}
+.ps-kal header button:disabled{opacity:.35;cursor:default}
+.ps-kal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.ps-kal-grid small{padding-bottom:4px;font-size:var(--fs-1);font-weight:700;color:var(--ink2)}
+.ps-kal-grid>span,.ps-kal-grid>button{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;font-size:var(--fs-3);font-variant-numeric:tabular-nums}
+.ps-kal-mati{color:color-mix(in oklch,var(--ink2) 45%,var(--card))}
+.ps-kal-grid>button{position:relative;border:0;background:var(--db-h2);color:var(--db-tx);font-weight:800;cursor:pointer}
+.ps-kal-grid>button:hover{background:color-mix(in oklch,var(--db-navy) 18%,var(--card))}
+.ps-kal-grid>button[aria-pressed=true]{background:var(--db-navy);color:var(--on-head)}
+.ps-kal-grid>button.terbaru::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--brand-accent)}
+.ps-kal-grid>button:focus-visible,.ps-kal footer button:focus-visible{outline:2px solid var(--brand2);outline-offset:1px}
+.ps-kal footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-1);color:var(--ink2)}
+.ps-kal footer>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ps-kal-c{width:10px;height:10px;border-radius:3px;background:var(--db-h2);box-shadow:inset 0 0 0 1px var(--db-h2-garis)}
+.ps-kal footer button{padding:4px 10px;border:1px solid var(--db-h2-garis);border-radius:var(--r-pill);background:var(--card);color:var(--db-tx);font:700 var(--fs-1) var(--font);cursor:pointer}
+@media (max-width:640px){.ps-tgl-bln{display:none}.ps-tgl b{font-size:var(--fs-4)}.ps-tgl-baris{grid-template-columns:1fr}.ps-kal{left:0;right:auto;width:100%}}
+@media (max-width:640px){.ps-gw{--kiri:0px}.ps-gw-kepala,.ps-gw-baris{grid-template-columns:1fr auto;row-gap:6px}
+  .ps-gw-kepala>span{display:none}.ps-gw-sumbu,.ps-gw-lajur{grid-column:1/-1}.ps-gw-garis-ini{display:none}}

@@ -42,7 +42,7 @@
   const svg = (k, c = "") => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IK[k]}</svg>`;
   /* warna provinsi = token kategori tema (urutan tetap), kelas .ps-p0..p4 di CSS */
   const PROV = ["Papua Pegunungan", "Papua", "Papua Tengah", "Papua Barat", "Papua Barat Daya"];
-  const STATUS = {td: "Tanggap darurat", konflik: "Keadaan konflik", akhir: "Berakhir", belum: "Belum ada data", verif: "Perlu verifikasi", nihil: "Nihil kejadian"};
+  const STATUS = {td: "Tanggap darurat", konflik: "Keadaan konflik", akhir: "Berakhir", belum: "Belum ada data", verif: "Perlu verifikasi", nihil: "Tidak ada kejadian"};
   const BARANG = [["tenda_p", "Tenda pengungsi", "set"], ["matras", "Matras", "lembar"], ["kasur", "Kasur", "lembar"], ["velbed", "Velbed", "unit"], ["pakaian", "Pakaian", "potong"],
     ["handuk", "Handuk", "potong"], ["kelambu", "Kelambu", "potong"], ["obat", "Obat", "paket"], ["pembalut", "Pembalut", "pak"], ["susu", "Susu bubuk", "pak"]];
   const TAHAP = {tiba: "Tiba di tujuan", wamena: "Dalam perjalanan", jpr: "Di Jayapura", padang: "Menunggu dijemput di Padang"};
@@ -88,15 +88,18 @@
   function kerangka() {
     const seg = Object.entries(UKUR).map(([k, u]) => `<button type="button" data-ukur="${k}" aria-pressed="${k === ukur}">${u.nama}</button>`).join("");
     $("#isi").innerHTML = `
-      <nav class="ps-tgl" aria-label="Pilih tanggal data">${D.hari.map((h, i) => `<button type="button" data-i="${i}"><small>${["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"][new Date(h.tanggal + "T00:00:00").getDay()]}</small><b>${tgl(h.tanggal, true)}</b></button>`).join("")}</nav>
+      <div class="ps-tgl-baris"><div class="ps-tgl-wadah"><button type="button" class="ps-tgl-panah" data-geser="-1" aria-label="Tanggal sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <nav class="ps-tgl" aria-label="Pilih tanggal data"></nav>
+        <button type="button" class="ps-tgl-panah" data-geser="1" aria-label="Tanggal berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+        <div class="ps-kal-wadah"><button type="button" class="ps-kal-tombol" aria-haspopup="dialog" aria-expanded="false" aria-controls="kal">${svg("kal")}<span><small>Tanggal data</small><b id="kal-label"></b></span><i class="ps-chev" aria-hidden="true"></i></button>
+          <div class="ps-kal" id="kal" role="dialog" aria-label="Pilih tanggal" hidden></div></div></div>
       <div class="db-ubin-grid db-ubin-baris ps-ubin" id="ubin"></div>
       ${kartu("s-peta", "peta", "Peta sebaran", `<div class="ps-peta-grid"><div class="ps-peta"><svg id="peta" role="img" aria-label="Peta kab/kota terdampak di Tanah Papua"></svg>
         <div class="ps-tip" id="ps-tip-peta" hidden></div><div class="ps-leg" id="leg"></div></div><aside class="ps-detail" id="detail" aria-live="polite"></aside></div>`,
         `<div class="ps-seg" role="group" aria-label="Ukuran peta">${seg}</div>`)}
       ${kartu("s-tren", "tren", "Tren pengungsi", `<div class="ps-grafik"><svg id="tren" role="img" aria-label="Jumlah pengungsi per hari per provinsi"></svg><div class="ps-tip" id="ps-tip-tren" hidden></div></div><div class="ps-leg" id="leg2"></div>`)}
       ${kartu("s-wilayah", "tabel", "Rincian per kab/kota", `<div class="db-tabel-wadah"><table class="db-tabel ps-tabel" id="tabel"></table></div>`)}
-      ${kartu("s-status", "status", "Status darurat", `<div id="garis-waktu" class="ps-gw"></div><div class="db-tabel-wadah" hidden><table class="db-tabel ps-tabel" id="status"></table></div>`,
-        `<div class="ps-seg" role="group" aria-label="Tampilan status" id="seg-status"><button type="button" data-v="gw" aria-pressed="true">Timeline</button><button type="button" data-v="tabel" aria-pressed="false">Tabel</button></div>`)}
+      ${kartu("s-status", "status", "Status darurat", `<div id="garis-waktu" class="ps-gw"></div>`)}
       ${kartu("s-logistik", "truk", "Logistik BNPB", `<div id="logistik"></div>`)}
       ${kartu("s-layanan", "layanan", "Layanan pengungsi", `<div id="layanan"></div>`)}
       ${kartu("s-evakuasi", "pesawat", "Evakuasi udara", `<div class="db-tabel-wadah"><table class="db-tabel ps-tabel" id="evakuasi"></table></div>`)}
@@ -108,13 +111,20 @@
       <p class="ps-sumber">Sumber: ${esc(D.sumber)}. Angka antarsumber tidak dijumlahkan; tanda – berarti tidak tercantum di sumber.</p>`;
     $("#isi").hidden = false;
     $(".ps-tgl").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) setel(+b.dataset.i); });
+    $(".ps-tgl-wadah").addEventListener("click", e => { const b = e.target.closest("button[data-geser]"); if (b) setel(Math.min(D.hari.length - 1, Math.max(0, iH + +b.dataset.geser))); });
+    const kt = $(".ps-kal-tombol"), kal = $("#kal");
+    const tutupKal = () => { kal.hidden = true; kt.setAttribute("aria-expanded", "false"); };
+    kt.addEventListener("click", () => { if (kal.hidden) { bulanKal = D.hari[iH].tanggal.slice(0, 7); kalender(); kal.hidden = false; kt.setAttribute("aria-expanded", "true"); kal.querySelector("button[aria-pressed=true]")?.focus(); } else tutupKal(); });
+    kal.addEventListener("click", e => {
+      const g = e.target.closest("button[data-bulan]"); if (g) { const [y, m] = bulanKal.split("-").map(Number), d = new Date(y, m - 1 + +g.dataset.bulan, 1); bulanKal = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; kalender(); return; }
+      const b = e.target.closest("button[data-i]"); if (b) { setel(+b.dataset.i); tutupKal(); kt.focus(); }
+      const t = e.target.closest("button[data-pintas]"); if (t) { setel(t.dataset.pintas === "akhir" ? D.hari.length - 1 : 0); tutupKal(); kt.focus(); } });
+    document.addEventListener("click", e => { if (!kal.hidden && !e.target.closest(".ps-kal-wadah")) tutupKal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !kal.hidden) { tutupKal(); kt.focus(); } });
     $(".ps-seg").addEventListener("click", e => { const b = e.target.closest("button[data-ukur]"); if (!b) return; ukur = b.dataset.ukur;
       document.querySelectorAll(".ps-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); warnaiPeta(); });
     $("#tabel").addEventListener("click", e => { const r = e.target.closest("tr[data-kab]"); if (!r) return; pilih = r.dataset.kab; warnaiPeta(); $("#s-peta").scrollIntoView({behavior: "smooth", block: "start"}); });
     $("#tabel").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("tr[data-kab]")) e.target.click(); });
-    $("#seg-status").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return;
-      document.querySelectorAll("#seg-status button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-      $("#garis-waktu").hidden = b.dataset.v !== "gw"; $("#status").closest(".db-tabel-wadah").hidden = b.dataset.v !== "tabel"; });
     $("#dokumentasi").addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (b) lihat(+b.dataset.f); });
     $("#lihat").addEventListener("click", e => { const b = e.target.closest("button[data-arah]"); if (b) lihat(iF + +b.dataset.arah); else if (e.target === e.currentTarget) e.currentTarget.close(); });
     $("#lihat").addEventListener("keydown", e => { if (e.key === "ArrowRight") lihat(iF + 1); if (e.key === "ArrowLeft") lihat(iF - 1); });
@@ -299,16 +309,16 @@
     for (const [k, p] of PROV.entries()) {
       const ws = H.wilayah.filter(w => w.prov === p); if (!ws.length) continue;
       const s = f => ws.some(w => w[f] != null) ? ws.reduce((a, w) => a + (w[f] || 0), 0) : null;
-      b += `<tr class="ps-grup"><td><span class="ps-nama">${lambang(p)}<i class="ps-p${k}"></i>${p}</span></td><td class="n">${n(s("md"))}</td><td class="n">${n(s("luka"))}</td><td class="n">${n(s("pengungsi"))}</td><td></td><td class="n">${n(s("bangunan"))}</td><td class="n">${n(s("kendaraan"))}</td></tr>`;
+      b += `<tr class="ps-grup ps-induk"><td><span class="ps-nama"><i class="ps-p${k}"></i>${p}</span></td><td class="n">${n(s("md"))}</td><td class="n">${n(s("luka"))}</td><td class="n">${n(s("pengungsi"))}</td><td></td><td class="n">${n(s("bangunan"))}</td><td class="n">${n(s("kendaraan"))}</td></tr>`;
       for (const w of ws) {
         const l = lama.get(w.nama), d = w.pengungsi != null && l != null ? w.pengungsi - l : null;
-        b += `<tr data-kab="${esc(w.kab[0])}" tabindex="0" title="Lihat di peta"><td><span class="ps-nama">${lambangWil(w)}<span>${esc(w.nama)}${w.penampungan ? `<small>${esc(w.penampungan)}</small>` : ""}</span></span></td>
+        b += `<tr class="ps-anak" data-kab="${esc(w.kab[0])}" tabindex="0" title="Lihat di peta"><td><span class="ps-nama">${lambangWil(w)}<span>${esc(w.nama)}${w.penampungan ? `<small>${esc(w.penampungan)}</small>` : ""}</span></span></td>
           <td class="n">${n(w.md)}</td><td class="n">${n(w.luka)}</td><td class="n"><b>${n(w.pengungsi)}</b></td>
           <td class="n">${d ? `<span class="ps-beda ${d < 0 ? "turun" : "naik"}">${d < 0 ? "−" : "+"}${ribu(Math.abs(d))}</span>` : kemarin ? '<span class="ps-nil">tetap</span>' : ""}</td>
           <td class="n">${n(w.bangunan)}</td><td class="n">${n(w.kendaraan)}</td></tr>`;
       }
     }
-    for (const [p, ket] of Object.entries(H.nihil || {})) b += `<tr class="ps-grup"><td><span class="ps-nama">${lambang(p)}${esc(p)}</span></td><td colspan="6" class="ps-nihil">${esc(ket)}</td></tr>`;
+    for (const [p, ket] of Object.entries(H.nihil || {})) b += `<tr class="ps-grup ps-induk"><td><span class="ps-nama"><i class="ps-p-nihil"></i>${esc(p)}</span></td><td colspan="6" class="ps-nihil">${esc(ket)}</td></tr>`;
     const t = jumlah;
     $("#tabel").innerHTML = `<thead><tr><th>Kab/kota</th><th title="orang">Meninggal</th><th title="orang">Luka</th><th title="jiwa di tempat pengungsian">Mengungsi</th>
       <th title="perubahan pengungsi dibanding hari sebelumnya">Perubahan</th><th title="unit">Bangunan rusak</th><th title="unit">Kendaraan rusak</th></tr></thead><tbody>${b}</tbody>
@@ -316,11 +326,7 @@
   }
 
   /* ---------- status darurat ---------- */
-  function status() {
-    $("#status").innerHTML = `<thead><tr><th>Wilayah</th><th>Status</th><th>Periode</th><th>Dasar</th></tr></thead><tbody>${H.status.map(s =>
-      `<tr class="${s.tingkat ? "ps-anak" : "ps-induk"}"><td><span class="ps-nama">${lambang(s.wilayah)}${esc(s.wilayah)}</span></td><td class="n"><span class="ps-pil ps-st-${esc(s.status)}">${STATUS[s.status] || esc(s.status)}</span></td>
-       <td class="n">${esc(s.periode)}</td><td class="n"><small>${esc(s.dasar)}</small></td></tr>`).join("") || '<tr><td colspan="4" class="ps-nil">Belum ada catatan status pada tanggal ini.</td></tr>'}</tbody>`;
-  }
+
 
   /* timeline status: batang dari tanggal mulai SK; akhir dari periode SK, atau (bila SK tanpa tanggal akhir) antara laporan
      terakhir yang masih tanggap darurat dan laporan pertama yang mencatat berakhir (ruas putus-putus, tanggal pasti tidak tercantum) */
@@ -344,12 +350,14 @@
           ket = `${st.periode}; laporan harian pertama kali mencatat berakhir pada ${pertama} Desember${aktif ? `, laporan ${aktif} Desember masih tanggap darurat` : ""}`;
         } else isi = `<i class="ps-gw-bar ps-st-${esc(st.status)} ps-gw-jalan" data-a="${pos(a)}" data-b="${pos(sampai + 1)}"></i>`;
       }
-      return `<div class="ps-gw-baris ${st.tingkat ? "ps-anak" : "ps-induk"}" title="${esc(st.wilayah + ": " + (STATUS[st.status] || st.status) + ", " + ket + (st.dasar ? " (" + st.dasar + ")" : ""))}">
-        <span class="ps-nama">${lambang(st.wilayah)}<span>${esc(st.wilayah)}<small>${esc(STATUS[st.status] || st.status)}${st.periode ? ", " + esc(st.periode) : ""}</small></span></span>
-        <div class="ps-gw-lajur">${isi || `<span class="ps-gw-kosong">${st.status === "nihil" ? "Nihil kejadian" : "Belum ada SK tercatat"}</span>`}</div></div>`;
+      return `<div class="ps-gw-baris ${st.tingkat ? "ps-anak" : "ps-induk"}" title="${esc(st.wilayah + ": " + (STATUS[st.status] || st.status) + ", " + ket)}">
+        <span class="ps-nama">${lambang(st.wilayah)}<span>${esc(st.wilayah)}</span></span>
+        <span class="ps-gw-st"><span class="ps-pil ps-st-${esc(st.status)}">${esc(STATUS[st.status] || st.status)}</span></span>
+        <span class="ps-gw-sk">${st.dasar ? `<b>${esc(st.dasar)}</b>` : ""}${st.periode ? `<small>${esc(st.periode)}</small>` : st.dasar ? "" : kosong}</span>
+        <div class="ps-gw-lajur">${isi || (st.status === "nihil" ? "" : `<span class="ps-gw-kosong">Belum ada SK tercatat</span>`)}</div></div>`;
     }).join("");
     let sumbu = ""; for (let d = awal; d < akhirSumbu; d++) sumbu += `<span data-a="${pos(d)}" class="${d === sampai ? "ini" : ""}">${d}</span>`;
-    el.innerHTML = `<div class="ps-gw-kepala"><span>Wilayah</span><div class="ps-gw-sumbu">${sumbu}</div></div>${baris}
+    el.innerHTML = `<div class="ps-gw-kepala"><span>Daerah</span><span class="ps-gw-st">Status</span><span class="ps-gw-sk">SK</span><div class="ps-gw-sumbu">${sumbu}</div></div>${baris}
       <div class="ps-gw-garis-ini" data-a="${pos(sampai + 0.5)}" aria-hidden="true"></div>
       <div class="ps-leg"><span><i class="ps-gw-c ps-st-td"></i>Tanggap darurat</span><span><i class="ps-gw-c ps-st-konflik"></i>Keadaan konflik</span><span><i class="ps-gw-c ps-gw-ragu"></i>Berakhir, tanggal pasti tidak tercantum</span><span><i class="ps-gw-c ps-gw-ini-c"></i>Tanggal ditampilkan (${tgl(H.tanggal)})</span></div>`;
     el.querySelectorAll("[data-a]").forEach(x => { x.style.setProperty("--a", x.dataset.a + "%"); if (x.dataset.b) x.style.setProperty("--b", x.dataset.b + "%"); });
@@ -364,7 +372,7 @@
     const baris = PROV.filter(p => pr.some(b => b.prov === p)).map(p => {
       const sel = kol.map(([k]) => { const per = ada.map(t => [t, pr.filter(b => b.prov === p && b.tahap === t).reduce((a, b) => a + (b.barang[k] || 0), 0)]).filter(x => x[1]);
         return `<td class="n">${per.length ? per.map(([t, v]) => `<span class="ps-th-${t}">${ribu(v)}</span>`).join(" + ") : kosong}</td>`; }).join("");
-      return `<tr><td>${p}</td>${sel}</tr>`; }).join("");
+      return `<tr><td><span class="ps-nama">${lambang(p)}${p}</span></td>${sel}</tr>`; }).join("");
     const tujuan = ada.map(t => { const bs = pr.filter(b => b.tahap === t);
       return `<details class="db-lipat ps-tujuan"><summary><i class="ps-th-${t}"></i>${esc(label[t])}: ${bs.length} tujuan</summary><ul>${bs.map(b => `<li><b>${esc(b.tujuan)}</b><small>${esc(b.prov)}</small><span>${
         BARANG.filter(([k]) => b.barang[k]).map(([k, nm, st]) => `${nm} ${ribu(b.barang[k])} ${st}`).join(", ")}</span></li>`).join("")}</ul></details>`; }).join("");
@@ -383,7 +391,7 @@
   }
   function statis() {
     $("#evakuasi").innerHTML = `<thead><tr><th>Asal</th><th>Tanggal</th><th>Angkutan</th><th>Warga</th><th>Jenazah</th></tr></thead><tbody>${D.evakuasi.map(e =>
-      `<tr><td>${esc(e.asal)}</td><td class="n">${esc(e.tanggal)}</td><td>${esc(e.angkutan)}</td><td class="n">${n(e.warga)}</td><td class="n">${n(e.jenazah)}</td></tr>`).join("")}</tbody>`;
+      `<tr><td><span class="ps-nama">${lambang(String(e.asal).replace(/\s*\(.*\)\s*$/, ""))}${esc(e.asal)}</span></td><td class="n">${esc(e.tanggal)}</td><td>${esc(e.angkutan)}</td><td class="n">${n(e.warga)}</td><td class="n">${n(e.jenazah)}</td></tr>`).join("")}</tbody>`;
     $("#permohonan").innerHTML = D.permohonan.map(p => {
       const grup = new Map(); for (const [g, x] of p.isi) { const k = Array.isArray(x) ? g : ""; (grup.get(k) || grup.set(k, []).get(k)).push(Array.isArray(x) ? x : [g, x]); }
       return `<details class="ps-mohon-daerah"><summary>${lambang(p.dari, "ps-lambang-besar")}<span><b>${esc(p.dari)}</b><small>${esc(p.tanggal)}, ${p.isi.length} jenis barang${p.untuk ? ", untuk " + esc(p.untuk) : ""}</small></span><i class="ps-chev" aria-hidden="true"></i></summary>
@@ -413,13 +421,37 @@
        <td class="n"><button type="button" class="ps-btn-lihat" data-i="${i}"${i === iH ? ' aria-current="true"' : ""}>${i === iH ? "Sedang ditampilkan" : "Tampilkan"}</button></td></tr>`).join("")}</tbody>`;
   }
 
+  /* ---------- kalender: bulan berjalan, hari berdata bisa dipilih, hari tanpa data redup ---------- */
+  const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  let w0 = 1e9, bulanKal = "";
+  function kalender() {
+    const [y, m] = bulanKal.split("-").map(Number), ada = new Map(D.hari.map((h, i) => [h.tanggal, i]));
+    const pertama = new Date(y, m - 1, 1), jml = new Date(y, m, 0).getDate(), geser = (pertama.getDay() + 6) % 7;   // minggu mulai Senin
+    const bulanAda = D.hari.map(h => h.tanggal.slice(0, 7)), minB = bulanAda[0], maxB = bulanAda.at(-1);
+    let sel = "";
+    for (let k = 0; k < geser; k++) sel += `<span></span>`;
+    for (let d = 1; d <= jml; d++) {
+      const t = `${bulanKal}-${String(d).padStart(2, "0")}`, i = ada.get(t);
+      sel += i == null ? `<span class="ps-kal-mati" title="Tidak ada laporan">${d}</span>`
+        : `<button type="button" data-i="${i}" aria-pressed="${i === iH}" class="${i === D.hari.length - 1 ? "terbaru" : ""}" aria-label="${tgl(t)} ${y}${i === D.hari.length - 1 ? ", data terbaru" : ""}">${d}</button>`;
+    }
+    $("#kal").innerHTML = `<header><button type="button" data-bulan="-1" aria-label="Bulan sebelumnya"${bulanKal <= minB ? " disabled" : ""}>‹</button><b>${BULAN[m - 1]} ${y}</b>
+      <button type="button" data-bulan="1" aria-label="Bulan berikutnya"${bulanKal >= maxB ? " disabled" : ""}>›</button></header>
+      <div class="ps-kal-grid">${["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(h => `<small>${h}</small>`).join("")}${sel}</div>
+      <footer><span><i class="ps-kal-c"></i>Ada laporan</span><span><button type="button" data-pintas="awal">Awal</button><button type="button" data-pintas="akhir">Terbaru</button></span></footer>`;
+  }
+
   /* ---------- ganti tanggal ---------- */
   function setel(i) {
     iH = i; H = D.hari[i];
-    document.querySelectorAll(".ps-tgl button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+    /* deret 7 hari: jendela bergeser supaya tanggal terpilih selalu di dalamnya; awalnya 7 hari terakhir */
+    w0 = Math.min(Math.max(0, D.hari.length - 7), Math.max(0, Math.min(w0, i), i - 6));
+    $(".ps-tgl").innerHTML = D.hari.slice(w0, w0 + 7).map((h, k) => `<button type="button" data-i="${w0 + k}" aria-pressed="${w0 + k === i}"><small>${HARI[new Date(h.tanggal + "T00:00:00").getDay()].slice(0, 3)}</small><b>${+h.tanggal.slice(8)}<span class="ps-tgl-bln"> ${BULAN[+h.tanggal.slice(5, 7) - 1].slice(0, 3)}</span></b></button>`).join("");
+    $("#kal-label").textContent = `${HARI[new Date(H.tanggal + "T00:00:00").getDay()]}, ${tgl(H.tanggal)} ${H.tanggal.slice(0, 4)}`;
+    document.querySelectorAll(".ps-tgl-panah").forEach(b => { b.disabled = +b.dataset.geser < 0 ? i === 0 : i === D.hari.length - 1; });
     $(".bn-judul h1").textContent = `Bencana Sosial Tanah Papua per ${tgl(H.tanggal)} 2026`;
     document.querySelectorAll("#tren g[data-i]").forEach(g => g.classList.toggle("ini", +g.dataset.i === i));
-    ubin(); warnaiPeta(); tabel(); status(); garisWaktu(); logistik(); layanan(); dokumentasi(); laporan();
+    ubin(); warnaiPeta(); tabel(); garisWaktu(); logistik(); layanan(); dokumentasi(); laporan();
     DasborA.kaki([["var(--ok)", "Data terakhir", tgl(D.hari.at(-1).tanggal, true)], ["var(--brand2)", "Ditampilkan", tgl(H.tanggal, true)]]);
   }
 
