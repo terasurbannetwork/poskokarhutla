@@ -356,10 +356,12 @@
         <div class="ps-gw-lajur">${isi || (st.status === "nihil" ? "" : `<span class="ps-gw-kosong">Belum ada SK tercatat</span>`)}</div></div>`;
     }).join("");
     let sumbu = ""; for (let d = awal; d < akhirSumbu; d++) sumbu += `<span data-a="${pos(d)}" class="${d === sampai ? "ini" : ""}">${d}</span>`;
-    el.innerHTML = `<div class="ps-gw-kepala"><span>Daerah</span><span class="ps-gw-st">Status</span><span class="ps-gw-sk">SK</span><div class="ps-gw-sumbu">${sumbu}</div></div>${baris}
+    el.innerHTML = `<div class="ps-gw-kepala"><span class="ps-gw-nm">Daerah</span><span class="ps-gw-st">Status</span><span class="ps-gw-sk">SK</span><div class="ps-gw-tgl"><span>Tanggal</span><div class="ps-gw-sumbu">${sumbu}</div></div></div>${baris}
       <div class="ps-gw-garis-ini" data-a="${pos(sampai + 0.5)}" aria-hidden="true"></div>
       <div class="ps-leg"><span><i class="ps-gw-c ps-st-td"></i>Tanggap darurat</span><span><i class="ps-gw-c ps-st-konflik"></i>Keadaan konflik</span><span><i class="ps-gw-c ps-gw-ragu"></i>Berakhir, tanggal pasti tidak tercantum</span><span><i class="ps-gw-c ps-gw-ini-c"></i>Tanggal ditampilkan (${tgl(H.tanggal)})</span></div>`;
     el.querySelectorAll("[data-a]").forEach(x => { x.style.setProperty("--a", x.dataset.a + "%"); if (x.dataset.b) x.style.setProperty("--b", x.dataset.b + "%"); });
+    el.style.setProperty("--n", rentang);
+    const gi = el.querySelector(".ps-gw-garis-ini"), kp = el.querySelector(".ps-gw-kepala"); if (gi && kp?.offsetHeight) gi.style.top = kp.offsetHeight + "px";
   }
 
   /* ---------- logistik ---------- */

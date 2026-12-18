@@ -307,16 +307,17 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-gw-sk{display:grid;gap:1px;font-size:var(--fs-1);color:var(--ink2);text-align:center}
 .ps-gw-sk b{font-weight:600;color:var(--ink)}
 .ps-gw-kepala .ps-gw-sk,.ps-gw-kepala .ps-gw-st{font-size:var(--fs-2);color:var(--db-tx)}
-.ps-gw-kepala{padding:8px 0;border-bottom:2px solid var(--db-h2-garis);font-size:var(--fs-2);font-weight:800;color:var(--db-tx)}
+.ps-gw-kepala{align-items:end;text-align:center;padding:8px 0;border-bottom:2px solid var(--db-h2-garis);font-size:var(--fs-2);font-weight:800;color:var(--db-tx)}
+.ps-gw-tgl{display:grid;gap:4px;text-align:center}
 .ps-gw-sumbu{position:relative;height:18px}
-.ps-gw-sumbu span{position:absolute;left:var(--a);top:0;font-size:var(--fs-1);font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
-.ps-gw-sumbu span.ini{color:var(--on-head);background:var(--brand-accent);padding:0 4px;border-radius:4px;transform:translateX(-4px)}
+.ps-gw-sumbu span{position:absolute;left:calc(var(--a) + 50% / var(--n,17));top:0;transform:translateX(-50%);font-size:var(--fs-1);font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ps-gw-sumbu span.ini{color:var(--on-head);background:var(--brand-accent);padding:0 4px;border-radius:4px}
 .ps-gw-baris{min-height:46px;padding:6px 0;border-bottom:1px solid var(--line)}
 .ps-gw-baris.ps-induk{background:var(--db-isi)}
 .ps-gw-baris.ps-induk .ps-nama{padding-left:8px;font-weight:800}
 .ps-gw-baris.ps-anak .ps-nama{padding-left:32px;color:var(--ink2)}
 .ps-gw-baris .ps-nama small{font-size:var(--fs-1);font-weight:500;color:var(--ink2)}
-.ps-gw-lajur{position:relative;height:16px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / 17))}
+.ps-gw-lajur{position:relative;height:16px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / var(--n,17)))}
 .ps-gw-bar{position:absolute;top:2px;bottom:2px;left:var(--a);width:calc(var(--b) - var(--a));border-radius:var(--r-pill);background:var(--ink2)}
 .ps-gw-bar.ps-st-td{background:var(--db-navy)}
 .ps-gw-bar.ps-st-konflik{background:var(--brand2)}
@@ -324,7 +325,7 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-gw-bar.ps-gw-ragu{background:repeating-linear-gradient(90deg,color-mix(in oklch,var(--db-navy) 45%,var(--card)) 0 5px,transparent 5px 9px);border-radius:0 var(--r-pill) var(--r-pill) 0}
 .ps-gw-bar.ps-gw-jalan{border-radius:var(--r-pill) 0 0 var(--r-pill);-webkit-mask:linear-gradient(90deg,var(--ink) 80%,transparent);mask:linear-gradient(90deg,var(--ink) 80%,transparent)}
 .ps-gw-kosong{font-size:var(--fs-2);color:var(--ink2);font-style:italic}
-.ps-gw-garis-ini{position:absolute;top:34px;bottom:44px;left:calc(var(--kiri) + 12px + (100% - var(--kiri) - 12px) * var(--a) / 100%);width:0;border-left:2px dashed var(--brand-accent);pointer-events:none}
+.ps-gw-garis-ini{position:absolute;top:56px;bottom:44px;left:calc(var(--kiri) + 12px + (100% - var(--kiri) - 12px) * var(--a) / 100%);width:0;border-left:2px dashed var(--brand-accent);pointer-events:none}
 .ps-gw .ps-leg{margin-top:12px}
 .ps-gw-c{width:18px!important;height:8px!important;border-radius:var(--r-pill)!important}
 .ps-gw-c.ps-st-td{background:var(--db-navy)}
@@ -374,7 +375,7 @@ p.ps-beda{margin:0;font-size:var(--fs-2)}
 .ps-kal footer button{padding:4px 10px;border:1px solid var(--db-h2-garis);border-radius:var(--r-pill);background:var(--card);color:var(--db-tx);font:700 var(--fs-1) var(--font);cursor:pointer}
 @media (max-width:640px){.ps-tgl-bln{display:none}.ps-tgl b{font-size:var(--fs-4)}.ps-tgl-baris{grid-template-columns:1fr}.ps-kal{left:0;right:auto;width:100%}}
 @media (max-width:640px){.ps-gw{--kiri:0px}.ps-gw-kepala,.ps-gw-baris{grid-template-columns:1fr auto;row-gap:6px}
-  .ps-gw-kepala>span{display:none}.ps-gw-sumbu,.ps-gw-lajur{grid-column:1/-1}.ps-gw-garis-ini{display:none}}
+  .ps-gw-kepala>span{display:none}.ps-gw-tgl,.ps-gw-lajur{grid-column:1/-1}.ps-gw-garis-ini{display:none}}
 
 /* grafik harian berat bantuan logistik */
 .ps-ton-grafik{margin:14px 0 4px;display:grid;gap:6px}
