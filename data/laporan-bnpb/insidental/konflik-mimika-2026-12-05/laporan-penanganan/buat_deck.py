@@ -345,6 +345,8 @@ def halaman1(prs):
     k.garis(PX0 + 32, PY0 + PH - 20, PX0 + 32 + 200 * km, PY0 + PH - 20, NAVY, 1)
     k.teks(PX0 + 32, PY0 + PH - 33, 200 * km, 11, [('200 km', 8, NAVY, True)], rata='c', bungkus=False)
     lg = [(ORANYE, 'Kab/kota dengan korban, pengungsi, atau kerusakan'), ('D6E2EE', 'Kab/kota lain'), (MERAH, 'Berstatus tanggap darurat')]
+    if 'td_kab' in d and not d['td_kab']:   # semua status berakhir (15 Desember): legenda merah tidak tampil
+        lg = lg[:2]
     lebar_i = [16 + len(t) * 3.45 for _, t in lg]
     LY = PY0 + PH + 2
     lx = PX0 + (PW - sum(lebar_i) - 14 * (len(lg) - 1)) / 2
@@ -477,6 +479,7 @@ def halaman2(prs):
                                               'belum': ('jam', ABU_PIL, 'Belum ada data', TEKS3),
                                               'verif': ('verif', ABU_PIL, 'Perlu verifikasi', TEKS3),
                                               'konflik': ('lucide:siren', SLATE, 'Keadaan konflik', PUTIH),
+                                              'akhir': ('jam', ABU_PIL, 'Berakhir', TEKS3),
                                               'nihil': ('cek', ABU_PIL, 'Nihil kejadian', TEKS3)}[status]
         yp = y + (rh - 14) / 2
         k.bulat(xx + 6, yp, wp, 14, isi_st, radius=7)
@@ -788,7 +791,7 @@ def progres_semua(k, X, YJ, Wk, H, XT, WT, ds, pk, d):
     k.teks(XT, y + 3, WT, YJ + H - y - 4, runs, jangkar='t', spasi=0.95)
 
 
-TAHAP = [('tiba', '1E7B4A', 'Tiba di tujuan'), ('wamena', '1F6FB2', 'Menuju Wamena'), ('jpr', NAVY, 'Di Jayapura'),
+TAHAP = [('tiba', '1E7B4A', 'Tiba di tujuan'), ('wamena', '1F6FB2', 'Menuju Wamena'), ('jpr', '7A3E9D', 'Di Jayapura'),
          ('padang', ORANYE, 'Menunggu dijemput di Padang')]
 
 
