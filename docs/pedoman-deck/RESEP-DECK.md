@@ -64,6 +64,19 @@ Rincian lama ada di `bnpb/references/keputusan-pemilik.md` dan `selera-pemilik.m
 **Paparan per provinsi**
 - Tanpa subjudul di bawah judul slide dan tanpa pil "Jakarta, tanggal" di sampul.
 - Tulis "prakiraan banjir Siaga", bukan "Siaga" saja.
+- Bagian daerah dibuka slide kejadian di kabupaten mana (lokasi dan dampak), baru pengungsi dan kebutuhan, bantuan, lalu langkah. Jangan langsung tabel pengungsi.
+- Semua pil satu tabel berikon dan seragam, termasuk "Normal". Labelnya jelas artinya ("Belum tercatat tiba", bukan "Perlu dipastikan").
+- Tabel permohonan dan barang tiba: kolom Permohonan dulu, baru Tiba. Informasi kunci di sel tabel yang panjang ditebalkan.
+- Rentang tanggal pakai strip ("16–17 Desember"), bukan "sampai". Panel pendukung seperti prakiraan cuaca diberi judul yang menyebut kaitannya ("di lokasi pengungsian").
+- Peta beberapa provinsi memakai garis batas provinsi tebal dan nama provinsi. Saat melapor ke pemilik, sebut nomor slide tiap butir.
+
+**Pemeriksaan visual (pelajaran deck sidang disertasi, Des 2026)**
+- Sesak bukan hanya teks yang luber. Periksa juga jarak teks ke garis pemisah, garis kartu, dan dasar kotak; harus ada jarak yang jelas.
+- Bila pemilik menunjuk satu slide yang mepet, periksa seluruh deck, bukan hanya slide itu.
+- Kartu yang sejajar memakai ukuran huruf dan tinggi yang sama.
+- Perbaiki kotak sesak dengan memendekkan kalimat atau mengubah ukuran kotak, bukan dengan mengecilkan huruf di bawah 10 pt.
+- "Desainnya udah bagus, isinya dilengkapi" berarti tata letak tetap dan isi ditambah. "Fusion" berarti isi dua versi digabung dan diperiksa ke bahan sumber, sedangkan desain yang sekarang dipertahankan.
+- Kit portabel untuk membuat deck di luar repo ini ada di `D:\Project\Work\BNPB\kit-deck` (zip `kit-deck.zip`). Koreksi selera baru ditulis juga ke `references/selera.md` di kit itu.
 
 **Berkas**
 - Tiap revisi masuk folder `Revisi N` baru, tanpa akhiran v2 atau (rev3). Laporan harian mulai dari Revisi 1 tiap tanggal.

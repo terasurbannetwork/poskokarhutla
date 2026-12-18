@@ -1,0 +1,965 @@
+{
+ "sumber": "Laporan Direktorat Logistik BNPB kepada Kepala BNPB, rencana distribusi bantuan logistik dan peralatan TA 2026 untuk BPBD se-NTT, diterima 17 Desember 2026",
+ "penerima": [
+  {
+   "penerima": "Provinsi NTT",
+   "barang": [
+    [
+     "Mobil Tangki Air",
+     1,
+     "unit"
+    ],
+    [
+     "Tenda Pengungsi",
+     4,
+     "set"
+    ],
+    [
+     "Tenda Keluarga",
+     5,
+     "set"
+    ],
+    [
+     "Lampu Solar Cell",
+     24,
+     "unit"
+    ],
+    [
+     "Selimut",
+     240,
+     "lembar"
+    ],
+    [
+     "Matras",
+     240,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     90,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     160,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     200,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     120,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Nagekeo",
+   "barang": [
+    [
+     "Perahu dan Mesin",
+     1,
+     "set"
+    ],
+    [
+     "Tenda Keluarga",
+     5,
+     "set"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Sikka",
+   "barang": [
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Sumba Barat Daya",
+   "barang": [
+    [
+     "Perahu dan Mesin",
+     1,
+     "set"
+    ],
+    [
+     "Tenda Pengungsi",
+     4,
+     "set"
+    ],
+    [
+     "Lampu Solar Cell",
+     24,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Timor Tengah Utara",
+   "barang": [
+    [
+     "Perahu dan Mesin",
+     1,
+     "set"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Flores Timur",
+   "barang": [
+    [
+     "Tenda Pengungsi",
+     4,
+     "set"
+    ],
+    [
+     "Lampu Solar Cell",
+     24,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Kota Kupang",
+   "barang": [
+    [
+     "Tenda Pengungsi",
+     4,
+     "set"
+    ],
+    [
+     "Tenda Keluarga",
+     5,
+     "set"
+    ],
+    [
+     "Lampu Solar Cell",
+     24,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Alor",
+   "barang": [
+    [
+     "Mobil Tangki Air",
+     1,
+     "set"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Belu",
+   "barang": [
+    [
+     "Mobil Truk Serbaguna",
+     1,
+     "set"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Ende",
+   "barang": [
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Kupang",
+   "barang": [
+    [
+     "Truk Serbaguna",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Lembata",
+   "barang": [
+    [
+     "Mobil Tangki Air",
+     null,
+     ""
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Malaka",
+   "barang": [
+    [
+     "Mobil Dapur Umum Lapangan",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Manggarai",
+   "barang": [
+    [
+     "Mobil Dapur Umum Lapangan",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Manggarai Barat",
+   "barang": [
+    [
+     "Mobil Truk Serbaguna",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Ngada",
+   "barang": [
+    [
+     "Mobil Pick Up",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Rote Ndao",
+   "barang": [
+    [
+     "Mobil Truk Serbaguna",
+     null,
+     ""
+    ],
+    [
+     "Tenda Keluarga",
+     5,
+     "set"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Sabu Raijua",
+   "barang": [
+    [
+     "Mobil Rescue",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Sumba Barat",
+   "barang": [
+    [
+     "Mobil Truk Serbaguna",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Sumba Tengah",
+   "barang": [
+    [
+     "Mobil Dapur Umum Lapangan",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     120,
+     "lembar"
+    ],
+    [
+     "Matras",
+     120,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     45,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     80,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     100,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     60,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Manggarai Timur",
+   "barang": [
+    [
+     "Tenda Keluarga",
+     5,
+     "set"
+    ],
+    [
+     "Selimut",
+     80,
+     "lembar"
+    ],
+    [
+     "Matras",
+     90,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     30,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     60,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     80,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     30,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Sumba Timur",
+   "barang": [
+    [
+     "Mobil Truk Serbaguna",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     80,
+     "lembar"
+    ],
+    [
+     "Matras",
+     90,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     30,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     60,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     80,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     30,
+     "paket"
+    ]
+   ]
+  },
+  {
+   "penerima": "Timor Tengah Selatan",
+   "barang": [
+    [
+     "Mobil Truk Serbaguna",
+     1,
+     "unit"
+    ],
+    [
+     "Selimut",
+     80,
+     "lembar"
+    ],
+    [
+     "Matras",
+     90,
+     "lembar"
+    ],
+    [
+     "Kasur Lipat",
+     30,
+     "lembar"
+    ],
+    [
+     "Terpal",
+     60,
+     "lembar"
+    ],
+    [
+     "Makanan Siap Saji",
+     80,
+     "paket"
+    ],
+    [
+     "Family Kit",
+     30,
+     "paket"
+    ]
+   ]
+  }
+ ]
+}

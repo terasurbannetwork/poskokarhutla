@@ -1,0 +1,119 @@
+{
+ "sumber": "Laporan Harian Dit. Koordalops BNPB (WA Koordalops dan arsip laphar terurai public/data/laphar_riwayat.json); disalin 17 Des 2026. Entri NTT terakhir di WA Koordalops: Laphar 12/11/2026 (sesudah 13 Nov tidak muncul lagi).",
+ "gempa_12nov": {
+  "meninggal": 156,
+  "kk": 17707,
+  "mengungsi": 26672,
+  "rb": 6353,
+  "rs": 15812,
+  "rr": 32074,
+  "status": "Transisi darurat ke pemulihan TMT 27/09/2026 s.d 27/12/2026",
+  "huntara_selesai": 528
+ },
+ "gempa_9nov": {
+  "susulan": 24617,
+  "kebutuhan_r3p": 12760551185195.5,
+  "kab": [
+   [
+    "Manggarai",
+    23,
+    44,
+    8244,
+    5121568177264
+   ],
+   [
+    "Manggarai Timur",
+    20,
+    33,
+    9543,
+    2200562952201
+   ],
+   [
+    "Nagekeo",
+    0,
+    20,
+    4696,
+    594771286312
+   ],
+   [
+    "Sikka",
+    4,
+    2,
+    3340,
+    1072643960053.5
+   ],
+   [
+    "Ngada",
+    0,
+    6,
+    515,
+    662111519083
+   ],
+   [
+    "Ende",
+    1,
+    2,
+    0,
+    917131003848
+   ],
+   [
+    "Manggarai Barat",
+    0,
+    1,
+    478,
+    2191614138433
+   ]
+  ],
+  "kolom": "kab, MD langsung, MD tidak langsung, pengungsi jiwa, kebutuhan R3P rupiah (sementara)"
+ },
+ "kejadian_lain": [
+  [
+   "2026-07-06",
+   "Kekeringan",
+   "Sabu Raijua",
+   "95.082 jiwa terdampak; status siaga darurat"
+  ],
+  [
+   "2026-03-22",
+   "Banjir",
+   "Sikka",
+   "12.981 jiwa (2.922 KK) terdampak"
+  ],
+  [
+   "2026-04-27",
+   "Banjir",
+   "Malaka",
+   "4.860 jiwa (1.215 KK) terdampak"
+  ],
+  [
+   "2026-04-09",
+   "Gempa bumi",
+   "Flores Timur",
+   "1.100 orang mengungsi, 18 orang luka"
+  ],
+  [
+   "2026-03-13",
+   "Banjir",
+   "Timor Tengah Selatan",
+   "1.582 jiwa (430 KK) terdampak"
+  ],
+  [
+   "2026-03-10",
+   "Tanah longsor",
+   "Kupang",
+   "409 orang mengungsi, 173 rumah rusak"
+  ],
+  [
+   "2026-10-04",
+   "Gempa bumi",
+   "Sumba Barat Daya",
+   "348 rumah rusak"
+  ],
+  [
+   "2026-01-26",
+   "Tanah longsor",
+   "Manggarai Timur",
+   "1 orang meninggal, 2 orang hilang"
+  ]
+ ]
+}
