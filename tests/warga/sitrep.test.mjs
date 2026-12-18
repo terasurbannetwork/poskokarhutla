@@ -81,11 +81,15 @@ uji("GET /api/sitrep/arsip: tgl liar 400, tidak ada 404, masa depan 400", async 
 });
 
 uji("GET /api/sitrep/arsip/daftar: urut terbaru dulu, hanya 60 hari terakhir", async () => {
-  for (const t of ["2026-10-17", "2026-10-18"]) await R2.put(`sitrep/${t}.json.gz`, "x");
+  /* rute memakai jam asli (Date.now), jadi tanggal uji dihitung dari hari ini; tanggal tetap 17-18 Okt keluar jendela 60 hari pada 18 Des 2026 dan uji gagal sendiri */
+  const wib = hariLalu => new Date(Date.now() + 7 * 36e5 - hariLalu * 864e5).toISOString().slice(0, 10), batas = wib(61);
+  const baru = [wib(1), wib(2)];
+  for (const t of baru) await R2.put(`sitrep/${t}.json.gz`, "x");
   await R2.put("sitrep/2020-01-01.json.gz", "x"); await R2.put("sitrep/bukan-tanggal.txt", "x");   // terlalu lama dan sampah: tidak ikut
   const r = await U.api("GET", "/api/sitrep/arsip/daftar");
   assert.equal(r.s, 200, r.t);
-  assert.deepEqual(r.j.tgl, ["2026-10-19", "2026-10-18", "2026-10-17"]);
+  assert.deepEqual(r.j.tgl, [TGL, ...baru].filter(t => t > batas).sort().reverse());   // TGL (19 Okt, dari cron di atas) ikut selama masih di dalam 60 hari
+  assert.ok(r.j.tgl.includes(baru[0]) && !r.j.tgl.includes("2020-01-01"));
 });
 
 uji("halaman /sitrep?tgl= : 200 dengan CSP ketat tanpa skrip/gaya inline, kontrol tanggal ada", async () => {
