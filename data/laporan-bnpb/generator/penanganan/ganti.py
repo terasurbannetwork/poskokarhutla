@@ -319,7 +319,7 @@ else:
     s1 = rep(s1, '<a:t> Oktober </a:t>', f'<a:t> {PAR["bulan"]} </a:t>')   # bulan judul   # subjudul: '... telah padam pada 21 Okt'
     for a in (' teratas; ±', ') dari ±', ' Okt, belum padam ±'):   # ± templat (hitam) dibuang; ± ikut angka oranye di atas
         s1 = rep(s1, f'<a:t>{a}</a:t>', f'<a:t>{a[:-1]}</a:t>')
-    s1 = rep(s1, '<a:t> Okt, belum padam </a:t>', f'<a:t> {PAR["bln"]}, belum padam {PAR["belum_lbl"] + " " if PAR.get("belum_lbl") else ""}</a:t>')   # bulan subjudul; hari belum padam bila beda dari hari padam
+    s1 = rep(s1, '<a:t> Okt, belum padam </a:t>', f'<a:t> {PAR.get("bln_ha", PAR["bln"])}, belum padam {PAR["belum_lbl"] + " " if PAR.get("belum_lbl") else ""}</a:t>')   # bulan subjudul; hari belum padam bila beda dari hari padam
     GES = 235639  # geser ikon+teks LUAS TERBAKAR agar rata tengah di kotaknya (slide2 saja; kepala slide1 sudah rata dari kepala_tabel)
     s2 = rep(s2, '<a:off x="7111898" y="1554480"/>', f'<a:off x="{7111898 + GES}" y="1554480"/>')
     s2 = rep(s2, '<a:off x="7386218" y="1463040"/>', f'<a:off x="{7386218 + GES}" y="1463040"/>')

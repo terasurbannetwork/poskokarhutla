@@ -1,18 +1,18 @@
-"""Elemen orbit (TLE) empat satelit pendeteksi titik panas dari CelesTrak -> public/data/tle.json
+"""Elemen orbit (TLE) tiga satelit pendeteksi titik panas dari CelesTrak -> public/data/tle.json
 
-Pakai:  python3 scripts/data/tle.py        tarik 4 satelit (satu GET per satelit) + riwayat jeda, tulis public/data/tle.json
+Pakai:  python3 scripts/data/tle.py        tarik 3 satelit (satu GET per satelit) + riwayat jeda, tulis public/data/tle.json
         python3 scripts/data/tle.py uji    swa-uji tanpa jaringan (checksum, epoch, bentuk JSON, aturan gagal, aturan jeda)
 
 Layar "Satelit berikutnya melintas pukul ..." menghitung lintasan di peramban (satellite.js). CelesTrak tidak mengirim header
-CORS, jadi pipeline yang menyalin. Satelit (urut): NOAA-20, NOAA-21 (VIIRS), Terra, Aqua (MODIS). S-NPP sengaja tidak ada
-(produknya berhenti 1 Nov 2026 20.00 WIB).
+CORS, jadi pipeline yang menyalin. Satelit (urut): NOAA-20, NOAA-21 (VIIRS), Aqua (MODIS). S-NPP sengaja tidak ada
+(produknya berhenti 1 Nov 2026 20.00 WIB); Terra juga dicabut (MODIS masuk safe mode / pensiun 1 Des 2026 15.50 UTC).
 
 Kontrak keluaran. Tingkat atas: dibuat, sumber, jeda, satelit. Tiap entri satelit:
   nama, norad, sensor, epoch, tle (elemen orbit);
   setengah_sapuan_km = lebar sapuan sensor / 2 (VIIRS 1520, MODIS 1165);
   jeda_data_menit    = jeda sesudah lintas: median terukur bila terukur, kalau tidak nilai bawaan tabel SATELIT;
-  jeda_p90_menit, jeda_n, jeda_kode = persentil 90, jumlah granul, kode sensor FIRMS (N20/N21/M; jeda_n dibaca per kode, Terra dan Aqua
-                       berbagi M); HANYA ada bila terukur;
+  jeda_p90_menit, jeda_n, jeda_kode = persentil 90, jumlah granul, kode sensor FIRMS (N20/N21/M);
+                       HANYA ada bila terukur;
   jeda_sumber        = "terukur" | "bawaan"; selalu ada.
 Dua jeda ini BEDA BESARAN. Terukur = sampai tampil di aplikasi: latensi FIRMS + tunggu putaran pengambilan Worker berikutnya (+-3 jam), dari
 riwayat kedatangan granul. Bawaan (VIIRS 180, MODIS 120) = latensi FIRMS saja, diukur manual 27 Okt 2026 (VIIRS +-2,5-3 j, MODIS +-1-2 j).
@@ -20,7 +20,7 @@ Blok `jeda` (tanggal WIB): hari = (sampai - dari).days + 1, dari, sampai (null b
 ("endpoint" | "lama" | null), dan arti = "tampil_di_aplikasi" (kunci ini ADA hanya bila ada satelit terukur).
 
 Jeda terukur: GET https://centurisk97.id/api/satelit/jeda (riwayat kedatangan granul FIRMS yang dicatat Worker di
-tabel D1 satelit_granul). Kode sensor FIRMS tiap satelit: NOAA-20 -> N20, NOAA-21 -> N21, Terra dan Aqua -> M.
+tabel D1 satelit_granul). Kode sensor FIRMS tiap satelit: NOAA-20 -> N20, NOAA-21 -> N21, Aqua -> M.
 Periode jujur: dari = yang lebih akhir antara `dari` endpoint dan tanggal WIB `mulai_catat` (granul sebelum itu tidak dihitung).
 Sebuah satelit terukur hanya bila kodenya punya lintasan >= 40 (bila medan `lintasan` ada, kalau tidak n >= 100), hari_ada >= 14,
 hari_ada <= n, hari_ada <= hari + 1 (hari = medan endpoint), median 60..720 menit, dan median <= p90 <= 720; selain itu bawaan
@@ -64,13 +64,12 @@ JEDA_HARI_TOL = 1  # hari; |hari endpoint - ((sampai - dari).days + 1)| paling b
 JEDA_LAMA_MAKS = 7  # hari; jeda dari tle.json lama dipakai selama jeda.sampai-nya tidak lebih tua dari ini
 BAWAAN_DIUKUR = "2026-10-27"  # tanggal ukuran manual di balik nilai bawaan tabel SATELIT
 WIB = dt.timezone(dt.timedelta(hours=7))
-KODE = {43013: "N20", 54234: "N21", 25994: "M", 27424: "M"}  # norad -> kode sensor FIRMS: NOAA-20, NOAA-21, Terra, Aqua (Terra dan Aqua berbagi M)
+KODE = {43013: "N20", 54234: "N21", 27424: "M"}  # norad -> kode sensor FIRMS: NOAA-20, NOAA-21, Aqua
 
 # (nama, norad, sensor, setengah_sapuan_km, jeda_data_menit), urut tetap
 SATELIT = [
     ("NOAA-20", 43013, "VIIRS", 1520, 180),
     ("NOAA-21", 54234, "VIIRS", 1520, 180),
-    ("Terra", 25994, "MODIS", 1165, 120),
     ("Aqua", 27424, "MODIS", 1165, 120),
 ]
 
@@ -455,14 +454,18 @@ def uji():
     assert list(doc["jeda"]) == ["hari", "dari", "sampai", "bawaan_diukur", "asal"]
     assert [(e["nama"], e["norad"], e["sensor"], e["setengah_sapuan_km"], e["jeda_data_menit"]) for e in doc["satelit"]] == [
         ("NOAA-20", 43013, "VIIRS", 1520, 180), ("NOAA-21", 54234, "VIIRS", 1520, 180),
-        ("Terra", 25994, "MODIS", 1165, 120), ("Aqua", 27424, "MODIS", 1165, 120)]
+        ("Aqua", 27424, "MODIS", 1165, 120)]
     for e in doc["satelit"]:
         assert list(e) == ["nama", "norad", "sensor", "setengah_sapuan_km", "jeda_data_menit", "jeda_sumber", "epoch", "tle"], list(e)
         assert e["jeda_sumber"] == "bawaan"  # bawaan: tanpa jeda_p90_menit / jeda_n
         assert tuple(e["tle"]) == FIX[e["norad"]] and len(e["epoch"]) == 17 and e["epoch"].endswith("Z") and e["epoch"][10] == "T"
-    assert doc["satelit"][2]["epoch"] == "2026-10-26T21:49Z" and len(log) == 5 and "umur  0.7 hari" in log[2], log
-    assert log[4].startswith("jeda") and "0/4 satelit terukur" in log[4], log
+    assert doc["satelit"][2]["epoch"] == "2026-10-26T21:56Z" and len(log) == 4 and "umur  0.7 hari" in log[2], log
+    assert log[3].startswith("jeda") and "0/3 satelit terukur" in log[3], log
     assert json.loads(json.dumps(doc)) == doc
+    # tle.json lama yang masih membawa satelit pensiun (Terra 25994) tidak meloloskannya ke keluaran baru
+    lama_terra = {"satelit": [*doc["satelit"], {"nama": "Terra", "norad": 25994, "sensor": "MODIS", "setengah_sapuan_km": 1165, "jeda_data_menit": 120,
+                                                 "jeda_sumber": "bawaan", "epoch": "2026-10-26T21:49Z", "tle": list(FIX[25994])}]}
+    assert [e["nama"] for e in susun(ok, lama_terra, sekarang, log.append)["satelit"]] == ["NOAA-20", "NOAA-21", "Aqua"]
 
     # 5. aturan gagal: ganti epoch baris 1 (checksum dihitung ulang) untuk membuat entri lama
     def dengan_epoch(l1, ep14):
@@ -477,19 +480,19 @@ def uji():
         return TEKS(n)
     log.clear()
     d = susun(gagal_21, lama("26290.00000000"), sekarang, log.append)  # 17 Okt: 10,6 hari -> dipakai
-    assert [e["nama"] for e in d["satelit"]] == ["NOAA-20", "NOAA-21", "Terra", "Aqua"] and d["satelit"][1]["epoch"] == "2026-10-17T00:00Z"
+    assert [e["nama"] for e in d["satelit"]] == ["NOAA-20", "NOAA-21", "Aqua"] and d["satelit"][1]["epoch"] == "2026-10-17T00:00Z"
     assert any("lama (tarik gagal)" in x for x in log), log
     log.clear()
     d = susun(gagal_21, lama("26280.00000000"), sekarang, log.append)  # 7 Okt: 20,6 hari -> dibuang
-    assert [e["nama"] for e in d["satelit"]] == ["NOAA-20", "Terra", "Aqua"] and any("dibuang" in x for x in log), log
+    assert [e["nama"] for e in d["satelit"]] == ["NOAA-20", "Aqua"] and any("dibuang" in x for x in log), log
     d = susun(gagal_21, None, sekarang, log.append)  # tanpa berkas lama
-    assert [e["nama"] for e in d["satelit"]] == ["NOAA-20", "Terra", "Aqua"]
+    assert [e["nama"] for e in d["satelit"]] == ["NOAA-20", "Aqua"]
     rusak_lama = lama("26290.00000000")
     rusak_lama["satelit"][0]["tle"][0] = rusak_lama["satelit"][0]["tle"][0][:30] + "9" + rusak_lama["satelit"][0]["tle"][0][31:]
-    assert len(susun(gagal_21, rusak_lama, sekarang, log.append)["satelit"]) == 3, "entri lama dengan checksum rusak tidak dipakai"
+    assert len(susun(gagal_21, rusak_lama, sekarang, log.append)["satelit"]) == 2, "entri lama dengan checksum rusak tidak dipakai"
     # balasan CelesTrak rusak (checksum salah) diperlakukan sama dengan gagal tarik
     busuk = lambda n: TEKS(n).replace(FIX[27424][1], FIX[27424][1][:-1] + "0") if n == 27424 else TEKS(n)
-    assert [e["nama"] for e in susun(busuk, None, sekarang, log.append)["satelit"]] == ["NOAA-20", "NOAA-21", "Terra"]
+    assert [e["nama"] for e in susun(busuk, None, sekarang, log.append)["satelit"]] == ["NOAA-20", "NOAA-21"]
     # nol satelit sah -> None (main keluar kode 1 dan tidak menulis)
     assert susun(lambda n: "GP data has not updated", lama("26290.00000000"), sekarang.replace(year=2027), log.append) is None
     assert susun(lambda n: (_ for _ in ()).throw(OSError("mati")), None, sekarang, log.append) is None
@@ -588,7 +591,7 @@ def uji():
     balasan = lambda **g: balasan_pada(s2, **g)
     sekian = lambda hari: s2 + hr(hari)
     peri = []
-    BAWAAN = {"NOAA-20": 180, "NOAA-21": 180, "Terra": 120, "Aqua": 120}
+    BAWAAN = {"NOAA-20": 180, "NOAA-21": 180, "Aqua": 120}
     log.clear()
     per_nama = lambda d: {e["nama"]: e for e in d["satelit"]}
 
@@ -597,10 +600,10 @@ def uji():
         assert not {"jeda_p90_menit", "jeda_n", "jeda_kode"} & set(e), e
     JEDA_KOSONG = {"hari": 30, "dari": None, "sampai": None, "bawaan_diukur": "2026-10-27", "asal": None}  # tanpa kunci "arti"
 
-    # 8a. terukur penuh: NOAA-20 -> N20, NOAA-21 -> N21, Terra dan Aqua -> M (nilai tiap kode berbeda, jadi salah-peta tertangkap)
+    # 8a. terukur penuh: NOAA-20 -> N20, NOAA-21 -> N21, Aqua -> M (nilai tiap kode berbeda, jadi salah-peta tertangkap)
     penuh = susun(ok, None, s2, log.append, ambil_jeda=balasan, peringatan=peri.append)
-    assert peri == [] and list(penuh) == ["dibuat", "sumber", "jeda", "satelit"] and "4/4 satelit terukur" in log[-1], (peri, log)
-    harapan = {"NOAA-20": (205, 330, 140, "N20"), "NOAA-21": (190, 310, 120, "N21"), "Terra": (95, 160, 200, "M"), "Aqua": (95, 160, 200, "M")}
+    assert peri == [] and list(penuh) == ["dibuat", "sumber", "jeda", "satelit"] and "3/3 satelit terukur" in log[-1], (peri, log)
+    harapan = {"NOAA-20": (205, 330, 140, "N20"), "NOAA-21": (190, 310, 120, "N21"), "Aqua": (95, 160, 200, "M")}
     assert [e["nama"] for e in penuh["satelit"]] == list(harapan)
     for e in penuh["satelit"]:
         assert list(e) == ["nama", "norad", "sensor", "setengah_sapuan_km", "jeda_data_menit", "jeda_p90_menit", "jeda_n", "jeda_kode", "jeda_sumber",
@@ -615,13 +618,13 @@ def uji():
     d = susun(ok, None, s2, log.append, ambil_jeda=lambda: balasan(N21=sen(120, 22, 190, 310, lin=39), M=sen(200, 13, 95, 160)), peringatan=peri.append)
     pn = per_nama(d)
     assert (pn["NOAA-20"]["jeda_data_menit"], pn["NOAA-20"]["jeda_sumber"], pn["NOAA-20"]["jeda_kode"]) == (205, "terukur", "N20")
-    for nama in ("NOAA-21", "Terra", "Aqua"):
+    for nama in ("NOAA-21", "Aqua"):
         cek_bawaan(pn[nama])
-    assert d["jeda"]["dari"] == "2026-10-21" and d["jeda"]["sampai"] == "2026-11-20" and d["jeda"]["asal"] == "endpoint" and "1/4 satelit terukur" in log[-1]
+    assert d["jeda"]["dari"] == "2026-10-21" and d["jeda"]["sampai"] == "2026-11-20" and d["jeda"]["asal"] == "endpoint" and "1/3 satelit terukur" in log[-1]
     d = susun(ok, None, s2, log.append, ambil_jeda=lambda: balasan(N20=tanpa, N21=sen(10, 3, 190, 310)), peringatan=peri.append)  # hanya MODIS
     pn = per_nama(d)
     cek_bawaan(pn["NOAA-20"]); cek_bawaan(pn["NOAA-21"])
-    assert [(pn[n]["jeda_data_menit"], pn[n]["jeda_sumber"], pn[n]["jeda_kode"]) for n in ("Terra", "Aqua")] == [(95, "terukur", "M")] * 2
+    assert (pn["Aqua"]["jeda_data_menit"], pn["Aqua"]["jeda_sumber"], pn["Aqua"]["jeda_kode"]) == (95, "terukur", "M")
     # tidak ada yang terukur (mis. 14 hari pertama): endpoint menjawab, jadi nilai lama TIDAK dihidupkan lagi; rentang, asal null, tanpa "arti"
     d = susun(ok, penuh, s2, log.append, ambil_jeda=lambda: balasan(N20=tanpa, N21=tanpa, M=sen(5, 2, 100, 150)), peringatan=peri.append)
     assert peri == [] and d["jeda"] == JEDA_KOSONG and list(d["jeda"]) == ["hari", "dari", "sampai", "bawaan_diukur", "asal"], d["jeda"]
@@ -691,8 +694,8 @@ def uji():
     d, pn = sm(paruh(150, 250), paruh(400, 500), lin=39)               # gabungan tak terukur: bawaan, tanpa peringatan
     cek_bawaan(pn["NOAA-20"])
     assert peri == []
-    d, pn = sm(paruh(150, 250), paruh(400, 500), kode="M", n=200, ha=25, med=95, p90=160)  # M dipakai Terra dan Aqua: satu peringatan, p90 sama
-    assert pn["Terra"]["jeda_p90_menit"] == pn["Aqua"]["jeda_p90_menit"] == 500 and len(peri) == 1 and "TLE jeda M::" in peri[0], peri
+    d, pn = sm(paruh(150, 250), paruh(400, 500), kode="M", n=200, ha=25, med=95, p90=160)  # M dipakai Aqua: satu peringatan, p90 melebar
+    assert pn["Aqua"]["jeda_p90_menit"] == 500 and len(peri) == 1 and "TLE jeda M::" in peri[0], peri
 
     # 8d. periode jujur: dari = max(dari endpoint, tanggal WIB mulai_catat), hari = (sampai - dari).days + 1
     def periode(**kw):
@@ -771,7 +774,7 @@ def uji():
         peri.clear()
         pn = per_nama(susun(ok, rusak_entri(0, **kw), s2, log.append, ambil_jeda=mati, peringatan=peri.append))
         cek_bawaan(pn["NOAA-20"])
-        assert pn["NOAA-21"]["jeda_sumber"] == "terukur" and pn["Terra"]["jeda_sumber"] == "terukur", kw
+        assert pn["NOAA-21"]["jeda_sumber"] == "terukur" and pn["Aqua"]["jeda_sumber"] == "terukur", kw
     for kw in (dict(jeda_n=14), dict(jeda_data_menit=60, jeda_p90_menit=720), dict(jeda_data_menit=720, jeda_p90_menit=720), dict(jeda_p90_menit=205)):
         pn = per_nama(susun(ok, rusak_entri(0, **kw), s2, log.append, ambil_jeda=mati, peringatan=peri.append))
         assert pn["NOAA-20"]["jeda_sumber"] == "terukur" and pn["NOAA-20"]["jeda_kode"] == "N20", kw
@@ -812,7 +815,7 @@ def uji():
     assert susun(ok, None, s2, log.append, ambil_jeda=mati, peringatan=peri.append) is not None
     # entri TLE lama (tarik gagal) tetap menerima jeda terukur terbaru, bukan jeda lama dari entrinya
     d = susun(gagal_21, lama("26323.00000000"), s2, log.append, ambil_jeda=balasan, peringatan=peri.append)
-    assert [e["nama"] for e in d["satelit"]] == ["NOAA-20", "NOAA-21", "Terra", "Aqua"] and d["satelit"][1]["epoch"] == "2026-11-19T00:00Z"
+    assert [e["nama"] for e in d["satelit"]] == ["NOAA-20", "NOAA-21", "Aqua"] and d["satelit"][1]["epoch"] == "2026-11-19T00:00Z"
     assert (d["satelit"][1]["jeda_data_menit"], d["satelit"][1]["jeda_sumber"], d["satelit"][1]["jeda_kode"]) == (190, "terukur", "N21")
 
     # 8h. tarik_jeda: URL, timeout, satu percobaan (anggaran), baca dibatasi, 4xx/5xx dilempar
@@ -862,7 +865,7 @@ def uji():
             main(ambil=ok, ambil_jeda=kini, keluar=p1, tunggu=0)
         tulis_a = json.load(open(p1, encoding="utf-8"))
         assert err.getvalue() == "" and tulis_a["jeda"]["asal"] == "endpoint" and tulis_a["jeda"]["arti"] == "tampil_di_aplikasi" and tulis_a["jeda"]["hari"] == 31
-        assert [e["jeda_sumber"] for e in tulis_a["satelit"]] == ["terukur"] * 4 and [e["jeda_kode"] for e in tulis_a["satelit"]] == ["N20", "N21", "M", "M"]
+        assert [e["jeda_sumber"] for e in tulis_a["satelit"]] == ["terukur"] * 3 and [e["jeda_kode"] for e in tulis_a["satelit"]] == ["N20", "N21", "M"]
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
             main(ambil=ok, ambil_jeda=mati, keluar=p2, tunggu=0)
         baris = err.getvalue().splitlines()
@@ -877,7 +880,7 @@ def uji():
         assert not os.path.exists(p3) and sorted(os.listdir(dirm)) == ["a.json", "b.json"]
 
     terburuk = len(SATELIT) * (PERCOBAAN * TIMEOUT + (PERCOBAAN - 1) * JEDA_ULANG) + len(SATELIT) * JEDA_ANTAR \
-        + JEDA_PERCOBAAN * JEDA_TIMEOUT + (JEDA_PERCOBAAN - 1) * JEDA_ULANG  # CelesTrak 4 satelit + satu tarik riwayat jeda
+        + JEDA_PERCOBAAN * JEDA_TIMEOUT + (JEDA_PERCOBAAN - 1) * JEDA_ULANG  # CelesTrak 3 satelit + satu tarik riwayat jeda
     assert terburuk < 150, f"anggaran terburuk {terburuk} dtk >= 150 (timeout-minutes 3 di data.yml)"
     print("tle: swa-uji lulus", file=sys.stderr)
 

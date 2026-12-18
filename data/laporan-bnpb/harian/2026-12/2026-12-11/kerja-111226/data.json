@@ -1,0 +1,207 @@
+{
+ "hari": "2026-12-11",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Kota Subulussalam",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Siaga Darurat TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-10"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Tenggara",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Siaga Darurat TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-09"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "12",
+   "lokasi": "Tapanuli Utara",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "-",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-10"
+  },
+  {
+   "jenis": "kebakaran_permukiman",
+   "prov": "31",
+   "lokasi": "Kota Administrasi Jakarta Barat",
+   "status": "selesai",
+   "baru": true,
+   "label": "Kebakaran Pemukiman",
+   "angka": {},
+   "teks": {
+    "dampak": "2 (dua) jiwa LR, 2 KK / 6 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Api sudah padam",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-09",
+   "lok_teks": "Kota Jakarta Barat"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Ciamis",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 4.0,
+    "mengungsi": 18.0,
+    "hilang": 2.0,
+    "rumah": 4.0
+   },
+   "teks": {
+    "dampak": "2 (dua) jiwa hilang, 1 (satu) jiwa LR, 4 KK / 13 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Pencarian korban masih dilaksanakan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-09"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 343.0,
+    "rumah_dampak": 343.0
+   },
+   "teks": {
+    "dampak": "343 KK / 1.330 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-10"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "34",
+   "lokasi": "Sleman",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 23.0,
+    "rumah": 27.0
+   },
+   "teks": {
+    "dampak": "23 KK",
+    "status_darurat": "-",
+    "kondisi": "Situasi berangsur kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-10"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Pasuruan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 14.0,
+    "rumah_dampak": 14.0
+   },
+   "teks": {
+    "dampak": "± 14 KK terdampak",
+    "status_darurat": "Siaga Darurat TMT 02/12/2026 s.d 30/04/2027",
+    "kondisi": "Situasi berangsur kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-10"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Dompu",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 115.0
+   },
+   "teks": {
+    "dampak": "± 115 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-10"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Bima",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 49.0,
+    "rumah_dampak": 49.0
+   },
+   "teks": {
+    "dampak": "49 KK / 160 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-10"
+  }
+ ],
+ "prioritas_baru": []
+}

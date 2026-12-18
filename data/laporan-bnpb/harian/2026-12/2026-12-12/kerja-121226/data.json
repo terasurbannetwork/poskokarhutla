@@ -1,0 +1,317 @@
+{
+ "hari": "2026-12-12",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "cuaca",
+   "prov": "21",
+   "lokasi": "Karimun",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 13.0,
+    "rumah": 13.0
+   },
+   "teks": {
+    "dampak": "13 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Diperlukan percepatan penyaluran bantuan perbaikan rumah dan fasdah",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Kota Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 1.0,
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK / 3 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Sementara rumah belum diperbaiki oleh pemiliknya",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Kota Sukabumi",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK / 6 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Kondisi sudah kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Purwakarta",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 8.0,
+    "rumah": 7.0
+   },
+   "teks": {
+    "dampak": "8 KK / 26 jiwa terdampak, 4 jiwa luka ringan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Sudah selesai dilakukan penanganan dan kondisi telah kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Klaten",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dilakukan pembersihan material bangunan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "33",
+   "lokasi": "Banjarnegara",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 2.0,
+    "rumah": 2.0
+   },
+   "teks": {
+    "dampak": "±2 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dalam Penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Ponorogo",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 11.0,
+    "rumah": 11.0
+   },
+   "teks": {
+    "dampak": "11 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Warga melakukan perbaikan atap rumah masing-masing secara mandiri",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Pamekasan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 5.0,
+    "rumah_dampak": 5.0
+   },
+   "teks": {
+    "dampak": "5 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Sebagian rumah rusak belum diperbaiki",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "52",
+   "lokasi": "Lombok Barat",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 17.0,
+    "rumah": 17.0
+   },
+   "teks": {
+    "dampak": "17 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Kota Bima",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1542.0,
+    "rumah_dampak": 1542.0
+   },
+   "teks": {
+    "dampak": "± 1.542 KK/5.980 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "74",
+   "lokasi": "Kota Kendari",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "74",
+   "lokasi": "Kota Kendari",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "73",
+   "lokasi": "Sinjai",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Rumah rusak bagian atap dalam perbaikan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "73",
+   "lokasi": "Sidenreng Rappang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 4.0,
+    "rumah": 4.0
+   },
+   "teks": {
+    "dampak": "±4 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "76",
+   "lokasi": "Mamasa",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 7.0,
+    "mengungsi": 68.0,
+    "rumah_dampak": 7.0
+   },
+   "teks": {
+    "dampak": "±7 KK / 68 jiwa terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Telah dilakukan penanganan. Masyarakat telah melakukan evakuasi mandiri ke tempat yang lebih aman",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-11"
+  }
+ ],
+ "prioritas_baru": []
+}

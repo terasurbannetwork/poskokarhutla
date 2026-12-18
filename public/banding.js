@@ -7,6 +7,8 @@
   const GFW = {hilang: "umd_tree_cover_loss", api: "umd_tree_cover_loss_from_fires"};
   const TH0 = 2001, TH1 = new Date().getUTCFullYear() - 1;   /* ponytail: GFW merilis tahunan; tahun rilis terakhir diperkirakan tahun berjalan - 1, bila rilis terlambat tahun itu ubin kosong (turunkan manual) */
   const hariKemarin = () => new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const TERRA_AKHIR = "2026-12-01";   /* NASA Terra MODIS berhenti 1 Des 2026 15:50 UTC (arsip tetap ada) */
+  const maksTgl = j => j === "mt" ? TERRA_AKHIR : hariKemarin();
   const bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   const tglPendek = t => `${+t.slice(8)} ${bulan[+t.slice(5, 7) - 1]} ${t.slice(0, 4)}`;
   /* sumber berpemilih tanggal: [lapisan GIBS, format, level matriks, zoom maks, atribusi]; HLS: PNG transparan, tidak ada tiap hari (jalur orbit) */
@@ -19,7 +21,7 @@
   };
   const NAMA = {sat: "Citra", mt: "MODIS Terra", ma: "MODIS Aqua", s2: "Sentinel-2 30 m", l8: "Landsat 30 m"};
   const hariLalu = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
-  const JENIS = [["sat", "Citra satelit harian"], ["mt", "MODIS Terra harian"], ["ma", "MODIS Aqua harian"], ["s2", "Sentinel-2 30 m (HLS)"], ["l8", "Landsat 30 m (HLS)"], ["hilang", "Hutan hilang s.d. tahun"], ["api", "Hutan hilang akibat kebakaran s.d. tahun"], ["eox", "Komposit Sentinel-2 tahunan bebas awan"], ["esri", "Citra resolusi tinggi saat ini"], ["utama", "Peta utama (titik panas)"]];
+  const JENIS = [["sat", "Citra satelit harian"], ["mt", "MODIS Terra (arsip s.d. 1 Des 2026)"], ["ma", "MODIS Aqua harian"], ["s2", "Sentinel-2 30 m (HLS)"], ["l8", "Landsat 30 m (HLS)"], ["hilang", "Hutan hilang s.d. tahun"], ["api", "Hutan hilang akibat kebakaran s.d. tahun"], ["eox", "Komposit Sentinel-2 tahunan bebas awan"], ["esri", "Citra resolusi tinggi saat ini"], ["utama", "Peta utama (titik panas)"]];
   const yk = () => hariKemarin();
   const PRESET = [
     ["Citra 2019 vs 2026 (tanggal sama)", "Citra harian, tanggal kalender yang sama", () => [{j: "sat", tgl: "2019" + yk().slice(4)}, {j: "sat", tgl: yk()}]],
@@ -83,18 +85,20 @@
     el.po[1 - i].hidden = true; delete el.po[1 - i].dataset.buka;
     const th = s.th || TH1;
     po.innerHTML = JENIS.filter(([k]) => k !== "utama" || i === 0).map(([k, n]) => `<button type="button" data-j="${k}" aria-pressed="${k === s.j}">${n}</button>`).join("")
-      + (s.j in NAMA ? `<label class="bd-in">Tanggal<input type="date" min="2000-02-24" max="${hariKemarin()}" value="${s.tgl}"></label>` : "")
+      + (s.j in NAMA ? `<label class="bd-in">Tanggal<input type="date" min="2000-02-24" max="${maksTgl(s.j)}" value="${s.tgl}"></label>` : "")
       + (s.j === "hilang" || s.j === "api" || s.j === "eox" ? `<label class="bd-in">Tahun<input type="range" min="${s.j === "eox" ? 2016 : TH0}" max="${TH1}" value="${th}"><output>${th}</output></label>` : "");
     po.hidden = false; po.dataset.buka = 1; el.chip[i].setAttribute("aria-expanded", "true");
   }
   function ganti(i, n) { sisi[i] = {...sisi[i], ...n}; etiket(i); nanti(() => muatGaya(i)); }
   function aturSumber(i, po) {
     po.onclick = e => { const b = e.target.closest("button[data-j]"); if (!b) return; const j = b.dataset.j; const s = sisi[i];
-      const n = j in NAMA ? {j, tgl: j === "s2" || j === "l8" ? (s.j === j ? s.tgl : hariLalu(10)) : s.tgl || (i ? yk() : "2019" + yk().slice(4))} : j === "hilang" || j === "api" || j === "eox" ? {j, th: s.th && (j !== "eox" || s.th >= 2016) ? s.th : (i ? TH1 : j === "eox" ? 2019 : TH0)} : {j};
+      const tgl0 = j === "s2" || j === "l8" ? (s.j === j ? s.tgl : hariLalu(10)) : s.tgl || (i ? yk() : "2019" + yk().slice(4));
+      const maks = maksTgl(j);
+      const n = j in NAMA ? {j, tgl: tgl0 > maks ? maks : tgl0} : j === "hilang" || j === "api" || j === "eox" ? {j, th: s.th && (j !== "eox" || s.th >= 2016) ? s.th : (i ? TH1 : j === "eox" ? 2019 : TH0)} : {j};
       sisi[i] = {...s, ...n}; delete po.dataset.buka; popover(i);   /* popover & chip dulu, gaya menyusul */
       etiket(i); nanti(() => muatGaya(i)); };
     po.oninput = e => { const t = e.target; clearTimeout(po._t);
-      if (t.type === "date") po._t = setTimeout(() => /^\d{4}-\d\d-\d\d$/.test(t.value) && t.value <= hariKemarin() && ganti(i, {tgl: t.value}), 150);
+      if (t.type === "date") po._t = setTimeout(() => /^\d{4}-\d\d-\d\d$/.test(t.value) && t.value <= maksTgl(sisi[i].j) && ganti(i, {tgl: t.value}), 150);
       else if (t.type === "range") { t.nextElementSibling.textContent = t.value; po._t = setTimeout(() => ganti(i, {th: +t.value}), 150); } };
   }
 

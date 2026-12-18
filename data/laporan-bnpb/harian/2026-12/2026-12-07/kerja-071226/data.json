@@ -1,0 +1,246 @@
+{
+ "hari": "2026-12-07",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Bener Meriah",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir dan Tanah Longsor",
+   "angka": {
+    "kk": 630.0
+   },
+   "teks": {
+    "dampak": "630 KK / 2.177 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Bencana TMT 11 November s.d 31 Januari 2027",
+    "kondisi": "dalam penanganan BPBD dan OPD terkait",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Utara",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat Bencana TMT 11 November s.d 31 Januari 2027",
+    "kondisi": "Banjir belum surut; TMA ± 30-50 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Padang Lawas",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 77.0,
+    "rumah_dampak": 77.0
+   },
+   "teks": {
+    "dampak": "±77 KK terdampak",
+    "status_darurat": "Transisi Darurat ke Pemulihan Bencana TMT 1 Oktober s.d 31 Desember 2026",
+    "kondisi": "Sebagian besar rumah yang terendam banjir mulai surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Samosir",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Transisi Darurat ke Pemulihan Bencana TMT 1 Oktober s.d 31 Desember 2026",
+    "kondisi": "Banjir sudah surut di lokasi terdampak",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Simalungun",
+   "status": "berjalan",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 42.0,
+    "rumah_dampak": 40.0
+   },
+   "teks": {
+    "dampak": "± 42 KK terdampak",
+    "status_darurat": "Transisi Darurat ke Pemulihan Bencana TMT 1 Oktober s.d 31 Desember 2026",
+    "kondisi": "Saat ini, di lokasi terdampak masih dalam penanganan oleh pemerintah setempat dan masyarakat.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-04"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Indragiri Hulu",
+   "status": "berjalan",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 716.0,
+    "rumah_dampak": 573.0
+   },
+   "teks": {
+    "dampak": "± 716 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 26 November 2026 s.d 31 Januari 2027",
+    "kondisi": "Kondisi saat ini stabil dari hari sebelumnya, dengan kemungkinan air naik masih ada (TMA ±20-60 cm)",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-04"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Siak",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1166.0,
+    "mengungsi": 238.0,
+    "rumah_dampak": 964.0
+   },
+   "teks": {
+    "dampak": "± 1.166 KK / 4.542 jiwa terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Banjir belum surut di beberapa Kecamatan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-01"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Rokan Hilir",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 4403.0,
+    "mengungsi": 160.0,
+    "rumah_dampak": 4403.0
+   },
+   "teks": {
+    "dampak": "± 4.403 KK / 17.612 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 16 November s.d 15 Desember 2026",
+    "kondisi": "Banjir belum surut dari hari sebelumnya TMA ± 20-45 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-11-15"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "17",
+   "lokasi": "Bengkulu Utara",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "Nihil",
+    "status_darurat": "Tanggap Darurat Bencana TMT3 Desember 2026 s.d 16 Desember 2026",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "16",
+   "lokasi": "Muara Enim",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "Nihil",
+    "status_darurat": "-",
+    "kondisi": "Tim TRC Lintas Sektor dan Jitu Pasna segera meninjau ke lokasi untuk melakukan pengecekan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "36",
+   "lokasi": "Serang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 12.0,
+    "rumah": 18.0
+   },
+   "teks": {
+    "dampak": "12 KK / 30 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Pohon tumbang sudah dibersihkan; Santri mengungsi ke masjid terdekat; Warga masih menempati rumah masing-masing.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "kebakaran_permukiman",
+   "prov": "31",
+   "lokasi": "Kota Administrasi Jakarta Utara",
+   "status": "selesai",
+   "baru": true,
+   "label": "Kebakaran Permukiman",
+   "angka": {},
+   "teks": {
+    "dampak": "1 (satu) jiwa MD",
+    "status_darurat": "-",
+    "kondisi": "Api sudah padam",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-06",
+   "lok_teks": "Kota Jakarta Utara"
+  }
+ ],
+ "prioritas_baru": []
+}

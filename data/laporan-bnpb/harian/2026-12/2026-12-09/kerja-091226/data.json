@@ -1,0 +1,457 @@
+{
+ "hari": "2026-12-09",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "kebakaran_permukiman",
+   "prov": "11",
+   "lokasi": "Gayo Lues",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kebakaran Pemukiman",
+   "angka": {},
+   "teks": {
+    "dampak": "± 3 KK / 7 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Api sudah berhasil di padamkan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Tengah",
+   "status": "berjalan",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Badan jalan yang mengalami longsor serta amblas dan sejumlah jembatan yang hanyut atau putus masih mengganggu akses transportasi dan mobilitas masyarakat",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Utara",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1142.0
+   },
+   "teks": {
+    "dampak": "1.142 KK / 2.274 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Banjir belum surut, air mulai naik kembali di Kecamatan Pirak Timur",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Bener Meriah",
+   "status": "berjalan",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 8475.0,
+    "rumah": 306.0
+   },
+   "teks": {
+    "dampak": "5 jiwa luka-luka, ± 8.475 KK / 28.460 jiwa (pendataan)",
+    "status_darurat": "Tanggap Darurat TMT 06/12/2026 s.d 19/12/2026",
+    "kondisi": "keterbatasan akses menuju lokasi terdampak yang menghambat distribusi logistik, jaringan komunikasi dan internet yang belum stabil, minimnya kendaraan evakuasi dan fasilitas air bersih, serta kondisi cuaca di Kab. Bener Meriah yang sering hujan dan berkabut sehingga menghambat perbaikan jalan dan jembatan terdampak",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Gayo Lues",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 20.0,
+    "rumah": 19.0
+   },
+   "teks": {
+    "dampak": "± 20 KK terdampak (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat TMT 11 November s.d 31 Januari 2027",
+    "kondisi": "Air berangsur surut; Longsor masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-04"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "12",
+   "lokasi": "Samosir",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "1 KK terdampak",
+    "status_darurat": "Transisi Darurat TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Dalam penanganan oleh Pemerintah setempat dan masyarakat",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Mandailing Natal",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "rumah_dampak": 200.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Transisi Darurat TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Saat ini air berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Pelalawan",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 841.0,
+    "mengungsi": 17.0
+   },
+   "teks": {
+    "dampak": "± 841 KK / 3.366 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 26/11/2026 s.d 31/01/2027",
+    "kondisi": "Banjir belum surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-04"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Kampar",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 123.0,
+    "rumah": 2.0
+   },
+   "teks": {
+    "dampak": "± 123 KK / 492 jiwa terdampak banjir (masih dalam pendataan); 2 KK / 8 jiwa terdampak longsor",
+    "status_darurat": "Siaga Darurat TMT 26 November 2026 s.d 31 Januari 2027",
+    "kondisi": "Air berangsur surut; Pembersihan material longsor",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Rokan Hulu",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 70.0,
+    "mengungsi": 56.0,
+    "rumah_dampak": 70.0
+   },
+   "teks": {
+    "dampak": "± 70 KK / 280 jiwa terdampak (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat TMT 26 Nov 2026 s.d 31 Jan 2027",
+    "kondisi": "Air berangsur surut secara perlahan di hari ke-2; Jalan amblas di Ds. Silang Jaya belum ditangani",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-06"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Rokan Hilir",
+   "status": "berjalan",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 4403.0,
+    "mengungsi": 160.0,
+    "rumah_dampak": 4403.0
+   },
+   "teks": {
+    "dampak": "± 4.403 KK / 17.612 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 16 November s.d 15 Desember 2026",
+    "kondisi": "Banjir masih stabil dari hari sebelumnya. TMA ± 20 - 45 cm; Pemeriksaan kelengkapan MCK dan listrik pengungsi",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-11-15"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Siak",
+   "status": "berjalan",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1159.0,
+    "mengungsi": 238.0,
+    "rumah_dampak": 964.0
+   },
+   "teks": {
+    "dampak": "± 1.159 KK / 4.515 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 6 November 2026 s.d 31 Januari 2027",
+    "kondisi": "Kondisi saat ini stabil dari hari sebelumnya. TMA ± 30 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-01"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Kota Pekanbaru",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 50.0
+   },
+   "teks": {
+    "dampak": "± 50 KK / 200 jiwa terdampak (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat TMT 26 November 2026 s.d 31 Januari 2027",
+    "kondisi": "Air berangsur surut perlahan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-01"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "13",
+   "lokasi": "Kota Padang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 6.0,
+    "rumah": 6.0
+   },
+   "teks": {
+    "dampak": "6 KK / 30 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 16/11/2026 s.d 18/01/2027",
+    "kondisi": "Dalam penanganan oleh BPBD Kota Padang dan dinas terkait",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "kebakaran_permukiman",
+   "prov": "31",
+   "lokasi": "Kota Administrasi Jakarta Utara",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kebakaran Pemukiman",
+   "angka": {},
+   "teks": {
+    "dampak": "1 jiwa LR, 4 KK / 12 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Korban luka ringan telah dibawa ke RSUD Koja untuk mendapatkan perawatan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08",
+   "lok_teks": "Kota Jakarta Utara"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Ciamis",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 9.0,
+    "rumah": 9.0
+   },
+   "teks": {
+    "dampak": "± 9 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Perbaikan pada rumah terdampak",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Banjir sudah mulai surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Pacitan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 5.0,
+    "rumah": 5.0
+   },
+   "teks": {
+    "dampak": "± 5 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 02/12/2026 s.d 30/04/2027",
+    "kondisi": "Dalam penanganan pembersihan pohon yang tumbang dan perbaikan rumah rusak oleh personil BPBD Kab. Pacitan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "gempabumi",
+   "prov": "52",
+   "lokasi": "Sumbawa",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Gempabumi",
+   "angka": {},
+   "teks": {
+    "dampak": "(pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Gempa dirasakan Kuat dengan durasi ± 5-10 detik di Kab. Sumbawa",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "73",
+   "lokasi": "Sidenreng Rappang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "meninggal": 1.0,
+    "kk": 34.0,
+    "rumah": 34.0
+   },
+   "teks": {
+    "dampak": "1 (satu) jiwa MD, 34 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan BPBD Kab. Sidenreng Rappang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "73",
+   "lokasi": "Bone",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 3.0,
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "3 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Pembersihan material dan evakuasi pohon tumbang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-08"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "62",
+   "lokasi": "Kapuas",
+   "status": "belum",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 6075.0
+   },
+   "teks": {
+    "dampak": "±6.075 KK / 16.228 Jiwa terdampak",
+    "status_darurat": "siaga darurat bencana TMT 25 November s.d 31 Desember 2026",
+    "kondisi": "dilaporkan debit air meningkat sejak tanggal 06/12/2026 di Kecamatan Pasak Talawang (TMA 60–80 cm), Kecamatan Kapuas Tengah (TMA 40–200 cm), Kecamatan Mandau Talawang (TMA 80–220 cm), Kecamatan Kapuas Hulu (TMA 50150 cm) dan Kecamatan Mantangai (TMA 50–120 cm). Adapun banjir di Kecamatan Timpah berangsur surut. Hingga saat ini tidak terdapat korban meninggal dunia, hilang, luka/sakit, maupun warga mengungsi.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-11-23"
+  }
+ ],
+ "prioritas_baru": []
+}

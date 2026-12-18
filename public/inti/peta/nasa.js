@@ -6,7 +6,7 @@
 (() => {
   const DASAR = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
   const L = {
-    modis721: {nama: "Genangan air, MODIS 7-2-1", pendek: "Genangan", id: "MODIS_Terra_CorrectedReflectance_Bands721", tms: 9, ext: "jpg", op: 1},
+    modis721: {nama: "Genangan air, MODIS 7-2-1", pendek: "Genangan", id: "MODIS_Aqua_CorrectedReflectance_Bands721", tms: 9, ext: "jpg", op: 1},
     co: {nama: "Karbon monoksida AIRS (±5,5 km)", pendek: "CO", id: "AIRS_L3_Carbon_Monoxide_500hPa_Volume_Mixing_Ratio_Daily_Day", tms: 6, ext: "png", op: .75},
     imerg: {nama: "Hujan teramati GPM IMERG", pendek: "Hujan satelit", id: "IMERG_Precipitation_Rate", tms: 6, ext: "png", op: .8},
     smap: {nama: "Kelembapan tanah SMAP", pendek: "Tanah SMAP", id: "SMAP_L4_Analyzed_Root_Zone_Soil_Moisture", tms: 6, ext: "png", op: .8},

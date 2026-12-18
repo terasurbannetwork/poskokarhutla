@@ -1,0 +1,553 @@
+{
+ "hari": "2026-12-03",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Singkil",
+   "status": "selesai",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 5053.0,
+    "mengungsi": 2.0,
+    "rumah_dampak": 5053.0
+   },
+   "teks": {
+    "dampak": "±5.053 KK / 19.514 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga darurat TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Banjir permukiman dan badan jalan dengan ketinggian air ±10–60 cm. Beberapa akses jalan sudah bisa dilalui kendaraan di Kec. Singkil, Desa Napagaluh telah surut, sedangkan Desa Situban Makmur masih terdapat genangan badan jalan ±25 cm dan dapat dilalui kendaraan di Kec. Danau Paris, Banjir telah surut di Kec. Simpang Kanan dan Kec. Gunung Meriah serta Kec. Suro, Genangan air masih terjadi di badan jalan Desa Samardua/Tinanggam dengan ketinggian ±20 cm. Akses jalan masih dapat dilalui kendaraan di Kec. Kota Baharu,",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-11-14"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Selatan",
+   "status": "selesai",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 21.0,
+    "rumah_dampak": 21.0
+   },
+   "teks": {
+    "dampak": "21 KK / 77 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Banjir sudah surut total dan Pengungsi telah kembali ke rumah masing-masing",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-01"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Tengah",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir dan Longsor",
+   "angka": {
+    "rumah_dampak": 34.0
+   },
+   "teks": {
+    "dampak": "-",
+    "status_darurat": "Siaga Darurat TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Banjir di Kp. Toweren dan Kp. Kemerleng belum surut, sementara penanganan longsor di Kp. Gading sedang berlangsung menggunakan 1 unit alat berat PT. Hutomo Karya untuk menormalkan jalan nasional.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "gempabumi",
+   "prov": "13",
+   "lokasi": "Kota Pariaman",
+   "status": "belum",
+   "baru": true,
+   "label": "Gempa Bumi",
+   "angka": {},
+   "teks": {
+    "dampak": "pendataan",
+    "status_darurat": "-",
+    "kondisi": "Masih dilakukan pendataan terkait dampak akibat gempa",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Kota Medan",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1584.0,
+    "mengungsi": 38.0,
+    "rumah_dampak": 1359.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 1.584 KK / 5.549 jiwa terdampak",
+    "status_darurat": "Transisi darurat ke pemulihan TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Dari 12 Kelurahan yang terdampak banjir, 10 Kelurahan dinyatakan sudah surut total, Kel. Beringin kondisi Air masih menggenangi sebagian jalan ± 30 cm, Kelurahan Aur kondisi Air masih menggenangi halaman warga ± 20 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Serdang Bedagai",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 20.0,
+    "rumah_dampak": 20.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 20 KK terdampak",
+    "status_darurat": "SK Transisi darurat ke pemulihan TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Debit air berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Kota Tebing Tinggi",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 915.0,
+    "rumah_dampak": 929.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 915 KK / 2.658 jiwa terdampak (dalam pendataan)",
+    "status_darurat": "SK Transisi darurat ke pemulihan TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Banjir berangsur surut dan masih dalam penanganan oleh Pemerintah setempat",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "12",
+   "lokasi": "Langkat",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "3 dusun terisolasi",
+    "status_darurat": "Transisi Darurat ke pemulihan TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Akibat material longsor yang menutupi jembatan dan badan jalan menyebabkan 3 dusun terisolasi",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Kota Binjai",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1206.0,
+    "rumah_dampak": 1206.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 1.206 KK / 3.936 jiwa terdampak (pendataan)",
+    "status_darurat": "Transisi Darurat ke Pemulihan TMT 01/10/2026 s.d. 31/12/2026",
+    "kondisi": "Banjir sudah surut, sebagian warga sudah kembali ke rumah",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Padang Lawas Utara",
+   "status": "selesai",
+   "baru": false,
+   "label": "Banjir",
+   "angka": {
+    "kk": 12.0,
+    "rumah_dampak": 12.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "±12 KK terdampak (Pendataan)",
+    "status_darurat": "Transisi darurat ke pemulihan TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Banjir sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-01",
+   "lok_teks": "Kab. Paluta"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Asahan",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 693.0,
+    "rumah_dampak": 693.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "±693 KK / 2.045 jiwa terdampak (Pendataan)",
+    "status_darurat": "Transisi darurat ke pemulihan TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Genangan air di Kecamatan Buntu Pane dan Kecamatan Tinggi Raja terpantau surut perlahan dan akan terus surut jika hujan tidak turun kembali",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Labuhanbatu Utara",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 285.0,
+    "rumah_dampak": 285.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 285 KK terdampak (dalam pendataan)",
+    "status_darurat": "Transisi darurat ke pemulihan TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Banjir di Desa Pangkalan, Kec. Aek Natas masih setinggi 50–100 cm dan evakuasi menggunakan 1 perahu karet, 4 dayung, dan 2 life jacket. Sementara itu, air di Desa Adian Torop mulai surut meski 30 rumah masih terisolasi, sehingga TRC BPBD tengah mengirim tenda, perahu fiber bermesin, dan life jacket ke lokasi.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "15",
+   "lokasi": "Kerinci",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 302.0,
+    "rumah_dampak": 302.0
+   },
+   "teks": {
+    "dampak": "± 302 KK / 1.506 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir sudah surut dan pembersihan material pasca banjir",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Kota Cimahi",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Banjir sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "33",
+   "lokasi": "Purbalingga",
+   "status": "berjalan",
+   "baru": false,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 50.0,
+    "mengungsi": 12.0,
+    "rumah": 12.0
+   },
+   "teks": {
+    "dampak": "±50 KK / 168 jiwa terdampak (pendataan),",
+    "status_darurat": "SK Keadaan Darurat TMT 28/11/2026 s.d 12/12/2026",
+    "kondisi": "Ada penambahan titik longsor yang mengakibatkan jalan desa terbawa longsor dengan lebar jalan yang terbawa longsor 1/2 meter Panjang 10 meter, kedalaman tebing 6 meter, adanya retakan baru di area pergerakan tanah Desa Langkap Kecamatan, munculnya mata air baru di are pergerakan tanah Desa Langkap Kecamatan Kertanegara, adanya penambahan kedalaman tanah yang amblas dari 150 cm menjadi 165 cm di area pergerakan tanah Desa Langkap dan adanya Retakan baru di area pergerakan tanah Desa Kramat Kecamatan Karangmoncol.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-11-27"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "33",
+   "lokasi": "Cilacap",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 10.0,
+    "rumah": 7.0
+   },
+   "teks": {
+    "dampak": "10 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "BPBD Kab. Cilacap membersihkan material longsor pada 2 rumah, membuat saluran pembuangan air hujan, serta menyalurkan logistik permakanan dan bantuan uang tunai bagi warga terdampak. BPBD Kab. Cilacap bersama UPTD PKBD Majenangmendirikan tenda pemantauan guna melakukan pemantauan atau berjaga / ronda, bila mana ada hal - hal yang bersifat urgent bisa langsung melapor ke pihak yang terkait",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "33",
+   "lokasi": "Banyumas",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 3.0,
+    "rumah": 2.0
+   },
+   "teks": {
+    "dampak": "3 KK / 8 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "33",
+   "lokasi": "Banyumas",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 3.0,
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "3 KK/ 9 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Pati",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 104.0,
+    "rumah_dampak": 104.0
+   },
+   "teks": {
+    "dampak": "± 104 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Jombang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 18.0,
+    "rumah": 18.0
+   },
+   "teks": {
+    "dampak": "± 18 KK terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Dalam pendataan dan penanganan BPBD Kab. Jombang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Bondowoso",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 49.0,
+    "rumah": 49.0
+   },
+   "teks": {
+    "dampak": "± 49 KK terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Warga melakukan pembersihan rumah yang terdampak angin kencang dan dalam pendataan penanganan BPBD Kab. Bondowoso",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Malang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 11.0,
+    "rumah": 11.0
+   },
+   "teks": {
+    "dampak": "± 11 KK terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Dalam pendataan dan penanganan BPBD Kab. Malang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Kota Malang",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "-",
+    "kondisi": "Kondisi genangan saat ini telah surut total.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "52",
+   "lokasi": "Bima",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 13.0,
+    "rumah": 13.0
+   },
+   "teks": {
+    "dampak": "13 KK jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Sudah kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "73",
+   "lokasi": "Wajo",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 9.0,
+    "rumah": 4.0
+   },
+   "teks": {
+    "dampak": "± 9 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "72",
+   "lokasi": "Parigi Moutong",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 166.0,
+    "rumah_dampak": 166.0
+   },
+   "teks": {
+    "dampak": "±166 KK / 502 Jiwa (Pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Banjir belum surut dan masih menggenangi rumah warga, Tanggul yang jebol telah ditangani oleh 4 unit excavator milik oknum masyarakat yang melakukan aktivitas penambangan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-02"
+  }
+ ],
+ "prioritas_baru": []
+}
