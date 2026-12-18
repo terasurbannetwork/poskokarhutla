@@ -19,15 +19,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  terbit:
+  # 18 Des 2026: uji dipecah jadi job paralel (mesin terpisah), deploy hanya bila SEMUA lolos (needs). Dulu satu job serial ~71 menit batas langkah.
+  # Isi uji sama persis; uji worker dibagi ${shard}/4 oleh scripts/agents/uji_ulang.mjs (UJI_SHARD), dijaga tests/agen/gerbang-shard-uji.test.mjs.
+  # Batas waktu PER LANGKAH tetap wajib (4 Nov 2026: uji macet lalu "cancelled" membuat failure() tak menyala).
+  uji-agen:
+    name: Uji agen
     runs-on: ubuntu-latest
-    # 25 menit memotong run 42062436264 (5 Nov 2026) tepat sesudah wrangler deploy: uji node kini memakan sebagian besar job.
-    timeout-minutes: 82   # langkah uji 18 + 36 + 5 + 12 = 71 menit, ditambah 10 menit sisa untuk deploy (gerbang-uji-sebelum-push)
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-
-      # Gerbang uji node pertama di CI. Jalan di checkout bersih (keadaan yang ada di git), sebelum cache data dipulihkan.
-      # miniflare dari package-lock.json untuk uji worker; wrangler 4.42.0 untuk deploy tetap diunduh npx di langkah terbit.
       - uses: actions/setup-node@v4
         with:
           node-version: "24"   # sama dengan mesin lokal dan pre-push (21 Nov 2026: di Node 22 workerd uji mati acak di tengah berkas)
@@ -37,22 +37,66 @@ jobs:
       # gerbang-skill-surat menjalankan mesin surat BNPB (python-docx) sungguhan; runner tidak membawanya (7 Nov 2026)
       - name: Pasang python-docx untuk uji mesin surat
         run: python3 -m pip install --quiet python-docx==1.2.0
-      # Batas waktu PER LANGKAH (4 Nov 2026): uji yang macet (Chrome yatim memegang pipa) dulu menghabiskan 25 menit job lalu
-      # berakhir "cancelled", sehingga pemberitahuan failure() tidak menyala. Langkah yang lewat batasnya berstatus gagal.
       - name: Uji agen (gerbang)
         timeout-minutes: 18   # 475-493 dtk pada 23-24 Nov; 10,5 mnt pada 25 Nov pagi, run 45638232599 (25 Nov sore) lewat 12 menit tanpa uji gagal
         run: npm run uji:agen
+
+  uji-worker:
+    name: Uji worker ${{ matrix.shard }}/4
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"   # sama dengan mesin lokal dan pre-push (21 Nov 2026: di Node 22 workerd uji mati acak di tengah berkas)
+          cache: npm
+      - name: Pasang dependensi uji
+        run: npm ci
       - name: Uji worker (D1, route, foto)
-        timeout-minutes: 36   # 16 mnt 21 dtk pada 10 Nov; uji Siklus G2-G4 (11 Nov) melewati 18; 24 mnt 24 dtk pada 23 Nov (223 berkas), tiga run lewat 26 menit tanpa satu pun uji gagal
-        # berkas tests/warga yang sama dengan `npm run uji:warga` (pre-push); berkas yang gagal HANYA karena crash runtime workerd
-        # ("fetch failed", "poisoned stub") diulang sekali, kegagalan asersi tidak pernah diulang (scripts/agents/uji_ulang.mjs)
+        timeout-minutes: 20   # serial dulu 24 mnt 24 dtk (23 Nov, 223 berkas); seperempatnya per shard
+        env:
+          UJI_SHARD: ${{ matrix.shard }}/4
+        # berkas tests/warga yang sama dengan `npm run uji:warga` (pre-push), dibagi per shard tanpa sisa; berkas yang gagal HANYA karena crash
+        # runtime workerd ("fetch failed", "poisoned stub") diulang sekali, kegagalan asersi tidak pernah diulang (scripts/agents/uji_ulang.mjs)
         run: node scripts/agents/uji_ulang.mjs tests/warga/*.test.mjs
+
+  uji-layar:
+    name: Uji SIPPA dan layar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"   # sama dengan mesin lokal dan pre-push (21 Nov 2026: di Node 22 workerd uji mati acak di tengah berkas)
+          cache: npm
+      - name: Pasang dependensi uji
+        run: npm ci
       - name: Uji SIPPA (klien dan gerbang)
         timeout-minutes: 5
         run: npm run uji:sippa
       - name: Uji layar BNPB (Chrome headless)
         timeout-minutes: 12   # 6 mnt 42 dtk lokal; ubuntu-latest membawa google-chrome, tanpa Chrome uji melewati diri dengan pesan (RU-017)
         run: npm run uji:layar
+
+  # Job ini bernama `terbit`: terbit_antre.yml membaca namanya untuk tahu kapan deploy dimulai (jangan diganti tanpa mengubah antre).
+  terbit:
+    needs: [uji-agen, uji-worker, uji-layar]
+    runs-on: ubuntu-latest
+    # 25 menit memotong run 42062436264 (5 Nov 2026) tepat sesudah wrangler deploy; kini job ini tanpa uji, ~5 menit biasanya.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"   # sama dengan mesin lokal dan pre-push (21 Nov 2026: di Node 22 workerd uji mati acak di tengah berkas)
+          cache: npm
+      - name: Pasang dependensi uji
+        run: npm ci
 
       - name: Pulihkan data karhutla terakhir
         uses: actions/cache/restore@v4
@@ -166,22 +210,6 @@ jobs:
             npx --yes wrangler@4.42.0 versions upload --preview-alias staging --message "staging ${GITHUB_SHA::7}"
           fi
 
-      # Pemberitahuan (4 Nov 2026: 12 run gagal tak terlihat ~14 jam). failure() tidak menyala saat run dibatalkan (disusul push baru).
-      - name: Beri tahu terbit gagal (boleh gagal)
-        if: failure()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh label create terbit-gagal --color B60205 --description "Terbit tampilan gagal" || true
-          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          badan="Run: $url"$'\n'"Commit: $GITHUB_SHA"$'\n'"Cabang: $GITHUB_REF_NAME"
-          no=$(gh issue list --label terbit-gagal --state open --json number --jq '.[0].number // empty')
-          if [ -z "$no" ]; then
-            gh issue create --title "Terbit tampilan gagal" --label terbit-gagal --body "$badan"
-          else
-            gh issue comment "$no" --body "Gagal lagi."$'\n'"$badan"
-          fi
       - name: Tutup pemberitahuan bila terbit hijau (boleh gagal)
         if: success()
         continue-on-error: true
@@ -192,3 +220,27 @@ jobs:
           for no in $(gh issue list --label terbit-gagal --state open --json number --jq '.[].number'); do
             gh issue close "$no" --comment "Terbit hijau lagi: $url"
           done
+
+  # Pemberitahuan (4 Nov 2026: 12 run gagal tak terlihat ~14 jam). failure() di tingkat job menyala bila job yang dinantinya gagal (uji atau deploy),
+  # TIDAK menyala bila run dibatalkan (disusul terbit baru).
+  gagal:
+    needs: [uji-agen, uji-worker, uji-layar, terbit]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Beri tahu terbit gagal (boleh gagal)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create terbit-gagal --color B60205 --description "Terbit tampilan gagal" || true
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          badan="Run: $url"$'\n'"Commit: $GITHUB_SHA"$'\n'"Cabang: $GITHUB_REF_NAME"
+          no=$(gh issue list --label terbit-gagal --state open --json number --jq '.[0].number // empty')
+          if [ -z "$no" ]; then
+            gh issue create --title "Terbit tampilan gagal" --label terbit-gagal --body "$badan"
+          else
+            gh issue comment "$no" --body "Gagal lagi."$'\n'"$badan"
+          fi

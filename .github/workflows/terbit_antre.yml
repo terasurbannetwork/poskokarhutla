@@ -10,6 +10,10 @@ name: Antre terbit tampilan
 #   3. memicu terbit.yml (workflow_dispatch) pada ref itu: terbit.yml tetap di grup `data`, jadi tak pernah menulis/menerbitkan bersamaan
 #      dengan titik/data/banjir. Dispatch memakai kepala branch SAAT dispatch, jadi mencakup semua push yang sudah teredam.
 # Jendela sempit antara langkah 2 dan 3 (beberapa detik) masih bisa kalah oleh cron yang jatuh persis di situ; jaga.yml memicu ulang run itu.
+# Terbit basi (18 Des 2026): run terbit lama yang MASIH menguji sementara commit yang lebih baru sudah menunggu ikut dibatalkan (batalkan_basi): hanya
+# terbit.yml (tak pernah workflow data), hanya di ref yang sama, hanya bila commit-nya leluhur kepala ref (compare = ahead), dan hanya selama job
+# `terbit` (deploy) BELUM mulai dan masih ada job uji yang belum selesai. Begitu semua uji selesai deploy dianggap segera mulai: dibiarkan sampai tuntas,
+# jadi "Terbitkan ke Cloudflare" tak pernah dipotong. Kegagalan API = tak membatalkan apa pun. Run yang dibatalkan tak memicu isu terbit-gagal.
 # Bila antrean tak kosong dalam 150 menit, dispatch jalan juga (terbit tak boleh hilang). Daftar PIPA = semua workflow ber-grup `data` selain terbit.yml
 # (dijaga tests/agen/gerbang-antrean-data.test.mjs). Daftar paths pemicu push kini hanya ada di berkas ini (terbit.yml tak punya pemicu push lagi).
 on:
@@ -65,6 +69,26 @@ jobs:
           }
           # GitHub menyimpan SATU run pending per grup; pipeline yang masuk antre membuang run terbit pending itu (cancelled sebelum mulai,
           # 11 Nov 2026: 8 dari 30 run). Maka setelah dispatch, run barunya dipantau; cancelled -> tunggu slot lagi dan picu ulang.
+          # batalkan run terbit LAMA yang masih di fase uji dan commit-nya leluhur kepala ref (lihat catatan di kepala berkas). Selalu boleh gagal diam-diam.
+          batalkan_basi() {
+            kepala=$(gh api "repos/$GH_REPO/commits/$GITHUB_REF_NAME" --jq .sha 2>/dev/null) || return 0
+            [ -n "$kepala" ] || return 0
+            gh api "repos/$GH_REPO/actions/workflows/terbit.yml/runs?status=in_progress&branch=$GITHUB_REF_NAME&per_page=20" \
+              --jq ".workflow_runs[] | select(.created_at < \"$mulai\") | \"\(.id) \(.head_sha)\"" 2>/dev/null | while read -r id sha; do
+              [ "$(gh api "repos/$GH_REPO/compare/$sha...$kepala" --jq .status 2>/dev/null)" = ahead ] || continue
+              putusan=$(gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" --jq '
+                .jobs as $j
+                | ([$j[] | select(.name == "terbit") | .status][0] // "tak ada") as $d
+                | ([$j[] | select(.name != "terbit" and .name != "gagal" and .status != "completed")] | length) as $u
+                | if ($d | IN("tak ada", "queued", "waiting", "pending")) and $u > 0 then "BATAL" else "BIARKAN" end' 2>/dev/null || echo BIARKAN)
+              if [ "$putusan" = BATAL ]; then
+                echo "terbit basi dibatalkan: run $id (commit $sha) masih menguji; kepala $kepala memuatnya"
+                gh run cancel "$id" || true
+              else
+                echo "terbit lama run $id dibiarkan ($putusan)"
+              fi
+            done || true
+          }
           while :; do
             tunggu_slot
             mulai=$(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -79,6 +103,7 @@ jobs:
             fi
             echo "terbit.yml dipicu pada $GITHUB_REF_NAME (push $GITHUB_SHA); memantau run-nya"
             sleep 20
+            batalkan_basi
             while :; do
               # keadaan semua run terbit sejak dispatch: ANTRE (belum mulai), MULAI (jalan/selesai bukan cancelled), BATAL, atau KOSONG
               hasil=$(gh run list --workflow terbit.yml --created ">=$mulai" -L 20 --json status,conclusion --jq '
@@ -88,7 +113,7 @@ jobs:
                 else "BATAL" end' || echo ANTRE)
               case "$hasil" in
                 MULAI) echo "run terbit sudah mulai/selesai; selesai"; exit 0 ;;
-                ANTRE) ;;
+                ANTRE) batalkan_basi ;;
                 *) echo "run terbit $hasil (dibatalkan/tak muncul sebelum mulai); picu ulang"; break ;;
               esac
               if [ "$(date +%s)" -ge "$batas" ]; then

@@ -78,3 +78,22 @@ test("terbit_antre.yml memantau run terbit dan memicu ulang bila cancelled sebel
   assert.ok((antre.match(/tunggu_slot/g) || []).length >= 2, "dispatch ulang harus menunggu slot lagi");
   assert.match(antre, /timeout-minutes:\s*170/);
 });
+
+// 18 Des 2026: terbit basi dibatalkan. Batasnya mekanis: hanya terbit.yml, hanya leluhur, tak pernah saat/setelah deploy mulai.
+test("terbit_antre.yml membatalkan terbit lama hanya bila aman: terbit.yml saja, leluhur, deploy belum mulai (18 Des 2026)", () => {
+  const antre = tanpaKomentar(baca("terbit_antre.yml"));
+  assert.match(antre, /batalkan_basi\(\)/);
+  assert.ok((antre.match(/^\s*batalkan_basi\s*(;;)?$|ANTRE\) batalkan_basi/gm) || []).length >= 2, "batalkan_basi harus dipanggil sesudah dispatch dan selama menunggu");
+  assert.match(antre, /actions\/workflows\/terbit\.yml\/runs\?status=in_progress&branch=\$GITHUB_REF_NAME/, "hanya run terbit.yml yang sedang jalan di ref yang sama");
+  assert.match(antre, /compare\/\$sha\.\.\.\$kepala/, "hanya commit leluhur kepala ref");
+  assert.match(antre, /= ahead/);
+  assert.match(antre, /created_at < /, "run hasil dispatch sendiri tak boleh dibatalkan");
+  assert.match(antre, /select\(\.name == "terbit"\)/, "status job deploy `terbit` harus diperiksa");
+  assert.match(antre, /IN\("tak ada", "queued", "waiting", "pending"\)/, "batal hanya sebelum deploy mulai");
+  assert.match(antre, /\.status != "completed"/, "batal hanya selama masih ada job uji yang belum selesai");
+  const batal = antre.match(/gh run cancel[^\n]*/g) || [];
+  assert.equal(batal.length, 1, "hanya satu tempat pembatalan");
+  assert.doesNotMatch(antre, /workflows\/(?!terbit\.yml)[\w.-]+\/runs\?status=in_progress/, "tak pernah memeriksa/membatalkan workflow data");
+  const terbit = baca("terbit.yml");
+  assert.match(terbit, /^  terbit:\n/m, "job deploy harus bernama `terbit` (dibaca terbit_antre.yml)");
+});

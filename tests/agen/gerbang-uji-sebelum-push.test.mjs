@@ -65,18 +65,25 @@ test("terbit.yml: permissions issues: write, langkah failure() terbit-gagal, lan
 
 // 4 Nov 2026: uji macet menghabiskan batas job lalu berakhir "cancelled", dan failure() tidak menyala. Tiap langkah uji wajib
 // punya batas waktu sendiri (langkah lewat batas = gagal), dan jumlahnya harus muat di batas job.
-test("terbit.yml: tiap langkah uji punya timeout-minutes sendiri yang muat di batas job", () => {
+test("terbit.yml: tiap langkah uji punya timeout-minutes sendiri yang muat di batas jobnya", () => {
+  // 18 Des 2026: uji dipecah ke job paralel; jumlah batas langkah dihitung PER JOB (job `terbit` kini hanya deploy)
   const t = baca(W + "terbit.yml");
-  const job = Number(t.match(/^ {4}timeout-minutes:\s*(\d+)/m)?.[1]);
-  const langkah = [...t.matchAll(/- name: [^\n]+\n((?: {8}[^\n]*\n)*?) {8}run: (?:npm run (uji:[\w-]+)|node scripts\/agents\/(uji_ulang)\.mjs)/g)].map(([x, b, u, w]) => [x, b, u || w]);
-  assert.ok(langkah.length >= 3, "langkah uji tidak ditemukan");
-  let jumlah = 0;
-  for (const [, badan, u] of langkah) {
-    const m = badan.match(/timeout-minutes:\s*(\d+)/);
-    assert.ok(m, `langkah ${u} tanpa timeout-minutes`);
-    jumlah += Number(m[1]);
+  const jobs = t.split(/^jobs:\n/m)[1].split(/^  (?=[\w-]+:\n)/m).filter(j => /^[\w-]+:\n/.test(j));
+  let langkahUji = 0;
+  for (const job of jobs) {
+    const nama = job.match(/^([\w-]+):/)?.[1];
+    const batas = Number(job.match(/^ {4}timeout-minutes:\s*(\d+)/m)?.[1]);
+    assert.ok(batas, `job ${nama} tanpa timeout-minutes`);
+    const langkah = [...job.matchAll(/- name: [^\n]+\n((?: {8}[^\n]*\n)*?) {8}run: (?:npm run (uji:[\w-]+)|node scripts\/agents\/(uji_ulang)\.mjs)/g)].map(([x, b, u, w]) => [x, b, u || w]);
+    let jumlah = 0;
+    for (const [, badan, u] of langkah) {
+      const m = badan.match(/timeout-minutes:\s*(\d+)/);
+      assert.ok(m, `langkah ${u} tanpa timeout-minutes`);
+      jumlah += Number(m[1]); langkahUji++;
+    }
+    if (langkah.length) assert.ok(jumlah + 10 <= batas, `job ${nama}: batas langkah uji (${jumlah} menit) + 10 menit sisa harus <= batas job ${batas}`);
   }
-  assert.ok(jumlah + 10 <= job, `batas langkah uji (${jumlah} menit) + 10 menit sisa harus <= batas job ${job}`);
+  assert.ok(langkahUji >= 4, "langkah uji tidak ditemukan (agen, worker, sippa, layar)");
 });
 
 test("pre-push: rentang yang hanya menyentuh dokumen keluar 0 tanpa menjalankan uji", () => {
