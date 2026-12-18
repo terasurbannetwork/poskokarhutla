@@ -1,0 +1,13 @@
+gempa: 2026-12-18 11:31 WIB M3.3 Pusat gempa berada di darat 7 km timur Padang Panjang
+laphar: 1 berkas, 0 kab dengan laporan gempa
+PERINGATAN tabel meluap 8 pt
+laporan QA deck: /home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-18-113114/qa/deck-Laporan Khusus Gempa M3,3 Kota Padang Panjang 181226.md (LOLOS)
+MMI maks: {'Tanah Datar': 3.55, 'Kota Padang Panjang': 3.37, 'Agam': 2.58, 'Padang Pariaman': 2.45, 'Kota Bukittinggi': 2.18, 'Solok': 1.98, 'Lima Puluh Kota': 1.86, 'Kota Payakumbuh': 1.69, 'Kota Pariaman': 1.52, 'Kota Sawahlunto': 1.52}
+label otomatis: {'Tanah Datar': (303, 262), 'Kota Padang Panjang': (70, 262), 'Agam': (141, 232), 'Padang Pariaman': (88, 331), 'Kota Bukittinggi': (114, 200), 'Solok': (233, 333), 'Lima Puluh Kota': (302, 194), 'Kota Payakumbuh': (310, 228)}
+titik label: {'Tanah Datar': (287, 269), 'Kota Padang Panjang': (262, 270), 'Agam': (230, 239), 'Padang Pariaman': (238, 283), 'Kota Bukittinggi': (258, 246), 'Solok': (323, 341), 'Lima Puluh Kota': (286, 202), 'Kota Payakumbuh': (294, 236)} pusat: (269, 271)
+Laporan dibuat 18 Des 2026, pukul 11.52 WIB
+strip: nilai 8 pt, jeda 11.0
+tabel kondisi: 2 baris, berakhir 280 ; jiwa MMI VI+ 0 ; kotak MMI 434
+blok susulan halaman 1: 290 sampai 426
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-18-113114/Laporan Khusus Gempa M3,3 Kota Padang Panjang 181226.pptx
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-18-113114/Laporan Khusus Gempa M3,3 Kota Padang Panjang 181226.pptx
