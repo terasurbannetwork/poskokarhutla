@@ -192,8 +192,10 @@ if AWAL and ALT2:
     _baris = [b_ for b_ in _baris if b_[1] != 'Kualitas udara']   # PM2,5 hari ini semua kategori Sedang
     print('peringatan dini:', [(b_[1], b_[2].replace('\n', ' '), b_[3], b_[5]) for b_ in _baris], '| PM dibuang', _pmb)
     _SINGKAT = {'Kalimantan Timur': 'Kaltim', 'Sulawesi Tengah': 'Sulteng', 'Sulawesi Utara': 'Sulut', 'Sumatera Selatan': 'Sumsel', 'Kep. Bangka Belitung': 'Kep. Babel', 'Kalimantan Utara': 'Kaltara',
-                'Kalimantan Tengah': 'Kalteng', 'Nusa Tenggara Timur': 'NTT'}   # label peta panjang menabrak label tetangga (laporan 9 Des memakai singkatan)
-    _TEMPAT = {'94': (137.6, -3.0, 'kiri'), '95': (139.2, -4.6, 'kiri'), '75': (122.6, 0.6, 'kiri')}   # Papua Tengah dan Pegunungan bertumpuk
+                'Kalimantan Tengah': 'Kalteng', 'Nusa Tenggara Timur': 'NTT',
+                'Sulawesi Barat': 'Sulbar', 'Kalimantan Selatan': 'Kalsel', 'Sulawesi Selatan': 'Sulsel'}   # 18 Des: tiga label ini bertumpuk   # label peta panjang menabrak label tetangga (laporan 9 Des memakai singkatan)
+    _TEMPAT = {'94': (137.6, -3.0, 'kiri'), '95': (139.2, -4.6, 'kiri'), '75': (122.6, 0.6, 'kiri'),
+               '63': (115.5, -2.9, 'kiri'), '76': (119.2, -2.4, 'kiri'), '73': (120.1, -4.1, 'kiri')}   # 18 Des: Kalsel, Sulbar, Sulsel dipisah   # Papua Tengah dan Pegunungan bertumpuk
     # pemilik 10 Des: "jangan terlalu numpuk sampe menghalangi, tapi jgn ditaro di laut". 13 Des: 15 provinsi hujan lebat, jadi peringatan di provinsi
     # yang punya kejadian digambar sebagai lencana kecil menempel di lingkaran kejadiannya; Banten dan DIY (tanpa kejadian, daratan sempit) digambar kecil
     _KECIL = {'36': (105.92, -6.68), '34': (111.02, -8.02)}; _LENCANA = {}
@@ -273,6 +275,7 @@ harian.Deck.info_bencana = _info_gabung
 
 sys.path.insert(0, S)
 import rincian, omc_buat
+rincian.RAK_TETAP = [['Sumatera bagian utara dan tengah', 'Sumatera bagian selatan'], ['Kalimantan Barat', 'Nusa Tenggara Barat'], ['Jawa']]   # pemilik 18 Des: "jawa dan nusra tuker, biar jawa lebih lega"
 
 _TIMPA = {}
 _isi_r = rincian.siapkan(_WA_TEKS, _TIMPA)
@@ -326,13 +329,13 @@ dk.POSISI_DARAT = {   # titik lingkaran kejadian (lon, lat), semua di darat
     '31': (107.05, -6.10),
     '32': (107.45, -7.12),
     '33': (108.98, -7.14),
-    '35': (112.32, -7.20),
+    '35': (111.78, -7.0),   # 18 Des: digeser ke barat supaya lingkaran longsor tidak menutup Semeru
 }
 dk.LABEL_TITIK = {   # pusat nama di peta (lon, lat)
     '31': (105.25, -5.40),
     '32': (107.35, -8.16),
     '33': (109.15, -5.62),
-    '35': (112.05, -5.88),
+    '35': (111.3, -6.0),
     'Merapi': (109.72, -8.60),
 }
 

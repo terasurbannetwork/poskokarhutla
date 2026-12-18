@@ -199,8 +199,8 @@ def kartu_evaluasi():
     return f"""<div class="panel" style="padding:13px 20px;display:flex;align-items:center;gap:16px">
       {bulat('hujan', T_ORG, ORG, 46, 26)}
       <div style="flex:1">
-        <div class="kp" style="margin-bottom:3px">EVALUASI TIM OMC, PENAKAR ARG DAN AWS</div>
-        <div style="font-size:13px;color:{TEKS};line-height:1.35">Pengurangan intensitas curah hujan di Aceh hingga hari kemarin, menurut laporan tim. Radar 17 Des: berawan hingga hujan lebat di sebagian wilayah Aceh.</div>
+        <div class="kp" style="margin-bottom:3px">EVALUASI OMC (AUTOMATIC RAIN GAUGE &amp; AUTOMATIC WEATHER STATION)</div>
+        <div style="font-size:13px;color:{TEKS};line-height:1.35">Pengurangan intensitas curah hujan di Aceh hingga hari kemarin, menurut laporan tim.<br>Radar 17 Des: berawan hingga hujan lebat di sebagian wilayah Aceh.</div>
       </div>
       <div style="text-align:right;flex:none"><div style="font-size:30px;font-weight:700;color:{ORG};line-height:1">17,16%</div>
       <div style="font-size:12px;color:{ABU}">pengurangan curah hujan</div></div>

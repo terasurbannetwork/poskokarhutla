@@ -354,7 +354,7 @@
     "ikon",
     "ikon",
     "ikon",
-    "peta",
+    "ikon",
     "ikon",
     "peta",
     "ikon",
@@ -1247,105 +1247,6 @@
   },
   {
    "kunci": "turunan:spek#2#impor28.0",
-   "tampil": "10",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor30.0",
-   "tampil": "11",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor32.0",
-   "tampil": "12",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor34.0",
-   "tampil": "13",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor36.0",
-   "tampil": "17",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor38.0",
-   "tampil": "18",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor40.0",
-   "tampil": "19",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor42.0",
-   "tampil": "20",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor44.0",
-   "tampil": "21",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor46.0",
-   "tampil": "22",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor48.0",
-   "tampil": "23",
-   "nilai": null,
-   "naskah": "spek#2",
-   "keyakinan": "resmi",
-   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
-   "dari": []
-  },
-  {
-   "kunci": "turunan:spek#2#impor51.0",
    "tampil": "15",
    "nilai": null,
    "naskah": "spek#2",
@@ -1354,8 +1255,107 @@
    "dari": []
   },
   {
-   "kunci": "turunan:spek#2#impor54.0",
+   "kunci": "turunan:spek#2#impor31.0",
    "tampil": "14",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor34.0",
+   "tampil": "10",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor36.0",
+   "tampil": "11",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor38.0",
+   "tampil": "12",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor40.0",
+   "tampil": "13",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor42.0",
+   "tampil": "17",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor44.0",
+   "tampil": "18",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor46.0",
+   "tampil": "19",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor48.0",
+   "tampil": "20",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor50.0",
+   "tampil": "21",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor52.0",
+   "tampil": "22",
+   "nilai": null,
+   "naskah": "spek#2",
+   "keyakinan": "resmi",
+   "sumber": "Pengolahan data sistem BNPB dari Laporan Harian Dit. Koordalops BNPB, 17 Des 2026 07.00 s.d. 18 Des 2026 07.00 WIB",
+   "dari": []
+  },
+  {
+   "kunci": "turunan:spek#2#impor54.0",
+   "tampil": "23",
    "nilai": null,
    "naskah": "spek#2",
    "keyakinan": "resmi",
@@ -2112,7 +2112,7 @@
   "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-bnpb\\logo\\sumber-bnpb.png": "40625fac249ac73b97d4b25bcd29b48961037a80bf49ae2a789877db29bacb64",
   "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\proyek-bnpb\\tema.json": "de5c3177478416adeb9f3b77427fa21f8c7cd4a0cb93d71ba5ddb0dc6a803161",
   "..\\..\\..\\..\\.claude\\skills\\ppt-konsultan\\bnpb\\assets\\templat-bnpb.pptx": "acf66a00eb40f6c1e49e9baed26e2b7837924ab78d56061c797f2da8bba94262",
-  "isi.pptx": "4e0d2e33de23eae68fbf34fe00b5eaafe974735bc7729995e876c94bf6b65413",
-  "spek.json": "03211cb930158dca702a727b39dc81e37a3d7774a24e4a1ca6739f35b1208dcd"
+  "isi.pptx": "c1b6de09cf53def8c1b4249d9543459d261c1df3c0ac98a7b26724e09d5253e9",
+  "spek.json": "f3481be3e9ab7dcf0a0bcbaceb5bdb3c253ca650f47e8dfccfdff0378b262c14"
  }
 }

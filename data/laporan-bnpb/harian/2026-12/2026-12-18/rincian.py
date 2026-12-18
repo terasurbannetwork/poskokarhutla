@@ -76,6 +76,9 @@ def kotak_kab(prov, lokasi):
     return min(c[0] for c in cs), min(c[1] for c in cs), max(c[0] for c in cs), max(c[1] for c in cs)
 
 
+RAK_TETAP = None   # [[judul zona, ...], ...] per baris; None = susunan otomatis
+
+
 def tata_panel(baris, H, W_pt, H_pt, lebar_judul, gap=6, pita=14):
     """Panel per zona berskala sama (pt per derajat), disusun per baris rak selebar W_pt; skala terbesar yang tingginya muat H_pt.
     Tiap panel = pita judul (pita pt) + peta. Kembalikan (skala, [(judul, bbox, [(no, x)], x_pt, y_pt, w_pt, h_pt)]) relatif pojok kiri atas area peta;
@@ -93,6 +96,10 @@ def tata_panel(baris, H, W_pt, H_pt, lebar_judul, gap=6, pita=14):
         zona.append([judul, bb, isi, lebar_judul(judul) + 12])
 
     def susun(S):
+        if RAK_TETAP:   # 18 Des (pemilik: "jawa dan nusra tuker, biar jawa lebih lega"): susunan rak ditetapkan per judul zona
+            nm_z = {z[0]: z for z in zona}
+            sisa = [z[0] for z in zona if not any(z[0] in r for r in RAK_TETAP)]
+            return [[(nm_z[n], max((nm_z[n][1][2] - nm_z[n][1][0]) * S, nm_z[n][3])) for n in r if n in nm_z] for r in RAK_TETAP + [[n] for n in sisa] if any(n in nm_z for n in r)]
         rak, cur, cw = [], [], 0
         for z in sorted(zona, key=lambda z: -(z[1][3] - z[1][1])):   # tinggi menurun: rak lebih rapat
             w = max((z[1][2] - z[1][0]) * S, z[3])
