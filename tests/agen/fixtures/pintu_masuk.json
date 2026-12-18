@@ -11,6 +11,7 @@
     "/presiden",
     "/instansi",
     "/siklus/kejadian",
+    "/bnpb/konflik-papua",
     "/bnpb/katalog-dokumen",
     "/pendataan",
     "/lapor",
@@ -22,8 +23,7 @@
     "/desa-waspada",
     "/bnpb/data-bencana",
     "/docs",
-    "/laporan-konsesi",
-    "/bnpb/konflik-papua"
+    "/laporan-konsesi"
   ],
   "boleh_tambah_k8": [
     "/masuk",
