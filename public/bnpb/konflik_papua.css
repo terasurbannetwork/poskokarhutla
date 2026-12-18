@@ -1,5 +1,7 @@
 /* Dashboard Bencana Sosial Tanah Papua (public/bnpb/konflik_papua.js). Lapisan di atas kartu standar (inti/kartu.css) dan cangkang model A (inti/dasbor.css).
    Warna hanya dari token public/inti/tema.css dan inti/dasbor_token.css (gerbang token warna); huruf dari --fs-* atau rem (gerbang tipografi). */
+/* kepala situs tetap kelihatan saat digulir (pemilik 18 Des 2026); panel kiri dasbor.css sudah memberi jarak 70px untuk kepala ini */
+.ad-top{position:sticky;top:0;z-index:40}
 .ps-isi{display:grid;gap:20px;min-width:0}
 .ps-isi[hidden]{display:none}
 .ps-isi>.ex{margin:0}
