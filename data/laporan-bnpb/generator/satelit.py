@@ -17,7 +17,12 @@ API:
 CLI:
     python3 satelit.py --tanggal 2026-10-25 [--jam 17:00] [--hari 4] [--keluar angka.json]
     python3 satelit.py --uji      # hari lengkap 23 Okt (jam 23:59) harus sama dengan public/data/peta_karhutla.json lokal (bangun --penuh dengan rumus F20/F21)
-Butuh FIRMS_MAP_KEY (env atau .env repo). CSV mentah di cache/raw/ (di-ignore git)."""
+Butuh FIRMS_MAP_KEY (env atau .env repo). CSV mentah di cache/raw/ (di-ignore git).
+
+Kawah gunung api KELUAR dari semua angka deck (pemilik 19 Des 2026: "keluarin semua kawah"; 18 Des baru Semeru): deteksi dalam
+aturan.RADIUS_GUNUNG_API (3 km) dari puncak aturan.GUNUNG_API dibuang sebelum dihitung (hot, luas, belum, padam). Website masih menghitungnya
+(paritas SiPongi), jadi angka website hari lampau dikoreksi dengan selisih_kawah() + kurangi_kawah(). hitung(..., kawah=True) = perilaku lama
+(dipakai uji() terhadap berkas website)."""
 import csv, datetime as dt, io, json, os, re, sys, urllib.request
 from collections import defaultdict
 
@@ -26,6 +31,7 @@ sys.path.insert(0, os.path.join(AKAR, 'scripts', 'data'))
 import peta_karhutla as PK   # noqa: E402
 import titik_palsu as TP      # noqa: E402
 import titik_unik as TU       # noqa: E402
+import aturan                 # noqa: E402
 from wilayah import Wilayah   # noqa: E402
 
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cache', 'raw')
@@ -71,7 +77,12 @@ def csv_hari(src, u, cutoff, kunci, segar=False):
     return teks
 
 
-def hitung(tanggal, jam='17:00', hari_n=4, kunci=None):
+def _kawah(r):
+    """True bila baris FIRMS jatuh dalam radius kawah gunung api aktif (aturan.gunung_api)."""
+    return bool(aturan.gunung_api(float(r['latitude']), float(r['longitude'])))
+
+
+def hitung(tanggal, jam='17:00', hari_n=4, kunci=None, kawah=False):
     cutoff = dt.datetime.combine(tanggal, dt.time.fromisoformat(jam), WIB)
     hari = [tanggal - (hari_n - 1 - i) * PK.HARI for i in range(hari_n)]
     utc = [hari[0] - (PK.WARM + 1 - i) * PK.HARI for i in range((tanggal - hari[0]).days + PK.WARM + 2)]   # hari_data(d) butuh UTC d-1, d; hitung(d) butuh d-2; cluster firespot (belum padam "baru") butuh UTC d-7
@@ -82,7 +93,7 @@ def hitung(tanggal, jam='17:00', hari_n=4, kunci=None):
         for src in SUMBER:
             for r in csv.DictReader(io.StringIO(csv_hari(src, u, cutoff, kunci))):
                 t = dt.datetime.strptime(r['acq_date'] + r['acq_time'].zfill(4), '%Y-%m-%d%H%M').replace(tzinfo=PK.UTC)
-                if t >= cutoff:
+                if t >= cutoff or (not kawah and _kawah(r)):
                     continue
                 semua.append((src, r))
     w = Wilayah()
@@ -123,11 +134,51 @@ def hitung(tanggal, jam='17:00', hari_n=4, kunci=None):
     return {'hari': [d.isoformat() for d in hari], 'cutoff': cutoff.isoformat(timespec='minutes'), 'faktor': PK.FAKTOR, 'hot_mandiri': mand, 'hot_mentah': mentah_p, **out}
 
 
+M4 = ('hot', 'luas', 'belum', 'padam')
+
+
+def selisih_kawah(tanggal, jam='18:00', hari_n=5, kunci=None):
+    """Sumbangan kawah per hari per provinsi: hitung(kawah=True) - hitung(). -> {'YYYY-MM-DD': {prov: {hot|luas|belum|padam: v > 0}}}.
+    Selisih negatif (membuang titik kawah menaikkan angka lain: padam lewat tetangga 3x3, atau bobot pita bujur lewat anjlok()) jarang;
+    dicatat ke stderr dan diabaikan, bukan menghentikan laporan (pemeriksa 19 Des 2026)."""
+    a, b = hitung(tanggal, jam, hari_n, kunci, kawah=True), hitung(tanggal, jam, hari_n, kunci)
+    nol, out = {m: [0] * hari_n for m in M4}, {}
+    for k, o in a['prov'].items():
+        for i, d in enumerate(a['hari']):
+            for m in M4:
+                v = o[m][i] - b['prov'].get(k, nol)[m][i]
+                if v < -1e-9: print(f'PERINGATAN saring kawah menaikkan {m} {k} {d}: {v:+.2f} (diabaikan)', file=sys.stderr)
+                if v > 1e-9: out.setdefault(d, {}).setdefault(k, {})[m] = v
+    return out
+
+
+def kurangi_kawah(js, sel):
+    """Salinan berkas website provinsi (harian30.json: prov {kode: [hot per hari]}; peta_karhutla.json: prov {kode: {luas, belum, padam: [..]}})
+    dikurangi sel = selisih_kawah(); tak pernah di bawah 0, None tetap None. Hari di luar sel tidak berubah."""
+    import copy
+    x = copy.deepcopy(js)
+    for i, d in enumerate(x['hari']):
+        for k, s in sel.get(d, {}).items():
+            o = x['prov'].get(k)
+            if o is None: continue
+            if isinstance(o, list): o[i] = _kurang(o[i], s.get('hot', 0), (k, 'hot', d))
+            else:
+                for m in ('luas', 'belum', 'padam'):
+                    if o[m][i] is not None: o[m][i] = _kurang(o[m][i], s.get(m, 0), (k, m, d))
+    return x
+
+
+def _kurang(v, s, ket):
+    """v - s, tak di bawah 0. Selisih jauh di atas nilai website (> 1 titik atau 2,5 ha) = FIRMS sekarang beda dengan yang dilihat website: dicatat."""
+    if s - v > (1 if isinstance(v, int) else 2.5): print(f'PERINGATAN kawah {ket}: selisih {s:.2f} > website {v}; dipotong ke 0', file=sys.stderr)
+    return max(0, v - s)
+
+
 def uji():
     """Hari lengkap 23 Okt 2026: luas/belum/padam = berkas website lokal (public/data/peta_karhutla.json, rumus F20/F21 yang sama); hot (lokasi unik) = hitungan ulang mandiri
     titik_unik.unik atas baris mentah, harus sama persis, <= deteksi mentah, dan nasional lebih kecil (sel yang dilihat dua satelit = satu).
     Berkas lokal harus dibangun ulang penuh dengan peta_karhutla.py bila F20/F21 berubah."""
-    a = hitung(dt.date(2026, 10, 23), '23:59', 3)
+    a = hitung(dt.date(2026, 10, 23), '23:59', 3, kawah=True)   # website ikut menghitung kawah
     P = json.load(open(os.path.join(AKAR, 'public/data/peta_karhutla.json')))
     assert P['faktor'] == PK.FAKTOR, f"berkas lokal memakai faktor {P['faktor']}, mesin {PK.FAKTOR}: bangun ulang penuh"
     ip = P['hari'].index('2026-10-23')

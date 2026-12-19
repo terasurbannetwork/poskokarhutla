@@ -6,6 +6,7 @@
 - Hari laporan D: hotspot, luas, belum padam, padam dihitung sendiri (satelit.hitung, rumus website) atas FIRMS segar s.d. cut-off (6 Nov pemilik:
   satu kolom satu hari yang sama); firespot D dari kluster.json website. Situs yang tertinggal dari FIRMS hanya dicatat di log: bot tidak
   memicu titik.yml (segar_situs.jamin menunggu sampai 100 menit, lebih lama dari batas bot).
+- Kawah gunung api keluar (pemilik 19 Des 2026): hari D disaring di satelit.hitung, kolom website hari lampau dikurangi satelit.selisih_kawah.
 - Peta choropleth (10 Nov), pil PM2,5 dari riwayat udara website, cuaca Open-Meteo hanya sel 6 provinsi tabel.
 - Slide Operasi bila ada teks WA Satgas; armada dari Excel 'Gelar Kekuatan Satgas Udara Karhutla' kolom Olah Yuda 'Tetap Lanjut Operasi'
   (13 Nov pemilik), tanpa Excel dari teks Satgas. Tanpa kartu PENANGANAN dan PERSONEL (10 Nov).
@@ -200,6 +201,10 @@ def utama():
         if kurang: print(f"PERINGATAN isian: lintasan siang belum terbit di FIRMS saat deck dibuat ({', '.join(kurang)}); hotspot dan firespot hari ini bisa kurang",
                          file=sys.stderr)
         else: print('lintasan siang FIRMS lengkap s.d.', JAM)
+    if not FIRMS_SAJA:   # 19 Des 2026 pemilik: semua kawah keluar; website masih menghitungnya, jadi kolom hari lampau dikoreksi sesudah lintasan siang ditunggu (5 hari: luas kolom pertama = D-4)
+        kw = satelit.selisih_kawah(D, JAM, 5)
+        H, P = satelit.kurangi_kawah(H, kw), satelit.kurangi_kawah(P, kw)
+        print('kawah dikeluarkan dari angka website:', {d: {k: {m: round(v, 1) for m, v in s.items()} for k, s in x.items()} for d, x in sorted(kw.items())})
     asli = satelit.hitung
     SEGAR = asli(D, JAM, 2); iS = SEGAR['hari'].index(D.isoformat())
     print('SEGAR', D, 's.d.', JAM, {m: round(sum(o[m][iS] for o in SEGAR['prov'].values())) for m in ('hot', 'luas', 'belum', 'padam')})
