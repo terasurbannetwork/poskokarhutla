@@ -604,6 +604,9 @@ async function mulai() {
   gambarBesok();
   /* akun BPBD bersesi profil (cakupan-wilayah CW-07): modul hanya dimuat bila Worker menulis data-bpbd-wilayah; tanpa atribut tidak ada yang berubah */
   if (document.documentElement.dataset.bpbdWilayah) import("/prediksi/cakupan.js").then(m => m.pasang()).catch(e => console.warn("wilayah BPBD:", e?.message || e));
+  /* akun TNI AD (paket akun-tniad): Worker menulis data-pemirsa-tab (Besok, Tangga, Dampak); tab lain disembunyikan dan jalurnya jatuh ke Besok, tanpa saringan wilayah */
+  else if (document.documentElement.dataset.pemirsaTab) import("/inti/wilayah_bpbd.js").then(m => (m.pasangCss(), m.kunciTab(document.documentElement.dataset.pemirsaTab.split(",").filter(Boolean),
+    {tombol: "#tabs button[data-tab], .db-nav-b[data-tab]", data: "tab", fungsi: "pilihTab", alih: "besok", kini: () => PR.tab}))).catch(e => console.warn("tab TNI AD:", e?.message || e));
   /* DP-12: dimuat sesudah tabel tercat; gagal atau belum terukur = rincian tanpa blok status */
   Promise.all(["ringkas", "status"].map(u => fetch("/api/dampak-peringatan/" + u).then(r => r.ok ? r.json() : null).catch(() => null))).then(([ringkas, status]) => { if (status?.kab && !status.belum_terukur) PR.dp = {ringkas, status}; });
   const tab = location.hash.slice(1).split("/")[0];

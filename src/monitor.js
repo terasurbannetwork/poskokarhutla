@@ -37,7 +37,7 @@ async function pelaku(env, req, kini) {
   const bpbd = !(a instanceof Response) && JENIS_BPBD.includes(a.jenis);
   if (!bpbd) {
     const pm = await pemirsaSesi(env, req, kini);
-    if (pm?.tab.includes("monitor")) return {pihak: "pemirsa", pembaca: "pemirsa:" + pm.id, nama: pm.nama, unit: null, dummy: false, sql: ["t.dummy = 0", []], boleh: t => !t.dummy};
+    if (pm?.tab.includes("monitor") || pm?.tab.includes("tniad")) return {pihak: "pemirsa", pembaca: "pemirsa:" + pm.id, nama: pm.nama, unit: null, dummy: false, sql: ["t.dummy = 0", []], boleh: t => !t.dummy};
     if (pm) return gagal(403, "akun pemirsa ini tidak membuka tab Monitor");
     if (a instanceof Response) return a;
     return gagal(403, "halaman monitor untuk BNPB dan pemerintah daerah (BPBD)");

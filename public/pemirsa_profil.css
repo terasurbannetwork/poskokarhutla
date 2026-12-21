@@ -1,0 +1,7 @@
+/* Layar pilih profil akun TNI AD (paket akun-tniad). Komponen dari instansi_profil.css; di sini hanya tata letak dua kartu. Hanya token, tanpa literal warna. */
+.pp-keluar{display:contents}
+.pp-kisi{grid-template-columns:repeat(auto-fit,minmax(200px,240px));justify-content:center}
+.pp-tengah{grid-column:1/-1;text-align:center}
+.pp-kisi .pf-sel{gap:var(--jr-1)}
+.pp-kisi .pf-sel .pf-foto{margin-bottom:var(--jr-3)}
+.pp-kisi .pf-pil{margin-bottom:var(--jr-1)}

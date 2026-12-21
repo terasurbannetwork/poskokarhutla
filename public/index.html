@@ -1502,7 +1502,8 @@ html[data-situs=w] [data-t=tentang]{display:none} /* tab Tentang tidak tampil di
 }
 </style><!-- /pantau-media-css -->
 <style>/* akun pemirsa (data-pemirsa-tab dari worker): hanya tab miliknya; tautan ke halaman lain disembunyikan (worker tetap mengalihkannya) */
-html[data-pemirsa-tab] .stat a[href="/laporan"],html[data-pemirsa-tab] header .bencana .menu{display:none}
+html[data-pemirsa-tab] .stat a[href="/laporan"],html[data-pemirsa-tab]:not([data-tniad]) header .bencana .menu{display:none}
+html:not([data-tniad]) #gantiProfil{display:none}#gantiProfil{text-decoration:none}  /* akun TNI AD: menu bencana tetap tampil (semua bencana, K5) dan tombol ganti profil (paket akun-tniad) */
 .cw-wadah{margin:0 0 8px}  /* pil wilayah BPBD di bawah kotak cari panel kiri (cakupan-wilayah CW-06) */
 .pemirsa-keluar{display:contents}</style>
 </head>
@@ -1526,6 +1527,7 @@ html[data-pemirsa-tab] .stat a[href="/laporan"],html[data-pemirsa-tab] header .b
     <button class="iconbtn" id="tema" aria-label="Ganti tema terang/gelap" title="Ganti tema">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
     </button>
+    <a class="iconbtn" id="gantiProfil" href="/pemirsa/profil" aria-label="Ganti profil" title="Ganti profil"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 8h5M19.5 5.5 22 8l-2.5 2.5"/></svg></a>
     <form method="post" action="/admin/keluar" class="keluar-f" style="display:contents"><button type="submit" class="iconbtn" id="keluar" aria-label="Keluar" title="Keluar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg></button></form>
   </div>
 </header>

@@ -3559,3 +3559,68 @@ Object.assign(MATRIKS, {gempa: {sistem: ["baca"]}});
 export const gempaLayakLapor = async (env, p, dari, sampai) => (await sedia(env, p, "gempa", "baca",
   "SELECT id, t, m, sumber, dirasakan FROM gempa WHERE t >= ?1 AND t <= ?2 AND sumber != 'usgs' AND (m >= 5 OR dirasakan IS NOT NULL) ORDER BY t DESC LIMIT 30")   // terbaru dulu: gempa beruntun > 30 tidak menenggelamkan yang baru
   .bind(dari, sampai).all()).results;
+/* ================================================================ Akun TNI AD: profil dan PIN pemirsa bertab 'tniad' (src/pemirsa_profil.js, migrasi 0198, paket akun-tniad)
+   Semua SQL profil pemirsa di sini (fungsi pp*). pin_garam dan pin_sha hanya keluar lewat ppReservasi (untuk memeriksa PIN). sesi = sha256 token sesi pemirsa. */
+const PP_KOLOM = "id, pemirsa_id, golongan, nama, pangkat, jabatan, foto, status, kunci_sampai";
+export const ppSesiProfil = (env, sesi, kini, akunId) => env.DB.prepare(`SELECT f.id, f.golongan, f.nama FROM pemirsa_sesi_profil s JOIN pemirsa_profil f ON f.id = s.profil_id
+  WHERE s.sesi = ?1 AND s.kedaluwarsa > ?2 AND f.pemirsa_id = ?3 AND f.status = 'aktif'`).bind(sesi, kini, akunId).first();
+export const ppAktif = async (env, akunId) => (await env.DB.prepare(`SELECT ${PP_KOLOM} FROM pemirsa_profil WHERE pemirsa_id = ?1 AND status = 'aktif'`).bind(akunId).all()).results;
+export const ppMilik = (env, akunId, id) => env.DB.prepare(`SELECT ${PP_KOLOM} FROM pemirsa_profil WHERE id = ?1 AND pemirsa_id = ?2 AND status = 'aktif'`).bind(id, akunId).first();
+/* Reservasi percobaan PIN dalam satu batch atomik (pola pfReservasiPin): baris laju akun lalu laju IP ditulis hanya bila di bawah batas, lalu hitungan salah naik
+   hanya bila keduanya tertulis dan profil tidak terkunci. Percobaan ke-`maks` langsung menulis kunci_sampai, jadi permintaan serentak sesudahnya tidak mendapat baris:
+   paling banyak `maks` perbandingan per jendela kunci. Kunci yang sudah lewat memulai hitungan dari 1.
+   o = {akun: [kunci, aksi, jendela, maks], ip: [kunci, aksi, jendela, maks], maks, kunci (ms)}. Kembalian {ok, laju: [rowid...], salah, pin_garam, pin_sha} atau {ok:false, sebab}. */
+const PP_LAJU = "INSERT INTO laju_bnpb (kunci, aksi, waktu) SELECT ?1, ?2, ?3 WHERE (SELECT count(*) FROM laju_bnpb WHERE kunci = ?1 AND aksi = ?2 AND waktu > ?3 - ?4) < ?5";
+export async function ppReservasi(env, akunId, id, kini, o) {
+  const [a, b, c] = await env.DB.batch([
+    env.DB.prepare(PP_LAJU + " RETURNING rowid").bind(o.akun[0], o.akun[1], kini, o.akun[2], o.akun[3]),
+    env.DB.prepare(PP_LAJU + " AND changes() > 0 RETURNING rowid").bind(o.ip[0], o.ip[1], kini, o.ip[2], o.ip[3]),
+    env.DB.prepare(`UPDATE pemirsa_profil SET salah = CASE WHEN kunci_sampai IS NOT NULL THEN 1 ELSE salah + 1 END,
+      kunci_sampai = CASE WHEN (CASE WHEN kunci_sampai IS NOT NULL THEN 1 ELSE salah + 1 END) >= ?4 THEN ?3 + ?5 ELSE NULL END
+      WHERE id = ?1 AND pemirsa_id = ?2 AND status = 'aktif' AND (kunci_sampai IS NULL OR kunci_sampai <= ?3) AND changes() > 0
+      RETURNING salah, pin_garam, pin_sha`).bind(id, akunId, kini, o.maks, o.kunci)]);
+  const laju = [a.results?.[0]?.rowid, b.results?.[0]?.rowid].filter(x => x != null), r = c.results?.[0];
+  if (laju.length === 2 && r) return {ok: true, laju, ...r};
+  if (laju.length) await ppLajuBuang(env, laju);   // reservasi laju tertulis tetapi profil terkunci: tidak memakan kuota
+  return {ok: false, sebab: laju.length === 2 ? "kunci" : "laju"};
+}
+const ppLajuBuang = (env, rowid) => env.DB.batch(rowid.map(x => env.DB.prepare("DELETE FROM laju_bnpb WHERE rowid = ?1").bind(x)));
+export const ppKunciSampai = async (env, akunId, id) => (await env.DB.prepare("SELECT kunci_sampai FROM pemirsa_profil WHERE id = ?1 AND pemirsa_id = ?2").bind(id, akunId).first())?.kunci_sampai ?? null;
+const ppStmtLog = (env, o, kini) => env.DB.prepare("INSERT INTO pemirsa_profil_log (pemirsa_id, profil_id, jenis, waktu, ip, oleh) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+  .bind(o.akun, o.profil ?? null, o.jenis, kini, o.ip ?? null, o.oleh ?? null);
+export const ppLog = (env, o, kini) => ppStmtLog(env, o, kini).run();
+/* PIN benar: percobaan ini dikembalikan (baris laju dibuang), hitungan dan kunci dihapus, sesi profil ditulis */
+export const ppPinOk = (env, akunId, id, sesi, kini, sampai, ip, laju) => env.DB.batch([
+  ...laju.map(x => env.DB.prepare("DELETE FROM laju_bnpb WHERE rowid = ?1").bind(x)),
+  env.DB.prepare("UPDATE pemirsa_profil SET salah = 0, kunci_sampai = NULL WHERE id = ?1").bind(id),
+  env.DB.prepare("INSERT OR REPLACE INTO pemirsa_sesi_profil (sesi, profil_id, dibuat, kedaluwarsa) VALUES (?1, ?2, ?3, ?4)").bind(sesi, id, kini, sampai),
+  ppStmtLog(env, {akun: akunId, profil: id, jenis: "pin_ok", ip}, kini)]);
+export const ppKeluar = (env, sesi) => env.DB.prepare("DELETE FROM pemirsa_sesi_profil WHERE sesi = ?1").bind(sesi).run();
+/* ---- Super Admin ---- */
+export const ppAkun = (env, id) => env.DB.prepare("SELECT id, tab, status FROM pemirsa WHERE id = ?1").bind(id).first();
+export const ppSemua = async (env, akunId, n) => {
+  const [p, l] = await env.DB.batch([env.DB.prepare(`SELECT ${PP_KOLOM} FROM pemirsa_profil WHERE pemirsa_id = ?1 ORDER BY status, dibuat`).bind(akunId),
+    env.DB.prepare("SELECT profil_id, jenis, waktu, oleh FROM pemirsa_profil_log WHERE pemirsa_id = ?1 ORDER BY waktu DESC LIMIT ?2").bind(akunId, n)]);
+  return {profil: p.results, log: l.results};
+};
+export const ppBuat = (env, r, oleh, kini) => env.DB.batch([
+  env.DB.prepare("INSERT INTO pemirsa_profil (id, pemirsa_id, golongan, nama, pangkat, jabatan, pin_garam, pin_sha, dibuat, dibuat_oleh) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)")
+    .bind(r.id, r.akun, r.golongan, r.nama, r.pangkat, r.jabatan, r.garam, r.pin_sha, kini, oleh),
+  ppStmtLog(env, {akun: r.akun, profil: r.id, jenis: "buat", oleh}, kini)]);
+export const ppBaris = (env, id) => env.DB.prepare("SELECT id, pemirsa_id, status FROM pemirsa_profil WHERE id = ?1").bind(id).first();
+const ppPutus = (env, id) => env.DB.prepare("DELETE FROM pemirsa_sesi_profil WHERE profil_id = ?1").bind(id);
+export const ppUbahData = (env, x, v, oleh, kini) => env.DB.batch([env.DB.prepare("UPDATE pemirsa_profil SET nama = ?1, pangkat = ?2, jabatan = ?3 WHERE id = ?4").bind(v.nama, v.pangkat, v.jabatan, x.id),
+  ppStmtLog(env, {akun: x.pemirsa_id, profil: x.id, jenis: "ubah", oleh}, kini)]);
+export const ppResetPin = (env, x, garam, pinSha, oleh, kini) => env.DB.batch([env.DB.prepare("UPDATE pemirsa_profil SET pin_garam = ?1, pin_sha = ?2, salah = 0, kunci_sampai = NULL WHERE id = ?3").bind(garam, pinSha, x.id),
+  ppPutus(env, x.id), ppStmtLog(env, {akun: x.pemirsa_id, profil: x.id, jenis: "reset_pin", oleh}, kini)]);
+export const ppBuka = (env, x, oleh, kini) => env.DB.batch([env.DB.prepare("UPDATE pemirsa_profil SET salah = 0, kunci_sampai = NULL WHERE id = ?1").bind(x.id),
+  ppStmtLog(env, {akun: x.pemirsa_id, profil: x.id, jenis: "buka", oleh}, kini)]);
+export const ppCabut = (env, x, oleh, kini) => env.DB.batch([env.DB.prepare("UPDATE pemirsa_profil SET status = 'dicabut' WHERE id = ?1").bind(x.id),
+  ppPutus(env, x.id), ppStmtLog(env, {akun: x.pemirsa_id, profil: x.id, jenis: "cabut", oleh}, kini)]);
+export const ppSetFoto = (env, x, oleh, kini) => env.DB.batch([env.DB.prepare("UPDATE pemirsa_profil SET foto = 1 WHERE id = ?1").bind(x.id),
+  ppStmtLog(env, {akun: x.pemirsa_id, profil: x.id, jenis: "ubah", oleh}, kini)]);
+/* retensi (cron menit 17): sesi profil kedaluwarsa dan log lebih tua dari batas */
+export const ppBersih = async (env, kini, batasLog) => {
+  const r = await env.DB.batch([env.DB.prepare("DELETE FROM pemirsa_sesi_profil WHERE kedaluwarsa <= ?1").bind(kini), env.DB.prepare("DELETE FROM pemirsa_profil_log WHERE waktu < ?1").bind(batasLog)]);
+  return {sesi: r[0].meta.changes, log: r[1].meta.changes};
+};

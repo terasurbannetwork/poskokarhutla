@@ -7,11 +7,15 @@
 import {json, gagal, acak, sha, bacaBody} from "./worker.js";
 import {tx, superOK} from "./posko.js";
 import {sandiBaru} from "./staf.js";
-import {mkSesiPeran} from "./hak.js";
+import {mkSesiPeran, ppSesiProfil, ppKeluar} from "./hak.js";
 
 const HARI = 24 * 3600e3, SESI_UMUR = 30 * HARI, COOKIE = "sesi_pemirsa";
 /* daftar tetap: sama dengan trigger pemirsa_tab_sah (0036, dibuat ulang 0077, 0099, 0100, 0116) dan tab menu atas public/index.html (dijaga pemirsa.test.mjs) */
-export const TAB = {peta: "Peta", insight: "Insight", berita: "Berita", tren: "Tren", dampak: "Dampak", sim: "Simulasi", monitor: "Monitor", foto: "Foto", pusdalops: "Pusdalops"};
+export const TAB = {peta: "Peta", insight: "Insight", berita: "Berita", tren: "Tren", dampak: "Dampak", sim: "Simulasi", monitor: "Monitor", foto: "Foto", pusdalops: "Pusdalops", tniad: "TNI AD (semua bencana, profil dan PIN)"};
+/* tab 'tniad' (paket data/kajian-bnpb/akun-tniad, migrasi 0198): akun lembaga TNI AD, berdiri sendiri (tidak digabung tab lain), lihat saja semua bencana.
+   Sesudah sandi, akun tniad baru dianggap masuk (pemirsaSesi) bila sesi ini sudah memilih profil dan PIN-nya benar (src/pemirsa_profil.js). */
+export const GOLONGAN = ["kasad", "staf"];
+const AKUN = new WeakMap();   // permintaan -> akun pemirsa mentah (juga tniad tanpa profil), untuk layar pilih profil
 const SESI = new WeakMap();   // permintaan -> baris pemirsa (gerbang dan layaniHTML membaca sekali)
 
 const tabelBelum = e => /no such table: pemirsa/i.test(String(e?.message || e));
@@ -24,14 +28,24 @@ const tokenDari = req => (req.headers.get("cookie") || "").match(new RegExp(`(?:
 /* sesi pemirsa aktif atau null. Tanpa cookie: tanpa query. Tabel 0036 belum ada: null (situs tak terganggu). */
 export async function pemirsaSesi(env, req, kini = Date.now()) {
   if (SESI.has(req)) return SESI.get(req);
-  const t = tokenDari(req); let p = null;
+  const t = tokenDari(req); let p = null, a = null;
   if (t) try {
-    p = bentuk(await env.DB.prepare(`SELECT p.id, p.nama, p.tab FROM pemirsa_sesi x JOIN pemirsa p ON p.id = x.pemirsa_id WHERE x.token_sha = ? AND x.kedaluwarsa > ? AND p.status = 'aktif'`)
-      .bind(await sha(t), kini).first());
+    const ts = await sha(t);
+    a = bentuk(await env.DB.prepare(`SELECT p.id, p.nama, p.tab, x.kedaluwarsa FROM pemirsa_sesi x JOIN pemirsa p ON p.id = x.pemirsa_id WHERE x.token_sha = ? AND x.kedaluwarsa > ? AND p.status = 'aktif'`)
+      .bind(ts, kini).first());
+    if (a) {
+      a = {id: a.id, nama: a.nama, tab: a.tab, sesi: ts, sesi_kedaluwarsa: a.kedaluwarsa, profil: null};
+      if (a.tab.includes("tniad")) {   // akun TNI AD: tanpa sesi profil sah = belum masuk (gagal baca tabel 0198 = belum masuk juga)
+        a.profil = await ppSesiProfil(env, ts, kini, a.id).catch(() => null);
+        p = a.profil ? {id: a.id, nama: a.nama, tab: a.tab, profil: a.profil} : null;
+      } else p = {id: a.id, nama: a.nama, tab: a.tab};
+    }
   } catch (e) { if (!tabelBelum(e)) throw e; }
-  SESI.set(req, p);
+  SESI.set(req, p); AKUN.set(req, a);
   return p;
 }
+/* akun pemirsa mentah dari sesi, termasuk akun tniad yang belum memilih profil: {id, nama, tab, sesi (sha256 token), sesi_kedaluwarsa, profil} atau null */
+export async function pemirsaAkun(env, req, kini = Date.now()) { await pemirsaSesi(env, req, kini); return AKUN.get(req) ?? null; }
 import {arahPemirsa} from "./gerbang_halaman.js";   // fungsi murni arah pemirsa tinggal di modul daun gerbang (dipakai bolehHalaman)
 export {arahPemirsa};
 
@@ -45,7 +59,8 @@ export async function masukPemirsa(env, username, sandi, kini) {
   const token = acak(32);
   await env.DB.batch([env.DB.prepare("INSERT INTO pemirsa_sesi (token_sha, pemirsa_id, dibuat, kedaluwarsa) VALUES (?, ?, ?, ?)").bind(await sha(token), a.id, kini, kini + SESI_UMUR),
     env.DB.prepare("DELETE FROM pemirsa_sesi WHERE pemirsa_id = ? AND kedaluwarsa <= ?").bind(a.id, kini)]);
-  return {token, tab: baca(a.tab), umur: SESI_UMUR / 1000};
+  const tab = baca(a.tab);
+  return {token, tab, umur: SESI_UMUR / 1000, ...(tab.includes("tniad") ? {tanpaProfil: true} : {})};   // tniad: arahPemirsa mengirim ke layar pilih profil
 }
 /* Satu Pintu Masuk (PM-06): sesi pemirsa untuk akun yang nomornya baru dibuktikan (mk_pemirsa_wa); larik set-cookie atau null bila diputus */
 export async function sesiUntuk(env, akunId, kini) {
@@ -55,14 +70,17 @@ export async function sesiUntuk(env, akunId, kini) {
 export async function cabutSesi(env, req) { await hapusSesiPemirsa(env, req); return [cookiePemirsa("", 0)]; }
 export async function hapusSesiPemirsa(env, req) {
   const t = tokenDari(req); if (!t) return;
-  try { await env.DB.prepare("DELETE FROM pemirsa_sesi WHERE token_sha = ?").bind(await sha(t)).run(); } catch (e) { if (!tabelBelum(e)) throw e; }
+  const ts = await sha(t);
+  try { await env.DB.prepare("DELETE FROM pemirsa_sesi WHERE token_sha = ?").bind(ts).run(); } catch (e) { if (!tabelBelum(e)) throw e; }
+  await ppKeluar(env, ts).catch(() => null);   // sesi profil TNI AD ikut berakhir (tabel 0198 belum ada: lewati)
 }
 
 /* ================================================================ pengelolaan oleh Super Admin */
 const tolakSuper = () => gagal(403, "akun pemirsa hanya dikelola Super Admin");
 const slug = s => String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 /* murni: larik tab dari isian -> larik atau null. Paling banyak 7: sama dengan CHECK json_array_length tabel 0036 */
-export const cekTab = v => Array.isArray(v) && v.length >= 1 && v.length <= 7 && v.every(x => typeof x === "string" && Object.hasOwn(TAB, x)) && new Set(v).size === v.length ? v : null;
+export const cekTab = v => Array.isArray(v) && v.length >= 1 && v.length <= 7 && v.every(x => typeof x === "string" && Object.hasOwn(TAB, x)) && new Set(v).size === v.length
+  && (!v.includes("tniad") || v.length === 1) ? v : null;   // tniad berdiri sendiri (trigger 0198)
 /* murni: sandi awal pilihan Super Admin (opsional; kosong = acak). 8 sampai 64 karakter, tanpa spasi di ujung (form masuk tidak memangkas sandi). */
 export const cekSandiAwal = v => v == null || v === "" ? {v: undefined} : typeof v === "string" && v.length >= 8 && v.length <= 64 && v === v.trim() ? {v}
   : {g: "sandi awal 8 sampai 64 karakter, tanpa spasi di awal atau akhir; kosongkan untuk sandi acak"};

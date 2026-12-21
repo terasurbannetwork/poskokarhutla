@@ -190,10 +190,10 @@ export const halamanSegel = ctx => halaman("segel", "Memuat daftar segel…", `<
 <script src="/admin/segel.js?v=1"></script>`, ctx);
 
 /* Akun (/admin/akun): buat akun staf, daftar semua akun dan halaman yang dibukanya. Data dari /api/staf/admin/daftar (Super Admin). */
-export const halamanAkun = () => halaman("akun", "Memuat daftar akun…", `<link href="/admin/akun.css?v=5" rel="stylesheet">
+export const halamanAkun = () => halaman("akun", "Memuat daftar akun…", `<link href="/admin/akun.css?v=6" rel="stylesheet">
 <script src="/instansi_wilayah.js?v=1"></script>
 <script src="/admin/bersama.js?v=7"></script>
-<script src="/admin/akun.js?v=5"></script>
+<script src="/admin/akun.js?v=6"></script>
 <link href="/admin/orang_tinjau.css?v=1" rel="stylesheet">
 <script src="/admin/orang_tinjau.js?v=1"></script>`);
 

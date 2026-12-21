@@ -60,11 +60,14 @@ export const IZIN_PEMIRSA_PUSDALOPS = [
   /^\/api\/pantau$/, /^\/api\/omc\/admin$/,
   /^\/api\/laporan-karhutla\/(hari|format-khusus|kiriman|snapshot\/[0-9-]{10})$/,
 ];
+/* akun TNI AD (paket akun-tniad, pemirsa bertab 'tniad'): baca saja, hanya data tab Operasi peta utama (peta, monitor, nilai operasi udara, sarana dan renlap paritas). Dalops tidak (K12). */
+export const IZIN_PEMIRSA_TNIAD = [/^\/api\/operasi\/(peta|monitor|nilai)$/, /^\/api\/pb\/(titik|renlap|kepatuhan|papan-sk|tindakan|ringkas|misi|misi\/zona)$/];
 export async function pemirsaLihat(env, req) {
   if (req.method !== "GET" && req.method !== "HEAD") return null;
-  if (!IZIN_PEMIRSA_PUSDALOPS.some(re => re.test(new URL(req.url).pathname))) return null;
+  const jalur = new URL(req.url).pathname, tni = IZIN_PEMIRSA_TNIAD.some(re => re.test(jalur));
+  if (!tni && !IZIN_PEMIRSA_PUSDALOPS.some(re => re.test(jalur))) return null;
   const p = await pemirsaSesi(env, req);
-  if (!p?.tab.includes("pusdalops")) return null;
+  if (!(p?.tab.includes("pusdalops") || tni && p?.tab.includes("tniad"))) return null;
   SESI.set(req, {...p, id: "pemirsa:" + p.id, peran: ["operator_cc"], wilayah: [], dummy: 0});   // operator_cc = baca saja, butir keselamatan regu (TERTUTUP_OPERATOR, src/pantau.js) tersaring; nasional, bukan dummy: dalamWilayahStaf/stafNyata membacanya
   return p;
 }

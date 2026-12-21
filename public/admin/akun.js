@@ -13,6 +13,7 @@
   const pil = (t, kls = "") => h("span", {class: "ak-pil " + kls, teks: t});
   const STATUS = {aktif: "Aktif", ganti: "Belum ganti sandi", dicabut: "Dicabut"};
   const ST_INSTANSI = {belum_klaim: "Belum diklaim", menunggu: "Menunggu verifikasi", aktif: "Aktif", ditolak: "Ditolak", dicabut: "Dicabut"};
+  let PF = null, pmProfil = null, pinSekali = null;   // profil akun TNI AD (paket akun-tniad): daftar + log, akun yang panelnya terbuka, PIN yang tampil sekali
   let D = null, P = null, pmUbah = null, F = {status: "", q: ""}, ubahId = null, rahasia = null, jadwal = 0;
   /* pesan siap kirim untuk wa.me (penerima dipilih di WhatsApp); sandi ikut tersimpan di chat penerima, jadi pesan menyarankan menggantinya */
   const pesanWA = r => r.pemirsa
@@ -118,10 +119,12 @@
         h("td", null, h("b", {teks: p.nama}), h("small", {teks: "@" + p.username})),
         h("td", null, h("div", {class: "ak-akses"}, ...p.tab.map(t => pil(P.tab_label[t] || t, "akses")))),
         h("td", null, pil(hidup ? "Aktif" : "Dicabut", hidup ? "aktif" : "dicabut"), h("small", {teks: "Dibuat " + tgl(p.dibuat)})),
-        h("td", {class: "ak-td-aksi"}, hidup ? h("div", {class: "db-aksi"}, ikonBtn(pmUbah === p.id ? "tutup" : "ubah", pmUbah === p.id ? "Tutup" : "Ubah tab", {"data-pm-aksi": "ubah-buka", "aria-pressed": String(pmUbah === p.id)}),
+        h("td", {class: "ak-td-aksi"}, hidup ? h("div", {class: "db-aksi"}, p.tab.includes("tniad") ? ikonBtn(pmProfil === p.id ? "tutup" : "orang", pmProfil === p.id ? "Tutup profil" : "Profil Kasad dan staf", {"data-pm-aksi": "profil", "aria-pressed": String(pmProfil === p.id)}) : null,
+          ikonBtn(pmUbah === p.id ? "tutup" : "ubah", pmUbah === p.id ? "Tutup" : "Ubah tab", {"data-pm-aksi": "ubah-buka", "aria-pressed": String(pmUbah === p.id)}),
           ikonBtn("kunci", "Reset sandi", {"data-pm-aksi": "reset"}), ikonBtn("cabut", "Cabut akun", {"data-pm-aksi": "cabut"}, "bahaya")) : null)),
         pmUbah === p.id ? h("tr", {class: "ak-ubah", "data-pm": p.id}, h("td", {colspan: "4"}, h("form", {class: "ak-form", "data-pm-ubah": p.id}, cekTab(p.tab), h("p", {class: "ak-galat", role: "alert"}),
-          h("div", {class: "ak-aksi"}, tombol("Simpan tab", {type: "submit"}, "utama"), tombol("Batal", {"data-pm-aksi": "ubah-buka"}))))) : null]; });
+          h("div", {class: "ak-aksi"}, tombol("Simpan tab", {type: "submit"}, "utama"), tombol("Batal", {"data-pm-aksi": "ubah-buka"}))))) : null,
+        pmProfil === p.id ? h("tr", {class: "ak-ubah", "data-pm": p.id}, h("td", {colspan: "4"}, panelProfil(p))) : null]; });
     const k = kartuStd("pemirsa", "Akun pemirsa", "Pemirsa", h("span", {class: "ak-hitung", teks: `${angka(xs.length)} akun`}),
       h("p", {class: "ak-redup", teks: "Hanya bisa melihat tab yang dicentang di situs. Tab lain disembunyikan dan alamatnya dialihkan. Masuk lewat halaman login yang sama."}),
       h("details", {class: "ak-buat-pm"}, h("summary", null, h("span", {class: "ak-plus", "aria-hidden": "true", teks: "+"}), "Buat akun pemirsa"), f),
@@ -129,8 +132,42 @@
         : h("p", {class: "ak-kosong", teks: "Belum ada akun pemirsa."}));
     k.id = "akPemirsa"; return k;
   }
+  /* ---------- profil akun TNI AD: Kasad dan staf, PIN 6 angka, foto (src/pemirsa_profil.js) ---------- */
+  const GOL = {kasad: "Kasad", staf: "Staf"};
+  function panelProfil(akun) {
+    if (!PF) return h("p", {class: "ak-redup", teks: "Memuat profil…"});
+    if (PF.galat) return h("p", {class: "ak-galat", role: "alert", teks: PF.galat});
+    const aktif = PF.profil.filter(x => !x.status), kurang = Object.keys(GOL).filter(g => !aktif.some(x => x.golongan === g));
+    const baris = aktif.map(x => h("tr", {"data-pf": x.id},
+      h("td", null, x.foto ? h("img", {class: "ak-pf-foto", src: `/api/pemirsa/admin/profil-foto/${x.id}?v=${Date.now()}`, alt: "", width: "40", height: "40"}) : h("span", {class: "ak-redup", teks: "Belum ada"})),
+      h("td", null, pil(GOL[x.golongan] || x.golongan, "akses")),
+      h("td", null, h("b", {teks: x.nama}), h("small", {teks: x.pangkat})),
+      h("td", {teks: x.jabatan}),
+      h("td", null, x.terkunci_sampai ? pil("Terkunci", "dicabut") : pil("Aktif", "aktif")),
+      h("td", {class: "ak-td-aksi"}, h("div", {class: "db-aksi"},
+        h("label", {class: "db-ik", title: "Ganti foto (JPEG)"}, svg("berkas"), h("input", {type: "file", accept: "image/jpeg", class: "ak-pf-file", "data-pf-foto": x.id, "aria-label": "Ganti foto " + x.nama})),
+        ikonBtn("kunci", "Reset PIN", {"data-pf-aksi": "reset_pin"}), x.terkunci_sampai ? ikonBtn("cek", "Buka kunci", {"data-pf-aksi": "buka"}) : null,
+        ikonBtn("cabut", "Cabut profil", {"data-pf-aksi": "cabut"}, "bahaya")))));
+    const buat = kurang.length ? h("form", {class: "ak-form", "data-pf-buat": akun.id}, h("div", {class: "ak-grid"},
+      h("label", null, "Profil", h("select", {name: "golongan"}, ...kurang.map(g => h("option", {value: g, teks: GOL[g]})))),
+      h("label", null, "Nama", h("input", {name: "nama", required: true, maxlength: "100", autocomplete: "off"})),
+      h("label", null, "Pangkat", h("input", {name: "pangkat", required: true, maxlength: "60", autocomplete: "off"})),
+      h("label", null, "Jabatan", h("input", {name: "jabatan", required: true, maxlength: "100", autocomplete: "off"})),
+      h("label", null, "PIN 6 angka (opsional)", h("input", {name: "pin", inputmode: "numeric", pattern: "[0-9]{6}", maxlength: "6", placeholder: "Kosongkan untuk PIN acak", autocomplete: "off"}))),
+      h("p", {class: "ak-galat", role: "alert"}), tombol("Buat profil", {type: "submit"}, "utama")) : null;
+    return h("div", {class: "ak-pf"},
+      pinSekali ? h("div", {class: "ak-rahasia-kotak", role: "alert", tabindex: "-1", "data-pf-pin": ""}, h("p", {teks: `PIN profil ${pinSekali.nama}. Tampil sekali, serahkan langsung ke orangnya:`}), h("code", {class: "ak-rahasia", teks: pinSekali.pin})) : null,
+      aktif.length ? h("div", {class: "ak-tabel-wadah"}, h("table", {class: "ex-tabel db-tabel ak-tabel"}, h("thead", null, h("tr", null, ["Foto", "Profil", "Nama dan pangkat", "Jabatan", "Status", "Aksi"].map(k => h("th", {scope: "col", teks: k})))), h("tbody", null, baris)))
+        : h("p", {class: "ak-kosong", teks: "Belum ada profil. Buat profil Kasad dan staf; akun baru bisa dipakai sesudah ada profil."}),
+      buat);
+  }
+  async function muatProfil(id) {
+    const r = await fetch("/api/pemirsa/admin/profil/" + id).catch(() => null);
+    PF = r?.ok ? await r.json() : {galat: r ? ((await r.json().catch(() => null))?.galat || `Galat ${r.status}`) : "Jaringan putus. Coba lagi."};
+    gambarPemirsa();
+  }
   const gagalJaringan = {ok: false, status: 0, j: {galat: "jaringan putus; coba lagi"}};
-  function gambarPemirsa() { document.getElementById("akPemirsa")?.replaceWith(panelPemirsa()); }
+  function gambarPemirsa() { document.getElementById("akPemirsa")?.replaceWith(panelPemirsa()); document.querySelector("[data-pf-pin]")?.focus(); }   // PIN sekali dapat fokus supaya terbaca
 
   /* ---------- akun instansi (ringkas; kelola di /admin/instansi) dan matriks peran ---------- */
   function panelInstansi(r) {
@@ -161,6 +198,11 @@
   }
   app.addEventListener("input", e => { if (e.target.matches("[data-cari]")) { F.q = e.target.value; tunda(); } });
   app.addEventListener("submit", async e => {
+    const bf = e.target.closest("[data-pf-buat]");
+    if (bf) { e.preventDefault(); const fd = new FormData(bf), b = bf.querySelector("[type=submit]"); b.disabled = true;
+      const x = await Admin.kirim("/api/pemirsa/admin/profil-buat/" + bf.dataset.pfBuat, {golongan: fd.get("golongan"), nama: fd.get("nama"), pangkat: fd.get("pangkat"), jabatan: fd.get("jabatan"), pin: fd.get("pin") || undefined}).catch(() => gagalJaringan); b.disabled = false;
+      if (!x.ok) { bf.querySelector(".ak-galat").textContent = x.j.galat || `Gagal (${x.status})`; return; }
+      pinSekali = {nama: x.j.profil.nama, pin: x.j.pin}; return muatProfil(bf.dataset.pfBuat); }
     const pf = e.target.closest("[data-pm-buat], [data-pm-ubah]");
     if (pf) { e.preventDefault(); const fd = new FormData(pf), b = pf.querySelector("[type=submit]"), baru = pf.dataset.pmBuat; b.disabled = true;
       const x = await Admin.kirim(baru ? "/api/pemirsa/admin/buat" : "/api/pemirsa/admin/" + pf.dataset.pmUbah, baru ? {nama: fd.get("nama"), tab: fd.getAll("tab"), sandi: fd.get("sandi") || undefined} : {aksi: "ubah", tab: fd.getAll("tab")}).catch(() => gagalJaringan); b.disabled = false;
@@ -175,8 +217,17 @@
   app.addEventListener("click", async e => {
     const k = e.target.closest("[data-status]");
     if (k) { F.status = F.status === k.dataset.status ? "" : k.dataset.status; for (const x of app.querySelectorAll("[data-status]")) x.setAttribute("aria-pressed", String(x.dataset.status === F.status)); tunda(); return; }
+    const fb = e.target.closest("[data-pf-aksi]");
+    if (fb) { const pid = fb.closest("[data-pf]").dataset.pf, x = PF?.profil.find(y => y.id === pid), a = fb.dataset.pfAksi; if (!x) return;
+      let pin;
+      if (a === "cabut" && !confirm(`Cabut profil ${x.nama}? Sesinya langsung berakhir.`)) return;
+      if (a === "reset_pin") { pin = prompt(`Reset PIN ${x.nama}. PIN lama langsung tidak berlaku.\nKetik PIN baru 6 angka, atau kosongkan untuk PIN acak:`, ""); if (pin === null) return; }
+      fb.disabled = true; const r = await Admin.kirim("/api/pemirsa/admin/profil-ubah/" + pid, {aksi: a, pin: pin || undefined}).catch(() => gagalJaringan); fb.disabled = false;
+      if (!r.ok) { alert(r.j.galat || `Gagal (${r.status})`); return; }
+      pinSekali = a === "reset_pin" ? {nama: x.nama, pin: r.j.pin} : null; return muatProfil(pmProfil); }
     const pb = e.target.closest("[data-pm-aksi]");
     if (pb) { const id = pb.closest("[data-pm]").dataset.pm, p = P.pemirsa.find(x => x.id === id), a = pb.dataset.pmAksi;
+      if (a === "profil") { pmProfil = pmProfil === id ? null : id; PF = null; pinSekali = null; gambarPemirsa(); if (pmProfil) muatProfil(id); return; }
       if (a === "ubah-buka") { pmUbah = pmUbah === id ? null : id; gambarPemirsa(); return; }
       let sandi;
       if (a === "cabut") { if (!confirm(`Cabut akun pemirsa ${p.nama}? Ia langsung keluar dan tidak bisa masuk lagi.`)) return; }
@@ -192,6 +243,13 @@
     b.disabled = true; const x = await Admin.kirim("/api/staf/admin/" + id, {aksi: a}).catch(() => ({ok: false, status: 0, j: {galat: "jaringan putus; coba lagi"}})); b.disabled = false;
     if (!x.ok) { alert(x.j.galat || `Gagal (${x.status})`); return; }
     rahasia = a === "reset" ? {nama: s.nama, username: s.username, sandi: x.j.sandi} : null; muat();
+  });
+  /* foto profil TNI AD: JPEG dikirim apa adanya; Worker membuang EXIF (src/pemirsa_profil.js) */
+  app.addEventListener("change", async e => {
+    const inp = e.target.closest("[data-pf-foto]"); if (!inp?.files?.[0]) return;
+    const r = await fetch("/api/pemirsa/admin/profil-foto/" + inp.dataset.pfFoto, {method: "POST", headers: {"content-type": "image/jpeg"}, body: inp.files[0]}).catch(() => null);
+    if (!r?.ok) { alert((await r?.json().catch(() => null))?.galat || "Foto belum terunggah. Coba lagi."); return; }
+    muatProfil(pmProfil);
   });
   muat();
 })();

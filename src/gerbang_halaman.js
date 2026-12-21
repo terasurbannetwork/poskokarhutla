@@ -19,6 +19,7 @@ const awalTab = t => t === "pusdalops" ? "/bnpb/dalops" : "/" + t;
 /* murni: halaman yang dibuka pemirsa -> null (boleh) atau alamat tab pertamanya. /kompleks bagian dari Insight; /sim/K0001 = tab sim.
    Banjir ikut tab yang sama (pemilik 28 Okt 2026): /banjir/ = peta, /banjir/<tab> = tab itu, selain itu ke /banjir/<tab pertama>. */
 export function arahPemirsa(p, pathname, search = "") {
+  if (p.tab.includes("tniad")) return arahTniad(p, pathname);
   if (p.tab.includes("pusdalops") && (HALAMAN_PUSDALOPS.test(pathname) || pathname === "/" && /(^|[?&])operasi(=|&|$)/.test(search))) return null;
   const s = pathname.split("/"), banjir = s[1] === "banjir";
   const seg = (banjir ? s[2] || "peta" : s[1]) || "", tab = seg === "kompleks" ? "insight" : seg;
@@ -28,6 +29,27 @@ export function arahPemirsa(p, pathname, search = "") {
   if (banjir && tab === "monitor") return p.tab.includes("monitor") ? "/monitor?bencana=banjir" : ke;
   return tab !== "pusdalops" && p.tab.includes(tab) ? null : ke;
 }
+/* ---- Akun TNI AD (pemirsa bertab 'tniad', paket data/kajian-bnpb/akun-tniad K1-K13): lihat saja, semua bencana, tanpa saringan wilayah ----
+   Peta utama tanpa tab Dalops (K12) dan Pelaporan; semua halaman bencana aktif dengan semua tabnya (K5); /prediksi tab Besok, Tangga, Dampak; /monitor.
+   Ditulis sendiri, BUKAN salinan arahBpbd. Sebelum memilih profil (p.tanpaProfil) satu-satunya halaman = /pemirsa/profil. */
+export const TAB_TNIAD = ["peta", "operasi", "insight", "berita", "tren", "dampak", "metode", "sim", "monitor"];   // isi data-pemirsa-tab peta utama (urutan = TABS index.html)
+export const TAB_TNIAD_PREDIKSI = ["besok", "tangga", "dampak"];
+export const PROFIL_PEMIRSA = "/pemirsa/profil";
+const JALUR_AKAR_TNIAD = new RegExp(`^/(${[...TAB_TNIAD, "kompleks"].join("|")}|k/K\\d+|sim/K\\d+)/?$`);
+const POLA_BENCANA_TNIAD = ruteBencana({bencana: hidup().filter(b => b.status === "aktif" && b.rute !== "/")}).map(([re]) => re);   // termasuk /semua
+export function arahTniad(p, pathname) {
+  const j = String(pathname || "/").replace(/\/+$/, "") || "/";
+  if (p.tanpaProfil) return j === PROFIL_PEMIRSA ? null : PROFIL_PEMIRSA;
+  if (j === "/" || j === "/prediksi" || j === PROFIL_PEMIRSA || JALUR_AKAR_TNIAD.test(pathname) || POLA_BENCANA_TNIAD.some(re => re.test(pathname))) return null;
+  return "/";
+}
+/* murni: data-pemirsa-tab untuk akun TNI AD di halaman ini (null = halaman tanpa daftar tab; halaman bencana lain tampil utuh, K5) */
+export function tabTniadUntuk(pathname) {
+  const j = String(pathname || "/").replace(/\/+$/, "") || "/";
+  if (j === "/prediksi") return TAB_TNIAD_PREDIKSI;
+  return j !== "/monitor" && (j === "/" || JALUR_AKAR_TNIAD.test(pathname)) ? TAB_TNIAD : null;
+}
+
 /* ---- Akun BPBD bersesi profil (KEPUTUSAN-CAKUPAN K7, D13, D14, D17, D20, D22; Q12 dijawab K9, K11). Ditulis sendiri, BUKAN salinan arahPemirsa
    (yang mengurai segmen /banjir/): daftar jalur eksplisit. Peta utama: tab yang diizinkan dikurangi TAB_SEMBUNYI public/index.html (ringkasan, posko, informasi,
    kompleks, satelit, tentang, foto) yang tetap tersembunyi untuk semua orang; Saham tidak diizinkan. Halaman bencana aktif di registri dengan subjalur tab-nya
@@ -84,6 +106,7 @@ export const HTML_RUTE = [
   [/^\/design-system\/bnpb\/?$/, "/design-system-bnpb.html", "/design-system/bnpb"],   // sistem desain deck dan laporan BNPB
   [/^\/design-system\/sistem\/?$/, "/design-system-peta.html", "/design-system/sistem"],   // papan peta sistem: alur tiap modul dari sumber sampai layar (public/design-system-peta*)
   [/^\/peringatan\/?$/, "/peringatan.html", "/peringatan"],
+  [/^\/pemirsa\/profil\/?$/, "/pemirsa_profil.html", "/pemirsa/profil"],   // pilih profil + PIN akun TNI AD (src/pemirsa_profil.js, paket akun-tniad); terkunci: hanya sesi pemirsa tniad
   [/^\/laporan\/?$/, "/laporan.html", "/laporan"],
   [/^\/paparan\/?$/, "/paparan.html", "/paparan"],   // deck paparan rakor karhutla per provinsi (public/paparan*)
   [/^\/laporan-konsesi\/?$/, "/laporan_konsesi.html", "/laporan-konsesi"],   // laporan konsesi terbakar 2026, hanya *.workers.dev   // laporan harian karhutla (public/laporan.*)

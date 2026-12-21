@@ -28,7 +28,7 @@ uji("trigger 0116 menerima 'pusdalops', menolak tab asing; cekTab paling banyak 
   await sisip('["peta"]'); await DB.prepare("UPDATE pemirsa SET tab = '[\"pusdalops\"]' WHERE id = '0123456789abcdef'").run();
   await assert.rejects(DB.prepare("UPDATE pemirsa SET tab = '[\"admin\"]' WHERE id = '0123456789abcdef'").run(), /tab pemirsa tidak sah/);
   await DB.prepare("DELETE FROM pemirsa WHERE id = '0123456789abcdef'").run();
-  const kunci = Object.keys(TAB); assert.ok(kunci.includes("pusdalops") && kunci.length === 9);
+  const kunci = Object.keys(TAB); assert.ok(kunci.includes("pusdalops") && kunci.length === 10);   // 10 sejak tniad (0198)
   const tujuh = ["pusdalops", ...kunci.slice(0, 6)];
   assert.deepEqual(cekTab(tujuh), tujuh, "tujuh tab diterima"); assert.equal(cekTab(kunci), null, "lebih dari 7 ditolak 400, bukan galat CHECK D1"); assert.equal(cekTab(["pusdalops", "pusdalops"]), null);
 });

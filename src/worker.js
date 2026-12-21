@@ -86,10 +86,11 @@ import {RUTE_MONITOR} from "./monitor.js";
 import {layaniApiV1, RUTE_KUNCI_API} from "./api_v1.js";
 import {layaniMcp} from "./mcp.js";
 import {RUTE_AI} from "./ai.js";
-import {RUTE_PEMIRSA, bersihkanPemirsa, pemirsaSesi, arahPemirsa, hapusSesiPemirsa, cookiePemirsa} from "./pemirsa.js";
+import {RUTE_PEMIRSA, bersihkanPemirsa, pemirsaSesi, pemirsaAkun, arahPemirsa, hapusSesiPemirsa, cookiePemirsa} from "./pemirsa.js";
+import {RUTE_PEMIRSA_PROFIL, bersihkanProfilPemirsa} from "./pemirsa_profil.js";
 /* gerbang halaman (host terkunci, daftar putih, bolehHalaman) tinggal di modul daun src/gerbang_halaman.js supaya peta_situs.js dan admin_halaman.js tidak mengimpor worker.js (PS-04);
    diekspor ulang di sini untuk pengimpor lama. Tabel rute dipasang ke sana lewat pasangTabelRute. */
-import {HOST_TERKUNCI, hostTerkunci, HTML_RUTE, PUBLIK_TANPA_SESI, halamanTerkunci, perananGerbang, bolehHalaman, pasangTabelRute, arahBpbd, TAB_BPBD, tabBpbdUntuk} from "./gerbang_halaman.js";
+import {HOST_TERKUNCI, hostTerkunci, HTML_RUTE, PUBLIK_TANPA_SESI, halamanTerkunci, perananGerbang, bolehHalaman, pasangTabelRute, arahBpbd, TAB_BPBD, tabBpbdUntuk, arahTniad, tabTniadUntuk} from "./gerbang_halaman.js";
 export {HOST_TERKUNCI, hostTerkunci, HTML_RUTE, PUBLIK_TANPA_SESI, perananGerbang, bolehHalaman};
 import {RUTE_PANTAU, bersihkanPantau} from "./pantau.js";
 import {RUTE_INVENTARIS} from "./inventaris.js";
@@ -677,6 +678,7 @@ const RUTE = {
   ...RUTE_AKADEMISI,   // direktori pakar kebencanaan, hanya staf BNPB dan admin (src/akademisi.js, data di R2)
   ...RUTE_MONITOR,   // halaman staf /monitor: tanda baca peringatan, groundcheck, tindak lanjut (src/monitor.js)
   ...RUTE_PEMIRSA,   // akun pemirsa: hanya melihat tab tertentu situs Centurisk97 (src/pemirsa.js)
+  ...RUTE_PEMIRSA_PROFIL,   // akun TNI AD: pilih profil + PIN, profil dikelola Super Admin (src/pemirsa_profil.js, paket akun-tniad)
   ...RUTE_LAPOR,   // Lapor Bencana BNPB: chatbot pelaporan kejadian, tiket, meja staf, antrean PDF dan kabar untuk mesin WA (src/lapor_ai.js, migrasi 0155)
   ...RUTE_ORANG_HILANG,   // orang hilang publik: pembaca kejadian untuk penyaring bencana, di belakang OH_PUBLIK (src/orang_hilang.js, migrasi 0188, paket orang-hilang-publik)
   ...RUTE_LAPOR_DATA,   // data lanjutan BPBD: berkas, tim, objek per rumah, pengungsi, korban (src/lapor_lanjut.js, migrasi 0161, paket lapor-lanjutan)
@@ -793,7 +795,7 @@ export function catatHTML(env, req, jalur, ctx) {
 async function bacaSaja(env, req, res) {
   const ct = res.headers.get("content-type"); if (req.method !== "GET" || res.status !== 200 || ct && !/text\/html/.test(ct)) return res;   // layaniHTML lokal (aset tanpa content-type) tetap lewat; pengubah HTML tak menyentuh badan non-HTML
   const pm = await pemirsaSesi(env, req);
-  if (!pm?.tab.includes("pusdalops") || await adminOK(env, req) || await stafSesiSemua(env, req)) return res;
+  if (!(pm?.tab.includes("pusdalops") || pm?.tab.includes("tniad")) || await adminOK(env, req) || await stafSesiSemua(env, req)) return res;
   const k = new HTMLRewriter().on("html", {element: el => el.setAttribute("data-baca-saja", "")}).transform(res);
   k.headers.set("cache-control", "private, no-store"); k.headers.append("vary", "cookie");
   return k;
@@ -841,17 +843,19 @@ async function layaniHTML(req, env, ctx, url) {
      Staf hanya diperiksa bila sesi profil sah (tamu dan pemirsa tanpa kuki profil tidak menambah baca D1). */
   const bp = await sesiBpbd(env, req), pm = await pemirsaSesi(env, req), adm = !!(bp?.wilayah || pm) && await adminOK(env, req);
   const bw = bp?.wilayah && !adm && !pm && !await stafSesiSemua(env, req) ? bp.wilayah : null, bTab = bw ? tabBpbdUntuk(jalur, bw.tingkat)?.join(",") ?? null : null;   // peta utama, halaman bencana, /prediksi (KEPUTUSAN-CAKUPAN K9, D13)
-  const pmTab = pm && !adm ? [...new Set(pm.tab.flatMap(t => t === "pusdalops" ? ["peta", "operasi"] : [t]))].join(",") : null;   // pusdalops = peta utama + tab Operasi lapangan (/?operasi); index.html tidak perlu tahu tab ini
+  const tni = !!pm && !adm && pm.tab.includes("tniad");   // akun TNI AD: daftar tab per halaman (paket akun-tniad), halaman bencana lain tampil utuh
+  const pmTab = pm && !adm ? (tni ? tabTniadUntuk(jalur)?.join(",") ?? null : [...new Set(pm.tab.flatMap(t => t === "pusdalops" ? ["peta", "operasi"] : [t]))].join(",")) : null;   // pusdalops = peta utama + tab Operasi lapangan (/?operasi); index.html tidak perlu tahu tab ini
   /* merek: semua berkas sudah bertulisan "Centurisk97" di sumbernya (pemilik, 26 Okt 2026), jadi tidak ada penulisan ulang merek per alamat */
   const keluaran = new HTMLRewriter().on("html", {element: el => {
     if (a) { el.setAttribute("data-pb-online", String(a.online)); el.setAttribute("data-pb-tampil", String(a.tampilan)); }
     if (situsW) el.setAttribute("data-situs", "w");
     if (pmTab) el.setAttribute("data-pemirsa-tab", pmTab);
+    if (tni) el.setAttribute("data-tniad", "");
     if (bw) el.setAttribute("data-bpbd-wilayah", JSON.stringify(bw));
     if (bTab) el.setAttribute("data-bpbd-tab", bTab);
   }}).transform(aset);
   /* HTML per orang (pemirsa) dan di balik login (host terkunci): jangan disimpan cache bersama */
-  if (pmTab || bw || (hostTerkunci(url.hostname) && !docs) || jalur === "/uji-lapangan") { keluaran.headers.set("cache-control", "private, no-store"); keluaran.headers.append("vary", "cookie"); }
+  if (pmTab || tni || bw || (hostTerkunci(url.hostname) && !docs) || jalur === "/uji-lapangan") { keluaran.headers.set("cache-control", "private, no-store"); keluaran.headers.append("vary", "cookie"); }
   if (bw) keluaran.headers.delete("etag");   // HTML beratribut per orang di host mana pun: tanpa ETag, supaya tidak divalidasi ulang untuk pengunjung lain (D7)
   /* /petugas dan /petugas/panel memuat data pribadi: CSP ketat (tanpa skrip/gaya inline; aset sendiri + Google Fonts) dan tanpa referrer; kode pribadi ada di fragmen #k= */
   if (jalur === "/lapor/h" || jalur === "/lapor/hilang") { keluaran.headers.set("cache-control", "private, no-store"); keluaran.headers.set("x-robots-tag", "noindex, nofollow"); keluaran.headers.set("referrer-policy", "no-referrer"); }   // orang hilang publik (OH-09): token profil ada di jalur /lapor/h/<token>; noindex dari header Worker, bukan hanya meta
@@ -995,15 +999,21 @@ const W = {
     /* /uji-lapangan (evaluasi internal): admin ATAU pemirsa di SEMUA host; pemirsa tidak dialihkan ke tab pertamanya oleh gerbang di bawah */
     let ujiOK = false;
     if (/^\/uji-lapangan\/?$/.test(url.pathname) && (req.method === "GET" || req.method === "HEAD")) {
-      if (!await adminOK(env, req) && !await pemirsaSesi(env, req)) return new Response(null, {status: 303, headers: {location: "/masuk?ke=" + encodeURIComponent(url.pathname), "cache-control": "no-store"}});
+      const pu = await adminOK(env, req) ? true : await pemirsaSesi(env, req);
+      if (!pu) return new Response(null, {status: 303, headers: {location: "/masuk?ke=" + encodeURIComponent(url.pathname), "cache-control": "no-store"}});
+      if (pu.tab?.includes("tniad")) return new Response(null, {status: 303, headers: {location: "/", "cache-control": "no-store"}});   // evaluasi internal bukan halaman akun TNI AD (paket akun-tniad)
       ujiOK = true;
     }
     if (!ujiOK && hostTerkunci(url.hostname) && (req.method === "GET" || req.method === "HEAD") && halamanTerkunci(url) && !await adminOK(env, req)
       && !await stafPeran(env, req, perananGerbang(url.pathname))) {   // operator command center (sesi staf) melihat semua halaman terkunci, GET/HEAD saja; staf berperan Direktori (P_AKADEMISI) membuka /direktori saja
       /* akun pemirsa (src/pemirsa.js): hanya tab miliknya; halaman lain dialihkan ke tab pertamanya */
       /* akun BPBD bersesi profil (KEPUTUSAN-CAKUPAN K7, D17): halaman di HALAMAN_BPBD lolos, halaman terkunci lain 303 ke /instansi; sesi profil tidak sah = perilaku lama */
-      const p = await pemirsaSesi(env, req), b = p ? null : await sesiBpbd(env, req);
-      const ke = p ? arahPemirsa(p, url.pathname, url.search) : b ? (b.wilayah ? arahBpbd(url.pathname, b.wilayah.tingkat) : "/instansi") : "/masuk?ke=" + encodeURIComponent(url.pathname + url.search);
+      const p = await pemirsaSesi(env, req), pt = p ? null : await pemirsaAkun(env, req), b = p || pt ? null : await sesiBpbd(env, req);
+      if (pt?.tab.includes("tniad")) {   // akun TNI AD sebelum memilih profil dan PIN: hanya /pemirsa/profil (paket akun-tniad)
+        const ke = arahTniad({tanpaProfil: true}, url.pathname);
+        if (ke) return new Response(null, {status: 303, headers: {location: ke, "cache-control": "no-store"}});
+      }
+      const ke = pt?.tab.includes("tniad") ? null : p ? arahPemirsa(p, url.pathname, url.search) : b ? (b.wilayah ? arahBpbd(url.pathname, b.wilayah.tingkat) : "/instansi") : "/masuk?ke=" + encodeURIComponent(url.pathname + url.search);
       if (ke) return p ? new Response(null, {status: 303, headers: {location: ke, "cache-control": "no-store"}}) : hapusProfilBasi(req, new Response(null, {status: 303, headers: {location: ke, "cache-control": "no-store"}}));
     }
     const r = await rute(env, req, url, ctx); if (r) return bacaSaja(env, req, pasangKeluar(req, url, r));
@@ -1106,6 +1116,7 @@ async function bersihSemua(env, sekarang) {
     try { console.log("lapor", JSON.stringify(await bersihkanLapor(env, sekarang))); } catch (e) { console.error("lapor", e?.message); }   // multipart video Lapor yang 24 jam tanpa bagian baru (D90); migrasi 0158 belum jalan = dilewati
     try { await bersihkanStaf(env, Date.now()); await bersihkanPantau(env, Date.now()); } catch (e) { console.error("pantau", e?.message); }   // migrasi 0030 belum jalan = cron lain tetap jalan
     try { await bersihkanPemirsa(env, Date.now()); } catch (e) { console.error("pemirsa", e?.message); }
+    try { await bersihkanProfilPemirsa(env, Date.now()); } catch (e) { console.error("pemirsa profil", e?.message); }
     try { await bersihkanCc(env, sekarang); } catch (e) { console.error("command center", e?.message); }   // migrasi 0099 belum jalan = cron lain tetap jalan; sekali sehari (jam 04 UTC): jejak/status > 2 tahun, kehadiran > 30 hari
     try { await bersihkanInstansi(env, Date.now()); } catch (e) { console.error("instansi", e?.message); }   // migrasi 0029 belum jalan = cron lain tetap jalan
     try { await bersihkanPosko(env, Date.now()); } catch (e) { console.error("posko", e?.message); }   // migrasi 0018 belum jalan = cron lain tetap jalan

@@ -67,4 +67,9 @@
 .db-std .ak-matriks td:first-child{white-space:nowrap}
 .db-std .ak-tabel:not(.ak-matriks) td:nth-child(6) small,.ak-tabel-pm td:nth-child(3) small{white-space:nowrap}
 
-.ak-td-aksi{text-align:center;white-space:nowrap}
+.ak-td-aksi{text-align:center;white-space:nowrap}/* profil akun TNI AD (paket akun-tniad): foto bulat kecil, input berkas tersembunyi di balik ikon (label tetap bisa difokus lewat input) */
+.ak-pf{display:grid;gap:12px}
+.ak-pf-foto{width:40px;height:40px;border-radius:999px;object-fit:cover;box-shadow:0 0 0 1px var(--line);display:block}
+.ak-pf-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.db-ik{position:relative}
+label.db-ik:focus-within{outline:2px solid var(--brand2);outline-offset:2px}
