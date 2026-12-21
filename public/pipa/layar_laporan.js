@@ -138,7 +138,7 @@ function muatGaya() {
     document.head.append(l);
     setTimeout(ok, 1500);
   });
-  return Promise.all([pasangLink("/inti/kartu.css", "kartu"), pasangLink("/pipa/layar_laporan.css?v=1", "laporan")]);
+  return Promise.all([pasangLink("/inti/kartu.css", "kartu"), pasangLink("/pipa/layar_laporan.css?v=2", "laporan")]);
 }
 const jeda = () => new Promise(r => setTimeout(r, 0));
 const getTeks = async (url, sinyal) => {

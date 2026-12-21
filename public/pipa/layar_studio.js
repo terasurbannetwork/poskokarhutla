@@ -525,7 +525,7 @@ function muatGaya() {
     l.rel = "stylesheet"; l.href = href; l.dataset.sp = id; l.onload = l.onerror = () => ok();
     document.head.append(l); setTimeout(ok, 1500);
   });
-  return Promise.all([satu("hitung", "/pipa/layar_hitung.css?v=1"), satu("studio", `/pipa/layar_studio.css?v=${VERSI_STUDIO}`)]);
+  return Promise.all([satu("hitung", "/pipa/layar_hitung.css?v=2"), satu("studio", `/pipa/layar_studio.css?v=${VERSI_STUDIO}`)]);
 }
 function muatMesin() {
   if (globalThis.KarhutlaEngine) return Promise.resolve();

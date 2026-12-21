@@ -291,7 +291,7 @@ const el = (tag, kelas, teks) => { const e = document.createElement(tag); if (ke
 function muatGaya() {
   return new Promise(ok => {
     if (document.querySelector('link[data-sp="ab"]')) return ok();
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/pipa/layar_ab.css?v=1"; l.dataset.sp = "ab";
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/pipa/layar_ab.css?v=2"; l.dataset.sp = "ab";
     l.onload = l.onerror = () => ok(); document.head.append(l); setTimeout(ok, 1500);
   });
 }

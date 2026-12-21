@@ -285,7 +285,7 @@ function muatGaya() {
   return new Promise(ok => {
     if (document.querySelector('link[data-sp="hitung"]')) return ok();
     const l = document.createElement("link");
-    l.rel = "stylesheet"; l.href = "/pipa/layar_hitung.css?v=1"; l.dataset.sp = "hitung";
+    l.rel = "stylesheet"; l.href = "/pipa/layar_hitung.css?v=2"; l.dataset.sp = "hitung";
     l.onload = l.onerror = () => ok();
     document.head.append(l);
     setTimeout(ok, 1500);

@@ -210,7 +210,7 @@ export function sesuaikanForm(f) {
 export function muatGaya() {
   return new Promise(ok => {
     if (document.querySelector('link[data-sp="aset"]')) return ok();
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/pipa/layar_aset.css?v=1"; l.dataset.sp = "aset";
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/pipa/layar_aset.css?v=2"; l.dataset.sp = "aset";
     l.onload = l.onerror = () => ok(); document.head.append(l); setTimeout(ok, 1500);
   });
 }

@@ -22,7 +22,7 @@ export function lepas() {
 function muatGaya() {
   return new Promise(ok => {
     if (document.querySelector('link[data-sp="kunjungan"]')) return ok();
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/pipa/layar_kunjungan.css?v=1"; l.dataset.sp = "kunjungan";
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/pipa/layar_kunjungan.css?v=2"; l.dataset.sp = "kunjungan";
     l.onload = l.onerror = () => ok(); document.head.append(l); setTimeout(ok, 1500);
   });
 }
