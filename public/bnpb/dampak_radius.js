@@ -16,7 +16,7 @@
   }
   /* radius unik terurut, 0 < km <= 50 (batas proksi) */
   const rapikan = ks => [...new Set(ks.filter(k => typeof k === "number" && k > 0 && k <= 50))].sort((a, b) => a - b);
-  function tabel(lat, lon, radius, {larangan = null, judul = true, kaki = true, kelasTabel = "ad-tabel dl-tabel", kelasWadah = "ad-tabel-wadah dl-tabel-wadah"} = {}) {
+  function tabel(lat, lon, radius, {larangan = null, judul = true, kaki = true, kelasTabel = "adm-tabel dl-tabel", kelasWadah = "adm-tabel-wadah dl-tabel-wadah"} = {}) {
     const ks = rapikan(radius), wadah = el("div", "dr-wadah");
     if (typeof lat !== "number" || typeof lon !== "number" || !ks.length) return wadah;
     const SUMBER = "Sumber: InaRISK BNPB, kueri spasial; angka dari titik pusat.";

@@ -24,14 +24,14 @@
   }
 
   const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-  /* batang harian: SVG + tooltip .ad-tip (admin.css, sama dengan grafik Statistik). Sorot atau fokus batang = tanggal, biaya, porsi bulan;
+  /* batang harian: SVG + tooltip .adm-tip (admin.css, sama dengan grafik Statistik). Sorot atau fokus batang = tanggal, biaya, porsi bulan;
      batang berisi diberi angka di atasnya supaya terbaca tanpa disorot. Tiap batang bisa difokus keyboard (aria-label = isi tooltip). */
   function grafik(hari, bulanIni, totalBulan) {
     const W = 900, H = 220, kiri = 44, bawah = 24, atas = 22, maks = Math.max(...hari.map(d => d.usd), 0.01);
     const langkah = [0.5, 1, 2, 5, 10, 20, 25, 50, 100].find(x => maks / x <= 5) || 200, puncak = Math.ceil(maks / langkah) * langkah;
     const lebar = (W - kiri) / hari.length, y = v => atas + (H - atas - bawah) * (1 - v / puncak);
     const g = s("svg", {viewBox: `0 0 ${W} ${H}`, class: "bb-grafik", role: "group", "aria-label": `Pemakaian harian ${hari.length} hari terakhir, tertinggi ${dolar(maks)}`});
-    const tip = h("div", {class: "ad-tip bb-tip", hidden: true, "aria-hidden": "true"}), wadah = h("div", {class: "bb-grafik-wadah"}, g, tip);
+    const tip = h("div", {class: "adm-tip bb-tip", hidden: true, "aria-hidden": "true"}), wadah = h("div", {class: "bb-grafik-wadah"}, g, tip);
     for (let v = 0; v <= puncak + 1e-9; v += langkah) {
       g.append(s("line", {x1: kiri, x2: W, y1: y(v), y2: y(v), class: "bb-kisi"}));
       const t = s("text", {x: kiri - 6, y: y(v) + 4, class: "bb-sumbu", "text-anchor": "end"}); t.textContent = dolar(v).replace(",00", ""); g.append(t);

@@ -47,7 +47,7 @@
       h("td", null, x.baru ? h("span", {class: "dl-tag dl-tag-merah", teks: F(x.baru)}) : "–"),
       h("td", {teks: LABEL[x.status] || x.status}), h("td", {teks: jam(x.akhir)}),
       h("td", null, h("a", {href: "/lapor/meja#daftar", teks: "Buka meja"})))));
-    wadah.replaceChildren(h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, h("table", {class: "ad-tabel dl-tabel"}, h("thead", null, h("tr", null, ...th)), tb)),
+    wadah.replaceChildren(h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, h("table", {class: "adm-tabel dl-tabel"}, h("thead", null, h("tr", null, ...th)), tb)),
       g.length > MAKS ? h("p", {class: "dl-redup", teks: `${F(g.length - MAKS)} kelompok lain ada di Meja Laporan.`}) : "");
   }
   const api = {kelompok, isi, JENIS};

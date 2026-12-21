@@ -1,4 +1,4 @@
-/* Meja Pantau (/admin/pantau): ponsel dulu, lalu desktop. Token, tombol bulat (.ad-bulat), tabel dasar dari admin.css; gaya kartu/pil mengikuti /bnpb (bnpb.css, meja.css). */
+/* Meja Pantau (/admin/pantau): ponsel dulu, lalu desktop. Token, tombol bulat (.adm-bulat), tabel dasar dari admin.css; gaya kartu/pil mengikuti /bnpb (bnpb.css, meja.css). */
 .pt-pesan{margin:0;font-weight:700;font-size:13px;min-height:1.2em}.pt-pesan.ok{color:var(--c4)}.pt-pesan.galat{color:var(--c1)}
 .pt-redup{color:var(--ink2);font-size:12.5px}
 .pt-orang{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;font-weight:700}
@@ -53,7 +53,7 @@
 .pt-kosong{background:var(--card);border-radius:16px;box-shadow:var(--bayang);padding:24px 16px}
 .pt-ringkas>:last-child:nth-child(odd){grid-column:1/-1}@media (min-width:720px){.pt-ringkas>:last-child:nth-child(odd){grid-column:auto}}
 /* desktop lebar: halaman melebar seperti /bnpb dan kartu butir mengisi 2 sampai 3 kolom (satu butir tidak lagi tinggal sebagai kolom sempit) */
-@media (min-width:1100px){.ad-wrap:has(.pt-isi){max-width:1440px}.pt-daftar{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.pt-ringkas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.adm-wrap:has(.pt-isi){max-width:1440px}.pt-daftar{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.pt-ringkas{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:720px) and (max-width:1099px){.pt-daftar{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}}
 /* tombol tagih: label ringkas di atas, nama di bawah dipotong titik tiga; tidak pernah melebar melewati kartu (375 px) */
 .pt-btn.wa{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;max-width:100%;min-width:0;padding:5px 13px}
@@ -87,7 +87,7 @@
 .pt-kel .ex-jd>h3 svg{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .pt-kel .pt-hitung{order:2;background:#fff;color:#0b2545;font-size:.75rem}
 .pt-kel .ex-jd>.pt-pil{order:2}
-.pt-wadah.ad-tabel-wadah{padding:0;border-radius:0;box-shadow:none;background:none}
+.pt-wadah.adm-tabel-wadah{padding:0;border-radius:0;box-shadow:none;background:none}
 .pt-tabel2{font-size:.8125rem}
 .pt-tabel2 th{text-align:center;white-space:nowrap}
 .pt-tabel2 td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}

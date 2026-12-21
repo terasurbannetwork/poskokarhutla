@@ -108,9 +108,9 @@ export async function pasang(akar, konteks) {
   const st = {jenis: new Set(Object.keys(JENIS)), dari: "", sampai: "", meleset: false, urut: "t_tiba", turun: true, hal: 0, log: []};
   akar.innerHTML = `<h1 class="sp-judul">Rekap time-motion</h1>
     <div class="sp-kontrol" role="group" aria-label="Penyaring log">
-      <div class="sp-chips" role="group" aria-label="Jenis">${Object.entries(JENIS).map(([k, n]) => `<button type="button" class="ad-chip" data-jenis="${k}" aria-pressed="true">${n}</button>`).join("")}<button type="button" class="ad-chip" data-meleset aria-pressed="false">Hanya jam meleset</button></div>
+      <div class="sp-chips" role="group" aria-label="Jenis">${Object.entries(JENIS).map(([k, n]) => `<button type="button" class="adm-chip" data-jenis="${k}" aria-pressed="true">${n}</button>`).join("")}<button type="button" class="adm-chip" data-meleset aria-pressed="false">Hanya jam meleset</button></div>
       <label class="sp-tgl">Dari ${tanggalHtml({label: "Dari", atribut: 'data-tgl="dari"'})}</label><label class="sp-tgl">Sampai ${tanggalHtml({label: "Sampai", atribut: 'data-tgl="sampai"'})}</label>
-      <a class="ad-tombol" data-csv href="/api/sippa/log.csv">Unduh CSV</a></div>
+      <a class="adm-tombol" data-csv href="/api/sippa/log.csv">Unduh CSV</a></div>
     <div id="sp-log-isi"></div>
     <section class="sp-jejak" aria-labelledby="sp-selang-judul"><h2 class="sp-sub" id="sp-selang-judul">Selang pendek lawan panjang</h2><div id="sp-selang-isi" aria-live="polite"></div></section>
     <section class="sp-jejak" aria-labelledby="sp-jejak-judul"><h2 class="sp-sub" id="sp-jejak-judul">Jejak keputusan dan perubahan</h2>
@@ -136,8 +136,8 @@ export async function pasang(akar, konteks) {
     isi.innerHTML = `<section class="sp-kisi k3" aria-label="Rekap per kelas medan">${KELAS.map(k => kartuKelas(k, rek[k], per)).join("")}</section>
       <article class="ex"><header class="ex-hd"><span class="ex-ey">Time-motion</span><div class="ex-jd"><h3>Tiba sampai air mengalir per ulangan, jam</h3></div></header>
       <div class="ex-bd">${grafikTitik(rek)}</div><footer class="ex-ft"><span class="ex-leg"><span><i class="sp-pj"></i>ambang G3 p50 (garis), p90 (putus)</span><span><i class="sp-pj sp-pj-h"></i>hipotesis Studio Kelas I</span></span><em>Sumber: log gelar lapangan, ${perTeks(per)}; ambang asumsi kebijakan, hipotesis Studio belum diuji</em></footer></article>
-      <div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Log gelar</caption><thead><tr>${KOLOM.map(([k, n]) => `<th scope="col"><button type="button" data-k="${k}" aria-label="Urutkan menurut ${n}">${n}<i>${st.urut === k ? (st.turun ? "↓" : "↑") : ""}</i></button></th>`).join("")}</tr></thead>
-      <tbody>${potong.length ? potong.map(barisTabel).join("") : `<tr><td colspan="${KOLOM.length}"><p class="ad-kosong">Tidak ada log yang cocok dengan penyaring.</p></td></tr>`}</tbody></table></div>${paginasi(hal, urut.length, PER_HAL, "log")}`;
+      <div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Log gelar</caption><thead><tr>${KOLOM.map(([k, n]) => `<th scope="col"><button type="button" data-k="${k}" aria-label="Urutkan menurut ${n}">${n}<i>${st.urut === k ? (st.turun ? "↓" : "↑") : ""}</i></button></th>`).join("")}</tr></thead>
+      <tbody>${potong.length ? potong.map(barisTabel).join("") : `<tr><td colspan="${KOLOM.length}"><p class="adm-kosong">Tidak ada log yang cocok dengan penyaring.</p></td></tr>`}</tbody></table></div>${paginasi(hal, urut.length, PER_HAL, "log")}`;
     const th = isi.querySelector("thead tr");
     pengurutKepala(st, th, jadwalkanGambar);
     akar.querySelector("#sp-selang-isi").innerHTML = selangHtml(bandingSelang(rows));

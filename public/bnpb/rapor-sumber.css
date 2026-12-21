@@ -9,21 +9,21 @@
 .rs-seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--c5) 16%,transparent);border-color:color-mix(in srgb,var(--c5) 55%,transparent)}
 .rs-seg svg{width:14px;height:14px}
 .rs-tabel{overflow-x:auto}
-.rs-tabel .ad-tabel td{white-space:nowrap}
-.rs-tabel .ad-tabel td.n{text-align:center;font-variant-numeric:tabular-nums}
-.rs-tabel .ad-tabel td:first-child{font-weight:700}
-.rs-tabel .ad-tabel th{text-align:center}
+.rs-tabel .adm-tabel td{white-space:nowrap}
+.rs-tabel .adm-tabel td.n{text-align:center;font-variant-numeric:tabular-nums}
+.rs-tabel .adm-tabel td:first-child{font-weight:700}
+.rs-tabel .adm-tabel th{text-align:center}
 .rs-daftar{margin:0;padding-left:18px;color:var(--ink2);font-size:0.812rem;display:grid;gap:4px}
 .rs-kosong{color:var(--ink2);font-weight:600;padding:8px 2px}
 @media (max-width:640px){
-  .rs-tabel.ad-tabel-wadah{background:var(--card);padding:0}
-  .rs-tabel .ad-tabel{display:table}.rs-tabel .ad-tabel thead{display:table-header-group}.rs-tabel .ad-tabel tbody{display:table-row-group}
-  .rs-tabel .ad-tabel tr{display:table-row;background:none;border-radius:0;padding:0;box-shadow:none}
-  .rs-tabel .ad-tabel td{display:table-cell;padding:9px 12px}.rs-tabel .ad-tabel td::before{content:none}
-  .rs-tabel .ad-tabel thead tr{background:var(--gradien)}
+  .rs-tabel.adm-tabel-wadah{background:var(--card);padding:0}
+  .rs-tabel .adm-tabel{display:table}.rs-tabel .adm-tabel thead{display:table-header-group}.rs-tabel .adm-tabel tbody{display:table-row-group}
+  .rs-tabel .adm-tabel tr{display:table-row;background:none;border-radius:0;padding:0;box-shadow:none}
+  .rs-tabel .adm-tabel td{display:table-cell;padding:9px 12px}.rs-tabel .adm-tabel td::before{content:none}
+  .rs-tabel .adm-tabel thead tr{background:var(--gradien)}
 }
 /* tabel rapor muat tanpa geser di layar Banding sumber data (panel kiri): sel rapat, kepala dua baris */
-.db-kanan .rs-tabel .ad-tabel{font-size:.75rem;min-width:0;width:100%}
-.db-kanan .rs-tabel .ad-tabel th,.db-kanan .rs-tabel .ad-tabel td{padding:6px 5px}
-.db-kanan .rs-tabel .ad-tabel th{white-space:normal;line-height:1.2}
+.db-kanan .rs-tabel .adm-tabel{font-size:.75rem;min-width:0;width:100%}
+.db-kanan .rs-tabel .adm-tabel th,.db-kanan .rs-tabel .adm-tabel td{padding:6px 5px}
+.db-kanan .rs-tabel .adm-tabel th{white-space:normal;line-height:1.2}
 .db-kanan .rs-tabel .bn-pil{white-space:nowrap;font-size:.6875rem}

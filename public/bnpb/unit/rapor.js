@@ -61,7 +61,7 @@
   function tabel(k) {
     const ko = k.kolom || [], ba = k.baris || [];
     if (!ko.length) return "";
-    if (!ba.length) return `<p class="ad-kosong">${svg("kosong")}Belum ada data.</p>`;
+    if (!ba.length) return `<p class="adm-kosong">${svg("kosong")}Belum ada data.</p>`;
     const th = ko.map(c => `<th scope="col"${c.title ? ` title="${esc(c.title)}"` : ""}>${esc(c.label)}</th>`).join("");
     const sel = (b, c, i) => {
       const v = b[c.k], lbl = ` data-label="${esc(c.label)}"`;
@@ -71,14 +71,14 @@
       const u = c.tautan && b[c.tautan], t = v == null || v === "" ? "–" : lokal(u) ? `<a href="${esc(u)}">${esc(v)}</a>` : esc(v);
       return i === 0 ? `<th scope="row"${lbl}>${t}</th>` : `<td${lbl}>${t}</td>`;
     };
-    return `<div class="ad-tabel-wadah ex-tabel" role="region" tabindex="0" aria-labelledby="${esc(k.id)}-j"><table class="ad-tabel"><thead><tr>${th}</tr></thead><tbody>${
+    return `<div class="adm-tabel-wadah ex-tabel" role="region" tabindex="0" aria-labelledby="${esc(k.id)}-j"><table class="adm-tabel"><thead><tr>${th}</tr></thead><tbody>${
       ba.map(b => `<tr>${ko.map((c, i) => sel(b, c, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
 
   const lokal = u => typeof u === "string" && /^\/(?!\/)[A-Za-z0-9/_.\-]*(#[A-Za-z0-9=&%_.\-]*)?$/.test(u);
   function aksi(k) {
-    const a = (k.tautan || []).filter(t => lokal(t[0])).map(([u, t]) => `<a class="ad-tombol kecil" href="${esc(u)}">${svg("panah")}${esc(t)}</a>`);
-    if (k.unduh && (k.kolom || []).length && (k.baris || []).length) a.push(`<button type="button" class="ad-tombol kecil" data-unduh="${esc(k.id)}">${svg("unduh")}Unduh CSV</button>`);
+    const a = (k.tautan || []).filter(t => lokal(t[0])).map(([u, t]) => `<a class="adm-tombol kecil" href="${esc(u)}">${svg("panah")}${esc(t)}</a>`);
+    if (k.unduh && (k.kolom || []).length && (k.baris || []).length) a.push(`<button type="button" class="adm-tombol kecil" data-unduh="${esc(k.id)}">${svg("unduh")}Unduh CSV</button>`);
     return a.length ? `<div class="un-aksi">${a.join("")}</div>` : "";
   }
   /* CSV: pemisah koma, SEMUA sel dikutip; awalan rumus = + - @ tab CR di awal sel atau sesudah ";" (Excel Indonesia memakai ";"
@@ -100,10 +100,10 @@
 
   function html(k, b, sekarang = Date.now()) {
     const id = esc(k.id), per = pilPer(b, sekarang);
-    const isi = [per.basi ? `<p class="ad-spanduk" role="status">Data belum diperbarui sejak batas waktunya; angka di bawah adalah angka terakhir.</p>` : "", ringkas(k), tabel(k)].join("");
+    const isi = [per.basi ? `<p class="adm-spanduk" role="status">Data belum diperbarui sejak batas waktunya; angka di bawah adalah angka terakhir.</p>` : "", ringkas(k), tabel(k)].join("");
     return `<section class="ex ex-std" id="${id}" aria-labelledby="${id}-j"><header class="ex-hd"><div class="ex-pl"><span class="ex-ey">${esc(k.pil)}</span>${pilLabel(k)}${per.pil}</div>` +
       `<div class="ex-jd"><h3 id="${id}-j">${svg(k.ikon)}${esc(k.judul)}</h3>${aksi(k)}</div></header>` +
-      `<div class="ex-bd">${isi || `<p class="ad-kosong">${svg("kosong")}Belum ada data.</p>`}</div></section>`;
+      `<div class="ex-bd">${isi || `<p class="adm-kosong">${svg("kosong")}Belum ada data.</p>`}</div></section>`;
   }
   function render(k, b, sekarang) {
     const t = document.createElement("template");

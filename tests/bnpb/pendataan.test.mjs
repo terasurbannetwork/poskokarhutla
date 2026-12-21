@@ -82,7 +82,7 @@ else {
   });
 
   test("daftar dengan unit Lainnya mengirim unit_lain, lalu tampil pesan menunggu", async () => {
-    await tab.klikTeks(".ad-tabs button", "^Daftar akun$"); await tab.tunggu("select[name=unit]");
+    await tab.klikTeks(".adm-tabs button", "^Daftar akun$"); await tab.tunggu("select[name=unit]");
     assert.equal(await tab.eval("document.querySelector('input[name=unit_lain]').closest('label').hidden"), true);
     for (const [n, v] of [["nama", "Citra Uji"], ["jabatan", "Analis"], ["email", "c@x.id"], ["wa", "08123456789"], ["username", "citra123"], ["sandi", "rahasia-panjang-1"]]) await isiTeks(`[name=${n}]`, v);
     await tab.pilih("select[name=unit]", "lainnya");
@@ -100,7 +100,7 @@ else {
     await tab.klik(".pd-auth form button[type=submit]"); await tab.tunggu(".pd-kepala");
     const t = await tab.eval("document.querySelector('.pd-kepala').innerText");
     assert.match(t, /Budi Uji/); assert.match(t, /Pusdatin/); assert.match(t, /Keluar/); assert.match(t, /Ganti sandi/);
-    assert.deepEqual(await tab.eval("[...document.querySelectorAll('.ad-tabs button')].map(b => b.innerText.replace(/\\s+/g, ' '))"), ["Data dan dokumen 0", "Aplikasi 0", "Kebutuhan dan kendala 0"]);
+    assert.deepEqual(await tab.eval("[...document.querySelectorAll('.adm-tabs button')].map(b => b.innerText.replace(/\\s+/g, ' '))"), ["Data dan dokumen 0", "Aplikasi 0", "Kebutuhan dan kendala 0"]);
     await bersih("masuk berhasil");
   });
 
@@ -117,7 +117,7 @@ else {
   });
 
   test("form Data: semua label KOLOM.data, Lainnya, syarat langsung, kirim tanpa wajib menandai kolom", async () => {
-    await tab.klikTeks(".pd-isi .ad-tombol", "^Tambah$"); await tab.tunggu("dialog[open] .pd-form");
+    await tab.klikTeks(".pd-isi .adm-tombol", "^Tambah$"); await tab.tunggu("dialog[open] .pd-form");
     const teks = await lihatDlg("d.textContent");
     for (const c of KOLOM.data) assert.ok(teks.includes(c.label), `label hilang: ${c.label}`);
     assert.equal(await lihatDlg("d.querySelectorAll('.pd-kolom').length"), KOLOM.data.length);
@@ -141,7 +141,7 @@ else {
     await bersih("form data"); await tanpaGulirSamping("form data");
     /* kirim kosong: kolom wajib pertama ditandai, tidak ada POST isian */
     const sebelum = S.log.filter(x => x.p === "/api/pendataan/isian").length;
-    await dlgKlik(".pd-dlg-kaki .ad-tombol.utama");
+    await dlgKlik(".pd-dlg-kaki .adm-tombol.utama");
     assert.equal(await lihatDlg("d.querySelector('.pd-kolom.galat')?.dataset.k"), "nama");
     assert.match(await lihatDlg("d.querySelector('.bn-pesan').textContent"), /Nama data, dokumen, atau laporan wajib diisi/);
     assert.equal(S.log.filter(x => x.p === "/api/pendataan/isian").length, sebelum);
@@ -149,7 +149,7 @@ else {
 
   test("simpan draf, unggah berkas, tutup dengan perubahan memunculkan konfirmasi", async () => {
     await isiTeks("#pd-data-nama", "Rekap korban uji");
-    await dlgKlik(".pd-dlg-kaki .ad-tombol:not(.utama)");   // Simpan draf
+    await dlgKlik(".pd-dlg-kaki .adm-tombol:not(.utama)");   // Simpan draf
     await tab.tungguFungsi(("/Draf tersimpan/.test(document.querySelector('dialog[open] .bn-pesan').textContent)"));
     const d = S.log.filter(x => x.p === "/api/pendataan/isian").pop();
     assert.equal(d.body.kirim, false); assert.equal(d.body.jenis, "data"); assert.equal(d.body.isi.nama, "Rekap korban uji");
@@ -163,21 +163,21 @@ else {
     await isiTeks("#pd-data-nama", "Rekap korban uji ubah");
     await dlgKlik(".pd-dlg-kepala button"); await tab.tungguFungsi("document.querySelectorAll('dialog').length === 2");
     assert.match(await tab.eval("[...document.querySelectorAll('dialog')].pop().textContent"), /belum tersimpan/);
-    await tab.eval("[...document.querySelectorAll('dialog')].pop().querySelector('.ad-tombol:not(.utama)').click()");   // Batal: form tetap
+    await tab.eval("[...document.querySelectorAll('dialog')].pop().querySelector('.adm-tombol:not(.utama)').click()");   // Batal: form tetap
     await tab.tungguFungsi("document.querySelectorAll('dialog').length === 1");
     await dlgKlik(".pd-dlg-kepala button"); await tab.tungguFungsi("document.querySelectorAll('dialog').length === 2");
-    await tab.eval("[...document.querySelectorAll('dialog')].pop().querySelector('.ad-tombol.utama').click()");   // Tutup tanpa menyimpan
+    await tab.eval("[...document.querySelectorAll('dialog')].pop().querySelector('.adm-tombol.utama').click()");   // Tutup tanpa menyimpan
     await tab.tungguFungsi("document.querySelectorAll('dialog').length === 0");
     await tab.tungguFungsi("/Rekap korban uji/.test(document.querySelector('.pd-isi').innerText) && /Draf/.test(document.querySelector('.pd-isi').innerText)");
-    assert.match(await tab.eval("document.querySelectorAll('.ad-tabs b')[0].textContent"), /^1$/);
+    assert.match(await tab.eval("document.querySelectorAll('.adm-tabs b')[0].textContent"), /^1$/);
     await bersih("sesudah draf"); await tanpaGulirSamping("tabel data");
   });
 
   test("tab Aplikasi dirender dari KOLOM.aplikasi; tab umum satu form langsung tanpa tabel", async () => {
-    await tab.klikTeks(".ad-tabs button", "^Aplikasi"); await tab.klikTeks(".pd-isi .ad-tombol", "^Tambah$"); await tab.tunggu("dialog[open] .pd-form");
+    await tab.klikTeks(".adm-tabs button", "^Aplikasi"); await tab.klikTeks(".pd-isi .adm-tombol", "^Tambah$"); await tab.tunggu("dialog[open] .pd-form");
     const teks = await lihatDlg("d.textContent"); for (const c of KOLOM.aplikasi) assert.ok(teks.includes(c.label), `label aplikasi hilang: ${c.label}`);
     await dlgKlik(".pd-dlg-kepala button"); await tab.tungguFungsi("!document.querySelector('dialog')");
-    await tab.klikTeks(".ad-tabs button", "^Kebutuhan dan kendala"); await tab.tunggu(".pd-inline .pd-form");
+    await tab.klikTeks(".adm-tabs button", "^Kebutuhan dan kendala"); await tab.tunggu(".pd-inline .pd-form");
     assert.equal(await tab.eval("document.querySelectorAll('.pd-isi table').length"), 0);
     assert.equal(await tab.eval("document.querySelectorAll('.pd-inline .pd-kolom').length"), KOLOM.umum.length);
     assert.equal(await tab.eval("document.querySelector('.pd-inline [data-k=setuju_catatan]').hidden"), true);
@@ -190,8 +190,8 @@ else {
   });
 
   test("ponsel 390: form pop-up layar penuh dan tombol terjangkau", async () => {
-    await tab.klikTeks(".ad-tabs button", "^Data dan dokumen"); await tab.ukuran(390, 844);
-    await tab.klikTeks(".pd-isi .ad-tombol", "^Tambah$"); await tab.tunggu("dialog[open] .pd-form");
+    await tab.klikTeks(".adm-tabs button", "^Data dan dokumen"); await tab.ukuran(390, 844);
+    await tab.klikTeks(".pd-isi .adm-tombol", "^Tambah$"); await tab.tunggu("dialog[open] .pd-form");
     const r = await lihatDlg("(({width, height}) => ({width, height}))(d.getBoundingClientRect())");
     assert.ok(r.width >= 388 && r.height >= 840, JSON.stringify(r));
     const l = await tab.lebihLebar(); assert.ok(l.sw <= l.iw + 1, "gulir mendatar di form 390: " + JSON.stringify(l));
@@ -203,16 +203,16 @@ else {
     if (dir) {
       const { writeFileSync } = await import("node:fs");
       for (const [w, hh] of [[1440, 900], [390, 844]]) {
-        await tab.ukuran(w, hh); await tab.klikTeks(".pd-isi .ad-tombol", "^Tambah$"); await tab.tunggu("dialog[open] .pd-form");
+        await tab.ukuran(w, hh); await tab.klikTeks(".pd-isi .adm-tombol", "^Tambah$"); await tab.tunggu("dialog[open] .pd-form");
         await tab.eval("document.querySelector('dialog[open] [data-k=frekuensi] input[value=Harian]').click()");
         const a = await tab.kirim("Page.captureScreenshot", {format: "png"}); writeFileSync(path.join(dir, `pendataan-form-${w}.png`), Buffer.from(a.data, "base64"));
         await dlgKlik(".pd-dlg-kepala button"); await tab.tungguFungsi("document.querySelectorAll('dialog').length === 2");
-        await tab.eval("[...document.querySelectorAll('dialog')].pop().querySelector('.ad-tombol.utama').click()"); await tab.tungguFungsi("!document.querySelector('dialog')");
+        await tab.eval("[...document.querySelectorAll('dialog')].pop().querySelector('.adm-tombol.utama').click()"); await tab.tungguFungsi("!document.querySelector('dialog')");
         const b = await tab.kirim("Page.captureScreenshot", {format: "png"}); writeFileSync(path.join(dir, `pendataan-tabel-${w}.png`), Buffer.from(b.data, "base64"));
       }
       await tab.ukuran(1440, 900);
     }
-    await tab.klikTeks(".pd-kepala .ad-tombol", "^Keluar$"); await tab.tunggu(".pd-auth form");
+    await tab.klikTeks(".pd-kepala .adm-tombol", "^Keluar$"); await tab.tunggu(".pd-auth form");
     assert.equal(S.masuk, false);
   });
 }

@@ -60,7 +60,7 @@
       <td data-label="Kelurahan">${esc(v(r, "nama"))}</td><td data-label="Kecamatan">${esc(v(r, "kec"))}</td><td data-label="Kota">${esc(v(r, "kab"))}</td>
       <td class="n" data-label="Risiko">${pilKelas(r)}</td><td class="n" data-label="Damkar (menit)">${bil(v(r, "menit_damkar"))}</td>
       <td class="n" data-label="Gang (%)">${bil(v(r, "gang_pct"))}</td><td class="n" data-label="Kebakaran ${esc(D.ujibalik.periode.B.keterangan)}">${fmt(v(r, "kejadian_b"))}</td></tr>`).join("")
-      : `<tr><td colspan="7" class="ad-kosong">Belum ada kelurahan.</td></tr>`;
+      : `<tr><td colspan="7" class="adm-kosong">Belum ada kelurahan.</td></tr>`;
     el("halTabel").innerHTML = paginasi(a, bs.length, PER, "kelurahan");
   }
 
@@ -94,7 +94,7 @@
       const rs = BARIS.filter(([k]) => P.tangkapan[k] != null).map(([k, l]) => { const b = P.banding[k];
         return `<tr><td data-label="Pembanding">${esc(l)}</td><td class="n" data-label="Tangkapan 20% teratas (%)">${pct(P.tangkapan[k])}</td><td class="n" data-label="Spearman">${dua(P.spearman[k])}</td>
           <td class="n" data-label="Indeks dikurangi pembanding (poin)">${b ? bil(b.selisih * 100) + `<span class="kb-selang">selang 90% ${bil(b.selang90[0] * 100)} sampai ${bil(b.selang90[1] * 100)}</span>` : "–"}</td></tr>`; }).join("");
-      return `<div class="kb-uji"><h3>${esc(P.keterangan)}, ${fmt(P.kejadian)} kebakaran semua jenis</h3><div class="ad-tabel-wadah"><table class="ad-tabel"><thead><tr>
+      return `<div class="kb-uji"><h3>${esc(P.keterangan)}, ${fmt(P.kejadian)} kebakaran semua jenis</h3><div class="adm-tabel-wadah"><table class="adm-tabel"><thead><tr>
         <th>Pembanding</th><th>Tangkapan 20% teratas (%)</th><th>Spearman</th><th>Indeks dikurangi pembanding (poin)</th></tr></thead><tbody>${rs}</tbody></table></div></div>`; }).join("");
     el("sumber").textContent = D.sumber.join(", ");
   }

@@ -33,7 +33,7 @@ const persen = r => `${fmt(Math.round(r * 1000) / 10)}%`;
 const rp = v => v == null ? "–" : v >= 1e9 ? `Rp${fmt(Math.round(v / 1e8) / 10)} miliar` : v >= 1e6 ? `Rp${fmt(Math.round(v / 1e5) / 10)} juta` : `Rp${fmt(Math.round(v))}`;
 const pilYakin = (teks, kelas = "asumsi-kebijakan", judul = "") => `<span class="sp-yakin ${kelas}"${judul ? ` title="${esc(judul)}"` : ""}>${esc(teks)}</span>`;
 const JUDUL_ASUMSI = "Interval, laju biaya, dan stok minimum ditetapkan sebagai asumsi kebijakan sampai dikalibrasi dengan data musim 2027";
-const sumberBaris = per => `<p class="ad-catat sp-sumber">Sumber: SIPPA D1 (inspeksi, komponen, log gelar, stok), per ${per == null ? "–" : esc(jamWIB(per))}</p>`;
+const sumberBaris = per => `<p class="adm-catat sp-sumber">Sumber: SIPPA D1 (inspeksi, komponen, log gelar, stok), per ${per == null ? "–" : esc(jamWIB(per))}</p>`;
 
 /* ---------- jadwal ---------- */
 /* satu baris per komponen kit (kelas dari awalan BOM) dan per aset bukan kit; urut terlambat, segera, belum pernah, aman, lalu jatuh tempo terdekat.
@@ -176,18 +176,18 @@ function tempoTeks(r, kini) {
   return `${waktuTag(r.jatuh_tempo)}${ket ? `<span class="sp-sub">${esc(ket)}</span>` : ""}`;
 }
 export function tabelJadwalHtml(rows, {peran, kini, per}) {
-  if (!rows.length) return `<p class="ad-kosong">Tidak ada butir yang cocok dengan penyaring.</p>`;
+  if (!rows.length) return `<p class="adm-kosong">Tidak ada butir yang cocok dengan penyaring.</p>`;
   const tulis = peran === "W" || peran === "M";
   const baris = rows.map(r => `<tr>${td("Butir", `<b>${esc(r.nama)}</b><span class="sp-sub">${esc(r.kode)}</span>`)}${td("Kelas", `<span class="num">${esc(r.kelas)}</span>`)}`
     + `${td("Kit atau lokasi", r.kit_id ? `<a class="sp-kit-kode" href="/pipa/kit/${esc(r.kit_id)}">${esc(r.lokasi)}</a>` : esc(r.lokasi))}${td("Inspeksi terakhir", waktuTag(r.terakhir))}`
     + `${td("Skor", r.skor == null ? "–" : `<span class="num">${esc(fmt(r.skor))}</span><span class="sp-sub">${esc(SKOR_KATA[r.skor] ?? "")}</span>`, "n")}${td("Jatuh tempo", tempoTeks(r, kini))}${td("Status", pilStatus(r.status))}`
-    + `${td("Pemelihara", esc(r.pemelihara))}<td class="a">${tulis ? `<button type="button" class="ad-tombol sp-catat" data-catat="${esc(r.sasaran)}:${esc(r.id)}">Catat inspeksi</button>` : ""}</td></tr>`);
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-pelihara"><caption class="sr">Jadwal pemeliharaan</caption><thead><tr>${KEPALA.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris.join("")}</tbody></table></div>${sumberBaris(per)}`;
+    + `${td("Pemelihara", esc(r.pemelihara))}<td class="a">${tulis ? `<button type="button" class="adm-tombol sp-catat" data-catat="${esc(r.sasaran)}:${esc(r.id)}">Catat inspeksi</button>` : ""}</td></tr>`);
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-pelihara"><caption class="sr">Jadwal pemeliharaan</caption><thead><tr>${KEPALA.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris.join("")}</tbody></table></div>${sumberBaris(per)}`;
 }
 
 /* kartu Insight 3.2.1: kalimat judul, pil asumsi-kebijakan, kit tidak laik gelar berpil teks dengan alasan dan tautan kit */
 export function isiKartuHtml(r, laik, per = null) {
-  const daftar = laik.length ? `<ul class="sp-daftar sp-laik-daftar">${laik.map(k => `<li><a class="sp-kit-kode" href="/pipa/kit/${esc(k.kit_id)}">${esc(k.kit_kode)}</a><span class="sp-laik">tidak laik gelar</span><span class="ad-catat">${esc(k.alasan.join("; "))}</span></li>`).join("")}</ul>` : "";
+  const daftar = laik.length ? `<ul class="sp-daftar sp-laik-daftar">${laik.map(k => `<li><a class="sp-kit-kode" href="/pipa/kit/${esc(k.kit_id)}">${esc(k.kit_kode)}</a><span class="sp-laik">tidak laik gelar</span><span class="adm-catat">${esc(k.alasan.join("; "))}</span></li>`).join("")}</ul>` : "";
   return `<article class="ex"><header class="ex-hd"><span class="ex-ey">Pemeliharaan</span><div class="ex-jd"><h3>${esc(kalimatJudul(r))}</h3></div></header>`
     + `<div class="ex-bd"><div class="sp-pil-baris">${pilYakin("asumsi-kebijakan", "asumsi-kebijakan", JUDUL_ASUMSI)}</div>${daftar}</div>`
     + `<footer class="ex-ft"><em>Sumber: SIPPA D1 (inspeksi, komponen, log gelar, stok), per ${per == null ? "–" : esc(jamWIB(per))}</em></footer></article>`;
@@ -195,23 +195,23 @@ export function isiKartuHtml(r, laik, per = null) {
 
 export function kontrolHtml(hit, {kelas, status}) {
   const kls = [["semua", "Semua"], ...Object.keys(KELAS).map(k => [k, `${k} ${NAMA_KELAS[k]}`])];
-  return `<div class="sp-kontrol sp-kontrol-pel" role="group" aria-label="Penyaring jadwal"><div class="sp-chips" role="group" aria-label="Kelas">${kls.map(([k, n]) => `<button type="button" class="ad-chip" data-kelas="${k}" aria-pressed="${(kelas ?? "semua") === k}">${esc(n)} <span class="num jml">${esc(fmt(hit.kelas[k]))}</span></button>`).join("")}</div>`
-    + `<div class="sp-chips" role="group" aria-label="Status">${STATUS_JADWAL.map(s => `<button type="button" class="ad-chip" data-status="${s}" aria-pressed="${status.has(s)}">${TEKS_STATUS[s]} <span class="num jml">${esc(fmt(hit.status[s]))}</span></button>`).join("")}</div></div>`;
+  return `<div class="sp-kontrol sp-kontrol-pel" role="group" aria-label="Penyaring jadwal"><div class="sp-chips" role="group" aria-label="Kelas">${kls.map(([k, n]) => `<button type="button" class="adm-chip" data-kelas="${k}" aria-pressed="${(kelas ?? "semua") === k}">${esc(n)} <span class="num jml">${esc(fmt(hit.kelas[k]))}</span></button>`).join("")}</div>`
+    + `<div class="sp-chips" role="group" aria-label="Status">${STATUS_JADWAL.map(s => `<button type="button" class="adm-chip" data-status="${s}" aria-pressed="${status.has(s)}">${TEKS_STATUS[s]} <span class="num jml">${esc(fmt(hit.status[s]))}</span></button>`).join("")}</div></div>`;
 }
 
 export function kalenderHtml(k) {
   const sel = k.bulan.map(b => `<li class="sp-kal-bln ${b.musim}"><span class="sp-kal-nama">${esc(b.nama)} ${esc(b.tahun)}</span><b class="num" aria-label="${esc(fmt(b.n))} butir jatuh tempo">${esc(fmt(b.n))}</b><span class="sp-kal-musim">${b.musim === "karhutla" ? "Karhutla" : "Banjir"}</span></li>`).join("");
   return `<section class="sp-panel-pel" aria-labelledby="sp-kal-h"><h2 class="sp-sub-judul" id="sp-kal-h">Jatuh tempo 12 bulan</h2><ol class="sp-kal">${sel}</ol>`
-    + `<p class="ad-catat">${k.lewat > 0 ? `${esc(fmt(k.lewat))} butir sudah lewat jatuh tempo, tidak masuk kalender. ` : ""}Pita musim: Karhutla Mei sampai Oktober, Banjir November sampai April. Interval asumsi-kebijakan.</p></section>`;
+    + `<p class="adm-catat">${k.lewat > 0 ? `${esc(fmt(k.lewat))} butir sudah lewat jatuh tempo, tidak masuk kalender. ` : ""}Pita musim: Karhutla Mei sampai Oktober, Banjir November sampai April. Interval asumsi-kebijakan.</p></section>`;
 }
 
 export function stokHtml(baris, peran) {
   const bawah = baris.filter(b => b.bawah).length, tulis = peran === "W" || peran === "M";
-  const isi = baris.length ? `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-stok"><caption class="sr">Stok suku cadang per gudang</caption><thead><tr>${["Gudang", "Kode", "Saldo", "Minimum", "Keterangan"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>`
+  const isi = baris.length ? `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-stok"><caption class="sr">Stok suku cadang per gudang</caption><thead><tr>${["Gudang", "Kode", "Saldo", "Minimum", "Keterangan"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>`
     + baris.map(b => `<tr>${td("Gudang", esc(b.gudang))}${td("Kode", esc(b.kode_bom))}${td("Saldo", `${esc(fmt(b.saldo))} ${esc(b.satuan)}`, "n")}${td("Minimum", b.min == null ? "–" : esc(fmt(b.min)), "n")}${td("Keterangan", b.bawah ? `<span class="sp-laik">di bawah minimum</span> ${esc(teksBeli(b))}` : b.min == null ? `<span class="sp-sub">tanpa minimum</span>` : "")}</tr>`).join("")
-    + `</tbody></table></div>` : `<p class="ad-kosong">Belum ada stok tercatat. Catat penerimaan suku cadang lewat tombol Catat stok.</p>`;
-  return `<section class="sp-panel-pel" aria-labelledby="sp-stok-h"><div class="sp-panel-kepala"><h2 class="sp-sub-judul" id="sp-stok-h">${bawah > 0 ? `${esc(fmt(bawah))} kode di bawah minimum, ${esc(fmt(daftarBeli(baris).length))} perlu dibeli` : "Stok suku cadang"}</h2>${tulis ? `<button type="button" class="ad-tombol" data-stok>Catat stok</button>` : ""}</div>${isi}`
-    + `<p class="ad-catat">Minimum = pembulatan ke atas dari laju pakai x unit dilayani x (1 + ${esc(fmt(TUNGGU_HARI))}/180), unit dilayani dari BOM kit gambut (PRD §6.10.5). ${pilYakin("asumsi-kebijakan", "asumsi-kebijakan", JUDUL_ASUMSI)}</p></section>`;
+    + `</tbody></table></div>` : `<p class="adm-kosong">Belum ada stok tercatat. Catat penerimaan suku cadang lewat tombol Catat stok.</p>`;
+  return `<section class="sp-panel-pel" aria-labelledby="sp-stok-h"><div class="sp-panel-kepala"><h2 class="sp-sub-judul" id="sp-stok-h">${bawah > 0 ? `${esc(fmt(bawah))} kode di bawah minimum, ${esc(fmt(daftarBeli(baris).length))} perlu dibeli` : "Stok suku cadang"}</h2>${tulis ? `<button type="button" class="adm-tombol" data-stok>Catat stok</button>` : ""}</div>${isi}`
+    + `<p class="adm-catat">Minimum = pembulatan ke atas dari laju pakai x unit dilayani x (1 + ${esc(fmt(TUNGGU_HARI))}/180), unit dilayani dari BOM kit gambut (PRD §6.10.5). ${pilYakin("asumsi-kebijakan", "asumsi-kebijakan", JUDUL_ASUMSI)}</p></section>`;
 }
 
 export function biayaHtml(b) {
@@ -219,14 +219,14 @@ export function biayaHtml(b) {
   const total = b.total == null ? `<span class="sp-menunggu"><b>–</b><span class="sp-yakin menunggu">Menunggu</span><small>nilai ganti dari daftar harga (harga.csv) belum diterima</small></span>` : `<b class="num">${esc(rp(b.total))}</b>`;
   return `<section class="sp-panel-pel" aria-labelledby="sp-biaya-h"><div class="sp-panel-kepala"><h2 class="sp-sub-judul" id="sp-biaya-h">Biaya pemeliharaan per tahun per kelas</h2>${pilYakin("asumsi-kebijakan", b.keyakinan, JUDUL_ASUMSI)}</div>`
     + `<div class="sp-biaya"><div class="sp-biaya-total"><span class="sp-biaya-k">Total</span>${total}</div>${kartu}</div>`
-    + `<p class="ad-catat sp-rumus">B tahun = jumlah kelas (nilai ganti x laju kelas) + jam pompa x biaya per jam + sampel uji x biaya sampel (rumus PRD §6.10.7)</p></section>`;
+    + `<p class="adm-catat sp-rumus">B tahun = jumlah kelas (nilai ganti x laju kelas) + jam pompa x biaya per jam + sampel uji x biaya sampel (rumus PRD §6.10.7)</p></section>`;
 }
 
 export function formInspeksiHtml(row) {
   const jenis = jenisUntuk(row.kelas);
   const pilihJenis = jenis.map(j => `<option value="${esc(j)}">${esc(TEKS_JENIS[j] ?? j)}</option>`).join("");
   const skor = SKOR_KATA.map((k, i) => `<label class="sp-skor-pil"><input type="radio" name="skor" value="${i}"><span>${esc(k)}</span></label>`).join("");
-  return `<form class="sp-form sp-form-inspeksi" novalidate><p class="sp-form-judul"><b>${esc(row.nama)}</b> <span class="ad-catat">${esc(row.kode)}, kelas ${esc(row.kelas)}</span></p>`
+  return `<form class="sp-form sp-form-inspeksi" novalidate><p class="sp-form-judul"><b>${esc(row.nama)}</b> <span class="adm-catat">${esc(row.kode)}, kelas ${esc(row.kelas)}</span></p>`
     + `<label>Jenis inspeksi <select name="jenis">${pilihJenis}</select></label>`
     + `<fieldset class="sp-skor"><legend>Kondisi saat diperiksa</legend><div class="sp-skor-baris" role="radiogroup" aria-label="Kondisi">${skor}</div></fieldset>`
     + (row.kelas === "K1" ? `<label>Jam operasi pompa sejak servis <input name="jam_operasi" inputmode="decimal" autocomplete="off"></label>` : "")
@@ -234,7 +234,7 @@ export function formInspeksiHtml(row) {
     + (jenis.includes("uji_tekanan") ? `<label data-g="uji_tekanan" hidden>Tekanan uji, bar <input name="tekanan_bar" inputmode="decimal" autocomplete="off"></label>` : "")
     + `<label>Tindakan <select name="tindakan">${TINDAKAN.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>`
     + `<label>Temuan <textarea name="temuan" rows="3" maxlength="1000"></textarea></label>`
-    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama sp-besar">Simpan inspeksi</button></div></form>`;
+    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama sp-besar">Simpan inspeksi</button></div></form>`;
 }
 export function formStokHtml(gudang) {
   return `<form class="sp-form sp-form-stok" novalidate><label>Gudang <input name="gudang" list="sp-gudang" maxlength="80" autocomplete="off"></label><datalist id="sp-gudang">${gudang.map(g => `<option value="${esc(g)}"></option>`).join("")}</datalist>`
@@ -242,13 +242,13 @@ export function formStokHtml(gudang) {
     + `<label>Jumlah, plus untuk masuk dan minus untuk keluar <input name="delta" inputmode="decimal" autocomplete="off"></label>`
     + `<label>Satuan <select name="satuan">${SATUAN_STOK.map(s => `<option value="${s}">${s}</option>`).join("")}</select></label>`
     + `<label>Alasan <select name="alasan">${ALASAN_STOK.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>`
-    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama sp-besar">Simpan stok</button></div></form>`;
+    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama sp-besar">Simpan stok</button></div></form>`;
 }
 
 /* ---------- DOM ---------- */
 const el = (tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; };
 const pergi = jalur => { history.pushState(null, "", jalur + location.search); dispatchEvent(new PopStateEvent("popstate")); };   // app.js mendengar popstate: aria-current seketika, layar sesudah satu frame
-const kotakGalat = daftar => { const e = el("div", "ad-galat"); e.setAttribute("role", "alert"); const ul = el("ul"); daftar.forEach(g => ul.append(el("li", "", g))); e.append(ul); return e; };
+const kotakGalat = daftar => { const e = el("div", "adm-galat"); e.setAttribute("role", "alert"); const ul = el("ul"); daftar.forEach(g => ul.append(el("li", "", g))); e.append(ul); return e; };
 
 let ctrl = null;
 export function lepas() { ctrl?.abort(); ctrl = null; tutupDialog(); }
@@ -257,7 +257,7 @@ export async function pasang(akar, konteks) {
   lepas(); ctrl = new AbortController();
   const sinyal = ctrl.signal, peran = peranKlien(document.body?.dataset), tulis = peran === "W" || peran === "M";
   const st = {d: null, rows: [], kini: 0, kelas: null, status: new Set(STATUS_JADWAL), hal: 0};
-  akar.innerHTML = `<header class="sp-kepala"><h1 class="sp-judul">Pemeliharaan</h1><div class="sp-aksi-kepala"><a class="ad-tombol" data-csv href="/api/sippa/pelihara.csv?prov=${encodeURIComponent(konteks.prov)}" download>Unduh pelihara.csv</a>${tulis ? `<button type="button" class="ad-tombol" data-stok>Catat stok</button>` : ""}</div></header><div id="sp-pel-isi"></div>`;
+  akar.innerHTML = `<header class="sp-kepala"><h1 class="sp-judul">Pemeliharaan</h1><div class="sp-aksi-kepala"><a class="adm-tombol" data-csv href="/api/sippa/pelihara.csv?prov=${encodeURIComponent(konteks.prov)}" download>Unduh pelihara.csv</a>${tulis ? `<button type="button" class="adm-tombol" data-stok>Catat stok</button>` : ""}</div></header><div id="sp-pel-isi"></div>`;
   const isi = akar.querySelector("#sp-pel-isi");
 
   const gambarTabel = () => {

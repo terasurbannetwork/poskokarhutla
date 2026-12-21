@@ -45,7 +45,7 @@ const HALAMAN = [
   /* admin: cookie sesi Super Admin; interaksi inti = pindah tab (tab aktif berganti dan panel tidak kosong) */
   ...[["/admin/relawan", "^Relawan$"], ["/admin/alun", "^Utas$"], ["/admin/riset", "Mitra"], ["/admin/meja", "^Logistik$"]].map(([u, tab]) => ({
     nama: u, admin: true, berubah: true, url: d => u, isi: "document.querySelectorAll('table tr').length >= 2",
-    aksi: async t => { await t.klikTeks("button", tab); await t.tungguFungsi("document.querySelectorAll('table tr, .ad-kosong, .ad-kartu').length >= 1 || document.body.innerText.length > 200"); },
+    aksi: async t => { await t.klikTeks("button", tab); await t.tungguFungsi("document.querySelectorAll('table tr, .adm-kosong, .adm-kartu').length >= 1 || document.body.innerText.length > 200"); },
     harus: "document.body.innerText.length > 200"})),
   /* Layar Pimpinan: pemilik 11 Nov 2026 "ga ada data dummy": kartu tidak lagi membaca ?dummy=1 dan dunia uji tidak punya baris nyata,
      jadi yang dibuktikan: 9 kartu tampil (kartu ke-9 "Respons laporan warga" sejak a23cb0af9, LB-13), tiap kartu berangka ATAU berkeadaan kosong yang rapi (.pm-kosong), plus galat/scroll/bocor di atas. */

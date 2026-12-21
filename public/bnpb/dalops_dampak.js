@@ -54,7 +54,7 @@
     const wadahPeta = h("div", {class: "dd-peta"}), kartuKab = h("div", {class: "dd-kartu", hidden: true});
     const pilHip = h("span", {class: "dl-tag", hidden: true}, ikon("info"), "Hipotesis: status belum lulus uji balik");
     const catat = h("p", {class: "dl-redup", teks: "Penduduk di area peringatan BMKG adalah perkiraan, tidak dijumlah dengan jiwa total kab/kota dan tidak sama dengan jiwa terpapar aturan dampak."});
-    const tbody = h("tbody"), tabel = h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, h("table", {class: "ad-tabel dl-tabel dd-tabel"},
+    const tbody = h("tbody"), tabel = h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, h("table", {class: "adm-tabel dl-tabel dd-tabel"},
       h("thead", null, h("tr", null, KOLOM.map(k => h("th", {scope: "col", teks: k})))), tbody));
     const infoDesa = h("p", {class: "dl-redup", role: "status"});
 

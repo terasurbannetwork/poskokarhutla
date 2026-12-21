@@ -39,17 +39,17 @@ export function bacaFragmen(hash) {
 
 const tgl = ms => ms == null ? "–" : (typeof jamWIB === "function" ? jamWIB(ms) : new Date(ms).toISOString());
 export function daftarRenlapHtml(daftar, {origin = ""} = {}) {
-  if (!daftar?.length) return `<p class="ad-kosong">Belum ada renlap. Buat dari layar Peta atau Daftar kompleks.</p>`;
+  if (!daftar?.length) return `<p class="adm-kosong">Belum ada renlap. Buat dari layar Peta atau Daftar kompleks.</p>`;
   const baris = daftar.map(r => {
     const hp = tautanHp(r, origin), ada = ID16.test(String(r.id));
-    const aksi = (r.status === "siap" && ada ? `<a class="ad-tombol" href="${h(jalurPdfRenlap(r.id))}" download>Unduh PDF</a>` : "")
-      + (r.status === "siap" && hp ? ` <button type="button" class="ad-tombol" data-salin-renlap="${h(hp)}">Salin tautan HP</button>` : "");
+    const aksi = (r.status === "siap" && ada ? `<a class="adm-tombol" href="${h(jalurPdfRenlap(r.id))}" download>Unduh PDF</a>` : "")
+      + (r.status === "siap" && hp ? ` <button type="button" class="adm-tombol" data-salin-renlap="${h(hp)}">Salin tautan HP</button>` : "");
     return `<tr><td data-label="Waktu">${h(tgl(r.waktu))}</td><td data-label="Kompleks">${h((r.kompleks_ids || []).join(", "))}${r.prov ? `, provinsi ${h(r.prov)}` : ""}</td>`
       + `<td data-label="Status"><span class="sp-status ${r.status === "siap" ? "gelar" : r.status === "gagal" ? "hilang" : "servis"}">${h(KATA_RENLAP[r.status] ?? r.status ?? "–")}</span>${r.galat ? `<br><small>${h(r.galat)}</small>` : ""}</td>`
       + `<td data-label="Dibuat oleh">${h(r.oleh ?? "–")}</td><td data-label="Aksi">${aksi}</td></tr>`;
   }).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Daftar renlap</caption><thead><tr>${["Waktu", "Kompleks", "Status", "Dibuat oleh", ""].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>`
-    + `<p class="ad-catat sp-sumber">Sumber: SIPPA D1 (renlap). Status antre bisa berarti mesin pembuat belum tersambung; pesannya tampil apa adanya.</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Daftar renlap</caption><thead><tr>${["Waktu", "Kompleks", "Status", "Dibuat oleh", ""].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>`
+    + `<p class="adm-catat sp-sumber">Sumber: SIPPA D1 (renlap). Status antre bisa berarti mesin pembuat belum tersambung; pesannya tampil apa adanya.</p>`;
 }
 
 /* tautan peta untuk koordinat di halaman HP: titik desimal tetap (en-US tanpa pemisah ribuan), bukan format angka Indonesia */
@@ -60,7 +60,7 @@ export const teksKoordinat = (lat, lon) => `${dec(lat)}, ${dec(lon)}`;
 /* balasan buat (201): token dan tautan HP hanya muncul sekali, jadi layar menampilkannya seketika dengan peringatan simpan */
 export function hasilBuatHtml(j, origin = "") {
   const hp = tautanHp(j, origin);
-  return `<div class="ad-spanduk" role="status"><b>Renlap dibuat, status ${h(KATA_RENLAP[j?.renlap?.status] ?? j?.renlap?.status ?? "–")}.</b>${j?.pesan || j?.renlap?.galat ? ` ${h(j.pesan || j.renlap.galat)}` : ""}</div>`
-    + (hp ? `<label>Tautan versi HP<input readonly value="${h(hp)}" data-tautan-hp></label><div class="sp-aksi"><button type="button" class="ad-tombol" data-salin-renlap="${h(hp)}">Salin tautan HP</button></div>`
-      + `<p class="ad-galat" role="alert">Simpan sekarang. Tautan ini tidak bisa dilihat lagi setelah jendela ini ditutup.</p>` : `<p class="ad-catat">Server tidak mengirim tautan HP.</p>`);
+  return `<div class="adm-spanduk" role="status"><b>Renlap dibuat, status ${h(KATA_RENLAP[j?.renlap?.status] ?? j?.renlap?.status ?? "–")}.</b>${j?.pesan || j?.renlap?.galat ? ` ${h(j.pesan || j.renlap.galat)}` : ""}</div>`
+    + (hp ? `<label>Tautan versi HP<input readonly value="${h(hp)}" data-tautan-hp></label><div class="sp-aksi"><button type="button" class="adm-tombol" data-salin-renlap="${h(hp)}">Salin tautan HP</button></div>`
+      + `<p class="adm-galat" role="alert">Simpan sekarang. Tautan ini tidak bisa dilihat lagi setelah jendela ini ditutup.</p>` : `<p class="adm-catat">Server tidak mengirim tautan HP.</p>`);
 }

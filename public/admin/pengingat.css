@@ -1,4 +1,4 @@
-/* Admin Pengingat: ubin saring per jenis, kartu antrean, pil berikon. Token, tombol (.ad-tombol) dari admin.css; kit dashboard dari dasbor.css. */
+/* Admin Pengingat: ubin saring per jenis, kartu antrean, pil berikon. Token, tombol (.adm-tombol) dari admin.css; kit dashboard dari dasbor.css. */
 .pg-pesan{margin:0 2px;font-weight:700;font-size:13px}
 .pg-pesan:empty{display:none}
 .pg-pesan.ok{color:var(--c4)}.pg-pesan.galat{color:var(--c1)}

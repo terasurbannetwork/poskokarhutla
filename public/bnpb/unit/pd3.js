@@ -89,7 +89,7 @@
         {k: "dipilih", label: "Bisa dipilih di sini", nilai: daftar.length, title: j?.terpotong ? "daftar API dibatasi 50 peringatan terbaru" : "semua peringatan aktif"}],
       kolom: [], baris: []};
     const sec = R.render(skema, null), bd = sec.querySelector(".ex-bd");
-    if (!daftar.length) { bd.append(h("p", {class: "ad-kosong", role: "status"}, ikon("kosong"), "Belum ada peringatan aktif untuk disusun.")); return [sec]; }
+    if (!daftar.length) { bd.append(h("p", {class: "adm-kosong", role: "status"}, ikon("kosong"), "Belum ada peringatan aktif untuk disusun.")); return [sec]; }
 
     const pilih = h("select", {id: "pd3-pilih", class: "un-g-in un-pd3-pilih"}, h("option", {value: "", teks: "Pilih peringatan aktif"}),
       ...daftar.map((p, i) => h("option", {value: String(i), teks: `${tingkatNama(p.tingkat)}, ${jenisNama(p.jenis)}, ${p.kab || "wilayah belum tertulis"}`})));
@@ -99,8 +99,8 @@
       h("div", null, h("dt", {teks: "Jiwa terpapar, sedang ke atas"}), dd("jiwa")), h("div", null, h("dt", {teks: "Kelas bahaya kab"}), dd("kelas")),
       h("div", null, h("dt", {teks: "Sumber daya"}), dd("sd")));
     const kotak = h("textarea", {id: "pd3-teks", class: "un-pd3-teks", readonly: true, rows: "7", "aria-label": "Pesan enam baris", placeholder: "Pesan muncul sesudah peringatan dipilih."});
-    const salin = h("button", {type: "button", class: "ad-tombol kecil", disabled: true}, ikon("data"), "Salin pesan WhatsApp");
-    const png = h("button", {type: "button", class: "ad-tombol kecil", disabled: true}, ikon("unduh"), "Unduh kartu PNG");
+    const salin = h("button", {type: "button", class: "adm-tombol kecil", disabled: true}, ikon("data"), "Salin pesan WhatsApp");
+    const png = h("button", {type: "button", class: "adm-tombol kecil", disabled: true}, ikon("unduh"), "Unduh kartu PNG");
     const status = h("p", {class: "un-g-cat", role: "status"});
     let kini = null;   // {p, baris}
     const putus = x => { const v = x ?? BELUM; return v === "" ? BELUM : v; };

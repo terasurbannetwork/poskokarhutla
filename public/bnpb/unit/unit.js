@@ -45,7 +45,7 @@
   const kepala = (ey, ikon, judul, idJudul, ...pil) => h("header", {class: "ex-hd"}, h("span", {class: "ex-ey", teks: ey}), ...pil,
     h("div", {class: "ex-jd"}, h("h3", {id: idJudul}, svg(ikon), judul)));
   const seksi = (id, ey, ikon, judul, pil, ...isi) => h("section", {class: "ex ex-std", id, "aria-labelledby": id + "-j"}, kepala(ey, ikon, judul, id + "-j", ...pil), h("div", {class: "ex-bd"}, ...isi));
-  const kosong = t => h("p", {class: "ad-kosong", role: "status"}, svg("kosong"), t);
+  const kosong = t => h("p", {class: "adm-kosong", role: "status"}, svg("kosong"), t);
 
   function layarMasuk(kode) {
     const jalur = location.pathname + location.search, tanpaHak = kode === 403;   // akun masuk tapi tak berhak: tanpa tautan masuk (pantulan tak berujung)
@@ -97,7 +97,7 @@
   const hantu = s => seksi(s.id.toLowerCase(), s.pendek, "data", "Memuat …", [],
     h("div", {class: "un-hantu", "aria-hidden": "true"}, ...Array.from({length: 6}, () => h("i"))), h("p", {class: "sr", role: "status", teks: "Memuat " + s.pendek}));
   const panelGalat = (s, t, ulang) => seksi(s.id.toLowerCase(), s.pendek, "data", s.pendek, [],
-    h("p", {class: "bn-pesan galat", role: "status", teks: t}), ulang ? h("button", {type: "button", class: "ad-tombol kecil", "data-ulang": s.id, teks: "Muat ulang"}) : null);
+    h("p", {class: "bn-pesan galat", role: "status", teks: t}), ulang ? h("button", {type: "button", class: "adm-tombol kecil", "data-ulang": s.id, teks: "Muat ulang"}) : null);
 
   /* JSON publik tanpa R2: KPOD-2 Jam Aturan (DT 5.5, daftar, susunan di jam.js), KPOD-3 cakupan Laphar dan PD-3 peringatan aktif (bentuk G, UnitTampil[id](json) -> [elemen]) */
   async function isiPublik(s, panel) {
@@ -147,8 +147,8 @@
     const th = (t, judul) => h("th", {scope: "col", title: judul, teks: t});
     return seksi("sistem", u.singkat, "daftar", "Sistem unit ini", [pilSt(tayang ? "tayang" : "menunggu", tayang ? `${angka(tayang)} dari ${angka(sis.length)} tayang` : "Belum ada sistem tayang")],
       tayang ? null : kosong("Belum ada sistem yang tayang untuk unit ini."),
-      h("div", {class: "ad-tabel-wadah ex-tabel", role: "region", tabindex: "0", "aria-labelledby": "sistem-j"},
-        h("table", {class: "ad-tabel"}, h("caption", {class: "sr", teks: "Sistem " + u.singkat}),
+      h("div", {class: "adm-tabel-wadah ex-tabel", role: "region", tabindex: "0", "aria-labelledby": "sistem-j"},
+        h("table", {class: "adm-tabel"}, h("caption", {class: "sr", teks: "Sistem " + u.singkat}),
           h("thead", null, h("tr", null, th("ID", "Kode sistem KEPUTUSAN-AWAL 5.1"), th("Sistem"), th("Fase", "Fase 1: data sudah ada; Fase 2: menunggu mesin bersama; Fase 3: menunggu izin atau keputusan"),
             th("Status", "Tayang bila berkas datanya sudah diunggah pipeline"), th("Mesin", "Mesin bersama MB-1 sampai MB-8 yang dipakai"), th("Kode sumber", "Skrip di repo dan desain teknisnya (U1)"))),
           h("tbody", null, ...baris))));
@@ -168,13 +168,13 @@
     app.classList.add("un-hal");
     const kepalaHal = [remah, h("div", {class: "bn-judul"}, h("h1", {teks: u.nama})), idx.galat ? spandukIndeks() : null];
 
-    if (tayang.length < 2) {   // satu sistem tayang atau tanpa sistem: tanpa .ad-tabs, kartunya langsung (DS 7.2)
+    if (tayang.length < 2) {   // satu sistem tayang atau tanpa sistem: tanpa .adm-tabs, kartunya langsung (DS 7.2)
       pasang(...kepalaHal, ...panel.values(), pSistem, lama);
       for (const s of tayang) nanti(() => isiSistem(s, panel.get(s.id)));
       return;
     }
     const tabs = [...tayang.map(s => [s.id, s.pendek, "data"]), ["sistem", "Sistem", "daftar"]];
-    const daftar = h("div", {class: "ad-tabs un-tabs", role: "tablist", "aria-label": "Sistem " + u.singkat},
+    const daftar = h("div", {class: "adm-tabs un-tabs", role: "tablist", "aria-label": "Sistem " + u.singkat},
       ...tabs.map(([id, nama, ik]) => h("button", {type: "button", role: "tab", id: "tab-" + id.toLowerCase(), "data-tab": id, "aria-selected": "false", tabindex: "-1"}, svg(ik), nama)));
     const semua = [...panel.values(), pSistem];
     semua.forEach((p, i) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "tab-" + tabs[i][0].toLowerCase()); p.hidden = true; });

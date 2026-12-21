@@ -60,7 +60,7 @@
 @media print{
   @page{size:A4;margin:14mm}
   html,body{background:#fff!important}
-  .ad-top,.op-tak-cetak,.bn-judul,.bn-pesan{display:none!important}
+  .adm-top,.op-tak-cetak,.bn-judul,.bn-pesan{display:none!important}
   .bn-wrap{padding:0;max-width:none}
   .op-tabel th,.bn-pil,.op-basi,.op-dummy{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .op-tabel tr{break-inside:avoid}

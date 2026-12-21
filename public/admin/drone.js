@@ -45,14 +45,14 @@ function bingkai() {
 
 function ringkasan() {
   const el = document.getElementById("drHasil"); if (!el) return;
-  if (!rencana) { el.innerHTML = '<p class="ad-redup">Pilih cluster di daftar.</p>'; return; }
+  if (!rencana) { el.innerHTML = '<p class="adm-redup">Pilih cluster di daftar.</p>'; return; }
   const r = rencana;
   el.innerHTML = `<div class="dr-kpi"><div><b>${angka(r.terbang.length)}</b><span>penerbangan</span></div><div><b>${angka(r.km, 1)} km</b><span>panjang rute</span></div>
     <div><b>${angka(r.menit)} menit</b><span>waktu terbang</span></div><div><b>${angka(r.foto)}</b><span>foto termal</span></div></div>
     <p class="dr-ket">Lebar lajur ${angka(r.jarak_lajur)} m, foto tiap ${angka(r.jarak_foto)} m, ketinggian ${angka(r.tinggi)} m di atas titik lepas landas, ${angka(r.sel)} sel gambut 375 m.</p>
     ${r.peringatan.map(p => `<p class="dr-awas">${esc(p)}</p>`).join("")}
     <ol class="dr-terbang">${r.terbang.map((f, i) => `<li><span>Penerbangan ${i + 1}: ${angka(f.km, 1)} km, ${angka(f.menit)} menit, ${angka(f.foto)} foto</span>
-      <button class="ad-tombol" type="button" data-kmz="${i}">Unduh KMZ</button></li>`).join("")}</ol>
+      <button class="adm-tombol" type="button" data-kmz="${i}">Unduh KMZ</button></li>`).join("")}</ol>
     <p class="dr-ket">Buka KMZ di DJI Pilot 2 (Rute, Impor). Cek ketinggian, kecepatan, dan batas area larangan terbang di layar remote sebelum terbang.</p>`;
 }
 
@@ -65,7 +65,7 @@ const hitungNanti = () => { if (!jadwal) jadwal = setTimeout(hitung, 0); };   //
 
 function isiDaftar() {
   const ul = document.getElementById("drDaftar"); if (!ul) return;
-  if (!daftar.length) { ul.innerHTML = '<li class="ad-redup">Belum ada cluster gambut yang ditandai membara hari ini. Penanda muncul pada cluster level Waspada ke atas di lahan gambut.</li>'; return; }
+  if (!daftar.length) { ul.innerHTML = '<li class="adm-redup">Belum ada cluster gambut yang ditandai membara hari ini. Penanda muncul pada cluster level Waspada ke atas di lahan gambut.</li>'; return; }
   ul.innerHTML = daftar.map(k => `<li><button type="button" data-k="${esc(k.id)}" aria-pressed="${pilih === k}">
     <b>${esc(k.id)}${k.dummy ? " (contoh)" : ""}</b><span>${esc(k.kab || "")}, ${esc(k.prov || "")}</span>
     <small>${esc(LEVEL[k.level] || "")}, ${angka(k.bara.sel.length)} sel gambut, persistensi ${angka((k.bara.fb || 0) * 100)}%, kedalaman tengah ${angka(k.bara.d?.[1] ?? 0)} cm</small></button></li>`).join("");
@@ -87,7 +87,7 @@ function kerangka() {
   const B = R.BAWAAN;
   app.innerHTML = `<div class="dr-tata">
   <section class="dr-panel">
-    <div class="ad-kartu"><h2>Cluster gambut membara</h2><ul class="dr-daftar" id="drDaftar"></ul></div>
+    <div class="adm-kartu"><h2>Cluster gambut membara</h2><ul class="dr-daftar" id="drDaftar"></ul></div>
     <form id="drForm" class="dr-form" hidden>
       <h2>Drone dan rute</h2>
       <label>Drone<select name="drone">${Object.entries(R.DRONE).map(([k, d]) => `<option value="${k}" ${k === B.drone ? "selected" : ""}>${esc(d.nama)}</option>`).join("")}</select></label>
@@ -101,11 +101,11 @@ function kerangka() {
         <p class="dr-ket">Isi kode dari KMZ yang diekspor DJI Pilot 2 untuk drone yang sama (berkas wpmz/waylines.wpml). Nilai bawaan belum diverifikasi.</p>
       </details>
       <p class="dr-ket">Klik peta untuk memindah titik lepas landas. Bawaan: ujung lajur pertama.</p>
-      <button class="ad-tombol" type="button" data-lepas-ulang>Kembalikan titik lepas landas</button>
+      <button class="adm-tombol" type="button" data-lepas-ulang>Kembalikan titik lepas landas</button>
     </form>
     <div id="drHasil"></div>
   </section>
-  <section class="dr-peta ad-kartu"><div id="drPeta" role="img" aria-label="Peta sel gambut membara dan rute drone"></div>
+  <section class="dr-peta adm-kartu"><div id="drPeta" role="img" aria-label="Peta sel gambut membara dan rute drone"></div>
     <p class="dr-legenda"><i class="dr-l1"></i>sel persisten <i class="dr-l0"></i>sel gambut lain <i class="dr-lr"></i>rute <i class="dr-ll"></i>lepas landas</p></section>
   </div>`;
   isiDrone(B.drone);

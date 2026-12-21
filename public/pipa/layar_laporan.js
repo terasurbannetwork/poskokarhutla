@@ -114,14 +114,14 @@ function rentangArsip(l) {
 }
 const td = (label, isi, kelas = "") => `<td${kelas ? ` class="${kelas}"` : ""} data-label="${label}">${isi}</td>`;
 export function barisArsipHtml(l) {
-  const unduh = l.ada_berkas && ID16.test(String(l.id)) ? `<a class="ad-tombol" href="/api/sippa/laporan-berkas/${l.id}" download aria-label="Unduh laporan ${esc(LABEL_JENIS[l.jenis] ?? l.jenis)} ${esc(tanggalPendek(l.waktu))}">Unduh</a>` : `<span class="sp-yakin menunggu">tanpa berkas</span>`;
+  const unduh = l.ada_berkas && ID16.test(String(l.id)) ? `<a class="adm-tombol" href="/api/sippa/laporan-berkas/${l.id}" download aria-label="Unduh laporan ${esc(LABEL_JENIS[l.jenis] ?? l.jenis)} ${esc(tanggalPendek(l.waktu))}">Unduh</a>` : `<span class="sp-yakin menunggu">tanpa berkas</span>`;
   return `<tr>${td("Waktu", esc(l.waktu ? jamWIB(l.waktu) : "–"))}${td("Jenis", esc(LABEL_JENIS[l.jenis] ?? String(l.jenis ?? "–")))}${td("Provinsi", esc(l.prov ?? "nasional"))}${td("Rentang", esc(rentangArsip(l)))}${td("Ukuran", esc(ukuranTeks(l.ukuran)), "n")}${td("Dibuat oleh", esc(l.oleh ?? "–"))}${td("Unduh", unduh, "a")}</tr>`;
 }
 export function tabelArsipHtml(daftar, hal = 0) {
   const rows = daftar.filter(l => !l.dummy), mulai = hal * PER_HAL;
   const kepala = ["Waktu", "Jenis", "Provinsi", "Rentang", "Ukuran", "Dibuat oleh", ""].map(k => `<th scope="col">${esc(k)}</th>`).join("");
-  const isi = rows.length ? rows.slice(mulai, mulai + PER_HAL).map(barisArsipHtml).join("") : `<tr><td colspan="7"><p class="ad-kosong">Belum ada laporan diarsipkan. Centang "Arsipkan salinan di server" saat membuat PDF.</p></td></tr>`;
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Arsip laporan</caption><thead><tr>${kepala}</tr></thead><tbody>${isi}</tbody></table></div>${rows.length > PER_HAL ? paginasi(hal, rows.length, PER_HAL, "laporan") : ""}`;
+  const isi = rows.length ? rows.slice(mulai, mulai + PER_HAL).map(barisArsipHtml).join("") : `<tr><td colspan="7"><p class="adm-kosong">Belum ada laporan diarsipkan. Centang "Arsipkan salinan di server" saat membuat PDF.</p></td></tr>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Arsip laporan</caption><thead><tr>${kepala}</tr></thead><tbody>${isi}</tbody></table></div>${rows.length > PER_HAL ? paginasi(hal, rows.length, PER_HAL, "laporan") : ""}`;
 }
 
 /* ---------- DOM dan jaringan ---------- */
@@ -158,7 +158,7 @@ export async function pasang(akar, konteks) {
   const PROV = globalThis.Wilayah?.PROV || {"62": "Kalimantan Tengah"};
   akar.innerHTML = `<div class="sp-lap-kepala"><h1 class="sp-judul">Laporan</h1></div>
     <div class="sp-lap-kisi">
-      <section class="sp-lk sp-lap-form" aria-labelledby="sp-lap-fh"><header class="sp-lk-hd"><span class="ad-ey">Buat laporan</span><div><h3 id="sp-lap-fh">PDF dari data SIPPA, dibuat di perangkatmu</h3></div></header>
+      <section class="sp-lk sp-lap-form" aria-labelledby="sp-lap-fh"><header class="sp-lk-hd"><span class="adm-ey">Buat laporan</span><div><h3 id="sp-lap-fh">PDF dari data SIPPA, dibuat di perangkatmu</h3></div></header>
         <div class="sp-lk-bd"><form class="sp-form" novalidate>
           <label>Jenis laporan<select name="jenis">${JENIS_LAPORAN.map(([k, n]) => `<option value="${k}"${k === awal?.jenis ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
           <label data-jenis="kejadian" hidden>Sesi gelar<select name="sesi" aria-describedby="sp-lap-sb"></select><span class="sp-bantu" id="sp-lap-sb">Satu sesi gelar dalam rentang dan provinsi yang dipilih.</span></label>
@@ -166,20 +166,20 @@ export async function pasang(akar, konteks) {
           <div class="sp-lap-tgl"><label>Dari${tanggalHtml({nama: "dari", label: "Dari", nilai: awal?.dari ?? RENTANG_PILOT.dari})}</label><label>Sampai${tanggalHtml({nama: "sampai", label: "Sampai", nilai: awal?.sampai ?? RENTANG_PILOT.sampai})}</label></div>
           <label>Kendala di lapangan<textarea name="kendala" rows="3" maxlength="${MAKS_KENDALA * MAKS_KENDALA_PANJANG}" aria-describedby="sp-lap-kb"></textarea><span class="sp-bantu" id="sp-lap-kb">Satu kendala per baris, paling banyak ${fmt(MAKS_KENDALA)}. Boleh dikosongkan.</span></label>
           <label class="sp-cek"><input type="checkbox" name="arsip"${bisaArsip ? " checked" : " disabled"}> Arsipkan salinan di server</label>
-          ${bisaArsip ? "" : `<p class="ad-spanduk" role="status">Akunmu hanya bisa membaca arsip. PDF tetap bisa dibuat dan diunduh.</p>`}
+          ${bisaArsip ? "" : `<p class="adm-spanduk" role="status">Akunmu hanya bisa membaca arsip. PDF tetap bisa dibuat dan diunduh.</p>`}
           <div class="sp-galat-slot" aria-live="polite"></div>
-          <div class="sp-aksi"><button type="submit" class="ad-tombol utama">Buat PDF</button></div>
+          <div class="sp-aksi"><button type="submit" class="adm-tombol utama">Buat PDF</button></div>
           <div class="sp-lap-hasil" aria-live="polite"></div>
         </form></div></section>
-      <section class="sp-lk sp-lap-arsip" aria-labelledby="sp-lap-ah"><header class="sp-lk-hd"><span class="ad-ey">Arsip</span><div><h3 id="sp-lap-ah">Laporan yang sudah diarsipkan</h3></div></header>
+      <section class="sp-lk sp-lap-arsip" aria-labelledby="sp-lap-ah"><header class="sp-lk-hd"><span class="adm-ey">Arsip</span><div><h3 id="sp-lap-ah">Laporan yang sudah diarsipkan</h3></div></header>
         <div class="sp-lk-bd" id="sp-lap-arsip-isi"></div></section>
-      <section class="sp-lk sp-lap-pra-kotak" aria-labelledby="sp-lap-ph"><header class="sp-lk-hd"><span class="ad-ey">Pratinjau isi</span><div><h3 id="sp-lap-ph">Isi laporan yang akan dibuat</h3></div></header>
+      <section class="sp-lk sp-lap-pra-kotak" aria-labelledby="sp-lap-ph"><header class="sp-lk-hd"><span class="adm-ey">Pratinjau isi</span><div><h3 id="sp-lap-ph">Isi laporan yang akan dibuat</h3></div></header>
         <div class="sp-lk-bd" id="sp-lap-pra-isi"></div></section>
-      <section class="sp-lk sp-lap-renlap" aria-labelledby="sp-lap-rh"><header class="sp-lk-hd"><span class="ad-ey">Renlap</span><div><h3 id="sp-lap-rh">Rencana lapangan per kompleks</h3></div></header>
+      <section class="sp-lk sp-lap-renlap" aria-labelledby="sp-lap-rh"><header class="sp-lk-hd"><span class="adm-ey">Renlap</span><div><h3 id="sp-lap-rh">Rencana lapangan per kompleks</h3></div></header>
         <div class="sp-lk-bd" id="sp-lap-renlap-isi"></div></section>
-      <section class="sp-lk sp-lap-anggaran" aria-labelledby="sp-lap-gh"><header class="sp-lk-hd"><span class="ad-ey">Anggaran</span><div><h3 id="sp-lap-gh">Anggaran T0 sampai T4 dan sisa dana</h3></div></header>
+      <section class="sp-lk sp-lap-anggaran" aria-labelledby="sp-lap-gh"><header class="sp-lk-hd"><span class="adm-ey">Anggaran</span><div><h3 id="sp-lap-gh">Anggaran T0 sampai T4 dan sisa dana</h3></div></header>
         <div class="sp-lk-bd" id="sp-lap-anggaran-isi"></div></section>
-      <section class="sp-lk sp-lap-aoi" aria-labelledby="sp-lap-oh"><header class="sp-lk-hd"><span class="ad-ey">Gerbang G0</span><div><h3 id="sp-lap-oh">Calon AOI usulan</h3></div></header>
+      <section class="sp-lk sp-lap-aoi" aria-labelledby="sp-lap-oh"><header class="sp-lk-hd"><span class="adm-ey">Gerbang G0</span><div><h3 id="sp-lap-oh">Calon AOI usulan</h3></div></header>
         <div class="sp-lk-bd" id="sp-lap-aoi-isi"></div></section>
     </div>`;
   const f = akar.querySelector("form"), slot = f.querySelector(".sp-galat-slot"), hasil = f.querySelector(".sp-lap-hasil"), tombol = f.querySelector("button[type=submit]");
@@ -265,7 +265,7 @@ export async function pasang(akar, konteks) {
   }
 
   /* ---- buat PDF: tombol berubah seketika, kerja berat bertahap dengan jeda antar tahap ---- */
-  const kotakGalat = daftar => { const e = document.createElement("div"); e.className = "ad-galat"; e.setAttribute("role", "alert"); const ul = document.createElement("ul"); daftar.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.append(li); }); e.append(ul); return e; };
+  const kotakGalat = daftar => { const e = document.createElement("div"); e.className = "adm-galat"; e.setAttribute("role", "alert"); const ul = document.createElement("ul"); daftar.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.append(li); }); e.append(ul); return e; };
   f.addEventListener("submit", e => {
     e.preventDefault();
     if (tombol.disabled) return;
@@ -283,8 +283,8 @@ export async function pasang(akar, konteks) {
         if (sinyal.aborted) return;
         if (urlPdf) URL.revokeObjectURL(urlPdf);
         urlPdf = URL.createObjectURL(new Blob([pdf.byte], {type: "application/pdf"}));
-        const a = document.createElement("a"); a.href = urlPdf; a.download = pdf.nama; a.className = "ad-tombol"; a.textContent = "Unduh PDF"; a.setAttribute("aria-label", `Unduh ${pdf.nama}`);
-        const info = document.createElement("p"); info.className = "ad-catat"; info.textContent = `${pdf.nama} siap: ${fmt(pdf.halaman)} halaman, ${ukuranTeks(pdf.byte.length)}.`;
+        const a = document.createElement("a"); a.href = urlPdf; a.download = pdf.nama; a.className = "adm-tombol"; a.textContent = "Unduh PDF"; a.setAttribute("aria-label", `Unduh ${pdf.nama}`);
+        const info = document.createElement("p"); info.className = "adm-catat"; info.textContent = `${pdf.nama} siap: ${fmt(pdf.halaman)} halaman, ${ukuranTeks(pdf.byte.length)}.`;
         hasil.replaceChildren(info, a); a.click();
         if (v.arsip && bisaArsip) {
           const fd = new FormData();
@@ -345,7 +345,7 @@ export async function pasang(akar, konteks) {
     const bk = e.target.closest("[data-buka-anggaran]");
     if (bk) {
       const t = bk.dataset.bukaAnggaran;
-      dialogForm(`Buka gembok ${t}`, `<form class="sp-form" novalidate><input type="hidden" name="tingkat" value="${esc(t)}"><label>Bukti gerbang lulus<textarea name="gerbang_bukti" rows="3" maxlength="500"></textarea></label><div class="sp-galat-slot" role="alert"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama">Buka gembok</button></div></form>`, cekBuka, badanBuka, "/api/sippa/anggaran/buka", `${t} dibuka.`);
+      dialogForm(`Buka gembok ${t}`, `<form class="sp-form" novalidate><input type="hidden" name="tingkat" value="${esc(t)}"><label>Bukti gerbang lulus<textarea name="gerbang_bukti" rows="3" maxlength="500"></textarea></label><div class="sp-galat-slot" role="alert"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama">Buka gembok</button></div></form>`, cekBuka, badanBuka, "/api/sippa/anggaran/buka", `${t} dibuka.`);
     }
   }, {signal: sinyal});
 

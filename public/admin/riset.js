@@ -49,7 +49,7 @@
       ["berkas", "Luaran", k.luaran, "", `menunggu: ${angka(k.luaran_antre)}`], ["grafik", "Dipakai kebijakan", k.kebijakan, ""], ["kotak", "Permintaan data", k.permintaan_antre, k.permintaan_antre ? "oranye" : ""]];
     DB.tumpuk(app);
     app.innerHTML = `${DB.ubinGrid(...stat.map(([ikon, label, n, warna, ket]) => DB.ubin({ikon, label, nilai: angka(n), warna, ket}))).outerHTML}
-      <nav class="ad-tabs" aria-label="Riset">${TABS.map(([t, l]) => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${l}</button>`).join("")}</nav>
+      <nav class="adm-tabs" aria-label="Riset">${TABS.map(([t, l]) => `<button type="button" data-tab="${t}" aria-pressed="${t === tab}">${l}</button>`).join("")}</nav>
       <p id="rsPesan" class="rs-pesan" role="status"></p><div class="rs-isi db-tumpuk">${TAMPIL[tab]()}</div>`;
     if (tab === "institusi") import("/admin/institusi.js?v=2").then(m => m.pasang(document.getElementById("inRoot")));   // modul yang sama dengan tab Institusi di /admin/relawan
   }
@@ -63,7 +63,7 @@
         ${isian("Bencana", `<select name="bencana">${opsi({...d.enum.bencana}, f.bencana || "karhutla")}</select>`)}${isian("Tema", `<select name="tema">${opsi(tema, f.tema)}</select>`)}
         ${isian("Prioritas", `<select name="prioritas">${opsi(pri, String(f.prioritas || 2))}</select>`)}</div>
         ${isian("Latar singkat", `<textarea name="latar" rows="2" maxlength="800">${esc(f.latar)}</textarea>`)}${isian("Luaran yang diharapkan", `<input name="luaran" maxlength="400" value="${esc(f.luaran)}">`)}
-        <div class="rs-aksi"><button class="ad-tombol utama" type="submit">${f.id ? "Simpan agenda" : "Tambah agenda"}</button>${f.id ? '<button class="ad-tombol" type="button" data-aksi="batal-agenda">Batal</button>' : ""}</div></form>`) + KH("kisi", "Agenda riset", "Daftar", `${tabel(["Prioritas", "Pertanyaan riset", "Tema", "Bencana", "Usulan", "Status", "Aksi"], d.agenda.map(a => `<tr data-id="${esc(a.id)}"><td>${pil("bendera", "P" + a.prioritas, a.prioritas === 1 ? "merah" : a.prioritas === 2 ? "kuning" : "abu")}</td>
+        <div class="rs-aksi"><button class="adm-tombol utama" type="submit">${f.id ? "Simpan agenda" : "Tambah agenda"}</button>${f.id ? '<button class="adm-tombol" type="button" data-aksi="batal-agenda">Batal</button>' : ""}</div></form>`) + KH("kisi", "Agenda riset", "Daftar", `${tabel(["Prioritas", "Pertanyaan riset", "Tema", "Bencana", "Usulan", "Status", "Aksi"], d.agenda.map(a => `<tr data-id="${esc(a.id)}"><td>${pil("bendera", "P" + a.prioritas, a.prioritas === 1 ? "merah" : a.prioritas === 2 ? "kuning" : "abu")}</td>
         <td><b>${esc(a.judul)}</b>${dummyPil(a)}<br><span class="rs-redup">${esc(a.latar)}</span></td><td>${pil("bidik", d.enum.tema[a.tema], "biru")}</td><td>${esc(d.enum.bencana[a.bencana] || a.bencana)}</td><td>${angka(a.usulan)}</td>
         <td>${a.status === "buka" ? pil("centang", "Buka", "hijau") : pil("silang", "Tutup", "abu")}</td><td class="a">${aksiH(ib("ubah", "Ubah", 'data-aksi="ubah-agenda"'), ib(a.status === "buka" ? "tutup" : "aktif", a.status === "buka" ? "Tutup" : "Buka lagi", `data-aksi="ganti-agenda" data-ke="${a.status === "buka" ? "tutup" : "buka"}"`))}</td></tr>`), "Belum ada agenda.")}`, csv("agenda"));
     },
@@ -74,16 +74,16 @@
     /* ================= mitra ================= */
     mitra() {
       const baru = kodeBaru ? KH("kunci", `Kode mitra "${kodeBaru.institusi}"`, "Tampil sekali", `<div class="rs-kode"><p>Kirim tautan ini ke PIC. Server hanya menyimpan sidik jarinya; hilang berarti buat kode baru (cabut yang lama).</p>
-        <input class="rs-isian" id="rsTautan" readonly value="${esc(kodeBaru.tautan)}"><div class="rs-aksi"><button class="ad-tombol utama" data-aksi="salin">Salin tautan</button></div></div>`) : "";
+        <input class="rs-isian" id="rsTautan" readonly value="${esc(kodeBaru.tautan)}"><div class="rs-aksi"><button class="adm-tombol utama" data-aksi="salin">Salin tautan</button></div></div>`) : "";
       const pks = pksId ? (m => KH("berkas", "Perbarui PKS: " + m.institusi, "Formulir", `<form id="fPks" class="rs-form"><div class="rs-grid">${isian("Nomor PKS", `<input name="pks_nomor" required minlength="3" maxlength="80" value="${esc(m.pks_nomor)}">`)}
         ${isian("Berlaku mulai", `<input type="date" name="pks_mulai" required value="${esc(m.pks_mulai || hariIni())}">`)}${isian("Berlaku sampai", `<input type="date" name="pks_sampai" required value="${esc(m.pks_sampai)}">`)}</div>
-        <div class="rs-aksi"><button class="ad-tombol utama" type="submit">Simpan PKS</button><button class="ad-tombol" type="button" data-aksi="batal-pks">Batal</button></div></form>`))(d.mitra.find(x => x.id === pksId) || {}) : "";
+        <div class="rs-aksi"><button class="adm-tombol utama" type="submit">Simpan PKS</button><button class="adm-tombol" type="button" data-aksi="batal-pks">Batal</button></div></form>`))(d.mitra.find(x => x.id === pksId) || {}) : "";
       return `${baru}${pks}` + KH("tambah", "Buat kode mitra riset", "Formulir", `<form id="fMitra" class="rs-form"><div class="rs-grid">
         ${isian("Institusi terdaftar", `<select name="institusi_id"><option value="">Institusi baru (isi di bawah)</option>${d.institusi.map(i => `<option value="${esc(i.id)}">${esc(i.nama)}</option>`).join("")}</select>`)}
         ${isian("Institusi baru", '<input name="institusi" minlength="3" maxlength="120" placeholder="mis. Universitas Contoh">')}${isian("Fakultas / pusat studi", '<input name="unit" maxlength="120">')}
         ${isian("Nama PIC (institusi baru)", '<input name="pic_nama" minlength="2" maxlength="100">')}${isian("Email PIC", '<input name="pic_email" type="email" maxlength="254">')}${isian("WhatsApp PIC", '<input name="pic_wa" inputmode="tel" maxlength="20">')}
         ${isian("Nomor PKS riset", '<input name="pks_nomor" maxlength="80">')}${isian("PKS berlaku mulai", '<input type="date" name="pks_mulai">')}${isian("PKS berlaku sampai", '<input type="date" name="pks_sampai">')}</div>
-        <div class="rs-aksi"><button class="ad-tombol utama" type="submit">Buat kode mitra</button></div></form>`) + KH("gedung", "Mitra riset", "Daftar", `${tabel(["Institusi", "PIC (hanya admin)", "PKS", "Usulan", "Kode", ""], d.mitra.map(m => { const p = PKS[m.pks.s];
+        <div class="rs-aksi"><button class="adm-tombol utama" type="submit">Buat kode mitra</button></div></form>`) + KH("gedung", "Mitra riset", "Daftar", `${tabel(["Institusi", "PIC (hanya admin)", "PKS", "Usulan", "Kode", ""], d.mitra.map(m => { const p = PKS[m.pks.s];
         return `<tr data-id="${esc(m.id)}"${m.dicabut ? ' class="rs-redam"' : ""}><td><b>${esc(m.institusi)}</b>${dummyPil(m)}<br><span class="rs-redup">${esc(m.unit || "")}</span></td>
         <td>${esc(m.pic_nama)}<br><span class="rs-redup">${esc(m.pic_email || "–")}, ${esc(m.pic_wa || "–")}</span></td>
         <td>${esc(m.pks_nomor || "–")}<br>${pil(p[0], p[1] + (m.pks.sisa != null && m.pks.s !== "kedaluwarsa" ? ` (${angka(m.pks.sisa)} hari)` : ""), p[2])}<br><span class="rs-redup">${tgl(m.pks_mulai)}–${tgl(m.pks_sampai)}</span></td>
@@ -99,7 +99,7 @@
       const panel = telaah ? (u => KH("ubah", AKSI_NAMA[telaah.ke] + ": " + u.judul, "Telaah", `<form id="fTelaah" class="rs-form">
         ${telaah.ke === "disetujui" ? isian("Nomor PKS (wajib)", '<input name="nomor_pks" required minlength="3" maxlength="80" placeholder="mis. PKS/BNPB/2026/007">') : ""}
         ${isian("Catatan telaah" + (telaah.ke === "revisi" || telaah.ke === "ditolak" ? " (wajib)" : " (opsional)"), `<textarea name="catatan" rows="3" maxlength="600"${telaah.ke === "revisi" || telaah.ke === "ditolak" ? " required minlength=\"5\"" : ""}></textarea>`)}
-        <div class="rs-aksi"><button class="ad-tombol utama" type="submit">Simpan keputusan</button><button class="ad-tombol" type="button" data-aksi="batal-telaah">Batal</button></div></form>`))(d.usulan.find(x => x.id === telaah.id) || {}) : "";
+        <div class="rs-aksi"><button class="adm-tombol utama" type="submit">Simpan keputusan</button><button class="adm-tombol" type="button" data-aksi="batal-telaah">Batal</button></div></form>`))(d.usulan.find(x => x.id === telaah.id) || {}) : "";
       const baris = d.usulan.filter(cocok).map(u => { const s = STATUS[u.status], jj = d.jejak.filter(j => j.usulan_id === u.id), kk = d.kemajuan.filter(k => k.usulan_id === u.id);
         const aksi = Object.entries(d.enum.alur[u.status]).filter(([, p]) => p === "admin").map(([ke]) => ib(IK_TELAAH[ke] || "cek", AKSI_NAMA[ke], `data-aksi="telaah" data-ke="${ke}"`, ke === "ditolak" ? "bahaya" : "")).join("");
         return `<tr data-id="${esc(u.id)}"><td><details><summary><b>${esc(u.judul)}</b>${dummyPil(u)}</summary><div class="rs-detail">
@@ -120,7 +120,7 @@
       const panel = putus ? (p => KH(putus.ke === "disetujui" ? "aktif" : "tutup", `${putus.ke === "disetujui" ? "Setujui" : "Tolak"}: ${nama(p.dataset)} untuk ${p.institusi}`, "Keputusan", `<form id="fPutus" class="rs-form">
         ${putus.ke === "disetujui" ? isian("Jalur atau tautan data (wajib)", `<input name="jalur" required maxlength="300" value="${esc((d.enum.katalog.find(k => k.id === p.dataset) || {}).jalur || "")}" placeholder="/data/... atau https://...">`) : ""}
         ${isian("Catatan" + (putus.ke === "ditolak" ? " (wajib)" : " (opsional)"), `<textarea name="catatan" rows="2" maxlength="600"${putus.ke === "ditolak" ? " required" : ""}></textarea>`)}
-        <div class="rs-aksi"><button class="ad-tombol utama" type="submit">Simpan</button><button class="ad-tombol" type="button" data-aksi="batal-putus">Batal</button></div></form>`))(d.permintaan.find(x => x.id === putus.id) || {}) : "";
+        <div class="rs-aksi"><button class="adm-tombol utama" type="submit">Simpan</button><button class="adm-tombol" type="button" data-aksi="batal-putus">Batal</button></div></form>`))(d.permintaan.find(x => x.id === putus.id) || {}) : "";
       return panel + KH("kotak", "Permintaan data", "Mitra", `${tabel(["Mitra", "Data", "Tujuan", "Status", "Jalur", "Diminta", ""], d.permintaan.map(p => { const s = S[p.status];
         return `<tr data-id="${esc(p.id)}"><td>${esc(p.institusi)}${dummyPil(p)}</td><td><b>${esc(nama(p.dataset))}</b></td><td>${esc(p.tujuan)}${p.catatan ? `<br><span class="rs-redup">${esc(p.catatan)}</span>` : ""}</td>
           <td>${pil(s[0], s[1], s[2])}</td><td>${p.jalur ? (p.jalur.startsWith("/") ? `<a href="${esc(p.jalur)}" target="_blank" rel="noopener noreferrer">${esc(p.jalur)}</a>` : lnk(p.jalur)) : "–"}</td><td>${wkt(p.dibuat)}</td>
@@ -133,7 +133,7 @@
       const panel = catat ? (l => KH("tambah", "Catat pemanfaatan kebijakan: " + l.judul, "Formulir", `<form id="fKebijakan" class="rs-form"><div class="rs-grid">
         ${isian("Instansi / unit pengguna", '<input name="instansi" required minlength="2" maxlength="120" placeholder="mis. Direktorat Pusdalops BNPB">')}${isian("Bentuk", `<select name="bentuk">${opsi(BENTUK)}</select>`)}
         ${isian("Tanggal", `<input type="date" name="tanggal" required max="${hariIni()}" value="${hariIni()}">`)}</div>${isian("Catatan", '<textarea name="catatan" rows="2" maxlength="600"></textarea>')}
-        <div class="rs-aksi"><button class="ad-tombol utama" type="submit">Simpan pemanfaatan</button><button class="ad-tombol" type="button" data-aksi="batal-catat">Batal</button></div></form>`))(d.luaran.find(x => x.id === catat) || {}) : "";
+        <div class="rs-aksi"><button class="adm-tombol utama" type="submit">Simpan pemanfaatan</button><button class="adm-tombol" type="button" data-aksi="batal-catat">Batal</button></div></form>`))(d.luaran.find(x => x.id === catat) || {}) : "";
       return DB.ubinGrid(DB.ubin({ikon: "grafik", label: "Dipakai kebijakan", nilai: angka(d.kartu.kebijakan), ket: `dari ${angka(d.kartu.selesai + d.kartu.berjalan)} riset berjalan atau selesai`})).outerHTML + panel +
         KH("berkas", "Luaran riset", "Daftar", `${tabel(["Luaran", "Riset", "Institusi", "Tampil publik", "Dipakai", ""], d.luaran.map(l => `<tr data-id="${esc(l.id)}"><td>${pil("dokumen", JENIS[l.jenis] || l.jenis, "biru")}${dummyPil(l)}<br><b>${esc(l.judul)}</b><br>${l.tautan ? lnk(l.tautan, "tautan") : ""} ${l.doi ? lnk("https://doi.org/" + l.doi, "DOI " + l.doi) : ""}</td>
           <td>${esc(l.usulan)}</td><td>${esc(l.institusi)}</td><td>${l.disetujui ? pil("centang", "Disetujui", "hijau") : pil("jam", "Menunggu", "kuning")}</td><td>${l.kebijakan ? pil("bendera", angka(l.kebijakan) + " pemanfaatan", "hijau") : '<span class="rs-redup">Belum</span>'}</td><td class="a">${aksiH(ib(l.disetujui ? "tutup" : "aktif", l.disetujui ? "Cabut persetujuan" : "Setujui", `data-aksi="${l.disetujui ? "tolak-luaran" : "setujui-luaran"}"`), ib("tambah", "Catat pemanfaatan", 'data-aksi="catat"'))}</td></tr>`), "Belum ada luaran.")}`, csv("luaran", "CSV luaran")) +
@@ -183,7 +183,7 @@
 
   /* ================= dummy (DUMMY.md): 🧪 isi seluruh rantai riset, 🧹 hapus semua dummy ================= */
   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus `if (false)` di baris berikut
-  if (false) aksiJudul.innerHTML = '<button class="ad-tombol ad-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="ad-tombol ad-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
+  if (false) aksiJudul.innerHTML = '<button class="adm-tombol adm-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="adm-tombol adm-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
   aksiJudul.addEventListener("click", async e => {
     const b = e.target.closest("[data-dummy]"); if (!b) return;
     if (b.dataset.dummy === "hapus" && !confirm("Hapus SEMUA data dummy riset (agenda, mitra, usulan, permintaan, luaran, pemanfaatan)? Data asli tidak tersentuh.")) return;

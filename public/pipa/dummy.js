@@ -51,7 +51,7 @@ const titip = p => { try { sessionStorage.setItem(KUNCI_PESAN, p); } catch { /* 
 function konfirmasiHapus() {
   return new Promise(ok => {
     const d = el("dialog", "sp-dialog sp-dialog-sempit"), kepala = el("div", "dh"), h = el("h3", "", "Hapus seluruh data dummy SIPPA?"), badan = el("div", "db"), aksi = el("div", "sp-dialog-aksi");
-    const batal = el("button", "ad-tombol", "Batal", {type: "button"}), ya = el("button", "ad-tombol sp-tombol-bahaya", "Hapus dummy", {type: "button"});
+    const batal = el("button", "adm-tombol", "Batal", {type: "button"}), ya = el("button", "adm-tombol sp-tombol-bahaya", "Hapus dummy", {type: "button"});
     h.tabIndex = -1; kepala.append(h);
     badan.append(el("p", "", "Semua baris dummy di kit, tugas, gerak, log, probe, dan BBM ikut terhapus, termasuk foto dummy. Data nyata tidak tersentuh."), aksi);
     aksi.append(batal, ya); d.append(kepala, badan);
@@ -66,7 +66,7 @@ function konfirmasiHapus() {
 /* tempat = kontainer di header; layar = layar yang sedang dibuka (dibaca ulang tiap klik lewat fungsi); kirim = konteks.kirim */
 export function pasangDummy(tempat, {layar, kirim, pesan}) {
   const wadah = el("div", "sp-dummy", null, {role: "group", "aria-label": "Data dummy"});
-  const tombol = (aksi, ikon, judul, label) => { const b = el("button", "ad-tombol ad-bulat", ikon, {type: "button", title: judul, "aria-label": label, "data-dummy": aksi}); return b; };
+  const tombol = (aksi, ikon, judul, label) => { const b = el("button", "adm-tombol adm-bulat", ikon, {type: "button", title: judul, "aria-label": label, "data-dummy": aksi}); return b; };
   const bIsi = tombol("isi", "🧪", "Isi data dummy untuk layar ini", "Isi data dummy untuk layar ini");
   const bHapus = tombol("hapus", "🧹", "Hapus seluruh data dummy SIPPA", "Hapus seluruh data dummy SIPPA");
   wadah.append(bIsi, bHapus); tempat.append(wadah);

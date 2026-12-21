@@ -35,7 +35,7 @@
 .sg-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sg-bulanini{font-weight:800}
 @media print{
-  body{background:#fff}.ad-top,.sg-pilih,.sg-tidakcetak,.bn-aksi{display:none!important}
+  body{background:#fff}.adm-top,.sg-pilih,.sg-tidakcetak,.bn-aksi{display:none!important}
   .bn-blok{box-shadow:none;break-inside:avoid}
 }
 .sg-sop h3>svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}

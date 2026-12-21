@@ -23,7 +23,7 @@ const BASI_MS = 48 * 36e5;   // data harian lebih tua dari 48 jam = basi (PRD §
 const hl = n => `<span class="hl">${esc(fmt(n))}</span>`;
 const pil = (teks, kelas = "asumsi-kebijakan", judul = "") => `<span class="sp-yakin ${kelas}"${judul ? ` title="${esc(judul)}"` : ""}>${esc(teks)}</span>`;
 const pilBaris = (...p) => `<div class="sp-pil-baris">${p.filter(Boolean).join("")}</div>`;
-const kosongHtml = t => `<p class="ad-kosong">${esc(t)}</p>`;
+const kosongHtml = t => `<p class="adm-kosong">${esc(t)}</p>`;
 const tanggal = ms => new Date(ms).toLocaleDateString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric"});
 const pilBasi = per => pil(`basi, per ${tanggal(per)}`, "asumsi-kebijakan", "Data harian lebih tua dari 48 jam");
 const bukaGambar = (ms, kini) => ms != null && kini - ms > BASI_MS;
@@ -48,7 +48,7 @@ export function kartuKit(d, depot = null, terpotong = 0) {
   const baris = teratas.map(k => `<li data-kode="${esc(k.kode)}"><b class="num">${esc(k.kode)}</b><span class="sp-status ${esc(k.status)}">${esc(LABEL_STATUS[k.status] ?? k.status)}</span></li>`).join("");
   const lain = kits.length - teratas.length, pct = d.kehilangan?.musim_pct;
   return {ey: "Kit", judul: `Kit: ${hl(r.siap)} siap di gudang, ${hl(r.lapangan)} di lapangan, ${hl(r.hilang)} hilang`,
-    isi: `<ul class="sp-daftar">${baris}</ul>${lain > 0 ? `<p class="ad-catat">dan ${esc(fmt(lain))} kit lain</p>` : ""}${pct == null ? "" : `<p class="ad-catat">${esc(fmt(pct))}% komponen musim ini hilang</p>`}${depot ? kesiapanHtml(depot, terpotong) : ""}${pilBaris(pil("Terverifikasi", "terverifikasi", "Dicatat staf di inventaris SIPPA"))}`,
+    isi: `<ul class="sp-daftar">${baris}</ul>${lain > 0 ? `<p class="adm-catat">dan ${esc(fmt(lain))} kit lain</p>` : ""}${pct == null ? "" : `<p class="adm-catat">${esc(fmt(pct))}% komponen musim ini hilang</p>`}${depot ? kesiapanHtml(depot, terpotong) : ""}${pilBaris(pil("Terverifikasi", "terverifikasi", "Dicatat staf di inventaris SIPPA"))}`,
     sumber, per, perLabel: "perubahan terakhir", tautan: TAUTAN.kit};
 }
 
@@ -67,7 +67,7 @@ export function kartuPemicu(p, prov, kini = Date.now()) {
   const daftar = tiga.map(b => `<li data-kab="${esc(b.kab)}"><span>${esc(namaKab(b.kab))}</span>${pilTingkat(b.tingkat)}</li>`).join("");
   const lamaBasi = bukaGambar(per, kini);
   return {ey: "Pemicu", judul,
-    isi: `<ul class="sp-daftar">${daftar}</ul>${pilBaris(p.basi?.ansambel ? pil("ansambel basi", "asumsi-kebijakan", "Ansambel FWI lebih tua dari 36 jam: tingkat tidak naik ke PRA-POSISI atau GELAR") : "", p.basi?.titik24 ? pil("titik panas basi", "asumsi-kebijakan", "Data titik panas 24 jam lebih tua dari 36 jam") : "", lamaBasi ? pilBasi(per) : "", pil("Asumsi kebijakan", "asumsi-kebijakan", "Ambang tingkat ditetapkan sebagai asumsi kebijakan"))}<p class="ad-catat">${esc(p.ambang?.uji_balik ?? "belum diuji balik")}. Bukan perintah gelar; keputusan di staf.</p>`,
+    isi: `<ul class="sp-daftar">${daftar}</ul>${pilBaris(p.basi?.ansambel ? pil("ansambel basi", "asumsi-kebijakan", "Ansambel FWI lebih tua dari 36 jam: tingkat tidak naik ke PRA-POSISI atau GELAR") : "", p.basi?.titik24 ? pil("titik panas basi", "asumsi-kebijakan", "Data titik panas 24 jam lebih tua dari 36 jam") : "", lamaBasi ? pilBasi(per) : "", pil("Asumsi kebijakan", "asumsi-kebijakan", "Ambang tingkat ditetapkan sebagai asumsi kebijakan"))}<p class="adm-catat">${esc(p.ambang?.uji_balik ?? "belum diuji balik")}. Bukan perintah gelar; keputusan di staf.</p>`,
     sumber, per, tautan: TAUTAN.pemicu, basi: lamaBasi};
 }
 
@@ -136,7 +136,7 @@ export function kartuZona(z, prov, namaProv) {
   }).join("");
   return {ey: "Zona", judul: `Zona A ${esc(namaProv)}: ${hl(baris.k.A)} kompleks (versi kendala.json), ${hl(baris.o.A)} (semua jalan OSM)`,
     isi: `${POLA}<div class="sp-zona">${rows}<div class="sp-zona-baris"><span class="sp-zona-nama">Terverifikasi</span><span class="sp-zona-menunggu">${pil("Menunggu", "menunggu", "Zona Terverifikasi memakai cek jalan musim hujan di layar Peta")}<small>menunggu cek jalan lolos musim hujan</small></span></div></div>
-    <p class="ad-catat">Zona A: air kurang dari ${esc(fmt(air))} km dan jalan kurang dari ${esc(fmt(jalan))} km. Huruf dan pola membedakan A sampai D.</p>${pilBaris(pil("Terverifikasi", "terverifikasi", "Jarak dihitung dari data OSM yang ditarik"), pil("Batas atas OSM", "asumsi-kebijakan", "Versi semua jalan OSM memuat jalan track yang belum tentu dapat dilalui pickup pada musim hujan"))}`,
+    <p class="adm-catat">Zona A: air kurang dari ${esc(fmt(air))} km dan jalan kurang dari ${esc(fmt(jalan))} km. Huruf dan pola membedakan A sampai D.</p>${pilBaris(pil("Terverifikasi", "terverifikasi", "Jarak dihitung dari data OSM yang ditarik"), pil("Batas atas OSM", "asumsi-kebijakan", "Versi semua jalan OSM memuat jalan track yang belum tentu dapat dilalui pickup pada musim hujan"))}`,
     sumber, per, tautan: TAUTAN.zona};
 }
 
@@ -150,7 +150,7 @@ export function kartuGerak(rows) {
   const urut = [...rows].sort((a, b) => b.waktu - a.waktu).slice(0, 10), td = (l, v, n) => `<td${n ? ' class="n"' : ""} data-label="${l}">${v}</td>`;
   const tr = g => `<tr>${td("Waktu", waktuTag(g.waktu))}${td("Kit", `<b>${esc(g.kit_kode ?? g.kit_id ?? "–")}</b>`)}${td("Gerak", `<span class="sp-status ${esc(g.dari_status)}">${esc(LABEL_STATUS[g.dari_status] ?? g.dari_status)}</span>${ikon("chevron-right")}<span class="sp-status ${esc(g.ke_status)}">${esc(LABEL_STATUS[g.ke_status] ?? g.ke_status)}</span>`)}${td("Alasan", esc(TEKS_ALASAN[g.alasan] ?? g.alasan ?? "–"))}${td("Pengangkut", esc(PENGANGKUT[g.pengangkut] ?? "–"))}</tr>`;
   return {ey: "Kit", judul: `${hl(urut.length)} gerak kit terakhir`,
-    isi: `<div class="ad-tabel-wadah sp-gerak"><table class="ad-tabel"><caption class="sr">Gerak kit terakhir</caption><thead><tr>${["Waktu", "Kit", "Gerak", "Alasan", "Pengangkut"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${urut.map(tr).join("")}</tbody></table></div><p class="sp-lainnya-tautan"><a href="${TAUTAN.kit}" data-layar="kit">Lihat semua gerak</a></p>`,
+    isi: `<div class="adm-tabel-wadah sp-gerak"><table class="adm-tabel"><caption class="sr">Gerak kit terakhir</caption><thead><tr>${["Waktu", "Kit", "Gerak", "Alasan", "Pengangkut"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${urut.map(tr).join("")}</tbody></table></div><p class="sp-lainnya-tautan"><a href="${TAUTAN.kit}" data-layar="kit">Lihat semua gerak</a></p>`,
     sumber, per: Math.max(...urut.map(g => g.waktu)), perLabel: "gerak terakhir"};
 }
 
@@ -161,7 +161,7 @@ const angkaSatuan = (a, v) => { const u = a.satuan ?? SATUAN_ALARM[a.kode] ?? ""
 export function kartuAlarm(alarm) {
   const sumber = "telemetri SIPPA (perangkat dan alarm)";
   if (!alarm.length) return {kosong: true, ey: "Telemetri", judul: "Tidak ada alarm aktif.", isi: kosongHtml("Alarm muncul di sini saat perangkat melewati ambang."), sumber, per: null};
-  const baris = alarm.map(a => `<li><b>${esc(NAMA_ALARM[a.kode] ?? a.kode)}</b>${a.kit_kode ? `<span>${esc(a.kit_kode)}</span>` : ""}${a.nilai != null ? `<span class="num">${angkaSatuan(a, a.nilai)}${a.ambang != null ? ` (ambang ${angkaSatuan(a, a.ambang)})` : ""}</span>` : ""}<span class="ad-catat">sejak ${waktuTag(a.mulai)}</span></li>`).join("");
+  const baris = alarm.map(a => `<li><b>${esc(NAMA_ALARM[a.kode] ?? a.kode)}</b>${a.kit_kode ? `<span>${esc(a.kit_kode)}</span>` : ""}${a.nilai != null ? `<span class="num">${angkaSatuan(a, a.nilai)}${a.ambang != null ? ` (ambang ${angkaSatuan(a, a.ambang)})` : ""}</span>` : ""}<span class="adm-catat">sejak ${waktuTag(a.mulai)}</span></li>`).join("");
   return {ey: "Telemetri", judul: `Telemetri: ${hl(alarm.length)} alarm aktif`, isi: `<ul class="sp-daftar sp-alarm">${baris}</ul>`, sumber, per: Math.max(...alarm.map(a => a.mulai).filter(Boolean)), perLabel: "alarm terbaru"};
 }
 
@@ -181,11 +181,11 @@ export function kartuKeputusan(pri, kel, prov, versi = "k", namaProv = prov) {
     + `<td><span class="sp-putusan ${r.putusan}">${r.putusan === "jalan" ? "Jalan" : "Tunda"}</span>${r.putusan === "tunda" ? `<small>${esc(r.alasan)}</small>` : ""}</td></tr>`).join("");   // alasan jalan = angka di kolom sebelahnya
   return {ey: "Keputusan hari ini", judul,
     isi: `${daftar ? `<ol class="sp-keputusan">${daftar}</ol>` : kosongHtml("Semua kompleks teratas ditunda; alasannya di tabel.")}
-      <div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-prioritas"><caption>Peringkat prioritas 7 hari, ${esc(String(urut.length))} teratas</caption>
+      <div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-prioritas"><caption>Peringkat prioritas 7 hari, ${esc(String(urut.length))} teratas</caption>
       <thead><tr><th class="n" scope="col">No</th><th scope="col">Kompleks</th><th scope="col">Kabupaten</th><th scope="col">Zona</th><th class="n" scope="col">Titik 7 hari</th><th class="n" scope="col">24 jam</th><th class="n" scope="col">Menit</th><th scope="col">Besok</th></tr></thead>
       <tbody>${baris}</tbody></table></div>
       ${pilBaris(pil("Asumsi kebijakan", "asumsi-kebijakan", "Bobot zona, ambang hujan 20 mm dan angin 30 km/jam, tiba 07.00 WIB: asumsi kebijakan, belum diuji balik"), pil("Estimasi model", "estimasi-model", "Waktu tempuh dari model akses, bukan navigasi"))}
-      <button type="button" class="ad-tombol" data-aksi="salin-wa">Salin ringkasan WhatsApp</button>`,
+      <button type="button" class="adm-tombol" data-aksi="salin-wa">Salin ringkasan WhatsApp</button>`,
     wa: teksWhatsApp(urut, kh, namaProv, per == null ? "hari ini" : tanggal(per)),
     sumber, per, basi: bukaGambar(per, Date.now())};
 }
@@ -235,7 +235,7 @@ export async function pasang(akar, konteks) {
   /* kartu Kit tampil dulu tanpa kesiapan; bagian kit siap gelar diisi begitu rincian kit datang (maksimal 12 fetch) */
   const kesiapanSusul = j => muatRincian(konteks.ambil, j.kit || [], sinyal).then(r => {
     if (sinyal.aborted) return;
-    const w = slot("kit"); if (w && !w.querySelector(".ad-galat")) w.innerHTML = rakitKartu(kartuKit(j, ringkasDepot(j.kit || [], r), kitTerpotong(j.kit || [])));
+    const w = slot("kit"); if (w && !w.querySelector(".adm-galat")) w.innerHTML = rakitKartu(kartuKit(j, ringkasDepot(j.kit || [], r), kitTerpotong(j.kit || [])));
   });
   /* fase 2: SOS dan laporan selesai hari ini dari kit yang sedang di lapangan; tanpa kit digelar atau tanpa butir kartu tetap tersembunyi (aturan A18) */
   const lapanganSusul = async j => {

@@ -2,7 +2,7 @@
    sudah disaring Worker per peran; plus deretan sub-halaman per grup. Sebelum jawaban API tiba, menu digambar dari jawaban terakhir
    yang disimpan per tab (sessionStorage "mp-peta"), jadi tanpa daftar tulisan tangan (PS-09); tab baru tanpa simpanan menunggu API.
    Satu sumber supaya kepala halaman sama persis di semua halaman; yang berganti hanya isi di bawahnya (permintaan pemilik 3 Nov 2026).
-   Dipasang ke <header class="ad-top"> yang sudah ada: label .ad-sep dibuang, menu disisipkan sesudah logo. Ikon garis disalin dari
+   Dipasang ke <header class="adm-top"> yang sudah ada: label .adm-sep dibuang, menu disisipkan sesudah logo. Ikon garis disalin dari
    public/bnpb/wilayah.js supaya berkas ini mandiri (halaman Kontak tidak memuat wilayah.js). Tanpa gaya inline (CSP). */
 (() => {
   "use strict";
@@ -49,9 +49,9 @@
   const NS = "http://www.w3.org/2000/svg";
   const ikon = n => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("width", "16"); s.setAttribute("height", "16"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
     for (const d of IKON[n].split("|")) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); s.appendChild(p); } return s; };
-  const kepala = document.querySelector("header.ad-top");
+  const kepala = document.querySelector("header.adm-top");
   if (!kepala || kepala.querySelector(".mp-menu")) return;
-  kepala.querySelector(".ad-sep")?.remove();
+  kepala.querySelector(".adm-sep")?.remove();
   const kini = location.pathname.replace(/\/$/, "").replace(/\.html$/, "");
   /* Dalops v2 (data/kajian-bnpb/dalops-v2 K4-K7; pemilik 11 Des 2026 "perubahannya jadi dalops v2"): membuka /bnpb/dalops-v2 menyalakan menu ringkas di peramban ini,
      membuka /bnpb/dalops (v1) mematikannya; halaman Pusdalops lain mengikuti pilihan terakhir. Tanpa nama ringkas dari API (Worker lama) menu lengkap tetap dipakai. */
@@ -76,7 +76,7 @@
     /* halaman admin di menu ini (Meja Pantau, Laporan Karhutla, Sortie OMC): nav admin bawaannya diganti menu ini; tombol Keluar tetap */
     kepala.querySelector('nav[aria-label="Halaman staf"], nav[aria-label="Halaman admin"]')?.remove();   /* menu atas lama kerangka admin: satu menu saja (pemilik 26 Nov 2026) */
   };
-  (kepala.querySelector(".ad-logo") || kepala.firstChild).after(nav);
+  (kepala.querySelector(".adm-logo") || kepala.firstChild).after(nav);
 
   /* model A (sistem desain dashboard, pemilik 11 Nov 2026 "masuk ke sini"): menu Pusdalops pindah ke panel kiri; halaman yang sedang dibuka
      ditandai, dan seksi halaman itu (mis. jenis bencana Dalops) diisi halamannya ke slot di bawah butirnya lewat MenuPusdalops.slot().
@@ -89,7 +89,7 @@
      grup berisi lebih dari satu halaman terbuka-tutup di tempat (tanpa pindah halaman) dan menampilkan halamannya bersarang di bawahnya.
      Seksi halaman yang sedang dibuka (tab Logbook, isi Laporan, jenis bencana Dalops) diisi ke slot yang bersarang di bawah butir halaman itu. */
   /* kepala navy kosong di layar lebar (pemilik 20 Nov 2026 "headernya ada tapi kosong isinya ... kepalanya di atas kiri aja", model /lapor/meja):
-     merek pindah ke puncak panel kiri, tombol Keluar ikut ke baris merek; header.ad-top disembunyikan menu_pusdalops.css hanya >= 901px (layar sempit tetap memakai menu atas) */
+     merek pindah ke puncak panel kiri, tombol Keluar ikut ke baris merek; header.adm-top disembunyikan menu_pusdalops.css hanya >= 901px (layar sempit tetap memakai menu atas) */
   const merek = el("div", "mp-merek"), merekA = el("a", "mp-merek-a"), logo = el("img"), nama = el("span", null, "Pusdalops");
   logo.src = "/lapor/lambang-bnpb.png"; logo.alt = ""; logo.width = logo.height = 34;
   nama.append(el("small", null, "Pusat Pengendalian Operasi, khusus staf")); merekA.append(logo, nama); merek.append(merekA);
@@ -172,7 +172,7 @@
   /* simpanan = menu staf hasil dariPeta (bukan seluruh jawaban API). Gagal tanpa simpanan: satu pesan polos + tautan ke pintu /bnpb, bukan menu kosong */
   const simpanan = saring(bacaSesi("mp-peta", null)), adaSimpan = simpanan.length > 0;
   /* keluar (tombol #keluar dari /inti/keluar.js, data-staf-keluar, atau form /admin/keluar): simpanan menu tab ini dibuang sebelum sesi dicabut */
-  const buangKeluar = e => { if (e.target.closest?.('#keluar, [data-staf-keluar], .ad-keluar, form[action="/admin/keluar"]')) try { sessionStorage.removeItem("mp-peta"); } catch (x) {} };
+  const buangKeluar = e => { if (e.target.closest?.('#keluar, [data-staf-keluar], .adm-keluar, form[action="/admin/keluar"]')) try { sessionStorage.removeItem("mp-peta"); } catch (x) {} };
   document.addEventListener("click", buangKeluar, true); document.addEventListener("submit", buangKeluar, true);
   const gagal = () => { if (opsional) { document.documentElement.classList.remove("mp-pra"); const w = samping.closest(".mp-a"); samping.remove(); nav.remove(); sub?.remove(); document.body.classList.remove("mp-model-a"); if (w) w.replaceWith(...w.childNodes); return; }   // sesi bukan staf lagi: halaman kembali apa adanya
     gambar([]); const t = "Menu belum bisa dimuat. Muat ulang halaman.";

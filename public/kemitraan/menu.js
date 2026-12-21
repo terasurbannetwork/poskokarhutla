@@ -33,7 +33,7 @@
   let lama = null; try { lama = pilihButir([{pintu: "kampus", grup: [{butir: JSON.parse(sessionStorage.getItem("km-menu"))}]}]); } catch (e) {}
   if (lama) gambar(lama);
   /* keluar (tombol #keluar dari /inti/keluar.js, atau form /admin/keluar): simpanan menu tab ini dibuang sebelum sesi dicabut */
-  const buang = e => { if (e.target.closest?.('#keluar, [data-staf-keluar], .ad-keluar, form[action="/admin/keluar"]')) try { sessionStorage.removeItem("km-menu"); } catch (x) {} };
+  const buang = e => { if (e.target.closest?.('#keluar, [data-staf-keluar], .adm-keluar, form[action="/admin/keluar"]')) try { sessionStorage.removeItem("km-menu"); } catch (x) {} };
   document.addEventListener("click", buang, true); document.addEventListener("submit", buang, true);
   const ambil = u => fetch(u, {credentials: "same-origin", headers: {accept: "application/json"}, signal: AbortSignal.timeout(9000)}).then(r => r.ok ? r.json() : null).catch(() => null);
   ambil("/api/peta-situs").then(async m => { const b = pilihButir(m) || pilihButir(await ambil("/inti/peta_situs_publik.json"));

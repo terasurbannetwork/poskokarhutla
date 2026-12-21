@@ -2,7 +2,7 @@
 /* WIL-1 Meja Wilayah (tiket RU-079; DESAIN-TEKNIS 6.14; DESIGN-SYSTEM 7.10). Data dari unit/meja_wilayah.json (wil1.py): antrean per direktorat dan tipe.
    Layar tidak menghitung antrean: hanya memilih direktorat dan tipe, menggabungkan "Semua", dan mengurutkan dengan aturan yang sama dengan wil1.py
    (tenggat terdekat, pengungsi terbanyak, kode wilayah; dijaga tests/bnpb/unit_wil1.test.mjs). Tipe yang belum bisa dihitung tampil "belum ada data" beserta alasannya.
-   Pemilih direktorat dan tipe adalah deretan .ad-tabs penuh lebar; ganti pilihan hanya menyusun ulang satu kartu (tanpa ambil data).
+   Pemilih direktorat dan tipe adalah deretan .adm-tabs penuh lebar; ganti pilihan hanya menyusun ulang satu kartu (tanpa ambil data).
    Pakai: UnitWil1.urut(butir) -> butir urut; UnitWil1.pilih(data, dit, tipe) -> {butir, tersedia, alasan}; UnitTampil["WIL-1"](berkas) -> [elemen]. */
 (() => {
   const TIPE = {1: "Belum didampingi", 2: "Surat keputusan hampir habis", 3: "Saran tanpa surat keputusan", 4: "Pertanggungjawaban Dana Siap Pakai", 5: "Besok berisiko"};
@@ -47,7 +47,7 @@
     const tpil = Object.keys(TIPE).map(Number);
     let dit = "semua", tipe = tpil.find(i => d.tipe?.[i]?.tersedia && pilih(d, "semua", i).butir.length) || 1;
     const wadah = h("div", {class: "un-wil-antre"});
-    const tabs = (label, daftar, aktif, kunci) => h("div", {class: "ad-tabs un-tabs", role: "group", "aria-label": label},
+    const tabs = (label, daftar, aktif, kunci) => h("div", {class: "adm-tabs un-tabs", role: "group", "aria-label": label},
       ...daftar.map(([id, teks]) => h("button", {type: "button", ["data-" + kunci]: id, "aria-pressed": String(id === aktif), teks})));
     const tabD = tabs("Direktorat", dpil, dit, "dit");
     const tabT = tabs("Tipe antrean", tpil.map(i => [i, `${i} ${TIPE[i]}`]), tipe, "tipe");
@@ -55,7 +55,7 @@
       for (const b of tabD.children) b.setAttribute("aria-pressed", String(b.dataset.dit === dit));
       for (const b of tabT.children) b.setAttribute("aria-pressed", String(Number(b.dataset.tipe) === tipe));
       const p = pilih(d, dit, tipe);
-      wadah.replaceChildren(R.render(skema(d, dit, tipe), per), ...(p.tersedia ? [] : [h("p", {class: "ad-kosong", role: "status", teks: "Belum ada data: " + (p.alasan || "sumber belum tersedia") + "."})]));
+      wadah.replaceChildren(R.render(skema(d, dit, tipe), per), ...(p.tersedia ? [] : [h("p", {class: "adm-kosong", role: "status", teks: "Belum ada data: " + (p.alasan || "sumber belum tersedia") + "."})]));
     };
     tabD.addEventListener("click", e => { const b = e.target.closest("[data-dit]"); if (b && b.dataset.dit !== dit) { dit = b.dataset.dit; gambar(); } });
     tabT.addEventListener("click", e => { const b = e.target.closest("[data-tipe]"); if (b && Number(b.dataset.tipe) !== tipe) { tipe = Number(b.dataset.tipe); gambar(); } });
@@ -147,7 +147,7 @@
       e.append(...anak.flat().filter(x => x != null && x !== false)); return e; };
     const tunda = fn => (typeof window.nanti === "function" ? window.nanti(fn) : setTimeout(fn, 0));
     const kosong = t => [R.render({id: "wil2-selisih", sistem: "WIL-2", pil: "Pengungsian", ikon: "orang", judul: "Pengungsi pusat lawan daerah", label: ["hitungan_kita"], sumber: ["meja_pengungsi"], rumus: "selisih = |pusat - daerah| / maks(pusat, daerah)", aturan: [], asumsi: [], angka: [], kolom: [], baris: []}, null)]
-      .map(k => { k.querySelector(".ex-bd")?.append(mu("p", {class: "ad-kosong", role: "status", teks: t})); return k; });
+      .map(k => { k.querySelector(".ex-bd")?.append(mu("p", {class: "adm-kosong", role: "status", teks: t})); return k; });
     let r; try { r = await fetch("/api/meja/catatan?meja=pengungsi", {credentials: "same-origin", signal: AbortSignal.timeout(9000)}); } catch (e) { r = null; }
     if (r && (r.status === 401 || r.status === 403)) return kosong("Belum ada data: sesimu belum punya hak membaca isian meja pengungsi. Masuk dengan peran yang boleh membacanya.");
     let m = null; if (r?.ok) try { m = await r.json(); } catch (e) { m = null; }

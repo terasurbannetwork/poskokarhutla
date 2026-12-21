@@ -29,7 +29,7 @@
     let pilih = T7[0], gen = 0;
 
     /* ---------- pembantu tabel ---------- */
-    const tabel = (kepala, baris, kelas) => h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, h("table", {class: "ad-tabel dl-tabel lm-tabel " + (kelas || "")},
+    const tabel = (kepala, baris, kelas) => h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, h("table", {class: "adm-tabel dl-tabel lm-tabel " + (kelas || "")},
       h("thead", null, h("tr", null, kepala.map(k => h("th", {scope: "col", teks: k})))), h("tbody", null, baris)));
     const nomor = (i) => td(F(i + 1), true);
     const kej = (e, ekstra) => h("td", {class: "lm-kej"}, h("b", {teks: H.labelKejadian(e.k, namaProv)}), ekstra || null);

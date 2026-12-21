@@ -214,7 +214,7 @@ export function svgTekanan(h, p) {
 
 /* tabel profil untuk pembaca layar dan papan ketik: pengganti grafik */
 export function tabelProfil(h) {
-  return `<table class="ad-tabel"><caption class="sr">Tekanan sepanjang trase</caption><thead><tr><th scope="col">Jarak dari pompa, m</th><th scope="col">Tekanan, bar</th></tr></thead><tbody>${h.profil.map(t => `<tr><td class="n">${tampil(t.x_m)}</td><td class="n">${tampil(t.p_bar)}</td></tr>`).join("")}</tbody></table>`;
+  return `<table class="adm-tabel"><caption class="sr">Tekanan sepanjang trase</caption><thead><tr><th scope="col">Jarak dari pompa, m</th><th scope="col">Tekanan, bar</th></tr></thead><tbody>${h.profil.map(t => `<tr><td class="n">${tampil(t.x_m)}</td><td class="n">${tampil(t.p_bar)}</td></tr>`).join("")}</tbody></table>`;
 }
 
 /* batang horizontal berlabel: head loss per diameter pada debit terpilih (pola Kartu.hbar, warna lewat kelas CSS) */
@@ -266,7 +266,7 @@ const peranSaya = () => { const d = document.body?.dataset; return d && (d.mod =
 function isianHtml(m, v) {
   const id = `hx-${m.k}`, atribut = (m.hanya ? ` data-hanya="${m.hanya}"` : "") + (m.bilaKompleks ? " data-bila-kompleks" : "");
   if (m.jenis === "sakelar") return `<div class="sp-isian sp-isian-sakelar" data-isian="${m.k}"><label class="sp-sakelar" for="${id}"><input type="checkbox" id="${id}" data-k="${m.k}"${v ? " checked" : ""}><span>${lolos(m.label)}</span></label><small class="sp-bantu" id="${id}-b">Wajib bila ujung pipa HDPE ada di perimeter api (K-16)</small></div>`;
-  if (m.jenis === "pilih" && m.seg) return `<div class="sp-isian" data-isian="${m.k}"${atribut}><span class="sp-lab" id="${id}-l">${lolos(m.label)}</span><div class="ad-seg" role="radiogroup" aria-labelledby="${id}-l">${m.opsi.map(([o, n]) => `<button type="button" role="radio" aria-checked="${String(o === v)}" tabindex="${o === v ? 0 : -1}" data-seg="${m.k}" data-v="${o}">${lolos(n)}</button>`).join("")}</div></div>`;
+  if (m.jenis === "pilih" && m.seg) return `<div class="sp-isian" data-isian="${m.k}"${atribut}><span class="sp-lab" id="${id}-l">${lolos(m.label)}</span><div class="adm-seg" role="radiogroup" aria-labelledby="${id}-l">${m.opsi.map(([o, n]) => `<button type="button" role="radio" aria-checked="${String(o === v)}" tabindex="${o === v ? 0 : -1}" data-seg="${m.k}" data-v="${o}">${lolos(n)}</button>`).join("")}</div></div>`;
   if (m.jenis === "pilih") return `<div class="sp-isian" data-isian="${m.k}"${atribut}><label for="${id}">${lolos(m.label)}</label><select id="${id}" data-k="${m.k}">${m.opsi.map(([o, n]) => `<option value="${o}"${(v ?? m.kosongKe) === o ? " selected" : ""}>${lolos(n)}</option>`).join("")}</select></div>`;
   const rentang = `${tampil(m.min)}–${tampil(m.maks)}${m.satuan ? " " + m.satuan : ""}`;
   return `<div class="sp-isian" data-isian="${m.k}"${atribut}><div class="sp-lab-baris"><label for="${id}">${lolos(m.label)}</label><span class="sp-pil-isian" data-pil="${m.k}" hidden></span></div>
@@ -303,16 +303,16 @@ export async function pasang(akar, konteks) {
   const skenario = bolehSkenario(peran, SKENARIO_TERSEDIA);
 
   akar.innerHTML = `<div class="sp-judul-baris"><h1 class="sp-judul">Kalkulator hidraulika</h1>
-    <div class="sp-aksi-judul"><button type="button" class="ad-tombol" data-aksi="salin">Salin tautan</button>
-    <button type="button" class="ad-tombol" data-aksi="bbm">Jadikan permintaan BBM</button>
-    ${skenario.aktif ? `<button type="button" class="ad-tombol" data-aksi="skenario">Simpan sebagai skenario Studio</button>` : ""}
-    ${bolehEkspor(peran) ? '<button type="button" class="ad-tombol" data-aksi="ekspor">Ekspor acuan</button>' : ""}</div></div>
+    <div class="sp-aksi-judul"><button type="button" class="adm-tombol" data-aksi="salin">Salin tautan</button>
+    <button type="button" class="adm-tombol" data-aksi="bbm">Jadikan permintaan BBM</button>
+    ${skenario.aktif ? `<button type="button" class="adm-tombol" data-aksi="skenario">Simpan sebagai skenario Studio</button>` : ""}
+    ${bolehEkspor(peran) ? '<button type="button" class="adm-tombol" data-aksi="ekspor">Ekspor acuan</button>' : ""}</div></div>
     <p class="sp-info-aksi" role="status" data-info></p>
     <section class="sp-lk" data-bbm hidden aria-labelledby="hx-bbm-h"><h2 class="sp-sub-judul" id="hx-bbm-h">Permintaan BBM</h2><textarea class="sp-teks-bbm" rows="11" readonly data-bbm-teks aria-label="Teks permintaan BBM"></textarea>
-      <div class="sp-aksi"><button type="button" class="ad-tombol" data-aksi="bbm-salin">Salin teks</button><button type="button" class="ad-tombol" data-aksi="bbm-cetak">Cetak</button></div></section>
+      <div class="sp-aksi"><button type="button" class="adm-tombol" data-aksi="bbm-salin">Salin teks</button><button type="button" class="adm-tombol" data-aksi="bbm-cetak">Cetak</button></div></section>
     <div data-kompleks></div>
     <div class="sp-hitung">
-      <form class="sp-form sp-hitung-form" novalidate aria-label="Masukan kalkulator">${KELOMPOK.map(([kel, nama], i) => `<details class="sp-kel"${!ponsel || i === 0 ? " open" : ""} data-kel="${kel}"><summary><span class="ad-ey">${nama}</span></summary><div class="sp-kel-isi">${MEDAN.filter(m => m.kel === kel).map(m => isianHtml(m, st.nilai[m.k])).join("")}</div></details>`).join("")}</form>
+      <form class="sp-form sp-hitung-form" novalidate aria-label="Masukan kalkulator">${KELOMPOK.map(([kel, nama], i) => `<details class="sp-kel"${!ponsel || i === 0 ? " open" : ""} data-kel="${kel}"><summary><span class="adm-ey">${nama}</span></summary><div class="sp-kel-isi">${MEDAN.filter(m => m.kel === kel).map(m => isianHtml(m, st.nilai[m.k])).join("")}</div></details>`).join("")}</form>
       <div class="sp-hasil">
         <section class="sp-vonis-kartu" aria-labelledby="hx-vonis-kata"><div class="sp-vonis-ikon" data-vonis-ikon></div><div class="sp-vonis-isi">
           <p class="sp-vonis-kata" id="hx-vonis-kata"></p><p class="sp-vonis-alasan" data-vonis-alasan></p><div class="sp-pil-baris" data-vonis-pil></div><p class="sp-lama" data-lama hidden></p>
@@ -346,7 +346,7 @@ export async function pasang(akar, konteks) {
     q(".sp-gerbang-rinci").hidden = !r.gerbang.length;   // tanpa hambatan: kalimatnya sudah di alasan vonis, daftar kosong tidak diulang
     q("[data-gerbang]").innerHTML = r.gerbang.length ? r.gerbang.map(g => `<li><span class="sp-tingkat ${lolos(g.tingkat)}">${lolos(TINGKAT[g.tingkat])}</span><code class="sp-kode-g">${lolos(g.kode)}</code><span>${lolos(g.pesan)}</span></li>`).join("") : `<li class="sp-gerbang-kosong">${lolos(TANPA_HAMBATAN)}</li>`;
     if (st.vonis !== r.kata) { if (st.vonis != null) umum.textContent = `Vonis berubah menjadi ${r.kata}: ${r.alasan}`; st.vonis = r.kata; }
-    q("[data-angka]").innerHTML = kartuAngka(h, st.nilai).map(a => `<div class="sp-angka${a.nada ? " " + lolos(a.nada) : ""}"><dt><span class="ad-ey">${lolos(a.label)}</span>${a.yakin === "estimasi-model" ? "" : pil("Asumsi kebijakan", a.yakin)}</dt><dd><b>${lolos(a.nilai)}</b>${a.nada === "lewat" ? '<span class="sr"> melewati batas</span>' : ""}<small>${lolos(a.banding)}</small><small class="sp-sumber">${lolos(a.sumber)}</small></dd></div>`).join("");
+    q("[data-angka]").innerHTML = kartuAngka(h, st.nilai).map(a => `<div class="sp-angka${a.nada ? " " + lolos(a.nada) : ""}"><dt><span class="adm-ey">${lolos(a.label)}</span>${a.yakin === "estimasi-model" ? "" : pil("Asumsi kebijakan", a.yakin)}</dt><dd><b>${lolos(a.nilai)}</b>${a.nada === "lewat" ? '<span class="sr"> melewati batas</span>' : ""}<small>${lolos(a.banding)}</small><small class="sp-sumber">${lolos(a.sumber)}</small></dd></div>`).join("");
     const pilI = pilIsian(st.nilai, h);
     semua("[data-pil]").forEach(e => { const p = pilI[e.dataset.pil]; e.hidden = !p; e.innerHTML = p ? pil(p.teks, p.kelas) : ""; });
     semua("[data-bila-kompleks]").forEach(e => { e.hidden = !st.nilai.kompleks; });
@@ -452,7 +452,7 @@ export async function pasang(akar, konteks) {
       const d = await konteks.ambil("/api/sippa/data/kelayakan_kompleks", sinyal);
       if (sinyal.aborted) return;
       const k = (d.kompleks || []).find(x => x.id === id);
-      if (!k) { slot.innerHTML = `<p class="ad-spanduk">Kompleks ${lolos(id)} tidak ada di data kelayakan. Kalkulator tetap bisa dipakai dengan masukan manual.</p>`; return; }
+      if (!k) { slot.innerHTML = `<p class="adm-spanduk">Kompleks ${lolos(id)} tidak ada di data kelayakan. Kalkulator tetap bisa dipakai dengan masukan manual.</p>`; return; }
       st.kompleks = k;
       const mk = masukanKompleks(k, st.nilai.liku), yakin = d.kolom_keyakinan?.beda_air_m || "estimasi-model";
       const pakai = ["L_m", "dz_m"].filter(x => mk[x] != null && !awal.eksplisit.has(x));
@@ -460,7 +460,7 @@ export async function pasang(akar, konteks) {
       if (pakai.includes("dz_m")) st.nilai.dz_sumber = "dsm";
       pakai.forEach(x => { const i = q(`[data-k="${x}"]`); i.value = teksMasukan(st.nilai[x]); });
       perbarui(); jadwalkanGrafik();
-      slot.innerHTML = `<div class="ad-spanduk sp-kompleks"><b>Kompleks ${lolos(k.id)}${k.kab ? `, ${lolos(k.kab)}` : ""}.</b> Panjang trase ${lolos(tampil(st.nilai.liku))} x jarak air ${lolos(tampil(k.air_km_semua))} km ${pil("faktor liku: asumsi kebijakan", "asumsi-kebijakan")}; beda elevasi ${lolos(tampil(mk.dz_m))} m dari DSM ${pil(yakin, yakin)}${mk.dijepit.length ? ` Nilai dijepit ke batas rentang untuk: ${lolos(mk.dijepit.map(x => MEDAN.find(m => m.k === x).label).join(", "))}.` : ""} Ukur ulang di lapangan; kamu bisa mengubah keduanya.</div>`;
+      slot.innerHTML = `<div class="adm-spanduk sp-kompleks"><b>Kompleks ${lolos(k.id)}${k.kab ? `, ${lolos(k.kab)}` : ""}.</b> Panjang trase ${lolos(tampil(st.nilai.liku))} x jarak air ${lolos(tampil(k.air_km_semua))} km ${pil("faktor liku: asumsi kebijakan", "asumsi-kebijakan")}; beda elevasi ${lolos(tampil(mk.dz_m))} m dari DSM ${pil(yakin, yakin)}${mk.dijepit.length ? ` Nilai dijepit ke batas rentang untuk: ${lolos(mk.dijepit.map(x => MEDAN.find(m => m.k === x).label).join(", "))}.` : ""} Ukur ulang di lapangan; kamu bisa mengubah keduanya.</div>`;
     } catch (e) {
       if (sinyal.aborted || e.name === "AbortError") return;
       slot.replaceChildren(galat(e.status ?? 0, e.status === 404 ? "Data kelayakan kompleks belum diunggah pipeline. Isi panjang trase dan beda elevasi sendiri." : e.message || "Data kompleks tidak bisa dimuat", muatKompleks));

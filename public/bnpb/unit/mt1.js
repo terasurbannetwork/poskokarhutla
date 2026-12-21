@@ -60,19 +60,19 @@
       rumus: "skor pra-telaah = butir sesuai rencana penanggulangan bencana (RPB) atau rencana kerja pemerintah daerah (RKPD), kab di kuartil atas skor risiko kita, subkegiatan standar pelayanan minimal (SPM); rencana anggaran biaya (RAB) = kuantitas x volume x harga satuan isian pemohon",
       angka: [{k: "kegiatan", label: "Kegiatan mitigasi 02.01.xx", nilai: kat.length}], kolom: [], baris: []};
     const sec = R.render(skema, berkas), bd = sec.querySelector(".ex-bd");
-    if (!kat.length) { bd.append(h("p", {class: "ad-kosong", role: "status"}, ikon("kosong"), "Katalog kegiatan belum terbaca.")); return [sec]; }
+    if (!kat.length) { bd.append(h("p", {class: "adm-kosong", role: "status"}, ikon("kosong"), "Katalog kegiatan belum terbaca.")); return [sec]; }
 
     const pilihPem = h("select", {id: "mt1-pem", class: "un-g-in un-pd3-pilih"}, ...Object.entries(d.pemohon).map(([k, t]) => h("option", {value: k, teks: t})));
     const pilihKeg = h("select", {id: "mt1-keg", class: "un-g-in un-pd3-pilih"}, h("option", {value: "", teks: "Pilih kegiatan"}), ...kat.map(k => h("option", {value: k.kode, teks: `${k.kode} ${k.nama}`})));
     const pilihKab = h("select", {id: "mt1-kab", class: "un-g-in un-pd3-pilih"}, h("option", {value: "", teks: "Pilih kab/kota (untuk skor risiko)"}));
     const esms = h("p", {class: "un-g-cat", role: "status", teks: "Risiko lingkungan dan sosial (sistem pengelolaan lingkungan dan sosial, ESMS): pilih kegiatan dulu."});
-    const keluaranWadah = h("div", {class: "un-mt1-kel"}), tambahKel = h("button", {type: "button", class: "ad-tombol kecil", "data-mt1": "kel"}, ikon("data"), "Tambah keluaran");
+    const keluaranWadah = h("div", {class: "un-mt1-kel"}), tambahKel = h("button", {type: "button", class: "adm-tombol kecil", "data-mt1": "kel"}, ikon("data"), "Tambah keluaran");
     const tolak = h("p", {class: "bn-pesan galat", role: "status", hidden: true});
     const cbRpb = h("input", {type: "checkbox", id: "mt1-rpb"}), tautRpb = h("input", {type: "url", id: "mt1-taut", class: "un-g-in", placeholder: "https://tautan dokumen RPB atau RKPD", autocomplete: "off"});
     const cbSpm = h("input", {type: "checkbox", id: "mt1-spm"});
     const skorEl = h("p", {class: "un-g-cat", role: "status"}), rabWadah = h("div", {class: "un-mt1-rab"}), totalEl = h("p", {class: "un-g-cat", role: "status"});
-    const exX = h("button", {type: "button", class: "ad-tombol kecil", "data-mt1": "xlsx", disabled: true}, ikon("unduh"), "Unduh Excel");
-    const exP = h("button", {type: "button", class: "ad-tombol kecil", "data-mt1": "pdf", disabled: true}, ikon("unduh"), "Unduh PDF");
+    const exX = h("button", {type: "button", class: "adm-tombol kecil", "data-mt1": "xlsx", disabled: true}, ikon("unduh"), "Unduh Excel");
+    const exP = h("button", {type: "button", class: "adm-tombol kecil", "data-mt1": "pdf", disabled: true}, ikon("unduh"), "Unduh PDF");
     const info = h("p", {class: "un-g-cat", role: "status"}), pesanAngka = h("p", {class: "bn-pesan galat", role: "status"});
     let kab = null, risiko = null, rpbd = null, wilayah = null, isi = [], rows = [];
 
@@ -100,7 +100,7 @@
     const susunRab = () => {
       isi = []; const komps = komponen();
       if (!pilihKeg.value) { rabWadah.replaceChildren(); return hitung(); }
-      if (!komps.length) { rabWadah.replaceChildren(h("p", {class: "ad-kosong", role: "status"}, ikon("kosong"), "Komponen biaya untuk pemohon ini belum ada di Juklak 2/2026 atau belum terbaca.")); return hitung(); }
+      if (!komps.length) { rabWadah.replaceChildren(h("p", {class: "adm-kosong", role: "status"}, ikon("kosong"), "Komponen biaya untuk pemohon ini belum ada di Juklak 2/2026 atau belum terbaca.")); return hitung(); }
       const masukan = (i, k, label) => h("input", {class: "un-g-in", inputmode: "decimal", autocomplete: "off", "aria-label": label, "data-i": i, "data-k": k});
       rabWadah.replaceChildren(h("table", {class: "ex-tabel un-mt1-tabel"}, h("thead", null, h("tr", null, ...["Komponen", "Sifat", "Kuantitas", "Volume", "Harga satuan (Rp)", "Subtotal"].map(t => h("th", {scope: "col", teks: t})))),
         h("tbody", null, ...komps.map((c, i) => h("tr", null,

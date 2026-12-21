@@ -24,7 +24,7 @@ function h(tag, a = {}, ...anak) {
   return e;
 }
 const pil = (kelas, ik, t) => h("span", {class: "bn-pil " + kelas}, ik && ikon(ik), t);
-const tombol = (t, ik, kelas, on, a = {}) => h("button", {type: "button", class: "ad-tombol " + (kelas || ""), on: {click: on}, ...a}, ik && ikon(ik), t);
+const tombol = (t, ik, kelas, on, a = {}) => h("button", {type: "button", class: "adm-tombol " + (kelas || ""), on: {click: on}, ...a}, ik && ikon(ik), t);
 const NF = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 1});
 const tgl = ms => ms ? new Date(ms).toLocaleString("id-ID", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"}) : "";
 const ukuran = b => b >= 1048576 ? NF.format(b / 1048576) + " MB" : NF.format(Math.max(1, b / 1024)) + " KB";
@@ -70,7 +70,7 @@ function tabel(rows, kolom, kosongT) {
     const th = kolom.map((k, i) => h("th", {"aria-sort": k.aksi ? null : urut === i ? (arah > 0 ? "ascending" : "descending") : "none"},
       k.aksi ? k.l : h("button", {type: "button", class: "pd-urut", on: {click: () => { arah = urut === i ? -arah : 1; urut = i; hal = 0; gambar(); }}}, k.l, urut === i ? (arah > 0 ? " ▲" : " ▼") : "")));
     const tr = isi.length ? isi.map(r => h("tr", {}, kolom.map(k => h("td", {class: k.aksi ? "pd-aksi a" : k.kelas || "", "data-label": k.aksi ? null : k.l}, k.r(r))))) : [h("tr", {}, h("td", {colspan: kolom.length, class: "pd-kosong", teks: kosongT}))];
-    el.replaceChildren(h("div", {class: "ad-tabel-wadah"}, h("table", {class: "ad-tabel"}, h("thead", {}, h("tr", {}, th)), h("tbody", {}, tr))),
+    el.replaceChildren(h("div", {class: "adm-tabel-wadah"}, h("table", {class: "adm-tabel"}, h("thead", {}, h("tr", {}, th)), h("tbody", {}, tr))),
       ...(total > 1 ? [h("div", {class: "pd-hal"}, tombol("Sebelumnya", null, "kecil", () => { hal--; gambar(); }, {disabled: hal === 0}), h("span", {teks: `Halaman ${NF.format(hal + 1)} dari ${NF.format(total)}`}),
         tombol("Berikutnya", null, "kecil", () => { hal++; gambar(); }, {disabled: hal >= total - 1}))] : []));
   };
@@ -203,7 +203,7 @@ function penyunting(jenis, isianAwal, {inline, tutup, selesai} = {}) {
   if (jenis !== "umum") {
     daftar = h("ul");
     const input = h("input", {type: "file", multiple: true, accept: Object.keys(BERKAS.tipe).map(m => EKSTENSI[m]).filter(Boolean).join(","), on: {change: e => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) unggah(fs); }}});
-    f.lekatBerkas(h("div", {class: "pd-berkas"}, h("h3", {}, ikon("berkas"), "Berkas contoh"), h("label", {class: "ad-tombol"}, ikon("unggah"), "Pilih berkas", input), daftar));
+    f.lekatBerkas(h("div", {class: "pd-berkas"}, h("h3", {}, ikon("berkas"), "Berkas contoh"), h("label", {class: "adm-tombol"}, ikon("unggah"), "Pilih berkas", input), daftar));
     segarBerkas();
   }
   const kaki = [pesan, tdraf, tkirim];
@@ -213,7 +213,7 @@ function penyunting(jenis, isianAwal, {inline, tutup, selesai} = {}) {
 /* ---------- layar: belum masuk ---------- */
 function layarAuth() {
   const tab = (k, t) => h("button", {type: "button", "aria-pressed": S.auth === k ? "true" : "false", on: {click: () => { S.auth = k; render(); }}}, t);
-  app.replaceChildren(h("div", {class: "pd-auth"}, h("div", {class: "ad-tabs pd-tab"}, tab("masuk", "Masuk"), tab("daftar", "Daftar akun")), S.auth === "masuk" ? formMasuk() : formDaftar()));
+  app.replaceChildren(h("div", {class: "pd-auth"}, h("div", {class: "adm-tabs pd-tab"}, tab("masuk", "Masuk"), tab("daftar", "Daftar akun")), S.auth === "masuk" ? formMasuk() : formDaftar()));
 }
 function isianTeks(label, nama, a = {}) { return h("label", {class: "bn-isian"}, label, h("input", {name: nama, type: "text", ...a})); }
 function formMasuk() {
@@ -320,7 +320,7 @@ function hitung() { if (tabsEl) tabsEl.querySelectorAll("b").forEach((b, i) => {
 function render(tetap) {
   if (!S.akun) return layarAuth();
   const a = S.akun, unitNama = a.unit === "lainnya" ? (a.unit_lain || LAINNYA) : UNIT[a.unit] || a.unit;
-  tabsEl = h("div", {class: "ad-tabs pd-tab"}, JENIS.map(j => h("button", {type: "button", "aria-pressed": S.tab === j ? "true" : "false", on: {click: () => { S.tab = j; render(); }}},
+  tabsEl = h("div", {class: "adm-tabs pd-tab"}, JENIS.map(j => h("button", {type: "button", "aria-pressed": S.tab === j ? "true" : "false", on: {click: () => { S.tab = j; render(); }}},
     JUDUL_JENIS[j], h("b", {teks: NF.format(S.isian.filter(x => x.jenis === j).length)}))));
   const isi = h("div", {class: "pd-isi"}, tabIsi());
   app.replaceChildren(h("div", {class: "pd-kepala"}, h("h1", {teks: a.nama}), pil("pd-unit", "gedung", unitNama), h("div", {class: "bn-aksi"},

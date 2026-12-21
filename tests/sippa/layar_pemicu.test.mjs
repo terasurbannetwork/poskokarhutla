@@ -169,7 +169,7 @@ test("grafikPs: tujuh titik, garis ambang 0,5, judul tiap titik dalam persen, su
   assert.match(s, /aria-label="Peluang FWI 14 atau lebih, 7 hari, Pulang Pisau/);
   assert.ok(!/NaN|undefined|null/.test(s));
   assert.ok(!P.grafikPs([0.6, 0.5, 0.9, 0.7, 0.1, 0, 0.25], hari, "<img src=x>").includes("<img"), "nama kabupaten di-escape");
-  assert.match(P.grafikPs(null, hari, "X"), /ad-kosong/);
+  assert.match(P.grafikPs(null, hari, "X"), /adm-kosong/);
 });
 
 test("barisHtml: teks data di-escape, tingkat berteks (bukan warna saja), basi tertulis, tombol rencana hanya bila ada kit", () => {
@@ -192,7 +192,7 @@ test("barisHtml: tiap sel punya data-label untuk kartu ponsel, kosong berkalimat
   const h = P.barisHtml(m, {pilih: "62|A", peran: "W"});
   for (const l of ["Kabupaten", "Tingkat", "Anomali hujan p50", "Hari P(FWI ≥ 14) ≥ 0,5", "Titik panas 24 jam zona A/B", "Kit terdekat", "Depot"]) assert.ok(h.includes(`data-label="${l}"`), `label ${l}`);
   assert.match(h, /data-kab="62\|A"[^>]*aria-pressed="true"/); assert.match(h, /data-kab="62\|B"[^>]*aria-pressed="false"/);
-  assert.match(P.barisHtml([], {pilih: null, peran: "W"}), /ad-kosong/);
+  assert.match(P.barisHtml([], {pilih: null, peran: "W"}), /adm-kosong/);
 });
 
 test("rencanaBerjalan: kit dengan gerak terbuka ke depot terdaftar dengan ETA, tombol tiba hanya peran tulis, teks di-escape", () => {

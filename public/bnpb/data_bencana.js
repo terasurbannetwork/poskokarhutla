@@ -445,12 +445,12 @@
           xs.map(r => `- ${r.nama}: ${r.kata}, ${r.mulai}${r.dibi ? "" : ", belum di DIBI"}${r.dibi && !r.logbook ? ", belum di laporan harian" : ""}`).join("\n") + "\nMohon dilengkapi beserta data korban, pengungsi, dan kerusakannya. Terima kasih.", "Tagih provinsi")] : []));
       if (!xs.length) { kotakBelum.replaceChildren(kepala, h("p", {class: "bd-kosong", teks: "Semua kejadian di logbook dan Lapor Bencana wilayah ini sudah ada padanannya."})); return; }
       const th = (t, judul) => h("th", {scope: "col", teks: t, title: judul || null}), ya = v => h("td", {class: v ? "bd-ada" : "bd-tiada", teks: v ? ADA[0] : ADA[1]});
-      const tabel = h("table", {class: "ad-tabel bd-tabel"}, h("thead", null, h("tr", null, th("Kab/kota"), th("Provinsi"), th("Jenis"), th("Mulai", "Tanggal paling awal di sumber mana pun"), th("Akhir"),
+      const tabel = h("table", {class: "adm-tabel bd-tabel"}, h("thead", null, h("tr", null, th("Kab/kota"), th("Provinsi"), th("Jenis"), th("Mulai", "Tanggal paling awal di sumber mana pun"), th("Akhir"),
         th("DIBI"), th("Logbook", "Logbook Pusdalops BNPB"), th("Lapor", "Laporan warga yang sudah diverifikasi BPBD wilayahnya di Lapor Bencana"), th("Kirim", "Minta BPBD melengkapi lewat WhatsApp"))),
         h("tbody", null, ...xs.map(r => h("tr", null, h("td", null, h("b", {teks: r.nama})), h("td", {teks: PROV[r.prov] || r.prov}), h("td", {teks: r.kata}), h("td", {teks: tglPendek(r.mulai)}),
           h("td", {teks: tglPendek(r.akhir)}), ya(r.dibi), ya(r.logbook), h("td", {class: r.lapor ? "bd-ada" : "bd-tiada", teks: r.lapor ? F(r.lapor) + " laporan" : ADA[1]}),
           h("td", null, waLink(R.pesanTagih(r, r.kata), "Tagih"))))));
-      kotakBelum.replaceChildren(kepala, h("div", {class: "ad-tabel-wadah bd-tabel-wadah"}, tabel));
+      kotakBelum.replaceChildren(kepala, h("div", {class: "adm-tabel-wadah bd-tabel-wadah"}, tabel));
     }
 
     /* rincian satu kab/kota (panel kanan): angka utama, tren 12 bulan, kejadian terakhir, masih berlangsung, kirim ringkasan */

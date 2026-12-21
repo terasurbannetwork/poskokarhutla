@@ -20,7 +20,7 @@
 
   const kartu = (id, pil, ik, judul, kanan, isi) => `<section class="ex ex-std" id="${id}"><header class="ex-hd"><span class="ex-ey">${ikon(ik)}${esc(pil)}</span>
     <div class="ex-jd"><h3>${judul}</h3>${kanan}</div></header><div class="ex-bd">${isi}</div></section>`;
-  const tabel = (kepala, baris) => `<div class="ad-tabel-wadah ex-tabel"><table class="ad-tabel"><thead><tr>${kepala.map(([k, t]) => `<th title="${esc(t)}">${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>`;
+  const tabel = (kepala, baris) => `<div class="adm-tabel-wadah ex-tabel"><table class="adm-tabel"><thead><tr>${kepala.map(([k, t]) => `<th title="${esc(t)}">${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>`;
   const hl = t => `<span class="hl">${esc(t)}</span>`;
 
   function gambarHarga() {

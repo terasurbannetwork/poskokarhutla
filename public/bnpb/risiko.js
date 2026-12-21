@@ -100,7 +100,7 @@
       <td class="n" data-label="Risiko">${pilKelas(s.s)}</td>
       <td data-label="Bahaya utama"><span class="bn-pil rk-bhy" data-b="${s.u}">${ikon(s.u)}${esc(namaB(s.u))} ${idx(s.b)}</span></td>
       <td class="n" data-label="Penduduk (jiwa)">${fmt(val(r, "pend"))}</td><td class="n" data-label="Kapasitas">${pct(val(r, "kapasitas"))}</td></tr>`).join("")
-      : `<tr><td colspan="7" class="ad-kosong">Belum ada kecamatan bersekor.</td></tr>`;
+      : `<tr><td colspan="7" class="adm-kosong">Belum ada kecamatan bersekor.</td></tr>`;
     el("isiTabel").querySelectorAll(".rk-bhy").forEach(x => x.style.setProperty("--pil", WARNA[x.dataset.b]));
   }
 
@@ -120,7 +120,7 @@
         <td class="n" data-label="Penduduk (jiwa)">${fmt(x.pend)}</td>
         <td data-label="Perubahan">${x.perubahan === "naik" ? "Naik dari " + esc(x.dari_kelas) : x.perubahan == null ? "–" : x.perubahan === "turun" ? "Turun" : "Tetap"}${x.alasan.includes("harian_aktif") ? `<span class="rk-nair">Bahaya harian aktif</span>` : ""}${x.alasan.includes("gempa_terbaru") ? `<span class="rk-nair">Gempa terbaru</span>` : ""}${x.hipotesis ? `<span class="rk-nair">Hipotesis</span>` : ""}</td>
         <td data-label="BPBD terdekat">${b ? esc(b.nama) + (b.sekab === false ? ` <span class="rk-nair">terdekat, ${fmt(Math.round(b.km))} km</span>` : "") + (b.pusdalops ? `<span class="rk-nair"><a href="tel:${tel(b.pusdalops)}">${esc(b.pusdalops)}</a></span>` : "") : "–"}</td></tr>`; }).join("")
-      : `<tr><td colspan="8" class="ad-kosong">Tidak ada kecamatan yang memenuhi syarat prioritas saat ini.</td></tr>`;
+      : `<tr><td colspan="8" class="adm-kosong">Tidak ada kecamatan yang memenuhi syarat prioritas saat ini.</td></tr>`;
     el("prioIsi").querySelectorAll(".rk-bhy").forEach(x => x.style.setProperty("--pil", WARNA[x.dataset.b]));
     el("prioHal").innerHTML = k.length > per ? paginasi(a, k.length, per, "kecamatan") : "";
     el("prio").hidden = false;

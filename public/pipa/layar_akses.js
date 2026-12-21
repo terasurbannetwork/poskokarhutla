@@ -57,7 +57,7 @@ export function kartuDibiHtml(r) {
     + `<footer class="ex-ft"><em>Sumber: DIBI BNPB, olahan Pantau Bencana, tahun ${esc(r.rentang)}${r.tarik ? `, ditarik ${esc(tglKalender(r.tarik))}` : ""}</em></footer></article>`;
 }
 export function grafikTahunHtml(tahun) {
-  if (!tahun.length) return `<p class="ad-kosong">Belum ada angka per tahun.</p>`;
+  if (!tahun.length) return `<p class="adm-kosong">Belum ada angka per tahun.</p>`;
   const W = 520, H = 190, L = 40, R = 10, T = 14, B = 28, maks = Math.max(...tahun.map(x => x.n), 1), lebar = (W - L - R) / tahun.length, bw = Math.min(34, lebar - 8), Y = n => T + (H - T - B) * (1 - n / maks);
   let s = `<svg class="sp-grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="Jembatan rusak per tahun menurut DIBI">`;
   for (const f of [0, .5, 1]) s += `<line class="sp-sumbu" x1="${L}" x2="${W - R}" y1="${Y(maks * f)}" y2="${Y(maks * f)}"/><text class="sp-teks" x="${L - 6}" y="${Y(maks * f) + 4}" text-anchor="end">${fmt(Math.round(maks * f))}</text>`;
@@ -70,28 +70,28 @@ export function provinsiHtml(perProv, rentang, n = 10) {
   if (!atas.length) return "";
   return `<section class="sp-panel-pel" aria-labelledby="sp-akses-prov"><h2 class="sp-sub-judul" id="sp-akses-prov">Jembatan rusak per provinsi, ${esc(rentang)}</h2><ol class="sp-bar-prov">`
     + atas.map(x => `<li><span class="sp-bar-nama">${esc(namaProv(x.kode))}</span><span class="sp-bar-isi" role="presentation"><i data-lebar="${esc(Math.round(x.n / maks * 100))}"></i></span><b class="num">${esc(fmt(x.n))}</b></li>`).join("")
-    + `</ol><p class="ad-catat">${perProv.length > n ? `${esc(fmt(perProv.length - n))} provinsi lain tidak ditampilkan. ` : ""}Rekap provinsi; per kabupaten menunggu tarikan DIBI per kabupaten.</p></section>`;
+    + `</ol><p class="adm-catat">${perProv.length > n ? `${esc(fmt(perProv.length - n))} provinsi lain tidak ditampilkan. ` : ""}Rekap provinsi; per kabupaten menunggu tarikan DIBI per kabupaten.</p></section>`;
 }
 export function tabelProgramHtml(program) {
   const {baris, disembunyi} = saringProgram(program);
-  if (!baris.length) return `<p class="ad-kosong">Belum ada program jembatan berrujukan. Program muncul dari berkas turunan program_jembatan.</p>`;
+  if (!baris.length) return `<p class="adm-kosong">Belum ada program jembatan berrujukan. Program muncul dari berkas turunan program_jembatan.</p>`;
   const kepala = ["Pemilik", "Program", "Titik", "Selesai", "Di wilayah bencana", "Biaya satuan", "Sumber dan tanggal rilis"];
   const isi = baris.map(b => `<tr>${td("Pemilik", esc(PEMILIK_PROGRAM[b.pemilik] ?? b.pemilik))}${td("Program", `<b>${esc(labelProgram(b.program, b.pemilik))}</b>${b.catatan ? `<span class="sp-sub">${esc(b.catatan)}</span>` : ""}`)}`
     + `${td("Titik", b.titik == null ? "–" : esc(fmt(b.titik)), "n")}${td("Selesai", b.selesai == null ? "–" : esc(fmt(b.selesai)), "n")}${td("Di wilayah bencana", b.wilayah_bencana == null ? "–" : esc(fmt(b.wilayah_bencana)), "n")}`
     + `${td("Biaya satuan", b.biaya_satuan_rp == null ? `<span class="sp-sub">–, tidak diumumkan</span>` : esc(`Rp${fmt(b.biaya_satuan_rp)}`), "n")}${td("Sumber dan tanggal rilis", `${esc(sumberRingkas(b.rujukan))}<span class="sp-sub">rilis ${esc(tglKalender(b.tanggal))}</span>`)}</tr>`).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-program"><caption class="sr">Program jembatan menurut pemilik</caption><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
-    + `<p class="ad-catat">Hanya rilis resmi dengan rujukan; angka media tidak ditampilkan.${disembunyi ? ` ${esc(fmt(disembunyi))} baris tanpa rujukan disembunyikan.` : ""}</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-program"><caption class="sr">Program jembatan menurut pemilik</caption><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
+    + `<p class="adm-catat">Hanya rilis resmi dengan rujukan; angka media tidak ditampilkan.${disembunyi ? ` ${esc(fmt(disembunyi))} baris tanpa rujukan disembunyikan.` : ""}</p>`;
 }
 export function chipHtml(hit, aktif) {
-  return `<div class="sp-chips" role="group" aria-label="Penyaring jembatan">${FILTER_JEMBATAN.map(([k, n]) => `<button type="button" class="ad-chip" data-saring="${k}" aria-pressed="${aktif.has(k)}">${esc(n)} <span class="num jml">${esc(fmt(hit[k]))}</span></button>`).join("")}</div>`;
+  return `<div class="sp-chips" role="group" aria-label="Penyaring jembatan">${FILTER_JEMBATAN.map(([k, n]) => `<button type="button" class="adm-chip" data-saring="${k}" aria-pressed="${aktif.has(k)}">${esc(n)} <span class="num jml">${esc(fmt(hit[k]))}</span></button>`).join("")}</div>`;
 }
 export function tabelJembatanHtml(aset, {peran = "B", hal = 0} = {}) {
-  if (!aset.length) return `<p class="ad-kosong">Tidak ada jembatan yang cocok dengan penyaring. ${peran === "W" || peran === "M" ? "Catat jembatan lewat tombol Catat jembatan." : ""}</p>`;
+  if (!aset.length) return `<p class="adm-kosong">Tidak ada jembatan yang cocok dengan penyaring. ${peran === "W" || peran === "M" ? "Catat jembatan lewat tombol Catat jembatan." : ""}</p>`;
   const kepala = ["Kode", "Nama", "Program", "Pemilik aset", "Status", "Rencana ganti", "Inspeksi terakhir"];
   const isi = aset.slice(hal * PER_HAL, (hal + 1) * PER_HAL).map(a => `<tr>${td("Kode", `<a class="sp-kit-kode" data-aset href="/pipa/aset/${esc(a.id)}">${esc(a.kode)}</a>`)}${td("Nama", `${esc(a.nama)}<span class="sp-sub">${esc(NAMA_KELAS_ASET[a.kelas] ?? a.kelas)}${a.dummy ? ", dummy" : ""}</span>`)}`
     + `${td("Program", a.atribut?.program ? esc(labelProgram(a.atribut.program, programPemilik(a))) : `<span class="sp-sub">–</span>`)}${td("Pemilik aset", esc(a.pemilik_aset))}${td("Status", `<span class="sp-status ${esc(a.status)}">${esc(TEKS_STATUS_ASET[a.status] ?? a.status)}</span>`)}`
     + `${td("Rencana ganti", a.rencana_ganti != null ? waktuTag(a.rencana_ganti) : tanpaJadwalGanti(a) ? `<span class="sp-laik">${PESAN_TANPA_JADWAL}</span>` : a.kelas === "jembatan_permanen" ? `<span class="sp-sub">tidak berlaku</span>` : "–")}${td("Inspeksi terakhir", a.inspeksi_terakhir ? waktuTag(a.inspeksi_terakhir.waktu) : "–")}</tr>`).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-jembatan"><caption class="sr">Jembatan tercatat</caption><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-jembatan"><caption class="sr">Jembatan tercatat</caption><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
     + (aset.length > PER_HAL ? paginasi(hal, aset.length, PER_HAL, "jembatan") : "");
 }
 /* sumber program aset ke kode pemilik program untuk label; sumber tidak dikenal = tanpa kode (label memakai nama saja) */
@@ -107,7 +107,7 @@ export async function pasang(akar, konteks) {
   const sinyal = ctrl.signal, peran = peranKlien(document.body?.dataset), tulis = peran === "W" || peran === "M";
   await muatGaya();
   const st = {aset: [], dibi: null, program: null, aktif: new Set(["darurat", "permanen"]), hal: 0, per: null};
-  akar.innerHTML = `<header class="sp-kepala"><h1 class="sp-judul">Akses pascabencana</h1><div class="sp-aksi-kepala">${tulis ? `<button type="button" class="ad-tombol utama" data-baru>Catat jembatan</button>` : ""}</div></header><div id="sp-akses-isi"></div>`;
+  akar.innerHTML = `<header class="sp-kepala"><h1 class="sp-judul">Akses pascabencana</h1><div class="sp-aksi-kepala">${tulis ? `<button type="button" class="adm-tombol utama" data-baru>Catat jembatan</button>` : ""}</div></header><div id="sp-akses-isi"></div>`;
   const isi = akar.querySelector("#sp-akses-isi");
 
   const gambarTabel = () => {
@@ -120,10 +120,10 @@ export async function pasang(akar, konteks) {
     if (sinyal.aborted) return;
     const r = ringkasDibi(st.dibi), prog = tabelProgramHtml(st.program);
     konteks.setPer?.(st.per);
-    isi.innerHTML = (r ? `<div class="sp-dua">${kartuDibiHtml(r)}${provinsiHtml(r.perProv, r.rentang)}</div>` : `<p class="ad-kosong">Data jembatan rusak DIBI belum diterima.</p>`)
+    isi.innerHTML = (r ? `<div class="sp-dua">${kartuDibiHtml(r)}${provinsiHtml(r.perProv, r.rentang)}</div>` : `<p class="adm-kosong">Data jembatan rusak DIBI belum diterima.</p>`)
       + `<section class="sp-panel-pel" aria-labelledby="sp-akses-ph"><h2 class="sp-sub-judul" id="sp-akses-ph">Program jembatan menurut pemilik</h2>${prog}</section>`
       + `<section class="sp-panel-pel" aria-labelledby="sp-akses-jh"><h2 class="sp-sub-judul" id="sp-akses-jh">Jembatan tercatat di SIPPA</h2>${chipHtml(hitungChip(st.aset), st.aktif)}<div id="sp-akses-tabel"></div>`
-      + `<p class="ad-catat sp-sumber">Sumber: SIPPA D1 (sippa_aset, sippa_inspeksi), per ${st.per == null ? "–" : esc(jamWIB(st.per))}</p></section>`;
+      + `<p class="adm-catat sp-sumber">Sumber: SIPPA D1 (sippa_aset, sippa_inspeksi), per ${st.per == null ? "–" : esc(jamWIB(st.per))}</p></section>`;
     isi.querySelectorAll("[data-lebar]").forEach(i => { i.style.width = `${i.dataset.lebar}%`; });   // CSSOM, bukan atribut style (CSP)
     gambarTabel();
   };

@@ -34,7 +34,7 @@
 .sp-studio .sp-lab{display:block;font-size:12.5px;font-weight:700;color:var(--ink2)}
 .sp-dim{gap:6px}
 .sp-dim select{width:100%;min-height:44px;border:0;border-radius:var(--r-sm);background:var(--surface);color:var(--ink);padding:0 var(--sp-3);font:inherit;font-weight:600}
-.sp-dim .ad-seg{display:flex;width:100%}.sp-dim .ad-seg button{flex:1;min-height:40px;padding:0 var(--sp-2);white-space:normal;line-height:1.2}
+.sp-dim .adm-seg{display:flex;width:100%}.sp-dim .adm-seg button{flex:1;min-height:40px;padding:0 var(--sp-2);white-space:normal;line-height:1.2}
 .sp-pm{display:grid;gap:2px;font-size:11.5px;line-height:1.4;color:var(--ink2);font-weight:500}
 .sp-plus b{color:var(--ok)}.sp-minus b{color:var(--bad)}
 .sp-pm b{font-weight:800}
@@ -79,10 +79,10 @@
 .sp-pb-isi input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--brand2)}
 .sp-pb-isi span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
 .sp-pb-aksi{display:flex;gap:var(--sp-1);flex:none}
-.sp-pb-aksi .ad-tombol{height:32px;padding:0 var(--sp-3);font-size:12px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);background:none}
+.sp-pb-aksi .adm-tombol{height:32px;padding:0 var(--sp-3);font-size:12px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);background:none}
 .sp-kiri-kaki{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);margin-top:auto;background:var(--card);border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
-.sp-kiri-kaki .ad-tombol{flex:1 1 auto;justify-content:center;min-height:40px}
-.sp-kiri-kaki .ad-tombol.utama{flex-basis:100%}
+.sp-kiri-kaki .adm-tombol{flex:1 1 auto;justify-content:center;min-height:40px}
+.sp-kiri-kaki .adm-tombol.utama{flex-basis:100%}
 .sp-kaki-alasan{flex-basis:100%}
 
 /* panel kanan */
@@ -163,7 +163,7 @@
 .sp-skenario-angka dd{margin:2px 0 0;font:800 15px/1.25 var(--display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .sp-skenario-keras{margin:0;padding:0 0 0 1.1em;display:grid;gap:4px;font-size:12.5px;line-height:1.45;color:var(--ink)}
 p.sp-skenario-keras{padding:0;color:var(--ink2)}
-.sp-skenario .ad-tombol{justify-self:start;min-height:44px}
+.sp-skenario .adm-tombol{justify-self:start;min-height:44px}
 .sp-rincian{display:grid;gap:var(--sp-2);margin:0 0 var(--sp-3)}
 .sp-rincian div{display:flex;justify-content:space-between;gap:var(--sp-3);padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent);font-size:13px}
 .sp-rincian dt{color:var(--ink2);min-width:0}.sp-rincian dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
@@ -188,7 +188,7 @@ p.sp-skenario-keras{padding:0;color:var(--ink2)}
   .sp-studio-kiri{position:static;max-height:none;overflow:visible}
   .sp-kiri-kepala,.sp-kiri-kaki{position:static}
   .sp-studio-kiri .sp-kel-isi{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-  .sp-studio-kiri .sp-isian:has(.ad-seg),.sp-studio-kiri .sp-isian:has(select){grid-column:auto}
+  .sp-studio-kiri .sp-isian:has(.adm-seg),.sp-studio-kiri .sp-isian:has(select){grid-column:auto}
   .sp-studio-kiri .sp-manfaat{grid-column:1/-1}
 }
 @media (max-width:767px){

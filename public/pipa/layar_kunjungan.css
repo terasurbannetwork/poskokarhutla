@@ -7,7 +7,7 @@
 .kj-form .kj-cek{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:500}
 .kj-form input[type=number]{width:100%}
 .kj-aksi{display:inline-flex;flex-wrap:wrap;gap:var(--sp-2)}
-.kj-aksi a,.sp-aksi a.ad-tombol{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.kj-aksi a,.sp-aksi a.adm-tombol{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .kj-ringkas{display:grid;gap:var(--sp-3);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .kj-tim{border:1px solid var(--line);border-left-width:5px;border-radius:var(--r,8px);padding:var(--sp-3)}
 .kj-tim h3{margin:0 0 4px;font-size:15px}

@@ -27,7 +27,7 @@ const satuanTeks = (n, s) => s ? `${fmt(n)} ${s}` : String(n);
 function htmlKartu(a) {
   const nilai = a.kunci === "vonis" ? esc(a.nilai) : esc(satuanTeks(a.nilai, a.satuan));
   const banding = a.banding == null ? a.bandingTeks : `${a.bandingTeks} ${fmt(a.banding)} ${a.satuan}`;
-  return `<div class="sp-angka${a.kunci === "vonis" ? " sp-angka-lebar" : ""}${a.lewat ? " lewat" : ""}${a.asumsi ? " asumsi" : ""}"><dt class="ad-ey">${esc(a.label)}</dt>
+  return `<div class="sp-angka${a.kunci === "vonis" ? " sp-angka-lebar" : ""}${a.lewat ? " lewat" : ""}${a.asumsi ? " asumsi" : ""}"><dt class="adm-ey">${esc(a.label)}</dt>
     <dd><b>${a.lewat ? ikon("circle-x") : ""}${nilai}</b>${a.lewat ? '<span class="sr"> melewati batas</span>' : ""}<small>${esc(banding)}</small>
     <span class="sp-pil-baris">${pil(a.asumsi ? "Asumsi" : "Estimasi model", a.asumsi ? "asumsi-kebijakan" : "estimasi-model")}</span><small class="sp-sumber">${esc(a.sumber)}</small></dd></div>`;
 }
@@ -39,7 +39,7 @@ function htmlKontrol([k, label, satuan, mn, mx, langkah, kmn, kmx], nilai) {
     <p class="sp-peringatan" data-salah="${k}" role="alert" hidden></p></div>`;
 }
 function htmlKartuKomponen(id, k) {
-  if (!id) return `<p class="ad-kosong">Pilih komponen dari daftar untuk melihat kode BOM, titik kerja, dan kriteria terima.</p>`;
+  if (!id) return `<p class="adm-kosong">Pilih komponen dari daftar untuk melihat kode BOM, titik kerja, dan kriteria terima.</p>`;
   const b = k.find(x => x.id === id); if (!b) return "";
   const i = INFO_KOMPONEN[b.kode_bom], n = k.filter(x => x.kode_bom === b.kode_bom).length;
   return `<article class="sp-komponen" aria-label="Info komponen ${esc(b.kode_bom)}"><header><b>${esc(b.kode_bom)}</b>${pil(i.yakin === "terverifikasi" ? "Terverifikasi" : "Asumsi", i.yakin)}</header>
@@ -48,7 +48,7 @@ function htmlKartuKomponen(id, k) {
 }
 function htmlChipKomponen(k, pilih) {
   const unik = [...new Map(k.map(b => [b.kode_bom, b])).values()];
-  return unik.map(b => `<button type="button" class="ad-chip" data-komp="${esc(b.id)}" aria-pressed="${Boolean(pilih) && k.find(x => x.id === pilih)?.kode_bom === b.kode_bom}">${esc(b.kode_bom)}</button>`).join("");
+  return unik.map(b => `<button type="button" class="adm-chip" data-komp="${esc(b.id)}" aria-pressed="${Boolean(pilih) && k.find(x => x.id === pilih)?.kode_bom === b.kode_bom}">${esc(b.kode_bom)}</button>`).join("");
 }
 
 function pastikanCSS() {
@@ -66,20 +66,20 @@ export async function pasang(akar, konteks) {
   const st = {adegan: "susunan", p: {...AWAL}, kompleks: null, daftar: null, pilih: null, anim: !matchMedia("(prefers-reduced-motion: reduce)").matches};
 
   akar.innerHTML = `<h1 class="sp-judul">Simulasi 3D</h1>
-    <p class="ad-spanduk sp-hp-saja" role="note">Layar ini dirancang untuk laptop. Di ponsel, angka tetap lengkap di bawah adegan.</p>
+    <p class="adm-spanduk sp-hp-saja" role="note">Layar ini dirancang untuk laptop. Di ponsel, angka tetap lengkap di bawah adegan.</p>
     <div class="sp-3d">
       <section class="sp-3d-kanvas" aria-label="Adegan 3D">
-        <div class="sp-3d-atas"><div class="ad-seg" role="radiogroup" aria-label="Adegan">${ADEGAN.map(([k, n]) => `<button type="button" role="radio" aria-checked="${k === st.adegan}" tabindex="${k === st.adegan ? 0 : -1}" data-adegan="${k}">${n}</button>`).join("")}</div>
+        <div class="sp-3d-atas"><div class="adm-seg" role="radiogroup" aria-label="Adegan">${ADEGAN.map(([k, n]) => `<button type="button" role="radio" aria-checked="${k === st.adegan}" tabindex="${k === st.adegan ? 0 : -1}" data-adegan="${k}">${n}</button>`).join("")}</div>
           <span class="sp-pil-baris" data-pil-adegan></span></div>
         <div class="sp-3d-wadah"><div class="sp-3d-pentas" data-wadah><div class="sp-muat"><div class="sp-kerangka" aria-busy="true" aria-label="Memuat"></div><span>Memuat adegan 3D</span></div></div>
           <div class="sa-lb" aria-hidden="true"><span data-lb="anim"></span><span data-lb="skala"></span></div></div>
         <div class="sp-3d-kamera" role="group" aria-label="Kontrol kamera">
-          <button type="button" class="ad-tombol" data-kam="kiri">Putar kiri</button><button type="button" class="ad-tombol" data-kam="kanan">Putar kanan</button>
-          <button type="button" class="ad-tombol" data-kam="dekat">Perbesar</button><button type="button" class="ad-tombol" data-kam="jauh">Perkecil</button>
-          <button type="button" class="ad-tombol" data-kam="reset">Atur ulang</button></div>
+          <button type="button" class="adm-tombol" data-kam="kiri">Putar kiri</button><button type="button" class="adm-tombol" data-kam="kanan">Putar kanan</button>
+          <button type="button" class="adm-tombol" data-kam="dekat">Perbesar</button><button type="button" class="adm-tombol" data-kam="jauh">Perkecil</button>
+          <button type="button" class="adm-tombol" data-kam="reset">Atur ulang</button></div>
         <div class="sp-3d-waktu" role="group" aria-label="Linimasa animasi">
-          <button type="button" class="ad-tombol" data-anim aria-pressed="${st.anim}">${st.anim ? "Jeda animasi" : "Putar animasi"}</button>
-          <div class="ad-seg" role="radiogroup" aria-label="Kecepatan animasi">${KECEPATAN.map(k => `<button type="button" role="radio" aria-checked="${k === 1}" tabindex="${k === 1 ? 0 : -1}" data-kec="${k}">${fmt(k)}x</button>`).join("")}</div>
+          <button type="button" class="adm-tombol" data-anim aria-pressed="${st.anim}">${st.anim ? "Jeda animasi" : "Putar animasi"}</button>
+          <div class="adm-seg" role="radiogroup" aria-label="Kecepatan animasi">${KECEPATAN.map(k => `<button type="button" role="radio" aria-checked="${k === 1}" tabindex="${k === 1 ? 0 : -1}" data-kec="${k}">${fmt(k)}x</button>`).join("")}</div>
           <label class="sp-3d-geser" data-geser-waktu hidden><span class="sr">Waktu simulasi, dalam menit</span><input type="range" data-waktu min="0" max="30" step="1" value="0"><output data-waktu-teks>t = 0 menit</output></label></div>
         <ul class="sa-legenda" data-legenda hidden aria-label="Skala tekanan selang"></ul>
         <p class="sa-catat" data-catat hidden>Ilustrasi, bukan model panas terkalibrasi (model M04 belum dikalibrasi)</p>
@@ -88,7 +88,7 @@ export async function pasang(akar, konteks) {
         <section class="sp-3d-angka" aria-labelledby="sa-h-angka"><h2 class="sp-h2" id="sa-h-angka">Angka</h2><div data-pesan class="sp-peringatan" role="alert" hidden></div><dl class="sp-angka-kisi" data-angka></dl></section>
         <details class="sp-3d-kontrol" ${matchMedia("(min-width: 768px)").matches ? "open" : ""}><summary>Kontrol</summary><form class="sp-form" data-form>
           ${KONTROL.slice(0, 1).map(k => htmlKontrol(k, st.p[k[0]])).join("")}
-          <div class="sp-baris"><span class="sp-etiket" id="sa-dn-e">Diameter layflat</span><div class="ad-seg" role="radiogroup" aria-labelledby="sa-dn-e">${DN.map(d => `<button type="button" role="radio" aria-checked="${d === st.p.dn_mm}" tabindex="${d === st.p.dn_mm ? 0 : -1}" data-dn="${d}">DN${d}</button>`).join("")}</div></div>
+          <div class="sp-baris"><span class="sp-etiket" id="sa-dn-e">Diameter layflat</span><div class="adm-seg" role="radiogroup" aria-labelledby="sa-dn-e">${DN.map(d => `<button type="button" role="radio" aria-checked="${d === st.p.dn_mm}" tabindex="${d === st.p.dn_mm ? 0 : -1}" data-dn="${d}">DN${d}</button>`).join("")}</div></div>
           ${KONTROL.slice(1).map(k => htmlKontrol(k, st.p[k[0]])).join("")}
           <div class="sp-baris"><label for="sa-kompleks-i">Kompleks, boleh kosong</label><div class="sp-geser"><input type="text" id="sa-kompleks-i" list="sa-kompleks-d" maxlength="12" placeholder="K0412" autocomplete="off" spellcheck="false" value="${esc(idAwal || "")}" disabled><datalist id="sa-kompleks-d"></datalist></div>
           <p class="sp-peringatan" data-salah="kompleks" role="alert" hidden></p><p class="sp-kompleks-info" data-kompleks-info></p></div></form></details>
@@ -156,13 +156,13 @@ export async function pasang(akar, konteks) {
       e.preventDefault(); n.focus(); pilihRadio(n);
     }, {signal: sinyal});
   };
-  grupRadio(".sp-3d-atas .ad-seg", b => { st.adegan = b.dataset.adegan; setLabel("anim", ""); setLabel("skala", ""); jadwalkan(); });
-  grupRadio("[data-form] .ad-seg", b => { st.p.dn_mm = +b.dataset.dn; jadwalkan(); });
-  grupRadio(".sp-3d-waktu .ad-seg", b => adegan?.kecepatan(+b.dataset.kec));
+  grupRadio(".sp-3d-atas .adm-seg", b => { st.adegan = b.dataset.adegan; setLabel("anim", ""); setLabel("skala", ""); jadwalkan(); });
+  grupRadio("[data-form] .adm-seg", b => { st.p.dn_mm = +b.dataset.dn; jadwalkan(); });
+  grupRadio(".sp-3d-waktu .adm-seg", b => adegan?.kecepatan(+b.dataset.kec));
 
   /* komponen: chip dan klik kanvas; kartu info berubah di handler (murah), pewarnaan 3D lewat jadwalkan */
   const pilihKomponen = id => { st.pilih = id; jadwalkan(); };
-  q1("[data-chip-komp]").addEventListener("click", e => { const b = e.target.closest("[data-komp]"); if (!b) return; q1("[data-chip-komp]").querySelectorAll(".ad-chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); st.pilih = b.dataset.komp; q1("[data-kartu-komp]").innerHTML = htmlKartuKomponen(st.pilih, tataKomponen(st.p.n_lance)); nanti(() => adegan?.pilih(st.pilih)); }, {signal: sinyal});
+  q1("[data-chip-komp]").addEventListener("click", e => { const b = e.target.closest("[data-komp]"); if (!b) return; q1("[data-chip-komp]").querySelectorAll(".adm-chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); st.pilih = b.dataset.komp; q1("[data-kartu-komp]").innerHTML = htmlKartuKomponen(st.pilih, tataKomponen(st.p.n_lance)); nanti(() => adegan?.pilih(st.pilih)); }, {signal: sinyal});
 
   /* kamera dan animasi */
   q1(".sp-3d-kanvas").addEventListener("click", e => {

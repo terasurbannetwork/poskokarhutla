@@ -176,13 +176,13 @@
     const seg0 = seg.length && seg.every(x => x.jenis === "judul"), tanpaTeks = !seg.length || seg0 || d.halaman === 0;
     if (tanpaTeks) pils.push(pilW("peringatan", "Teks belum tersedia", "c3"));
     if (d.halaman_ocr > 0) pils.push(pilW("mata", `Dibaca OCR: ${angka(d.halaman_ocr)} dari ${angka(d.halaman)} halaman`, "c3"));
-    const kembali = h("button", {type: "button", class: "ad-tombol"}, svg("kiri"), "Kembali");
+    const kembali = h("button", {type: "button", class: "adm-tombol"}, svg("kiri"), "Kembali");
     kembali.onclick = () => { location.hash = "t=" + tabAktif; };
-    const bagi = h("button", {type: "button", class: "ad-tombol"}, svg("bagikan"), "Bagikan");
+    const bagi = h("button", {type: "button", class: "adm-tombol"}, svg("bagikan"), "Bagikan");
     bagi.onclick = () => salin(bagi, location.origin + location.pathname + tautanDok(id), "Bagikan");
     const aksi = h("div", {class: "hk-aksi"}, kembali, bagi);
-    pdf.forEach((u, i) => aksi.append(h("a", {class: "ad-tombol", href: u, target: "_blank", rel: "noopener noreferrer"}, svg("tautan"), pdf.length > 1 ? `PDF resmi ${i + 1}` : "PDF resmi")));
-    if (d.url) aksi.append(h("a", {class: "ad-tombol", href: d.url, target: "_blank", rel: "noopener noreferrer"}, svg("tautan"), "Halaman JDIH"));
+    pdf.forEach((u, i) => aksi.append(h("a", {class: "adm-tombol", href: u, target: "_blank", rel: "noopener noreferrer"}, svg("tautan"), pdf.length > 1 ? `PDF resmi ${i + 1}` : "PDF resmi")));
+    if (d.url) aksi.append(h("a", {class: "adm-tombol", href: d.url, target: "_blank", rel: "noopener noreferrer"}, svg("tautan"), "Halaman JDIH"));
     const kepala = h("div", {class: "bn-kartu hk-kepala"}, h("h2", {class: "hk-judul", teks: d.judul || nama}), h("div", {class: "hk-pils"}, ...pils), aksi);
 
     /* daftar isi */
@@ -212,7 +212,7 @@
       for (const end = Math.min(seg.length, n + LOT); n < end; n++) {
         const s = seg[n];
         if (s.bab && s.bab !== babTampil) { f.append(h("div", {class: "hk-seg-bab", teks: s.bab})); babTampil = s.bab; }
-        const salinBtn = h("button", {type: "button", class: "ad-tombol kecil", "data-i": n}, svg("salin"), "Salin kutipan");
+        const salinBtn = h("button", {type: "button", class: "adm-tombol kecil", "data-i": n}, svg("salin"), "Salin kutipan");
         f.append(h("article", {class: "bn-kartu hk-seg", id: "s" + n, "data-label": s.label || ""}, h("div", {class: "hk-seg-kepala"}, h("b", {teks: s.label || ""}), s.halaman ? h("span", {class: "hk-redup", teks: "hal. " + angka(s.halaman)}) : null, salinBtn), h("p", {teks: s.teks || ""})));
       }
       teks.append(f);

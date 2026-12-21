@@ -50,9 +50,9 @@
     const cocok = kartu.some(x => ps.includes(x.periode));
     const gambar = () => wadah.replaceChildren(...kartu.filter(x => !cocok || x.periode === pilih).map(x => x.el));
     gambar();
-    const tabs = h("div", {class: "ad-tabs un-tabs", role: "group", "aria-label": "Periode laporan 4-bulanan"},
+    const tabs = h("div", {class: "adm-tabs un-tabs", role: "group", "aria-label": "Periode laporan 4-bulanan"},
       ...ps.map(p => h("button", {type: "button", "data-periode": p, "aria-pressed": String(p === pilih), teks: p})));
-    const unduh = h("button", {type: "button", class: "ad-tombol kecil", "data-unduh-pd1": "1", teks: "Unduh teks laporan 4-bulanan"});
+    const unduh = h("button", {type: "button", class: "adm-tombol kecil", "data-unduh-pd1": "1", teks: "Unduh teks laporan 4-bulanan"});
     tabs.addEventListener("click", e => { const b = e.target.closest("[data-periode]"); if (!b) return; pilih = b.dataset.periode; for (const x of tabs.children) x.setAttribute("aria-pressed", String(x === b)); gambar(); });
     unduh.addEventListener("click", () => {
       const t = teks(d, pilih); if (!t) return;

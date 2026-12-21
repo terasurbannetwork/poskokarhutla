@@ -251,7 +251,7 @@ test("tabBandingkanHtml: tabel dan kartu HP dari satu sumber; teks data di-escap
   const k = S.susunKolom(E.defaultState(), [{id: "a".repeat(16), nama, state: {waterQ: 5}}], KONST);
   const h = S.tabBandingkanHtml(S.barisMatriks(k), k);
   assert.ok(!h.includes(nama) && h.includes(esc(nama)), "nama skenario wajib di-escape");
-  assert.match(h, /class="ad-tabel-wadah/); assert.match(h, /sp-tabel-studio/); assert.match(h, /sp-skenario/);
+  assert.match(h, /class="adm-tabel-wadah/); assert.match(h, /sp-tabel-studio/); assert.match(h, /sp-skenario/);
   assert.match(h, /<th scope="col"/); assert.match(h, /<th scope="row"/); assert.match(h, /sp-tutup">ditutup</);
   const noGo = k.filter(c => c.hasil.decision === "NO-GO"); assert.ok(noGo.length);
   for (const c of noGo) { assert.ok(h.includes(esc(c.hasil.hard[0])), `alasan keras ${c.kode} tampil`); }

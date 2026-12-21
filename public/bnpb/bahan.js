@@ -246,8 +246,8 @@ async function tombolDummy(wadah) {
   return; // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus baris return ini
   const r = await api("GET", "/api/akademisi/saya");
   if (!r.ok || !r.j.super) return;
-  wadah.append(h("button", {class: "ad-tombol ad-bulat", type: "button", "data-dummy": "isi", title: "Isi form tab ini dengan isian contoh (angka 3 Nov 2026)", "aria-label": "Isi data dummy"}, "🧪"),
-    h("button", {class: "ad-tombol ad-bulat", type: "button", "data-dummy": "hapus", title: "Kosongkan form tab ini", "aria-label": "Kosongkan form"}, "🧹"));
+  wadah.append(h("button", {class: "adm-tombol adm-bulat", type: "button", "data-dummy": "isi", title: "Isi form tab ini dengan isian contoh (angka 3 Nov 2026)", "aria-label": "Isi data dummy"}, "🧪"),
+    h("button", {class: "adm-tombol adm-bulat", type: "button", "data-dummy": "hapus", title: "Kosongkan form tab ini", "aria-label": "Kosongkan form"}, "🧹"));
   wadah.addEventListener("click", e => { const b = e.target.closest("[data-dummy]"); if (!b) return;
     if (b.dataset.dummy === "isi") isiKembali(CONTOH[aktif.kunci]); else { aktif.s = aktif.baru(); pasang(aktif); } });
 }

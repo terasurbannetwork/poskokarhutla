@@ -5,7 +5,7 @@
 .sp-peta{display:grid;grid-template-columns:minmax(0,3fr) minmax(340px,2fr);gap:var(--sp-4);align-items:start;min-width:0}
 .sp-peta-utama{display:grid;gap:var(--sp-3);min-width:0}
 .sp-laptop{display:none;grid-column:1/-1;margin:0}
-.ad-peta-kosong{padding:var(--sp-8,32px);text-align:center;background:var(--card);border-radius:var(--r,16px);box-shadow:var(--bayang);color:var(--ink2);font-size:13.5px}
+.adm-peta-kosong{padding:var(--sp-8,32px);text-align:center;background:var(--card);border-radius:var(--r,16px);box-shadow:var(--bayang);color:var(--ink2);font-size:13.5px}
 
 /* penanda zona: warna + pola + huruf (keputusan 52); satu definisi untuk legenda, chip, pil, dan tabel */
 .zona-pil,.sp-pola{--w:var(--ok)}
@@ -24,7 +24,7 @@
 /* bilah kontrol peta */
 .sp-peta-bilah{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px var(--sp-2);padding:var(--sp-3);background:var(--card);border-radius:var(--r,16px);box-shadow:var(--bayang)}
 .sp-peta-aksi{display:flex;gap:var(--sp-2);margin-left:auto}
-.sp-peta-aksi .ad-tombol{gap:6px}
+.sp-peta-aksi .adm-tombol{gap:6px}
 .sp-ikon-tombol{width:40px;padding:0;justify-content:center}
 .sp-saring{display:contents}   /* laptop: isinya langsung ikut baris bilah; HP: lembar Saring (media di bawah) */
 .sp-saring>.sp-chips{flex-basis:100%}
@@ -86,11 +86,11 @@
 .sp-panel-ringkas{background:var(--card);border-radius:var(--r,16px);box-shadow:var(--bayang);padding:var(--sp-3) var(--sp-4) var(--sp-4)}
 .sp-panel-rincian{display:grid;gap:var(--sp-4)}
 .sp-ringkas-zona{box-shadow:none;border-radius:8px}
-.sp-ringkas-zona .ad-tabel th.n,.sp-ringkas-zona .ad-tabel td.n{text-align:center;font-variant-numeric:tabular-nums}
+.sp-ringkas-zona .adm-tabel th.n,.sp-ringkas-zona .adm-tabel td.n{text-align:center;font-variant-numeric:tabular-nums}
 .sp-ringkas-zona th.aktif,.sp-ringkas-zona td.aktif{background:color-mix(in srgb,var(--info) 9%,transparent)}
 .sp-pct{display:block;color:var(--ink2);font-size:11.5px;font-weight:600}
-.sp-ringkas-zona .ad-tabel th,.sp-ringkas-zona .ad-tabel td{padding:8px 6px;white-space:normal;line-height:1.25}
-.sp-ringkas-zona .ad-tabel thead th{font-size:10px}
+.sp-ringkas-zona .adm-tabel th,.sp-ringkas-zona .adm-tabel td{padding:8px 6px;white-space:normal;line-height:1.25}
+.sp-ringkas-zona .adm-tabel thead th{font-size:10px}
 .sp-ringkas-cat{margin:var(--sp-3) 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2)}
 .sp-ringkas-cat b{color:var(--ink)}
 .sp-rincian,.sp-saran{padding:var(--sp-5);background:var(--card);border-radius:var(--r,16px);box-shadow:var(--bayang);min-width:0}
@@ -122,13 +122,13 @@
 .sp-pop .sp-dl{margin-top:8px}
 .sp-pop-saran{margin-top:8px;margin-bottom:0;font-size:12px;line-height:1.45;color:var(--ink2)}
 .sp-pop-aksi{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 14px}
-.sp-pop-aksi .ad-tombol{text-decoration:none;font-size:12.5px}
+.sp-pop-aksi .adm-tombol{text-decoration:none;font-size:12.5px}
 .sp-pop .sp-yakin{height:auto;min-height:20px;padding:2px 9px;white-space:normal}
 .maplibregl-ctrl-attrib{font-size:10px}
 
 /* daftar kompleks (dialog) dan formulir */
 .sp-dialog-daftar{width:min(980px,calc(100vw - 24px))}
-.sp-daftar-peta .ad-tabel td.n,.sp-daftar-peta .ad-tabel th.n{text-align:center;font-variant-numeric:tabular-nums}
+.sp-daftar-peta .adm-tabel td.n,.sp-daftar-peta .adm-tabel th.n{text-align:center;font-variant-numeric:tabular-nums}
 .sp-baris-id{min-height:32px;padding:0;border:0;background:none;color:var(--brand2);font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sp-form-aksi{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
 .sp-form-galat:empty{display:none}
@@ -147,7 +147,7 @@
   .sp-peta-bilah{padding:var(--sp-2)}
   .sp-seg-satuan{flex:1 1 100%}.sp-seg-satuan button{flex:1;min-height:44px}
   .sp-saring-tombol{display:inline-flex;flex:1 1 96px;min-height:44px;justify-content:center}
-  .sp-peta-aksi{margin-left:0;flex:2 1 150px}.sp-peta-aksi .ad-tombol{flex:1;min-height:44px;justify-content:center}.sp-peta-aksi .sp-ikon-tombol{flex:0 0 52px}
+  .sp-peta-aksi{margin-left:0;flex:2 1 150px}.sp-peta-aksi .adm-tombol{flex:1;min-height:44px;justify-content:center}.sp-peta-aksi .sp-ikon-tombol{flex:0 0 52px}
   .sp-saring{display:none;flex-basis:100%}
   .sp-saring.buka{display:grid;gap:var(--sp-2)}
   .sp-chip,.sp-saring-isian select,.sp-cari input{min-height:44px}
@@ -168,7 +168,7 @@
   .sp-lembar[data-tinggi="intip"] .sp-intip{display:block}
   .sp-lembar[data-tinggi="intip"] .sp-panel-ringkas,.sp-lembar[data-tinggi="intip"] .sp-panel-rincian{display:none}
   .sp-peta-panel[data-pilih] .sp-panel-rincian{order:-1}.sp-lembar-pegangan{order:-2}
-  .sp-daftar-peta .ad-tabel td:not([data-hp]){display:none}
+  .sp-daftar-peta .adm-tabel td:not([data-hp]){display:none}
   .sp-baris-id{min-height:44px}
   .sp-dl-baris{grid-template-columns:112px minmax(0,1fr)}
 }

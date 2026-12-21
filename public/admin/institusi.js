@@ -39,7 +39,7 @@ export async function pasang(el) {
         ${isian("Nomor", `<input name="nomor" required minlength="3" maxlength="80" value="${esc(p?.nomor || "")}">`)}
         ${isian("Berlaku mulai", `<input name="mulai" type="date" required value="${esc(p?.mulai || hariIni())}">`)}${isian("Berlaku sampai", `<input name="berakhir" type="date" required value="${esc(p?.berakhir || geser(365))}">`)}
         ${jenis === "mou_relawan" ? isian("Kuota relawan", `<input name="kuota" type="number" min="1" max="100000" required value="${esc(p?.kuota ?? 50)}">`) : ""}</div>
-        <div class="in-aksi"><button class="ad-tombol utama" type="submit">${p ? "Simpan perpanjangan" : "Tambah perjanjian"}</button><button class="ad-tombol" type="button" data-batal="1">Batal</button></div></form>`);
+        <div class="in-aksi"><button class="adm-tombol utama" type="submit">${p ? "Simpan perpanjangan" : "Tambah perjanjian"}</button><button class="adm-tombol" type="button" data-batal="1">Batal</button></div></form>`);
     }
     const f = form.i || {}, baru = !form.i;
     return KH(baru ? "tambah" : "ubah", baru ? "Catat institusi" : "Ubah " + f.nama, "Formulir", `<form id="inForm" class="in-form"><div class="in-grid">
@@ -51,7 +51,7 @@ export async function pasang(el) {
       ${baru ? `<fieldset class="in-pj"><legend>Perjanjian pertama (boleh dikosongkan, tambah nanti)</legend><div class="in-grid">
         ${isian("Jenis", `<select name="jenis_perjanjian">${opsi(PERJANJIAN, "mou_relawan", "Tanpa perjanjian")}</select>`)}${isian("Nomor", '<input name="nomor" maxlength="80">')}
         ${isian("Berlaku mulai", `<input name="mulai" type="date" value="${hariIni()}">`)}${isian("Berlaku sampai", `<input name="berakhir" type="date" value="${geser(365)}">`)}${isian("Kuota relawan (MoU)", '<input name="kuota" type="number" min="1" max="100000" value="50">')}</div></fieldset>` : ""}
-      <div class="in-aksi"><button class="ad-tombol utama" type="submit">${baru ? "Catat institusi" : "Simpan"}</button>${baru ? "" : '<button class="ad-tombol" type="button" data-batal="1">Batal</button>'}</div></form>`);
+      <div class="in-aksi"><button class="adm-tombol utama" type="submit">${baru ? "Catat institusi" : "Simpan"}</button>${baru ? "" : '<button class="adm-tombol" type="button" data-batal="1">Batal</button>'}</div></form>`);
   }
   function gambar() {
     const cocok = d.institusi.filter(i => !q || (i.nama + " " + (i.singkatan || "")).toLowerCase().includes(q.toLowerCase()));
@@ -67,11 +67,11 @@ export async function pasang(el) {
     const ubin = DB.ubinGrid(DB.ubin({ikon: "gedung", label: "Institusi", nilai: angka(d.institusi.length), ket: "kampus dan organisasi"}), DB.ubin({ikon: "aktif", label: "MoU relawan berlaku", nilai: angka(n(i => sehat(i.mou))), ket: "kode koordinator"}),
       DB.ubin({ikon: "berkas", label: "PKS riset berlaku", nilai: angka(n(i => sehat(i.pks))), ket: "kode mitra"}), DB.ubin({ikon: "waspada", label: "Segera habis", nilai: angka(n(i => i.mou?.status === "segera_habis" || i.pks?.status === "segera_habis")), ket: "MoU atau PKS", warna: n(i => i.mou?.status === "segera_habis" || i.pks?.status === "segera_habis") ? "oranye" : ""})).outerHTML;
     el.innerHTML = `${ubin}${kode ? KH("kunci", `Kode koordinator "${kode.nama}"`, "Tampil sekali", `<p class="in-redup">Kirim tautan ini ke PIC. Server hanya menyimpan sidik jarinya; hilang berarti buat kode baru.</p>
-        <input class="in-isian" id="inTautan" readonly value="${esc(kode.tautan)}"><div class="in-aksi"><button class="ad-tombol utama" data-salin="1">Salin tautan</button></div>`) : ""}
+        <input class="in-isian" id="inTautan" readonly value="${esc(kode.tautan)}"><div class="in-aksi"><button class="adm-tombol utama" data-salin="1">Salin tautan</button></div>`) : ""}
       <p class="in-pesan ${pesan[0] ? (pesan[1] ? "ok" : "galat") : ""}" role="status">${esc(pesan[0])}</p>${formulir()}
       ${KH("gedung", "Institusi", "Daftar", `<p class="in-redup">Satu institusi, dua peran: kode koordinator relawan dan kode mitra riset.</p><div class="db-tabel-wadah"><table class="ex-tabel db-tabel"><thead><tr>${kolom.map(([k, l]) => `<th scope="col" aria-sort="${k && urut === k ? (arah > 0 ? "ascending" : "descending") : "none"}">${k ? `<button type="button" class="in-urut" data-urut="${k}">${esc(l)}${urut === k ? (arah > 0 ? " ▲" : " ▼") : ""}</button>` : esc(l)}</th>`).join("")}</tr></thead>
       <tbody>${baris.length ? baris.join("") : `<tr><td colspan="5" class="in-kosong-baris">Belum ada institusi. Catat yang pertama di atas.</td></tr>`}</tbody></table></div>${
-      total > 1 ? `<div class="in-hal"><button class="ad-tombol kecil" data-hal="-1"${hal === 0 ? " disabled" : ""}>Sebelumnya</button><span>Halaman ${hal + 1} dari ${total}</span><button class="ad-tombol kecil" data-hal="1"${hal >= total - 1 ? " disabled" : ""}>Berikutnya</button></div>` : ""}`,
+      total > 1 ? `<div class="in-hal"><button class="adm-tombol kecil" data-hal="-1"${hal === 0 ? " disabled" : ""}>Sebelumnya</button><span>Halaman ${hal + 1} dari ${total}</span><button class="adm-tombol kecil" data-hal="1"${hal >= total - 1 ? " disabled" : ""}>Berikutnya</button></div>` : ""}`,
       `<input type="search" id="inCari" maxlength="60" placeholder="Cari institusi" aria-label="Cari institusi" value="${esc(q)}"><span class="in-redup">${angka(cocok.length)} institusi</span>${ib("tambah", "Catat institusi", 'data-baru="1"')}`)}`;
   }
 

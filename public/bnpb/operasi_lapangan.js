@@ -337,7 +337,7 @@
   function renderPanel(d) {
     const b = (st.data.base || []).find(x => x.id === st.base);
     if (st.segmen === "nilai") return el.panel.replaceChildren(h("h2", {class: "ol-judul"}, ikon("pin"), b ? `Disaring: ${b.nama}` : "Semua base"),
-      kosong(b ? "Kartu dan tabel pesawat hanya untuk base ini." : "Klik sebuah base di peta untuk menyaring kartu dan tabel pesawat."), ...b ? [h("button", {class: "ad-tombol", type: "button", "data-semua": "1", teks: "Tampilkan semua base"})] : []);
+      kosong(b ? "Kartu dan tabel pesawat hanya untuk base ini." : "Klik sebuah base di peta untuk menyaring kartu dan tabel pesawat."), ...b ? [h("button", {class: "adm-tombol", type: "button", "data-semua": "1", teks: "Tampilkan semua base"})] : []);
     if (st.segmen === "renlap") { const rl = st.data.renlap || [];
       return el.panel.replaceChildren(h("h2", {class: "ol-judul"}, ikon("malam"), "Renlap malam"), rl.length ? tabel(["Base", "Versi", "Target"], rl.map(r => [r.base_id, r.versi, O.fmt((r.target || []).length)])) : kosong("Belum ada renlap untuk tanggal ini.")); }
     if (!b) { const tab = h("div", {class: "ol-tab", role: "group", "aria-label": "Daftar"}, [["base", "Base operasi udara"], ["api", "Sumber api"]].map(([v, t]) => h("button", {type: "button", "data-tab": v, "aria-pressed": String(st.tab === v), teks: t})));
@@ -399,8 +399,8 @@
   async function tombolDummy() {
     return; // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus baris return ini
     const r = await api("GET", "/api/akademisi/saya"); if (!r.ok || !r.j.super) return; st.super = true;
-    el.dummy.append(h("button", {class: "ad-tombol ad-bulat", type: "button", "data-dummy": "isi", title: "Isi data dummy operasi lapangan", "aria-label": "Isi data dummy"}, "🧪"),
-      h("button", {class: "ad-tombol ad-bulat", type: "button", "data-dummy": "hapus", title: "Hapus semua data dummy", "aria-label": "Hapus data dummy"}, "🧹"));
+    el.dummy.append(h("button", {class: "adm-tombol adm-bulat", type: "button", "data-dummy": "isi", title: "Isi data dummy operasi lapangan", "aria-label": "Isi data dummy"}, "🧪"),
+      h("button", {class: "adm-tombol adm-bulat", type: "button", "data-dummy": "hapus", title: "Hapus semua data dummy", "aria-label": "Hapus data dummy"}, "🧹"));
     el.dummy.addEventListener("click", e => { const b = e.target.closest("[data-dummy]"); if (b && !b.disabled) dummy(b.dataset.dummy); });
   }
 
@@ -415,7 +415,7 @@
     el.tarik.addEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault(); w = setLebar(el.panel.offsetWidth + (e.key === "ArrowRight" ? 24 : -24)); try { localStorage.setItem(KUNCI_LEBAR, String(w)); } catch (x) {} });
   }
   /* tinggi di atas peta diukur dari posisi peta sendiri (bar atas + celah apa pun), supaya peta pas satu layar */
-  const ukurAtas = () => { const t = el.tengah && !el.tengah.hidden ? el.tengah.getBoundingClientRect().top + scrollY : document.querySelector(".ad-top")?.offsetHeight || 56;
+  const ukurAtas = () => { const t = el.tengah && !el.tengah.hidden ? el.tengah.getBoundingClientRect().top + scrollY : document.querySelector(".adm-top")?.offsetHeight || 56;
     document.documentElement.style.setProperty("--tinggi-atas", Math.round(t) + "px"); };
   kerangka(); renderLegenda(); pasangTarik(); ukurAtas(); addEventListener("resize", ukurAtas); muat(); tombolDummy();
 })();

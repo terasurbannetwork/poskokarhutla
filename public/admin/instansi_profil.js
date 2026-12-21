@@ -23,7 +23,7 @@
   /* wadah: elemen [data-profil-akun="<id akun>"]; menggambar tabel profil dan memuat log akun itu bila diminta */
   const cache = new Map();   // id akun -> janji hasil; satu panggilan per akun walau kartu digambar ulang, dibuang sesudah aksi admin
   async function isi(wadah, denganLog = false) {
-    const akunId = wadah.dataset.profilAkun; wadah.innerHTML = `<p class="ad-redup">Memuat profil PIC…</p>`;
+    const akunId = wadah.dataset.profilAkun; wadah.innerHTML = `<p class="adm-redup">Memuat profil PIC…</p>`;
     if (!cache.has(akunId)) cache.set(akunId, ambil(`${API}/profil/${akunId}`, "Profil PIC"));
     let d; try { d = await cache.get(akunId); } catch (e) { cache.delete(akunId); wadah.innerHTML = `<p class="ai-kosong">Gagal memuat: ${esc(e.message)}</p>`; return; }
     const lengkap = d.profil.filter(p => p.lengkap).length, ada = d.profil.filter(p => p.status !== "dicabut").length;
@@ -33,11 +33,11 @@
     if (denganLog) log(wadah.querySelector("[data-profil-log]"));
   }
   async function log(w, sebelum, sudah = "") {
-    if (!sebelum) w.innerHTML = `<h3>Log profil</h3><p class="ad-redup">Memuat…</p>`;
+    if (!sebelum) w.innerHTML = `<h3>Log profil</h3><p class="adm-redup">Memuat…</p>`;
     let d; try { d = await ambil(`${API}/log?akun=${encodeURIComponent(w.dataset.profilLog)}${sebelum ? "&sebelum=" + sebelum : ""}`, "Log profil"); } catch (e) { w.innerHTML = `<p class="ai-kosong">Gagal memuat log: ${esc(e.message)}</p>`; return; }
     const rows = sudah + d.log.map(x => `<tr><td>${esc(jam(x.waktu))}</td><td>${esc(x.profil_id ? x.profil_id.slice(0, 6) : "-")}</td><td>${esc(LABEL[x.jenis] || x.jenis)}${x.rute ? ` <span class="ai-meta">${esc(x.rute)}</span>` : ""}</td><td>${esc(x.oleh || "")}</td></tr>`).join("");
     w.innerHTML = `<h3>Log profil</h3><div class="db-tabel-wadah"><table class="ex-tabel db-tabel ai-tabel"><thead><tr><th>Waktu</th><th>Profil</th><th>Tindakan</th><th>Oleh</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Belum ada catatan.</td></tr>'}</tbody></table></div>`
-      + (d.berikut ? `<div class="ai-aksi"><button type="button" class="ad-tombol kecil" data-pf="lagi" data-sebelum="${esc(d.berikut)}">Muat lebih lama</button></div>` : "");
+      + (d.berikut ? `<div class="ai-aksi"><button type="button" class="adm-tombol kecil" data-pf="lagi" data-sebelum="${esc(d.berikut)}">Muat lebih lama</button></div>` : "");
     w._rows = rows;
   }
   /* kembalian true bila klik ini milik blok profil (admin/instansi.js berhenti); pesan(teks, ok) menulis ke baris pesan halaman */

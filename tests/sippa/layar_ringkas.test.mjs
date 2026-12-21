@@ -33,7 +33,7 @@ test("kartuKit: judul persis wireframe DS §4.1, per = diubah terbaru, tiga bari
 
 test("kartuKit: tanpa kit = kalimat kosong dengan cara mengisi; teks data di-escape", () => {
   const k = R.kartuKit({kit: []});
-  assert.equal(k.judul, "Belum ada kit terdaftar."); assert.match(k.isi, /ad-kosong/);
+  assert.equal(k.judul, "Belum ada kit terdaftar."); assert.match(k.isi, /adm-kosong/);
   const x = R.kartuKit({kit: [kit('<img src=x onerror=alert(1)>', "gudang")]});
   assert.doesNotMatch(x.isi, /<img/); assert.match(x.isi, /&lt;img/);
 });
@@ -61,7 +61,7 @@ test("kartuPemicu: semua NORMAL dan provinsi tanpa baris punya kalimat sendiri, 
   const n = R.kartuPemicu({dibuat: "2026-10-26T10:47+07:00", basi: {}, baris: [{prov: "62", kab: "A", tingkat: "NORMAL", alasan: []}]}, "62");
   assert.equal(teks(n.judul), "Pemicu: 1 kabupaten, semuanya di level NORMAL");
   const k = R.kartuPemicu({dibuat: "2026-10-26T10:47+07:00", basi: {}, baris: []}, "99");
-  assert.equal(k.judul, "Belum ada kabupaten terpantau di provinsi ini."); assert.match(k.isi, /ad-kosong/);
+  assert.equal(k.judul, "Belum ada kabupaten terpantau di provinsi ini."); assert.match(k.isi, /adm-kosong/);
 });
 
 test("kartuPemicu: nama kabupaten dan alasan dari data di-escape", () => {
@@ -83,7 +83,7 @@ test("kartuPilot: n di atas 4 menghilangkan pil n kecil dan kata (n kecil) di ju
   const k = R.kartuPilot([1, 2, 3, 4, 5].map(i => log("x" + i, i)));
   assert.equal(teks(k.judul), "Pilot: 5 sesi gelar, p50 tiba sampai air mengalir 3 jam"); assert.doesNotMatch(k.isi, /n kecil/);
   const kosong = R.kartuPilot([]);
-  assert.equal(kosong.judul, "Belum ada log gelar."); assert.match(kosong.isi, /ad-kosong/); assert.match(kosong.isi, /\/pipa\/lapangan/);
+  assert.equal(kosong.judul, "Belum ada log gelar."); assert.match(kosong.isi, /adm-kosong/); assert.match(kosong.isi, /\/pipa\/lapangan/);
 });
 
 test("kartuPilot: sesi tanpa waktu air mengalir dihitung sesi tetapi tidak masuk p50; semuanya tanpa = p50 menunggu, bukan 0", () => {

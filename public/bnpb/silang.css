@@ -1,7 +1,7 @@
 /* Kajian silang sumber (/bnpb/silang). Kartu .ex-std dari inti/kartu.css; token dari bnpb.css. Tanpa gaya inline (CSP). */
 .sg-kolom{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .sg-kolom>*,.ex-bd>*{min-width:0}
-.sg-tabel .ad-tabel td{white-space:nowrap}
+.sg-tabel .adm-tabel td{white-space:nowrap}
 .sg-p{margin:0;text-align:justify;hyphens:auto;color:var(--ink2);font-size:0.844rem}
 .sg-kontrol{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 .sg-kontrol .bn-isian{min-width:200px}
@@ -10,9 +10,9 @@
 .sg-seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--c5) 16%,transparent);border-color:color-mix(in srgb,var(--c5) 55%,transparent)}
 .sg-seg svg{width:14px;height:14px}
 .sg-tabel{overflow-x:auto}
-.sg-tabel .ad-tabel td.n{text-align:center;font-variant-numeric:tabular-nums}
-.sg-tabel .ad-tabel td:first-child{font-weight:700}
-.sg-tabel .ad-tabel th{text-align:center}
+.sg-tabel .adm-tabel td.n{text-align:center;font-variant-numeric:tabular-nums}
+.sg-tabel .adm-tabel td:first-child{font-weight:700}
+.sg-tabel .adm-tabel th{text-align:center}
 .sg-svg{width:100%;height:auto;display:block;overflow:visible}
 .sg-svg text{fill:var(--ink2);font-weight:600;font-size:.6875rem;font-family:var(--font,inherit)}
 .sg-svg .sg-grid{stroke:color-mix(in srgb,var(--ink) 8%,transparent);stroke-width:1}
@@ -33,12 +33,12 @@
 @media (max-width:640px){.sg-dua{grid-template-columns:1fr}.sg-kontrol .bn-isian{min-width:0;flex:1}}
 /* tabel lebar tetap tabel (gulir mendatar) di HP; aturan kartu-per-baris admin.css butuh data-label yang tidak dipakai di sini */
 @media (max-width:640px){
-  .sg-tabel.ad-tabel-wadah{background:var(--card);padding:0}
-  .sg-tabel .ad-tabel{display:table}.sg-tabel .ad-tabel thead{display:table-header-group}.sg-tabel .ad-tabel tbody{display:table-row-group}
-  .sg-tabel .ad-tabel tr{display:table-row;background:none;border-radius:0;padding:0;box-shadow:none}
-  .sg-tabel .ad-tabel tbody tr:nth-child(even){background:color-mix(in srgb,var(--ink) 2%,transparent);border-radius:0;padding:0;box-shadow:none}
-  .sg-tabel .ad-tabel td{display:table-cell;padding:9px 12px}.sg-tabel .ad-tabel td::before{content:none}
+  .sg-tabel.adm-tabel-wadah{background:var(--card);padding:0}
+  .sg-tabel .adm-tabel{display:table}.sg-tabel .adm-tabel thead{display:table-header-group}.sg-tabel .adm-tabel tbody{display:table-row-group}
+  .sg-tabel .adm-tabel tr{display:table-row;background:none;border-radius:0;padding:0;box-shadow:none}
+  .sg-tabel .adm-tabel tbody tr:nth-child(even){background:color-mix(in srgb,var(--ink) 2%,transparent);border-radius:0;padding:0;box-shadow:none}
+  .sg-tabel .adm-tabel td{display:table-cell;padding:9px 12px}.sg-tabel .adm-tabel td::before{content:none}
 }
 .sg-svg{max-width:820px;margin:0 auto}
 .sg-svg .sg-n{font-size:.5625rem;font-weight:600}
-@media (max-width:640px){.sg-tabel .ad-tabel thead tr{background:var(--gradien)}}
+@media (max-width:640px){.sg-tabel .adm-tabel thead tr{background:var(--gradien)}}

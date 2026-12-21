@@ -174,10 +174,10 @@ const waktuTag = ms => ms == null ? "–" : `<time datetime="${new Date(ms).toIS
 const td = (label, isi, n) => `<td${n ? ' class="n"' : ""} data-label="${label}">${isi}</td>`;
 const angka = (v, satuan = "") => v == null ? "–" : `${fmt(v)}${satuan ? " " + satuan : ""}`;
 const namaProv = k => k == null ? "–" : (typeof Wilayah !== "undefined" && Wilayah.PROV?.[k]) || String(k);
-export const sumberTeks = per => `<p class="ad-catat sp-sumber">Sumber: inventaris SIPPA, ${per == null ? "per –" : "per " + esc(jamWIB(per))}</p>`;
+export const sumberTeks = per => `<p class="adm-catat sp-sumber">Sumber: inventaris SIPPA, ${per == null ? "per –" : "per " + esc(jamWIB(per))}</p>`;
 const tabel = (kepala, baris, kosongTeks, per) => baris.length
-  ? `<div class="ad-tabel-wadah"><table class="ad-tabel"><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris.join("")}</tbody></table></div>${sumberTeks(per)}`
-  : `<p class="ad-kosong">${kosongTeks}</p>`;
+  ? `<div class="adm-tabel-wadah"><table class="adm-tabel"><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris.join("")}</tbody></table></div>${sumberTeks(per)}`
+  : `<p class="adm-kosong">${kosongTeks}</p>`;
 
 export function barisKitHtml(k) {
   const g = k.gerak_buka;
@@ -188,14 +188,14 @@ const KEPALA_KIT = ["Kode", "Jenis", "Status", "Lokasi", "Provinsi", "Sejak", "K
 /* tombol catat gerak: hanya yang sah untuk status dan peran (tombol tak sah tidak ditawarkan), satu tombol per alasan, koreksi satu tombol */
 export function tombolGerakHtml(kit, peran) {
   const alasan = [...new Set(opsiGerak(kit.status, peran).map(o => o.alasan))];
-  return alasan.length ? `<div class="sp-aksi">${alasan.map(a => `<button type="button" class="ad-tombol${a === "hilang" || a === "pensiun" ? " bahaya" : ""}" data-gerak="${a}">${TEKS_ALASAN[a]}</button>`).join("")}</div>` : "";
+  return alasan.length ? `<div class="sp-aksi">${alasan.map(a => `<button type="button" class="adm-tombol${a === "hilang" || a === "pensiun" ? " bahaya" : ""}" data-gerak="${a}">${TEKS_ALASAN[a]}</button>`).join("")}</div>` : "";
 }
 
 export function kepalaKitHtml(kit, pakai, komp, per) {
   const kurang = komponenKurang(komp);
   return `<header class="sp-kit-kepala"><div class="sp-kit-judul"><h1 class="sp-judul">${esc(kit.kode)}</h1>${pilStatus(kit.status)}<span class="sp-kit-meta">${esc([kit.lokasi, kit.kab, namaProv(kit.prov)].filter(x => x && x !== "–").join(", ") || "Lokasi belum dicatat")}</span><span class="sp-kit-meta">${esc(JENIS_KIT[kit.jenis] ?? kit.jenis)}, milik ${esc(kit.pemilik_asal ?? "–")}</span></div>
     <figure class="sp-qr"><div data-qr></div><figcaption class="num">${esc(kit.kode)}</figcaption></figure>
-    <button type="button" class="ad-tombol" data-cetak>Cetak label</button></header>
+    <button type="button" class="adm-tombol" data-cetak>Cetak label</button></header>
     <dl class="sp-stat"><div><dt>Jam pompa tercatat</dt><dd class="num">${esc(angka(pakai.jam, "jam"))}</dd></div><div><dt>Air banjir tercatat</dt><dd class="num">${esc(angka(pakai.banjir, "m3"))}</dd></div><div><dt>BBM keluar</dt><dd class="num">${esc(angka(pakai.bbmKeluar, "L"))}</dd></div><div><dt>Komponen kurang</dt><dd class="num">${esc(fmt(kurang))}</dd></div></dl>
     <p class="sp-pil-baris">${pilYakin("Terverifikasi", "terverifikasi", "Dijumlahkan dari log gelar dan buku BBM yang tercatat")}</p>${sumberTeks(per)}`;
 }
@@ -206,8 +206,8 @@ export function tabKomponenHtml(komp, peran, {ubah = false, per = null} = {}) {
   const baris = komp.map(x => `<tr>${td("Kode", esc(x.kode_bom))}${td("Kelas kinerja", esc(x.nama))}${td("Jumlah", esc(angka(x.jumlah, x.satuan)), 1)}${td("Nomor seri", esc(x.nomor_seri ?? "–"))}
     ${td("Kondisi", ubah ? `<select data-komp="${esc(x.id)}" aria-label="Kondisi ${esc(x.kode_bom)}">${Object.entries(KONDISI).map(([k, n]) => `<option value="${k}"${k === x.kondisi ? " selected" : ""}>${n}</option>`).join("")}</select>` : esc(KONDISI[x.kondisi] ?? x.kondisi))}${td("Dicek terakhir", waktuTag(x.dicek))}${td("Pemilik asal", esc(x.pemilik_asal ?? "–"))}</tr>`);
   const aksi = !tulis || !komp.length ? "" : ubah
-    ? `<div class="sp-aksi"><label class="sp-tgl">Catatan, wajib bila ada yang hilang <input data-cek-catatan maxlength="500"></label><button type="button" class="ad-tombol" data-cek-simpan>Simpan hasil cek</button><button type="button" class="ad-tombol" data-cek-batal>Batal</button></div>`
-    : `<div class="sp-aksi"><button type="button" class="ad-tombol" data-cek>Cek komponen</button></div>`;
+    ? `<div class="sp-aksi"><label class="sp-tgl">Catatan, wajib bila ada yang hilang <input data-cek-catatan maxlength="500"></label><button type="button" class="adm-tombol" data-cek-simpan>Simpan hasil cek</button><button type="button" class="adm-tombol" data-cek-batal>Batal</button></div>`
+    : `<div class="sp-aksi"><button type="button" class="adm-tombol" data-cek>Cek komponen</button></div>`;
   return kisi + tabel(["Kode", "Kelas kinerja", "Jumlah", "Nomor seri", "Kondisi", "Dicek terakhir", "Pemilik asal"], baris, "Belum ada komponen tercatat untuk kit ini.", per) + aksi;
 }
 
@@ -219,9 +219,9 @@ export function tabGerakHtml(gerak, kit, peran, per = null, kini = Date.now()) {
     const buka = g.rencana === 1 && g.tiba == null;
     return `<li class="sp-lini-butir${buka ? " sp-lini-rencana" : ""}"><div class="sp-lini-kepala">${pilStatus(g.dari_status)}${ikon("chevron-right")}${buka ? pilStatus(g.ke_status, true, `rencana${g.eta_jam != null ? `, ETA ${fmt(g.eta_jam)} jam` : ""}`) : pilStatus(g.ke_status)}${pilYakin(TEKS_ALASAN[g.alasan] ?? g.alasan, "terverifikasi")}${antar ? pilYakin("antar-provinsi", "asumsi-kebijakan") : ""}</div>
       <p>${waktuTag(g.waktu)}${g.pengangkut ? `, ${esc(TEKS_PENGANGKUT[g.pengangkut] ?? g.pengangkut)}` : ""}${g.ke_lokasi ? `, ke ${esc(g.ke_lokasi)}` : ""}${!buka && g.eta_jam != null ? `, ETA ${esc(fmt(g.eta_jam))} jam` : ""}${g.tiba != null ? `, tiba ${waktuTag(g.tiba)} (${esc(fmt.durasi(g.tiba - g.waktu))})` : ""}, oleh ${esc(g.oleh)}</p>
-      ${g.catatan ? `<p class="ad-catat">${esc(g.catatan)}</p>` : ""}${buka && (peran === "W" || peran === "M") ? `<button type="button" class="ad-tombol" data-tiba="${esc(g.id)}">Konfirmasi tiba</button>` : ""}</li>`;
+      ${g.catatan ? `<p class="adm-catat">${esc(g.catatan)}</p>` : ""}${buka && (peran === "W" || peran === "M") ? `<button type="button" class="adm-tombol" data-tiba="${esc(g.id)}">Konfirmasi tiba</button>` : ""}</li>`;
   });
-  const lini = butir.length ? `<ol class="sp-lini" aria-label="${esc(`Riwayat gerak kit ${kit.kode}`)}">${butir.join("")}</ol>${sumberTeks(per)}` : `<p class="ad-kosong">Kit ini belum pernah bergerak sejak dibuat.</p>`;
+  const lini = butir.length ? `<ol class="sp-lini" aria-label="${esc(`Riwayat gerak kit ${kit.kode}`)}">${butir.join("")}</ol>${sumberTeks(per)}` : `<p class="adm-kosong">Kit ini belum pernah bergerak sejak dibuat.</p>`;
   return liniModulHtml(segmenModul(gerak, kini)) + lini + tombolGerakHtml(kit, peran);
 }
 
@@ -233,8 +233,8 @@ export const tabBbmHtml = (bbm, per = null) => tabel(["Waktu", "Jenis", "Aksi", 
 export function tabTugasHtml(tugas, peran, kini = Date.now(), per = null) {
   const tulis = peran === "W" || peran === "M";
   const status = t => t.dicabut != null ? ["dicabut"] : kini >= t.berakhir ? ["kedaluwarsa"] : ["aktif"];
-  const baris = tugas.map(t => { const [s] = status(t); return `<tr>${td("Regu", `${esc(t.nama_regu)}<div data-kj="sippa:${esc(t.id)}"></div>`)}${td("Unsur", esc(UNSUR[t.unsur] ?? t.unsur))}${td("Wilayah", esc(`${t.kab ?? "–"}, ${namaProv(t.prov)}`))}${td("Berlaku", `${waktuTag(t.mulai)} sampai ${waktuTag(t.berakhir)}`)}${td("Status", pilStatus(s, false, s))}${td("Aksi", tulis && s === "aktif" ? `<button type="button" class="ad-tombol bahaya" data-cabut="${esc(t.id)}">Cabut tugas</button>` : "")}</tr>`; });
-  return `<p class="ad-catat">Kode penugasan tidak pernah ditampilkan lagi sesudah dibuat; yang tersimpan hanya sidik jarinya.</p>${tabel(["Regu", "Unsur", "Wilayah", "Berlaku", "Status", "Aksi"], baris, "Belum ada penugasan untuk kit ini.", per)}${tulis ? `<div class="sp-aksi"><button type="button" class="ad-tombol" data-tugaskan>Tugaskan</button></div>` : ""}`;
+  const baris = tugas.map(t => { const [s] = status(t); return `<tr>${td("Regu", `${esc(t.nama_regu)}<div data-kj="sippa:${esc(t.id)}"></div>`)}${td("Unsur", esc(UNSUR[t.unsur] ?? t.unsur))}${td("Wilayah", esc(`${t.kab ?? "–"}, ${namaProv(t.prov)}`))}${td("Berlaku", `${waktuTag(t.mulai)} sampai ${waktuTag(t.berakhir)}`)}${td("Status", pilStatus(s, false, s))}${td("Aksi", tulis && s === "aktif" ? `<button type="button" class="adm-tombol bahaya" data-cabut="${esc(t.id)}">Cabut tugas</button>` : "")}</tr>`; });
+  return `<p class="adm-catat">Kode penugasan tidak pernah ditampilkan lagi sesudah dibuat; yang tersimpan hanya sidik jarinya.</p>${tabel(["Regu", "Unsur", "Wilayah", "Berlaku", "Status", "Aksi"], baris, "Belum ada penugasan untuk kit ini.", per)}${tulis ? `<div class="sp-aksi"><button type="button" class="adm-tombol" data-tugaskan>Tugaskan</button></div>` : ""}`;
 }
 
 /* ---------- DOM ---------- */
@@ -266,7 +266,7 @@ export function bukaDialog(judul, isi) {
 export function tutupDialog() { dialogTerbuka?.close(); dialogTerbuka = null; }
 export function lepas() { ctrl?.abort(); ctrl = null; tutupKamera(); tutupDialog(); document.body?.classList.remove("sp-mencetak"); document.querySelectorAll(".sp-cetak-area").forEach(e => e.remove()); }
 
-const kotakGalat = (daftar) => { const e = el("div", "ad-galat"); e.setAttribute("role", "alert"); const ul = el("ul"); daftar.forEach(g => ul.append(el("li", "", g))); e.append(ul); return e; };
+const kotakGalat = (daftar) => { const e = el("div", "adm-galat"); e.setAttribute("role", "alert"); const ul = el("ul"); daftar.forEach(g => ul.append(el("li", "", g))); e.append(ul); return e; };
 
 /* form gerak: dipakai layar ini dan SP-043 (rencana banjir). rencana = hanya gerak yang boleh terencana; alasan = kunci ke satu alasan. */
 export function formGerak(kit, {rencana = false, alasan = null, peran = peranSaya(), sesudah = () => {}, awal = {}} = {}) {
@@ -283,7 +283,7 @@ export function formGerak(kit, {rencana = false, alasan = null, peran = peranSay
     <label data-g="angkut">Pengangkut <select name="pengangkut"><option value="">Pilih</option>${MEDAN.gerak.pengangkut.pilihan.map(p => `<option value="${p}">${esc(TEKS_PENGANGKUT[p] ?? p)}</option>`).join("")}</select></label>
     <label data-g="minta">Permintaan dari <input name="permintaan_dari" maxlength="${MEDAN.gerak.permintaan_dari.maks}"></label>
     <label>Catatan <textarea name="catatan" rows="2" maxlength="${MEDAN.gerak.catatan.maks}"></textarea></label>
-    <div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama">${esc(opsi[0].alasan === "koreksi" ? "Simpan koreksi" : label(opsi[0]))}</button></div>`;
+    <div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama">${esc(opsi[0].alasan === "koreksi" ? "Simpan koreksi" : label(opsi[0]))}</button></div>`;
   const q = n => f.querySelector(`[data-g="${n}"]`), sel = () => opsi.find(o => `${o.alasan}:${o.ke_status}` === f.elements.gerak.value) || opsi[0], kirim = f.querySelector("button[type=submit]");
   /* chrome seketika: bidang yang relevan muncul atau hilang di handler, tanpa kerja berat */
   const sesuaikan = () => {
@@ -337,7 +337,7 @@ function dialogTugaskan(kit, sesudahTutup) {
     <label>Kompleks tujuan, boleh kosong <input name="kompleks_id" maxlength="12" placeholder="K123"></label>
     <label>Masa berlaku, hari (1 sampai 30) <input name="berlaku_hari" inputmode="numeric" value="7"></label>
     <label><input type="checkbox" name="lengan_dalam"> Lengan uji: boleh mengisi probe 150 sampai 500 cm</label>
-    <div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama">Tugaskan kit</button></div>`;
+    <div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama">Tugaskan kit</button></div>`;
   const d = bukaDialog(`Tugaskan ${kit.kode}`, f);
   if (sesudahTutup) d.addEventListener("close", sesudahTutup);
   f.addEventListener("submit", async e => {
@@ -352,10 +352,10 @@ function dialogTugaskan(kit, sesudahTutup) {
       await pastikanQR().catch(() => {});
       const tautan = tautanTugas(j.kode), mutlak = location.origin + tautan, hasil = el("div", "sp-kode-sekali");
       const peringatan = el("p", "sp-peringatan", "Simpan atau kirim tautan ini sekarang; tautan tidak bisa ditampilkan lagi."); peringatan.setAttribute("role", "alert");
-      const fig = el("figure", "sp-qr"); const qrBox = el("div"); try { qrBox.innerHTML = buatQR(mutlak, "QR tautan penugasan untuk operator"); } catch { qrBox.append(el("p", "ad-kosong", "QR tidak bisa digambar; pakai tautan.")); }
+      const fig = el("figure", "sp-qr"); const qrBox = el("div"); try { qrBox.innerHTML = buatQR(mutlak, "QR tautan penugasan untuk operator"); } catch { qrBox.append(el("p", "adm-kosong", "QR tidak bisa digambar; pakai tautan.")); }
       fig.append(qrBox, el("figcaption", "", `Pindai dengan ponsel operator: regu ${isian.nama_regu.trim()}`));
       const kolom = el("input"); kolom.readOnly = true; kolom.value = mutlak; kolom.setAttribute("aria-label", "Tautan penugasan"); kolom.addEventListener("focus", () => kolom.select());
-      const salin = el("button", "ad-tombol", "Salin tautan"); salin.type = "button";
+      const salin = el("button", "adm-tombol", "Salin tautan"); salin.type = "button";
       salin.addEventListener("click", async () => { try { await navigator.clipboard.writeText(mutlak); salin.textContent = "Tersalin"; } catch { kolom.select(); salin.textContent = "Pilih lalu salin manual"; } });
       hasil.append(peringatan, fig, kolom, salin);
       f.replaceWith(hasil);
@@ -385,11 +385,11 @@ async function daftar(akar, konteks) {
   const isi = akar.querySelector("#sp-kit-isi");
   const baru = () => {
     isi.innerHTML = `<div id="sp-kit-kartu"></div><div id="sp-kit-siap"></div>
-      <div class="sp-kontrol" role="group" aria-label="Penyaring kit"><button type="button" class="ad-tombol sp-besar" data-pindai aria-expanded="false" aria-controls="sp-pindai">Pindai QR</button>
-        <div class="sp-chips" role="group" aria-label="Status">${STATUS.map(s => `<button type="button" class="ad-chip" data-status="${s}" aria-pressed="true">${NAMA_STATUS[s]}</button>`).join("")}</div>
-        <div class="sp-chips" role="group" aria-label="Jenis">${Object.entries(JENIS_KIT).map(([k, n]) => `<button type="button" class="ad-chip" data-jenis="${k}" aria-pressed="true">${n}</button>`).join("")}</div></div>
+      <div class="sp-kontrol" role="group" aria-label="Penyaring kit"><button type="button" class="adm-tombol sp-besar" data-pindai aria-expanded="false" aria-controls="sp-pindai">Pindai QR</button>
+        <div class="sp-chips" role="group" aria-label="Status">${STATUS.map(s => `<button type="button" class="adm-chip" data-status="${s}" aria-pressed="true">${NAMA_STATUS[s]}</button>`).join("")}</div>
+        <div class="sp-chips" role="group" aria-label="Jenis">${Object.entries(JENIS_KIT).map(([k, n]) => `<button type="button" class="adm-chip" data-jenis="${k}" aria-pressed="true">${n}</button>`).join("")}</div></div>
       <section class="sp-pindai" id="sp-pindai" hidden><div class="sp-pindai-video" hidden></div><p class="sp-pindai-info" role="status"></p>
-        <form class="sp-pindai-form"><label>Kode kit <input name="kode" placeholder="SIPPA-001" autocomplete="off" maxlength="40"></label><button type="submit" class="ad-tombol">Buka kit</button></form></section>
+        <form class="sp-pindai-form"><label>Kode kit <input name="kode" placeholder="SIPPA-001" autocomplete="off" maxlength="40"></label><button type="submit" class="adm-tombol">Buka kit</button></form></section>
       <div id="sp-kit-tabel"></div><section class="sp-pinjam" id="sp-kit-pinjam" hidden></section><section class="sp-pinjam" id="sp-kit-hilang" hidden></section><section class="sp-pinjam" id="sp-kit-banjir" hidden></section><div id="sp-kit-katalog">${katalogHtml()}</div>`;
     gambar(); gambarSiap(); nanti(() => { pasangPinjam(isi, konteks, sinyal, st.kit); muatHilangDepot(isi, konteks, sinyal); muatBanjir(); });
     /* rincian kit di depot dimuat sesudah daftar tampil: laik dan BBM tidak menahan layar */
@@ -427,7 +427,7 @@ async function daftar(akar, konteks) {
     const tingkat = tingkatKehilangan(pct);
     for (const sel of ["#sp-kit-kartu", ".sp-kontrol"]) isi.querySelector(sel).hidden = !st.kit.length;
     isi.querySelector("#sp-kit-kartu").innerHTML = Kartu.kartu("Kit", esc(judulKit(st.kit, pct)), `<div class="sp-pil-baris">${pilStatusKit(st.kit)}${pct != null ? pilYakin(TINGKAT[tingkat], "asumsi-kebijakan", "Ambang 5% (U8) dan 20% (K-15) ditetapkan sebagai asumsi kebijakan") : ""}${pilYakin("Inventaris staf", "terverifikasi", "Diisi dan diperiksa staf lewat layar ini")}</div>`, `inventaris SIPPA, ${per == null ? "per –" : "per " + jamWIB(per)}`);
-    isi.querySelector("#sp-kit-tabel").innerHTML = st.kit.length ? tabel(KEPALA_KIT, baris.map(barisKitHtml), "Tidak ada kit yang cocok dengan penyaring.", per) : `<p class="ad-kosong">Belum ada kit. Kit dibuat oleh moderator; unit pertama SIPPA-001.</p>`;
+    isi.querySelector("#sp-kit-tabel").innerHTML = st.kit.length ? tabel(KEPALA_KIT, baris.map(barisKitHtml), "Tidak ada kit yang cocok dengan penyaring.", per) : `<p class="adm-kosong">Belum ada kit. Kit dibuat oleh moderator; unit pertama SIPPA-001.</p>`;
   };
   let terjadwal = false;
   const jadwalkan = () => { if (terjadwal) return; terjadwal = true; nanti(() => { terjadwal = false; gambar(); }); };
@@ -489,7 +489,7 @@ async function pasangPinjam(isi, konteks, sinyal, kits) {
   pasangTanggal();
   const peran = peranSaya(), tulis = peran === "W" || peran === "M", namaKit = Object.fromEntries(kits.map(k => [k.id, k.kode]));
   let rows = [], per = null;
-  const gambar = () => { if (sinyal.aborted) return; w.innerHTML = `<h2 class="sp-sub">Pinjam-pakai kit dan alat</h2>${tulis ? `<div class="sp-aksi-kepala"><button type="button" class="ad-tombol" data-pinjam-baru>Catat pinjam</button></div>` : ""}${tabelPinjamHtml(rows, {peran, namaKit, per})}`; w.hidden = false; };
+  const gambar = () => { if (sinyal.aborted) return; w.innerHTML = `<h2 class="sp-sub">Pinjam-pakai kit dan alat</h2>${tulis ? `<div class="sp-aksi-kepala"><button type="button" class="adm-tombol" data-pinjam-baru>Catat pinjam</button></div>` : ""}${tabelPinjamHtml(rows, {peran, namaKit, per})}`; w.hidden = false; };
   const muat = async () => {
     try { const [j] = await Promise.all([konteks.ambil(`/api/sippa/pinjam?prov=${encodeURIComponent(konteks.prov)}`, sinyal), muatGayaLapangan()]); if (sinyal.aborted) return; rows = j.pinjam || []; per = Date.now(); gambar(); }
     catch (e) { if (e?.name === "AbortError" || sinyal.aborted) return; if (e.status == null) console.error(e); w.hidden = true; }   // rute belum ada: bagian disembunyikan
@@ -511,7 +511,7 @@ async function pasangPinjam(isi, konteks, sinyal, kits) {
     const t = e.target;
     if (t.closest("[data-pinjam-baru]")) dialog("Catat pinjam", formPinjamHtml(kits), n => Object.values(cekFormPinjam(n)), n => ["/api/sippa/pinjam", badanPinjam({...n, prov: konteks.prov})], "Pinjam tercatat. Berita acara siap dicetak.");
     const k = t.closest("[data-kembali]");
-    if (k) dialog("Kembalikan pinjaman", `<form class="sp-form" novalidate><label>Kondisi saat kembali (boleh kosong)<input name="kondisi" maxlength="200"></label><div class="sp-galat-slot" role="alert"></div><button type="submit" class="ad-tombol">Catat kembali</button></form>`,
+    if (k) dialog("Kembalikan pinjaman", `<form class="sp-form" novalidate><label>Kondisi saat kembali (boleh kosong)<input name="kondisi" maxlength="200"></label><div class="sp-galat-slot" role="alert"></div><button type="submit" class="adm-tombol">Catat kembali</button></form>`,
       () => [], n => [jalurPinjamKembali(k.dataset.kembali), badanKembali(n)], "Pinjaman dicatat kembali.");
     const b = t.closest("[data-ba]");
     if (b) {
@@ -553,7 +553,7 @@ async function rincian(akar, konteks) {
   const gambar = async () => {
     const d = st.d, pakai = ringkasPakai(d.pemakaian || [], d.bbm || []);
     konteks.setPer?.(st.per);
-    isi.innerHTML = kepalaKitHtml(d.kit, pakai, d.komponen || [], st.per) + `<div class="ad-tabs" role="group" aria-label="Rincian kit">${TAB.map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${k === st.tab}">${n}</button>`).join("")}</div><div id="sp-tab-isi" class="sp-tab-isi"></div>`;
+    isi.innerHTML = kepalaKitHtml(d.kit, pakai, d.komponen || [], st.per) + `<div class="adm-tabs" role="group" aria-label="Rincian kit">${TAB.map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${k === st.tab}">${n}</button>`).join("")}</div><div id="sp-tab-isi" class="sp-tab-isi"></div>`;
     gambarTab();
     try { await pastikanQR(); if (!sinyal.aborted) isi.querySelector("[data-qr]").innerHTML = buatQR(labelKit(d.kit.kode), `QR kit ${d.kit.kode}`); } catch { /* kode tertulis di bawah QR tetap terbaca */ }
   };
@@ -596,7 +596,7 @@ async function rincian(akar, konteks) {
     if (t.closest("[data-tugaskan]")) { dialogTugaskan(st.d.kit, () => muat(true)); return; }
     const cb = t.closest("[data-cabut]");
     if (cb) {
-      const isiKonf = el("div"), p = el("p", "", "Kode penugasan ini berhenti berlaku seketika dan tidak bisa dihidupkan lagi. Regu perlu kode baru."), aks = el("div", "sp-aksi"), batal = el("button", "ad-tombol", "Batal"), ya = el("button", "ad-tombol bahaya", "Cabut tugas");
+      const isiKonf = el("div"), p = el("p", "", "Kode penugasan ini berhenti berlaku seketika dan tidak bisa dihidupkan lagi. Regu perlu kode baru."), aks = el("div", "sp-aksi"), batal = el("button", "adm-tombol", "Batal"), ya = el("button", "adm-tombol bahaya", "Cabut tugas");
       batal.type = ya.type = "button"; aks.append(batal, ya); isiKonf.append(p, aks);
       const regu = (st.d.tugas || []).find(x => x.id === cb.dataset.cabut)?.nama_regu ?? "ini";
       const d = bukaDialog(`Cabut tugas regu ${regu}?`, isiKonf);

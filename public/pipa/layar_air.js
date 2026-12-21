@@ -65,11 +65,11 @@ function simbol(r, x, y, pilih) {
 }
 export function petaTitikHtml(rows, pilihId = null) {
   const titik = rows.filter(r => r.lat != null && r.lon != null);
-  if (!titik.length) return `<p class="ad-kosong">Belum ada sumur dengan koordinat. Titik muncul setelah sumur dicatat dengan latitude dan longitude.</p>`;
+  if (!titik.length) return `<p class="adm-kosong">Belum ada sumur dengan koordinat. Titik muncul setelah sumur dicatat dengan latitude dan longitude.</p>`;
   const p = proyeksi(titik);
   return `<svg class="sp-peta-air" viewBox="0 0 640 340" role="group" aria-label="Sebaran ${esc(fmt(titik.length))} sumur menurut status uji mutu; zona konservasi pada cincin berpola">`
     + `<rect class="sp-peta-latar" width="640" height="340" rx="12"/>${p.map(t => simbol(t, t.x, t.y, t.id === pilihId)).join("")}</svg>${legendaHtml()}`
-    + `<p class="ad-catat">Titik tanpa peta dasar karena poligon CAT belum diterima dari Badan Geologi; posisi relatif, bukan batas wilayah.</p>`;
+    + `<p class="adm-catat">Titik tanpa peta dasar karena poligon CAT belum diterima dari Badan Geologi; posisi relatif, bukan batas wilayah.</p>`;
 }
 export function legendaHtml() {
   const zona = ZONA_KONSERVASI.map(([k, n, pola]) => `<li><span class="sp-pola ${POLA[pola]}" aria-hidden="true"></span>${esc(n)} <span class="sp-sub">pola ${esc(POLA[pola])}</span></li>`).join("");
@@ -78,28 +78,28 @@ export function legendaHtml() {
 }
 /* alternatif teks peta: SEMUA titik, tanpa paginasi */
 export function daftarTitikHtml(rows) {
-  if (!rows.length) return `<p class="ad-kosong">Belum ada sumur tercatat.</p>`;
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Semua titik sumur</caption><thead><tr>${["Kode", "Nama", "Kabupaten", "Zona", "Uji mutu", "Koordinat"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>`
+  if (!rows.length) return `<p class="adm-kosong">Belum ada sumur tercatat.</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Semua titik sumur</caption><thead><tr>${["Kode", "Nama", "Kabupaten", "Zona", "Uji mutu", "Koordinat"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>`
     + rows.map(r => `<tr>${td("Kode", `<a class="sp-kit-kode" data-aset href="/pipa/aset/${esc(r.id)}">${esc(r.kode)}</a>`)}${td("Nama", esc(r.nama))}${td("Kabupaten", esc(r.kab ?? "–"))}${td("Zona", esc(TEKS_ZONA[kelasZona(r.zona)]))}${td("Uji mutu", pilMutuHtml(r.mutu))}`
       + `${td("Koordinat", r.lat == null ? "–" : `${esc(koord(r.lat))}, ${esc(koord(r.lon))}`, "n")}</tr>`).join("") + `</tbody></table></div>`;
 }
 const strip = v => v == null ? `<span class="sp-sub">–</span>` : esc(v);
 export function tabelSumurHtml(rows, {peran = "B", per = null, hal = 0} = {}) {
-  if (!rows.length) return `<p class="ad-kosong">Belum ada sumur tercatat. ${peran === "W" || peran === "M" ? "Catat sumur lewat tombol Catat sumur." : "Perencana yang mencatat sumur."}</p>`;
+  if (!rows.length) return `<p class="adm-kosong">Belum ada sumur tercatat. ${peran === "W" || peran === "M" ? "Catat sumur lewat tombol Catat sumur." : "Perencana yang mencatat sumur."}</p>`;
   const kepala = ["Kode", "Pelaksana", "Kejadian", "Kedalaman", "Debit", "CAT", "Zona", "Rekomendasi Badan Geologi", "Uji mutu", "Serah terima", "Pengelola"];
   const baris = rows.slice(hal * PER_HAL, (hal + 1) * PER_HAL).map(r => `<tr>${td("Kode", `<a class="sp-kit-kode" data-aset href="/pipa/aset/${esc(r.id)}">${esc(r.kode)}</a><span class="sp-sub">${esc(r.nama)}</span>${r.dummy ? `<span class="sp-sub">dummy</span>` : ""}`)}`
     + `${td("Pelaksana", esc(r.pelaksana))}${td("Kejadian", strip(r.kejadian))}${td("Kedalaman", r.kedalaman == null ? "–" : `${esc(fmt(r.kedalaman))} m`, "n")}${td("Debit", r.debit == null ? "–" : `${esc(fmt(r.debit))} L/dtk`, "n")}`
     + `${td("CAT", strip(r.cat))}${td("Zona", esc(TEKS_ZONA[kelasZona(r.zona)]))}${td("Rekomendasi Badan Geologi", strip(r.rekomendasi))}${td("Uji mutu", pilMutuHtml(r.mutu))}${td("Serah terima", strip(r.serah))}${td("Pengelola", strip(r.pengelola))}</tr>`).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-air"><caption class="sr">Sumur darurat dan produksi</caption><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>`
-    + (rows.length > PER_HAL ? paginasi(hal, rows.length, PER_HAL, "sumur") : "") + `<p class="ad-catat sp-sumber">Sumber: SIPPA D1 (sippa_aset, sippa_inspeksi), per ${per == null ? "–" : esc(jamWIB(per))}${rows.some(r => !r.atributAda) ? "; atribut sumur dibuka dari rincian" : ""}</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-air"><caption class="sr">Sumur darurat dan produksi</caption><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>`
+    + (rows.length > PER_HAL ? paginasi(hal, rows.length, PER_HAL, "sumur") : "") + `<p class="adm-catat sp-sumber">Sumber: SIPPA D1 (sippa_aset, sippa_inspeksi), per ${per == null ? "–" : esc(jamWIB(per))}${rows.some(r => !r.atributAda) ? "; atribut sumur dibuka dari rincian" : ""}</p>`;
 }
 export function rincianSumurHtml(r, peran) {
-  if (!r) return `<p class="ad-kosong">Pilih satu titik atau baris untuk melihat rincian sumur.</p>`;
+  if (!r) return `<p class="adm-kosong">Pilih satu titik atau baris untuk melihat rincian sumur.</p>`;
   const lokasi = [r.kab, namaProv(r.prov)].filter(Boolean).join(", "), tulis = peran === "W" || peran === "M";
-  return `<h3 class="sp-sub-judul">Rincian sumur ${esc(r.kode)}</h3><p class="ad-catat">${esc(r.nama)}, ${esc(NAMA_KELAS_ASET.sumur_bor.toLowerCase())}, ${esc(TEKS_STATUS_ASET[r.status] ?? r.status)}. ${esc(lokasi)}.</p>`
+  return `<h3 class="sp-sub-judul">Rincian sumur ${esc(r.kode)}</h3><p class="adm-catat">${esc(r.nama)}, ${esc(NAMA_KELAS_ASET.sumur_bor.toLowerCase())}, ${esc(TEKS_STATUS_ASET[r.status] ?? r.status)}. ${esc(lokasi)}.</p>`
     + `<dl class="sp-dl"><dt>Kedalaman</dt><dd>${r.kedalaman == null ? "–" : `${esc(fmt(r.kedalaman))} m`}</dd><dt>Debit</dt><dd>${r.debit == null ? "–" : `${esc(fmt(r.debit))} L per detik`}</dd><dt>CAT</dt><dd>${strip(r.cat)}</dd>`
     + `<dt>Zona konservasi</dt><dd>${esc(TEKS_ZONA[kelasZona(r.zona)])}</dd><dt>Rekomendasi Badan Geologi</dt><dd>${strip(r.rekomendasi)}</dd><dt>Uji mutu terakhir</dt><dd>${pilMutuHtml(r.mutu)}${r.mutu?.waktu ? ` <span class="sp-sub">${esc(tglId(r.mutu.waktu))}</span>` : ""}</dd>`
-    + `<dt>Serah terima</dt><dd>${strip(r.serah)}</dd></dl><div class="sp-aksi">${tulis ? `<button type="button" class="ad-tombol" data-mutu="${esc(r.id)}">Catat uji mutu</button>` : ""}<a class="ad-tombol" data-aset href="/pipa/aset/${esc(r.id)}">Buka rincian</a></div>`;
+    + `<dt>Serah terima</dt><dd>${strip(r.serah)}</dd></dl><div class="sp-aksi">${tulis ? `<button type="button" class="adm-tombol" data-mutu="${esc(r.id)}">Catat uji mutu</button>` : ""}<a class="adm-tombol" data-aset href="/pipa/aset/${esc(r.id)}">Buka rincian</a></div>`;
 }
 /* rincian dari GET /api/sippa/aset/:id melengkapi baris daftar yang belum membawa atribut */
 export const lengkapi = (baris, aset) => ({...baris, ...barisSumur({...aset, mutu_terakhir: baris.mutu}), mutu: baris.mutu});
@@ -113,7 +113,7 @@ export async function pasang(akar, konteks) {
   const sinyal = ctrl.signal, peran = peranKlien(document.body?.dataset), tulis = peran === "W" || peran === "M";
   await muatGaya();
   const st = {rows: [], cat: null, per: null, hal: 0, pilih: null, daftar: false};
-  akar.innerHTML = `<header class="sp-kepala"><h1 class="sp-judul">Air tanah pascabencana</h1><div class="sp-aksi-kepala">${tulis ? `<button type="button" class="ad-tombol" data-uji>Catat uji mutu</button><button type="button" class="ad-tombol utama" data-sumur-baru>Catat sumur</button>` : ""}</div></header><div id="sp-air-isi"></div>`;
+  akar.innerHTML = `<header class="sp-kepala"><h1 class="sp-judul">Air tanah pascabencana</h1><div class="sp-aksi-kepala">${tulis ? `<button type="button" class="adm-tombol" data-uji>Catat uji mutu</button><button type="button" class="adm-tombol utama" data-sumur-baru>Catat sumur</button>` : ""}</div></header><div id="sp-air-isi"></div>`;
   const isi = akar.querySelector("#sp-air-isi");
 
   const gambarPeta = () => { const p = isi.querySelector("#sp-air-peta"); if (p) p.innerHTML = st.daftar ? daftarTitikHtml(st.rows) : petaTitikHtml(st.rows, st.pilih); };
@@ -123,12 +123,12 @@ export async function pasang(akar, konteks) {
     if (sinyal.aborted) return;
     const r = ringkasAir(st.rows, st.cat), z = ringkasZona(st.rows);
     konteks.setPer?.(st.per);
-    isi.innerHTML = (perluHatiPenurunan(konteks.prov) ? `<p class="ad-spanduk sp-hati" role="note">${esc(PESAN_PENURUNAN)}</p>` : "")
-      + (r.adaCat ? "" : `<p class="ad-kosong sp-cat-kosong">${esc(PESAN_CAT_BELUM)}</p>`);
+    isi.innerHTML = (perluHatiPenurunan(konteks.prov) ? `<p class="adm-spanduk sp-hati" role="note">${esc(PESAN_PENURUNAN)}</p>` : "")
+      + (r.adaCat ? "" : `<p class="adm-kosong sp-cat-kosong">${esc(PESAN_CAT_BELUM)}</p>`);
     /* belum ada sumur: kartu ringkasan + satu kondisi kosong, bukan peta, rincian, dan tabel yang masing-masing kosong (pemilik A18) */
-    if (!st.rows.length) { isi.innerHTML += `${kartuAirHtml(r, st.per)}<div><p class="ad-kosong">Belum ada sumur tercatat. Catat sumur lewat tombol Catat sumur.</p></div>`; return; }
-    isi.innerHTML += `<div class="sp-kisi sp-air-atas"><section class="sp-panel-pel" aria-labelledby="sp-air-ph"><div class="sp-panel-kepala"><h2 class="sp-sub-judul" id="sp-air-ph">Sebaran sumur</h2><button type="button" class="ad-chip" data-daftar aria-pressed="${st.daftar}">Daftar</button></div><div id="sp-air-peta"></div>`
-      + `<p class="ad-catat">Zona konservasi tercatat: ${ZONA_KONSERVASI.map(([k, n]) => `${esc(n)} ${esc(fmt(z[k]))}`).join(", ")}.</p></section>`
+    if (!st.rows.length) { isi.innerHTML += `${kartuAirHtml(r, st.per)}<div><p class="adm-kosong">Belum ada sumur tercatat. Catat sumur lewat tombol Catat sumur.</p></div>`; return; }
+    isi.innerHTML += `<div class="sp-kisi sp-air-atas"><section class="sp-panel-pel" aria-labelledby="sp-air-ph"><div class="sp-panel-kepala"><h2 class="sp-sub-judul" id="sp-air-ph">Sebaran sumur</h2><button type="button" class="adm-chip" data-daftar aria-pressed="${st.daftar}">Daftar</button></div><div id="sp-air-peta"></div>`
+      + `<p class="adm-catat">Zona konservasi tercatat: ${ZONA_KONSERVASI.map(([k, n]) => `${esc(n)} ${esc(fmt(z[k]))}`).join(", ")}.</p></section>`
       + `<div class="sp-air-samping">${kartuAirHtml(r, st.per)}<section class="sp-panel-pel" id="sp-air-rincian" aria-live="polite"></section></div></div><section class="sp-panel-pel" aria-labelledby="sp-air-th"><h2 class="sp-sub-judul" id="sp-air-th">Sumur tercatat</h2><div id="sp-air-tabel"></div></section>`;
     gambarPeta(); gambarRincian(); gambarTabel();
   };

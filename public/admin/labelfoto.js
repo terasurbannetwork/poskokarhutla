@@ -19,15 +19,15 @@
   app.innerHTML = `${contoh ? '<p class="lf-contoh">MODE CONTOH: foto dan label dummy. Tekan 🧹 untuk kembali ke data asli.</p>' : ""}
     <div class="lf-grid">
       <section class="lf-kiri"><div class="lf-foto" id="lfFoto"></div>
-        <div class="lf-nav"><button class="ad-tombol" id="lfKembali" type="button">← Sebelumnya</button><span class="lf-redup" id="lfProgres"></span><button class="ad-tombol" id="lfLewati" type="button">Lewati →</button></div></section>
+        <div class="lf-nav"><button class="adm-tombol" id="lfKembali" type="button">← Sebelumnya</button><span class="lf-redup" id="lfProgres"></span><button class="adm-tombol" id="lfLewati" type="button">Lewati →</button></div></section>
       <section class="lf-kanan">
         <div class="lf-info" id="lfInfo"></div>
-        <div class="lf-kelas" id="lfKelas" role="group" aria-label="Kelas kerusakan">${KELAS.map(([k, l], i) => `<button class="ad-tombol lf-k lf-${k}" type="button" data-kelas="${k}"><kbd>${i + 1}</kbd>${l}</button>`).join("")}</div>
+        <div class="lf-kelas" id="lfKelas" role="group" aria-label="Kelas kerusakan">${KELAS.map(([k, l], i) => `<button class="adm-tombol lf-k lf-${k}" type="button" data-kelas="${k}"><kbd>${i + 1}</kbd>${l}</button>`).join("")}</div>
         <p class="lf-redup lf-label">Jenis objek (opsional, pilih sebelum kelas)</p>
-        <div class="lf-jenis" id="lfJenis" role="group" aria-label="Jenis objek">${JENIS.map(([k, l]) => `<button class="ad-chip" type="button" data-jenis="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
+        <div class="lf-jenis" id="lfJenis" role="group" aria-label="Jenis objek">${JENIS.map(([k, l]) => `<button class="adm-chip" type="button" data-jenis="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
         <p class="lf-galat" id="lfGalat" role="alert" hidden></p>
         <div class="lf-stat" id="lfStat"><p class="lf-redup">Memuat statistik…</p></div>
-        <a class="ad-tombol" href="/api/labelfoto/ekspor${q()}" download>⬇️ Ekspor dataset (JSON)</a>
+        <a class="adm-tombol" href="/api/labelfoto/ekspor${q()}" download>⬇️ Ekspor dataset (JSON)</a>
       </section></div>`;
   const el = id => document.getElementById(id), fotoEl = el("lfFoto"), infoEl = el("lfInfo"), galatEl = el("lfGalat");
 
@@ -114,7 +114,7 @@
   /* tombol dummy 🧪/🧹 (DUMMY.md): 🧪 memberi label contoh pada foto dummy yang sudah ada lalu masuk mode contoh; 🧹 menghapus label dummy dan keluar mode */
   const aksiJudul = document.getElementById("aksiJudul");
   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus `if (false)` di baris berikut
-  if (false) aksiJudul.innerHTML = '<button class="ad-tombol ad-bulat" data-dummy="isi" title="Isi label contoh pada foto dummy" aria-label="Isi data dummy">🧪</button><button class="ad-tombol ad-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
+  if (false) aksiJudul.innerHTML = '<button class="adm-tombol adm-bulat" data-dummy="isi" title="Isi label contoh pada foto dummy" aria-label="Isi data dummy">🧪</button><button class="adm-tombol adm-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
   aksiJudul.addEventListener("click", async e => {
     const d = e.target.closest("[data-dummy]"); if (!d) return;
     if (d.dataset.dummy === "hapus" && !confirm("Hapus SEMUA label dummy? Label asli tidak tersentuh.")) return;

@@ -188,7 +188,7 @@ export async function buatServer({hulu = "https://centurisk97.id", akar = AKAR, 
         let h = isi.toString("utf8");
         if (!h.includes("/inti/dasbor.css")) h = h.replace("</head>", '<link href="/inti/dasbor.css" rel="stylesheet">\n<script src="/inti/dasbor_admin.js" defer></script>\n</head>');
         /* tiru kerangka admin src/admin_halaman.js sebelum Worker baru terbit: satu menu = panel kiri Pusdalops, tanpa sub-nav grup (pemilik 26 Nov 2026) */
-        if (h.includes('<header class="ad-top">') && !h.includes("/bnpb/menu_pusdalops.js")) h = h.replace(/<nav class="ad-sub"[\s\S]*?<\/nav>/, "")
+        if (h.includes('<header class="adm-top">') && !h.includes("/bnpb/menu_pusdalops.js")) h = h.replace(/<nav class="adm-sub"[\s\S]*?<\/nav>/, "")
           .replace("</header>", '</header><link href="/bnpb/menu_pusdalops.css" rel="stylesheet"><script src="/bnpb/menu_pusdalops.js"></script>');
         isi = Buffer.from(h); keluar["cache-control"] = "no-store";
       }

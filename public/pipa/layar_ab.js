@@ -25,7 +25,7 @@ const pct = r => r == null ? "–" : `${fmt(Math.round(r * 1000) / 10)}%`;
 const rp = v => v == null ? "–" : v >= 1e9 ? `Rp${fmt(Math.round(v / 1e8) / 10)} miliar` : v >= 1e6 ? `Rp${fmt(Math.round(v / 1e5) / 10)} juta` : `Rp${fmt(Math.round(v))}`;
 const tglPendek = ms => ms == null ? "–" : new Date(ms).toLocaleDateString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric"});
 const pilYakin = (teks, kelas, judul = "") => `<span class="sp-yakin ${kelas}"${judul ? ` title="${esc(judul)}"` : ""}>${esc(teks)}</span>`;
-const sumberBaris = (per, isi = "SIPPA D1 (sippa_petak, unggahan CSV)") => `<p class="ad-catat sp-sumber">Sumber: ${esc(isi)}, per ${per == null ? "–" : esc(jamWIB(per))}</p>`;
+const sumberBaris = (per, isi = "SIPPA D1 (sippa_petak, unggahan CSV)") => `<p class="adm-catat sp-sumber">Sumber: ${esc(isi)}, per ${per == null ? "–" : esc(jamWIB(per))}</p>`;
 
 /* ================= pemeriksa CSV sisi klien (DS §3.8 "ditolak klien"); aturan sama dengan cekBarisAb di server ================= */
 export function uraiCsv(teks, pisah) {
@@ -164,11 +164,11 @@ const td = (label, isi, n) => `<td${n ? ' class="n"' : ""} data-label="${label}"
 export function kartuLenganHtml(r) {
   const k = kataLengan(r.g4), pil = r.g4.vonis == null ? pilYakin("pilot, n kecil", "asumsi-kebijakan", "Data pilot Oktober 2026, tidak dipakai untuk vonis G4")
     : r.keyakinan === "hipotesis" ? pilYakin("hipotesis", "hipotesis", PIL_HIPOTESIS) : pilYakin("ditinjau evaluator", "terverifikasi", "Unggahan sudah ditandai ditinjau evaluator independen");
-  if (!r.ada) return `<article class="sp-lk sp-lk-ab"><header class="sp-lk-hd"><div><h3>${esc(r.nama)}</h3></div></header><div class="sp-lk-bd"><p class="ad-kosong">Belum ada petak untuk lengan ini.</p></div></article>`;
+  if (!r.ada) return `<article class="sp-lk sp-lk-ab"><header class="sp-lk-hd"><div><h3>${esc(r.nama)}</h3></div></header><div class="sp-lk-bd"><p class="adm-kosong">Belum ada petak untuk lengan ini.</p></div></article>`;
   return `<article class="sp-lk sp-lk-ab" aria-labelledby="sp-ab-${esc(r.kunci)}"><header class="sp-lk-hd"><div><h3 id="sp-ab-${esc(r.kunci)}">${esc(r.nama)}</h3></div></header>`
     + `<div class="sp-lk-bd"><div class="sp-pil-baris">${pil}${r.dummy ? pilYakin("dummy, peragaan", "asumsi-kebijakan", "Baris dummy Super Admin: vonis dihitung dari data peragaan, bukan hasil lapangan") : ""}${r.uji ? pilYakin("lengan uji", "asumsi-kebijakan", "Injeksi 3 sampai 5 m diperlakukan sebagai lengan uji, bukan baku") : ""}</div>`
     + `<p class="sp-vonis-ab ${k.kelas}"><span class="sp-vonis-teks">${esc(k.teks)}</span></p>`
-    + `<p class="sp-lk-isi">${esc(kalimatEfek(r.g4))}</p>${r.g4.alasan?.length && r.g4.vonis != null ? `<p class="ad-catat">${esc(alasanLengan(r.g4))}</p>` : r.g4.vonis === "LULUS" && dasarVonis(r.g4).length ? `<p class="ad-catat">Dasar: ${esc(dasarVonis(r.g4).join(", "))}; biaya per ha dalam batas ${esc(fmt(KONST.biaya_maks_rasio))} kali konvensional.</p>` : ""}</div></article>`;
+    + `<p class="sp-lk-isi">${esc(kalimatEfek(r.g4))}</p>${r.g4.alasan?.length && r.g4.vonis != null ? `<p class="adm-catat">${esc(alasanLengan(r.g4))}</p>` : r.g4.vonis === "LULUS" && dasarVonis(r.g4).length ? `<p class="adm-catat">Dasar: ${esc(dasarVonis(r.g4).join(", "))}; biaya per ha dalam batas ${esc(fmt(KONST.biaya_maks_rasio))} kali konvensional.</p>` : ""}</div></article>`;
 }
 
 /* kartu vonis pilot (keputusan 53): tujuh butir, tiga nilai; butir null = "data belum lengkap". Terpisah dari G4 dan selalu berpil. */
@@ -189,10 +189,10 @@ export function nilaiButirPilot(b) {
 export function kartuPilotHtml(v, per) {
   const kelas = KATA_PILOT[v.vonis] ?? "belum-dapat";
   const butir = v.butir.map(b => `<li><span class="sp-butir-no num">${esc(b.no)}</span><span class="sp-butir-isi">${esc(b.alasan)}</span><span class="sp-butir-status ${b.lulus === true ? "lulus" : b.lulus === false ? "gagal" : "belum"}">${esc(TEKS_BUTIR[b.lulus])}</span><span class="sp-butir-nilai">${esc(nilaiButirPilot(b))}</span></li>`).join("");
-  return `<article class="sp-lk sp-lk-pilot" aria-labelledby="sp-pilot-h"><header class="sp-lk-hd"><span class="ad-ey">Keputusan 53</span><div><h3 id="sp-pilot-h">Vonis pilot Oktober 2026</h3></div></header>`
+  return `<article class="sp-lk sp-lk-pilot" aria-labelledby="sp-pilot-h"><header class="sp-lk-hd"><span class="adm-ey">Keputusan 53</span><div><h3 id="sp-pilot-h">Vonis pilot Oktober 2026</h3></div></header>`
     + `<div class="sp-lk-bd"><div class="sp-pil-baris">${pilYakin("pilot, n kecil", "asumsi-kebijakan")}${pilYakin("asumsi-kebijakan", "asumsi-kebijakan", "Tujuh butir adalah kebijakan, bukan hasil model")}</div>`
     + `<p class="sp-vonis-ab ${kelas}"><span class="sp-vonis-teks">${esc(v.vonis)}</span></p><ol class="sp-butir">${butir}</ol>`
-    + `<p class="ad-catat">Vonis "lebih baik dari konvensional" tidak diputus dari pilot (n kurang dari ${esc(fmt(KONST.n_min_putus))} per lengan).</p>${sumberBaris(per, "SIPPA D1 (sippa_log_gelar, sippa_probe, sippa_komponen), keputusan 53")}</div></article>`;
+    + `<p class="adm-catat">Vonis "lebih baik dari konvensional" tidak diputus dari pilot (n kurang dari ${esc(fmt(KONST.n_min_putus))} per lengan).</p>${sumberBaris(per, "SIPPA D1 (sippa_log_gelar, sippa_probe, sippa_komponen), keputusan 53")}</div></article>`;
 }
 
 /* tabel Lengan | n | Air m3/ha | Biaya/ha (tanpa dan dengan CAPEX) | Vonis; biaya dengan CAPEX menunggu CAPEX dari Studio (G09), tidak diisi tebakan */
@@ -202,8 +202,8 @@ export function tabelLenganHtml(ring, per) {
     + td("Biaya per ha dingin, tanpa CAPEX", r.biaya_tanpa_capex == null ? "–" : esc(rp(r.biaya_tanpa_capex)), true)
     + td("Biaya per ha dingin, dengan CAPEX teramortisasi", `<span class="sp-yakin menunggu" title="CAPEX kit dari Studio (G09) belum dihubungkan ke layar ini">menunggu</span>`)
     + td("Vonis", r.g4 == null ? "–" : r.ada === false ? "–" : `<span class="sp-vonis-ab kecil ${kataLengan(r.g4).kelas}">${esc(kataLengan(r.g4).teks)}</span>`)).map(c => `<tr>${c}</tr>`).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-ab"><caption class="sr">Ringkasan per lengan</caption><thead><tr>${["Lengan", "Petak", "Air m3 per ha", "Biaya per ha dingin, tanpa CAPEX", "Biaya per ha dingin, dengan CAPEX teramortisasi", "Vonis"].map(k => `<th scope="col">${esc(k)}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
-    + `<p class="ad-catat">Ha dingin terverifikasi = petak seluas luas_m2 dengan semua probe dingin pada 72 jam dan tanpa nyala ulang 30 hari. Biaya per ha = jumlah biaya_rp dibagi ha dingin.</p>${sumberBaris(per)}`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-ab"><caption class="sr">Ringkasan per lengan</caption><thead><tr>${["Lengan", "Petak", "Air m3 per ha", "Biaya per ha dingin, tanpa CAPEX", "Biaya per ha dingin, dengan CAPEX teramortisasi", "Vonis"].map(k => `<th scope="col">${esc(k)}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
+    + `<p class="adm-catat">Ha dingin terverifikasi = petak seluas luas_m2 dengan semua probe dingin pada 72 jam dan tanpa nyala ulang 30 hari. Biaya per ha = jumlah biaya_rp dibagi ha dingin.</p>${sumberBaris(per)}`;
 }
 
 /* ---------- grafik (SVG, warna lewat kelas CSS) ---------- */
@@ -219,7 +219,7 @@ export function titikPerLengan(ring) {
 }
 export function grafikTitikHtml(ring) {
   const d = titikPerLengan(ring), semua = d.flatMap(x => [...x.ys, ...(x.ci ?? [])]);
-  if (!semua.length) return `<p class="ad-kosong">Belum ada petak dengan regu-hari tercatat untuk digambar.</p>`;
+  if (!semua.length) return `<p class="adm-kosong">Belum ada petak dengan regu-hari tercatat untuk digambar.</p>`;
   const W = 720, H = 52 + d.length * 34, L = 150, R = 16, T = 14, B = 34, ymaks = Math.max(...semua, 0.0001), X = v => L + (W - L - R) * Math.max(0, v) / ymaks, Y = i => T + 18 + i * 34;
   let s = `<svg class="sp-grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ha dingin terverifikasi 30 hari per regu-hari, satu titik per petak, garis rerata dan selang kepercayaan 95% selisih terhadap konvensional">`;
   for (let i = 0; i <= 4; i++) { const v = ymaks * i / 4; s += `<line class="sp-sumbu" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}"/><text class="sp-teks" x="${X(v)}" y="${H - 14}" text-anchor="middle">${fmt(Math.round(v * 100) / 100)}</text>`; }
@@ -237,7 +237,7 @@ export function nyalaPerLengan(ring) {
 }
 export function grafikBatangHtml(ring) {
   const d = nyalaPerLengan(ring);
-  if (!d.some(x => x.hari.some(Boolean))) return `<p class="ad-kosong">Belum ada petak dengan hasil nyala ulang tercatat.</p>`;
+  if (!d.some(x => x.hari.some(Boolean))) return `<p class="adm-kosong">Belum ada petak dengan hasil nyala ulang tercatat.</p>`;
   const W = 720, H = 240, L = 44, R = 12, T = 14, B = 52, lebar = (W - L - R) / d.length, bw = Math.min(20, (lebar - 12) / 3), Y = p => T + (H - T - B) * (1 - p);
   let s = `<svg class="sp-grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="Nyala ulang 7, 30, dan 90 hari per lengan, persen petak">`;
   for (const p of [0, .25, .5, .75, 1]) s += `<line class="sp-sumbu" x1="${L}" x2="${W - R}" y1="${Y(p)}" y2="${Y(p)}"/><text class="sp-teks" x="${L - 6}" y="${Y(p) + 4}" text-anchor="end">${fmt(p * 100)}%</text>`;
@@ -254,21 +254,21 @@ export function grafikBatangHtml(ring) {
 
 /* ---------- unggah ---------- */
 export function zonaUnggahHtml(peran) {
-  if (peran !== "W" && peran !== "M") return `<p class="ad-spanduk sp-unggah-baca" role="status">Unggah hanya untuk perencana.</p>`;
-  return `<div class="sp-unggah-hp ad-spanduk" role="status">Unggah dari laptop.</div><label class="sp-unggah" for="sp-ab-berkas"><span class="sp-unggah-teks">Tarik berkas CSV ke sini atau pilih berkas</span><span class="ad-tombol">Pilih berkas</span>`
-    + `<input id="sp-ab-berkas" class="sr" type="file" accept=".csv,text/csv"></label><p class="ad-catat">Batas: 1 MB, ${esc(fmt(BATAS_CSV.baris))} baris, UTF-8, pemisah koma atau titik koma. <a href="#" data-templat>Unduh templat CSV</a></p><div class="sp-unggah-hasil" aria-live="polite"></div>`;
+  if (peran !== "W" && peran !== "M") return `<p class="adm-spanduk sp-unggah-baca" role="status">Unggah hanya untuk perencana.</p>`;
+  return `<div class="sp-unggah-hp adm-spanduk" role="status">Unggah dari laptop.</div><label class="sp-unggah" for="sp-ab-berkas"><span class="sp-unggah-teks">Tarik berkas CSV ke sini atau pilih berkas</span><span class="adm-tombol">Pilih berkas</span>`
+    + `<input id="sp-ab-berkas" class="sr" type="file" accept=".csv,text/csv"></label><p class="adm-catat">Batas: 1 MB, ${esc(fmt(BATAS_CSV.baris))} baris, UTF-8, pemisah koma atau titik koma. <a href="#" data-templat>Unduh templat CSV</a></p><div class="sp-unggah-hasil" aria-live="polite"></div>`;
 }
 export function pratinjauHtml(h, nama, ukuran) {
   const isi = h.petak.slice(0, 10).map(p => `<tr>${td("Petak", esc(p.petak_id))}${td("AOI", esc(p.aoi))}${td("Lengan", esc(NAMA_LENGAN[p.lengan] ?? p.lengan))}${td("Tanggal", esc(p.tanggal_perlakuan))}${td("Luas m2", esc(fmt(p.luas_m2)), true)}</tr>`).join("");
-  return `<p class="sp-berkas"><b>${esc(nama)}</b> <span class="ad-catat">${esc(fmt(Math.max(1, Math.round(ukuran / 1024))))} KB</span></p>`
-    + `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Sepuluh baris pertama</caption><thead><tr>${["Petak", "AOI", "Lengan", "Tanggal", "Luas m2"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
-    + `<p>${esc(fmt(h.nBaris))} baris, ${esc(fmt(h.nLengan))} lengan, ${esc(fmt(h.nAoi))} AOI.</p><div class="sp-aksi"><button type="button" class="ad-tombol utama" data-unggah>Unggah ${esc(fmt(h.nBaris))} baris</button></div>`;
+  return `<p class="sp-berkas"><b>${esc(nama)}</b> <span class="adm-catat">${esc(fmt(Math.max(1, Math.round(ukuran / 1024))))} KB</span></p>`
+    + `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Sepuluh baris pertama</caption><thead><tr>${["Petak", "AOI", "Lengan", "Tanggal", "Luas m2"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
+    + `<p>${esc(fmt(h.nBaris))} baris, ${esc(fmt(h.nLengan))} lengan, ${esc(fmt(h.nAoi))} AOI.</p><div class="sp-aksi"><button type="button" class="adm-tombol utama" data-unggah>Unggah ${esc(fmt(h.nBaris))} baris</button></div>`;
 }
 export function tabelGalatHtml(galat_, hal = 0, ringkas = "") {
   const mulai = hal * BATAS_CSV.galatTampil, potong = galat_.slice(mulai, mulai + BATAS_CSV.galatTampil);
   const baris = potong.map(g => `<tr>${td("Baris", g.baris ? esc(fmt(g.baris)) : "–", true)}${td("Kolom", esc(g.kolom))}${td("Alasan", esc(g.alasan))}</tr>`).join("");
-  return `<div class="ad-galat" role="alert"><span>${esc(ringkas || `Berkas ditolak. ${fmt(galat_.length)} masalah, tidak ada yang disimpan.`)}</span></div>`
-    + `<div class="ad-tabel-wadah"><table class="ad-tabel sp-galat-tabel"><caption>Daftar masalah per baris dan kolom</caption><thead><tr><th scope="col">Baris</th><th scope="col">Kolom</th><th scope="col">Alasan</th></tr></thead><tbody>${baris}</tbody></table></div>`
+  return `<div class="adm-galat" role="alert"><span>${esc(ringkas || `Berkas ditolak. ${fmt(galat_.length)} masalah, tidak ada yang disimpan.`)}</span></div>`
+    + `<div class="adm-tabel-wadah"><table class="adm-tabel sp-galat-tabel"><caption>Daftar masalah per baris dan kolom</caption><thead><tr><th scope="col">Baris</th><th scope="col">Kolom</th><th scope="col">Alasan</th></tr></thead><tbody>${baris}</tbody></table></div>`
     + (galat_.length > BATAS_CSV.galatTampil ? paginasi(hal, galat_.length, BATAS_CSV.galatTampil, "masalah") : "");
 }
 /* ringkasan galat dari jawaban server: 400 {galat, rincian:[{baris,kolom,alasan}]}, 409 sha sama */
@@ -282,8 +282,8 @@ export function templatCsv() { return KOLOM_CSV.join(",") + "\n"; }
 export function daftarUnggahHtml(unggah, peran) {
   if (!unggah.length) return "";
   const baris = unggah.slice(0, 20).map(u => `<tr>${td("Berkas", esc(u.nama_berkas ?? "tanpa nama"))}${td("Waktu", `<time datetime="${new Date(u.waktu).toISOString()}">${esc(jamWIB(u.waktu))}</time>`)}${td("Baris", esc(fmt(u.n_baris)), true)}`
-    + `${td("Status", u.status === "ditinjau_evaluator" ? pilYakin("ditinjau evaluator", "terverifikasi") : pilYakin("draf, hipotesis", "hipotesis", PIL_HIPOTESIS))}<td class="a">${peran === "M" && u.status !== "ditinjau_evaluator" && ID16.test(String(u.id)) ? `<button type="button" class="ad-tombol" data-tinjau="${esc(u.id)}">Tandai ditinjau evaluator</button>` : ""}</td></tr>`).join("");
-  return `<section class="sp-panel-pel" aria-labelledby="sp-ab-uh"><h2 class="sp-sub-judul" id="sp-ab-uh">Unggahan</h2><div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Unggahan A/B</caption><thead><tr>${["Berkas", "Waktu", "Baris", "Status", ""].map(k => `<th scope="col">${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div></section>`;
+    + `${td("Status", u.status === "ditinjau_evaluator" ? pilYakin("ditinjau evaluator", "terverifikasi") : pilYakin("draf, hipotesis", "hipotesis", PIL_HIPOTESIS))}<td class="a">${peran === "M" && u.status !== "ditinjau_evaluator" && ID16.test(String(u.id)) ? `<button type="button" class="adm-tombol" data-tinjau="${esc(u.id)}">Tandai ditinjau evaluator</button>` : ""}</td></tr>`).join("");
+  return `<section class="sp-panel-pel" aria-labelledby="sp-ab-uh"><h2 class="sp-sub-judul" id="sp-ab-uh">Unggahan</h2><div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Unggahan A/B</caption><thead><tr>${["Berkas", "Waktu", "Baris", "Status", ""].map(k => `<th scope="col">${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div></section>`;
 }
 
 /* ================= DOM dan jaringan ================= */
@@ -313,7 +313,7 @@ export async function pasang(akar, konteks) {
   await muatGaya();
   const st = {d: null, aoi: null, per: null, pilot: null, berkas: null, hasil: null, halGalat: 0, galat: []};
   akar.innerHTML = `<header class="sp-kepala"><h1 class="sp-judul">Dashboard A/B</h1><div class="sp-aksi-kepala"><label class="sp-aoi">AOI<select data-aoi aria-label="AOI"><option value="">Semua AOI</option></select></label>`
-    + `<a class="ad-tombol" href="/api/sippa/ab.csv" download>Unduh CSV</a></div></header><section class="sp-lk sp-lk-unggah" aria-label="Unggah CSV petak">${zonaUnggahHtml(peran)}</section><div id="sp-ab-isi"></div>`;
+    + `<a class="adm-tombol" href="/api/sippa/ab.csv" download>Unduh CSV</a></div></header><section class="sp-lk sp-lk-unggah" aria-label="Unggah CSV petak">${zonaUnggahHtml(peran)}</section><div id="sp-ab-isi"></div>`;
   const isi = akar.querySelector("#sp-ab-isi"), selAoi = akar.querySelector("[data-aoi]"), hasilUnggah = akar.querySelector(".sp-unggah-hasil");
 
   const gambar = () => {
@@ -321,7 +321,7 @@ export async function pasang(akar, konteks) {
     const ring = ringkasAb(st.d.petak || [], {aoi: st.aoi, unggah: st.d.unggah || []}), per = st.per;
     konteks.setPer?.(per);
     if (!(st.d.petak || []).length) { isi.replaceChildren(kosong("Belum ada petak A/B. Unggah CSV petak dari lapangan untuk melihat perbandingan lengan.")); return; }
-    const banner = ring.dummy ? `<p class="ad-spanduk" role="status">Sebagian baris adalah data dummy Super Admin, bukan hasil lapangan.</p>` : "";
+    const banner = ring.dummy ? `<p class="adm-spanduk" role="status">Sebagian baris adalah data dummy Super Admin, bukan hasil lapangan.</p>` : "";
     isi.innerHTML = banner + `<div id="sp-ab-pilot"></div><div id="sp-ab-lap"></div><section class="sp-kisi sp-kisi-ab" aria-label="Vonis G4 per lengan">${ring.lengan.map(kartuLenganHtml).join("")}</section>`
       + `<article class="ex"><header class="ex-hd"><span class="ex-ey">Efikasi</span><div class="ex-jd"><h3>Ha dingin terverifikasi 30 hari per regu-hari, per lengan</h3></div></header><div class="ex-bd">${grafikTitikHtml(ring)}</div>`
       + `<footer class="ex-ft"><em>Sumber: SIPPA D1 (sippa_petak), per ${esc(per == null ? "–" : jamWIB(per))}; ${ring.lengan.some(l => l.keyakinan === "hipotesis") ? "hipotesis" : "ditinjau evaluator"}, bukan bukti efektivitas</em></footer></article>`
@@ -377,7 +377,7 @@ export async function pasang(akar, konteks) {
     hasilUnggah.innerHTML = h.nGalat ? tabelGalatHtml(h.galat, 0, `Berkas ditolak. ${fmt(h.nGalat)} ${h.kepalaSalah ? "masalah" : "baris salah"}, tidak ada yang disimpan.`) : pratinjauHtml(h, st.berkas.name, st.berkas.size);
   };
   const baca = async f => {
-    st.berkas = f; hasilUnggah.replaceChildren(el("p", "ad-catat", `${f.name}, ${fmt(Math.max(1, Math.round(f.size / 1024)))} KB. Memeriksa berkas.`));
+    st.berkas = f; hasilUnggah.replaceChildren(el("p", "adm-catat", `${f.name}, ${fmt(Math.max(1, Math.round(f.size / 1024)))} KB. Memeriksa berkas.`));
     nanti(async () => {
       try { const teks = await f.text(); if (sinyal.aborted) return; const h = await periksaCsv(teks, hariIniWIB(), {tunda: () => new Promise(ok => nanti(ok))}); if (sinyal.aborted) return; st.teks = teks; tampilHasil(h); }
       catch (e) { if (!sinyal.aborted) hasilUnggah.replaceChildren(galat(0, "Berkas tidak bisa dibaca. Pilih berkas CSV lain.")); }
@@ -391,7 +391,7 @@ export async function pasang(akar, konteks) {
     let j = {}; try { j = await r.json(); } catch { /* badan bukan JSON */ }
     if (r.ok) { hasilUnggah.replaceChildren(); st.berkas = null; konteks.pesan?.(`${fmt(j.n)} baris petak tersimpan.`); await muat(true); return; }
     const g = galatServer(r.status, j); st.galat = g.galat; st.halGalat = 0;
-    hasilUnggah.innerHTML = g.galat.length ? tabelGalatHtml(g.galat, 0, g.ringkas) : `<div class="ad-galat" role="alert"><span>${esc(g.ringkas)}</span></div>`;
+    hasilUnggah.innerHTML = g.galat.length ? tabelGalatHtml(g.galat, 0, g.ringkas) : `<div class="adm-galat" role="alert"><span>${esc(g.ringkas)}</span></div>`;
   };
 
   akar.addEventListener("change", e => {

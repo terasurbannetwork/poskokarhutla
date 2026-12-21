@@ -86,7 +86,7 @@ uji("halaman U-21: /masuk hanya username dan sandi (K25: tanpa kode WhatsApp); g
   assert.match(html, /id="iSandiAkun" name="sandi" type="password"[^>]*autocomplete="current-password"/); assert.match(html, /id="iAkun" name="email" type="text"[^>]*autocomplete="username"/);
   assert.doesNotMatch(html, /WhatsApp|type="tel"|one-time-code|id="fNomor"|id="fKode"/, "tanpa jalur kode WhatsApp (K25)");
   assert.doesNotMatch(html, /\/admin\/masuk/, "tidak ada tautan ke pintu lama");
-  assert.equal((html.match(/<figure class="ad-pita">/g) || []).length, 6, "galeri enam jenis bencana");
+  assert.equal((html.match(/<figure class="adm-pita">/g) || []).length, 6, "galeri enam jenis bencana");
   for (const f of html.matchAll(/src="(\/img\/masuk\/[^"?]+)/g)) assert.ok(existsSync(path.join(AKAR, "public", f[1])), "foto ada: " + f[1]);
   const js = baca("public/masuk.js");
   assert.doesNotMatch(js, /\/api\/masuk\/kode|\/api\/masuk\/periksa/, "halaman tidak memanggil rute kode");

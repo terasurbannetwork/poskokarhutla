@@ -139,11 +139,11 @@ export function bannerBasi(d, kini) {
   const judul = a && t ? "Data ansambel dan titik panas basi" : a ? "Data ansambel basi" : "Data titik panas basi";
   const rinci = (a ? `Ansambel FWI dibuat ${waktuIso(d.ansambel_dibuat)}, lebih tua dari 36 jam: PRA-POSISI dan GELAR tidak dihitung, jadi SIAGA bukan berarti aman. ` : "")
     + (t ? `Acuan titik panas ${waktuIso(d.titik24_acuan)}, lebih tua dari 36 jam: jumlah titik dan tingkat GELAR bisa tertinggal. ` : "") + "Tunggu pembaruan harian sebelum memutuskan.";
-  return `<p class="ad-spanduk sp-basi" role="status"><b>${esc(judul)}.</b> ${esc(rinci)}</p>`;
+  return `<p class="adm-spanduk sp-basi" role="status"><b>${esc(judul)}.</b> ${esc(rinci)}</p>`;
 }
 
 export function barisHtml(m, {pilih, peran}) {
-  if (!m.length) return `<p class="ad-kosong">Tidak ada kabupaten pada tingkat ini. Pilih tingkat lain atau Semua.</p>`;
+  if (!m.length) return `<p class="adm-kosong">Tidak ada kabupaten pada tingkat ini. Pilih tingkat lain atau Semua.</p>`;
   return m.map((x, i) => {
     const {b, tampil} = x, tulis = peran === "W" || peran === "M";
     const tingkat = selTingkat(x);
@@ -151,7 +151,7 @@ export function barisHtml(m, {pilih, peran}) {
     const titik = x.titik == null ? "–" : `${esc(fmt(x.titik))}${x.titikBasi ? `<span class="sr">, data titik basi</span>` : ""}`;
     const kit = x.kit ? `<a class="sp-kit-kode" href="/pipa/kit/${esc(x.kit.kit.id)}">${esc(x.kit.kit.kode)}</a>, ${esc(fmt(x.kit.km))} km ${pilKit(x.kit.kit)}` : "–";
     const depot = !x.pusat ? "–" : x.depot ? `${esc(x.depot.kit.lokasi ?? x.depot.kit.kode)}, ${esc(fmt(x.depot.km))} km` : "belum ada kit di depot";
-    const aksi = x.rencana && tulis ? `<button type="button" class="ad-tombol" data-rencana="${i}">Buat rencana pra-posisi</button>` : "";
+    const aksi = x.rencana && tulis ? `<button type="button" class="adm-tombol" data-rencana="${i}">Buat rencana pra-posisi</button>` : "";
     return `<tr${x.key === pilih ? ' class="sp-terpilih"' : ""}>${td("Kabupaten", `<button type="button" class="sp-kab" data-kab="${esc(x.key)}" aria-pressed="${x.key === pilih}">${esc(b.kab)}</button>`)}${td("Tingkat", tingkat)}`
       + `${td("Anomali hujan p50", b.anom_pct == null ? "–" : `${esc(pctTeks(b.anom_pct))} <small class="sp-sub">(p10 ${esc(pctTeks(b.anom_p10))}, p90 ${esc(pctTeks(b.anom_p90))})</small>`, 1)}${td("Hari P(FWI ≥ 14) ≥ 0,5", hari, 1)}${td("Titik panas 24 jam zona A/B", titik, 1)}`
       + `${td("Kit terdekat", kit)}${td("Depot", depot)}<td class="a">${aksi}</td></tr>`;
@@ -160,7 +160,7 @@ export function barisHtml(m, {pilih, peran}) {
 
 /* grafik 7 hari: garis P per hari, ambang 0,5; titik di atas ambang diisi (data-atas), bukan warna saja karena ada angka di judul titik */
 export function grafikPs(seri, hari, nama) {
-  if (!seri) return `<p class="ad-kosong">Tidak ada sel ansambel yang memuat kompleks ${esc(nama)}, jadi deret 7 hari tidak bisa digambar.</p>`;
+  if (!seri) return `<p class="adm-kosong">Tidak ada sel ansambel yang memuat kompleks ${esc(nama)}, jadi deret 7 hari tidak bisa digambar.</p>`;
   const W = 720, H = 230, L = 46, R = 14, T = 14, B = 36, n = seri.length, X = i => L + (W - L - R) * (n === 1 ? 0.5 : i / (n - 1)), Y = v => Math.round((T + (H - T - B) * (1 - v)) * 100) / 100;
   const atas = hariPs(seri);
   let s = `<svg class="sp-grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="Peluang FWI 14 atau lebih, 7 hari, ${esc(nama)}; ${esc(fmt(atas))} dari ${esc(fmt(n))} hari di atas ambang 0,5">`;
@@ -177,7 +177,7 @@ export function rencanaBerjalan(kits, peran) {
   if (!buka.length) return "";
   const tulis = peran === "W" || peran === "M";
   return `<section class="sp-berjalan" aria-labelledby="sp-berjalan-h"><h2 class="sp-sub-judul" id="sp-berjalan-h">Rencana pra-posisi berjalan</h2><ul>${buka.map(k => { const g = k.gerak_buka;
-    return `<li><a class="sp-kit-kode" href="/pipa/kit/${esc(k.id)}">${esc(k.kode)}</a><span>menuju ${esc(NAMA_TUJUAN[g.ke_status] ?? g.ke_status)}${g.eta_jam != null ? `, ETA ${esc(fmt(g.eta_jam))} jam` : ""}${g.waktu != null ? `, dijadwalkan ${esc(jamWIB(g.waktu))}` : ""}</span>${tulis ? `<button type="button" class="ad-tombol" data-tiba-kit="${esc(k.id)}">Konfirmasi tiba</button>` : ""}</li>`; }).join("")}</ul><p class="ad-catat">Kit baru berpindah ke depot saat tiba dikonfirmasi; gerak ini juga tampil di layar Kit.</p></section>`;
+    return `<li><a class="sp-kit-kode" href="/pipa/kit/${esc(k.id)}">${esc(k.kode)}</a><span>menuju ${esc(NAMA_TUJUAN[g.ke_status] ?? g.ke_status)}${g.eta_jam != null ? `, ETA ${esc(fmt(g.eta_jam))} jam` : ""}${g.waktu != null ? `, dijadwalkan ${esc(jamWIB(g.waktu))}` : ""}</span>${tulis ? `<button type="button" class="adm-tombol" data-tiba-kit="${esc(k.id)}">Konfirmasi tiba</button>` : ""}</li>`; }).join("")}</ul><p class="adm-catat">Kit baru berpindah ke depot saat tiba dikonfirmasi; gerak ini juga tampil di layar Kit.</p></section>`;
 }
 
 export const sumberIsi = d => `prakiraan iklim (iklim_outlook), ansambel FWI ECMWF (fwi_ansambel, dibuat ${waktuIso(d.ansambel_dibuat)}), titik panas VIIRS FIRMS 24 jam (titik24, acuan ${waktuIso(d.titik24_acuan)}); pemicu dihitung ${waktuIso(d.dibuat)}`;
@@ -216,13 +216,13 @@ export async function pasang(akar, konteks) {
   const kerangka = () => {
     isi.innerHTML = `<div id="sp-p-banner"></div><div id="sp-p-kartu"></div>
       <div class="sp-kontrol" role="group" aria-label="Penyaring tingkat"><div class="sp-chips" id="sp-p-chip"></div>
-        <button type="button" class="ad-tombol" data-jelajah aria-expanded="false" aria-controls="sp-p-jelajah">Jelajahi ambang</button></div>
+        <button type="button" class="adm-tombol" data-jelajah aria-expanded="false" aria-controls="sp-p-jelajah">Jelajahi ambang</button></div>
       <section class="sp-jelajah" id="sp-p-jelajah" hidden aria-label="Jelajah ambang">
-        <p class="ad-catat">Geser ambang untuk melihat tingkat yang akan muncul. Hanya tampilan: ambang tidak disimpan dan tidak mengubah pemicu harian.</p>
+        <p class="adm-catat">Geser ambang untuk melihat tingkat yang akan muncul. Hanya tampilan: ambang tidak disimpan dan tidak mengubah pemicu harian.</p>
         <label class="sp-geser">Anomali hujan siaga, di bawah atau sama dengan <output data-o="siaga_anom_pct"></output><input type="range" name="siaga_anom_pct" min="-60" max="0" step="1"></label>
         <label class="sp-geser">PRA-POSISI bila P(FWI ≥ 14) ≥ 0,5 pada sedikitnya <output data-o="pra_hari"></output><input type="range" name="pra_hari" min="1" max="7" step="1"></label>
         <label class="sp-geser">GELAR bila titik panas zona A/B sedikitnya <output data-o="gelar_titik"></output><input type="range" name="gelar_titik" min="1" max="20" step="1"></label>
-        <div class="sp-aksi"><button type="button" class="ad-tombol" data-reset>Kembalikan ambang bawaan</button></div></section>
+        <div class="sp-aksi"><button type="button" class="adm-tombol" data-reset>Kembalikan ambang bawaan</button></div></section>
       <div id="sp-p-berjalan"></div><div id="sp-p-tabel"></div><div id="sp-p-grafik"></div>`;
     tulisGeser();
   };
@@ -244,27 +244,27 @@ export async function pasang(akar, konteks) {
     if (st.jelajah) pils.push(pil("Jelajah ambang, tidak disimpan", "hipotesis"));
     const ringkas = ringkasPemicu(m.map(x => ({...x.b, tingkat: x.tingkat})), basiA);
     isi.querySelector("#sp-p-banner").innerHTML = bannerBasi(d, Date.now());
-    isi.querySelector("#sp-p-kartu").innerHTML = Kartu.kartu("Pemicu", esc(ringkas), `<div class="sp-pil-baris">${pils.join("")}</div><p class="ad-catat">Tingkat adalah saran bagi staf, bukan perintah gelar; keputusan tetap di perencana.</p>`, esc(sumberIsi(d)));
+    isi.querySelector("#sp-p-kartu").innerHTML = Kartu.kartu("Pemicu", esc(ringkas), `<div class="sp-pil-baris">${pils.join("")}</div><p class="adm-catat">Tingkat adalah saran bagi staf, bukan perintah gelar; keputusan tetap di perencana.</p>`, esc(sumberIsi(d)));
     return m;
   };
   const jumlahChip = (m, k) => k === "semua" ? m.length : m.filter(x => x.tingkat === k).length;
   const gambarChip = m => {
-    isi.querySelector("#sp-p-chip").innerHTML = ["semua", "GELAR", "PRA-POSISI", "SIAGA", "NORMAL"].map(k => `<button type="button" class="ad-chip" data-tingkat="${k}" aria-pressed="${k === st.filter}">${k === "semua" ? "Semua" : k} (${esc(fmt(jumlahChip(m, k)))})</button>`).join("");
+    isi.querySelector("#sp-p-chip").innerHTML = ["semua", "GELAR", "PRA-POSISI", "SIAGA", "NORMAL"].map(k => `<button type="button" class="adm-chip" data-tingkat="${k}" aria-pressed="${k === st.filter}">${k === "semua" ? "Semua" : k} (${esc(fmt(jumlahChip(m, k)))})</button>`).join("");
   };
   const gambarTabel = m => {
     const tampil = urutTingkat(saring(m, st.filter));
     st.tampilan = tampil;
     if (!st.pilih || !m.some(x => x.key === st.pilih)) st.pilih = urutTingkat(m)[0]?.key ?? null;
     isi.querySelector("#sp-p-berjalan").innerHTML = st.kitSiap ? rencanaBerjalan(st.kits, peran) : "";
-    isi.querySelector("#sp-p-tabel").innerHTML = !m.length ? `<p class="ad-kosong">Belum ada kabupaten dengan kompleks zona A atau B di provinsi ini.</p>`
-      : `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-pemicu"><caption class="sr">Tingkat pemicu per kabupaten</caption>${kepalaTabel()}<tbody>${barisHtml(tampil, {pilih: st.pilih, peran})}</tbody></table></div>`
-        + `<p class="ad-catat sp-sumber">${esc(sumberPemicu(st.d))}. Jarak kit: garis lurus dari rerata titik kompleks zona A/B, estimasi${st.kitSiap ? "" : "; inventaris kit belum dimuat"}.</p>`;
+    isi.querySelector("#sp-p-tabel").innerHTML = !m.length ? `<p class="adm-kosong">Belum ada kabupaten dengan kompleks zona A atau B di provinsi ini.</p>`
+      : `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-pemicu"><caption class="sr">Tingkat pemicu per kabupaten</caption>${kepalaTabel()}<tbody>${barisHtml(tampil, {pilih: st.pilih, peran})}</tbody></table></div>`
+        + `<p class="adm-catat sp-sumber">${esc(sumberPemicu(st.d))}. Jarak kit: garis lurus dari rerata titik kompleks zona A/B, estimasi${st.kitSiap ? "" : "; inventaris kit belum dimuat"}.</p>`;
   };
   const gambarGrafik = () => {
     const slot = isi.querySelector("#sp-p-grafik"), x = st.pilih && st.d.baris.find(b => `${b.prov}|${b.kab}` === st.pilih);
     if (!x) { slot.replaceChildren(); return; }
     let badan;
-    if (st.ansGalat) badan = `<p class="ad-kosong">Deret ansambel tidak bisa digambar (${esc(st.ansGalat)}). Muat ulang layar.</p>`;
+    if (st.ansGalat) badan = `<p class="adm-kosong">Deret ansambel tidak bisa digambar (${esc(st.ansGalat)}). Muat ulang layar.</p>`;
     else if (!st.ans || !st.pusat) badan = `<div class="sp-kerangka" aria-busy="true" aria-label="Memuat"></div>`;
     else badan = grafikPs(seriPs(st.ans.grid, st.pusat.get(st.pilih)?.titik ?? []), st.ans.hari, x.kab);
     const basiA = basiAnsambel(st.d, Date.now());
@@ -296,7 +296,7 @@ export async function pasang(akar, konteks) {
   /* dialog rencana: formGerak milik layar Kit dipakai ulang; kabupaten dan catatan diisi dari baris */
   const bukaRencana = x => {
     const kit = x.rencana.kit, bungkus = el("div", "sp-form");
-    bungkus.append(el("p", "ad-catat", `Kit terdekat yang masih di gudang: ${kit.kode}, ${fmt(x.rencana.km)} km dari pusat kompleks ${x.b.kab} (garis lurus, estimasi). Gerak ini terjadwal dan baru memindahkan kit saat tiba dikonfirmasi.`));
+    bungkus.append(el("p", "adm-catat", `Kit terdekat yang masih di gudang: ${kit.kode}, ${fmt(x.rencana.km)} km dari pusat kompleks ${x.b.kab} (garis lurus, estimasi). Gerak ini terjadwal dan baru memindahkan kit saat tiba dikonfirmasi.`));
     const f = formGerak(kit, {rencana: true, alasan: "pra_posisi", peran, sesudah: () => { tutupDialog(); konteks.pesan?.(`Rencana pra-posisi ${kit.kode} ke depot dibuat. Gerak terencana tampil di layar Kit sampai tiba dikonfirmasi.`); muatKit(); }});
     if (f.elements?.kab) { f.elements.kab.value = x.b.kab; f.elements.prov.value = x.b.prov; f.elements.catatan.value = `Pemicu ${x.tingkat} ${x.b.kab}`.slice(0, 500); }
     bungkus.append(f); bukaDialog(`Rencana pra-posisi ${kit.kode}`, bungkus);

@@ -65,7 +65,7 @@
 @media (max-width:767px){
   .sp-angka-baris{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sp-bar-prov li{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.5em}
-  .sp-aksi .ad-tombol,.sp-aksi-kepala .ad-tombol,.sp-chips .ad-chip,.ad-tabs button{min-height:44px}
+  .sp-aksi .adm-tombol,.sp-aksi-kepala .adm-tombol,.sp-chips .adm-chip,.adm-tabs button{min-height:44px}
   .sp-titik-sumur{touch-action:manipulation}
 }
 @media (prefers-reduced-motion:reduce){.sp-aset-panel,.sp-titik-sumur{transition:none}}

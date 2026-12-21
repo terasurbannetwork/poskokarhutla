@@ -89,7 +89,7 @@
       <p class="kj-p">${esc(rs.catatan)} Menurut raster, ${pct(rs.persen_min_sedang)} dari ${n(rs.kab.total)} kabupaten/kota minimal sedang. Kabupaten/kota tanpa nilai raster: ${n(rs.kab_tanpa_nilai.length)}. Daerah tanpa nilai tidak dibaca sebagai kapasitas nol.</p>
       <div class="kj-kontrol"><label class="bn-isian">Provinsi<select id="fProv"><option value="">Semua provinsi (${n(rs.kab_rendah.length)})</option>${semuaProv.map(p => `<option>${esc(p)}</option>`).join("")}</select></label>
         <label class="bn-isian">Cari kabupaten/kota<input id="fCari" type="search" autocomplete="off" placeholder="Ketik nama"></label></div>
-      <div class="kj-tabel"><div class="ad-tabel-wadah"><table class="ad-tabel"><thead><tr><th>Urutan</th><th>Kabupaten/kota</th><th>Provinsi</th><th>Kapasitas raster (0 sampai 0,79)</th></tr></thead><tbody id="isiKerja"></tbody></table></div></div>
+      <div class="kj-tabel"><div class="adm-tabel-wadah"><table class="adm-tabel"><thead><tr><th>Urutan</th><th>Kabupaten/kota</th><th>Provinsi</th><th>Kapasitas raster (0 sampai 0,79)</th></tr></thead><tbody id="isiKerja"></tbody></table></div></div>
       <div id="halKerja"></div><div class="kj-sumber">Sumber: ${esc(sumberId(d, "ikd_raster").dokumen)}; ambang kelas rendah di bawah ${n(rs.ambang?.rendah_di_bawah, 2)}</div></article>`;
     const semua = rs.kab_rendah.map((x, i) => ({...x, no: i + 1}));
     let hal = 0, daftar = semua;
@@ -173,7 +173,7 @@
     const C = `<article class="bn-kartu kj-kartu"><div class="kj-pilpil">${pil("Ukuran sistem kita", "hitung", "kj-pil-hitung")}${pil("Jangkauan penerima belum terukur", "batas", "kj-pil-batas")}</div>
       <h3>Lima bahaya punya pemicu peringatan otomatis; berapa orang yang menerimanya belum terukur</h3>
       <p class="kj-p">${esc(S.jangkauan_penerima)} Tabel di bawah menghitung sisi pemicu dan penduduk yang berada di zona bahaya sedang ke atas, bukan penduduk yang menerima peringatan, sehingga tidak sebanding dengan angka cakupan Renstra. Total penduduk dalam hitungan: ${n(S.penduduk_total)} jiwa.</p>
-      <div class="kj-tabel"><div class="ad-tabel-wadah"><table class="ad-tabel"><thead><tr><th>Bahaya</th><th>Pemicu otomatis</th><th>Penduduk terpapar (jiwa)</th><th>Porsi penduduk</th><th>Sumber paparan</th></tr></thead><tbody>${baris}</tbody></table></div></div>
+      <div class="kj-tabel"><div class="adm-tabel-wadah"><table class="adm-tabel"><thead><tr><th>Bahaya</th><th>Pemicu otomatis</th><th>Penduduk terpapar (jiwa)</th><th>Porsi penduduk</th><th>Sumber paparan</th></tr></thead><tbody>${baris}</tbody></table></div></div>
       <div class="kj-sumber">Sumber: aturan pemicu ${esc(S.sumber_aturan)}; paparan ${esc(sumberId(d, "terpapar").dokumen)}, diukur ${esc(tgl(S.diukur, true))}</div></article>`;
     return bab("Peringatan dini") + `<div class="kj-baris">${A}${B}</div>` + C;
   }
@@ -187,7 +187,7 @@
     return bab("Kontribusi Centurisk97 ke Renstra") + `<article class="bn-kartu kj-kartu"><div class="kj-pilpil">${pil("Peta tulisan tangan", "hitung", "kj-pil-hitung")}${pil("Berjalan " + c("berjalan"), "berjalan", "kj-st-ya")}${pil("Sebagian " + c("sebagian"), "sebagian", "kj-st-sb")}${pil("Belum ada " + c("belum"), "belum", "kj-st-no")}</div>
       <h3>${n(K.length)} modul dipetakan ke ${n(nInd)} indikator Renstra: ${n(c("berjalan"))} berjalan, ${n(c("sebagian"))} sebagian, ${n(c("belum"))} belum ada</h3>
       <p class="kj-p">Berjalan berarti fiturnya ada dan membaca data nyata. Sebagian berarti fiturnya ada tetapi cakupan, data, atau ujinya terbatas. Belum ada berarti tidak ada fitur kita untuk butir itu. Kolom terakhir menyebut apa yang tidak dilakukan modulnya: membantu memantau atau menyiapkan data bukan berarti angka indikator naik.</p>
-      <div class="kj-tabel"><div class="ad-tabel-wadah"><table class="ad-tabel kj-kontribusi"><thead><tr>${KOL.map(([k, t]) => `<th aria-sort="none"><button type="button" data-k="${k}">${esc(t)}<i></i></button></th>`).join("")}</tr></thead><tbody id="isiKontribusi"></tbody></table></div></div>
+      <div class="kj-tabel"><div class="adm-tabel-wadah"><table class="adm-tabel kj-kontribusi"><thead><tr>${KOL.map(([k, t]) => `<th aria-sort="none"><button type="button" data-k="${k}">${esc(t)}<i></i></button></th>`).join("")}</tr></thead><tbody id="isiKontribusi"></tbody></table></div></div>
       <div class="kj-sumber">Sumber: ${esc(REN)} dan ${esc(LAK)} pada kolom Yang dibantu; status dan bukti dari pemeriksaan fitur di sistem Centurisk97</div></article>`;
   }
   const REN = "Renstra BNPB 2025-2029", LAK = "LAKIP BNPB 2025";

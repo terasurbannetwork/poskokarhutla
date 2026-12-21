@@ -48,9 +48,9 @@ test("tertinggal lebih dari 1 hari menyalakan pil basi; 0 atau 1 hari tidak", ()
   assert.equal(angka(K.bangun(RIWAYAT, WIB(c.sampai)), "tertinggal"), 0);
   assert.equal(angka(K.bangun(RIWAYAT, sehari), "tertinggal"), 1);
   assert.equal(angka(K.bangun(RIWAYAT, duaHari), "tertinggal"), 2);
-  assert.doesNotMatch(R.html(k, per, sehari), /un-basi|ad-spanduk/, "tertinggal 1 hari belum basi");
+  assert.doesNotMatch(R.html(k, per, sehari), /un-basi|adm-spanduk/, "tertinggal 1 hari belum basi");
   const basi = R.html(k, per, duaHari);
-  assert.match(basi, /un-per un-basi/); assert.match(basi, /basi sejak 30 Okt 2026/); assert.match(basi, /ad-spanduk/);
+  assert.match(basi, /un-per un-basi/); assert.match(basi, /basi sejak 30 Okt 2026/); assert.match(basi, /adm-spanduk/);
   assert.match(R.html(k, per, WIB(c.sampai)), /per 28 Okt 2026/);
   assert.equal(angka(K.bangun(RIWAYAT, WIB("2026-10-01")), "tertinggal"), 0, "tanggal sampai di masa depan tidak jadi angka negatif");
   // batas WIB: 23.59 WIB hari sampai+1 masih 1 hari, 00.01 WIB hari sampai+2 sudah 2

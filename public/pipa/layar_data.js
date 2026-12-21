@@ -9,7 +9,7 @@ export const tabDari = q => TAB.some(([k]) => k === q) ? q : "dataset";
 
 const pil = (teks, kelas, judul = "") => `<span class="sp-yakin ${esc(kelas)}"${judul ? ` title="${esc(judul)}"` : ""}>${esc(teks)}</span>`;
 const td = (label, isi, kelas = "") => `<td${kelas ? ` class="${kelas}"` : ""} data-label="${label}">${isi}</td>`;
-const tabel = (caption, kepala, baris, kelas = "") => `<div class="ad-tabel-wadah ${kelas}"><table class="ad-tabel"><caption class="sr">${esc(caption)}</caption><thead><tr>${kepala.map(k => `<th scope="col">${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris.join("")}</tbody></table></div>`;
+const tabel = (caption, kepala, baris, kelas = "") => `<div class="adm-tabel-wadah ${kelas}"><table class="adm-tabel"><caption class="sr">${esc(caption)}</caption><thead><tr>${kepala.map(k => `<th scope="col">${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris.join("")}</tbody></table></div>`;
 const tanggal = s => { const t = Date.parse(s); return Number.isNaN(t) ? "–" : new Date(t).toLocaleDateString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric"}); };
 
 /* ---------- Dataset (PRD §7.1). kunci = nama di GET /api/sippa/data/<nama>; tarik = nama di sumber[] JSON turunan ---------- */
@@ -110,7 +110,7 @@ export const RUMUS = [
 
 export function tabRumusHtml() {
   return tabel("Rumus fungsi hitung bersama", ["Fungsi", "Rumus", "Satuan"], RUMUS.map(r => `<tr>${td("Fungsi", `<code class="sp-berkas">${esc(r.fungsi)}</code>`)}${td("Rumus", `<code class="sp-rumus">${esc(r.rumus)}</code>`)}${td("Satuan", esc(r.satuan))}</tr>`), "sp-tabel-rumus")
-    + `<p class="ad-catat sp-sumber">Sumber: PRD §9.3; rumus tinggal di public/pipa/hitung.js, satu sumber untuk kalkulator, peta, Studio, 3D, laporan, dan buku.</p>`;
+    + `<p class="adm-catat sp-sumber">Sumber: PRD §9.3; rumus tinggal di public/pipa/hitung.js, satu sumber untuk kalkulator, peta, Studio, 3D, laporan, dan buku.</p>`;
 }
 
 /* ---------- Gerbang (PRD §9.3). Uji membandingkan kode dan tingkat dengan hitung.js ---------- */
@@ -134,7 +134,7 @@ const LABEL_TINGKAT = {keras: "Keras", syarat: "Syarat", catatan: "Catatan"};
 export function tabGerbangHtml() {
   return tabel("Gerbang kalkulator hidraulika", ["Kode", "Syarat", "Tingkat", "Pesan layar"],
     GERBANG.map(g => `<tr>${td("Kode", `<b>${esc(g.kode)}</b>`)}${td("Syarat", esc(g.syarat))}${td("Tingkat", `<span class="sp-gerbang ${esc(g.tingkat)}">${esc(LABEL_TINGKAT[g.tingkat])}</span>`)}${td("Pesan layar", esc(g.pesan))}</tr>`), "sp-tabel-gerbang")
-    + `<p class="ad-catat sp-sumber">Sumber: PRD §9.3. Satu gerbang keras cukup membuat vonis NO-GO, berapa pun skor dan biayanya; gerbang yang sama dijalankan Studio sebagai lapisan tambahan.</p>`;
+    + `<p class="adm-catat sp-sumber">Sumber: PRD §9.3. Satu gerbang keras cukup membuat vonis NO-GO, berapa pun skor dan biayanya; gerbang yang sama dijalankan Studio sebagai lapisan tambahan.</p>`;
 }
 
 /* ---------- Batas pemakaian alat dan beda angka mesin Studio ---------- */
@@ -145,7 +145,7 @@ export const BEDA_MESIN = {kasus: "HDPE OD160 SDR11, 2.000 L/min, 2 km, naik 10 
 function kartuBeda() {
   const b = BEDA_MESIN, bar = v => `${esc(v)} bar`;
   const isi = `<p>Layar Studio menampilkan angka mesin yang dibekukan (keputusan 34); layar Hitung menampilkan angka hidraulika(). Keduanya boleh berbeda; bandingkan vonisnya, bukan selisih angkanya.</p>
-    <div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Beda angka mesin Studio dan kalkulator hidraulika</caption><thead><tr>${["Besaran", "Mesin Studio", "Kalkulator hidraulika()"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>
+    <div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Beda angka mesin Studio dan kalkulator hidraulika</caption><thead><tr>${["Besaran", "Mesin Studio", "Kalkulator hidraulika()"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>
     <tr>${td("Besaran", "Koefisien Hazen-Williams HDPE")}${td("Mesin Studio", `C ${esc(b.mesin.C)}`, "n")}${td("Kalkulator hidraulika()", `C ${esc(b.kalkulator.C)}`, "n")}</tr>
     <tr>${td("Besaran", "Tinggi hisap")}${td("Mesin Studio", "tidak dipakai", "n")}${td("Kalkulator hidraulika()", "tanpa hisap bawaan; 3,5 m bila hisap dicentang", "n")}</tr>
     <tr>${td("Besaran", "Tekanan pompa, " + esc(b.kasus))}${td("Mesin Studio", bar(b.mesin.tekanan), "n")}${td("Kalkulator hidraulika()", `${bar(b.kalkulator.tanpa_hisap)} tanpa hisap; ${bar(b.kalkulator.dengan_hisap)} dengan hisap`, "n")}</tr>
@@ -156,12 +156,12 @@ function kartuBeda() {
 
 export function tabBatasHtml() {
   return `<h2 class="sp-sub">Batas pemakaian alat</h2><ol class="sp-batas">${BATAS_ALAT.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
-    <p class="ad-catat sp-sumber">Sumber: public/pipa/batas.js, teks yang sama dengan Lampiran L buku kajian (PRD §9.4.8, G22 dan G23).</p>${kartuBeda()}`;
+    <p class="adm-catat sp-sumber">Sumber: public/pipa/batas.js, teks yang sama dengan Lampiran L buku kajian (PRD §9.4.8, G22 dan G23).</p>${kartuBeda()}`;
 }
 
 /* ---------- kerangka tab dan DOM ---------- */
 export function kerangkaTab(aktif) {
-  return `<div class="ad-tabs sp-tabs" role="tablist" aria-label="Data dan metode">${TAB.map(([k, n]) => `<button type="button" role="tab" id="sp-tab-${k}" data-tab="${k}" aria-selected="${k === aktif}" aria-controls="sp-panel" tabindex="${k === aktif ? 0 : -1}">${esc(n)}</button>`).join("")}</div>
+  return `<div class="adm-tabs sp-tabs" role="tablist" aria-label="Data dan metode">${TAB.map(([k, n]) => `<button type="button" role="tab" id="sp-tab-${k}" data-tab="${k}" aria-selected="${k === aktif}" aria-controls="sp-panel" tabindex="${k === aktif ? 0 : -1}">${esc(n)}</button>`).join("")}</div>
     <div id="sp-panel" class="sp-panel" role="tabpanel" aria-labelledby="sp-tab-${aktif}" tabindex="0"></div>`;
 }
 
@@ -173,7 +173,7 @@ export async function pasang(akar, konteks) {
   const sinyal = ctrl.signal, st = {tab: tabDari(new URLSearchParams(location.search).get("tab")), tarik: {}, jumlah: null, catatTarik: "Tanggal tarik dimuat dari zona.json dan pemicu.json."};
   akar.innerHTML = `<h1 class="sp-judul">Data dan metode</h1>${kerangkaTab(st.tab)}`;
   const panel = akar.querySelector("#sp-panel"), tabs = [...akar.querySelectorAll("[role=tab]")];
-  const BANGUN = {dataset: () => tabDatasetHtml(st.tarik, DATASET, st.jumlah) + `<p class="ad-catat sp-sumber">Sumber: PRD §7.1 inventaris dataset. ${esc(st.catatTarik)}</p>`, rumus: tabRumusHtml, gerbang: tabGerbangHtml, batas: tabBatasHtml};
+  const BANGUN = {dataset: () => tabDatasetHtml(st.tarik, DATASET, st.jumlah) + `<p class="adm-catat sp-sumber">Sumber: PRD §7.1 inventaris dataset. ${esc(st.catatTarik)}</p>`, rumus: tabRumusHtml, gerbang: tabGerbangHtml, batas: tabBatasHtml};
   const gambar = () => { if (!sinyal.aborted) panel.innerHTML = BANGUN[st.tab](); };
   /* INP: aria-selected dan fokus berpindah di handler; isi panel digambar sesudah satu frame lewat nanti() */
   const pilih = (k, fokus) => {

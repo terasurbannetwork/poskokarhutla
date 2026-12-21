@@ -37,8 +37,8 @@
 
   /* ================= kerangka & tab ================= */
   function kerangka() {
-    DB.tumpuk(app).innerHTML = `<nav class="ad-tabs" aria-label="Ruang Posko">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</nav>
-      <p id="pkPesan" class="pk-pesan" role="status"></p><div id="pkIsi" class="db-tumpuk"><p class="ad-redup">Memuat…</p></div>`;
+    DB.tumpuk(app).innerHTML = `<nav class="adm-tabs" aria-label="Ruang Posko">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</nav>
+      <p id="pkPesan" class="pk-pesan" role="status"></p><div id="pkIsi" class="db-tumpuk"><p class="adm-redup">Memuat…</p></div>`;
   }
   async function muat() {
     clearInterval(timer); timer = null;
@@ -66,7 +66,7 @@
     const tombol = AKSI_BARIS[p.status].map(([a, l, k]) => {
       const mati = (a === "email" && (!p.ada_email || !d.email_siap)) || (a === "wa" && !p.ada_wa);
       const sebab = a === "email" ? (!p.ada_email ? "Belum ada email di Kontak PT" : !d.email_siap ? "EMAIL_API_KEY / EMAIL_FROM belum diset" : "") : a === "wa" && !p.ada_wa ? "Belum ada nomor WhatsApp di Kontak PT" : "";
-      return `<button class="ad-tombol kecil ${k}" data-aksi="${a}" ${mati ? `disabled title="${esc(sebab)}"` : ""}>${l}</button>`;
+      return `<button class="adm-tombol kecil ${k}" data-aksi="${a}" ${mati ? `disabled title="${esc(sebab)}"` : ""}>${l}</button>`;
     }).join("");
     const batas = p.status === "dipanggil" && p.batas ? `<b class="pk-mundur ${p.terlambat ? "lewat" : ""}" data-batas="${p.batas}"></b>` : p.batas && !["selesai", "abaikan"].includes(p.status) ? `<span class="pk-redup">batas ${jam(p.batas)}</span>` : "";
     return `<article class="pk-kartu ${p.terlambat ? "terlambat" : ""}" data-id="${esc(p.id)}">
@@ -109,7 +109,7 @@
           <label>Dipadamkan (ha)<input name="padam_ha" inputmode="decimal" value="${esc(f.padam_ha ?? "")}"></label><label>Sisa (ha, kosong = luas − padam)<input name="sisa_ha" inputmode="decimal"></label>
           <label>Personel<input name="personel" inputmode="numeric" value="${esc(f.personel ?? "")}"></label></div>
         <div class="pk-centang">${Object.entries(KENDALA).map(([k, l]) => `<label class="pk-cek"><input type="checkbox" name="kendala" value="${k}" ${(f.kendala || []).includes(k) ? "checked" : ""}>${l}</label>`).join("")}</div>
-        <label>Catatan<textarea name="catatan" maxlength="500" rows="2"></textarea></label><div><button class="ad-tombol utama" type="submit">💾 Simpan isian Rakor</button></div></form>`);
+        <label>Catatan<textarea name="catatan" maxlength="500" rows="2"></textarea></label><div><button class="adm-tombol utama" type="submit">💾 Simpan isian Rakor</button></div></form>`);
   }
 
   /* ================= laporan regu ================= */
@@ -134,12 +134,12 @@
     const aktif = d.regu.filter(r => !r.dicabut).length;
     return ubinS({ikon: "orang", label: "Regu aktif", nilai: aktif, ket: "kode berlaku"}, {ikon: "cabut", label: "Dicabut", nilai: d.regu.length - aktif, ket: "kode tidak berlaku"})
       + (kodeBaru ? kartuS("kunci", "Kode regu baru", "Tampil sekali", "", `<p><b>${esc(kodeBaru.nama)}</b>. Kirim tautan ini ke ketua regu (WhatsApp). Server hanya menyimpan sidik jarinya, jadi tidak bisa ditampilkan lagi; hilang = buat regu baru.</p>
-        <input class="pk-isian" id="pkTautan" readonly value="${esc(kodeBaru.tautan)}"><div class="pk-aksi"><button class="ad-tombol utama" data-salin-tautan="1">📋 Salin tautan</button>
-        <a class="ad-tombol" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent("Tautan lapor lapangan regu " + kodeBaru.nama + ": " + kodeBaru.tautan)}">💬 Bagikan lewat WhatsApp</a></div>`).replace('class="ex ex-std db-std"', 'class="ex ex-std db-std pk-kode"') : "")
+        <input class="pk-isian" id="pkTautan" readonly value="${esc(kodeBaru.tautan)}"><div class="pk-aksi"><button class="adm-tombol utama" data-salin-tautan="1">📋 Salin tautan</button>
+        <a class="adm-tombol" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent("Tautan lapor lapangan regu " + kodeBaru.nama + ": " + kodeBaru.tautan)}">💬 Bagikan lewat WhatsApp</a></div>`).replace('class="ex ex-std db-std"', 'class="ex ex-std db-std pk-kode"') : "")
       + kartuS("tambah", "Buat regu", "Regu berkode", "", `<form id="pkFormRegu" class="pk-form"><div class="pk-grid"><label>Nama regu<input name="nama" required minlength="2" maxlength="80" placeholder="mis. Daops Manggala Agni Pulang Pisau"></label>
         <label>Unsur<select name="unsur">${UNSUR.map(u => `<option>${u}</option>`).join("")}</select></label><label>Prov (kode 2 digit)<input name="prov" maxlength="2" inputmode="numeric" required value="62"></label>
         <label>Kabupaten / kota<input name="kab" required minlength="2" maxlength="60"></label><label>ID perusahaan (opsional, untuk regu perusahaan)<input name="perusahaan_id" maxlength="80" placeholder="mis. sawit-gfw-537"></label></div>
-        <div><button class="ad-tombol utama" type="submit">➕ Buat regu & kode</button></div></form>`)
+        <div><button class="adm-tombol utama" type="submit">➕ Buat regu & kode</button></div></form>`)
       + kartuS("orang", "Daftar regu", "Regu", "", tabel(["Regu", "Unsur", "Wilayah", "Laporan", "Terakhir", "Status", "Aksi"], d.regu.map(r => `<tr data-id="${esc(r.id)}"><td>${esc(r.nama)}${r.dummy ? " " + pil("dummy", "DUMMY") : ""}${r.perusahaan_id ? `<br><span class="pk-redup">${esc(r.perusahaan_id)}</span>` : ""}</td>
         <td>${esc(r.unsur)}</td><td>${esc(r.kab)} (${esc(r.prov)})</td><td>${r.laporan}</td><td>${jam(r.terakhir)}</td><td>${r.dicabut ? pil("s-abaikan", "Dicabut " + jam(r.dicabut)) : pil("s-selesai", "Aktif")}</td>
         <td>${r.dicabut ? "" : `<div class="db-aksi">${ikS("cabut", "Cabut kode", 'data-cabut="1"', "bahaya")}</div>`}</td></tr>`), "Belum ada regu."));
@@ -151,16 +151,16 @@
     const [d, p] = await Promise.all([ambil(`${API}/kontak`), ambil(`${API}/panggilan?semua=1`)]);
     const ada = new Set(d.kontak.map(k => k.perusahaan_id)), tanpa = new Map(p.panggilan.filter(x => !ada.has(x.perusahaan_id)).map(x => [x.perusahaan_id, x.nama_pt]));
     const f = formKontak;
-    return (tanpa.size ? kartuS("waspada", "Belum punya kontak", `${tanpa.size} perusahaan`, "", `<div class="pk-aksi">${[...tanpa].map(([id, n]) => `<button class="ad-tombol kecil" data-isi-kontak="${esc(id)}" data-nama="${esc(n)}">${esc(n)}</button>`).join(" ")}</div>`) : "")
+    return (tanpa.size ? kartuS("waspada", "Belum punya kontak", `${tanpa.size} perusahaan`, "", `<div class="pk-aksi">${[...tanpa].map(([id, n]) => `<button class="adm-tombol kecil" data-isi-kontak="${esc(id)}" data-nama="${esc(n)}">${esc(n)}</button>`).join(" ")}</div>`) : "")
       + kartuS("telepon", "Kontak perusahaan", "Hanya admin", "", `<p class="pk-redup">Hanya admin yang melihat; tidak pernah tampil di halaman publik.</p><form id="pkFormKontak" class="pk-form"><div class="pk-grid">
         <label>ID perusahaan (dari konsesi2026)<input name="perusahaan_id" required maxlength="80" value="${esc(f.perusahaan_id || "")}"></label><label>Nama perusahaan<input name="nama_pt" required maxlength="120" value="${esc(f.nama_pt || "")}"></label>
         <label>Nama kontak (PIC)<input name="kontak" maxlength="80" value="${esc(f.kontak || "")}"></label><label>Email<input name="email" type="email" maxlength="254" value="${esc(f.email || "")}"></label>
         <label>WhatsApp (0812…)<input name="wa" inputmode="tel" maxlength="30" value="${esc(f.wa || "")}"></label><label>Telepon<input name="telepon" inputmode="tel" maxlength="20" value="${esc(f.telepon || "")}"></label>
-        <label>Catatan<input name="catatan" maxlength="300" value="${esc(f.catatan || "")}"></label></div><div><button class="ad-tombol utama" type="submit">💾 Simpan kontak</button></div></form>`)
+        <label>Catatan<input name="catatan" maxlength="300" value="${esc(f.catatan || "")}"></label></div><div><button class="adm-tombol utama" type="submit">💾 Simpan kontak</button></div></form>`)
       + kartuS("kisi", "Daftar kontak", "Perusahaan", "", tabel(["Perusahaan", "PIC", "Email", "WhatsApp", "Telepon", "Aksi"], d.kontak.map(k => `<tr data-id="${esc(k.id)}"><td>${esc(k.nama_pt)}${k.dummy ? " " + pil("dummy", "DUMMY") : ""}<br><span class="pk-redup">${esc(k.perusahaan_id)}</span></td><td>${esc(k.kontak || "–")}</td><td>${esc(k.email || "–")}</td><td>${esc(k.wa || "–")}</td><td>${esc(k.telepon || "–")}</td>
         <td><div class="db-aksi">${ikS("ubah", "Ubah kontak", `data-ubah-kontak="${esc(JSON.stringify(k))}"`)}${ikS("hapus", "Hapus kontak", 'data-hapus-kontak="1"', "bahaya")}</div></td></tr>`), "Belum ada kontak."))
       + kartuS("unduh", "Impor CSV", "Massal", "", `<form id="pkFormCsv" class="pk-form"><p class="pk-redup">Baris pertama = kepala kolom: <code>perusahaan_id,nama_pt,kontak,email,wa,telepon,catatan</code> (wajib perusahaan_id dan nama_pt; pemisah koma atau titik koma). Satu baris salah = tidak ada yang diimpor.</p>
-        <input type="file" id="pkCsvBerkas" accept=".csv,text/csv,text/plain"><textarea name="csv" rows="5" maxlength="65536" placeholder="perusahaan_id,nama_pt,email,wa"></textarea><div><button class="ad-tombol utama" type="submit">⬆️ Impor</button></div></form>`);
+        <input type="file" id="pkCsvBerkas" accept=".csv,text/csv,text/plain"><textarea name="csv" rows="5" maxlength="65536" placeholder="perusahaan_id,nama_pt,email,wa"></textarea><div><button class="adm-tombol utama" type="submit">⬆️ Impor</button></div></form>`);
   }
 
   /* ================= templat paparan ================= */
@@ -175,13 +175,13 @@
     const d = await ambil(`${API}/templat`);
     return kartuS("berkas", "Templat paparan", "/paparan", "", `<form id="pkFormTemplat" class="pk-form"><p class="pk-redup">Skema: <code>{versi:1, slide:[{id,aktif,urutan}], tambahan:[{id,judul,sub,isi[],gambar_url?,setelah}]}</code>. Terakhir diubah: ${jam(d.diubah)}. Teks tanpa tanda &lt; &gt;.</p>
       <textarea name="isi" class="pk-kode-json" rows="18" spellcheck="false">${esc(JSON.stringify(d.templat, null, 2))}</textarea>
-      <div class="pk-aksi"><button class="ad-tombol" type="button" data-templat="validasi">🔍 Validasi</button><button class="ad-tombol" type="button" data-templat="contoh">📄 Isi contoh</button><button class="ad-tombol utama" type="submit">💾 Simpan</button></div></form>`);
+      <div class="pk-aksi"><button class="adm-tombol" type="button" data-templat="validasi">🔍 Validasi</button><button class="adm-tombol" type="button" data-templat="contoh">📄 Isi contoh</button><button class="adm-tombol utama" type="submit">💾 Simpan</button></div></form>`);
   }
   const TAMPIL = {antrean: tampilAntrean, neraca: tampilNeraca, laporan: tampilLaporan, regu: tampilRegu, kontak: tampilKontak, templat: tampilTemplat};
 
   /* ================= dummy (DUMMY.md): 🧪 isi seluruh rantai Ruang Posko, 🧹 hapus semua dummy ================= */
   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: ganti `false && ` jadi kosong di baris berikut
-  if (false && !window.Admin.staf) aksiJudul.innerHTML = '<button class="ad-tombol ad-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="ad-tombol ad-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
+  if (false && !window.Admin.staf) aksiJudul.innerHTML = '<button class="adm-tombol adm-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="adm-tombol adm-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
   aksiJudul.addEventListener("click", async e => {
     const d = e.target.closest("[data-dummy]"); if (!d) return;
     if (d.dataset.dummy === "hapus" && !confirm("Hapus SEMUA data dummy Ruang Posko (regu, laporan, neraca, panggilan, kontak contoh)? Data asli tidak tersentuh.")) return;

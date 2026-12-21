@@ -169,7 +169,7 @@ export function pratinjauHtml(lap) {
     ${pil.length ? `<div class="sp-pil-baris">${pil.map(p => `<span class="sp-yakin ${esc(p.kelas)}">${esc(p.teks)}</span>`).join("")}</div>` : ""}
     <ul class="sp-lap-temuan">${temuan.map(t => `<li><span>${esc(t.label)}</span><b class="num">${esc([t.nilai, t.satuan].filter(Boolean).join(" "))}</b><small>Sumber: ${esc(t.sumber)}; ${esc(t.waktu)}</small></li>`).join("")}</ul>
     <ol class="sp-lap-bagian">${bagian.map(b => `<li>${esc(b.teks.replace(/^\d+\.\s*/, ""))}</li>`).join("")}</ol>
-    <p class="ad-catat">Perkiraan ${esc(String(n))} halaman A4. Nama berkas: <span class="num">${esc(lap.nama_berkas)}</span></p></div>`;
+    <p class="adm-catat">Perkiraan ${esc(String(n))} halaman A4. Nama berkas: <span class="num">${esc(lap.nama_berkas)}</span></p></div>`;
 }
 
 /* ---------- perender jsPDF ---------- */

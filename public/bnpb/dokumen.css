@@ -46,7 +46,7 @@
 @media print{
   @page{size:A4;margin:14mm}
   html,body{background:#fff!important}
-  .ad-top,.dk-tak-cetak,.bn-judul,.bn-pesan{display:none!important}
+  .adm-top,.dk-tak-cetak,.bn-judul,.bn-pesan{display:none!important}
   .bn-wrap{padding:0;max-width:none}
   .dk-kertas{box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none}
   .dk-tabel th,.bn-pil,.dk-dummy{-webkit-print-color-adjust:exact;print-color-adjust:exact}

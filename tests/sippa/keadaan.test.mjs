@@ -22,15 +22,15 @@ test("memuat: kerangka abu aria-busy tanpa teks pemintal", () => {
   assert.match(e.className, /sp-kerangka/); assert.equal(e.getAttribute("aria-busy"), "true");
 });
 
-test("kosong: kalimat apa yang kosong dan cara mengisinya, di .ad-kosong", () => {
+test("kosong: kalimat apa yang kosong dan cara mengisinya, di .adm-kosong", () => {
   const e = K.kosong("Belum ada log gelar. Log masuk dari form lapangan.");
-  assert.match(e.className, /ad-kosong/); assert.equal(e.textContent, "Belum ada log gelar. Log masuk dari form lapangan.");
+  assert.match(e.className, /adm-kosong/); assert.equal(e.textContent, "Belum ada log gelar. Log masuk dari form lapangan.");
 });
 
 test("galat: 403 dan 503 punya kalimat tetap, kode HTTP tampil, tombol Coba lagi memanggil ulang", () => {
   let n = 0;
   const g403 = K.galat(403, "", () => n++);
-  assert.equal(g403.getAttribute("role"), "alert"); assert.match(g403.className, /ad-galat/);
+  assert.equal(g403.getAttribute("role"), "alert"); assert.match(g403.className, /adm-galat/);
   assert.match(g403.textContent, /Akunmu tidak punya akses ke data ini/); assert.match(g403.textContent, /403/);
   const tombol = g403.semua(x => x.tag === "button")[0];
   assert.equal(tombol.textContent, "Coba lagi"); tombol.click(); assert.equal(n, 1);
@@ -51,7 +51,7 @@ test("galat: tanpa fungsi ulang tidak ada tombol (tidak ada tombol mati yang men
 
 test("luring: pita kuning dengan waktu data terakhir, role status", () => {
   const e = K.luring(Date.UTC(2026, 9, 25, 9, 30));
-  assert.match(e.className, /ad-spanduk/); assert.match(e.textContent, /^Luring\. Menampilkan data terakhir per .+WIB\.$/);
+  assert.match(e.className, /adm-spanduk/); assert.match(e.textContent, /^Luring\. Menampilkan data terakhir per .+WIB\.$/);
   assert.equal(e.getAttribute("role"), "status");
   assert.match(K.luring(null).textContent, /^Luring\. Belum ada data tersimpan\.$/);
 });

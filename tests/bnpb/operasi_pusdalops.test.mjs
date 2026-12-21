@@ -103,7 +103,7 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../publi
 test("operasi.html/js: CSP bersih, kepala situs bersama, tanpa innerHTML, titik tengah, em dash, atau nama lama", () => {
   const html = readFileSync(`${PUB}/bnpb/operasi.html`, "utf8"), js = readFileSync(`${PUB}/bnpb/operasi.js`, "utf8") + readFileSync(`${PUB}/bnpb/operasi_pusdalops.js`, "utf8") + readFileSync(`${PUB}/bnpb/operasi_g3.js`, "utf8");
   assert.ok(!/<script(?![^>]*\bsrc=)/i.test(html), "skrip inline"); assert.ok(!/<style|\sstyle=|\son[a-z]+=/i.test(html), "gaya/atribut inline");
-  assert.match(html, /class="ad-top"/); assert.match(html, /bnpb\.css/);
+  assert.match(html, /class="adm-top"/); assert.match(html, /bnpb\.css/);
   assert.ok(!/innerHTML|insertAdjacentHTML|eval\(|\.style\./.test(js), "innerHTML atau gaya inline lewat JS");
   assert.ok(!/ · |—|Pantau Bencana/.test(js + html), "titik tengah, em dash, atau nama lama");
   assert.ok(!/migrasi|0096|0098/i.test(js), "nomor migrasi bocor ke pesan layar");

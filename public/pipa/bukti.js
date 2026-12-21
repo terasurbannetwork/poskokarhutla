@@ -45,7 +45,7 @@ export function abLapangan({probe = [], log = [], petak = []}) {
   return {petak: baris, lance, semprot, banding, tanpa_lengan: baris.filter(b => b.lengan == null).length, keyakinan: "hipotesis"};
 }
 export function abLapanganHtml(r, per = null) {
-  if (!r.petak.length) return `<p class="ad-kosong">Belum ada pengukuran suhu tanah dari lapangan untuk dibandingkan. Probe diisi regu lewat form lapangan.</p>`;
+  if (!r.petak.length) return `<p class="adm-kosong">Belum ada pengukuran suhu tanah dari lapangan untuk dibandingkan. Probe diisi regu lewat form lapangan.</p>`;
   const kolom = ["Petak", "Lengan", "Sebelum", "Sesudah", "Besok", "Turun"];
   const nama = { lance: "Lance (L)", semprot: "Semprot (K)" };
   const isi = r.petak.map(b => `<tr><td data-label="Petak">${h(b.petak_id)}</td><td data-label="Lengan">${h(nama[b.lengan] ?? "belum dikenali")}</td>`
@@ -54,8 +54,8 @@ export function abLapanganHtml(r, per = null) {
   const kalimat = !b ? `Perbandingan belum bisa dihitung: butuh sedikitnya 2 petak lance dan 2 petak semprot yang punya suhu sebelum dan besok (sekarang ${tampil(r.lance.n_turun)} dan ${tampil(r.semprot.n_turun)}).`
     : `Petak lance turun ${tampil(Math.round(b.rerata_a * 10) / 10)} °C dalam sehari, petak semprot ${tampil(Math.round(b.rerata_b * 10) / 10)} °C; selisih ${tampil(Math.round(b.selisih * 10) / 10)} °C, selang kepercayaan 95% ${ci}. ${b.belum_bisa_diputus ? `Petak kurang dari ${tampil(KONST.n_min_putus)} per lengan, belum bisa diputus.` : ""}`;
   return `<p class="sp-pil-baris">${pil("hipotesis", "hipotesis", "Dari probe lapangan; belum ditinjau evaluator independen")}</p><p>${h(kalimat)}</p>`
-    + `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Suhu tanah per petak, lance lawan semprot</caption><thead><tr>${kolom.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
-    + `<p class="ad-catat sp-sumber">Sumber: probe suhu tanah dan log form lapangan, rata-rata semua kedalaman${per == null ? "" : `, per ${h(typeof jamWIB === "function" ? jamWIB(per) : "–")}`}.${r.tanpa_lengan ? ` ${h(tampil(r.tanpa_lengan))} petak belum dikenali lengannya (kode petak diawali L atau K).` : ""}</p>`;
+    + `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Suhu tanah per petak, lance lawan semprot</caption><thead><tr>${kolom.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`
+    + `<p class="adm-catat sp-sumber">Sumber: probe suhu tanah dan log form lapangan, rata-rata semua kedalaman${per == null ? "" : `, per ${h(typeof jamWIB === "function" ? jamWIB(per) : "–")}`}.${r.tanpa_lengan ? ` ${h(tampil(r.tanpa_lengan))} petak belum dikenali lengannya (kode petak diawali L atau K).` : ""}</p>`;
 }
 
 /* ---------- butir 42: gerbang G0 sampai G5 dihitung ulang dari data ---------- */
@@ -97,9 +97,9 @@ export function kartuGerbangHtml(gerbang, per = null) {
   const li = x => `<li><b>${h(x.kode)} ${h(x.nama)}</b>${pil(labelGerbang[x.status], x.status === "lulus" ? "terverifikasi" : "asumsi-kebijakan", "Ambang gerbang PRD §4.4 ditetapkan sebagai asumsi kebijakan")}<small>${h(x.ringkas)}</small></li>`;
   const judul = lulus.length ? `${tampil(lulus.length)} dari ${tampil(gerbang.length)} gerbang lulus dengan data` : `Belum ada gerbang yang lulus dengan data`;
   return `<p class="sp-siap-judul"><b class="num">${h(judul)}</b></p>`
-    + `<h3 class="sp-sub">Sudah lulus</h3>${lulus.length ? `<ul class="sp-siap">${lulus.map(li).join("")}</ul>` : `<p class="ad-kosong">Belum ada.</p>`}`
+    + `<h3 class="sp-sub">Sudah lulus</h3>${lulus.length ? `<ul class="sp-siap">${lulus.map(li).join("")}</ul>` : `<p class="adm-kosong">Belum ada.</p>`}`
     + `<h3 class="sp-sub">Belum</h3><ul class="sp-siap">${belum.map(li).join("")}</ul>`
-    + `<p class="ad-catat sp-sumber">Dihitung ulang dari log, probe, dan A/B tiap layar dibuka${per == null ? "" : `, per ${h(typeof jamWIB === "function" ? jamWIB(per) : "–")}`}. Hasil A/B berstatus hipotesis sampai evaluator independen menandatangani.</p>`;
+    + `<p class="adm-catat sp-sumber">Dihitung ulang dari log, probe, dan A/B tiap layar dibuka${per == null ? "" : `, per ${h(typeof jamWIB === "function" ? jamWIB(per) : "–")}`}. Hasil A/B berstatus hipotesis sampai evaluator independen menandatangani.</p>`;
 }
 
 /* ---------- butir 46: laporan mingguan. minggu = YYYY-Www (ISO 8601); rentang Senin sampai Minggu dalam tanggal WIB ---------- */
@@ -130,13 +130,13 @@ export function bandingSelang(log) {
   return {pendek, panjang, banding: bandingRerata(panjang.tiba, pendek.tiba), batas_m: BATAS_SELANG_M};
 }
 export function selangHtml(r) {
-  if (!r.pendek.n && !r.panjang.n) return `<p class="ad-kosong">Belum ada sesi dengan panjang selang dan waktu air mengalir untuk dibandingkan.</p>`;
+  if (!r.pendek.n && !r.panjang.n) return `<p class="adm-kosong">Belum ada sesi dengan panjang selang dan waktu air mengalir untuk dibandingkan.</p>`;
   const sat = x => x.n ? `${tampil(Math.round(x.rerata * 10) / 10)} jam dari ${tampil(x.n)} sesi${x.laju != null ? `, laju gelar ${tampil(Math.round(x.laju))} m per jam` : ""}` : "belum ada sesi";
   const b = r.banding;
   const k = !b ? "Perbandingan belum bisa dihitung: butuh sedikitnya 2 sesi di tiap kelompok." : `Selang panjang ${b.selisih >= 0 ? "lebih lama" : "lebih cepat"} ${tampil(Math.round(Math.abs(b.selisih) * 10) / 10)} jam; selang kepercayaan 95% ${tampil(Math.round(b.ci[0] * 10) / 10)} sampai ${tampil(Math.round(b.ci[1] * 10) / 10)} jam.${b.belum_bisa_diputus ? ` Sesi kurang dari ${tampil(KONST.n_min_putus)} per kelompok, belum bisa diputus.` : ""}`;
   return `<p class="sp-pil-baris">${pil("hipotesis", "hipotesis", "Dari log lapangan; ambang pemisah selang pendek dan panjang adalah asumsi kebijakan")}</p>`
     + `<dl class="sp-dl"><div><dt>Selang pendek (${h(tampil(r.batas_m))} m atau kurang)</dt><dd>${h(sat(r.pendek))}</dd></div><div><dt>Selang panjang (lebih dari ${h(tampil(r.batas_m))} m)</dt><dd>${h(sat(r.panjang))}</dd></div></dl><p>${h(k)}</p>`
-    + `<p class="ad-catat sp-sumber">Sumber: log form lapangan, tiba sampai air mengalir.</p>`;
+    + `<p class="adm-catat sp-sumber">Sumber: log form lapangan, tiba sampai air mengalir.</p>`;
 }
 
 /* ---------- butir 50: anggaran T0 sampai T4 terkunci gerbang ---------- */
@@ -175,22 +175,22 @@ export function cekBuka(f) {
 export const badanBuka = f => ({tingkat: f.tingkat, gerbang_bukti: String(f.gerbang_bukti).trim()});
 export function anggaranHtml(d, peran, per = null) {
   const tingkat = d?.tingkat || [], tulis = peran === "W" || peran === "M", admin = peran === "M";
-  if (!tingkat.length) return `<p class="ad-kosong">Belum ada tingkat anggaran dari server.</p>`;
+  if (!tingkat.length) return `<p class="adm-kosong">Belum ada tingkat anggaran dari server.</p>`;
   const baris = tingkat.map(t => { const kunci = t.status === "terkunci";
     return `<tr><td data-label="Tingkat"><b>${h(t.tingkat)}</b> ${h(t.nama ?? "")}</td><td data-label="Gerbang pembuka">${h(t.gerbang_pembuka ?? "–")}</td>`
       + `<td data-label="Status"><span class="sp-status ${kunci ? "hilang" : "gelar"}">${kunci ? "Terkunci" : "Terbuka"}</span></td>`
       + `<td class="n" data-label="Pagu">${h(rp(t.pagu_rp))}</td><td class="n" data-label="Realisasi">${h(`Rp${tampil(Math.round(t.realisasi_rp ?? 0))}`)}</td><td class="n" data-label="Sisa">${h(teksSisa(t))}</td>`
-      + `<td data-label="Aksi">${kunci && admin ? `<button type="button" class="ad-tombol" data-buka-anggaran="${h(t.tingkat)}">Buka gembok</button>` : ""}</td></tr>`; }).join("");
+      + `<td data-label="Aksi">${kunci && admin ? `<button type="button" class="adm-tombol" data-buka-anggaran="${h(t.tingkat)}">Buka gembok</button>` : ""}</td></tr>`; }).join("");
   const real = (d.realisasi || []).slice(0, 20).map(r => `<tr><td data-label="Tanggal">${h(r.tanggal)}</td><td data-label="Tingkat">${h(r.tingkat)}${r.prov ? `, ${h(r.prov)}` : ""}</td><td data-label="Uraian">${h(r.uraian)}</td><td class="n" data-label="Jumlah">${h(`Rp${tampil(Math.round(r.rp))}`)}</td><td data-label="Bukti">${h(r.bukti ?? "–")}</td></tr>`).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Anggaran per tingkat</caption><thead><tr>${["Tingkat", "Gerbang pembuka", "Status", "Pagu", "Realisasi", "Sisa", ""].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>`
-    + (tulis ? `<div class="sp-aksi"><button type="button" class="ad-tombol" data-realisasi>Catat realisasi</button></div>` : `<p class="ad-catat">Mencatat realisasi butuh peran tulis.</p>`)
-    + (real ? `<h3 class="sp-sub">Realisasi terakhir</h3><div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Realisasi anggaran</caption><thead><tr>${["Tanggal", "Tingkat", "Uraian", "Jumlah", "Bukti"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${real}</tbody></table></div>` : "")
-    + `<p class="ad-catat sp-sumber">Sumber: SIPPA D1 (anggaran), per ${per == null ? "–" : h(typeof jamWIB === "function" ? jamWIB(per) : "–")}. Tingkat terbuka setelah gerbang pembukanya lulus dengan data. ${pil("asumsi-kebijakan", "asumsi-kebijakan", "Pagu dan gerbang pembuka ditetapkan sebagai asumsi kebijakan")}</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Anggaran per tingkat</caption><thead><tr>${["Tingkat", "Gerbang pembuka", "Status", "Pagu", "Realisasi", "Sisa", ""].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>`
+    + (tulis ? `<div class="sp-aksi"><button type="button" class="adm-tombol" data-realisasi>Catat realisasi</button></div>` : `<p class="adm-catat">Mencatat realisasi butuh peran tulis.</p>`)
+    + (real ? `<h3 class="sp-sub">Realisasi terakhir</h3><div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Realisasi anggaran</caption><thead><tr>${["Tanggal", "Tingkat", "Uraian", "Jumlah", "Bukti"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${real}</tbody></table></div>` : "")
+    + `<p class="adm-catat sp-sumber">Sumber: SIPPA D1 (anggaran), per ${per == null ? "–" : h(typeof jamWIB === "function" ? jamWIB(per) : "–")}. Tingkat terbuka setelah gerbang pembukanya lulus dengan data. ${pil("asumsi-kebijakan", "asumsi-kebijakan", "Pagu dan gerbang pembuka ditetapkan sebagai asumsi kebijakan")}</p>`;
 }
 export function formRealisasiHtml(tingkat, hariIni = "") {
   const buka = (tingkat || []).filter(t => t.status !== "terkunci");
   return `<form class="sp-form" novalidate><label>Tingkat<select name="tingkat">${buka.map(t => `<option value="${h(t.tingkat)}">${h(t.tingkat)} ${h(t.nama ?? "")}</option>`).join("")}</select></label>`
     + `<label>Uraian<input name="uraian" maxlength="200" autocomplete="off"></label><label>Jumlah, rupiah<input name="rp" inputmode="numeric" autocomplete="off"></label>`
     + `<label>Tanggal${tanggalHtml({nama: "tanggal", label: "Tanggal", nilai: hariIni})}</label><label>Kode provinsi, wajib bila wilayahmu lebih dari satu<input name="prov" maxlength="2" inputmode="numeric" autocomplete="off"></label><label>Bukti, boleh kosong<input name="bukti" maxlength="300" autocomplete="off"></label>`
-    + `<div class="sp-galat-slot" role="alert"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama">Simpan realisasi</button></div></form>`;
+    + `<div class="sp-galat-slot" role="alert"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama">Simpan realisasi</button></div></form>`;
 }

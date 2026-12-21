@@ -16,17 +16,17 @@
 <link href="/bnpb/menu_pusdalops.css?v=17" rel="stylesheet">
 </head>
 <body>
-<header class="ad-top">
+<header class="adm-top">
   <button type="button" class="ai-ik ai-burger" id="aiBurger" aria-label="Buka panel riwayat dan agen" aria-expanded="false" aria-controls="aiPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="ad-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a>
-  <span class="ad-sep">AI Internal</span>
+  <a class="adm-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a>
+  <span class="adm-sep">AI Internal</span>
 </header>
 <script src="/bnpb/menu_pusdalops.js?v=31" data-opsional></script>
 
 <main class="ai" id="aiApp" aria-busy="true">
   <div class="bn-judul"><h1>AI internal</h1></div>
-  <nav class="ad-tabs" id="aiTab" aria-label="Bagian AI internal"><button type="button" data-h="" aria-pressed="true">Obrolan</button><button type="button" data-h="#agen" aria-pressed="false">Kelola agen</button><button type="button" data-h="#pengetahuan" aria-pressed="false">Pengetahuan</button></nav>
-  <p class="ad-galat ai-galat" id="aiGalat" role="alert" hidden></p>
+  <nav class="adm-tabs" id="aiTab" aria-label="Bagian AI internal"><button type="button" data-h="" aria-pressed="true">Obrolan</button><button type="button" data-h="#agen" aria-pressed="false">Kelola agen</button><button type="button" data-h="#pengetahuan" aria-pressed="false">Pengetahuan</button></nav>
+  <p class="adm-galat ai-galat" id="aiGalat" role="alert" hidden></p>
 
   <div class="ai-obrol-view" id="aiObrolView">
     <aside class="ai-panel" id="aiPanel" aria-label="Riwayat percakapan dan daftar agen">
@@ -62,8 +62,8 @@
   <section class="ai-kelola" id="aiKelolaView" hidden>
     <div class="bn-judul"><h1>Kelola agen</h1><div class="bn-aksi"><button type="button" class="bn-tombol" data-agen-baru>Agen baru</button></div></div>
     <label class="ai-cari ai-cari-lebar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input aria-label="Cari agen" id="aiCariKelola" type="search" autocomplete="off" placeholder="Cari nama, deskripsi, atau pembuat"></label>
-    <div class="ad-tabel-wadah">
-      <table class="ad-tabel">
+    <div class="adm-tabel-wadah">
+      <table class="adm-tabel">
         <thead><tr><th>Nama</th><th>Visibilitas</th><th title="Jumlah alat yang boleh dipakai agen">Alat</th><th>Deskripsi</th><th>Dibuat</th><th>Pembuat</th><th>Aksi</th></tr></thead>
         <tbody id="aiTabel"></tbody>
       </table>
@@ -78,8 +78,8 @@
     <div class="bn-judul"><h1>Pengetahuan</h1><div class="bn-aksi"><button type="button" class="bn-tombol" id="aiUnggahBuka">Unggah berkas</button></div></div>
     <label class="ai-cari ai-cari-lebar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input aria-label="Cari pengetahuan" id="aiCariPeng" type="search" autocomplete="off" placeholder="Cari nama berkas"></label>
     <p class="ai-butir-sub" id="aiPengInfo"></p>
-    <div class="ad-tabel-wadah">
-      <table class="ad-tabel">
+    <div class="adm-tabel-wadah">
+      <table class="adm-tabel">
         <thead><tr><th>Nama</th><th>Jenis</th><th>Ukuran</th><th>Status indeks</th><th>Visibilitas</th><th title="Jumlah agen yang memasang berkas ini">Agen</th><th>Pemilik</th><th>Diubah</th><th>Aksi</th></tr></thead>
         <tbody id="aiPengTabel"></tbody>
       </table>

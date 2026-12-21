@@ -17,7 +17,7 @@
 .lf-k kbd{font:700 12px var(--display);background:var(--surface);color:var(--ink);border-radius:6px;padding:2px 7px}
 .lf-rusak_berat{--kl:#c0392b}.lf-rusak_sedang{--kl:#e67e22}.lf-rusak_ringan{--kl:#d4ac0d}.lf-tidak_rusak{--kl:#27ae60}.lf-bukan_bangunan{--kl:#7f8c8d}.lf-tidak_jelas{--kl:#8e44ad}
 .lf-jenis{display:flex;flex-wrap:wrap;gap:6px}
-.lf-jenis .ad-chip[aria-pressed="true"]{background:var(--gradien);color:#fff}
+.lf-jenis .adm-chip[aria-pressed="true"]{background:var(--gradien);color:#fff}
 .lf-galat{margin:0;color:var(--c1);font-weight:700;font-size:13px}
 .lf-stat{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--bayang);display:grid;gap:8px}
 .lf-stat p{margin:0}

@@ -47,12 +47,12 @@ const calonRincian = kits => (kits || []).filter(k => kesiapanKit(k, null).ditem
 export const kitTerpotong = kits => Math.max(0, calonRincian(kits).length - MAKS_RINCIAN);
 
 export function kesiapanHtml(depot, terpotong = 0) {
-  if (!depot.length) return `<p class="ad-kosong">Belum ada kit gambut atau mineral di gudang atau depot depan.</p>`;
+  if (!depot.length) return `<p class="adm-kosong">Belum ada kit gambut atau mineral di gudang atau depot depan.</p>`;
   const total = depot.reduce((s, d) => ({n: s.n + d.n, siap: s.siap + d.siap}), {n: 0, siap: 0});
   return `<p class="sp-siap-judul"><b class="num">${esc(fmt(total.siap))}</b> dari ${esc(fmt(total.n))} kit siap gelar</p>
     <ul class="sp-siap">${depot.map(d => `<li><b>${esc(d.depot)}</b><span class="sp-siap-n num">${esc(fmt(d.siap))} dari ${esc(fmt(d.n))} siap</span>
       <small>laik ${esc(fmt(d.laik))}, lengkap ${esc(fmt(d.lengkap))}, BBM cukup ${esc(fmt(d.bbmCukup))}${d.bbmBelum ? `, BBM belum tercatat ${esc(fmt(d.bbmBelum))}` : ""}</small></li>`).join("")}</ul>
-    <p class="ad-catat">Siap = laik (tidak ada komponen K1 sampai K3 rusak berat atau hilang), lengkap (tanpa komponen hilang), dan bensin tercatat sedikitnya ${esc(fmt(BBM_PER_POMPA_L))} liter per pompa (asumsi kebijakan). BBM belum tercatat dihitung belum siap.</p>${terpotong > 0 ? `<p class="ad-catat">Rincian ${esc(fmt(MAKS_RINCIAN))} kit pertama; ${esc(fmt(terpotong))} kit lain belum dihitung siap.</p>` : ""}`;
+    <p class="adm-catat">Siap = laik (tidak ada komponen K1 sampai K3 rusak berat atau hilang), lengkap (tanpa komponen hilang), dan bensin tercatat sedikitnya ${esc(fmt(BBM_PER_POMPA_L))} liter per pompa (asumsi kebijakan). BBM belum tercatat dihitung belum siap.</p>${terpotong > 0 ? `<p class="adm-catat">Rincian ${esc(fmt(MAKS_RINCIAN))} kit pertama; ${esc(fmt(terpotong))} kit lain belum dihitung siap.</p>` : ""}`;
 }
 
 /* muat rincian kit yang ada di depot, paling banyak maks; yang gagal dimuat tidak masuk (laik dan BBM jadi tak diketahui, bukan karangan) */
@@ -111,7 +111,7 @@ export function teksTitik(l) {
 export const titikDariProps = p => ({lampu: p.lampu, alasan: p.alasan, nKitSiap: p.nKitSiap, menit: p.menit ?? null, dari: p.dari ?? null, kitTerdekat: p.kitKode ? {kode: p.kitKode, lokasi: p.kitLokasi, km: p.kitKm} : null});
 export const propsTitik = l => { const p = {lampu: l.lampu, huruf: LAMPU[l.lampu].huruf, alasan: l.alasan}; if (l.kompleks) p.kompleks = l.kompleks; if (l.nKitSiap !== undefined) p.nKitSiap = l.nKitSiap; if (l.menit != null) p.menit = l.menit; if (l.dari) p.dari = l.dari;
   if (l.kitTerdekat) { p.kitKode = l.kitTerdekat.kode; p.kitKm = l.kitTerdekat.km; if (l.kitTerdekat.lokasi) p.kitLokasi = l.kitTerdekat.lokasi; } return p; };
-export const popupTitik = l => `<div class="sp-pop"><div class="sp-pop-kepala"><b tabindex="-1">Titik panas</b><span>${esc(LAMPU[l.lampu].huruf)}</span></div><p>${esc(LAMPU[l.lampu].teks)}</p><p class="ad-catat">${esc(teksTitik(l))}</p></div>`;
+export const popupTitik = l => `<div class="sp-pop"><div class="sp-pop-kepala"><b tabindex="-1">Titik panas</b><span>${esc(LAMPU[l.lampu].huruf)}</span></div><p>${esc(LAMPU[l.lampu].teks)}</p><p class="adm-catat">${esc(teksTitik(l))}</p></div>`;
 export const legendaLampuHtml = () => `<b class="sp-leg-judul">Lampu titik panas (huruf dan warna)</b>
   <ul class="sp-leg-lampu">${Object.entries(LAMPU).map(([k, v]) => `<li><i class="sp-lampu sp-lampu-${k}">${esc(v.huruf)}</i>${esc(v.teks)}</li>`).join("")}</ul>
   <p class="sp-leg-sumber">Kit siap dihitung per provinsi; kit tanpa koordinat tidak punya jarak.</p>`;
@@ -124,7 +124,7 @@ export function tautanSwir(lat, lon) {
 }
 export function swirHtml(lat, lon) {
   const t = tautanSwir(lat, lon);
-  return t ? `<p class="sp-swir"><a href="${esc(t)}" target="_blank" rel="noopener noreferrer">Lihat citra satelit SWIR terbaru</a><small class="ad-catat">Bara dan api tampak oranye terang; perlu akun Copernicus gratis.</small></p>` : "";
+  return t ? `<p class="sp-swir"><a href="${esc(t)}" target="_blank" rel="noopener noreferrer">Lihat citra satelit SWIR terbaru</a><small class="adm-catat">Bara dan api tampak oranye terang; perlu akun Copernicus gratis.</small></p>` : "";
 }
 
 /* ---------- SP-112 riwayat kompleks ---------- */
@@ -139,9 +139,9 @@ const hasilGelar = g => [g.tibaAir == null ? "waktu air mengalir belum tercatat"
 /* log === null: gagal dimuat; array: dimuat */
 export function riwayatHtml(k, log) {
   const bakar = k.terbakar_n_2km == null ? "tidak tercatat" : `${fmt(k.terbakar_n_2km)} tahun dalam 2 km${k.terbakar_akhir ? `, terakhir ${k.terbakar_akhir}` : ""}`;
-  const gelar = log === null ? `<p class="ad-catat">Riwayat gelar tidak bisa dimuat.</p>` : (() => {
+  const gelar = log === null ? `<p class="adm-catat">Riwayat gelar tidak bisa dimuat.</p>` : (() => {
     const r = riwayatGelar(k.id, log);
-    return r.length ? `<ul class="sp-daftar">${r.map(g => `<li><b>${esc(tgl(g.waktu))}</b>${g.kit ? ` ${esc(g.kit)}` : ""}${g.kelas ? `, kelas ${esc(g.kelas)}` : ""}: ${esc(hasilGelar(g))}</li>`).join("")}</ul>` : `<p class="ad-catat">Belum pernah digelar SIPPA di kompleks ini.</p>`;
+    return r.length ? `<ul class="sp-daftar">${r.map(g => `<li><b>${esc(tgl(g.waktu))}</b>${g.kit ? ` ${esc(g.kit)}` : ""}${g.kelas ? `, kelas ${esc(g.kelas)}` : ""}: ${esc(hasilGelar(g))}</li>`).join("")}</ul>` : `<p class="adm-catat">Belum pernah digelar SIPPA di kompleks ini.</p>`;
   })();
   return `<div class="sp-riwayat"><h3 class="sp-saran-judul">Riwayat kompleks</h3><p>Terbakar (MCD64A1): ${esc(bakar)}.</p>${gelar}</div>`;
 }

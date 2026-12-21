@@ -4,7 +4,7 @@
 .sp-hitung [hidden],.sp-judul-baris [hidden]{display:none!important}
 .sp-judul-baris{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3)}
 .sp-aksi-judul{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-.sp-aksi-judul .ad-tombol:disabled{opacity:.55;cursor:not-allowed}
+.sp-aksi-judul .adm-tombol:disabled{opacity:.55;cursor:not-allowed}
 .sp-info-aksi{margin:0;min-height:0;font-size:13px;font-weight:600;color:var(--ink2)}.sp-info-aksi:empty{display:none}
 .sp-info-skenario{margin:0}
 .sp-bantu{display:block;font-size:12px;line-height:1.35;color:var(--ink2);font-weight:500}
@@ -23,7 +23,7 @@
 .sp-kel[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .sp-kel-isi{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:var(--sp-3) var(--sp-3);padding:var(--sp-2) var(--sp-5) var(--sp-5)}
 .sp-isian{display:grid;gap:4px;align-content:start;min-width:0}
-.sp-isian:has(.ad-seg),.sp-isian:has(select),.sp-isian-sakelar{grid-column:1/-1}
+.sp-isian:has(.adm-seg),.sp-isian:has(select),.sp-isian-sakelar{grid-column:1/-1}
 .sp-lab-baris{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap;min-height:20px}
 .sp-lab-baris label,.sp-lab{font-size:12.5px;font-weight:700;color:var(--ink2)}
 .sp-pil-isian{display:inline-flex}
@@ -34,7 +34,7 @@
 .sp-hitung-form input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--bad)}
 .sp-galat-isian{display:flex;gap:4px;align-items:flex-start;font-size:12px;font-weight:600;line-height:1.35;color:var(--bad)}
 .sp-galat-isian .sp-ikon{width:14px;height:14px;margin-top:1px}
-.sp-isian .ad-seg{display:flex;width:100%}.sp-isian .ad-seg button{flex:1;min-height:44px;padding:0 var(--sp-2)}
+.sp-isian .adm-seg{display:flex;width:100%}.sp-isian .adm-seg button{flex:1;min-height:44px;padding:0 var(--sp-2)}
 .sp-sakelar{display:flex!important;align-items:center;gap:var(--sp-2);font-size:13px;font-weight:700;color:var(--ink)!important;min-height:44px;cursor:pointer}
 .sp-sakelar input{flex:none}
 

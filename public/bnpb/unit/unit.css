@@ -16,16 +16,16 @@
 .un-ringkas dt{font-size:.75rem;color:var(--ink2)}
 .un-ringkas dd{margin:2px 0 0;font:800 1.25rem/1.2 var(--display,inherit)}
 .un-kosong{color:var(--ink3);font-style:italic;font-weight:600}
-.ex-std>.ex-bd .ad-kosong svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.ex-std>.ex-bd .adm-kosong svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
 
 /* RU-020 cangkang: pil fase dan status (DS 5.2.5), remah, tab, panel, hantu memuat, fokus dan teks layar-baca (DS 5.2.7) */
 .un-fase,.un-st{color:color-mix(in srgb,var(--pil) 50%,var(--ink))}
 .un-fase.f0{--pil:var(--c8)}.un-fase.f1,.un-fase.f2,.un-fase.f3{--pil:var(--navy2)}.un-fase.t{--pil:var(--ink3)}
 .un-st.tayang{--pil:var(--c4)}.un-st.disiapkan{--pil:var(--c3)}.un-st.menunggu,.un-st.tunda,.un-st.lokal{--pil:var(--ink3)}
 /* sel kepala baris (th scope=row) di isi tabel: admin.css mewarnai semua th putih untuk kepala navy */
-.ad-tabel tbody th{color:var(--ink);font-size:var(--fs-3);font-weight:700;white-space:normal;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent);padding:9px 12px}
-@media (max-width:640px){.ad-tabel tbody th{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
-  .ad-tabel tbody th::before{content:attr(data-label);font-size:var(--fs-1);font-weight:800;color:var(--ink2)}}
+.adm-tabel tbody th{color:var(--ink);font-size:var(--fs-3);font-weight:700;white-space:normal;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent);padding:9px 12px}
+@media (max-width:640px){.adm-tabel tbody th{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
+  .adm-tabel tbody th::before{content:attr(data-label);font-size:var(--fs-1);font-weight:800;color:var(--ink2)}}
 .un-basi-blok{display:block;margin-top:4px}
 .un-remah{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 0;font-size:var(--fs-3);color:var(--ink2)}
 .un-remah a{color:var(--ink2)}.un-remah a:hover{color:var(--ink)}
@@ -45,17 +45,17 @@
 .un-hantu i:nth-child(odd){width:86%}
 .un-kode a{display:inline-flex;align-items:center;gap:4px;margin-right:10px;white-space:nowrap}
 .un-kode svg,.un-masuk svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.pt-baris svg,.un-st svg,.un-fase svg,.ex-std .ex-jd>h3>svg,.ad-kosong svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pt-baris svg,.un-st svg,.un-fase svg,.ex-std .ex-jd>h3>svg,.adm-kosong svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .un-masuk{max-width:560px}
 :focus-visible{outline:2px solid var(--info);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){.un-tabs button{transition:none}}
 /* RU-037 tombol di kanan judul kartu (tautan lokal, Unduh CSV) dan tautan di sel tabel */
 .un-aksi{display:flex;flex-wrap:wrap;gap:8px;flex:none}
-.un-aksi .ad-tombol{display:inline-flex;align-items:center;gap:6px;height:32px;text-decoration:none;color:var(--ink)}
+.un-aksi .adm-tombol{display:inline-flex;align-items:center;gap:6px;height:32px;text-decoration:none;color:var(--ink)}
 .un-aksi svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){.ex-std .ex-jd:has(>.un-aksi){flex-wrap:wrap}}
-.ad-tabel tbody th a{white-space:nowrap}
+.adm-tabel tbody th a{white-space:nowrap}
 /* RU-050 JF-1 kamus kompetensi: kotak cari dan daftar <details> */
 .un-jf-q{width:100%;box-sizing:border-box;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
 .un-jf-st{margin:8px 0;font-size:var(--fs-2);color:var(--ink2)}
@@ -77,7 +77,7 @@ select.un-g-in{max-width:320px}
 .un-g-cat{margin:0 0 12px;color:var(--ink2);font-size:var(--fs-2)}
 .un-g-out .un-ringkas{grid-template-columns:1fr}
 .un-st-kurang{color:var(--bad-tx);font-weight:700}
-@media (max-width:760px){.un-g{grid-template-columns:1fr}.un-g-in,select.un-g-in{max-width:none}.ex-std .un-aksi .ad-tombol{min-height:44px}}
+@media (max-width:760px){.un-g{grid-template-columns:1fr}.un-g-in,select.un-g-in{max-width:none}.ex-std .un-aksi .adm-tombol{min-height:44px}}
 /* RU-052 PD-3 penyusun pesan: kotak pesan enam baris dan pilihan peringatan */
 .un-pd3-pilih{max-width:100%;width:min(100%,520px)}
 .un-pd3-teks{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;line-height:1.5;resize:vertical}
@@ -100,7 +100,7 @@ select.un-g-in{max-width:320px}
 .un-antre-koreksi .un-g-in{max-width:none}
 .un-antre-sudah{margin-top:12px}
 .un-antre-sudah>summary{cursor:pointer;font-weight:600}
-@media (max-width:760px){.un-antre-aksi .ad-tombol{min-height:44px}}
+@media (max-width:760px){.un-antre-aksi .adm-tombol{min-height:44px}}
 .un-wil-pemilih{display:grid;gap:12px;margin:0}
-.un-wil-pemilih .ad-tabs button[aria-pressed="true"]{background:var(--gradien);color:var(--on-head)}
+.un-wil-pemilih .adm-tabs button[aria-pressed="true"]{background:var(--gradien);color:var(--on-head)}
 .un-wil-antre{display:grid;gap:12px;min-width:0}

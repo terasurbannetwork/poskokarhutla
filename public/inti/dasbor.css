@@ -8,21 +8,21 @@ b,strong,td,.pill{font-variant-numeric:tabular-nums}
 
 /* ---- admin (/admin/*) ---- */
 /* tanpa huruf kapital semua (D14, memori tanpa-kapital) */
-.ad-sep,.ad-kontrol label,.ad-kartu h3,.ad-ey,.ad-seksi,.ad-tabel th,.ad-tabel td::before,.pb-tag,.pb-kaki{text-transform:none!important;letter-spacing:0!important}
-.ad-ey,.ad-kontrol label,.ad-seksi{font-size:.75rem}
+.adm-sep,.adm-kontrol label,.adm-kartu h3,.adm-ey,.adm-seksi,.adm-tabel th,.adm-tabel td::before,.pb-tag,.pb-kaki{text-transform:none!important;letter-spacing:0!important}
+.adm-ey,.adm-kontrol label,.adm-seksi{font-size:.75rem}
 /* kepala kartu = pita L2 terang beraksen navy (D6) */
-.ad-kartu{padding:14px 16px;border:1px solid var(--db-h2-garis)}
-.ad-kartu>h3:first-child{display:flex;align-items:center;gap:8px;margin:-14px -16px 12px;padding:10px 16px;border-radius:16px 16px 0 0;background:var(--db-h2);box-shadow:inset 4px 0 0 var(--db-navy);border-bottom:1px solid var(--db-h2-garis);font:800 .875rem var(--font);color:var(--db-tx)}
+.adm-kartu{padding:14px 16px;border:1px solid var(--db-h2-garis)}
+.adm-kartu>h3:first-child{display:flex;align-items:center;gap:8px;margin:-14px -16px 12px;padding:10px 16px;border-radius:16px 16px 0 0;background:var(--db-h2);box-shadow:inset 4px 0 0 var(--db-navy);border-bottom:1px solid var(--db-h2-garis);font:800 .875rem var(--font);color:var(--db-tx)}
 /* kartu angka utama tidak gelap (D4): biru muda, teks navy */
-.ad-hero>.ad-kartu:first-child{background:var(--db-h2);color:var(--db-tx);box-shadow:inset 4px 0 0 var(--db-navy);border:1px solid var(--db-h2-garis)}
-.ad-hero>.ad-kartu:first-child::after{display:none}
-.ad-hero>.ad-kartu:first-child .ad-ey,.ad-hero>.ad-kartu:first-child .ad-catat{color:var(--ink2)}
-.ad-hero>.ad-kartu:first-child .ad-besar-l{color:var(--db-tx)}
+.adm-hero>.adm-kartu:first-child{background:var(--db-h2);color:var(--db-tx);box-shadow:inset 4px 0 0 var(--db-navy);border:1px solid var(--db-h2-garis)}
+.adm-hero>.adm-kartu:first-child::after{display:none}
+.adm-hero>.adm-kartu:first-child .adm-ey,.adm-hero>.adm-kartu:first-child .adm-catat{color:var(--ink2)}
+.adm-hero>.adm-kartu:first-child .adm-besar-l{color:var(--db-tx)}
 /* kepala tabel navy polos bertulisan putih (D5) */
-.ad-tabel thead tr{background:var(--db-navy)}
-.ad-tabel th{font-size:.75rem;border-bottom:0}
+.adm-tabel thead tr{background:var(--db-navy)}
+.adm-tabel th{font-size:.75rem;border-bottom:0}
 /* isi rapat (D13) */
-.ad-tabel td{padding-top:4px;padding-bottom:4px;line-height:1.3}
+.adm-tabel td{padding-top:4px;padding-bottom:4px;line-height:1.3}
 
 /* ---- halaman Pusdalops (/bnpb/*) ---- */
 .bn-blok{border:1px solid var(--db-h2-garis);overflow:hidden}
@@ -45,9 +45,9 @@ b,strong,td,.pill{font-variant-numeric:tabular-nums}
 .bn-kartu{border:1px solid var(--db-h2-garis);overflow:hidden}
 .bn-kartu>h2:first-child{margin:-16px -18px 12px;padding:10px 18px;background:var(--db-h2);box-shadow:inset 4px 0 0 var(--db-navy);border-bottom:1px solid var(--db-h2-garis);font-size:.9375rem;color:var(--db-tx)}
 .bn-kartu>h2:first-child svg{color:var(--db-tx)}
-/* kepala tabel tanpa kapital dan tanpa garis emas, di mana pun .ad-tabel dipakai */
-body .ad-tabel thead th{text-transform:none;letter-spacing:0;font-size:.75rem;border-bottom:0}
-body .ad-tabel thead tr{background:var(--db-navy)}
+/* kepala tabel tanpa kapital dan tanpa garis emas, di mana pun .adm-tabel dipakai */
+body .adm-tabel thead th{text-transform:none;letter-spacing:0;font-size:.75rem;border-bottom:0}
+body .adm-tabel thead tr{background:var(--db-navy)}
 @media print{.bn-kartu>h2:first-child{margin:0 0 8px;padding:6px 10px;border-radius:6px}}
 
 /* ---- cangkang model A bersama (public/inti/dasbor.js): panel seksi kiri setara /operasi ---- */
@@ -104,31 +104,31 @@ body .ad-tabel thead tr{background:var(--db-navy)}
 thead th{text-transform:none!important;letter-spacing:0!important}
 
 /* ---- admin model A (public/inti/dasbor_admin.js) ---- */
-.ad-wrap.db-a{max-width:none;padding:12px 16px}
-.ad-wrap.db-a-satu{grid-template-columns:minmax(0,1fr)}
+.adm-wrap.db-a{max-width:none;padding:12px 16px}
+.adm-wrap.db-a-satu{grid-template-columns:minmax(0,1fr)}
 .db-nav-admin .db-nav-isi{gap:1px;overflow:auto}
 .db-nav-sub{margin:8px 0 2px;padding:0 8px;font-size:.6875rem;font-weight:800;color:var(--ink2)}
 .db-nav-sub:first-child{margin-top:0}
 .db-nav-admin .db-nav-b{flex:0 0 auto;min-height:34px;text-decoration:none}
 .db-emoji{font-style:normal;font-size:.875rem;line-height:1}
 .db-nav-b[aria-current="true"] .db-emoji{filter:none}
-.db-kanan>.ad-judul{margin:0;padding:10px 16px;border-radius:14px;background:var(--db-navy);justify-content:center}
-.db-kanan>.ad-judul h1{color:#fff;font-size:1.25rem}
-.db-kanan>.ad-judul .ad-ikon{background:rgb(255 255 255 / .14)}
-.db-kanan>.ad-judul .ad-judul-aksi:empty{display:none}
-.db-a>.ad-sub,.db-a>[hidden]{display:none!important}
+.db-kanan>.adm-judul{margin:0;padding:10px 16px;border-radius:14px;background:var(--db-navy);justify-content:center}
+.db-kanan>.adm-judul h1{color:#fff;font-size:1.25rem}
+.db-kanan>.adm-judul .adm-ikon{background:rgb(255 255 255 / .14)}
+.db-kanan>.adm-judul .adm-judul-aksi:empty{display:none}
+.db-a>.adm-sub,.db-a>[hidden]{display:none!important}
 /* kartu admin generik (.kj-k kinerja dan sejenisnya): kepala pita terang, kotak dalam putih bergaris, bukan abu (D6, D8) */
 .db-kanan .kj-k{border:1px solid var(--db-h2-garis);overflow:hidden;padding:0 0 12px}
 .db-kanan .kj-k>h2:first-child{margin:0 0 2px;padding:10px 14px;background:var(--db-h2);box-shadow:inset 4px 0 0 var(--db-navy);border-bottom:1px solid var(--db-h2-garis);font-size:.9375rem;color:var(--db-tx)}
 .db-kanan .kj-k>:not(h2:first-child){margin-left:14px;margin-right:14px}
 .db-kanan .kj-s{background:var(--card);border:1px solid var(--db-h2-garis)}
 /* menu atas rata kiri langsung sesudah logo, bukan di tengah (pemilik 11 Nov 2026 "harusnya di kiri") */
-@media (min-width:561px){.ad-top nav,.ad-top .mp-menu{position:static!important;left:auto!important;transform:none!important;max-width:none!important;margin:0 0 0 20px!important;flex:0 1 auto!important;justify-content:flex-start!important}}
+@media (min-width:561px){.adm-top nav,.adm-top .mp-menu{position:static!important;left:auto!important;transform:none!important;max-width:none!important;margin:0 0 0 20px!important;flex:0 1 auto!important;justify-content:flex-start!important}}
 
 /* ---- menu Pusdalops di panel kiri (public/bnpb/menu_pusdalops.js) ---- */
 .mp-side{display:none}
 @media (min-width:901px){
-  body.mp-model-a .ad-top .mp-menu,body.mp-model-a .mp-sub{display:none!important}
+  body.mp-model-a .adm-top .mp-menu,body.mp-model-a .mp-sub{display:none!important}
   .mp-a{display:grid;grid-template-columns:284px minmax(0,1fr);gap:16px;align-items:start;padding:12px 16px}
   .mp-a>main{margin:0!important;max-width:none!important;min-width:0;padding:0!important}
   .mp-side{display:flex}
@@ -157,8 +157,8 @@ aside.db-nav .db-nav-b.mp-induk{font-weight:800;color:var(--ink)}
 @media (min-width:901px){
   .mp-a>main>.bn-judul{margin:0 0 14px}
   .mp-a>main>.bn-judul>h1{flex:1 1 100%;margin:0;padding:9px 16px;border-radius:14px;background:var(--db-navy);color:#fff;text-align:center;font-size:1.0625rem}
-  .mp-a>main>.ad-judul{margin:0 0 14px;padding:8px 16px;border-radius:14px;background:var(--db-navy);justify-content:center}
-  .mp-a>main>.ad-judul h1{color:#fff;font-size:1.0625rem}
+  .mp-a>main>.adm-judul{margin:0 0 14px;padding:8px 16px;border-radius:14px;background:var(--db-navy);justify-content:center}
+  .mp-a>main>.adm-judul h1{color:#fff;font-size:1.0625rem}
 }
 
 /* ==== panel kiri IDENTIK /operasi (nilai terhitung dari .ops-nav, pemilik 11 Nov 2026 "sama persis modelnya") ==== */
@@ -254,9 +254,9 @@ aside.db-nav .db-nav-isi:has(.mp-slot[data-halaman] .db-nav-b[aria-current="true
 
 /* ==== kit dashboard admin (Admin.dasbor di public/admin/bersama.js; pemilik 17 Nov 2026). Tanpa literal warna: token saja ==== */
 /* kepala halaman L1 navy di semua halaman admin, bukan hanya model A */
-.ad-wrap>.ad-judul{padding:10px 16px;border-radius:14px;background:var(--db-navy);justify-content:center}
-.ad-wrap>.ad-judul h1{color:var(--on-head);font-size:1.25rem}
-.ad-wrap>.ad-judul .ad-ikon{background:color-mix(in srgb,var(--on-head) 14%,transparent)}
+.adm-wrap>.adm-judul{padding:10px 16px;border-radius:14px;background:var(--db-navy);justify-content:center}
+.adm-wrap>.adm-judul h1{color:var(--on-head);font-size:1.25rem}
+.adm-wrap>.adm-judul .adm-ikon{background:color-mix(in srgb,var(--on-head) 14%,transparent)}
 /* pil kategori tanpa huruf kapital di mana pun */
 :is(html,#_) .ex.ex-std>.ex-hd>.ex-ey{text-transform:none!important;letter-spacing:0!important}
 /* tumpukan kartu berjarak 20 px (memori kartu-tidak-menempel) */
@@ -299,6 +299,6 @@ aside.db-nav .db-nav-isi:has(.mp-slot[data-halaman] .db-nav-b[aria-current="true
 :root[data-theme="dark"]{--db-tx:var(--ink);--db-ikon:var(--brand);--db-ikon-tx:var(--on-brand)}
 /* kepala navy halaman admin yang punya tombol aksi: judul tetap di tengah seperti kepala tanpa tombol, tombol menempel di kanan bilah (pemilik 26 Nov 2026 "satukan sistem tampilan semua") */
 @media (min-width:901px){
-  :is(.db-kanan,.ad-wrap,.mp-a>main)>.ad-judul{position:relative;padding-inline:clamp(16px,22%,320px)}
-  :is(.db-kanan,.ad-wrap,.mp-a>main)>.ad-judul>.ad-judul-aksi{position:absolute;right:10px;top:50%;translate:0 -50%;margin:0}
+  :is(.db-kanan,.adm-wrap,.mp-a>main)>.adm-judul{position:relative;padding-inline:clamp(16px,22%,320px)}
+  :is(.db-kanan,.adm-wrap,.mp-a>main)>.adm-judul>.adm-judul-aksi{position:absolute;right:10px;top:50%;translate:0 -50%;margin:0}
 }

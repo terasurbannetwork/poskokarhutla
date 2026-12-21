@@ -1,9 +1,9 @@
 /* Laporan Karhutla (/admin/laporan-karhutla): ponsel dulu, lalu desktop; terang dan gelap lewat token admin.css (--card, --soft, --ink, --c1..c7).
    Bahasa visual /bnpb: deret angka ringkas berkartu, judul kartu berikon garis, pil berwarna, kartu sumber bergaris status, grid melebar di desktop.
-   Tombol bulat (.ad-bulat) dari admin.css. CSP admin tanpa gaya inline: lebar bilah progres dan skala slide diatur lewat CSSOM di skrip. */
+   Tombol bulat (.adm-bulat) dari admin.css. CSP admin tanpa gaya inline: lebar bilah progres dan skala slide diatur lewat CSSOM di skrip. */
 .lka-pesan{margin:0;font-weight:700;font-size:13px;min-height:1.2em}.lka-pesan.ok{color:var(--c4)}.lka-pesan.galat{color:var(--c1)}
 .lka-redup{color:var(--ink2);font-size:12.5px;margin:0;overflow-wrap:anywhere}
-.ad-wrap:has(.lka-kepala){max-width:1440px}
+.adm-wrap:has(.lka-kepala){max-width:1440px}
 /* kepala: tanggal, status hari, segarkan */
 .lka-kepala{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
 .lka-kepala-isi{display:grid;gap:4px;flex:1 1 260px;min-width:0}

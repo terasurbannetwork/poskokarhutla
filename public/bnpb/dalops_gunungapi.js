@@ -124,13 +124,13 @@
       const per = new Map();
       for (const x of waspada) (per.get(x.prov || "Provinsi tidak tercatat") || per.set(x.prov || "Provinsi tidak tercatat", []).get(x.prov || "Provinsi tidak tercatat")).push(x);
       const kolom = (t, i) => h("th", {scope: "col", teks: t, "data-i": String(i)});
-      const t = h("table", {class: "ad-tabel dl-tabel dl-ga-tabel"}, h("thead", null, h("tr", null, kolom("Gunung api", 0), kolom("Provinsi", 1), kolom("Radius, km", 2))));
+      const t = h("table", {class: "adm-tabel dl-tabel dl-ga-tabel"}, h("thead", null, h("tr", null, kolom("Gunung api", 0), kolom("Provinsi", 1), kolom("Radius, km", 2))));
       t.append(...[...per.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([prov, xs]) =>
         tbodyProv(prov, `${F(xs.length)} gunung`, [td(""), td("")], 1, xs.sort((a, b) => a.nama.localeCompare(b.nama)).map(x => {
           const r = x.radius_km ?? urai(x.rekomendasi).radius;
           return h("tr", null, h("td", {class: "dl-wil", teks: namaGn(x.nama)}), td(x.prov || "–"), tdv(r ? F(r) : "–", r));
         }))));
-      pasangUrut(t); tabel = h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, t);
+      pasangUrut(t); tabel = h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, t);
     }
     const kartuWaspada = bagian("gunungapi-waspada", "gunungapi", "Waspada",
       waspada.length ? [hl(`${F(waspada.length)} gunung api`), " berstatus Waspada, radius dari rekomendasi PVMBG"] : "Tidak ada gunung api berstatus Waspada",

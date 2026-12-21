@@ -2,7 +2,7 @@
 .hk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hk-panel{margin-top:16px;display:grid;gap:14px}
 .hk-panel[hidden]{display:none}
-.ad-tabs button svg,.bn-pil svg,.bn-tombol svg,.ad-tombol svg,.hk-cari svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.adm-tabs button svg,.bn-pil svg,.bn-tombol svg,.adm-tombol svg,.hk-cari svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bn-pil svg{width:13px;height:13px}
 .bn-kartu h2 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #dok,#jawab{display:grid;gap:14px;align-content:start}
@@ -59,7 +59,7 @@ mark{background:color-mix(in srgb,var(--emas) 40%,transparent);color:inherit;bor
 .hk-seg.sorot{box-shadow:var(--bayang),0 0 0 2px var(--emas)}
 .hk-seg-kepala{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hk-seg-kepala b{font:800 14px var(--display)}
-.hk-seg-kepala .ad-tombol{margin-left:auto}
+.hk-seg-kepala .adm-tombol{margin-left:auto}
 .hk-seg-bab{font:800 12px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-top:8px}
 .hk-seg p{margin:0;white-space:pre-line;line-height:1.7;font-size:14.5px;overflow-wrap:anywhere}
 .hk-relasi{display:grid;gap:10px}
@@ -71,4 +71,4 @@ mark{background:color-mix(in srgb,var(--emas) 40%,transparent);color:inherit;bor
 
 
 @media (max-width:900px){.hk-isi{grid-template-columns:1fr}.hk-toc{position:static;max-height:none}}
-@media (max-width:640px){.hk-saring{grid-template-columns:1fr}.hk-cari{flex-direction:column}.hk-cari .bn-tombol{height:46px}.hk-hero{padding:18px 14px;text-align:left;justify-items:stretch}.hk-contoh{justify-content:flex-start}.ad-tabs button{padding:0 8px;font-size:12.5px}}
+@media (max-width:640px){.hk-saring{grid-template-columns:1fr}.hk-cari{flex-direction:column}.hk-cari .bn-tombol{height:46px}.hk-hero{padding:18px 14px;text-align:left;justify-items:stretch}.hk-contoh{justify-content:flex-start}.adm-tabs button{padding:0 8px;font-size:12.5px}}

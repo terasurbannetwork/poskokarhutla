@@ -51,7 +51,7 @@
 
   /* ---- halaman utama ---- */
   function tabel(kolom, baris, kosong) {
-    return baris.length ? h("div", {class: "ad-tabel-wadah"}, h("table", {class: "ad-tabel"}, h("thead", null, h("tr", null, ...kolom.map(k => h("th", {teks: k})))), h("tbody", null, ...baris))) : h("p", {class: "rs-kosong", teks: kosong});
+    return baris.length ? h("div", {class: "adm-tabel-wadah"}, h("table", {class: "adm-tabel"}, h("thead", null, h("tr", null, ...kolom.map(k => h("th", {teks: k})))), h("tbody", null, ...baris))) : h("p", {class: "rs-kosong", teks: kosong});
   }
   function utama() {
     const m = D.mitra, p = PKS[m.pks.s], namaData = Object.fromEntries(D.katalog.map(k => [k.id, k.nama]));
@@ -60,7 +60,7 @@
     const usulan = tabel(["Riset", "Status", "Jadwal", "Nomor PKS", ""], D.usulan.map(u => { const s = STATUS[u.status];
       return h("tr", null, h("td", {"data-label": "Riset", class: "rs-judul"}, h("b", {teks: u.judul}), h("span", {class: "rs-redup", teks: u.wilayah})), h("td", {"data-label": "Status"}, pil(s[0], s[1], s[2])),
         h("td", {"data-label": "Jadwal"}, tgl(u.mulai) + "–" + tgl(u.selesai)), h("td", {"data-label": "Nomor PKS"}, u.nomor_pks || "–"),
-        h("td", {class: "a"}, h("button", {class: "ad-tombol kecil", type: "button", "data-u": u.id}, svg("buka"), "Buka"))); }), "Kamu belum punya usulan.");
+        h("td", {class: "a"}, h("button", {class: "adm-tombol kecil", type: "button", "data-u": u.id}, svg("buka"), "Buka"))); }), "Kamu belum punya usulan.");
     const minta = tabel(["Data", "Tujuan", "Status", "Jalur", "Diminta"], D.permintaan.map(q => { const s = PERMINTAAN[q.status];
       return h("tr", null, h("td", {"data-label": "Data", class: "rs-judul"}, h("b", {teks: namaData[q.dataset] || q.dataset})), h("td", {"data-label": "Tujuan"}, q.tujuan, q.catatan ? h("span", {class: "rs-redup", teks: q.catatan}) : null),
         h("td", {"data-label": "Status"}, pil(s[0], s[1], s[2])), h("td", {"data-label": "Jalur"}, q.jalur ? tautan(q.jalur, "Buka data", true) : "–"), h("td", {"data-label": "Diminta"}, wkt(q.dibuat))); }), "Belum ada permintaan data.");
@@ -73,7 +73,7 @@
 
   /* ---- dialog lebar ---- */
   function buka(judul, ...isi) {
-    dlg?.remove(); const tutup = h("button", {class: "ad-tombol ad-bulat", type: "button", "aria-label": "Tutup"}, svg("tutup"));
+    dlg?.remove(); const tutup = h("button", {class: "adm-tombol adm-bulat", type: "button", "aria-label": "Tutup"}, svg("tutup"));
     dlg = h("dialog", {class: "mt-dlg"}, h("div", {class: "mt-dlg-isi"}, h("div", {class: "mt-dlg-kepala"}, h("h2", {teks: judul}), tutup), ...isi));
     tutup.onclick = () => dlg.close(); dlg.addEventListener("close", () => dlg.remove()); dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
     document.body.append(dlg); dlg.showModal(); return dlg;

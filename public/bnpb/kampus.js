@@ -33,9 +33,9 @@
       if (urut >= 0) { const k = kolom[urut]; x.sort((a, b) => { const p = nil(a, k), q = nil(b, k); return arah * (typeof p === "number" && typeof q === "number" ? p - q : String(p ?? "").localeCompare(String(q ?? ""), "id")); }); }
       const total = Math.max(1, Math.ceil(x.length / ukuran)); hal = Math.min(hal, total - 1);
       const isi = x.slice(hal * ukuran, (hal + 1) * ukuran);
-      el.innerHTML = `<div class="ad-tabel-wadah"><table class="ad-tabel"><thead><tr>${kolom.map((k, i) => `<th aria-sort="${urut === i ? (arah > 0 ? "ascending" : "descending") : "none"}">${k.u === false ? esc(k.l) : `<button type="button" class="rl-urut" data-u="${i}">${esc(k.l)}${urut === i ? (arah > 0 ? " ▲" : " ▼") : ""}</button>`}</th>`).join("")}</tr></thead><tbody>${
+      el.innerHTML = `<div class="adm-tabel-wadah"><table class="adm-tabel"><thead><tr>${kolom.map((k, i) => `<th aria-sort="${urut === i ? (arah > 0 ? "ascending" : "descending") : "none"}">${k.u === false ? esc(k.l) : `<button type="button" class="rl-urut" data-u="${i}">${esc(k.l)}${urut === i ? (arah > 0 ? " ▲" : " ▼") : ""}</button>`}</th>`).join("")}</tr></thead><tbody>${
         isi.length ? isi.map(b => `<tr>${kolom.map(k => `<td>${k.h ? k.h(b) : esc(nil(b, k))}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${kolom.length}" class="rl-kosong">${esc(kosong)}</td></tr>`}</tbody></table></div>${
-        total > 1 ? `<div class="rl-hal"><button type="button" class="ad-tombol kecil" data-h="-1" ${hal === 0 ? "disabled" : ""}>Sebelumnya</button><span>Halaman ${hal + 1} dari ${total} (${angka(x.length)} baris)</span><button type="button" class="ad-tombol kecil" data-h="1" ${hal >= total - 1 ? "disabled" : ""}>Berikutnya</button></div>` : ""}`;
+        total > 1 ? `<div class="rl-hal"><button type="button" class="adm-tombol kecil" data-h="-1" ${hal === 0 ? "disabled" : ""}>Sebelumnya</button><span>Halaman ${hal + 1} dari ${total} (${angka(x.length)} baris)</span><button type="button" class="adm-tombol kecil" data-h="1" ${hal >= total - 1 ? "disabled" : ""}>Berikutnya</button></div>` : ""}`;
     };
     el.onclick = e => { const u = e.target.closest("[data-u]"), h = e.target.closest("[data-h]"); if (u) { const i = +u.dataset.u; arah = urut === i ? -arah : 1; urut = i; hal = 0; gambar(); } else if (h && !h.disabled) { hal += +h.dataset.h; gambar(); } };
     gambar();
@@ -54,9 +54,9 @@
       <h2>${pil("p-hijau", "jam", "Sesi jam kerja")}</h2><div id="tJam"></div>`;
     Tabel($("tRel"), [{l: "Nama", k: "nama"}, {l: "Wilayah", v: r => `${r.kab} ${r.prov}`, h: r => `${esc(r.kab)} (${esc(r.prov)})`}, {l: "Keahlian", v: r => r.keahlian.join(","), h: r => r.keahlian.map(a => `<span class="bn-pil p-abu">${esc(x.keahlianNama[a] || a)}</span>`).join(" ")},
       {l: "Status", v: r => r.status, h: r => sp(STATUS[r.status])}, {l: "Jam sah", k: "jam_sah_menit", h: r => jam(r.jam_sah_menit)}, {l: "Menunggu", k: "jam_menunggu_menit", h: r => jam(r.jam_menunggu_menit)}, {l: "Sesi", k: "sesi"},
-      {l: "Aksi", u: false, h: r => r.status === "terdaftar" ? `<div class="rl-aksi"><button class="ad-tombol kecil utama" data-v="verifikasi" data-id="${esc(r.id)}">Verifikasi</button><button class="ad-tombol kecil bahaya" data-v="tolak" data-id="${esc(r.id)}">Tolak</button></div>` : ""}], rel, "Belum ada relawan dari kampusmu.");
+      {l: "Aksi", u: false, h: r => r.status === "terdaftar" ? `<div class="rl-aksi"><button class="adm-tombol kecil utama" data-v="verifikasi" data-id="${esc(r.id)}">Verifikasi</button><button class="adm-tombol kecil bahaya" data-v="tolak" data-id="${esc(r.id)}">Tolak</button></div>` : ""}], rel, "Belum ada relawan dari kampusmu.");
     Tabel($("tJam"), [{l: "Relawan", k: "nama"}, {l: "Masuk", k: "masuk", h: j => wkt(j.masuk)}, {l: "Keluar", k: "keluar", h: j => wkt(j.keluar)}, {l: "Durasi", k: "menit", h: j => jam(j.menit)}, {l: "Validasi", v: j => j.sah, h: j => sp(SAH[j.sah])},
-      {l: "Aksi", u: false, h: j => j.sah === 1 ? "" : `<div class="rl-aksi"><button class="ad-tombol kecil utama" data-j="sah" data-id="${esc(j.id)}">Sahkan</button>${j.sah === 2 ? "" : `<button class="ad-tombol kecil bahaya" data-j="tolak" data-id="${esc(j.id)}">Tolak</button>`}</div>`}], x.jam, "Belum ada sesi jam kerja yang selesai.");
+      {l: "Aksi", u: false, h: j => j.sah === 1 ? "" : `<div class="rl-aksi"><button class="adm-tombol kecil utama" data-j="sah" data-id="${esc(j.id)}">Sahkan</button>${j.sah === 2 ? "" : `<button class="adm-tombol kecil bahaya" data-j="tolak" data-id="${esc(j.id)}">Tolak</button>`}</div>`}], x.jam, "Belum ada sesi jam kerja yang selesai.");
   }
   async function muat() {
     const r = await api("GET", "/api/relawan/kampus/saya");

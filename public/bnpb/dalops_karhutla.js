@@ -102,7 +102,7 @@
           td("", true), tdv(nOrNA(hotProv(pk)), hotProv(pk) ?? -1), tdv(nOrNA(fsDi(pk)), fsDi(pk) ?? -1), tdv(ha(xs.reduce((s, x) => s + x.luas, 0)), 0), tdv(ha(nb), nb), td("", true), td("", true)], 1, rows);
       });
     const th = (t, i, tip) => h("th", {scope: "col", teks: t, "data-i": i == null ? null : String(i), title: tip || null});
-    const t = h("table", {class: "ad-tabel dl-tabel"}, h("thead", null, h("tr", null, th("Wilayah", 0), th("Status", 1), th("Lama, hari", 2, `hari berturut-turut sampai ${tgl(hari)} dengan api belum padam, dalam jendela ${tgl(dari)} sampai ${tgl(hari)}`),
+    const t = h("table", {class: "adm-tabel dl-tabel"}, h("thead", null, h("tr", null, th("Wilayah", 0), th("Status", 1), th("Lama, hari", 2, `hari berturut-turut sampai ${tgl(hari)} dengan api belum padam, dalam jendela ${tgl(dari)} sampai ${tgl(hari)}`),
       th("Hotspot", 3, `titik panas ${tgl(hari)} per provinsi, semua satelit dan tingkat keyakinan (sistem Centurisk97)`), th("Firespot", 4, `titik firespot ${tgl(hari)} dari cluster firespot (sistem Centurisk97)`),
       th("Luas terbakar, ha", 5, `luas terbakar hari ${tgl(hari)}, data satelit NOAA-20/21 (sistem Centurisk97)`), th("Belum padam, ha", 6, `sisa api belum padam hari ${tgl(hari)}, data satelit NOAA-20/21 (sistem Centurisk97)`),
       th("Kabar BPBD", 7, "tanggal kabar terakhir BPBD di logbook atau WA Koordalops"), th("Aksi"))));
@@ -131,14 +131,14 @@
 
     /* kelengkapan data: belum padam tanpa kabar BPBD sehari terakhir */
     const tanya = perluDitanya(baris, hari);
-    const tTanya = tanya.length ? h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, (() => { const tb = h("table", {class: "ad-tabel dl-tabel"}, h("thead", null, h("tr", null, th("No"), th("Kab/kota", 1), th("Provinsi", 2), th("Belum padam, ha", 3), th("Kabar BPBD terakhir", 4), th("Kirim"))),
+    const tTanya = tanya.length ? h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, (() => { const tb = h("table", {class: "adm-tabel dl-tabel"}, h("thead", null, h("tr", null, th("No"), th("Kab/kota", 1), th("Provinsi", 2), th("Belum padam, ha", 3), th("Kabar BPBD terakhir", 4), th("Kirim"))),
       h("tbody", null, ...tanya.map((x, i) => h("tr", null, td(F(i + 1), true), h("td", null, h("b", {teks: x.nama})), td(namaProv(x.prov_kode)), tdv(ha(x.belum), x.belum),
         tdv(x.umur == null ? "belum ada" : `${tgl(x.kabar.terakhir)}, ${F(x.umur)} hari lalu`, x.umur ?? 999), h("td", null, h("div", {class: "dl-aksi"}, tombolWA(x, pesanWA(x, hari, tgl), "permintaan pembaruan")))))));
       pasangUrut(tb); return tb; })()) : kosong("ok", "Tidak ada kab/kota belum padam yang tanpa kabar BPBD.");
 
     /* upaya penanganan dari kabar BPBD (logbook + WA) */
     const kabar = (d.kejadian || []).filter(k => k.terakhir >= dari && k.terakhir <= hari).sort((a, b) => (a.surut - b.surut) || b.terakhir.localeCompare(a.terakhir));
-    const tUpaya = kabar.length ? h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, (() => { const tb = h("table", {class: "ad-tabel dl-tabel"}, h("thead", null, h("tr", null, th("Kab/kota", 0), th("Status BPBD", 1), th("Kondisi terakhir"), th("Upaya"), th("Kabar", 4))),
+    const tUpaya = kabar.length ? h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, (() => { const tb = h("table", {class: "adm-tabel dl-tabel"}, h("thead", null, h("tr", null, th("Kab/kota", 0), th("Status BPBD", 1), th("Kondisi terakhir"), th("Upaya"), th("Kabar", 4))),
       h("tbody", null, ...kabar.map(k => h("tr", null, h("td", null, h("b", {teks: (k.kab || [""])[0]}), h("div", {class: "bn-label", teks: namaProv(k.prov_kode, k.prov)})),
         tdv(k.surut ? label("Padam", "ok", "biru") : label("Belum padam", "karhutla", "merah"), k.surut ? 0 : 1), h("td", {class: "dl-kondisi", teks: k.kondisi || "–"}),
         h("td", {class: "dl-tindak"}, (k.upaya || []).length ? h("ul", null, ...k.upaya.slice(0, 4).map(u => h("li", {teks: u})), k.upaya.length > 4 ? h("li", {class: "bn-label", teks: `+${F(k.upaya.length - 4)} lainnya`}) : null) : "–"), tdv(tgl(k.terakhir), k.terakhir.replace(/-/g, ""))))));
@@ -147,7 +147,7 @@
     /* tabel utama dan peta dulu; Kelengkapan data dan Upaya menyusul sesudah frame berikut supaya tab tidak beku di HP */
     p.replaceChildren(
       ...(kal => [bagian("karhutla-peta", "pin", "Peta Pantauan", kal, wadahPeta),   // peta dan tabel dua kartu (pemilik 12 Nov 2026)
-        bagian("karhutla-kondisi", "karhutla", "Kondisi terkini", kal, h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, t))])(
+        bagian("karhutla-kondisi", "karhutla", "Kondisi terkini", kal, h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, t))])(
         belum.length ? [hl(`${F(belum.length)} kab/kota`), " masih ada api belum padam, ", hl(`${F(totBelum)} ha`), ` belum padam per ${tgl(hari)}`]
           : [hl(`${F(baris.length)} kab/kota`), ` terbakar ${kataJendela}, semuanya padam per ${tgl(hari)}`]));
     pasangTip();

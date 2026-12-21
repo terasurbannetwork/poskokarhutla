@@ -78,7 +78,7 @@
 .mj-beda{display:grid}.mj-beda-baris{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.mj-beda-baris>span:first-child{font-weight:700;min-width:8rem}
 
 /* kerangka standar staf (pemilik 26 Nov 2026): kepala situs dan panel Pusdalops hanya untuk sesi staf (data-opsional); petugas berkode tampil apa adanya */
-body:not(.mp-model-a)>.ad-top{display:none}
+body:not(.mp-model-a)>.adm-top{display:none}
 
 /* WIL-3 (RU-081) draf kaji cepat */
 .mj-draf{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin:0 0 14px;display:grid;gap:10px}

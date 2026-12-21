@@ -61,7 +61,7 @@
 .ol-atas{flex:1;display:flex;align-items:center;gap:10px;min-width:0;margin-left:12px}
 .ol-kendali{flex:1;display:flex;gap:14px;min-width:0;align-items:center}
 .ol-kendali .ol-tgl{width:170px;flex:none}
-@media (max-width:860px){.ad-top:has(.ol-atas){flex-wrap:wrap}.ol-atas{flex-basis:100%;margin-left:0}.ol-kendali{flex-wrap:wrap}.ol-seg{overflow-x:auto}}
+@media (max-width:860px){.adm-top:has(.ol-atas){flex-wrap:wrap}.ol-atas{flex-basis:100%;margin-left:0}.ol-kendali{flex-wrap:wrap}.ol-seg{overflow-x:auto}}
 .ol-atas .ol-tgl{background:oklch(100% 0 0 / .12);border-color:oklch(100% 0 0 / .24);color:#fff;color-scheme:dark;border-radius:999px;padding:7px 14px}
 .ol-atas .ol-rentang{gap:6px}.ol-atas .ol-rentang label{color:#fff;display:flex;align-items:center;gap:6px}
 .ol-seg{display:flex;gap:4px;min-width:0}

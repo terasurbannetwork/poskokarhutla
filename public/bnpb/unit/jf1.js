@@ -23,14 +23,14 @@
     });
     const status = h("p", {class: "un-jf-st", role: "status", teks: `${komp.length.toLocaleString("id-ID")} kompetensi`});
     const kotak = h("input", {type: "search", id: "jf1-q", class: "un-jf-q", placeholder: "Cari kode atau nama kompetensi", autocomplete: "off"});
-    const kosong = h("p", {class: "ad-kosong", hidden: true, teks: "Tidak ada kompetensi yang cocok."});
+    const kosong = h("p", {class: "adm-kosong", hidden: true, teks: "Tidak ada kompetensi yang cocok."});
     let gen = 0;
     const saring = (q, g) => { if (g !== gen) return; let n = 0;
       for (const d of butir) { const ok = !q || d.dataset.cari.includes(q); d.hidden = !ok; if (ok) n++; }
       status.textContent = q ? `${n.toLocaleString("id-ID")} dari ${komp.length.toLocaleString("id-ID")} kompetensi` : `${komp.length.toLocaleString("id-ID")} kompetensi`;
       kosong.hidden = n > 0; };
     kotak.addEventListener("input", () => { const q = kecil(kotak.value.trim()), g = ++gen; nanti(() => saring(q, g)); });
-    const csv = h("button", {type: "button", class: "ad-tombol kecil"}, ikon("unduh"), "Unduh CSV");
+    const csv = h("button", {type: "button", class: "adm-tombol kecil"}, ikon("unduh"), "Unduh CSV");
     csv.addEventListener("click", () => R.unduh({unduh: "kompetensi_pb.csv",
       kolom: [{k: "kode", label: "Kode"}, {k: "kompetensi", label: "Kompetensi"}, {k: "level", label: "Level"}, {k: "no", label: "Nomor"}, {k: "teks", label: "Indikator"}],
       baris: komp.flatMap(k => (k.level || []).flatMap(lv => (lv.indikator || []).map(i => ({kode: k.kode, kompetensi: k.kompetensi, level: lv.level, no: i.no, teks: i.teks}))))}));

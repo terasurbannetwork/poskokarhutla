@@ -877,7 +877,7 @@ export async function buatAdegan(wadah, {onPilih = () => {}, onLabel = () => {},
 
   /* ---- tanpa WebGL ---- */
   function fallback() {
-    const pita = document.createElement("p"); pita.className = "ad-spanduk"; pita.setAttribute("role", "status");
+    const pita = document.createElement("p"); pita.className = "adm-spanduk"; pita.setAttribute("role", "status");
     pita.textContent = "Peramban ini tidak mendukung WebGL. Diagram 2D di bawah memuat angka yang sama.";
     const diagram = document.createElement("div"), isi = document.createElement("div"); diagram.className = "sa-diagram";
     diagram.append(pita, isi); wadah.replaceChildren(diagram);

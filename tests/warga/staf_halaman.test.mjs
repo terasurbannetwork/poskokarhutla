@@ -32,16 +32,16 @@ const bikin = async (peran, wilayah = []) => {
 uji("T1: /admin/instansi untuk staf berperan memakai kerangka staf; peran lain ke Meja Pantau; tanpa sesi ke login admin; admin penuh dengan sub-nav", async () => {
   const ver = await bikin(["verifikator"]), ana = await bikin(["analis_konsesi"]), tmc = await bikin(["tmc"]);
   const a = await api("GET", "/admin/instansi", undefined, ver); assert.equal(a.s, 200);
-  assert.match(a.t, /data-staf="1" data-peran="verifikator"/); assert.match(a.t, /<span class="ad-sep staf">Staf<\/span>/); assert.doesNotMatch(a.t, /action="\/admin\/keluar"/); assert.match(a.t, /data-staf-keluar/);
-  assert.doesNotMatch(a.t, /href="\/admin\/omc"/, "menu hanya halaman yang boleh dibuka perannya"); assert.match(a.t, /href="\/admin\/laporan-karhutla"/); assert.doesNotMatch(a.t, /class="ad-sub"/);
+  assert.match(a.t, /data-staf="1" data-peran="verifikator"/); assert.match(a.t, /<span class="adm-sep staf">Staf<\/span>/); assert.doesNotMatch(a.t, /action="\/admin\/keluar"/); assert.match(a.t, /data-staf-keluar/);
+  assert.doesNotMatch(a.t, /href="\/admin\/omc"/, "menu hanya halaman yang boleh dibuka perannya"); assert.match(a.t, /href="\/admin\/laporan-karhutla"/); assert.doesNotMatch(a.t, /class="adm-sub"/);
   const k = await api("GET", "/admin/posko", undefined, ana); assert.equal(k.s, 200); assert.match(k.t, /href="\/admin\/posko"/);
   const man = async (j, h = {}) => { const r = await U.mf.dispatchFetch("http://bnpb.lokal" + j, {headers: h, redirect: "manual"}); await r.text(); return {s: r.status, h: r.headers}; };
   const t = await man("/admin/instansi", tmc); assert.equal(t.s, 303); assert.equal(t.h.get("location"), "/admin/pantau", "staf tanpa peran cocok tidak dilempar ke login admin");
   const an = await man("/admin/instansi"); assert.equal(an.s, 303); assert.match(an.h.get("location"), /\/masuk/);
-  const ad = await api("GET", "/admin/instansi", undefined, ADMIN); assert.equal(ad.s, 200); assert.match(ad.t, /<span class="ad-sep">Admin<\/span>/);
+  const ad = await api("GET", "/admin/instansi", undefined, ADMIN); assert.equal(ad.s, 200); assert.match(ad.t, /<span class="adm-sep">Admin<\/span>/);
   /* satu menu (pemilik 26 Nov 2026): kerangka admin tanpa sub-nav grup, panel kiri = menu Pusdalops (menu_pusdalops.js) */
-  assert.doesNotMatch(ad.t, /class="ad-sub"/); assert.match(ad.t, /\/bnpb\/menu_pusdalops\.js/); assert.match(a.t, /\/bnpb\/menu_pusdalops\.js/);
-  const pa = await api("GET", "/admin/pantau", undefined, ver); assert.match(pa.t, /ad-sep staf/); assert.match(pa.t, /\/inti\/format\.js/);
+  assert.doesNotMatch(ad.t, /class="adm-sub"/); assert.match(ad.t, /\/bnpb\/menu_pusdalops\.js/); assert.match(a.t, /\/bnpb\/menu_pusdalops\.js/);
+  const pa = await api("GET", "/admin/pantau", undefined, ver); assert.match(pa.t, /adm-sep staf/); assert.match(pa.t, /\/inti\/format\.js/);
   const omc = await api("GET", "/admin/omc", undefined, tmc); assert.equal(omc.s, 200); assert.match(omc.t, /data-masuk="1"/);
   /* halaman Ruang Koordinasi lain: staf tanpa peran yang cocok ke Meja Pantau, anonim ke login admin (bukan kerangka kosong) */
   for (const [j, boleh, tolak] of [["/admin/omc", tmc, ver], ["/admin/inventaris", ver, tmc]]) { assert.equal((await api("GET", j, undefined, boleh)).s, 200, j); const sal = await man(j, tolak); assert.equal(sal.s, 303, j); assert.equal(sal.h.get("location"), "/admin/pantau", j + " peran tak cocok"); const an2 = await man(j); assert.equal(an2.s, 303, j); assert.match(an2.h.get("location"), /\/masuk/, j + " anonim"); }

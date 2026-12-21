@@ -36,5 +36,5 @@ test("kepatuhan CSP dan aturan layar: tanpa inline, on*=, gaya inline, localStor
   assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ""), /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/, "literal warna");
   assert.doesNotMatch(css, /font-size:\s*[\d.]+px/);
   assert.match(js, /history\.replaceState/);
-  assert.match(html, /<header class="ad-top">/);
+  assert.match(html, /<header class="adm-top">/);
 });

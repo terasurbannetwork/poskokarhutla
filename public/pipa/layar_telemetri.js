@@ -76,7 +76,7 @@ export function ringkasPerJam(seri, kini) {
 }
 export function tabelSeriHtml(baris, satuan) {
   const sel = (label, isi, n) => `<td${n ? ' class="n"' : ""} data-label="${label}">${isi}</td>`;
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Ringkasan per jam, 24 jam terakhir</caption><thead><tr>${["Jam WIB", "Bacaan", "Terkecil", "Terbesar", "Rata-rata", "Di luar rentang"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead>
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Ringkasan per jam, 24 jam terakhir</caption><thead><tr>${["Jam WIB", "Bacaan", "Terkecil", "Terbesar", "Rata-rata", "Di luar rentang"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead>
     <tbody>${baris.map(b => `<tr>${sel("Jam WIB", `${esc(jamMenit(b.dari))} sampai ${esc(jamMenit(b.sampai))}`)}${sel("Bacaan", fmt(b.n), 1)}${sel("Terkecil", angka(b.min, satuan), 1)}${sel("Terbesar", angka(b.maks, satuan), 1)}${sel("Rata-rata", angka(b.rerata, satuan), 1)}${sel("Di luar rentang", fmt(b.n_mutu2), 1)}</tr>`).join("")}</tbody></table></div>`;
 }
 
@@ -119,8 +119,8 @@ export const acuanDariAlarm = (alarm, perangkatId, satuan) => alarm.filter(a => 
 const td = (label, isi, n) => `<td${n ? ' class="n"' : ""} data-label="${label}">${isi}</td>`;
 export function barisPerangkatHtml(p, {kini, dipilih = false}) {
   const nama = ada(TAG_PID, p.tag) ? TAG_PID[p.tag].nama : "";
-  return `<tr>${td("Tag", `<button type="button" class="ad-chip" data-pilih="${esc(p.id)}" aria-pressed="${dipilih}"${nama ? ` title="${esc(nama)}"` : ""}>${esc(p.tag)}</button>`)}${td("Kit", esc(p.kit_kode ?? p.kit_id ?? "–"))}${td("Jenis", esc(JENIS[p.jenis] ?? p.jenis ?? "–"))}`
-    + `${td("Terakhir terlihat", p.terakhir == null ? "belum pernah" : `${waktuTag(p.terakhir)} <span class="ad-catat">${esc(lalu(p.terakhir, kini))}</span>`)}${td("Nilai terakhir", esc(p.terakhir == null ? "–" : angka(p.nilai_terakhir, p.satuan)), 1)}${td("Mutu", pilMutu(p.terakhir == null ? null : p.mutu_terakhir))}${td("Aktif", p.aktif ? pilStatus("aktif", "aktif") : pilStatus("dicabut", "dicabut"))}</tr>`;
+  return `<tr>${td("Tag", `<button type="button" class="adm-chip" data-pilih="${esc(p.id)}" aria-pressed="${dipilih}"${nama ? ` title="${esc(nama)}"` : ""}>${esc(p.tag)}</button>`)}${td("Kit", esc(p.kit_kode ?? p.kit_id ?? "–"))}${td("Jenis", esc(JENIS[p.jenis] ?? p.jenis ?? "–"))}`
+    + `${td("Terakhir terlihat", p.terakhir == null ? "belum pernah" : `${waktuTag(p.terakhir)} <span class="adm-catat">${esc(lalu(p.terakhir, kini))}</span>`)}${td("Nilai terakhir", esc(p.terakhir == null ? "–" : angka(p.nilai_terakhir, p.satuan)), 1)}${td("Mutu", pilMutu(p.terakhir == null ? null : p.mutu_terakhir))}${td("Aktif", p.aktif ? pilStatus("aktif", "aktif") : pilStatus("dicabut", "dicabut"))}</tr>`;
 }
 export const urutPerangkat = daftar => [...daftar].sort((a, b) => (b.aktif ? 1 : 0) - (a.aktif ? 1 : 0) || String(a.kit_kode ?? a.kit_id).localeCompare(String(b.kit_kode ?? b.kit_id)) || String(a.tag).localeCompare(String(b.tag)));
 export function pilihAwal(daftar) {
@@ -132,16 +132,16 @@ export function pilihAwal(daftar) {
 /* ---------- alarm ---------- */
 const siapaTutup = o => !o ? "–" : String(o).startsWith("perangkat:") ? "otomatis, perangkat pulih" : String(o).startsWith("staf:") ? "staf" : "admin";
 export function alarmHtml(daftar, perMap, {peran, kini, aktif}) {
-  if (!daftar.length) return `<p class="ad-kosong">${aktif ? "Tidak ada alarm aktif." : "Belum ada riwayat alarm."}</p>`;
+  if (!daftar.length) return `<p class="adm-kosong">${aktif ? "Tidak ada alarm aktif." : "Belum ada riwayat alarm."}</p>`;
   const bisaTutup = aktif && (peran === "W" || peran === "M");
   const kepala = ["Alarm", "Perangkat", "Nilai", "Ambang", aktif ? "Sejak" : "Mulai", ...(aktif ? (bisaTutup ? ["Aksi"] : []) : ["Ditutup"])];
   const baris = daftar.map(a => {
     const p = perMap.get(a.perangkat_id), sat = p?.satuan;
     return `<tr>${td("Alarm", pilStatus(aktif ? "hilang" : "pensiun", labelKode(a.kode)))}${td("Perangkat", esc(p ? `${p.tag}, ${p.kit_kode ?? p.kit_id}` : "perangkat tak dikenal"))}${td("Nilai", esc(angka(a.nilai, sat)), 1)}${td("Ambang", esc(angka(a.ambang, sat)), 1)}`
-      + `${td(aktif ? "Sejak" : "Mulai", aktif ? `sejak ${waktuTag(a.mulai)} <span class="ad-catat">${esc(lalu(a.mulai, kini))}</span>` : waktuTag(a.mulai))}`
-      + (aktif ? (bisaTutup ? td("Aksi", `<button type="button" class="ad-tombol" data-tutup="${esc(a.id)}">Tutup alarm</button>`) : "") : td("Ditutup", `ditutup ${waktuTag(a.ditutup)} oleh ${esc(siapaTutup(a.ditutup_oleh))}`)) + `</tr>`;
+      + `${td(aktif ? "Sejak" : "Mulai", aktif ? `sejak ${waktuTag(a.mulai)} <span class="adm-catat">${esc(lalu(a.mulai, kini))}</span>` : waktuTag(a.mulai))}`
+      + (aktif ? (bisaTutup ? td("Aksi", `<button type="button" class="adm-tombol" data-tutup="${esc(a.id)}">Tutup alarm</button>`) : "") : td("Ditutup", `ditutup ${waktuTag(a.ditutup)} oleh ${esc(siapaTutup(a.ditutup_oleh))}`)) + `</tr>`;
   });
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">${aktif ? "Alarm aktif" : "Riwayat alarm"}</caption><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris.join("")}</tbody></table></div>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">${aktif ? "Alarm aktif" : "Riwayat alarm"}</caption><thead><tr>${kepala.map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris.join("")}</tbody></table></div>`;
 }
 
 /* ---------- form daftar perangkat (DT 4.3 POST /api/sippa/perangkat, hanya moderator) ---------- */
@@ -173,7 +173,7 @@ export function badanPerangkat(f) {
 export function tokenHtml(token) {
   if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) throw new Error("token tidak sah");
   return `<div class="sp-kode-sekali"><p class="sp-peringatan" role="alert">Salin token ini sekarang; token tidak bisa ditampilkan lagi. Yang tersimpan hanya sidik jarinya.</p>
-    <input readonly value="${token}" aria-label="Token perangkat" data-token><button type="button" class="ad-tombol" data-salin>Salin token</button></div>`;
+    <input readonly value="${token}" aria-label="Token perangkat" data-token><button type="button" class="adm-tombol" data-salin>Salin token</button></div>`;
 }
 
 /* ---------- jaringan ---------- */
@@ -183,7 +183,7 @@ export const jalurTutup = id => `/api/sippa/alarm-tutup/${id16(id)}`;
 
 /* ---------- DOM ---------- */
 const el = (tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; };
-const kotakGalat = daftar => { const e = el("div", "ad-galat"); e.setAttribute("role", "alert"); const ul = el("ul"); daftar.forEach(g => ul.append(el("li", "", g))); e.append(ul); return e; };
+const kotakGalat = daftar => { const e = el("div", "adm-galat"); e.setAttribute("role", "alert"); const ul = el("ul"); daftar.forEach(g => ul.append(el("li", "", g))); e.append(ul); return e; };
 const kartu = (ey, judul, isi, kaki) => `<article class="ex"><header class="ex-hd"><span class="ex-ey">${esc(ey)}</span><div class="ex-jd"><h3>${esc(judul)}</h3></div></header><div class="ex-bd">${isi}</div><footer class="ex-ft">${kaki}</footer></article>`;
 
 let ctrl = null, dialogTerbuka = null;
@@ -207,14 +207,14 @@ function dialogDaftar(kitList, sesudahTutup) {
   const tagOpsi = Object.entries(TAG_PID).map(([t, d]) => `<option value="${esc(t)}">${esc(t)} ${esc(d.nama)}</option>`).join("");
   f.innerHTML = `<label>Kit <select name="kit_id">${kitList.length ? kitList.map(k => `<option value="${esc(k.id)}">${esc(k.kode)}</option>`).join("") : '<option value="">Belum ada kit</option>'}</select></label>
     <label>Tag P&amp;ID <select name="tag">${tagOpsi}</select></label>
-    <p class="ad-catat" data-turunan></p>
+    <p class="adm-catat" data-turunan></p>
     <label data-kedalaman hidden>Kedalaman node, cm <select name="kedalaman_cm"><option value="">Belum diisi</option>${KEDALAMAN.map(k => `<option value="${k}">${fmt(k)}</option>`).join("")}</select></label>
     <label>Batas sah minimum, boleh kosong <input name="min_sah" inputmode="decimal"></label>
     <label>Batas sah maksimum, boleh kosong <input name="maks_sah" inputmode="decimal"></label>
     <label>Interval kirim, detik (10 sampai 3.600) <input name="interval_s" inputmode="numeric" value="60"></label>
     <label>Kunci bentuk datar paket pemilik, boleh kosong <input name="tag_datar" maxlength="20" placeholder="T03_50cm_C"></label>
     <label><input type="checkbox" name="beri_token"> Beri token untuk perangkat ini (gateway selalu bertoken)</label>
-    <div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama">Daftarkan perangkat</button></div>`;
+    <div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama">Daftarkan perangkat</button></div>`;
   const d = bukaDialog("Daftar perangkat", f);
   if (sesudahTutup) d.addEventListener("close", sesudahTutup);
   const turunan = () => {
@@ -249,7 +249,7 @@ export async function pasang(akar, konteks) {
   lepas(); ctrl = new AbortController();
   const sinyal = ctrl.signal, peran = peranKlien(document.body?.dataset);
   const st = {perangkat: [], alarm: [], kit: [], dipilih: null, kini: Date.now(), seri: null};
-  akar.innerHTML = `<h1 class="sp-judul">Telemetri</h1>${peran === "M" ? '<div class="sp-aksi"><button type="button" class="ad-tombol utama" data-daftar>+ Daftar perangkat</button></div>' : ""}<div id="sp-tel-isi"></div>`;
+  akar.innerHTML = `<h1 class="sp-judul">Telemetri</h1>${peran === "M" ? '<div class="sp-aksi"><button type="button" class="adm-tombol utama" data-daftar>+ Daftar perangkat</button></div>' : ""}<div id="sp-tel-isi"></div>`;
   const isi = akar.querySelector("#sp-tel-isi");
   const perMap = () => new Map(st.perangkat.map(p => [p.id, p]));
   const perData = () => st.perangkat.reduce((m, p) => p.terakhir != null && (m == null || p.terakhir > m) ? p.terakhir : m, null);
@@ -287,9 +287,9 @@ export async function pasang(akar, konteks) {
     if (sinyal.aborted) return;
     if (!st.perangkat.length) { isi.replaceChildren(kosong("Belum ada perangkat terdaftar. Telemetri dipasang mulai 2027 (§6.6).")); konteks.setPer?.(null); return; }
     const urut = urutPerangkat(st.perangkat), per = perData();
-    isi.innerHTML = `<div class="sp-kisi"><div><div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Perangkat telemetri</caption><thead><tr>${["Tag", "Kit", "Jenis", "Terakhir terlihat", "Nilai terakhir", "Mutu", "Aktif"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead>
+    isi.innerHTML = `<div class="sp-kisi"><div><div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Perangkat telemetri</caption><thead><tr>${["Tag", "Kit", "Jenis", "Terakhir terlihat", "Nilai terakhir", "Mutu", "Aktif"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead>
       <tbody>${urut.map(p => barisPerangkatHtml(p, {kini: st.kini, dipilih: p.id === st.dipilih})).join("")}</tbody></table></div>
-      <p class="ad-catat sp-sumber">Sumber: pendaftaran perangkat dan pesan telemetri gateway, ${perTeks(per)}. Nilai terakhir bermutu 2 tetap tampil dan berlabel.</p></div>
+      <p class="adm-catat sp-sumber">Sumber: pendaftaran perangkat dan pesan telemetri gateway, ${perTeks(per)}. Nilai terakhir bermutu 2 tetap tampil dan berlabel.</p></div>
       <div id="sp-tel-grafik"></div><div class="sp-kisi" id="sp-tel-alarm"></div></div>`;
     gambarAlarm();
   };

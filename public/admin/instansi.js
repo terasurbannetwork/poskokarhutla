@@ -48,8 +48,8 @@
   let tab = TABS.some(([k]) => k === tabHash) ? tabHash : TABS[0][0], sorotId = TABS.some(([k]) => k === tabHash) ? sorotHash : null, filter = {jenis: "", prov: "", status: "", hal: 0}, hasilBuat = [], pesanAkhir = null;
 
   function kerangka() {
-    app.innerHTML = `<nav class="ad-tabs" aria-label="Akun Instansi">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</nav>
-      <p id="aiPesan" class="ai-pesan" role="status"></p><div id="aiIsi" class="ai-isi db-tumpuk"><p class="ad-redup">Memuat…</p></div>`;
+    app.innerHTML = `<nav class="adm-tabs" aria-label="Akun Instansi">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</nav>
+      <p id="aiPesan" class="ai-pesan" role="status"></p><div id="aiIsi" class="ai-isi db-tumpuk"><p class="adm-redup">Memuat…</p></div>`;
     if (pesanAkhir) pesanTeks(...pesanAkhir);
   }
   async function muat() {
@@ -64,7 +64,7 @@
       <p class="ai-meta">Username ${esc(a.username)}, dikirim ${jam(a.dikirim)}</p>
       ${pemda(a) ? `<div class="ai-profil" data-profil-akun="${esc(a.id)}"></div>` : `<dl class="ai-data"><div><dt>Nama</dt><dd>${esc(v.nama)}</dd></div><div><dt>Pangkat</dt><dd>${esc(v.pangkat || "tanpa pangkat")}</dd></div><div><dt>NIP atau NRP</dt><dd>${esc(v.nip)}</dd></div><div><dt>Jabatan</dt><dd>${esc(v.jabatan)}</dd></div>
         <div><dt>Unit</dt><dd>${esc(v.unit)}</dd></div><div><dt>Email</dt><dd>${esc(v.email)}</dd></div><div><dt>WhatsApp</dt><dd>${esc(v.wa)}</dd></div>${v.telepon_kantor ? `<div><dt>Telepon kantor</dt><dd>${esc(v.telepon_kantor)}</dd></div>` : ""}</dl>`}
-      <div class="ai-doks"><a class="ad-tombol kecil" href="${API}/surat/${esc(a.id)}" target="_blank" rel="noopener">Buka surat tugas atau SK</a><a href="${API}/kartu/${esc(a.id)}" target="_blank" rel="noopener"><img src="${API}/kartu/${esc(a.id)}" alt="Kartu pegawai ${esc(v.nama)}" loading="lazy"></a></div>
+      <div class="ai-doks"><a class="adm-tombol kecil" href="${API}/surat/${esc(a.id)}" target="_blank" rel="noopener">Buka surat tugas atau SK</a><a href="${API}/kartu/${esc(a.id)}" target="_blank" rel="noopener"><img src="${API}/kartu/${esc(a.id)}" alt="Kartu pegawai ${esc(v.nama)}" loading="lazy"></a></div>
       <div class="db-aksi">${ikS("cek", "Setujui", {"data-akun": "setuju"})}${ikS("tutup", "Tolak dengan alasan", {"data-akun": "tolak"}, "bahaya")}${ikS("cabut", "Cabut", {"data-akun": "cabut"}, "bahaya")}</div></article>`; };
   async function tampilValidasi() {
     const d = await ambil(`${API}/antrean`, "Akun instansi");
@@ -78,7 +78,7 @@
   async function tampilAkun() {
     document.getElementById("aiIsi").innerHTML = `<div id="aiUbin"></div>` + kartuS("akun", "Buat akun massal", "Akun", `<p class="ai-meta">Membuat semua akun BPBD yang belum ada (provinsi, kabupaten, dan kota; Polri dan TNI tidak ikut) bertahap 100 per permintaan. Akun yang sudah ada dilewati,
       jadi aman diulang. Sandi hanya tampil sekali dan masuk ke berkas CSV yang diunduh di peramban ini, jangan menutup halaman sebelum selesai. Sandi di CSV hanya sandi AWAL: BPBD WAJIB membuat sandi baru yang tidak diketahui admin saat pertama masuk, lalu mendaftarkan 3 PIC.</p>
-      <div class="ai-aksi"><button class="ad-tombol utama" id="aiBuat">Buat akun yang belum ada</button><button class="ad-tombol" id="aiCsv" ${hasilBuat.length ? "" : "disabled"}>Unduh CSV (${num(hasilBuat.length)} akun)</button></div><p id="aiProgres" class="ai-meta"></p>`)
+      <div class="ai-aksi"><button class="adm-tombol utama" id="aiBuat">Buat akun yang belum ada</button><button class="adm-tombol" id="aiCsv" ${hasilBuat.length ? "" : "disabled"}>Unduh CSV (${num(hasilBuat.length)} akun)</button></div><p id="aiProgres" class="ai-meta"></p>`)
       + kartuS("akun", "Daftar akun", "Instansi", `<div class="ai-bar"><label>Jenis<select id="aiFJenis">${opsi(JENIS, filter.jenis, "Semua")}</select></label><label>Provinsi<select id="aiFProv">${opsi(PROV, filter.prov, "Semua")}</select></label>
       <label>Status<select id="aiFStatus">${opsi(STATUS, filter.status, "Semua")}</select></label></div><div id="aiTabel" aria-live="polite"></div>`);
     return muatAkun(true);
@@ -91,7 +91,7 @@
     const baris = d.akun.map(a => `<tr data-id="${esc(a.id)}"><td><b>${esc(a.username)}</b>${dum(a)}</td><td>${esc(JENIS[a.jenis])}</td><td>${esc(a.wilayah)}</td><td>${pil(STATUS[a.status], WARNA[a.status])}${a.wajib_ganti && a.status === "aktif" ? " " + pil("Belum ganti sandi", "kuning") : ""}</td>
       <td>${esc(a.verifikasi.nama || "-")}</td><td><div class="db-aksi">${ikS("lihat", "Rincian " + a.username, {"data-rincianakun": "1"})}${a.status === "dicabut" ? "" : ikS("cabut", "Cabut " + a.username, {"data-akun": "cabut"}, "bahaya")}${ikS("kunci", "Reset sandi " + a.username, {"data-akun": "reset"})}</div></td></tr>`);
     w.innerHTML = `${tabel(["Username", "Jenis", "Wilayah", "Status", "Wakil", "Aksi"], baris, "Belum ada akun. Tekan Buat akun yang belum ada.")}
-      <div class="ai-aksi"><button class="ad-tombol kecil" data-hal="-1" ${filter.hal ? "" : "disabled"}>Sebelumnya</button><span class="ai-meta">Halaman ${filter.hal + 1}, ${num(d.total)} akun</span><button class="ad-tombol kecil" data-hal="1" ${(filter.hal + 1) * 50 < d.total ? "" : "disabled"}>Berikutnya</button></div><div id="aiRincianAkun"></div>`;
+      <div class="ai-aksi"><button class="adm-tombol kecil" data-hal="-1" ${filter.hal ? "" : "disabled"}>Sebelumnya</button><span class="ai-meta">Halaman ${filter.hal + 1}, ${num(d.total)} akun</span><button class="adm-tombol kecil" data-hal="1" ${(filter.hal + 1) * 50 < d.total ? "" : "disabled"}>Berikutnya</button></div><div id="aiRincianAkun"></div>`;
     w.removeAttribute("aria-busy");
   }
   /* chrome urgent (nonaktif, aria-busy, "Memuat…"), lalu muat sesudah satu frame tercat */
@@ -103,7 +103,7 @@
   }
   async function rincianAkunAdmin(id) {
     const w = document.getElementById("aiRincianAkun"); if (!w) return;
-    w.innerHTML = `<p class="ad-redup">Memuat…</p>`;
+    w.innerHTML = `<p class="adm-redup">Memuat…</p>`;
     const d = await ambil(`${API}/akun/${id}`), v = d.akun.verifikasi, AKSI = {setuju: "Disetujui", tolak: "Ditolak", cabut: "Dicabut", reset: "Sandi direset", ganti_sandi: "Sandi diganti pengguna", buat_massal: "Dibuat massal", terima_usulan: "Usulan kontak diterima", tolak_usulan: "Usulan kontak ditolak"};
     w.innerHTML = `<div class="ai-kartu"><div class="ai-kepala"><b>${esc(d.akun.username)}</b>${pil(STATUS[d.akun.status], WARNA[d.akun.status])}</div>
       <p class="ai-meta">${esc(d.akun.wilayah)}${v.nama ? `<br>${esc(v.nama)}, NIP/NRP ${esc(v.nip)}, ${esc(v.jabatan)}, ${esc(v.unit)}<br>${esc(v.email)}, WhatsApp ${esc(v.wa)}` : "<br>Belum mengisi verifikasi"}</p>
@@ -139,7 +139,7 @@
     ${Array.isArray(r.alat) && r.alat.length ? `<b>Alat</b><ul>${r.alat.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${Array.isArray(r.bara_cm) && r.bara_cm.length === 3 ? `<p>Perkiraan kedalaman bara ${r.bara_cm.map(x => num(x)).join(", ")} cm (rendah, tengah, tinggi)</p>` : ""}${r.catatan ? `<p>${esc(r.catatan)}</p>` : ""}</div>`;
   async function tampilPantau() {
     const d = await ambil(`${API}/pantau${bcPantau ? "?bencana=" + encodeURIComponent(bcPantau) : ""}`, "Akun instansi");
-    const chip = (id, nama, n) => `<button type="button" class="ad-tombol kecil" data-bcf="${esc(id)}" aria-pressed="${bcPantau === id}">${esc(nama)} <b>${num(n)}</b></button>`;
+    const chip = (id, nama, n) => `<button type="button" class="adm-tombol kecil" data-bcf="${esc(id)}" aria-pressed="${bcPantau === id}">${esc(nama)} <b>${num(n)}</b></button>`;
     const chips = d.bencana.length > 1 ? `<div class="ai-aksi ai-chip" role="group" aria-label="Jenis bencana">${chip("", "Semua", d.bencana.reduce((a, b) => a + b.n, 0))}${d.bencana.map(b => chip(b.id, b.nama, b.n)).join("")}</div>` : "";
     const prov = d.provinsi.map(p => `<article class="ai-prov${p.terlambat ? " telat" : ""}"><div class="ai-kepala"><b>${esc(p.nama)}</b>${p.terlambat ? pil(num(p.terlambat) + " terlambat", "merah") : pil("Tepat waktu", "hijau")}</div>
       <div class="ai-angka"><b>${num(p.aktif)}</b><span>tugas aktif</span></div>
@@ -150,7 +150,7 @@
       <div class="ai-angka merah"><b>${fmt.durasi(Date.now() - t.tenggat)}</b><span>melewati batas</span></div>
       <p class="ai-meta">${esc(t.ciri || "")}</p>${t.padam && window.Tugaskan ? `<p class="ai-meta">${window.Tugaskan.padamPil({padam: t.padam})} ${esc(t.padam.label)}</p>` : ""}
       <p class="ai-meta">Tugas dibuat ${jam(t.dibuat)}, batas ${jam(t.tenggat)}</p>
-      <div class="ai-tagih">${t.dummy ? `<span class="ai-meta">Data contoh: tidak ada tautan tagih.</span>` : t.tagih.length ? t.tagih.map(x => `<a class="ad-tombol utama" href="${esc(x.tautan)}" target="_blank" rel="noopener" title="${esc(x.untuk)}"><b>${ik("kontak")}${x.jenis === "wakil" ? "Tagih wakil" : "Tagih PIC"}</b><small>${esc(x.nama ?? x.untuk)}</small></a>`).join("") : `<span class="ai-meta">Belum ada nomor WhatsApp yang bisa ditagih.</span>`}
+      <div class="ai-tagih">${t.dummy ? `<span class="ai-meta">Data contoh: tidak ada tautan tagih.</span>` : t.tagih.length ? t.tagih.map(x => `<a class="adm-tombol utama" href="${esc(x.tautan)}" target="_blank" rel="noopener" title="${esc(x.untuk)}"><b>${ik("kontak")}${x.jenis === "wakil" ? "Tagih wakil" : "Tagih PIC"}</b><small>${esc(x.nama ?? x.untuk)}</small></a>`).join("") : `<span class="ai-meta">Belum ada nomor WhatsApp yang bisa ditagih.</span>`}
       ${ikS("lihat", "Rincian tugas", {"data-rincian": "1"})}</div><div class="ai-rincian"></div></article>`);   // tab Pantau hanya tampil untuk admin dan staf pusdalops; rincian terbuka untuk P_VALIDASI (keputusan pemilik 21 Okt 2026)
     const aktifTot = d.provinsi.reduce((a, p) => a + p.aktif, 0);
     return ubinS({ikon: "peta", label: "Tugas aktif", nilai: num(aktifTot), ket: `${num(d.provinsi.length)} provinsi`}, {ikon: "waspada", label: "Tugas terlambat", nilai: num(d.terlambat.length), ket: "melewati batas", warna: d.terlambat.length ? "merah" : ""},
@@ -182,7 +182,7 @@
       ${i.kedalaman_bara_cm != null ? ` Kedalaman bara terukur ${num(i.kedalaman_bara_cm)} cm.` : ""}${i.lahan_teramati ? ` Lahan ${esc(i.lahan_teramati)}.` : ""}${rinciAdm(i.rinci)}
       ${i.jarak_km != null ? ` Jarak ke pusat cluster ${num(i.jarak_km)} km${i.jauh ? " (jauh, lebih dari 5 km)" : ""}.` : ""}${i.gps_curiga ? ` ${pil("GPS curiga", "merah")} ${esc(i.gps_curiga)}` : ""}</p>`).join("") : `<p class="ai-meta">Belum ada isian.</p>`)
       + galeri(d.media) + (d.usulan.length ? `<p class="ai-meta">Usulan kontak PT: ${d.usulan.map(u => `${esc(u.nama_pt)} (${esc(u.status)})`).join(", ")}</p>` : "");
-    if (d.tugas.status === "buka" && d.tugas.bencana && d.tugas.bencana !== "karhutla") wadah.insertAdjacentHTML("beforeend", `<div class="ai-aksi"><button class="ad-tombol bahaya" data-selesai="${esc(d.tugas.id)}">Tutup tugas ${esc(d.tugas.bencana_nama.toLowerCase())} ini</button></div>`);   // karhutla ditutup lewat laporan padam + satelit
+    if (d.tugas.status === "buka" && d.tugas.bencana && d.tugas.bencana !== "karhutla") wadah.insertAdjacentHTML("beforeend", `<div class="ai-aksi"><button class="adm-tombol bahaya" data-selesai="${esc(d.tugas.id)}">Tutup tugas ${esc(d.tugas.bencana_nama.toLowerCase())} ini</button></div>`);   // karhutla ditutup lewat laporan padam + satelit
     if (window.KartuApi) window.KartuApi.pasang(wadah.querySelector(".kp-wadah"), d.tugas, d.kartu ?? d.tugas.kartu ?? null);
     if (T) T.pasangAdmin(d.tugas, wadah.querySelector(".tg-adm"));   // posisi terakhir dan jejak, baca saja
   }
@@ -203,7 +203,7 @@
 
   /* ---- dummy (DUMMY.md): 🧪 isi seluruh rantai halaman ini, 🧹 hapus semua dummy ---- */
   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: ganti `false && ` jadi kosong di baris berikut
-  if (false && !window.Admin.staf) aksiJudul.innerHTML = '<button class="ad-tombol ad-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="ad-tombol ad-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
+  if (false && !window.Admin.staf) aksiJudul.innerHTML = '<button class="adm-tombol adm-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="adm-tombol adm-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
   aksiJudul.addEventListener("click", async e => {
     const d = e.target.closest("[data-dummy]"); if (!d) return;
     if (d.dataset.dummy === "hapus" && !confirm("Hapus SEMUA data dummy instansi (akun, tugas, isian, usulan contoh)? Data asli tidak tersentuh.")) return;
@@ -220,7 +220,7 @@
     if (t.dataset.pf && await window.AdminProfil.klik(t, pesanTeks)) return;   // setuju, cabut, atur ulang PIN, buka kunci, tampilkan data pribadi, log
     if (t.dataset.tab) {   // chrome urgent (tombol aktif, aria-busy, "Memuat…"), isi tab menyusul sesudah satu frame; hanya #aiIsi yang diganti
       tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); for (const b of app.querySelectorAll("[data-tab]")) b.setAttribute("aria-pressed", String(b.dataset.tab === tab)); document.getElementById("aiPesan").textContent = "";
-      const isi = document.getElementById("aiIsi"); isi.setAttribute("aria-busy", "true"); isi.innerHTML = `<p class="ad-redup">Memuat…</p>`; return sesudahCat(muat);
+      const isi = document.getElementById("aiIsi"); isi.setAttribute("aria-busy", "true"); isi.innerHTML = `<p class="adm-redup">Memuat…</p>`; return sesudahCat(muat);
     }
     if (t.classList.contains("db-saring") && tab === "akun") {   // ubin status: tanda aktif seketika, daftar menyusul sesudah satu frame
       filter.status = filter.status === t.dataset.saring ? "" : t.dataset.saring; filter.hal = 0;

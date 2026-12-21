@@ -2,7 +2,7 @@
    Warna hanya dari token public/inti/tema.css dan inti/dasbor_token.css (gerbang token warna); huruf dari --fs-* atau rem (gerbang tipografi). */
 /* kepala situs tetap kelihatan saat digulir (pemilik 18 Des 2026); panel kiri dasbor.css sudah memberi jarak 70px untuk kepala ini */
 :root{color-scheme:light}
-/* kepala situs bernama kp-*, bukan ad-*: pemblokir iklan menyembunyikan .ad-top dan .ad-logo (pemilik 19 Des: header hilang di peramban biasa, muncul di incognito) */
+/* kepala situs bernama kp-*, bukan ad-*: pemblokir iklan menyembunyikan .adm-top dan .adm-logo (pemilik 19 Des: header hilang di peramban biasa, muncul di incognito) */
 .kp-kepala{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--gradien);color:var(--on-head);box-shadow:0 6px 18px -10px color-mix(in srgb,var(--head-bg) 60%,transparent)}
 .kp-logo{display:inline-flex;align-items:center;gap:10px;color:var(--on-head);text-decoration:none;font:800 0.9375rem var(--display);letter-spacing:-.01em}
 .kp-logo img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--on-head) 25%,transparent)}

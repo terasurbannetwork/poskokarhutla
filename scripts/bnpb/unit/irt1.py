@@ -34,9 +34,9 @@ HARI_TPTD = 730   # 2 tahun
 KOLOM = ("sumber", "no_lhp", "tgl_lhp", "unit", "ringkas", "status")
 TARGET = "BPK 75%, APIP 46% sampai 70%"
 CSS = [os.path.join(AKAR, "public", "inti", f) for f in ("tema.css", "kartu.css")]
-CSS_TABEL = (".ad-tabel{width:100%;border-collapse:collapse;font-size:var(--fs-2,13px)}"
-             ".ad-tabel th{background:var(--head-bg);color:var(--on-head,#fff);padding:8px 10px;text-align:center}"
-             ".ad-tabel td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}.ad-tabel td.n{text-align:right}"
+CSS_TABEL = (".adm-tabel{width:100%;border-collapse:collapse;font-size:var(--fs-2,13px)}"
+             ".adm-tabel th{background:var(--head-bg);color:var(--on-head,#fff);padding:8px 10px;text-align:center}"
+             ".adm-tabel td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}.adm-tabel td.n{text-align:right}"
              ".ex-tabel{overflow-x:auto}body{margin:0;padding:20px;background:var(--paper)}")
 
 
@@ -111,7 +111,7 @@ def html_kartu(baris, buang, hari_ini):
             '<section class="ex ex-std" id="irt1-umur" aria-labelledby="irt1-umur-j"><header class="ex-hd"><div class="ex-pl">'
             '<span class="ex-ey">Umur TLHP</span><span class="bn-pil">Hitungan kita</span><span class="bn-pil">Saran, bukan penetapan</span></div>'
             f'<div class="ex-jd"><h3 id="irt1-umur-j">Papan umur rekomendasi per unit</h3></div></header><div class="ex-bd">{ring}'
-            f'<div class="ex-tabel" role="region" tabindex="0" aria-labelledby="irt1-umur-j"><table class="ad-tabel"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
+            f'<div class="ex-tabel" role="region" tabindex="0" aria-labelledby="irt1-umur-j"><table class="adm-tabel"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
             f'<p>Per {hari_ini.strftime("%d-%m-%Y")}. Asumsi: 60 hari untuk rekomendasi APIP adalah tafsir kita.</p></div></section></body></html>')
 
 

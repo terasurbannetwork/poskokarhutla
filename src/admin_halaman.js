@@ -61,17 +61,17 @@ const butirReg = e => { const k = kunciHal(e); return [k || e.rute, k ? HAL[k][0
 const navReg = ctx => grupNav(ctx).map(g => [g.nama, IKON_GRUP[g.id] || "📋", g.butir.map(butirReg)]);
 /* Nav atas berkelompok (pemilik, 3 Nov 2026): tautan sejenis disatukan dalam satu menu tarik-turun seperti Direktori dan Dalops.
    Butir: [k, ikon, label, href]. Kelompok berisi satu butir tampil sebagai tautan biasa. <details name> = hanya satu menu terbuka, tanpa JS (CSP). */
-const butirNav = ([k, ik, l, href], kini) => `<a href="${href}" ${kini(k) ? 'aria-current="page"' : ""}>${ik} ${esc(l)}${k === "pesan" ? '<b class="ad-badge" id="badgePesan" hidden></b>' : ""}</a>`;
+const butirNav = ([k, ik, l, href], kini) => `<a href="${href}" ${kini(k) ? 'aria-current="page"' : ""}>${ik} ${esc(l)}${k === "pesan" ? '<b class="adm-badge" id="badgePesan" hidden></b>' : ""}</a>`;
 const navGrup = (grup, kini) => grup.filter(g => g[2].length).map(([judul, ik, isi]) => isi.length === 1 ? butirNav(isi[0], kini)
-  : `<details class="ad-grup" name="ad-grup"><summary ${isi.some(b => kini(b[0])) ? 'aria-current="page"' : ""}>${ik} ${esc(judul)}</summary><div class="ad-grup-isi">${isi.map(b => butirNav(b, kini)).join("")}</div></details>`).join("");
-const atas = (aktif, ctx) => ctx ? `<header class="ad-top">
-  <a class="ad-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a><span class="ad-sep staf">Staf</span>
+  : `<details class="adm-grup" name="adm-grup"><summary ${isi.some(b => kini(b[0])) ? 'aria-current="page"' : ""}>${ik} ${esc(judul)}</summary><div class="adm-grup-isi">${isi.map(b => butirNav(b, kini)).join("")}</div></details>`).join("");
+const atas = (aktif, ctx) => ctx ? `<header class="adm-top">
+  <a class="adm-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a><span class="adm-sep staf">Staf</span>
   <nav aria-label="Halaman staf">${navGrup(navReg(ctx), k => k === aktif)}</nav>
-  ${ctx.nama ? `<span class="ad-staf-nama">${esc(ctx.nama)}</span><button class="ad-keluar" type="button" data-staf-keluar>Keluar</button>` : ""}
-</header>` : `<header class="ad-top">
-  <a class="ad-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a><span class="ad-sep">Admin</span>
+  ${ctx.nama ? `<span class="adm-staf-nama">${esc(ctx.nama)}</span><button class="adm-keluar" type="button" data-staf-keluar>Keluar</button>` : ""}
+</header>` : `<header class="adm-top">
+  <a class="adm-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a><span class="adm-sep">Admin</span>
   <nav aria-label="Halaman admin">${navGrup(navReg(), k => k === aktif)}</nav>
-  <form method="post" action="/admin/keluar"><button class="ad-keluar" type="submit">Keluar</button></form>
+  <form method="post" action="/admin/keluar"><button class="adm-keluar" type="submit">Keluar</button></form>
 </header>`;
 /* semua halaman kerangka admin memakai menu Pusdalops (public/bnpb/menu_pusdalops.js) sebagai satu-satunya menu: panel kiri tetap sama di semua
    halaman staf, tanpa menu atas berkelompok dan tanpa sub-nav grup (pemilik 4 Nov 2026; diperluas ke semua halaman admin 26 Nov 2026
@@ -81,9 +81,9 @@ const menuPusdalops = '<link href="/bnpb/menu_pusdalops.css?v=17" rel="styleshee
 const halaman = (k, memuat, ekor, ctx) => `${kepala(`${HAL[k][1]} · Centurisk97`)}
 <body${ctx ? ` data-staf="1" data-peran="${esc(ctx.peran.join(","))}"${ctx.nama ? ' data-masuk="1"' : ""}` : ""}>
 ${atas(k, ctx)}${menuPusdalops}
-<main class="ad-wrap">
-  <div class="ad-judul"><span class="ad-ikon" aria-hidden="true">${HAL[k][0]}</span><h1>${HAL[k][1]}</h1><div class="ad-judul-aksi" id="aksiJudul"></div></div>
-  <div class="ad-isi" id="app"><p class="ad-redup">${memuat}</p></div>
+<main class="adm-wrap">
+  <div class="adm-judul"><span class="adm-ikon" aria-hidden="true">${HAL[k][0]}</span><h1>${HAL[k][1]}</h1><div class="adm-judul-aksi" id="aksiJudul"></div></div>
+  <div class="adm-isi" id="app"><p class="adm-redup">${memuat}</p></div>
 </main>
 ${ekor}
 </body></html>`;
@@ -177,7 +177,7 @@ ${atas("laporan", ctx)}${menuPusdalops}
 <link href="/admin/ruang_laporan.css?v=3" rel="stylesheet">
 <main class="rl-tubuh">
   <div class="bn-judul"><h1>Ruang laporan</h1></div>
-  <nav class="rl-rel" aria-label="Menu Ruang Laporan">${ruangLaporan(ctx).map((g, i) => `${g.kel ? `<h2 class="ad-ey rl-kel" id="rl-kel-${i}">${g.kel}</h2>` : ""}<ul${g.kel ? ` aria-labelledby="rl-kel-${i}"` : ""}>${g.item.map(([k, l, ke, ik]) => `<li><a href="#${k}" data-ke="${ke}">${ik}<span>${l}</span></a></li>`).join("")}</ul>`).join("")}</nav>
+  <nav class="rl-rel" aria-label="Menu Ruang Laporan">${ruangLaporan(ctx).map((g, i) => `${g.kel ? `<h2 class="adm-ey rl-kel" id="rl-kel-${i}">${g.kel}</h2>` : ""}<ul${g.kel ? ` aria-labelledby="rl-kel-${i}"` : ""}>${g.item.map(([k, l, ke, ik]) => `<li><a href="#${k}" data-ke="${ke}">${ik}<span>${l}</span></a></li>`).join("")}</ul>`).join("")}</nav>
   <iframe id="rlBingkai" class="rl-bingkai rl-muat" title="Isi Ruang Laporan" src="about:blank"></iframe>
 </main>
 <script src="/admin/ruang_laporan.js?v=1"></script>
@@ -245,7 +245,7 @@ export const halamanSippa = (layar, ctx) => `<!doctype html>
 <link href="/pipa/pipa.css?v=11" rel="stylesheet">
 </head>
 <body data-staf="1" data-peran="${esc(ctx.peran.join(","))}" data-layar="${esc(layar)}" data-tulis="${ctx.tulis ? 1 : 0}" data-mod="${ctx.mod ? 1 : 0}" data-super="${ctx.super ? 1 : 0}" data-nama="${esc(ctx.nama || "")}">
-<div id="app"><p class="ad-redup">Memuat SIPPA…</p></div>
+<div id="app"><p class="adm-redup">Memuat SIPPA…</p></div>
 <script src="/inti/format.js"></script>
 <script src="/inti/tip.js"></script>
 <script src="/inti/pilih.js"></script>
@@ -295,9 +295,9 @@ export const halamanPublik = () => new Response(`<!doctype html>
 <link href="/admin/admin.css?v=8" rel="stylesheet">
 </head>
 <body class="pb">
-<header class="ad-top"><a class="ad-logo" href="/">Centurisk97</a><span class="ad-sep">Statistik</span>
+<header class="adm-top"><a class="adm-logo" href="/">Centurisk97</a><span class="adm-sep">Statistik</span>
   <nav>${hidup(REGISTRY).map(b => `<a href="${esc(b.rute)}">${esc(b.nama)}</a>`).join("")}<a href="/privasi.html">Privasi</a></nav></header>
-<main class="ad-wrap pb-wrap" id="app"><p class="ad-redup">Memuat statistik…</p></main>
+<main class="adm-wrap pb-wrap" id="app"><p class="adm-redup">Memuat statistik…</p></main>
 <script src="/statistik_publik.js?v=1"></script>
 <script src="/persetujuan.js" defer></script>
 <script src="/jejak.js" data-halaman="statistik" defer></script>

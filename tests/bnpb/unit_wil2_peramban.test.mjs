@@ -43,7 +43,7 @@ for (const [nama, hak] of [["sesi tanpa hak membaca meja", false], ["sesi berhak
     try {
       for (const [w, hh] of [[1440, 900], [390, 844]]) {
         await t.ukuran(w, hh);
-        await t.buka(asal + "/bnpb/unit/wil", {tunggu: hak ? "#wil2-tempat" : "#wil2-selisih .ex-bd .ad-kosong:last-child"});
+        await t.buka(asal + "/bnpb/unit/wil", {tunggu: hak ? "#wil2-tempat" : "#wil2-selisih .ex-bd .adm-kosong:last-child"});
         if (!hak) {
           assert.match(await t.eval("document.getElementById('wil2-selisih').innerText"), /Belum ada data: sesimu belum punya hak/);
           assert.equal(await t.eval("document.querySelectorAll('#wil2-selisih tbody tr').length"), 0, "tanpa hak: tanpa angka, bukan nol");

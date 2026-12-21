@@ -272,7 +272,7 @@ const nilaiDim = (s, k) => String(s[k]);
 function dimHtml(d, s) {
   const v = nilaiDim(s, d.key), id = `st-d-${d.key}`, o = d.options.find(x => x.value === v) || d.options[0];
   const kontrol = adaSeg(d)
-    ? `<span class="sp-lab" id="${id}-l">${lolos(d.label)}</span><div class="ad-seg" role="radiogroup" aria-labelledby="${id}-l">${d.options.map(p => `<button type="button" role="radio" aria-checked="${String(p.value === v)}" tabindex="${p.value === v ? 0 : -1}" data-opsi="${lolos(p.value)}">${lolos(p.label)}</button>`).join("")}</div>`
+    ? `<span class="sp-lab" id="${id}-l">${lolos(d.label)}</span><div class="adm-seg" role="radiogroup" aria-labelledby="${id}-l">${d.options.map(p => `<button type="button" role="radio" aria-checked="${String(p.value === v)}" tabindex="${p.value === v ? 0 : -1}" data-opsi="${lolos(p.value)}">${lolos(p.label)}</button>`).join("")}</div>`
     : `<label class="sp-lab" for="${id}">${lolos(d.label)}</label><select id="${id}" data-cantik="1">${d.options.map(p => `<option value="${lolos(p.value)}"${p.value === v ? " selected" : ""}>${lolos(p.label)}</option>`).join("")}</select>`;
   return `<div class="sp-isian sp-dim" data-dim="${lolos(d.key)}">${kontrol}<small class="sp-bantu">${lolos(d.metric)}. ${lolos(d.help)}</small><small class="sp-pm" data-pm><span class="sp-plus"><b>Kelebihan:</b> ${lolos(o.pro)}</span> <span class="sp-minus"><b>Kekurangan:</b> ${lolos(o.con)}</span></small></div>`;
 }
@@ -312,7 +312,7 @@ export function kontrolHtml(state) {
   const m = state.manfaat || MANFAAT_BAWAAN;
   return `${state.sippa ? kitHtml(state.sippa) : ""}${KELOMPOK.map((g, i) => {
     const dims = SKEMA.filter(d => d.group === g), nums = NUMERIK.filter(d => d.group === g);
-    return `<details class="sp-kel sp-lipat" data-grup="${i}"${i === 0 ? " open" : ""}><summary><span class="ad-ey">${lolos(g)}</span><small>${dims.length + nums.length} pengaturan</small></summary><div class="sp-kel-isi">${dims.map(d => dimHtml(d, state)).join("")}${nums.map(d => numHtml(d, state)).join("")}${g === "Anggaran & horizon" ? manfaatHtml(m) : ""}</div></details>`;
+    return `<details class="sp-kel sp-lipat" data-grup="${i}"${i === 0 ? " open" : ""}><summary><span class="adm-ey">${lolos(g)}</span><small>${dims.length + nums.length} pengaturan</small></summary><div class="sp-kel-isi">${dims.map(d => dimHtml(d, state)).join("")}${nums.map(d => numHtml(d, state)).join("")}${g === "Anggaran & horizon" ? manfaatHtml(m) : ""}</div></details>`;
   }).join("")}`;
 }
 
@@ -358,7 +358,7 @@ const IKON_VONIS = {
 const svgVonis = k => `<svg class="sp-ikon sp-ikon-vonis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON_VONIS[k]}</svg>`;
 
 /* ---------- tab: pembangun HTML ---------- */
-const sumber = t => `<p class="ad-catat sp-sumber">Sumber: ${t}</p>`;
+const sumber = t => `<p class="adm-catat sp-sumber">Sumber: ${t}</p>`;
 const kartuEx = (ey, judul, isi, kaki = "") => `<article class="ex"><header class="ex-hd"><span class="ex-ey">${lolos(ey)}</span><div class="ex-jd"><h3>${lolos(judul)}</h3></div></header><div class="ex-bd">${isi}</div>${kaki ? `<footer class="ex-ft"><em>${kaki}</em></footer>` : ""}</article>`;
 const MANFAAT_TEKS = "manfaat bawaan 0, tiap sumber manfaat berpil asumsi kebijakan";
 
@@ -374,15 +374,15 @@ function selHtml(x) {
 }
 const BARIS_KARTU = ["capex", "tco", "npv0", "bcr0", "tekanan", "jam_gelar"];
 export function tabBandingkanHtml(baris, kolom) {
-  const tabel = `<div class="ad-tabel-wadah sp-studio-tabel"><table class="ad-tabel sp-tabel-studio"><caption class="sr">Perbandingan skenario S0, S0B, S1, S2, S3 dan skenario tersimpan</caption>
+  const tabel = `<div class="adm-tabel-wadah sp-studio-tabel"><table class="adm-tabel sp-tabel-studio"><caption class="sr">Perbandingan skenario S0, S0B, S1, S2, S3 dan skenario tersimpan</caption>
     <thead><tr><th scope="col" class="sp-sudut">Ukuran</th>${kolom.map(kepalaKolom).join("")}</tr></thead>
     <tbody>${baris.map(r => `<tr data-k="${r.k}"><th scope="row"><span class="sp-ukuran">${lolos(r.label)}</span>${pil(r.yakin)}</th>${r.sel.map(selHtml).join("")}</tr>`).join("")}</tbody></table></div>`;
   const kartu = `<div class="sp-kartu-skenario">${kolom.map((c, i) => {
     const nogo = c.hasil.decision === "NO-GO", keras = c.hasil.hard;
     return `<article class="sp-skenario${nogo ? " sp-kol-nogo" : ""}" aria-labelledby="sk-${lolos(c.kode)}"><header class="sp-skenario-kepala"><b class="sp-kode" id="sk-${lolos(c.kode)}">${lolos(c.kode)}</b><span class="sp-nama">${lolos(c.nama)}</span>${pilVonis(c.hasil.decision)}${c.ditutup ? '<span class="sp-status putus sp-tutup">ditutup</span>' : ""}</header>
       <dl class="sp-skenario-angka">${BARIS_KARTU.map(k => { const r = baris.find(b => b.k === k); return `<div><dt>${lolos(r.label)}</dt><dd>${selHtml(r.sel[i]).replace(/^<td[^>]*>|<\/td>$/g, "")}</dd></div>`; }).join("")}</dl>
-      ${keras.length ? `<ul class="sp-skenario-keras" aria-label="Hambatan keras">${keras.slice(0, 3).map(t => `<li>${lolos(t)}</li>`).join("")}${keras.length > 3 ? `<li class="ad-redup">dan ${tampil(keras.length - 3)} hambatan keras lain</li>` : ""}</ul>` : '<p class="sp-skenario-keras">Hambatan keras: tidak ada</p>'}
-      <button type="button" class="ad-tombol" data-rincian="${lolos(c.kode)}">Rincian</button></article>`;
+      ${keras.length ? `<ul class="sp-skenario-keras" aria-label="Hambatan keras">${keras.slice(0, 3).map(t => `<li>${lolos(t)}</li>`).join("")}${keras.length > 3 ? `<li class="adm-redup">dan ${tampil(keras.length - 3)} hambatan keras lain</li>` : ""}</ul>` : '<p class="sp-skenario-keras">Hambatan keras: tidak ada</p>'}
+      <button type="button" class="adm-tombol" data-rincian="${lolos(c.kode)}">Rincian</button></article>`;
   }).join("")}</div>`;
   return `${tabel}${kartu}${sumber(`${SUMBER_MESIN}; ${MANFAAT_TEKS} ${pil("asumsi-kebijakan", "Asumsi kebijakan")}. S1 sampai S3 memakai kondisi lokasi dan anggaran keadaanmu; S0 dan S0B preset kit SIPPA dengan anggaran yang sama. S2 dan S3 jaringan pipa tetap, ditutup (keputusan 60); angkanya hanya pembanding. Biaya heli per jam menunggu angka BNPB (slot sippa.heli.biaya_jam), pembanding resmi > Rp200 juta per sorti satu jam (BNPB, September 2023). Baris tanpa kolom berbingkai berarti belum ada pembeda di antara kolom yang bukan NO-GO.`)}`;
 }
@@ -396,7 +396,7 @@ function kartuVonis(h) {
   return `<section class="sp-vonis-kartu ${k}" aria-labelledby="st-vonis-kata"><div class="sp-vonis-ikon">${svgVonis(k)}</div><div class="sp-vonis-isi"><p class="sp-vonis-kata" id="st-vonis-kata">${lolos(h.decision)}</p><p class="sp-vonis-alasan">${lolos(alasan)}</p>
     <div class="sp-pil-baris">${pil("estimasi-model")}<span class="sp-yakin hipotesis">Tidak ada vonis GO</span></div></div></section>`;
 }
-const angkaKartu = (label, nilai, banding, yakin, sumberT, nada = "") => `<div class="sp-angka${nada ? " " + nada : ""}"><dt><span class="ad-ey">${lolos(label)}</span>${pil(yakin)}</dt><dd><b>${lolos(nilai)}</b><small>${lolos(banding)}</small><small class="sp-sumber">${lolos(sumberT)}</small></dd></div>`;
+const angkaKartu = (label, nilai, banding, yakin, sumberT, nada = "") => `<div class="sp-angka${nada ? " " + nada : ""}"><dt><span class="adm-ey">${lolos(label)}</span>${pil(yakin)}</dt><dd><b>${lolos(nilai)}</b><small>${lolos(banding)}</small><small class="sp-sumber">${lolos(sumberT)}</small></dd></div>`;
 export function tabRingkasanHtml(h) {
   const f = h.fin, y = h.hyd, em = "estimasi-model";
   const angka = [
@@ -411,7 +411,7 @@ export function tabRingkasanHtml(h) {
   ].join("");
   const bar = svgBatangH([{label: "Biaya langsung", nilai: f.direct}, {label: "Kontingensi", nilai: f.contingency}, {label: "OPEX per tahun", nilai: f.opex, kelas: "sp-lain"}, {label: `TCO ${tampil(f.horizon)} tahun`, nilai: f.tco, kelas: "sp-lain"}],
     {id: "st-rb", judul: "Biaya keadaan aktif", desk: `CAPEX ${rp(f.capex)}, OPEX ${rp(f.opex)} per tahun, TCO ${rp(f.tco)}.`});
-  const dep = `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-dep"><caption class="sr">Jejak sebab dan akibat</caption><thead><tr><th scope="col">Dari</th><th scope="col">Menghasilkan</th><th scope="col">Dampak saat ini</th></tr></thead><tbody>${h.dependencies.map(d => `<tr><td data-label="Dari">${lolos(d.from)}</td><td data-label="Menghasilkan">${lolos(d.out)}</td><td data-label="Dampak saat ini">${lolos(d.impact)}</td></tr>`).join("")}</tbody></table></div>`;
+  const dep = `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-dep"><caption class="sr">Jejak sebab dan akibat</caption><thead><tr><th scope="col">Dari</th><th scope="col">Menghasilkan</th><th scope="col">Dampak saat ini</th></tr></thead><tbody>${h.dependencies.map(d => `<tr><td data-label="Dari">${lolos(d.from)}</td><td data-label="Menghasilkan">${lolos(d.out)}</td><td data-label="Dampak saat ini">${lolos(d.impact)}</td></tr>`).join("")}</tbody></table></div>`;
   return `${kartuVonis(h)}<dl class="sp-angka-kisi">${angka}</dl>${kartuEx("Biaya", "Biaya keadaan aktif", `<div class="sp-grafik-isi">${bar}</div>`, `Sumber: ${SUMBER_MESIN}; ${pil("estimasi-model")}`)}<h3 class="sp-sub-judul">Jejak sebab dan akibat</h3>${dep}${sumber(`${SUMBER_MESIN}; keputusan screening pra-FEED, bukan pembuktian. ${MANFAAT_TEKS}.`)}`;
 }
 export function tabHidraulikaHtml(h) {
@@ -426,25 +426,25 @@ export function tabHidraulikaHtml(h) {
   const komp = svgBatangH([{label: "Beda elevasi", nilai: Math.max(0, y.staticH)}, {label: "Head loss pipa", nilai: y.hf}, {label: "Head loss minor", nilai: y.hm}, {label: "Tekanan sisa ujung", nilai: y.endpoint}, {label: "Intake dan filter", nilai: 3.5}],
     {id: "st-hd", judul: "Komponen TDH, m", desk: `TDH ${tampil(y.tdh)} m: elevasi ${tampil(y.staticH)}, pipa ${tampil(y.hf)}, minor ${tampil(y.hm)}, sisa ${tampil(y.endpoint)}, intake 3,5.`, fmtNilai: v => `${tampil(v)} m`});
   return `${kartuEx("Hidraulika", `TDH ${tampil(y.tdh)} m, ${tampil(y.pressBar)} bar`, `<div class="sp-grafik-isi">${komp}</div>`, `Sumber: ${SUMBER_MESIN}; ${pil(em)}`)}
-    <div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-hid"><caption class="sr">Hasil hidraulika mesin Studio</caption><thead><tr><th scope="col">Ukuran</th><th scope="col">Nilai</th><th scope="col">Dasar</th></tr></thead><tbody>${baris.map(([a, b, c]) => `<tr><td data-label="Ukuran">${lolos(a)}</td><td class="n" data-label="Nilai">${lolos(b)}</td><td data-label="Dasar">${lolos(c)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-hid"><caption class="sr">Hasil hidraulika mesin Studio</caption><thead><tr><th scope="col">Ukuran</th><th scope="col">Nilai</th><th scope="col">Dasar</th></tr></thead><tbody>${baris.map(([a, b, c]) => `<tr><td data-label="Ukuran">${lolos(a)}</td><td class="n" data-label="Nilai">${lolos(b)}</td><td data-label="Dasar">${lolos(c)}</td></tr>`).join("")}</tbody></table></div>
     ${sumber(`hidraulika mesin Studio (aliran tunak satu trunk), ${pil(em)}. Angkanya boleh berbeda dari layar Hitung karena koefisien dan allowance hisap berbeda; penjelasannya di <a href="/pipa/data?tab=batas">Data dan metode</a>.`)}`;
 }
 export function tabelBoqHtml(h, cari) {
   const q = String(cari ?? "").trim().toLowerCase(), pf = h.s.priceFactor;
   const rows = h.boq.filter(x => !q || `${x.id} ${x.name} ${x.origin}`.toLowerCase().includes(q));
-  if (!rows.length) return `<p class="ad-kosong">Tidak ada komponen yang cocok dengan "${lolos(cari)}". Hapus sebagian kata cari.</p>`;
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-boq"><caption class="sr">Daftar kuantitas dan biaya komponen</caption><thead><tr><th scope="col">ID</th><th scope="col">Komponen</th><th scope="col">Jumlah</th><th scope="col">Harga satuan</th><th scope="col">Total</th><th scope="col">Dasar estimasi</th></tr></thead>
-    <tbody>${rows.map(x => `<tr><td data-label="ID"><code>${lolos(x.id)}</code></td><td data-label="Komponen">${lolos(x.name)}</td><td class="n" data-label="Jumlah">${tampil(x.q)}</td><td class="n" data-label="Harga satuan">${rp(x.price * pf)}</td><td class="n" data-label="Total">${rp(x.total)}</td><td data-label="Dasar estimasi">${lolos(x.origin)}</td></tr>`).join("")}</tbody></table></div><p class="ad-catat">${tampil(rows.length)} dari ${tampil(h.boq.length)} komponen.</p>`;
+  if (!rows.length) return `<p class="adm-kosong">Tidak ada komponen yang cocok dengan "${lolos(cari)}". Hapus sebagian kata cari.</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-boq"><caption class="sr">Daftar kuantitas dan biaya komponen</caption><thead><tr><th scope="col">ID</th><th scope="col">Komponen</th><th scope="col">Jumlah</th><th scope="col">Harga satuan</th><th scope="col">Total</th><th scope="col">Dasar estimasi</th></tr></thead>
+    <tbody>${rows.map(x => `<tr><td data-label="ID"><code>${lolos(x.id)}</code></td><td data-label="Komponen">${lolos(x.name)}</td><td class="n" data-label="Jumlah">${tampil(x.q)}</td><td class="n" data-label="Harga satuan">${rp(x.price * pf)}</td><td class="n" data-label="Total">${rp(x.total)}</td><td data-label="Dasar estimasi">${lolos(x.origin)}</td></tr>`).join("")}</tbody></table></div><p class="adm-catat">${tampil(rows.length)} dari ${tampil(h.boq.length)} komponen.</p>`;
 }
 export function tabBiayaHtml(h, cari = "") {
   const f = h.fin;
   const opex = svgBatangH([["Energi dan BBM", f.energyAnnual], ["Upah operasi", f.wageAnnual], ["Servis dan suku cadang", f.serviceAnnual], ["Patroli dan drone", f.patrolling], ["Telemetri", f.monitor], ["Proteksi aset", f.protection], ["Logistik", f.logistics], ["Latihan", f.drill], ["Dukungan udara", f.airAnnual]]
     .map(([label, nilai]) => ({label, nilai})).sort((a, b) => b.nilai - a.nilai), {id: "st-ox", judul: "OPEX per tahun menurut komponen", desk: `OPEX ${rp(f.opex)} per tahun; energi ${rp(f.energyAnnual)}, upah ${rp(f.wageAnnual)}.`});
   return `${kartuEx("Biaya", `OPEX ${rp(f.opex)} per tahun`, `<div class="sp-grafik-isi">${opex}</div>`, `Sumber: ${SUMBER_MESIN}; ${pil("estimasi-model")}. Dukungan udara hanya koordinasi sampai harga heli BNPB masuk ${pil("menunggu")}`)}
-    <div class="sp-boq-kepala"><h3 class="sp-sub-judul">Daftar kuantitas dan biaya (BoQ)</h3><label class="sp-cari"><span class="sr">Cari komponen</span><input type="search" id="st-cari" aria-controls="st-boq" placeholder="Cari komponen atau dasar" value="${lolos(cari)}" autocomplete="off"></label><button type="button" class="ad-tombol" data-aksi="boq">BOQ CSV</button></div>
+    <div class="sp-boq-kepala"><h3 class="sp-sub-judul">Daftar kuantitas dan biaya (BoQ)</h3><label class="sp-cari"><span class="sr">Cari komponen</span><input type="search" id="st-cari" aria-controls="st-boq" placeholder="Cari komponen atau dasar" value="${lolos(cari)}" autocomplete="off"></label><button type="button" class="adm-tombol" data-aksi="boq">BOQ CSV</button></div>
     <div id="st-boq" aria-live="polite">${tabelBoqHtml(h, cari)}</div>${sumber(`BoQ mesin Studio; harga dari pemasok terdahulu dan asumsi engineering, bukan harga pasar atau penawaran tender, ${pil("estimasi-model")}.`)}`;
 }
-const daftarRisiko = (judul, ul, kelas, kosongT) => `<section class="sp-risiko ${kelas}"><h3 class="sp-sub-judul">${judul} <span class="sp-yakin estimasi-model">${tampil(ul.length)}</span></h3>${ul.length ? `<ul class="sp-daftar-risiko">${ul.map(t => `<li>${lolos(t)}</li>`).join("")}</ul>` : `<p class="ad-kosong">${kosongT}</p>`}</section>`;
+const daftarRisiko = (judul, ul, kelas, kosongT) => `<section class="sp-risiko ${kelas}"><h3 class="sp-sub-judul">${judul} <span class="sp-yakin estimasi-model">${tampil(ul.length)}</span></h3>${ul.length ? `<ul class="sp-daftar-risiko">${ul.map(t => `<li>${lolos(t)}</li>`).join("")}</ul>` : `<p class="adm-kosong">${kosongT}</p>`}</section>`;
 export function tabRisikoHtml(h) {
   const p = h.profileScores;
   const profil = svgBatangH([["Biaya modal", p.capital], ["Keselamatan dan izin", p.safety], ["Operasi dan akses", p.ops], ["Konservasi gambut", p.ecology], ["Efektivitas hipotesis", p.effectiveness]].map(([label, nilai]) => ({label, nilai})),
@@ -455,16 +455,16 @@ export function tabRisikoHtml(h) {
 }
 export function tabSimulasiHtml(h, mc, kp, opsi = {}) {
   const f = h.fin;
-  const mcIsi = mc ? `<div class="sp-grafik-isi${opsi.basi ? " sp-redup" : ""}">${svgRentangMc(mc, f.tco)}</div><dl class="sp-stat-mc"><div><dt>P10</dt><dd>${rp(mc.low)}</dd></div><div><dt>P50</dt><dd>${rp(mc.mid)}</dd></div><div><dt>P90</dt><dd>${rp(mc.high)}</dd></div><div><dt>Deterministik</dt><dd>${rp(f.tco)}</dd></div></dl>${opsi.basi ? '<p class="ad-catat" role="status">Menghitung 800 sampel Monte Carlo. Nilai lama tampil redup sampai hasil baru datang.</p>' : ""}`
-    : `<div class="sp-kerangka sp-kerangka-mc" aria-busy="true"></div><p class="ad-catat" role="status">Menghitung 800 sampel Monte Carlo.</p>`;
-  const tabel = `<details class="sp-tabel-data"><summary>Lihat kepekaan sebagai tabel</summary><div><table class="ad-tabel"><caption class="sr">Kepekaan enam variabel utama</caption><thead><tr><th scope="col">Variabel</th><th scope="col">Nilai bawah</th><th scope="col">TCO bawah</th><th scope="col">Nilai atas</th><th scope="col">TCO atas</th><th scope="col">Vonis di sisi atas</th></tr></thead>
+  const mcIsi = mc ? `<div class="sp-grafik-isi${opsi.basi ? " sp-redup" : ""}">${svgRentangMc(mc, f.tco)}</div><dl class="sp-stat-mc"><div><dt>P10</dt><dd>${rp(mc.low)}</dd></div><div><dt>P50</dt><dd>${rp(mc.mid)}</dd></div><div><dt>P90</dt><dd>${rp(mc.high)}</dd></div><div><dt>Deterministik</dt><dd>${rp(f.tco)}</dd></div></dl>${opsi.basi ? '<p class="adm-catat" role="status">Menghitung 800 sampel Monte Carlo. Nilai lama tampil redup sampai hasil baru datang.</p>' : ""}`
+    : `<div class="sp-kerangka sp-kerangka-mc" aria-busy="true"></div><p class="adm-catat" role="status">Menghitung 800 sampel Monte Carlo.</p>`;
+  const tabel = `<details class="sp-tabel-data"><summary>Lihat kepekaan sebagai tabel</summary><div><table class="adm-tabel"><caption class="sr">Kepekaan enam variabel utama</caption><thead><tr><th scope="col">Variabel</th><th scope="col">Nilai bawah</th><th scope="col">TCO bawah</th><th scope="col">Nilai atas</th><th scope="col">TCO atas</th><th scope="col">Vonis di sisi atas</th></tr></thead>
     <tbody>${kp.map(x => `<tr><td>${lolos(x.label)}</td><td class="n">${angkaP(x.lo.nilai)} ${lolos(x.unit)}</td><td class="n">${rp(x.lo.tco)}</td><td class="n">${angkaP(x.hi.nilai)} ${lolos(x.unit)}</td><td class="n">${rp(x.hi.tco)}</td><td>${pilVonis(x.hi.decision)}</td></tr>`).join("")}</tbody></table></div></details>`;
   return `<div class="sp-simulasi">${kartuEx("Monte Carlo", `TCO ${tampil(f.horizon)} tahun, rentang P10 sampai P90`, mcIsi, `Sumber: drawRiskMC mesin Studio, 800 sampel berbenih dari hash keadaan; ${pil("estimasi-model")}. Rentang asumsi, bukan distribusi biaya empiris. Mesin hanya mengembalikan tiga kuantil, jadi yang tampil pita P10 sampai P90, bukan histogram`)}
     ${kartuEx("Kepekaan", "Kepekaan TCO terhadap enam variabel utama", `<p class="sp-legenda"><i class="sp-sw rendah"></i>nilai bawah <i class="sp-sw tinggi"></i>nilai atas</p><div class="sp-grafik-isi">${svgTornado(kp)}</div>${tabel}`, `Sumber: ${SUMBER_MESIN}; tiap variabel dinaikkan dan diturunkan satu langkah sementara yang lain tetap; ${pil("estimasi-model")}`)}</div>`;
 }
 export function tabMatriksHtml(rows) {
-  return `<div class="sp-boq-kepala"><h3 class="sp-sub-judul">Matriks 100 pilihan</h3><button type="button" class="ad-tombol" data-aksi="matriks">Matriks 100 opsi CSV</button></div>
-    <div class="ad-tabel-wadah"><table class="ad-tabel sp-tabel-matriks"><caption class="sr">Dampak tiap pilihan terhadap status, CAPEX, dan TCO dibanding keadaan aktif</caption><thead><tr><th scope="col">Dimensi</th><th scope="col">Pilihan</th><th scope="col">Status</th><th scope="col">CAPEX</th><th scope="col">Selisih CAPEX</th><th scope="col">TCO</th><th scope="col">Selisih TCO</th><th scope="col">TDH</th><th scope="col">OPEX per tahun</th></tr></thead>
+  return `<div class="sp-boq-kepala"><h3 class="sp-sub-judul">Matriks 100 pilihan</h3><button type="button" class="adm-tombol" data-aksi="matriks">Matriks 100 opsi CSV</button></div>
+    <div class="adm-tabel-wadah"><table class="adm-tabel sp-tabel-matriks"><caption class="sr">Dampak tiap pilihan terhadap status, CAPEX, dan TCO dibanding keadaan aktif</caption><thead><tr><th scope="col">Dimensi</th><th scope="col">Pilihan</th><th scope="col">Status</th><th scope="col">CAPEX</th><th scope="col">Selisih CAPEX</th><th scope="col">TCO</th><th scope="col">Selisih TCO</th><th scope="col">TDH</th><th scope="col">OPEX per tahun</th></tr></thead>
     <tbody>${rows.map(r => `<tr${r.aktif ? ' class="sp-aktif"' : ""}><td data-label="Dimensi">${lolos(r.dimensi)}</td><td data-label="Pilihan"><b>${lolos(r.pilihan)}</b>${r.aktif ? ' <span class="sp-yakin hipotesis sp-aktif-pil">aktif</span>' : ""}<small class="sp-sub">${lolos(r.plus)}; ${lolos(r.minus)}</small></td><td data-label="Status">${pilVonis(r.status)}</td><td class="n" data-label="CAPEX">${rp(r.capex)}</td><td class="n" data-label="Selisih CAPEX">${r.dCapex > 0 ? "+" : ""}${rp(r.dCapex)}</td><td class="n" data-label="TCO">${rp(r.tco)}</td><td class="n" data-label="Selisih TCO">${r.dTco > 0 ? "+" : ""}${rp(r.dTco)}</td><td class="n" data-label="TDH">${tampil(r.tdh)} m</td><td class="n" data-label="OPEX per tahun">${rp(r.opex)}</td></tr>`).join("")}</tbody></table></div>
     ${sumber(`${SUMBER_MESIN}; tiap baris mengganti satu pilihan dan menahan yang lain, ${pil("estimasi-model")}. Pilihan aktif bertanda dan selisihnya nol.`)}`;
 }
@@ -555,20 +555,20 @@ export async function pasang(akar, konteks) {
   hentikan.push(() => mc.tutup());
   const ponsel = () => matchMedia("(max-width: 767px)").matches;
 
-  akar.innerHTML = `<div class="sp-judul-baris"><h1 class="sp-judul">${JUDUL}</h1><div class="sp-aksi-judul"><button type="button" class="ad-tombol sp-hanya-hp" data-aksi="atur" aria-controls="st-kiri" aria-expanded="false">Atur skenario</button></div></div>
-    <p class="ad-spanduk sp-pita-hp" role="note">${lolos(PITA_HP)}</p><p class="ad-spanduk sp-pita-lambat" role="status" ${mc.lambat ? "" : "hidden"}>${lolos(PITA_LAMBAT)}</p>
+  akar.innerHTML = `<div class="sp-judul-baris"><h1 class="sp-judul">${JUDUL}</h1><div class="sp-aksi-judul"><button type="button" class="adm-tombol sp-hanya-hp" data-aksi="atur" aria-controls="st-kiri" aria-expanded="false">Atur skenario</button></div></div>
+    <p class="adm-spanduk sp-pita-hp" role="note">${lolos(PITA_HP)}</p><p class="adm-spanduk sp-pita-lambat" role="status" ${mc.lambat ? "" : "hidden"}>${lolos(PITA_LAMBAT)}</p>
     <p class="sp-info-aksi" role="status" data-info></p><p class="sr" aria-live="polite" data-umum></p>
     <div class="sp-studio"><aside class="sp-studio-kiri" id="st-kiri" aria-label="Pengaturan skenario">
-      <div class="sp-kiri-kepala"><div class="sp-kiri-baris"><span class="ad-ey" id="st-preset-l">Preset</span><button type="button" class="ad-tombol sp-hanya-hp" data-aksi="tutup-kiri">Selesai</button></div>
-        <div class="ad-seg sp-preset" role="radiogroup" aria-labelledby="st-preset-l">${Object.keys(NAMA_PRESET).map(k => `<button type="button" role="radio" aria-checked="${String(k === st.preset)}" tabindex="${k === st.preset ? 0 : -1}" data-preset="${k}" title="${lolos(NAMA_PRESET[k])}">${k}</button>`).join("")}</div>
-        <div class="sp-kiri-baris"><small class="sp-bantu" data-skema></small><button type="button" class="ad-tombol" data-aksi="atur-ulang">Atur ulang</button></div></div>
+      <div class="sp-kiri-kepala"><div class="sp-kiri-baris"><span class="adm-ey" id="st-preset-l">Preset</span><button type="button" class="adm-tombol sp-hanya-hp" data-aksi="tutup-kiri">Selesai</button></div>
+        <div class="adm-seg sp-preset" role="radiogroup" aria-labelledby="st-preset-l">${Object.keys(NAMA_PRESET).map(k => `<button type="button" role="radio" aria-checked="${String(k === st.preset)}" tabindex="${k === st.preset ? 0 : -1}" data-preset="${k}" title="${lolos(NAMA_PRESET[k])}">${k}</button>`).join("")}</div>
+        <div class="sp-kiri-baris"><small class="sp-bantu" data-skema></small><button type="button" class="adm-tombol" data-aksi="atur-ulang">Atur ulang</button></div></div>
       <div class="sp-kiri-isi" data-kontrol></div>
       <section class="sp-pembanding" aria-labelledby="st-pb-j"><h3 class="sp-sub-judul" id="st-pb-j">Pembanding tersimpan</h3><div data-pembanding></div></section>
-      <div class="sp-kiri-kaki"><button type="button" class="ad-tombol utama" data-aksi="simpan" ${boleh.aktif ? "" : "disabled"} title="${lolos(boleh.alasan)}">Simpan skenario</button>
-        <button type="button" class="ad-tombol" data-aksi="impor">Impor JSON</button><button type="button" class="ad-tombol" data-aksi="ekspor">Ekspor JSON</button><button type="button" class="ad-tombol" data-aksi="boq">BOQ CSV</button>
-        <button type="button" class="ad-tombol" data-aksi="cetak" disabled title="Templat laporan Skenario menyusul bersama laporan PDF">Cetak</button>
+      <div class="sp-kiri-kaki"><button type="button" class="adm-tombol utama" data-aksi="simpan" ${boleh.aktif ? "" : "disabled"} title="${lolos(boleh.alasan)}">Simpan skenario</button>
+        <button type="button" class="adm-tombol" data-aksi="impor">Impor JSON</button><button type="button" class="adm-tombol" data-aksi="ekspor">Ekspor JSON</button><button type="button" class="adm-tombol" data-aksi="boq">BOQ CSV</button>
+        <button type="button" class="adm-tombol" data-aksi="cetak" disabled title="Templat laporan Skenario menyusul bersama laporan PDF">Cetak</button>
         ${boleh.aktif ? "" : `<small class="sp-bantu sp-kaki-alasan">${lolos(boleh.alasan)}</small>`}<input type="file" accept="application/json,.json" hidden data-berkas></div></aside>
-      <section class="sp-studio-kanan" aria-label="Hasil"><div class="ad-tabs sp-tabs" role="tablist" aria-label="Hasil simulator">${TAB.map(([k, n]) => `<button type="button" role="tab" id="st-tab-${k}" data-tab="${k}" aria-selected="${String(k === st.tab)}" aria-controls="st-panel" tabindex="${k === st.tab ? 0 : -1}"${TAB_HP.includes(k) ? "" : ' class="sp-tab-laptop"'}>${lolos(n)}</button>`).join("")}</div>
+      <section class="sp-studio-kanan" aria-label="Hasil"><div class="adm-tabs sp-tabs" role="tablist" aria-label="Hasil simulator">${TAB.map(([k, n]) => `<button type="button" role="tab" id="st-tab-${k}" data-tab="${k}" aria-selected="${String(k === st.tab)}" aria-controls="st-panel" tabindex="${k === st.tab ? 0 : -1}"${TAB_HP.includes(k) ? "" : ' class="sp-tab-laptop"'}>${lolos(n)}</button>`).join("")}</div>
         <div id="st-panel" class="sp-panel" role="tabpanel" aria-labelledby="st-tab-${st.tab}" tabindex="0"></div></section></div>`;
 
   const q = s => akar.querySelector(s), semua = s => [...akar.querySelectorAll(s)];
@@ -737,7 +737,7 @@ export async function pasang(akar, konteks) {
 
   /* ----- konfirmasi dan dialog ----- */
   function konfirmasi(judul, isi, tombol, lakukan) {
-    const f = buat("div", "sp-form"), p = buat("p", "", isi), baris = buat("div", "sp-aksi"), batal = buat("button", "ad-tombol", "Batal"), ya = buat("button", "ad-tombol bahaya", tombol);
+    const f = buat("div", "sp-form"), p = buat("p", "", isi), baris = buat("div", "sp-aksi"), batal = buat("button", "adm-tombol", "Batal"), ya = buat("button", "adm-tombol bahaya", tombol);
     batal.type = ya.type = "button"; baris.append(batal, ya); f.append(p, baris);
     const d = bukaDialog(judul, f);
     batal.addEventListener("click", () => d.close()); ya.addEventListener("click", () => { d.close(); lakukan(); });
@@ -754,7 +754,7 @@ export async function pasang(akar, konteks) {
     slotPb.innerHTML = `<ul class="sp-pembanding-daftar">${/* aman: x.id dan x.ringkas hanya dibaca untuk logika, semua teks ke HTML lewat lolos */ st.daftar.map(x => {
       const on = st.tandai.includes(x.id), v = x.ringkas?.vonis;
       return `<li><label class="sp-sakelar sp-pb-isi"><input type="checkbox" data-tersimpan="${lolos(x.id)}"${on ? " checked" : ""}${!on && penuh ? " disabled" : ""}><span>${lolos(x.nama)}${v && VONIS[v] ? ` ${pilVonis(v)}` : ""}<small class="sp-bantu">${lolos(waktu(x.waktu))}${x.dummy ? ", data contoh" : ""}</small></span></label>
-        <span class="sp-pb-aksi"><button type="button" class="ad-tombol" data-muat="${lolos(x.id)}" aria-label="Muat skenario ${lolos(x.nama)} ke penyunting">Muat</button>${boleh.aktif ? `<button type="button" class="ad-tombol bahaya" data-hapus="${lolos(x.id)}" aria-label="Hapus skenario ${lolos(x.nama)}">Hapus</button>` : ""}</span></li>`;
+        <span class="sp-pb-aksi"><button type="button" class="adm-tombol" data-muat="${lolos(x.id)}" aria-label="Muat skenario ${lolos(x.nama)} ke penyunting">Muat</button>${boleh.aktif ? `<button type="button" class="adm-tombol bahaya" data-hapus="${lolos(x.id)}" aria-label="Hapus skenario ${lolos(x.nama)}">Hapus</button>` : ""}</span></li>`;
     }).join("")}</ul>${penuh ? `<p class="sp-bantu">Paling banyak ${MAKS_PEMBANDING} skenario tersimpan dibandingkan sekaligus.</p>` : ""}`;
   }
   async function muatDaftar() {
@@ -801,7 +801,7 @@ export async function pasang(akar, konteks) {
   document.addEventListener("keydown", e => { if (e.key === "Escape" && studio.classList.contains("buka")) lembar(false); }, {signal: sinyal});
   function dialogSimpan() {
     const f = buat("form", "sp-form"); f.noValidate = true;
-    f.innerHTML = `<label>Nama skenario<input name="nama" maxlength="80" autocomplete="off" required aria-describedby="st-nama-b st-nama-g"></label><small class="sp-bantu" id="st-nama-b">3 sampai 80 huruf. Yang disimpan: semua isian, manfaat, dan ringkasan vonis (${lolos(st.hasil.decision)}).</small><small class="sp-galat-isian" id="st-nama-g" hidden></small><div class="sp-aksi"><button type="button" class="ad-tombol" data-batal>Batal</button><button type="submit" class="ad-tombol utama">Simpan skenario</button></div>`;
+    f.innerHTML = `<label>Nama skenario<input name="nama" maxlength="80" autocomplete="off" required aria-describedby="st-nama-b st-nama-g"></label><small class="sp-bantu" id="st-nama-b">3 sampai 80 huruf. Yang disimpan: semua isian, manfaat, dan ringkasan vonis (${lolos(st.hasil.decision)}).</small><small class="sp-galat-isian" id="st-nama-g" hidden></small><div class="sp-aksi"><button type="button" class="adm-tombol" data-batal>Batal</button><button type="submit" class="adm-tombol utama">Simpan skenario</button></div>`;
     const d = bukaDialog("Simpan skenario", f), g = f.querySelector("#st-nama-g"), kirim = f.querySelector("[type=submit]");
     f.querySelector("[data-batal]").addEventListener("click", () => d.close());
     f.addEventListener("submit", async ev => {

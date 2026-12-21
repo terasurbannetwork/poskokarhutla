@@ -79,7 +79,7 @@
         h("td", {"data-label": "Dipakai kebijakan"}, x.kebijakan ? pil("bendera", angka(x.kebijakan) + " pemanfaatan", "hijau") : h("span", {class: "rs-redup", teks: "Belum"}))); });
     const pager = h("div", {class: "rs-hal"}, h("button", {type: "button", class: "bn-tombol sekunder", "data-h": "-1", disabled: hal === 0, teks: "Sebelumnya"}),
       h("span", {teks: `Halaman ${angka(hal + 1)} dari ${angka(mak + 1)} (${angka(r.length)} riset)`}), h("button", {type: "button", class: "bn-tombol sekunder", "data-h": "1", disabled: hal >= mak, teks: "Berikutnya"}));
-    w.replaceChildren(h("div", {class: "ad-tabel-wadah"}, h("table", {class: "ad-tabel"}, h("thead", null, kepala), h("tbody", null, ...baris))), pager);
+    w.replaceChildren(h("div", {class: "adm-tabel-wadah"}, h("table", {class: "adm-tabel"}, h("thead", null, kepala), h("tbody", null, ...baris))), pager);
   }
   $("riset").addEventListener("click", e => {
     const u = e.target.closest(".rs-urut"), p = e.target.closest("[data-h]");
@@ -93,8 +93,8 @@
     const baris = D.katalog.map(k => h("tr", null, h("td", {"data-label": "Data", class: "rs-judul"}, h("b", {teks: k.nama}), h("span", {class: "rs-redup", teks: k.deskripsi})),
       h("td", {"data-label": "Bencana"}, pil("api", D.bencana[k.bencana] || k.bencana, "abu")), h("td", {"data-label": "Format"}, k.format), h("td", {"data-label": "Cakupan waktu"}, k.cakupan),
       h("td", {"data-label": "Lisensi"}, pil("kunci", k.lisensi, "hijau")),
-      h("td", {"data-label": "Jalur"}, k.jalur ? h("a", {class: "ad-tombol kecil", href: k.jalur, target: "_blank", rel: "noopener noreferrer"}, svg("unduh"), "Unduh") : pil("kunci", "Diminta lewat mitra", "kuning"))));
-    $("katalog").replaceChildren(h("div", {class: "ad-tabel-wadah"}, h("table", {class: "ad-tabel"}, h("thead", null, kepala), h("tbody", null, ...baris))));
+      h("td", {"data-label": "Jalur"}, k.jalur ? h("a", {class: "adm-tombol kecil", href: k.jalur, target: "_blank", rel: "noopener noreferrer"}, svg("unduh"), "Unduh") : pil("kunci", "Diminta lewat mitra", "kuning"))));
+    $("katalog").replaceChildren(h("div", {class: "adm-tabel-wadah"}, h("table", {class: "adm-tabel"}, h("thead", null, kepala), h("tbody", null, ...baris))));
   }
   function sitasi() {
     const t = new Date().toLocaleDateString("id-ID", {day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta"});

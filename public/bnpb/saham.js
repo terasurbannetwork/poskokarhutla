@@ -54,7 +54,7 @@ async function isiPanel(p, url, contoh, render) {
   p.ey.title = st.dummy ? "Contoh lokal, bukan data penyedia" : `${ASAL[p.kunci]}, dimuat ${jam()}`;
 }
 
-const tabel = ({kolom, baris}, numDari = 0) => h("div", {class: "ad-tabel-wadah ex-tabel sh-tabel-wadah"}, h("table", {class: "ad-tabel"},
+const tabel = ({kolom, baris}, numDari = 0) => h("div", {class: "adm-tabel-wadah ex-tabel sh-tabel-wadah"}, h("table", {class: "adm-tabel"},
   h("thead", null, h("tr", null, kolom.map(k => h("th", {scope: "col", teks: k.replace(/_/g, " ")})))),
   h("tbody", null, baris.map(b => h("tr", null, b.map((c, i) => h("td", {class: i >= numDari && /^-?[\d.]+(,\d+)?%?$/.test(c) ? "sh-num" : null, "data-label": kolom[i]?.replace(/_/g, " ") ?? "", teks: c})))))));
 
@@ -216,7 +216,7 @@ function tampilKonsesi(j) {
       h("td", {"data-label": kol[8]}, sparkline(e.mingguan || [])), h("td", {"data-label": kol[9], "data-harga": "1", class: "sh-num sh-harga", teks: "…"}));
       tr.__e = e; K.io.observe(tr); return tr; }));
     el.kBadan.addEventListener("click", ev => { const tr = ev.target.closest("tr[data-kode]"); if (tr) pilihKonsesi(tr.__e, tr); });
-    el.kTabel.replaceChildren(h("div", {class: "ad-tabel-wadah ex-tabel"}, h("table", {class: "ad-tabel"}, h("thead", null, h("tr", null, kol.map(k => kepala(k, def)))), el.kBadan)),
+    el.kTabel.replaceChildren(h("div", {class: "adm-tabel-wadah ex-tabel"}, h("table", {class: "adm-tabel"}, h("thead", null, h("tr", null, kol.map(k => kepala(k, def)))), el.kBadan)),
       h("p", {class: "sh-catatan", teks: "Titik panas di areal konsesi bukan bukti pelanggaran atau penyebab kebakaran."}));
   }
   /* grup tanpa emiten: kartu sendiri, isi dilipat; alasan yang sama untuk semua baris cukup jadi keterangan kepala kolom */
@@ -225,7 +225,7 @@ function tampilKonsesi(j) {
     const alasan = [...new Set(g.map(x => x.alasan || "–"))], satuAlasan = alasan.length === 1;
     const kolG = ["Grup", ...(satuAlasan ? [] : ["Alasan"]), "Titik 7 hari", "Titik 30 hari", "Total 2026"], defG = satuAlasan ? {Grup: alasan[0]} : {};
     kg.jd.replaceChildren(hl(H.angka(g.length, 0)), " grup pemegang konsesi belum tertaut emiten");
-    kg.badan.replaceChildren(h("div", {class: "ad-tabel-wadah ex-tabel"}, h("table", {class: "ad-tabel"}, h("thead", null, h("tr", null, kolG.map(k => kepala(k, defG)))),
+    kg.badan.replaceChildren(h("div", {class: "adm-tabel-wadah ex-tabel"}, h("table", {class: "adm-tabel"}, h("thead", null, h("tr", null, kolG.map(k => kepala(k, defG)))),
       h("tbody", null, g.map(x => h("tr", null, h("td", {"data-label": "Grup", teks: x.grup}), satuAlasan ? null : h("td", {"data-label": "Alasan", teks: x.alasan || "–"}), h("td", {class: "sh-num", "data-label": "Titik 7 hari", teks: H.angka(x.titik?.d7, 0)}),
         h("td", {class: "sh-num", "data-label": "Titik 30 hari", teks: H.angka(x.titik?.d30, 0)}), h("td", {class: "sh-num", "data-label": "Total 2026", teks: H.angka(x.titik?.total, 0)})))))));
   }

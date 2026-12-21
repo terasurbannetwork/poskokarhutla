@@ -41,9 +41,9 @@
       if (urut >= 0) { const k = kolom[urut]; x.sort((a, b) => { const p = nil(a, k), q = nil(b, k); return arah * (typeof p === "number" && typeof q === "number" ? p - q : String(p ?? "").localeCompare(String(q ?? ""), "id")); }); }
       const total = Math.max(1, Math.ceil(x.length / ukuran)); hal = Math.min(hal, total - 1);
       const isi = x.slice(hal * ukuran, (hal + 1) * ukuran);
-      el.innerHTML = `<div class="ad-tabel-wadah"><table class="ad-tabel"><thead><tr>${kolom.map((k, i) => `<th aria-sort="${urut === i ? (arah > 0 ? "ascending" : "descending") : "none"}"><button type="button" class="rl-urut" data-u="${i}">${esc(k.l)}${urut === i ? (arah > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("")}</tr></thead><tbody>${
+      el.innerHTML = `<div class="adm-tabel-wadah"><table class="adm-tabel"><thead><tr>${kolom.map((k, i) => `<th aria-sort="${urut === i ? (arah > 0 ? "ascending" : "descending") : "none"}"><button type="button" class="rl-urut" data-u="${i}">${esc(k.l)}${urut === i ? (arah > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("")}</tr></thead><tbody>${
         isi.length ? isi.map(b => `<tr>${kolom.map(k => `<td>${k.h ? k.h(b) : esc(nil(b, k))}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${kolom.length}" class="rl-kosong">${esc(kosong)}</td></tr>`}</tbody></table></div>${
-        total > 1 ? `<div class="rl-hal"><button type="button" class="ad-tombol kecil" data-h="-1" ${hal === 0 ? "disabled" : ""}>Sebelumnya</button><span>Halaman ${hal + 1} dari ${total}</span><button type="button" class="ad-tombol kecil" data-h="1" ${hal >= total - 1 ? "disabled" : ""}>Berikutnya</button></div>` : ""}`;
+        total > 1 ? `<div class="rl-hal"><button type="button" class="adm-tombol kecil" data-h="-1" ${hal === 0 ? "disabled" : ""}>Sebelumnya</button><span>Halaman ${hal + 1} dari ${total}</span><button type="button" class="adm-tombol kecil" data-h="1" ${hal >= total - 1 ? "disabled" : ""}>Berikutnya</button></div>` : ""}`;
     };
     el.onclick = e => { const u = e.target.closest("[data-u]"), h = e.target.closest("[data-h]"); if (u) { const i = +u.dataset.u; arah = urut === i ? -arah : 1; urut = i; hal = 0; gambar(); } else if (h && !h.disabled) { hal += +h.dataset.h; gambar(); } };
     gambar();

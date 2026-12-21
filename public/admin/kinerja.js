@@ -198,14 +198,14 @@
   }
 
   /* ---------- kerangka: kontrol urgent, isi deferred ---------- */
-  const tabHtml = () => `<nav class="ad-tabs kj-tab" aria-label="Kinerja pemantauan">${TABS.map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${S.tab === k}">${l}</button>`).join("")}</nav>`;
+  const tabHtml = () => `<nav class="adm-tabs kj-tab" aria-label="Kinerja pemantauan">${TABS.map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${S.tab === k}">${l}</button>`).join("")}</nav>`;
   function kontrol() {
     return `${tabHtml()}<div class="kj-bar"><div class="kj-seg" role="group" aria-label="Periode">${HARI.map(h => `<button type="button" data-hari="${h}" aria-pressed="${S.hari === h}">${h} hari</button>`).join("")}</div>
       ${S.prov ? `<span class="kj-chip" id="kjChip">${esc(NAMA[S.prov] || "Provinsi " + S.prov)}<button type="button" data-semua aria-label="Tampilkan semua provinsi">Semua provinsi</button></span>` : `<span class="kj-chip muda">Semua provinsi</span>`}
       <span class="kj-redup" id="kjWaktu"></span><span class="kj-pesan" id="kjPesan" role="status"></span></div><div id="kjIsi" class="db-tumpuk"></div>`;
   }
   const pasang = html => { document.getElementById("kjIsi").innerHTML = html; };
-  const galat = (status, pesan) => `<div class="kj-galat" role="alert"><b>${status === 503 ? "Belum aktif" : "Gagal memuat"}</b><p>${esc(pesan)}</p>${status === 503 ? "" : `<button type="button" class="ad-tombol" data-ulang>Coba lagi</button>`}</div>`;
+  const galat = (status, pesan) => `<div class="kj-galat" role="alert"><b>${status === 503 ? "Belum aktif" : "Gagal memuat"}</b><p>${esc(pesan)}</p>${status === 503 ? "" : `<button type="button" class="adm-tombol" data-ulang>Coba lagi</button>`}</div>`;
   const kosongSemua = j => !j.sumber?.length && !(j.tahap || []).some(t => t.n) && !j.wilayah?.length && !j.himawari?.alarm && !(j.proses || []).some(x => x.n) && !j.lapangan?.regu?.length;
   function gambar() {
     const bar = document.querySelector(".kj-bar"); if (bar) bar.hidden = S.tab === "kesehatan";   // periode dan wilayah tidak berlaku untuk kesehatan
@@ -265,7 +265,7 @@
     aksiJudul.querySelectorAll("button").forEach(x => { x.disabled = false; });
   });
 
-  app.className = "ad-isi kj";
+  app.className = "adm-isi kj";
   DB.tumpuk(app);
   S = baca();
   app.innerHTML = kontrol();

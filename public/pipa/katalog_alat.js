@@ -252,9 +252,9 @@ export const ALAT = [
 /* kartu katalog: foto, fungsi, spesifikasi kelas kinerja, jumlah, dan kredit foto (tanpa merek). Semua teks lewat esc (global public/inti). */
 export function kartuAlatHtml(a) {
   const kredit = `Foto: ${esc(a.artis === "lihat halaman Commons" ? "lihat halaman Commons" : a.artis)}, ${esc(a.lisensi)}, <a href="${esc(a.halaman)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>`;
-  return `<article class="sp-alat" data-alat="${esc(a.kunci)}"><figure><img src="${esc(a.foto)}" alt="${esc(a.nama)}" loading="lazy" width="350" height="262"><figcaption class="ad-catat">${kredit}</figcaption></figure>
+  return `<article class="sp-alat" data-alat="${esc(a.kunci)}"><figure><img src="${esc(a.foto)}" alt="${esc(a.nama)}" loading="lazy" width="350" height="262"><figcaption class="adm-catat">${kredit}</figcaption></figure>
     <h3>${esc(a.nama)}</h3><p>${esc(a.fungsi)}</p><ul>${a.spek.map(s => `<li>${esc(s)}</li>`).join("")}</ul><p class="sp-alat-jml"><b>Jumlah:</b> ${esc(a.jumlah)}</p></article>`;
 }
 export const katalogHtml = (alat = ALAT) => `<section class="sp-katalog" aria-label="Katalog alat"><h2 class="sp-judul-kecil">Katalog alat</h2>
-  <p class="ad-catat">Kelas kinerja, atau setara. Merek tidak disebut. Spesifikasi dari lampiran renlap pilot; foto Wikimedia Commons berlisensi bebas.</p>
+  <p class="adm-catat">Kelas kinerja, atau setara. Merek tidak disebut. Spesifikasi dari lampiran renlap pilot; foto Wikimedia Commons berlisensi bebas.</p>
   <div class="sp-katalog-kisi">${alat.map(kartuAlatHtml).join("")}</div></section>`;

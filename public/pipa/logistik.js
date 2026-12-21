@@ -40,8 +40,8 @@ export function servisHtml(rows) {
     + `<td class="n" data-label="Sisa">${r.sisa == null ? "–" : r.sisa <= 0 ? `lewat ${h(tampil(-r.sisa))} jam` : `${h(tampil(r.sisa))} jam`}</td>`
     + `<td data-label="Status"><span class="${r.status === "jatuh_tempo" ? "sp-laik" : "sp-sub"}">${h(TEKS_SERVIS[r.status])}</span></td></tr>`).join("");
   return `<section class="sp-panel-pel" aria-labelledby="sp-servis-h"><h2 class="sp-sub-judul" id="sp-servis-h">${rows.some(r => r.status === "jatuh_tempo") ? `${h(tampil(rows.filter(r => r.status === "jatuh_tempo").length))} pompa jatuh tempo servis` : "Servis pompa dari jam pakai"}</h2>`
-    + (rows.length ? `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Servis pompa per kit</caption><thead><tr>${["Kit", "Jam sejak servis", "Sisa", "Status"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>` : `<p class="ad-kosong">Belum ada kit dengan pompa tercatat.</p>`)
-    + `<p class="ad-catat">Batas servis ${h(tampil(BATAS_JAM_SERVIS))} jam pompa (kelas K1); segera bila sisa ${h(tampil(SEGERA_JAM))} jam atau kurang. <span class="sp-yakin asumsi-kebijakan">asumsi-kebijakan</span></p></section>`;
+    + (rows.length ? `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Servis pompa per kit</caption><thead><tr>${["Kit", "Jam sejak servis", "Sisa", "Status"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>` : `<p class="adm-kosong">Belum ada kit dengan pompa tercatat.</p>`)
+    + `<p class="adm-catat">Batas servis ${h(tampil(BATAS_JAM_SERVIS))} jam pompa (kelas K1); segera bila sisa ${h(tampil(SEGERA_JAM))} jam atau kurang. <span class="sp-yakin asumsi-kebijakan">asumsi-kebijakan</span></p></section>`;
 }
 
 /* ---------- butir 35: BBM per gelar menjadi permintaan logistik. h = hasil hidraulika(), nilai = masukan kalkulator. ---------- */
@@ -85,7 +85,7 @@ export function liniModulHtml({segmen, total}) {
   const ringkas = Object.entries(total).filter(([m]) => m === "karhutla" || m === "banjir").map(([m, d]) => `${NAMA_MODUL[m]} ${tampil(Math.round(d * 10) / 10)} hari`).join(", ");
   const li = segmen.map(s => `<li class="sp-lini-modul ${h(s.modul)}"><span class="sp-status ${h(s.status)}">${h(NAMA_MODUL[s.modul] ?? s.modul)}</span> ${h(tglId(s.mulai))} sampai ${s.berjalan ? "sekarang" : h(tglId(s.akhir))}, ${h(tampil(Math.round((s.akhir - s.mulai) / HARI * 10) / 10))} hari</li>`).join("");
   return `<section class="sp-lini-ringkas" aria-label="Lini masa per modul"><h3 class="sp-sub">Lini masa per modul${ringkas ? `: ${h(ringkas)}` : ""}</h3><ol>${li}</ol>`
-    + `<p class="ad-catat">Dari catatan gerak kit. Depot depan dan gelar dihitung modul karhutla; awal kit sebelum gerak pertama tidak diketahui.</p></section>`;
+    + `<p class="adm-catat">Dari catatan gerak kit. Depot depan dan gelar dihitung modul karhutla; awal kit sebelum gerak pertama tidak diketahui.</p></section>`;
 }
 
 /* ---------- butir 40: pindah ke banjir mulai November ---------- */
@@ -120,13 +120,13 @@ export function tujuanBanjir(st, kini) {
 }
 export function panelBanjirHtml({kits, tujuan, kini, peran, maks = 40}) {
   const musim = dalamMusimBanjir(kini), tulis = peran === "W" || peran === "M";
-  if (!musim) return `<h2 class="sp-sub">Pindah ke banjir</h2><p class="ad-catat">Panel ini aktif mulai November, awal musim banjir (asumsi kebijakan). Kit tetap bisa dipindah lewat rincian kit.</p>`;
+  if (!musim) return `<h2 class="sp-sub">Pindah ke banjir</h2><p class="adm-catat">Panel ini aktif mulai November, awal musim banjir (asumsi kebijakan). Kit tetap bisa dipindah lewat rincian kit.</p>`;
   const opsi = tujuan.tujuan.slice(0, maks).map(t => `<option value="${h(t.prov)}|${h(t.kab)}">${h(t.kab)} (${h(tampil(t.n_kec))} kecamatan Siaga atau lebih)</option>`).join("");
   const baris = kits.map(x => `<li><a class="sp-kit-kode" href="/pipa/kit/${h(x.kit.id)}">${h(x.kit.kode)}</a><span>${h(x.kit.lokasi || "lokasi belum dicatat")}</span>${x.laik === null ? ` <span class="sp-yakin asumsi-kebijakan" title="Rincian kit belum diperiksa di layar ini">laik belum diperiksa</span>` : ""}`
-    + (tulis ? ` <button type="button" class="ad-tombol" data-pindah-banjir="${h(x.kit.id)}"${opsi ? "" : " disabled"}>Pindah ke banjir</button>` : "") + `</li>`).join("");
+    + (tulis ? ` <button type="button" class="adm-tombol" data-pindah-banjir="${h(x.kit.id)}"${opsi ? "" : " disabled"}>Pindah ke banjir</button>` : "") + `</li>`).join("");
   return `<h2 class="sp-sub">Pindah ke banjir</h2>`
     + `<p class="sp-pil-baris"><span class="sp-yakin asumsi-kebijakan" title="Musim banjir Nov sampai Apr">musim banjir</span>${tujuan.basi ? ` <span class="sp-yakin hipotesis" title="Status banjir terakhir ${h(tujuan.tanggal ?? "–")}">data status banjir ${tujuan.tanggal ? `per ${h(tglId(Date.parse(tujuan.tanggal)))}` : "tidak termuat"}</span>` : ""}</p>`
-    + (opsi ? `<label>Tujuan banjir<select data-tujuan-banjir>${opsi}</select></label>` : `<p class="ad-kosong">Tidak ada kabupaten berstatus Siaga atau lebih di data status banjir${tujuan.tanggal ? ` per ${h(tglId(Date.parse(tujuan.tanggal)))}` : ""}. Kit tetap bisa dipindah lewat rincian kit.</p>`)
-    + (baris ? `<ul class="sp-siap">${baris}</ul>` : `<p class="ad-kosong">Tidak ada kit di gudang atau depot yang laik dipindah.</p>`)
-    + `<p class="ad-catat">Sumber: status banjir kecamatan (BNPB banjir, tingkat Siaga ${h(tampil(SIAGA_BANJIR))} atau lebih) dan inventaris SIPPA. Pindah tetap lewat catatan gerak: pengangkut dan peminta wajib diisi.</p>`;
+    + (opsi ? `<label>Tujuan banjir<select data-tujuan-banjir>${opsi}</select></label>` : `<p class="adm-kosong">Tidak ada kabupaten berstatus Siaga atau lebih di data status banjir${tujuan.tanggal ? ` per ${h(tglId(Date.parse(tujuan.tanggal)))}` : ""}. Kit tetap bisa dipindah lewat rincian kit.</p>`)
+    + (baris ? `<ul class="sp-siap">${baris}</ul>` : `<p class="adm-kosong">Tidak ada kit di gudang atau depot yang laik dipindah.</p>`)
+    + `<p class="adm-catat">Sumber: status banjir kecamatan (BNPB banjir, tingkat Siaga ${h(tampil(SIAGA_BANJIR))} atau lebih) dan inventaris SIPPA. Pindah tetap lewat catatan gerak: pengangkut dan peminta wajib diisi.</p>`;
 }

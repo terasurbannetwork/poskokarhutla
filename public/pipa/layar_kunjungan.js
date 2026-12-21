@@ -32,7 +32,7 @@ const pil = (teks, kelas = "asumsi-kebijakan", judul = "") => `<span class="sp-y
 const km = n => `${fmt(Math.round(n * 10) / 10)} km`;
 const lama = m => { const t = Math.round(m), j = Math.floor(t / 60), s = t % 60; return j ? (s ? `${fmt(j)} jam ${fmt(s)} menit` : `${fmt(j)} jam`) : `${fmt(s)} menit`; };
 const td = (label, isi, n) => `<td${n ? ' class="n"' : ""} data-label="${label}">${isi}</td>`;
-const tombolTaut = (urls, teks) => urls.map((u, i) => `<a class="ad-tombol" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(urls.length > 1 ? `${teks} (bagian ${fmt(i + 1)})` : teks)}</a>`).join(" ");
+const tombolTaut = (urls, teks) => urls.map((u, i) => `<a class="adm-tombol" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(urls.length > 1 ? `${teks} (bagian ${fmt(i + 1)})` : teks)}</a>`).join(" ");
 
 /* ambil dengan batas waktu; galat atau lewat batas = null, pemanggil jatuh ke perkiraan */
 async function ambilOsrm(titik, sinyal) {
@@ -64,14 +64,14 @@ function hasilHtml(r, awal, o) {
       return `<li><b>Hari ${fmt(h.no)}</b>: ${h.ids.map(id => esc(id)).join(", ")}. ${esc(lama(h.menitTotal))} (mobil ${esc(lama(h.menitMobil))}, lapangan ${esc(lama(h.menitLapangan))}).`
         + `${h.menginap ? ` Menginap di ${esc(akhir.kab ?? akhir.id)}.` : ""} <span class="kj-aksi">${tombolTaut(tautanHari(asal, lok), "Buka hari ini di Google Maps")}</span></li>`;
     }).join("");
-    return `<div class="kj-tim kj-t${(t.no - 1) % 4}"><h3>Tim ${fmt(t.no)}, ${fmt(t.lokasi.length)} lokasi</h3><p class="ad-catat">Mobil ${esc(lama(t.menit))} sampai lokasi terakhir, pulang ke titik awal ${esc(lama(t.menitPulang))}.</p><ul>${hari}</ul>`
+    return `<div class="kj-tim kj-t${(t.no - 1) % 4}"><h3>Tim ${fmt(t.no)}, ${fmt(t.lokasi.length)} lokasi</h3><p class="adm-catat">Mobil ${esc(lama(t.menit))} sampai lokasi terakhir, pulang ke titik awal ${esc(lama(t.menitPulang))}.</p><ul>${hari}</ul>`
       + `<p class="kj-aksi">${tombolTaut(tautanTim(awal, t.lokasi), `Buka Tim ${t.no} di Google Maps`)}</p></div>`;
   }).join("");
   const semua = r.tim.flatMap(t => t.lokasi);
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel kj-tabel"><caption class="sr">Lokasi menurut urutan kunjungan</caption><thead><tr>${kepala}</tr></thead><tbody>${baris.join("")}</tbody></table></div>`
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel kj-tabel"><caption class="sr">Lokasi menurut urutan kunjungan</caption><thead><tr>${kepala}</tr></thead><tbody>${baris.join("")}</tbody></table></div>`
     + `<div class="kj-ringkas">${perTim}</div>`
-    + `<p class="sp-aksi">${tombolTaut(tautanSemua(awal, semua), "Buka semua di Google Maps")} <button type="button" class="ad-tombol" data-aksi="renlap">Buat renlap PDF</button></p>`
-    + `<p class="ad-catat">Waktu jalan memakai OSRM (data OpenStreetMap) bila tersedia; untuk itu koordinat titik awal dan lokasi dikirim ke layanan rute publik OSRM. Bila OSRM tidak tersedia, selain itu perkiraan garis lurus x 1,4 pada 40 km/jam. Tambahkan 30 sampai 50 persen untuk jalan kebun atau penyeberangan feri. Waktu di lokasi ${fmt(o.diLokasi)} menit per lokasi ${pil("asumsi-kebijakan")}, batas kerja ${fmt(o.batas / 60)} jam per hari, jalan kaki dihitung pergi pulang. Titik panas dari satelit dalam 1 km kompleks, ramalan lama api dari klaster.</p>`;
+    + `<p class="sp-aksi">${tombolTaut(tautanSemua(awal, semua), "Buka semua di Google Maps")} <button type="button" class="adm-tombol" data-aksi="renlap">Buat renlap PDF</button></p>`
+    + `<p class="adm-catat">Waktu jalan memakai OSRM (data OpenStreetMap) bila tersedia; untuk itu koordinat titik awal dan lokasi dikirim ke layanan rute publik OSRM. Bila OSRM tidak tersedia, selain itu perkiraan garis lurus x 1,4 pada 40 km/jam. Tambahkan 30 sampai 50 persen untuk jalan kebun atau penyeberangan feri. Waktu di lokasi ${fmt(o.diLokasi)} menit per lokasi ${pil("asumsi-kebijakan")}, batas kerja ${fmt(o.batas / 60)} jam per hari, jalan kaki dihitung pergi pulang. Titik panas dari satelit dalam 1 km kompleks, ramalan lama api dari klaster.</p>`;
 }
 
 export async function pasang(akar, konteks) {
@@ -82,14 +82,14 @@ export async function pasang(akar, konteks) {
   akar.innerHTML = `<div class="sp-judul-baris"><h1 class="sp-judul">Rencana kunjungan</h1></div>
 <div class="kj-grid">
  <section class="kj-kolom">
-  <h2 class="ad-ey">1. Titik awal</h2>
+  <h2 class="adm-ey">1. Titik awal</h2>
   <div class="kj-peta" data-peta aria-label="Peta titik awal. Klik untuk menaruh titik awal."></div>
   <div class="sp-form">
    <label>Koordinat, lintang lalu bujur<input type="text" data-koor inputmode="decimal" autocomplete="off" placeholder="-1.24096, 116.83496"></label>
-   <p class="ad-catat" data-awal role="status">Klik peta, tempel koordinat dari Google Maps, atau pakai lokasimu.</p>
-   <div class="sp-aksi"><button type="button" class="ad-tombol" data-aksi="lokasi">Pakai lokasi saya</button></div>
+   <p class="adm-catat" data-awal role="status">Klik peta, tempel koordinat dari Google Maps, atau pakai lokasimu.</p>
+   <div class="sp-aksi"><button type="button" class="adm-tombol" data-aksi="lokasi">Pakai lokasi saya</button></div>
   </div>
-  <h2 class="ad-ey">2. Pengaturan</h2>
+  <h2 class="adm-ey">2. Pengaturan</h2>
   <div class="sp-form kj-form">
    <label>Jumlah tim<input type="number" data-tim min="1" max="${MAKS_TIM}" value="1" inputmode="numeric"></label>
    <label>Jumlah lokasi<input type="number" data-lokasi min="1" max="${MAKS_LOKASI}" value="6" inputmode="numeric"></label>
@@ -97,8 +97,8 @@ export async function pasang(akar, konteks) {
    <label class="kj-cek"><input type="checkbox" data-terdekat checked> Sertakan kompleks terdekat dari titik awal</label>
    <label class="kj-cek"><input type="checkbox" data-dugaan> Tampilkan dugaan tambang atau sumber panas tetap</label>
   </div>
-  <div class="sp-aksi"><button type="button" class="ad-tombol" data-aksi="susun" disabled>Susun rencana</button></div>
-  <p class="ad-catat" data-status role="status"></p>
+  <div class="sp-aksi"><button type="button" class="adm-tombol" data-aksi="susun" disabled>Susun rencana</button></div>
+  <p class="adm-catat" data-status role="status"></p>
  </section>
  <section class="kj-kolom" data-hasil aria-live="polite"></section>
 </div>`;
@@ -141,7 +141,7 @@ export async function pasang(akar, konteks) {
     if (wajib) { hasil.replaceChildren(kotakGalat(wajib.reason?.status ?? 0, wajib.reason?.message, () => location.reload())); return; }
     s.d = {kompleks: (k.value.kompleks ?? []), akses: a.value.kompleks ?? [], titik: t.value, konsesi: c.status === "fulfilled" ? c.value : null, kluster: l.status === "fulfilled" ? l.value : null, palsu: f.status === "fulfilled" ? f.value : null};
     const ket = [c.status === "rejected" ? "konsesi" : "", l.status === "rejected" ? "klaster (lama api)" : "", f.status === "rejected" ? "sumber panas tetap" : ""].filter(Boolean);
-    hasil.replaceChildren(Object.assign(document.createElement("p"), {className: "ad-kosong", textContent: "Taruh titik awal dan atur pilihan, lalu tekan Susun rencana."}));
+    hasil.replaceChildren(Object.assign(document.createElement("p"), {className: "adm-kosong", textContent: "Taruh titik awal dan atur pilihan, lalu tekan Susun rencana."}));
     if (ket.length) status.textContent = `Data ${ket.join(" dan ")} tidak termuat; penilaian bagian itu dilewati.`;
     segar();
   });
@@ -152,7 +152,7 @@ export async function pasang(akar, konteks) {
     const o = {nTim: angka("[data-tim]", 1, MAKS_TIM, 1), jumlah: angka("[data-lokasi]", 1, MAKS_LOKASI, 6), radiusKm: angka("[data-radius]", 1, 3000, 300), sertakanTerdekat: q("[data-terdekat]").checked, termasukDugaan: q("[data-dugaan]").checked};
     const kand = pilihKandidat({...s.d, awal: s.awal, prov, ...o});
     if (sinyal.aborted) return;
-    if (!kand.length) { hasil.replaceChildren(Object.assign(document.createElement("p"), {className: "ad-kosong", textContent: "Tidak ada kompleks yang memenuhi syarat: titik panas 24 jam, perkiraan api masih 2 hari atau lebih, dan bisa dijangkau. Coba radius lebih besar."})); status.textContent = ""; return; }
+    if (!kand.length) { hasil.replaceChildren(Object.assign(document.createElement("p"), {className: "adm-kosong", textContent: "Tidak ada kompleks yang memenuhi syarat: titik panas 24 jam, perkiraan api masih 2 hari atau lebih, dan bisa dijangkau. Coba radius lebih besar."})); status.textContent = ""; return; }
     status.textContent = "Menghitung jarak jalan lewat OSRM";
     const titik = [s.awal, ...kand.map(c => c.parkir)], osrm = await ambilOsrm(titik, sinyal);
     if (sinyal.aborted) return;

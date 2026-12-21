@@ -14,24 +14,24 @@ export const waktu = ms => typeof jamWIB === "function" ? jamWIB(ms)
 
 export const memuat = () => buat("div", "sp-kerangka", null, {"aria-busy": "true", "aria-label": "Memuat"});
 
-export const kosong = teks => buat("p", "ad-kosong", teks);
+export const kosong = teks => buat("p", "adm-kosong", teks);
 
 const KALIMAT_GALAT = {403: "Akunmu tidak punya akses ke data ini", 503: "Migrasi SIPPA belum diterapkan di basis data"};
 export function galat(status, pesan, ulang) {
-  const e = buat("div", "ad-galat", null, {role: "alert"});
+  const e = buat("div", "adm-galat", null, {role: "alert"});
   const kalimat = KALIMAT_GALAT[status] || pesan || "Data tidak bisa dimuat";
   e.append(buat("span", "", kalimat));
   /* kode HTTP sekali saja: bila pesan sudah menyebutnya, jangan diulang */
   if (status > 0 && !String(kalimat).includes(String(status))) e.append(buat("span", "sp-kode", ` (kode ${status})`));
   if (ulang) {
-    const t = buat("button", "ad-tombol", "Coba lagi", {type: "button"});
+    const t = buat("button", "adm-tombol", "Coba lagi", {type: "button"});
     t.addEventListener("click", ulang);
     e.append(t);
   }
   return e;
 }
 
-export const luring = per => buat("div", "ad-spanduk", per == null ? "Luring. Belum ada data tersimpan." : `Luring. Menampilkan data terakhir per ${waktu(per)}.`, {role: "status"});
+export const luring = per => buat("div", "adm-spanduk", per == null ? "Luring. Belum ada data tersimpan." : `Luring. Menampilkan data terakhir per ${waktu(per)}.`, {role: "status"});
 
 const tanggal = ms => new Date(ms).toLocaleDateString("id-ID", {timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric"});
 export const basi = per => buat("span", "sp-yakin asumsi-kebijakan", `basi, per ${tanggal(per)}`);

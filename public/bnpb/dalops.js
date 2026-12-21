@@ -2,7 +2,7 @@
    plus histori harian per kab), kab/kota yang perlu ditanya, prakiraan banjir per hari, lampiran pengungsi.
    Data: GET /api/dalops/banjir (staf, src/dalops.js; R2 dari scripts/data/dalops_banjir.py) + /prediksi/data/prediksi.json (publik, satu mesin prakiraan, K4)
    + /geo/provinsi.json dan /geo/kabupaten/<prov>.json (batas wilayah). Hitungan di dalops_hitung.js (murni, diuji).
-   Teks data lewat textContent; tooltip lewat data-tip (di-esc). Tanpa gaya/skrip inline (CSP). Tabel bergaya standar .ad-tabel.
+   Teks data lewat textContent; tooltip lewat data-tip (di-esc). Tanpa gaya/skrip inline (CSP). Tabel bergaya standar .adm-tabel.
    Buka/tutup baris hanya mengganti kelas atau atribut hidden, tidak merender ulang. */
 (() => {
   "use strict";
@@ -29,11 +29,11 @@
   /* menu staf yang dipasang menu_pusdalops.js dilepas: BPBD memakai menu pintu instansi */
   function lepasMenuStaf() {
     document.documentElement.classList.remove("mp-pra"); document.body.classList.remove("mp-model-a");
-    document.querySelectorAll("aside.mp-side, header.ad-top .mp-menu, nav.mp-sub, .mp-a > .db-tarik").forEach(e => e.remove());
+    document.querySelectorAll("aside.mp-side, header.adm-top .mp-menu, nav.mp-sub, .mp-a > .db-tarik").forEach(e => e.remove());
     const w = document.querySelector(".mp-a"); if (w) w.replaceWith(...w.childNodes);
   }
   async function pasangMenuInstansi() {
-    const kepala = document.querySelector("header.ad-top"); if (!kepala || kepala.querySelector(".dl-nav")) return;
+    const kepala = document.querySelector("header.adm-top"); if (!kepala || kepala.querySelector(".dl-nav")) return;
     let pintu; try { const r = await fetch("/api/instansi/peta-situs", {credentials: "same-origin"}); if (r.ok) pintu = (await r.json()).find(p => p?.pintu === "instansi"); } catch (e) {}
     const butir = (pintu?.grup || []).flatMap(g => Array.isArray(g?.butir) ? g.butir : []).filter(b => typeof b?.rute === "string" && /^\/(?![\/\\])[^\s"'<>\\:]*$/.test(b.rute) && typeof b.nama === "string");
     const nav = h("nav", {class: "dl-nav", "aria-label": "Menu instansi"}, ...(butir.length ? butir : [{rute: "/instansi", nama: "Beranda instansi"}])
@@ -111,8 +111,8 @@
   const pesan = (teks, tautan) => app.replaceChildren(h("div", {class: "bn-blok"}, h("p", {class: "lb-p", teks}), tautan || null));
   const tdv = (isi, v) => h("td", {class: "n", "data-v": v == null ? "" : String(v)}, isi);   // sel berangka dengan kunci urut
   const tabelStd = (kepala, ...isi) => {
-    const t = h("table", {class: "ad-tabel dl-tabel"}, h("thead", null, h("tr", null, kepala.map((k, i) => h("th", {scope: "col", teks: k, "data-i": k && k !== "Kirim" && k !== "Aksi" ? String(i) : null})))));
-    t.append(...isi); pasangUrut(t); return h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, t);
+    const t = h("table", {class: "adm-tabel dl-tabel"}, h("thead", null, h("tr", null, kepala.map((k, i) => h("th", {scope: "col", teks: k, "data-i": k && k !== "Kirim" && k !== "Aksi" ? String(i) : null})))));
+    t.append(...isi); pasangUrut(t); return h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, t);
   };
 
   /* ---------- urut kolom: klik kepala bertanda data-i. Provinsi ikut diurut, kab/kota di dalamnya juga; baris kecamatan/desa ikut kab-nya ---------- */
@@ -513,7 +513,7 @@
     const maksKK = Math.max(1, ...rw.map(r => r.kk || 0));
     /* ringkasan: angka terakhir yang terisi, perubahan dari laporan sebelumnya yang terisi */
     const th = (teks, att) => h("th", {scope: "col", ...att, teks});
-    const histori = rw.length ? h("div", {class: "ad-tabel-wadah dl-tabel-wadah dl-hs-wadah"}, h("table", {class: "ad-tabel dl-tabel dl-hs"},
+    const histori = rw.length ? h("div", {class: "adm-tabel-wadah dl-tabel-wadah dl-hs-wadah"}, h("table", {class: "adm-tabel dl-tabel dl-hs"},
       h("thead", null, h("tr", null, th("Tanggal", {rowspan: "2", "data-i": "0"}), th("Terdampak", {colspan: "2"}), th("Wilayah", {colspan: "2"}), J.tinggi ? th("Tinggi air", {rowspan: "2", "data-i": "5"}) : null, denganKondisi ? th("Status", {rowspan: "2"}) : null, denganKondisi ? th("Kondisi", {rowspan: "2"}) : null, denganKondisi ? th("Upaya penanganan", {rowspan: "2"}) : null),
         h("tr", {class: "dl-th-sub"}, th("KK", {"data-i": "1"}), th("Jiwa", {"data-i": "2"}), th("Kec", {"data-i": "3"}), th("Desa", {"data-i": "4"}))),
       h("tbody", null, rw.map(r => h("tr", null, h("td", {class: "dl-tgl", "data-v": r.tgl.replace(/-/g, ""), teks: H.tglPendek(r.tgl)}),
@@ -616,7 +616,7 @@
     const kepala = h("thead", null, h("tr", null, ...["Wilayah", "Kejadian", "Status", "Lama, hari", "Mulai", "Selesai"].map((k, i) => th(k, {rowspan: "2", "data-i": String(i)})),
         th("Terdampak", {colspan: "2", class: "dl-th-grup"}), th("Pengungsi", {colspan: "2", class: "dl-th-grup"}), th("Tinggi air", {rowspan: "2", "data-i": "10"}), th("Kabar terakhir", {rowspan: "2", "data-i": "11"}), th("Aksi", {rowspan: "2"})),
       h("tr", {class: "dl-th-sub"}, th("KK", {"data-i": "6"}), th("Jiwa", {"data-i": "7"}), th("KK", {"data-i": "8"}), th("Jiwa", {"data-i": "9"})));
-    const t = h("table", {class: "ad-tabel dl-tabel" + (J.tinggi ? "" : " dl-tanpa-tinggi")}, kepala); t.append(...tbodies, kaki); pasangUrut(t);   // longsor: kolom Tinggi air disembunyikan
+    const t = h("table", {class: "adm-tabel dl-tabel" + (J.tinggi ? "" : " dl-tanpa-tinggi")}, kepala); t.append(...tbodies, kaki); pasangUrut(t);   // longsor: kolom Tinggi air disembunyikan
     const pilih = new Set(), PIL = [["belum", J.tidak, J.ik], ["surut", J.ya, "ok"], ["ungsi", "Ada pengungsi", "personel"], ["korban", "Ada korban jiwa", "peringatan"],
       ["kurang", "Data belum lengkap", "kurang"], ["kabar", "Kabar > 3 hari", "tunggu"]].filter(([v]) => kabRows.some(k => k.c[v]));
     const saringTabel = () => {
@@ -628,7 +628,7 @@
     const pilBar = h("div", {class: "dl-bilah-saring"}, ...wil.el, PIL.length > 1 ? h("div", {class: "dl-saring dl-saring-tabel", role: "group", "aria-label": "Saring tabel wilayah"}, PIL.map(([v, t2, ik]) => {
       const n = kabRows.filter(k => k.c[v]).length, btn = h("button", {type: "button", class: "dl-saring-btn dl-saring-" + v, "aria-pressed": "false"}, ikon(ik), t2, h("b", {class: "dl-saring-n", teks: F(n)}));
       btn.addEventListener("click", () => { pilih.has(v) ? pilih.delete(v) : pilih.add(v); btn.setAttribute("aria-pressed", String(pilih.has(v))); saringTabel(); }); return btn; })) : null);
-    const tabel = h("div", null, pilBar, h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, t));
+    const tabel = h("div", null, pilBar, h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, t));
     const wadahPeta = h("div", {class: "dl-peta"}, h("p", {class: "bn-pesan", teks: "Memuat peta…"})), Jk = J;
     requestAnimationFrame(() => {   // MapLibre butuh wadah yang sudah terpasang dan berukuran
       gambarPeta(wadahPeta, pekan, null, sk, hariSt, Jk).then(() => { if (ubin) { ubin.classList.add("dl-peta-ubin"); wadahPeta.append(ubin); KAM.dasar(wadahPeta); } });   // ringkasan di dalam peta (pemilik 11 Nov 2026)
@@ -918,11 +918,11 @@
     /* kepala dua tingkat: tanggal di atas, Status dan Hujan, mm di bawahnya */
     function tabelHari(...isi) {
       const th = (teks, att) => h("th", {scope: "col", ...att, teks});
-      const t = h("table", {class: "ad-tabel dl-tabel dl-tabel-hari"}, h("thead", null,
+      const t = h("table", {class: "adm-tabel dl-tabel dl-tabel-hari"}, h("thead", null,
         h("tr", null, th("No", {rowspan: "2", "data-i": "0"}), th("Wilayah", {rowspan: "2", "data-i": "1"}), th(J.kata[0].toUpperCase() + J.kata.slice(1) + " sepekan", {rowspan: "2", "data-i": "2"}),
           ...hari.map(t2 => th(H.tglPendek(t2), {colspan: "2", class: "dl-th-grup"})), th("Aksi", {rowspan: "2"})),
         h("tr", {class: "dl-th-sub"}, ...hari.flatMap((_, j) => [th("Status", {"data-i": String(3 + 2 * j)}), th("Hujan, mm", {"data-i": String(4 + 2 * j), title: "hujan 24 jam, mm"})]))));
-      t.append(...isi); pasangUrut(t); return h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, t);
+      t.append(...isi); pasangUrut(t); return h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, t);
     }
     /* bilah saring (pemilik 12 Nov 2026): pulau, lalu provinsi di pulau itu, sudah banjir atau normal, tingkat Waspada/Siaga/Awas.
        Dalam satu kelompok = atau, antarkelompok = dan, kosong = semua. Baris tersaring diberi kelas, bukan hidden, supaya tidak bentrok dengan buka-tutup provinsi */
@@ -1026,11 +1026,11 @@
     fetch(DASAR + "/tindak/riwayat?kunci=" + encodeURIComponent(kunci), {credentials: "same-origin"}).then(r => r.ok ? r.json() : null).catch(() => null).then(xs => {
       if (!xs) return rw.replaceChildren(h("p", {class: "dl-redup", teks: "Riwayat gagal dimuat."}));
       if (!xs.length) return rw.replaceChildren(h("p", {class: "dl-redup", teks: "Belum ada tindak lanjut tercatat."}));
-      if (BPBD) return rw.replaceChildren(h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, h("table", {class: "ad-tabel dl-tabel"},   // mode BPBD: tanpa kolom catatan
+      if (BPBD) return rw.replaceChildren(h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, h("table", {class: "adm-tabel dl-tabel"},   // mode BPBD: tanpa kolom catatan
         h("thead", null, h("tr", null, ["Waktu", "Pengisi", "Status"].map(k => h("th", {scope: "col", teks: k})))),
         h("tbody", null, xs.map(x => h("tr", {title: x.langkah || ""}, h("td", {class: "dl-tgl", teks: jamWib(x.waktu)}), h("td", {teks: x.oleh_nama}),
           h("td", null, label(ST_TL[x.status]?.[0] || x.status, ST_TL[x.status]?.[1] || "tunggu", x.status === "selesai" ? "hijau" : x.status === "proses" ? "kuning" : ""))))))));
-      rw.replaceChildren(h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, h("table", {class: "ad-tabel dl-tabel"},
+      rw.replaceChildren(h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, h("table", {class: "adm-tabel dl-tabel"},
         h("thead", null, h("tr", null, ["Waktu", "Pengisi", "Status", "Catatan"].map(k => h("th", {scope: "col", teks: k})))),
         h("tbody", null, xs.map(x => h("tr", {title: x.langkah || ""}, h("td", {class: "dl-tgl", teks: jamWib(x.waktu)}), h("td", {teks: x.oleh_nama}),
           h("td", null, label(ST_TL[x.status]?.[0] || x.status, ST_TL[x.status]?.[1] || "tunggu", x.status === "selesai" ? "hijau" : x.status === "proses" ? "kuning" : "")), h("td", {teks: x.catatan || "–"})))))));
@@ -1044,7 +1044,7 @@
     const A = n.terdampak ? [hl(F(n.terdampak)), " terdampak ditangani sekarang"] : [];
     const B = n.awas && n.siaga ? [hl(F(n.awas)), " Awas dan ", hl(F(n.siaga)), " Siaga disiapkan"] : n.awas || n.siaga ? [hl(F(n.awas || n.siaga)), n.awas ? " Awas disiapkan" : " Siaga disiapkan"] : [];
     const judul = ["Mitigasi ", hl(`${F(n.total)} kab/kota`), ": ", ...A, ...A.length && B.length ? [", "] : [], ...B, ...!A.length && !B.length ? ["pantauan khusus"] : []];
-    const t = h("table", {class: "ad-tabel dl-tabel dl-mt"}, h("thead", null, h("tr", null, ["Kab/kota", "Tenggat", "Langkah BPBD bersama BNPB", "Status"].map((k, i) => h("th", {scope: "col", class: ["", "dl-mt-tg", "", "dl-mt-st"][i] || null, teks: k})))));
+    const t = h("table", {class: "adm-tabel dl-tabel dl-mt"}, h("thead", null, h("tr", null, ["Kab/kota", "Tenggat", "Langkah BPBD bersama BNPB", "Status"].map((k, i) => h("th", {scope: "col", class: ["", "dl-mt-tg", "", "dl-mt-st"][i] || null, teks: k})))));
     /* rapi (pemilik 12 Nov 2026): satu langkah satu baris berlabel, tenggat jadi tanda, kelompok Siaga dan Pantauan tertutup sampai diklik */
     for (const g of m.grup) {
       const [ik, kls] = PITA[g.kunci], buka = g.kunci === "terdampak" || g.kunci === "awas";
@@ -1058,7 +1058,7 @@
       t.append(tb);
     }
     pasangTL(t);
-    return bagian("mitigasi", "peringatan", "Usulan langkah", judul, h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, t));
+    return bagian("mitigasi", "peringatan", "Usulan langkah", judul, h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, t));
   }
 
   /* ubin Angka utama (sistem desain dashboard, rujukan /operasi): angka kunci jenis ini di atas, tanpa kalimat */

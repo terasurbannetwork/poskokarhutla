@@ -585,11 +585,11 @@ button.mj-pb:first-child[aria-pressed="true"]{box-shadow:none;background:none}
 .mj-pb{padding:6px 0}
 .mj-pb-n.teks{font-size:.8125rem;font-weight:700;white-space:nowrap}
 
-/* ===== kepala situs bersama (sama dengan .ad-top public/admin/admin.css, ditulis ulang dengan token supaya meja tidak memuat seluruh admin.css) ===== */
+/* ===== kepala situs bersama (sama dengan .adm-top public/admin/admin.css, ditulis ulang dengan token supaya meja tidak memuat seluruh admin.css) ===== */
 body{display:flex;flex-direction:column;height:100dvh}
-.ad-top{flex:none;display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--head-bg);color:var(--on-head);box-shadow:0 6px 18px -10px color-mix(in oklab,var(--head-bg) 60%,transparent);position:relative;z-index:5}
-.ad-logo{display:inline-flex;align-items:center;gap:10px;color:var(--on-head);text-decoration:none;font:800 .9375rem var(--mj-display);letter-spacing:-.01em}
-.ad-logo img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1px color-mix(in oklab,var(--on-head) 25%,transparent)}
+.adm-top{flex:none;display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--head-bg);color:var(--on-head);box-shadow:0 6px 18px -10px color-mix(in oklab,var(--head-bg) 60%,transparent);position:relative;z-index:5}
+.adm-logo{display:inline-flex;align-items:center;gap:10px;color:var(--on-head);text-decoration:none;font:800 .9375rem var(--mj-display);letter-spacing:-.01em}
+.adm-logo img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1px color-mix(in oklab,var(--on-head) 25%,transparent)}
 .mj{flex:1;min-height:0;height:auto!important}
 
 /* ===== baris saring di dalam peta ===== */
@@ -1189,7 +1189,7 @@ dialog.mj-oc{height:auto!important;max-height:calc(100dvh - 48px)!important}
 
 /* ===== kerangka standar staf (pemilik 26 Nov 2026): tanpa menu staf (BPBD) halaman tampil apa adanya; dengan panel Pusdalops (body.mp-model-a)
    menu samping meja jadi satu kartu di dalam isi: antrean kerja ujung ke ujung, tanpa merek dan tema (sudah di panel Pusdalops) ===== */
-body:not(.mp-model-a)>.ad-top{display:none}
+body:not(.mp-model-a)>.adm-top{display:none}
 @media (min-width:901px){
   body.mp-model-a .mp-a{flex:1;min-height:0;align-items:stretch;box-sizing:border-box}
   body.mp-model-a .mp-a>.mj{height:auto!important;min-height:0;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"samping" "isi"!important;gap:12px}

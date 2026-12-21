@@ -57,7 +57,7 @@ test("ringkasanHtml: tabel empat baris berhuruf dan berpola, angka zona.json, ba
   const h = P.ringkasanHtml(P.ringkasanZona(zona, "62", komp, {}), "k"), t = teks(h);
   assert.match(h, /<caption class="sr">/); assert.equal([...h.matchAll(/<tbody>.*?<\/tbody>/gs)][0][0].match(/<tr>/g).length, 4);
   for (const s of ["188", "199", "470", "21,7%", "Tanpa jalan kendaraan dalam 16 km: 44", "1,02 km dan jalan 2,27 km"]) assert.ok(t.includes(s), `ringkasan tanpa "${s}"`);
-  assert.match(h, /sp-pola-a/); assert.match(P.ringkasanHtml(null), /ad-kosong/);
+  assert.match(h, /sp-pola-a/); assert.match(P.ringkasanHtml(null), /adm-kosong/);
 });
 
 test("popupSel: tahun aktif, hari api, zona terdekat berhuruf, aksi AOI; teks di-escape", () => {
@@ -212,7 +212,7 @@ test("tabelDaftarHtml: caption, scope col, tombol urut ber-aria-label, id jadi t
   assert.match(h, /aria-sort="ascending"/); assert.equal([...h.matchAll(/<button type="button" class="sp-baris-id"/g)].length, 3);
   assert.match(h, /data-label="Kabupaten"/); assert.ok(t.includes("K0001"));
   assert.match(P.tabelDaftarHtml([{...komp[0], kab: "<i>"}], "k", {}, {}), /&lt;i&gt;/);
-  assert.match(P.tabelDaftarHtml([], "k", {}, {}), /ad-kosong/);
+  assert.match(P.tabelDaftarHtml([], "k", {}, {}), /adm-kosong/);
 });
 
 test("badanCek: musim dan hasil wajib, catatan paling banyak 500 huruf, yang salah ditolak per medan", () => {

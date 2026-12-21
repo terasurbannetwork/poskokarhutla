@@ -38,7 +38,7 @@ export function pasangMenu(el, {kini = globalThis.location?.pathname || "/petuga
   kini = kini.replace(/\/$/, "").replace(/\.html$/, "").replace(/\/index$/, "") || "/";
   const lama = bacaSimpan(simpan);
   /* keluar (tombol #keluar dari /inti/keluar.js, atau form /admin/keluar): simpanan menu dibuang sebelum sesi dicabut */
-  const buangKeluar = e => { if (e.target?.closest?.('#keluar, [data-staf-keluar], .ad-keluar, form[action="/admin/keluar"]')) try { simpan?.removeItem(KUNCI); } catch (x) {} };
+  const buangKeluar = e => { if (e.target?.closest?.('#keluar, [data-staf-keluar], .adm-keluar, form[action="/admin/keluar"]')) try { simpan?.removeItem(KUNCI); } catch (x) {} };
   globalThis.document?.addEventListener("click", buangKeluar, true); globalThis.document?.addEventListener("submit", buangKeluar, true);
   el.innerHTML = lama ? htmlMenu(lama, kini) : "";
   let status = 0;

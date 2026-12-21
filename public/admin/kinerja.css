@@ -1,5 +1,5 @@
 /* Kinerja pemantauan. Token, tabel, tombol dari admin.css. Tanpa gaya inline (CSP admin). Terang dan gelap lewat token. */
-.ad-wrap{max-width:1360px;padding-top:12px;gap:10px}
+.adm-wrap{max-width:1360px;padding-top:12px;gap:10px}
 .kj{gap:12px}
 .kj-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .kj-bar[hidden]{display:none}
@@ -59,4 +59,4 @@
 @media (max-width:640px){.kj-corong li{grid-template-columns:1fr auto;grid-template-areas:"n b" "g g" "k k"}.kj-cn{grid-area:n}.kj-corong b{grid-area:b}.kj-cb{grid-area:g}.kj-corong small{grid-area:k}}
 
 /* tiga tab selalu satu baris (admin.css memecahnya jadi 2 kolom di bawah 560px) */
-@media (max-width:560px){.ad-tabs.kj-tab{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:1fr;padding:4px}.kj-tab button{height:36px;padding:0 6px;font-size:12.5px}}
+@media (max-width:560px){.adm-tabs.kj-tab{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:1fr;padding:4px}.kj-tab button{height:36px;padding:0 6px;font-size:12.5px}}

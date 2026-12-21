@@ -17,7 +17,7 @@
   const KEJ = [["DIBI", "DIBI"], ["Logbook", "Logbook Pusdalops"]];
   const kartu = (id, ik, ey, judul, ...isi) => `<section class="ex ex-std" id="${id}"><header class="ex-hd"><span class="ex-ey">${svg(ik)}${esc(ey)}</span><div class="ex-jd"><h3 id="${id}-j">${judul}</h3></div></header><div class="ex-bd">${isi.join("")}</div></section>`;
   /* kepala kolom: teks, atau [teks, definisi] (jadi title); sel: teks (di-escape) atau {h: html yang sudah di-escape} */
-  const tabel = (kepala, baris) => `<div class="ad-tabel-wadah ex-tabel rs-tabel"><table class="ad-tabel"><thead><tr>${kepala.map(k => Array.isArray(k) ? `<th title="${esc(k[1])}">${esc(k[0])}</th>` : `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris.map(b =>
+  const tabel = (kepala, baris) => `<div class="adm-tabel-wadah ex-tabel rs-tabel"><table class="adm-tabel"><thead><tr>${kepala.map(k => Array.isArray(k) ? `<th title="${esc(k[1])}">${esc(k[0])}</th>` : `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris.map(b =>
     `<tr>${b.map((c, i) => `<td${i > 2 ? ' class="n"' : ""}>${c && c.h != null ? c.h : esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const segmen = (aksi, daftar, aktif) => `<div class="rs-seg" role="group" data-aksi="${aksi}">${daftar.map(([k, t]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === aktif}">${svg("buku")}${esc(t)}</button>`).join("")}</div>`;
   const KEPALA = ["Sumber", "Lembaga", ["Tenggang (hari)", "Selisih hari antara prakiraan dibekukan dan hari target"], ["Hari dinilai", "Hari target yang sudah beku dan sudah bisa dinilai; paling sedikit 30 untuk tampil angka"], "Status",

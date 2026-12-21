@@ -54,13 +54,13 @@
       li.hidden = false;
       pesan.textContent = r?.status === 403 ? "Perananmu belum boleh memutuskan usulan; baris dikembalikan." : r?.status === 401 ? "Sesimu habis; masuk lagi lalu coba lagi." : "Keputusan belum tersimpan; baris dikembalikan, coba lagi.";
     };
-    const tombol = (teks, keputusan) => h("button", {type: "button", class: "ad-tombol kecil", "data-keputusan": keputusan, teks});
+    const tombol = (teks, keputusan) => h("button", {type: "button", class: "adm-tombol kecil", "data-keputusan": keputusan, teks});
     const aksi = h("div", {class: "un-antre-aksi"}, tombol("Benar", "terima"), tombol("Tolak", "tolak"));
     aksi.addEventListener("click", e => { const x = e.target.closest("[data-keputusan]"); if (x) kirim(x.dataset.keputusan); });
     const medan = MEDAN_KOREKSI[berkas] || [];
     if (medan.length) {
       const f = h("form", {class: "un-antre-koreksi"}, ...medan.map(m => h("label", null, h("span", {teks: MEDAN[m] || m}),
-        h("input", {class: "un-g-in", name: m, maxlength: "200", value: b.isi?.[m] == null ? "" : String(b.isi[m])}))), h("button", {type: "submit", class: "ad-tombol kecil", teks: "Simpan koreksi"}));
+        h("input", {class: "un-g-in", name: m, maxlength: "200", value: b.isi?.[m] == null ? "" : String(b.isi[m])}))), h("button", {type: "submit", class: "adm-tombol kecil", teks: "Simpan koreksi"}));
       f.addEventListener("submit", e => { e.preventDefault();
         const k = {}; for (const m of medan) { const v = f.elements[m].value.trim(); if (v && v !== String(b.isi?.[m] ?? "")) k[m] = v; }
         if (!Object.keys(k).length) { pesan.textContent = "Belum ada medan yang diubah."; return; }
@@ -80,7 +80,7 @@
     if (!u || !k) return null;   // 401, 404, atau galat: antrean tidak dipasang, kartu data tetap tampil
     const {menunggu, diputuskan} = antre(u, k.keputusan);
     const daftar = menunggu.length ? h("ul", {class: "un-antre-daftar"}, ...menunggu.map(b => barisUsulan(b, berkas)))
-      : h("p", {class: "ad-kosong", role: "status"}, "Tidak ada usulan yang menunggu diperiksa.");
+      : h("p", {class: "adm-kosong", role: "status"}, "Tidak ada usulan yang menunggu diperiksa.");
     const sudah = diputuskan.length ? h("details", {class: "un-antre-sudah"}, h("summary", {teks: `Sudah diputuskan (${diputuskan.length})`}),
       h("ul", {class: "un-antre-daftar"}, ...diputuskan.map(b => h("li", {class: "un-antre"}, h("p", {class: "un-antre-judul", teks: b.sumber?.nama || "Dokumen tanpa judul"}),
         h("p", {class: "un-antre-meta", teks: b.status[0].toUpperCase() + b.status.slice(1)}))))) : null;

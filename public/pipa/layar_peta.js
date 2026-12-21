@@ -96,11 +96,11 @@ export function ringkasanZona(z, prov, kompleks, cek) {
 }
 const KOLOM_RINGKAS = [["k", "Konservatif", "versi kendala.json", "Kons."], ["u", "Jalan utama OSM", "tersier ke atas x semua air", "Utama OSM"], ["o", "Semua jalan OSM", "optimistis, termasuk track", "Semua OSM"], ["v", "Terverifikasi", "optimistis hanya di kompleks yang cek jalan hujannya lolos", "Terv."]];
 export function ringkasanHtml(r, versiAktif = "k") {
-  if (!r) return `<p class="ad-kosong">Belum ada ringkasan zona untuk provinsi ini.</p>`;
+  if (!r) return `<p class="adm-kosong">Belum ada ringkasan zona untuk provinsi ini.</p>`;
   const kepala = KOLOM_RINGKAS.map(([v, n, ket, pendek]) => `<th scope="col" class="n${v === versiAktif ? " aktif" : ""}" title="${esc(ket)}"><abbr title="${esc(n)}">${esc(pendek)}</abbr></th>`).join("");
   const baris = r.baris.map(b => `<tr><th scope="row"><span class="sp-yakin zona-pil z-${b.zona}">${polaSvg(b.zona)}${b.zona}</span></th>${KOLOM_RINGKAS.map(([v, n]) => `<td class="n${v === versiAktif ? " aktif" : ""}" data-label="${esc(n)}"><b>${esc(fmt(b[v].n))}</b> <span class="sp-pct">${esc(b[v].pct)}</span></td>`).join("")}</tr>`).join("");
   const m = r.median;
-  return `<div class="ad-tabel-wadah sp-ringkas-zona"><table class="ad-tabel"><caption class="sr">Jumlah kompleks per zona menurut empat versi jarak</caption><thead><tr><th scope="col">Zona</th>${kepala}</tr></thead><tbody>${baris}</tbody></table></div>
+  return `<div class="adm-tabel-wadah sp-ringkas-zona"><table class="adm-tabel"><caption class="sr">Jumlah kompleks per zona menurut empat versi jarak</caption><thead><tr><th scope="col">Zona</th>${kepala}</tr></thead><tbody>${baris}</tbody></table></div>
     <div class="sp-ringkas-cat"><p>Tanpa jalan kendaraan dalam 16 km: <b>${esc(fmt(r.tanpaJalan16))}</b> kompleks (semua jalan OSM).</p>
     <p>Median jarak air ${esc(km(m.o.air))} km dan jalan ${esc(km(m.o.jalan))} km (semua jalan OSM); versi kendala.json ${esc(km(m.k.air))} km dan ${esc(km(m.k.jalan))} km.</p></div>`;
 }
@@ -239,7 +239,7 @@ export function rincianKompleks(k, cek, versi, meta = {}) {
       ${baris("Waktu tempuh", k.jam_tiba == null ? BELUM : `${esc(fmt(k.jam_tiba))} jam ${pil("Estimasi model", "estimasi-model", "Waktu tempuh dari akses.json, model akses; bukan uji lapangan")}`)}
     </dl>
     ${meta.log === undefined ? "" : riwayatHtml(k, meta.log)}${swirHtml(k.lat, k.lon)}
-    <p class="ad-catat">Sumber: ${esc(SUMBER_RINCIAN)}${esc(per)}. Jarak garis lurus, dibatasi 16 km.</p></div>`;
+    <p class="adm-catat">Sumber: ${esc(SUMBER_RINCIAN)}${esc(per)}. Jarak garis lurus, dibatasi 16 km.</p></div>`;
 }
 
 export function saranHtml(k, versi, apiAktif, cek) {
@@ -249,9 +249,9 @@ export function saranHtml(k, versi, apiAktif, cek) {
     <ul class="sp-daftar">${s.alasan.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="sp-pil-baris">${pil(`Aturan ${s.aturan} dari 6`, "asumsi-kebijakan", "Urutan aturan PRD §9.4.2, berhenti di aturan pertama yang cocok")}${pil("Asumsi kebijakan", "asumsi-kebijakan", "Saran mengikuti doktrin zona; bukan perintah gelar")}${s.heli ? pil("Heli: ya", "asumsi-kebijakan", "Tahan front dari udara bila waktu tempuh lebih dari 6 jam dan ada titik panas") : ""}</div>
     <label class="sp-sakelar"><input type="checkbox" role="switch" data-api${apiAktif ? " checked" : ""}> Ada titik panas 24 jam di kompleks ini</label>
-    <p class="ad-catat">Titik panas 24 jam tidak dibaca otomatis di layar ini; centang bila ada, untuk aturan 1 (tahan front dari udara).</p>
-    ${t ? `<a class="ad-tombol utama sp-ke-hitung" href="${esc(t)}" data-aksi="hitung">Hitung hidraulika untuk kompleks ini</a>
-    <p class="ad-catat">Panjang trase diisi jarak air x 1,2 (faktor liku, asumsi kebijakan), beda elevasi dari DSM; keduanya bisa diubah di layar Hitung.</p>` : ""}</div>`;
+    <p class="adm-catat">Titik panas 24 jam tidak dibaca otomatis di layar ini; centang bila ada, untuk aturan 1 (tahan front dari udara).</p>
+    ${t ? `<a class="adm-tombol utama sp-ke-hitung" href="${esc(t)}" data-aksi="hitung">Hitung hidraulika untuk kompleks ini</a>
+    <p class="adm-catat">Panjang trase diisi jarak air x 1,2 (faktor liku, asumsi kebijakan), beda elevasi dari DSM; keduanya bisa diubah di layar Hitung.</p>` : ""}</div>`;
 }
 
 export function popupKompleks(k, versi, cek, log) {
@@ -261,12 +261,12 @@ export function popupKompleks(k, versi, cek, log) {
     <dl class="sp-dl sp-dl-kecil">${baris("Air", `${esc(km(j.air))} km`)}${baris("Jalan", j.jalan == null ? "tanpa jalan kendaraan" : `${esc(km(j.jalan))} km`)}${baris("Beda elevasi", k.beda_air_m == null ? BELUM : `${esc(fmt(k.beda_air_m))} m ${pil("DSM berkanopi")}`)}${baris("Terbakar", k.terbakar_n_2km == null ? BELUM : `${esc(fmt(k.terbakar_n_2km))} tahun${k.terbakar_akhir ? `, terakhir ${esc(k.terbakar_akhir)}` : ""}`)}${airAsinTeks(k).asin ? baris("Air asin", airAsinTeks(k).html) : ""}${baris("BRGM", brgmBaris(k))}${log === undefined ? "" : baris("Gelar SIPPA", esc(riwayatSingkat(k.id, log) ?? "riwayat tidak bisa dimuat"))}</dl>
     ${swirHtml(k.lat, k.lon)}
     <p class="sp-pop-saran">${esc(s.sarana)}</p>
-    <div class="sp-pop-aksi"><button type="button" class="ad-tombol" data-aksi="rincian" data-id="${esc(k.id)}">Rincian di panel</button>${t ? `<a class="ad-tombol" href="${esc(t)}" data-aksi="hitung">Hitung hidraulika</a>` : ""}</div></div>`;
+    <div class="sp-pop-aksi"><button type="button" class="adm-tombol" data-aksi="rincian" data-id="${esc(k.id)}">Rincian di panel</button>${t ? `<a class="adm-tombol" href="${esc(t)}" data-aksi="hitung">Hitung hidraulika</a>` : ""}</div></div>`;
 }
 export function popupSel(p) {
   return `<div class="sp-pop"><div class="sp-pop-kepala"><b tabindex="-1">Sel ${esc(p.sel)}</b><span>kisi 2,2 km</span></div>
     <dl class="sp-dl sp-dl-kecil">${baris("Tahun aktif", `${esc(fmt(p.th))} dari 14 (VIIRS S-NPP 2012–2025)`)}${baris("Hari api", esc(fmt(p.hari)))}${baris("Zona terdekat", p.zona ? `${polaSvg(p.zona)}${esc(p.zona)} konservatif, kompleks ${esc(p.kompleks)}` : "tidak ada kompleks dalam 5 km")}</dl>
-    <div class="sp-pop-aksi"><button type="button" class="ad-tombol" data-aksi="aoi-sel" data-sel="${esc(p.sel)}">Usulkan sebagai calon AOI</button></div></div>`;
+    <div class="sp-pop-aksi"><button type="button" class="adm-tombol" data-aksi="aoi-sel" data-sel="${esc(p.sel)}">Usulkan sebagai calon AOI</button></div></div>`;
 }
 
 /* ---------- legenda ---------- */
@@ -288,7 +288,7 @@ export function legendaHtml(jumlah, {per, versi, gelap = false, kini = Date.now(
 /* ---------- daftar kompleks (alternatif aksesibel peta) ---------- */
 const KOLOM_DAFTAR = [["zona", "Zona", true], ["id", "Kompleks", true], ["kab", "Kabupaten", true], ["air", "Air (km)", true], ["jalan", "Jalan (km)", true], ["terbakar", "Terbakar (tahun)", false], ["gsw", "Air (satelit)", false]];
 export function tabelDaftarHtml(rows, versi, cek, st = {}) {
-  if (!rows.length) return `<p class="ad-kosong">Tidak ada kompleks yang cocok dengan saringan.</p>`;
+  if (!rows.length) return `<p class="adm-kosong">Tidak ada kompleks yang cocok dengan saringan.</p>`;
   const aktif = st.urut || "zona", arah = st.turun ? "descending" : "ascending";
   const pilihBanyak = st.renlap instanceof Set;
   const kepala = (pilihBanyak ? `<th scope="col"><span class="sr">Pilih untuk renlap</span></th>` : "") + KOLOM_DAFTAR.map(([k, n]) => `<th scope="col"${aktif === k ? ` aria-sort="${arah}"` : ""}${["air", "jalan", "terbakar"].includes(k) ? ' class="n"' : ""}><button type="button" data-k="${k}" aria-label="Urutkan menurut ${esc(n)}">${esc(n)}<i>${aktif === k ? (st.turun ? "↓" : "↑") : ""}</i></button></th>`).join("");
@@ -296,7 +296,7 @@ export function tabelDaftarHtml(rows, versi, cek, st = {}) {
     const j = jarakVersi(k, versi, cek), z = zonaVersi(k, versi, cek), td = (l, v, hp, n) => `<td${n ? ' class="n"' : ""} data-label="${l}"${hp ? " data-hp" : ""}>${v}</td>`;
     return `<tr class="sp-klik">${pilihBanyak ? td("Pilih", `<input type="checkbox" data-renlap="${esc(k.id)}" aria-label="Pilih ${esc(k.id)} untuk renlap"${st.renlap.has(k.id) ? " checked" : ""}>`, true) : ""}${td("Zona", `<span class="sp-yakin zona-pil z-${z}">${polaSvg(z)}${z}</span>`, true)}${td("Kompleks", `<button type="button" class="sp-baris-id" data-id="${esc(k.id)}">${esc(k.id)}</button>`, true)}${td("Kabupaten", esc(k.kab ?? "–"), true)}${td("Air (km)", esc(km(j.air)), true, true)}${td("Jalan (km)", j.jalan == null ? "tanpa jalan" : esc(km(j.jalan)), true, true)}${td("Terbakar (tahun)", esc(ang(k.terbakar_n_2km)), false, true)}${td("GSW", esc(NAMA_GSW[k.gsw] ?? BELUM), false)}</tr>`;
   }).join("");
-  return `<div class="ad-tabel-wadah sp-daftar-peta"><table class="ad-tabel"><caption class="sr">Daftar kompleks menurut zona ${esc(NAMA_VERSI[versi] ?? versi)}</caption><thead><tr>${kepala}</tr></thead><tbody>${isi}</tbody></table></div>`;
+  return `<div class="adm-tabel-wadah sp-daftar-peta"><table class="adm-tabel"><caption class="sr">Daftar kompleks menurut zona ${esc(NAMA_VERSI[versi] ?? versi)}</caption><thead><tr>${kepala}</tr></thead><tbody>${isi}</tbody></table></div>`;
 }
 
 /* ---------- formulir: cek jalan dan usul AOI (DT §4.3) ---------- */
@@ -327,14 +327,14 @@ const PILIHAN_BAKAR = [1, 2, 3, 5, 10];   // "terbakar dalam x tahun terakhir", 
 export function kerangkaPeta({kabupaten = [], hitung = {}, tanpaBakar = false} = {}) {
   const chipZona = ZONA.map(z => `<button type="button" class="sp-chip sp-chip-zona z-${z}" aria-pressed="true" data-zona="${z}" title="Zona ${z}: ${esc(ZONA_META[z].arti)}">${polaSvg(z)}<span>${z}</span><b>${esc(fmt(hitung[z]))}</b></button>`).join("");
   const chipGsw = Object.keys(TEKS_GSW).map(g => `<button type="button" class="sp-chip" aria-pressed="true" data-gsw="${g}">${esc(TEKS_GSW[g])}</button>`).join("");
-  return `<p class="ad-spanduk sp-laptop" role="note">Layar ini dirancang untuk laptop.</p>
+  return `<p class="adm-spanduk sp-laptop" role="note">Layar ini dirancang untuk laptop.</p>
   <div class="sp-peta-utama">
     <div class="sp-peta-bilah" role="group" aria-label="Kontrol peta">
       <label class="sp-cari">${CARI}<input type="search" aria-label="Cari kompleks" placeholder="Cari id kompleks atau kabupaten" autocomplete="off" data-saring="cari"></label>
-      <div class="sp-peta-aksi"><button type="button" class="ad-tombol" data-aksi="daftar">${DAFTAR}Daftar</button>
-        <button type="button" class="ad-tombol sp-ikon-tombol" data-aksi="lapisan" aria-label="Lapisan peta" aria-expanded="false" aria-controls="sp-lapisan">${LAYERS}</button></div>
-      <div class="ad-seg sp-seg-satuan" role="radiogroup" aria-label="Satuan peta"><button type="button" role="radio" aria-checked="true" data-satuan="kompleks" tabindex="0">Per kompleks</button><button type="button" role="radio" aria-checked="false" data-satuan="sel" tabindex="-1">Per sel 2,2 km</button></div>
-      <button type="button" class="ad-tombol sp-saring-tombol" data-aksi="saring" aria-expanded="false" aria-controls="sp-saring">${ikon("sliders-horizontal")}Saring</button>
+      <div class="sp-peta-aksi"><button type="button" class="adm-tombol" data-aksi="daftar">${DAFTAR}Daftar</button>
+        <button type="button" class="adm-tombol sp-ikon-tombol" data-aksi="lapisan" aria-label="Lapisan peta" aria-expanded="false" aria-controls="sp-lapisan">${LAYERS}</button></div>
+      <div class="adm-seg sp-seg-satuan" role="radiogroup" aria-label="Satuan peta"><button type="button" role="radio" aria-checked="true" data-satuan="kompleks" tabindex="0">Per kompleks</button><button type="button" role="radio" aria-checked="false" data-satuan="sel" tabindex="-1">Per sel 2,2 km</button></div>
+      <button type="button" class="adm-tombol sp-saring-tombol" data-aksi="saring" aria-expanded="false" aria-controls="sp-saring">${ikon("sliders-horizontal")}Saring</button>
       <div class="sp-saring" id="sp-saring">
         <div class="sp-saring-isian"><select aria-label="Kabupaten" data-saring="kab"><option value="">Semua kabupaten</option>${kabupaten.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("")}</select>
           <select aria-label="Riwayat terbakar" data-saring="bakar"${tanpaBakar ? ` disabled title="Riwayat terbakar ${BELUM} untuk provinsi ini"` : ""}><option value="0">Semua riwayat terbakar</option>${PILIHAN_BAKAR.map(n => `<option value="${n}">Terbakar dalam ${n} tahun terakhir</option>`).join("")}</select></div>
@@ -349,13 +349,13 @@ export function kerangkaPeta({kabupaten = [], hitung = {}, tanpaBakar = false} =
         <label class="sp-sakelar"><input type="checkbox" role="switch" data-lapisan="air" checked> Sungai, kanal, dan parit OSM</label>
         <label class="sp-sakelar"><input type="checkbox" role="switch" data-lapisan="brgm"> Sekat kanal dan sumur bor BRGM</label>
         <label class="sp-sakelar"><input type="checkbox" role="switch" data-lapisan="lapangan" checked> Jejak GPS, titik bor, dan SOS regu (kompleks terpilih)</label>
-        <p class="ad-catat">Track dan parit kecil baru tampil di zoom 13 ke atas. Lapisan BRGM memuat berkas besar (sekitar 3,6 MB) saat pertama dinyalakan; tampil dari zoom 7.</p>
+        <p class="adm-catat">Track dan parit kecil baru tampil di zoom 13 ke atas. Lapisan BRGM memuat berkas besar (sekitar 3,6 MB) saat pertama dinyalakan; tampil dari zoom 7.</p>
       </div>
     </div>
     <div class="sp-peta-bidang">
       <div id="sp-peta-kanvas" class="sp-peta-kanvas" role="region" aria-label="Peta kelayakan kit"></div>
       <div class="sp-muat" role="status">Memuat peta kelayakan</div>
-      <div class="ad-spanduk sp-peta-pita" role="status" hidden></div>
+      <div class="adm-spanduk sp-peta-pita" role="status" hidden></div>
       <div class="sp-peta-leg" data-satuan="kompleks"><button type="button" class="sp-leg-tombol" data-aksi="legenda" aria-expanded="false" aria-controls="sp-leg-badan">Legenda</button><div class="sp-leg-badan" id="sp-leg-badan"></div></div>
     </div>
   </div>
@@ -447,11 +447,11 @@ export async function pasang(akar, konteks) {
   if (sinyal.aborted || rk.batal) return;
   if (rk.galat) {
     const e = rk.galat;
-    wadah.replaceChildren(e.status === 404 ? Object.assign(kosong("Data kelayakan belum diunggah pipeline (data.yml)."), {className: "ad-kosong ad-peta-kosong"}) : kotakGalat(e.status ?? 0, e.status == null ? "Peta tidak bisa ditampilkan. Coba lagi." : e.message || undefined, () => pasang(akar, konteks)));
+    wadah.replaceChildren(e.status === 404 ? Object.assign(kosong("Data kelayakan belum diunggah pipeline (data.yml)."), {className: "adm-kosong adm-peta-kosong"}) : kotakGalat(e.status ?? 0, e.status == null ? "Peta tidak bisa ditampilkan. Coba lagi." : e.message || undefined, () => pasang(akar, konteks)));
     return;
   }
   const dataK = rk.ok, semua = (dataK.kompleks || []).filter(k => k.prov === prov);
-  if (!semua.length) { wadah.replaceChildren(Object.assign(kosong("Belum ada data kelayakan untuk provinsi ini. Pilih provinsi lain atau tunggu pipeline."), {className: "ad-kosong ad-peta-kosong"})); return; }
+  if (!semua.length) { wadah.replaceChildren(Object.assign(kosong("Belum ada data kelayakan untuk provinsi ini. Pilih provinsi lain atau tunggu pipeline."), {className: "adm-kosong adm-peta-kosong"})); return; }
   const dataZ = rz.ok || null;
   let cek = cekTerbaru(rc.ok?.cek || []);
   konteks.setPer?.(dataK.per ? Date.parse(dataK.per) : null);
@@ -485,8 +485,8 @@ export async function pasang(akar, konteks) {
     const c = cek[k.id];
     q(".sp-peta-panel").dataset.pilih = "1";   // di ponsel rincian naik ke atas lembar
     wad.innerHTML =`${rincianKompleks(k, cek, st.versi, {per: dataK.per, log: logGelar})}${butirLapUntuk === k.id ? debitHtml(butirLap) : ""}${saranHtml(k, st.versi, st.api, c)}
-      <div class="sp-aksi-panel"><button type="button" class="ad-tombol" data-aksi="cek" ${tulis ? "" : 'disabled title="Perlu peran tulis"'}>Catat cek jalan</button><button type="button" class="ad-tombol" data-aksi="renlap" ${tulis ? "" : 'disabled title="Perlu peran tulis"'}>Buat renlap</button><button type="button" class="ad-tombol" data-aksi="aoi" ${tulis ? "" : 'disabled title="Perlu peran tulis"'}>Usulkan sebagai calon AOI</button>${tombolKeputusan(k, tulis)}</div>${tulis ? "" : `<p class="ad-catat">Mencatat cek jalan, putusan, dan mengusulkan AOI butuh peran tulis.</p>`}
-      ${c ? `<p class="ad-catat">Cek jalan musim hujan terakhir: ${esc(c.hasil)} (${esc(jamWIB(c.waktu))}).</p>` : ""}`;
+      <div class="sp-aksi-panel"><button type="button" class="adm-tombol" data-aksi="cek" ${tulis ? "" : 'disabled title="Perlu peran tulis"'}>Catat cek jalan</button><button type="button" class="adm-tombol" data-aksi="renlap" ${tulis ? "" : 'disabled title="Perlu peran tulis"'}>Buat renlap</button><button type="button" class="adm-tombol" data-aksi="aoi" ${tulis ? "" : 'disabled title="Perlu peran tulis"'}>Usulkan sebagai calon AOI</button>${tombolKeputusan(k, tulis)}</div>${tulis ? "" : `<p class="adm-catat">Mencatat cek jalan, putusan, dan mengusulkan AOI butuh peran tulis.</p>`}
+      ${c ? `<p class="adm-catat">Cek jalan musim hujan terakhir: ${esc(c.hasil)} (${esc(jamWIB(c.waktu))}).</p>` : ""}`;
   }
   gambarPanel(); gambarLegenda(); gambarRincian();
 
@@ -651,9 +651,9 @@ export async function pasang(akar, konteks) {
   }
   function bukaDaftar() {
     const s = {urut: null, turun: false, hal: 0, renlap: tulis ? new Set() : undefined}, isi = document.createElement("div"), kepala = document.createElement("p");
-    kepala.className = "ad-catat"; isi.append(kepala);
+    kepala.className = "adm-catat"; isi.append(kepala);
     const tubuh = document.createElement("div"), nav = document.createElement("div"), bar = document.createElement("div"); isi.append(tubuh, nav);
-    if (tulis) { bar.className = "sp-aksi"; bar.innerHTML = `<button type="button" class="ad-tombol" data-renlap-buat disabled>Buat renlap</button>`; isi.append(bar); }
+    if (tulis) { bar.className = "sp-aksi"; bar.innerHTML = `<button type="button" class="adm-tombol" data-renlap-buat disabled>Buat renlap</button>`; isi.append(bar); }
     const segarBar = () => { const b = bar.querySelector("button"); if (!b) return; b.disabled = !s.renlap.size; b.textContent = s.renlap.size ? `Buat renlap (${fmt(s.renlap.size)} dari maks ${fmt(MAKS_RENLAP)} dipilih)` : "Buat renlap"; };
     const gambar = () => {
       const ada = new Set(ids), urut = urutDaftar(semua.filter(k => ada.has(k.id)), st.versi, cek, s.urut, s.turun), hal = potong(urut, s.hal);
@@ -679,7 +679,7 @@ export async function pasang(akar, konteks) {
 
   /* ---------- formulir cek jalan dan usul AOI ---------- */
   const formDialog = (judul, badanHtml, kirim) => {
-    const f = document.createElement("form"); f.className = "sp-form"; f.noValidate = true; f.innerHTML = `${badanHtml}<div class="sp-form-galat" role="alert"></div><div class="sp-form-aksi"><button type="submit" class="ad-tombol utama">Simpan</button><button type="button" class="ad-tombol" data-tutup>Batal</button></div>`;
+    const f = document.createElement("form"); f.className = "sp-form"; f.noValidate = true; f.innerHTML = `${badanHtml}<div class="sp-form-galat" role="alert"></div><div class="sp-form-aksi"><button type="submit" class="adm-tombol utama">Simpan</button><button type="button" class="adm-tombol" data-tutup>Batal</button></div>`;
     const d = bukaDialog(judul, f), galatEl = f.querySelector(".sp-form-galat"), simpan = f.querySelector('[type="submit"]');
     f.querySelector("[data-tutup]").addEventListener("click", () => d.close());
     f.addEventListener("submit", async e => {
@@ -697,7 +697,7 @@ export async function pasang(akar, konteks) {
       <label>Hasil<select name="hasil"><option value="lolos">Lolos</option><option value="gagal">Gagal</option></select></label>
       <label>Kendaraan yang dipakai<select name="kendaraan"><option value="">Tidak dicatat</option>${Object.entries(KENDARAAN).map(([v, n]) => `<option value="${v}">${esc(n)}</option>`).join("")}</select></label>
       <label>Catatan (paling banyak 500 huruf)<textarea name="catatan" rows="3" maxlength="500"></textarea></label>
-      <p class="ad-catat">Hanya cek musim hujan yang lolos mengubah zona Terverifikasi. Foto belum bisa dilampirkan dari layar ini.</p>`, f => {
+      <p class="adm-catat">Hanya cek musim hujan yang lolos mengubah zona Terverifikasi. Foto belum bisa dilampirkan dari layar ini.</p>`, f => {
       const r = badanCek(f, k.id, k.prov);
       return {galat: r.galat, kirim: async () => {
         await kirimPost(JALUR.cek, r.badan);
@@ -711,14 +711,14 @@ export async function pasang(akar, konteks) {
   function dialogKeputusan(k) {
     formDialog(`Catat putusan ${k.id}`, `<label>Putusan<select name="putusan">${Object.entries(PUTUSAN).map(([v, n]) => `<option value="${v}">${esc(n)}</option>`).join("")}</select></label>
       <label>Alasan (${BATAS_ALASAN.min} sampai ${BATAS_ALASAN.maks} huruf)<textarea name="alasan" rows="3" maxlength="${BATAS_ALASAN.maks}"></textarea></label>
-      <p class="ad-catat">Putusan tercatat atas namamu di jejak keputusan dan perubahan (layar Log). Ini catatan keputusan staf, bukan perintah gelar.</p>`, f => {
+      <p class="adm-catat">Putusan tercatat atas namamu di jejak keputusan dan perubahan (layar Log). Ini catatan keputusan staf, bukan perintah gelar.</p>`, f => {
       const r = badanKeputusan(f, k.id);
       return {galat: r.galat, kirim: async () => { await kirimPost(JALUR.keputusan, r.badan); konteks.pesan?.(`Putusan ${r.badan.putusan} untuk ${k.id} dicatat.`); }};
     });
   }
   function dialogAoi(target, label) {
     formDialog(`Usulkan ${label} sebagai calon AOI`, `<label>Alasan (5 sampai 500 huruf)<textarea name="alasan" rows="4" maxlength="500"></textarea></label>
-      <p class="ad-catat">Usul tercatat dengan status usul dan tampil di layar Laporan untuk G0. Survei dan keputusan dikerjakan staf lain.</p>`, f => {
+      <p class="adm-catat">Usul tercatat dengan status usul dan tampil di layar Laporan untuk G0. Survei dan keputusan dikerjakan staf lain.</p>`, f => {
       const r = badanAoi(target, prov, f.alasan);
       return {galat: r.galat, kirim: async () => { await kirimPost(JALUR.aoi, r.badan); konteks.pesan?.(`${label} diusulkan sebagai calon AOI.`); }};
     });

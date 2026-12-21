@@ -50,7 +50,7 @@
     const badan = h("tbody"), ringkas = {}, dd = k => (ringkas[k] = h("dd", {teks: "belum ada data"}));
     const hasil = h("dl", {class: "un-ringkas"}, h("div", null, h("dt", {teks: "Kebutuhan nasional, orang"}), dd("orang")),
       h("div", null, h("dt", {teks: "Beban kerja, jam per tahun"}), dd("jam")), h("div", null, h("dt", {teks: "Kab/kota terhitung"}), dd("kab")));
-    const csv = h("button", {type: "button", class: "ad-tombol kecil", disabled: true}, ikon("unduh"), "Unduh CSV");
+    const csv = h("button", {type: "button", class: "adm-tombol kecil", disabled: true}, ikon("unduh"), "Unduh CSV");
     const kepala = ["Wilayah", "Kab/kota terhitung", "Jam per tahun", "Kebutuhan (orang)", "Usulan formasi (orang)"];
     const th = kepala.map((t, i) => h("th", {scope: "col", teks: t, title: i === 4 ? "Kebutuhan dibulatkan ke atas ke orang bulat; hanya kolom ini yang dibulatkan" : null}));
     let terakhir = null, gen = 0;
@@ -79,7 +79,7 @@
     }
     const ulang = () => { const g = ++gen; nanti(() => gambar(g)); };
     const lbl = (f, t) => h("label", {for: f.id, teks: t});
-    const baru = h("button", {type: "button", class: "ad-tombol kecil", teks: "Kembalikan ke bawaan"});
+    const baru = h("button", {type: "button", class: "adm-tombol kecil", teks: "Kembalikan ke bawaan"});
     baru.addEventListener("click", () => { je.value = jeAwal ?? ""; norma0.forEach((n, i) => { inp[i].value = n.jam ?? ""; }); ulang(); });
     const wadah = h("div", {class: "un-g"},
       h("div", {class: "un-g-in-wadah"},
@@ -87,8 +87,8 @@
         ...norma0.map((n, i) => h("p", null, lbl(inp[i], `${n.nama}, jam per kegiatan (${n.jenjang})`), " ", inp[i], n.jam == null ? h("small", {teks: " belum ada norma, dilewati"}) : null)),
         h("p", null, baru), h("p", null, lbl(pilih, "Rincian"), " ", pilih)),
       h("div", {class: "un-g-out"}, pesan, hasil,
-        h("div", {class: "ad-tabel-wadah ex-tabel", role: "region", tabindex: "0", "aria-label": "Kebutuhan formasi per wilayah"},
-          h("table", {class: "ad-tabel"}, h("caption", {class: "sr", teks: "Kebutuhan formasi JF per wilayah"}), h("thead", null, h("tr", null, th)), badan))));
+        h("div", {class: "adm-tabel-wadah ex-tabel", role: "region", tabindex: "0", "aria-label": "Kebutuhan formasi per wilayah"},
+          h("table", {class: "adm-tabel"}, h("caption", {class: "sr", teks: "Kebutuhan formasi JF per wilayah"}), h("thead", null, h("tr", null, th)), badan))));
     wadah.addEventListener("input", ulang);
     pilih.addEventListener("change", ulang);
     csv.addEventListener("click", () => { if (terakhir) R.unduh(terakhir); });

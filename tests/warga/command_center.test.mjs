@@ -948,13 +948,13 @@ uji("cc halaman meja: /command-center terbuka bagi operator, koordalops, pimpina
   const r = await man("/command-center", op1.h), h = r.h;
   assert.match(h.get("content-type"), /text\/html/); assert.match(h.get("cache-control"), /private, no-store/); assert.match(h.get("vary"), /cookie/i); assert.equal(h.get("x-frame-options"), "DENY"); assert.match(h.get("x-robots-tag"), /noindex/);
   assert.equal(h.get("content-security-policy"), CSP_ADMIN); assert.doesNotMatch(CSP_ADMIN, /unsafe-inline|unsafe-eval/);
-  assert.match(r.t, /data-staf="1" data-peran="operator_cc"/); assert.match(r.t, /<span class="ad-sep staf">Staf<\/span>/); assert.match(r.t, /data-staf-keluar/); assert.match(r.t, /href="\/command-center" aria-current="page"/);
+  assert.match(r.t, /data-staf="1" data-peran="operator_cc"/); assert.match(r.t, /<span class="adm-sep staf">Staf<\/span>/); assert.match(r.t, /data-staf-keluar/); assert.match(r.t, /href="\/command-center" aria-current="page"/);
   assert.doesNotMatch(r.t, /\sstyle=|<style|\son[a-z]+=|<script(?![^>]*\ssrc=)/i, "tanpa gaya dan skrip sebaris");
   const klien = berkasKlien(r.t);
   assert.ok(["/admin/command_bersama.css", "/admin/command_center.css", "/admin/command_bersama.js", "/admin/command_center.js"].every(x => klien.includes(x)), klien.join(" "));
   for (const f of klien) assert.ok(existsSync(path.join(AKAR, "public", f)), "berkas klien ada: " + f);
   /* moderator: kerangka admin penuh; koordalops/pimpinan: kerangka staf */
-  const m = await man("/command-center", ADMIN); assert.match(m.t, /<span class="ad-sep">Admin<\/span>/); assert.match(m.t, /action="\/admin\/keluar"/); assert.doesNotMatch(m.t, /data-staf="1"/);
+  const m = await man("/command-center", ADMIN); assert.match(m.t, /<span class="adm-sep">Admin<\/span>/); assert.match(m.t, /action="\/admin\/keluar"/); assert.doesNotMatch(m.t, /data-staf="1"/);
   assert.match((await man("/command-center", koord.h)).t, /data-peran="koordalops"/); assert.match((await man("/command-center", pim.h)).t, /data-peran="pimpinan"/);
   /* host terkunci centurisk97.id: halaman menjaga dirinya sendiri (tamu ke Meja Pantau, bukan /admin/masuk); operator tidak perlu akun gerbang; peran lain 403 polos */
   const s0 = await man("/command-center", {}, SITUS); assert.equal(s0.s, 303); assert.equal(s0.h.get("location"), KE_MEJA);

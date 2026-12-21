@@ -40,7 +40,7 @@
       const isi = x.slice(hal * ukuran, (hal + 1) * ukuran);
       el.innerHTML = `<div class="db-tabel-wadah"><table class="ex-tabel db-tabel"><thead><tr>${kolom.map((k, i) => `<th scope="col" aria-sort="${urut === i ? (arah > 0 ? "ascending" : "descending") : "none"}">${k.u === false ? esc(k.l) : `<button type="button" class="rw-urut" data-u="${i}">${esc(k.l)}${urut === i ? (arah > 0 ? " ▲" : " ▼") : ""}</button>`}</th>`).join("")}</tr></thead><tbody>${
         isi.length ? isi.map(b => `<tr data-id="${esc(b.id)}">${kolom.map(k => `<td>${k.h ? k.h(b) : esc(nil(b, k))}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${kolom.length}" class="rw-kosong-baris">${esc(kosongT)}</td></tr>`}</tbody></table></div>${
-        total > 1 ? `<div class="rw-hal"><button type="button" class="ad-tombol kecil" data-h="-1" ${hal === 0 ? "disabled" : ""}>Sebelumnya</button><span>Halaman ${hal + 1} dari ${total} (${angka(x.length)} baris)</span><button type="button" class="ad-tombol kecil" data-h="1" ${hal >= total - 1 ? "disabled" : ""}>Berikutnya</button></div>` : ""}`;
+        total > 1 ? `<div class="rw-hal"><button type="button" class="adm-tombol kecil" data-h="-1" ${hal === 0 ? "disabled" : ""}>Sebelumnya</button><span>Halaman ${hal + 1} dari ${total} (${angka(x.length)} baris)</span><button type="button" class="adm-tombol kecil" data-h="1" ${hal >= total - 1 ? "disabled" : ""}>Berikutnya</button></div>` : ""}`;
     };
     el.onclick = e => { const u = e.target.closest("[data-u]"), h = e.target.closest("[data-h]"); if (u) { const i = +u.dataset.u; arah = urut === i ? -arah : 1; urut = i; hal = 0; gambar(); } else if (h && !h.disabled) { hal += +h.dataset.h; gambar(); } };
     gambar();
@@ -57,8 +57,8 @@
 
   /* ================= kerangka ================= */
   function kerangka(hitung = {}) {
-    app.innerHTML = `<nav class="ad-tabs" aria-label="Relawan">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}${k === "antrean" && hitung.terdaftar ? ` <b>${angka(hitung.terdaftar)}</b>` : ""}</button>`).join("")}</nav>
-      <p id="rwPesan" class="rw-pesan" role="status"></p><div id="rwIsi" class="rw-isi db-tumpuk"><p class="ad-redup">Memuat...</p></div>`;
+    app.innerHTML = `<nav class="adm-tabs" aria-label="Relawan">${TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}${k === "antrean" && hitung.terdaftar ? ` <b>${angka(hitung.terdaftar)}</b>` : ""}</button>`).join("")}</nav>
+      <p id="rwPesan" class="rw-pesan" role="status"></p><div id="rwIsi" class="rw-isi db-tumpuk"><p class="adm-redup">Memuat...</p></div>`;
     DB.tumpuk(app);
   }
   async function muat() {
@@ -105,7 +105,7 @@
     const grid = DB.ubinGrid(...ubin), form = K("cari", "Penyaring", "Relawan", `<form id="rwSaring" class="rw-bar"><label>Provinsi<select name="prov">${opsi(urutProv(), saring.prov, "Semua")}</select></label><label>Keahlian<select name="keahlian">${opsi(konfig.keahlian, saring.keahlian, "Semua")}</select></label>
       <label>Status<select name="status">${opsi(Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v[2]])), saring.status, "Semua")}</select></label>
       <label>Jalur<select name="jalur">${opsi({umum: "Umum", kampus: "Kampus", organisasi: "Organisasi"}, saring.jalur, "Semua")}</select></label>
-      <label>Nama<input type="search" name="q" maxlength="60" value="${esc(saring.q || "")}"></label><button class="ad-tombol utama" type="submit">Terapkan</button></form>`);
+      <label>Nama<input type="search" name="q" maxlength="60" value="${esc(saring.q || "")}"></label><button class="adm-tombol utama" type="submit">Terapkan</button></form>`);
     isi.replaceChildren(grid, form, K("staf", "Relawan", "Daftar", `<p class="rw-redup">Data pribadi hanya tampil di sini.</p>${wadah("tRel")}`, `<span class="rw-redup">${angka(d.relawan.length)} relawan</span>${ib("unduh", "Ekspor CSV", 'data-csv="1"')}`));
     Tabel(document.getElementById("tRel"), kolomRelawan(), d.relawan, "Tidak ada relawan yang cocok dengan saringan ini.");
   }
@@ -119,7 +119,7 @@
       <label>Lintang (opsional)<input name="lat" inputmode="decimal" placeholder="-2,2"></label><label>Bujur (opsional)<input name="lon" inputmode="decimal" placeholder="114,0"></label>
       <label>Mulai<input name="mulai" type="date" required value="${hariIni()}"></label><label>Selesai<input name="selesai" type="date" required value="${geser(14)}"></label></div>
       <fieldset class="rw-butuh"><legend>Keahlian yang dibutuhkan (isi jumlah orang; 0 = tidak dibutuhkan)</legend>${Object.entries(konfig.keahlian).map(([k, l]) => `<label>${esc(l)}<input type="number" min="0" max="1000" value="0" data-butuh="${k}"></label>`).join("")}</fieldset>
-      <label>Catatan<input name="catatan" maxlength="500"></label><div><button class="ad-tombol utama" type="submit">Buat permintaan</button></div></form>`);
+      <label>Catatan<input name="catatan" maxlength="500"></label><div><button class="adm-tombol utama" type="submit">Buat permintaan</button></div></form>`);
     isi.replaceChildren(form, K("kotak", "Permintaan", "Daftar", wadah("tPerm")), Object.assign(document.createElement("div"), {id: "rwCocok", className: "db-tumpuk"}));
     Tabel(document.getElementById("tPerm"), [
       {l: "Permintaan", k: "judul", h: p => `<b>${esc(p.judul)}</b>${dummyPil(p.dummy)}<br><span class="rw-redup">${esc(p.bencana)}</span>`}, {l: "Lokasi", v: p => p.kab, h: p => `${esc(p.kab)}<br><span class="rw-redup">${esc(konfig.provinsi[p.prov] || p.prov)}</span>`},
@@ -153,7 +153,7 @@
     const [d, r] = await Promise.all([ambil(`${API}/pelatihan`), ambil(`${API}/relawan`)]);
     isi.replaceChildren(K("tambah", "Catat pelatihan atau sertifikasi", "Formulir", `<form id="rwFormLatih" class="rw-form"><div class="rw-grid"><label>Relawan<select name="relawan_id" required><option value="">Pilih relawan</option>${r.relawan.filter(x => x.status !== "daftar_hitam").map(x => `<option value="${esc(x.id)}">${esc(x.nama)} (${esc(x.kab)})</option>`).join("")}</select></label>
       <label>Nama pelatihan<input name="nama" required maxlength="120"></label><label>Penyelenggara<input name="penyelenggara" maxlength="120"></label><label>Tanggal<input name="tgl" type="date" required value="${hariIni()}"></label>
-      <label>Berlaku sampai (opsional)<input name="berlaku_sampai" type="date"></label></div><div><button class="ad-tombol utama" type="submit">Simpan</button></div></form>`), K("berkas", "Pelatihan", "Daftar", wadah("tLatih")));
+      <label>Berlaku sampai (opsional)<input name="berlaku_sampai" type="date"></label></div><div><button class="adm-tombol utama" type="submit">Simpan</button></div></form>`), K("berkas", "Pelatihan", "Daftar", wadah("tLatih")));
     Tabel(document.getElementById("tLatih"), [{l: "Relawan", k: "relawan", h: p => esc(p.relawan) + dummyPil(p.dummy)}, {l: "Pelatihan", k: "nama"}, {l: "Penyelenggara", v: p => p.penyelenggara || ""}, {l: "Tanggal", k: "tgl", h: p => tgl(p.tgl)},
       {l: "Berlaku sampai", v: p => p.berlaku_sampai || "9999", h: p => p.berlaku_sampai ? `${tgl(p.berlaku_sampai)} ${p.kedaluwarsa ? pil("p-merah", "x", "Kedaluwarsa") : pil("p-hijau", "centang", "Berlaku")}` : "Tanpa batas"},
       {l: "Aksi", u: false, h: p => aksiH(ib("hapus", "Hapus", `data-hapus-latih="${esc(p.id)}"`, "bahaya"))}], d.pelatihan, "Belum ada pelatihan tercatat.");
@@ -189,7 +189,7 @@
 
   /* ================= dummy (DUMMY.md) ================= */
   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus `if (false)` di baris berikut
-  if (false) aksiJudul.innerHTML = '<button class="ad-tombol ad-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="ad-tombol ad-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
+  if (false) aksiJudul.innerHTML = '<button class="adm-tombol adm-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="adm-tombol adm-bulat" data-dummy="hapus" title="Hapus semua data dummy" aria-label="Hapus data dummy">🧹</button>';
   aksiJudul.addEventListener("click", async e => {
     const d = e.target.closest("[data-dummy]"); if (!d) return;
     if (d.dataset.dummy === "hapus" && !confirm("Hapus SEMUA data dummy relawan (MoU kampus, relawan, permintaan, penugasan, jam kerja, pelatihan)? Data asli tidak tersentuh.")) return;

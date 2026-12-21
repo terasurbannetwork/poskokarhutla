@@ -60,7 +60,7 @@
 @media (max-width:640px){.bn-pil{white-space:normal;max-width:100%}.bn-wrap{padding:14px 16px 40px}.bn-judul h1{font-size:19px}.bn-angka{font-size:24px}}
 /* dipakai bersama halaman risiko, kebutuhan, kebakaran (gerbang-inti: tanpa salinan antarberkas) */
 .kn{fill:color-mix(in srgb,var(--ink) 14%,var(--card));background:color-mix(in srgb,var(--ink) 14%,var(--card))}
-.kb-tabel .ad-tabel th button{all:unset;cursor:pointer;color:#fff;display:inline-flex;gap:4px}
+.kb-tabel .adm-tabel th button{all:unset;cursor:pointer;color:#fff;display:inline-flex;gap:4px}
 
 /* dibingkai Ruang Laporan: kelas .sematan ditambah induk (admin.css?v=6 yang di-import bisa basi di cache) */
-.sematan .ad-top{display:none}
+.sematan .adm-top{display:none}

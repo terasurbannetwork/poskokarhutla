@@ -215,8 +215,8 @@
   /* ---------- kerangka ---------- */
   const TABS = () => [...S.meja.map(m => [m.id, svg(m.ikon) + esc(m.nama)]), ["kelengkapan", IK.ok + "Kelengkapan dampak"], ["petugas", IK.orang + "Petugas"], ["rapor", IK.rapor + "Rapor BPBD"]];
   function kerangka() {
-    DB.tumpuk(app).innerHTML = `<nav class="ad-tabs" aria-label="Meja Kerja">${TABS().map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</nav>
-      <p id="mjPesan" class="mj-pesan" role="status"></p><div id="mjIsi" class="db-tumpuk"><p class="ad-redup">Memuat…</p></div>`;
+    DB.tumpuk(app).innerHTML = `<nav class="adm-tabs" aria-label="Meja Kerja">${TABS().map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</nav>
+      <p id="mjPesan" class="mj-pesan" role="status"></p><div id="mjIsi" class="db-tumpuk"><p class="adm-redup">Memuat…</p></div>`;
   }
   async function muat() {
     const isi = document.getElementById("mjIsi");
@@ -225,7 +225,7 @@
 
   /* ---------- peristiwa ---------- */
   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus `if (false)` di baris berikut
-  if (false) aksiJudul.innerHTML = '<button class="ad-tombol ad-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="ad-tombol ad-bulat" data-dummy="hapus" title="Hapus semua data dummy Meja Kerja" aria-label="Hapus data dummy">🧹</button>';
+  if (false) aksiJudul.innerHTML = '<button class="adm-tombol adm-bulat" data-dummy="isi" title="Isi data dummy untuk halaman ini" aria-label="Isi data dummy">🧪</button><button class="adm-tombol adm-bulat" data-dummy="hapus" title="Hapus semua data dummy Meja Kerja" aria-label="Hapus data dummy">🧹</button>';
   aksiJudul.addEventListener("click", async e => {
     const d = e.target.closest("[data-dummy]"); if (!d) return;
     if (d.dataset.dummy === "hapus" && !confirm("Hapus SEMUA data dummy Meja Kerja (catatan, petugas, dan bahan rapor contoh)? Data asli tidak tersentuh.")) return;

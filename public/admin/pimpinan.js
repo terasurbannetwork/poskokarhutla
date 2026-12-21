@@ -182,11 +182,11 @@
   }
 
   /* tanpa data dummy dan tanpa tombol 🧪/🧹 (pemilik 11 Nov 2026) */
-  aksiJudul.innerHTML = `<button class="ad-tombol" data-cetak="1" title="Cetak satu halaman A4 lanskap" aria-label="Cetak">${IK.cetak}Cetak</button>`;
+  aksiJudul.innerHTML = `<button class="adm-tombol" data-cetak="1" title="Cetak satu halaman A4 lanskap" aria-label="Cetak">${IK.cetak}Cetak</button>`;
   aksiJudul.addEventListener("click", e => { if (e.target.closest("[data-cetak]")) window.print(); });
 
   /* ---------- mulai ---------- */
-  app.className = "ad-isi pm";
+  app.className = "adm-isi pm";
   DB.tumpuk(app);
   app.innerHTML = `<p class="pm-kop-cetak">Layar Pimpinan, Centurisk97, Ruang Koordinasi</p>
     <div class="pm-grid">${KARTU.slice(0, 4).map(kartuHtml).join("")}<div class="pm-baris3">${KARTU.slice(4).map(kartuHtml).join("")}</div></div>

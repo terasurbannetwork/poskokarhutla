@@ -24,7 +24,7 @@
   const tip = (judul, ...baris) => ` data-tip="${esc(`<b>${esc(judul)}</b><br>${baris.map(b => esc(b)).join("<br>")}`)}"`;
   const kartu = (id, ik, ey, judul, ...isi) => `<section class="ex ex-std" id="${id}"><header class="ex-hd"><span class="ex-ey">${svg(ik)}${esc(ey)}</span><div class="ex-jd"><h3 id="${id}-j">${judul}</h3></div></header><div class="ex-bd">${isi.join("")}</div></section>`;
   /* kepala kolom: teks, atau [teks, definisi] (definisi jadi title) */
-  const tabel = (kepala, baris) => `<div class="ad-tabel-wadah ex-tabel sg-tabel"><table class="ad-tabel"><thead><tr>${kepala.map(k => Array.isArray(k) ? `<th title="${esc(k[1])}">${esc(k[0])}</th>` : `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris.map(b =>
+  const tabel = (kepala, baris) => `<div class="adm-tabel-wadah ex-tabel sg-tabel"><table class="adm-tabel"><thead><tr>${kepala.map(k => Array.isArray(k) ? `<th title="${esc(k[1])}">${esc(k[0])}</th>` : `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${baris.map(b =>
     `<tr>${b.map((c, i) => `<td${i ? ' class="n"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const leg = items => `<div class="sg-leg">${items.map(([k, t]) => `<span><i class="${k}"></i>${esc(t)}</span>`).join("")}</div>`;
   const segmen = (aksi, daftar, aktif) => `<div class="sg-seg" role="group" data-aksi="${aksi}">${daftar.map(([k, t]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === aktif}">${esc(t)}</button>`).join("")}</div>`;

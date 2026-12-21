@@ -49,7 +49,7 @@ const tunda = f => nanti(f);
 function mulai(akar) {
   const q = new URLSearchParams(location.search);
   const konteks = {prov: q.get("prov") || baca("sp-prov") || "62", zona: VERSI_ZONA.some(([k]) => k === q.get("zona")) ? q.get("zona") : (baca("sp-zona") || "k"), id: null, per: null,
-    setPer(ms) { this.per = ms; tulisPer(); }, pesan: t => { let p = isi.querySelector(".sp-pesan"); if (!p) { p = el("p", "ad-spanduk sp-pesan", {role: "status"}); isi.prepend(p); } p.textContent = t; },
+    setPer(ms) { this.per = ms; tulisPer(); }, pesan: t => { let p = isi.querySelector(".sp-pesan"); if (!p) { p = el("p", "adm-spanduk sp-pesan", {role: "status"}); isi.prepend(p); } p.textContent = t; },
     async ambil(url, sinyal) {
       let r;
       try { r = await fetch(url, {credentials: "same-origin", signal: sinyal, headers: {accept: "application/json"}}); }
@@ -76,7 +76,7 @@ function mulai(akar) {
   const baris = (...x) => { const d = el("div", "sp-menu-baris"); d.append(...x.map(tautan)); return d; };
   rel.append(baris(GRUP[0]));
   GRUP.slice(1).forEach(g => {
-    const h = el("h2", "ad-ey sp-menu-kel", {id: `sp-kel-${g.kel}`}); h.textContent = g.kel;
+    const h = el("h2", "adm-ey sp-menu-kel", {id: `sp-kel-${g.kel}`}); h.textContent = g.kel;
     const d = baris(...g.item); d.setAttribute("role", "group"); d.setAttribute("aria-labelledby", h.id);
     rel.append(h, d);
   });
@@ -85,7 +85,7 @@ function mulai(akar) {
   const sel = el("select", "", {"aria-label": "Provinsi"});
   const PROV = globalThis.Wilayah?.PROV || {"62": "Kalimantan Tengah"};
   for (const [kode, nama] of Object.entries(PROV)) { const o = el("option", "", {value: kode}); o.textContent = nama; if (kode === konteks.prov) o.selected = true; sel.append(o); }
-  const seg = el("div", "ad-seg", {role: "radiogroup", "aria-label": "Versi zona"});
+  const seg = el("div", "adm-seg", {role: "radiogroup", "aria-label": "Versi zona"});
   VERSI_ZONA.forEach(([k, n]) => { const b = el("button", "", {type: "button", role: "radio", "aria-checked": String(k === konteks.zona), "data-zona": k, tabindex: k === konteks.zona ? "0" : "-1"}); b.textContent = n; seg.append(b); });
   /* waktu data dari layar (konteks.setPer), bukan konstanta; pil basi dari keadaan.js bila lebih tua dari 48 jam */
   const batas = el("span", "sp-data-per");
@@ -94,7 +94,7 @@ function mulai(akar) {
   const pita = el("div", "sp-pita");
   const info = el("div", "sp-pita sp-info", {role: "status"});   // hasil isi/hapus dummy: di bilah konteks supaya tidak terhapus saat layar dimuat
   bilah.append(sel, seg, batas, pita, info);
-  const tulisInfo = t => info.replaceChildren(...(t ? [el("p", "ad-spanduk", t)] : []));
+  const tulisInfo = t => info.replaceChildren(...(t ? [el("p", "adm-spanduk", t)] : []));
 
   akar.append(lompat, bilah, rel, isi);
   try { if (typeof PilihCantik !== "undefined") { PilihCantik.hias(sel); if (document.querySelector("main")) PilihCantik.pasang(); } } catch { /* pemilih biasa tetap jalan */ }
@@ -152,14 +152,14 @@ function mulai(akar) {
   const sisa = ambilPesan(); if (sisa) tulisInfo(sisa);   // hasil isi atau hapus sebelum muat ulang, tampil sekali
 }
 
-/* kerangka standar staf (pemilik 26 Nov 2026 "satukan sistem tampilan semua"): kepala navy .ad-top, <main> anak langsung <body>, lalu panel kiri Pusdalops
+/* kerangka standar staf (pemilik 26 Nov 2026 "satukan sistem tampilan semua"): kepala navy .adm-top, <main> anak langsung <body>, lalu panel kiri Pusdalops
    sebagai satu-satunya menu situs. Idempoten: bila cangkang worker sudah menyediakan salah satunya, bagian itu dilewati. /pipa hanya untuk staf, jadi tanpa data-opsional. */
 function kerangkaStaf(akar) {
   const dok = document, tambah = (tag, atribut) => { const e = dok.createElement(tag); Object.assign(e, atribut); return e; };
   if (!dok.querySelector('link[href^="/bnpb/menu_pusdalops.css"]')) dok.head.append(tambah("link", {rel: "stylesheet", href: "/bnpb/menu_pusdalops.css?v=17"}));
-  if (!dok.querySelector(".ad-top")) {
-    const h = tambah("header", {className: "ad-top"});
-    h.innerHTML = '<a class="ad-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a><span class="ad-sep">SIPPA</span>';
+  if (!dok.querySelector(".adm-top")) {
+    const h = tambah("header", {className: "adm-top"});
+    h.innerHTML = '<a class="adm-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a><span class="adm-sep">SIPPA</span>';
     dok.body.prepend(h);
   }
   if (!akar.closest("main")) { const m = tambah("main", {}); akar.before(m); m.append(akar); }

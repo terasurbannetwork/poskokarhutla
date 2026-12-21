@@ -16,7 +16,7 @@
   const {kirim} = Admin, ambil = u => Admin.ambil(u, "Pengingat");
   const pesan = (t, ok) => { const p = document.getElementById("pgPesan"); if (p) { p.textContent = t || ""; p.className = "pg-pesan " + (ok ? "ok" : "galat"); } };
   let D = null, filter = "", pilih = new Set();
-  const tombol = (t, data, kls = "") => h("button", {class: "ad-tombol kecil " + kls, type: "button", ...data}, t);
+  const tombol = (t, data, kls = "") => h("button", {class: "adm-tombol kecil " + kls, type: "button", ...data}, t);
 
   function gambar() {
     const baris = D.pengingat.filter(r => !filter || r.jenis === filter), buka = D.pengingat.filter(r => r.status === "baru" || r.status === "dikirim").length;
@@ -36,7 +36,7 @@
       h("div", {class: "pg-cuplik"}, h("b", {teks: `BPBD ${g.bpbd || "tujuan belum ada"}`}), h("small", {teks: `${angka(g.kecamatan)} kecamatan, ±${angka(g.jiwa)} jiwa`})),
       h("pre", {class: "pg-teks", teks: g.teks}),
       h("div", {class: "pg-aksi"},
-        g.tautan ? h("a", {class: "ad-tombol kecil utama", href: g.tautan, target: "_blank", rel: "noopener noreferrer", "data-aksi": "kel-wa", teks: "Kirim WhatsApp ke Pusdalops"})
+        g.tautan ? h("a", {class: "adm-tombol kecil utama", href: g.tautan, target: "_blank", rel: "noopener noreferrer", "data-aksi": "kel-wa", teks: "Kirim WhatsApp ke Pusdalops"})
           : [h("span", {class: "pg-pil abaikan", teks: "Nomor Pusdalops belum ada, salin teks"}), DB.ikon("berkas", "Salin teks", {"data-aksi": "kel-salin"})],
         DB.aksi(DB.ikon("kotak", "Masuk email ringkas", {"data-aksi": "kel-email"}), DB.ikon("cek", "Selesai", {"data-aksi": "kel-selesai"}), DB.ikon("tutup", "Abaikan", {"data-aksi": "kel-abaikan"})))))) : null;
     app.replaceChildren(h("p", {id: "pgPesan", class: "pg-pesan", role: "status"}),
@@ -77,8 +77,8 @@
     if (r.ok) { const t = document.getElementById("pgPesan").textContent; await muat(); pesan(t, true); }
   });
   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus `if (false)` di baris berikut
-  if (false) aksiJudul.replaceChildren(h("button", {class: "ad-tombol ad-bulat", "data-dummy": "isi", title: "Isi data dummy untuk halaman ini", "aria-label": "Isi data dummy", teks: "🧪"}),
-    h("button", {class: "ad-tombol ad-bulat", "data-dummy": "hapus", title: "Hapus semua data dummy", "aria-label": "Hapus data dummy", teks: "🧹"}));
+  if (false) aksiJudul.replaceChildren(h("button", {class: "adm-tombol adm-bulat", "data-dummy": "isi", title: "Isi data dummy untuk halaman ini", "aria-label": "Isi data dummy", teks: "🧪"}),
+    h("button", {class: "adm-tombol adm-bulat", "data-dummy": "hapus", title: "Hapus semua data dummy", "aria-label": "Hapus data dummy", teks: "🧹"}));
   aksiJudul.addEventListener("click", async e => {
     const d = e.target.closest("[data-dummy]"); if (!d) return;
     if (d.dataset.dummy === "hapus" && !confirm("Hapus SEMUA pengingat dummy? Pengingat asli tidak tersentuh.")) return;

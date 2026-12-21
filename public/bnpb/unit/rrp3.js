@@ -77,7 +77,7 @@
       h("div", null, h("dt", {teks: "Nilai kerusakan"}), dd("rusak")), h("div", null, h("dt", {teks: "Kebutuhan dasar, tanpa indeks"}), dd("dasar")),
       h("div", null, h("dt", {teks: "Kebutuhan berindeks"}), dd("indeks")), h("div", null, h("dt", {teks: "Indeks biaya dipakai"}), dd("ikk")),
       h("div", null, h("dt", {teks: "Huntap tambah stimulan rumah rusak berat"}), dd("ganda")));
-    const csv = h("button", {type: "button", class: "ad-tombol kecil", disabled: true}, ikon("unduh"), "Unduh CSV");
+    const csv = h("button", {type: "button", class: "adm-tombol kecil", disabled: true}, ikon("unduh"), "Unduh CSV");
     let terakhir = null;
     const angka = el => el.value === "" ? null : Number(el.value);   // kosong tetap kosong, tidak jadi 0
     const kosongkan = () => { for (const x of Object.values(nilai)) x.textContent = "belum ada data"; };
@@ -103,8 +103,8 @@
     const wadah = h("div", {class: "un-g"},
       h("div", {class: "un-g-in-wadah"},
         h("p", null, lbl(pilih, "Kab/kota"), " ", pilih),
-        h("div", {class: "ad-tabel-wadah ex-tabel", role: "region", tabindex: "0", "aria-label": "Masukan rumah rusak"},
-          h("table", {class: "ad-tabel"}, h("caption", {class: "sr", teks: "Masukan rumah rusak per tingkat"}),
+        h("div", {class: "adm-tabel-wadah ex-tabel", role: "region", tabindex: "0", "aria-label": "Masukan rumah rusak"},
+          h("table", {class: "adm-tabel"}, h("caption", {class: "sr", teks: "Masukan rumah rusak per tingkat"}),
             h("thead", null, h("tr", null, h("th", {scope: "col", teks: "Tingkat"}), h("th", {scope: "col", teks: "Unit rumah", title: "jumlah rumah rusak per tingkat, bilangan bulat"}),
               h("th", {scope: "col", teks: "Harga kerusakan", title: "juta rupiah per unit, harga satuan pemda atau tim"}),
               h("th", {scope: "col", teks: "Satuan biaya", title: "juta rupiah per unit; bawaan tarif stimulan Jam Aturan (asumsi, rilis 2023-2024, bukan pasal)"}))),

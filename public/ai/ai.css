@@ -3,7 +3,7 @@
 .ai-dialog textarea{font:14px/1.5 var(--font)}
 .ai{max-width:1440px;margin:0 auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:12px}
 .ai>*{margin:0}
-/* tinggi layar: hanya saat obrolan tampil; kepala ad-top (76px) ada, atau hilang di bawah panel kiri Pusdalops (24px) */
+/* tinggi layar: hanya saat obrolan tampil; kepala adm-top (76px) ada, atau hilang di bawah panel kiri Pusdalops (24px) */
 .ai:has(#aiObrolView:not([hidden])){height:calc(100dvh - 76px)}
 @media (min-width:901px){body.mp-model-a .ai{padding:0;max-width:none}body.mp-model-a .ai:has(#aiObrolView:not([hidden])){height:calc(100dvh - 24px)}}
 .ai-galat{margin:0 0 12px}
@@ -16,7 +16,7 @@
 .ai-ik:disabled{opacity:.35;cursor:not-allowed}
 @media (hover:hover) and (pointer:fine){.ai-ik:not(:disabled):hover{color:var(--navy2)}}
 .ai-ik:focus-visible{outline:2px solid var(--c5);outline-offset:1px}
-.ad-top .ai-ik{color:#fff}
+.adm-top .ai-ik{color:#fff}
 .ai-burger{display:none}
 
 /* ruang obrol: panel kiri (bisa ditarik lebarnya) + ruang */

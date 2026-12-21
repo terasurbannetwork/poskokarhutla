@@ -250,7 +250,7 @@
   .bd-bawah{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  /* tabel Belum di DIBI tetap tabel di HP (admin.css mengubah .ad-tabel jadi kartu berlabel data-label, sel tabel ini tidak berlabel; QA 25 Nov 2026) */
+  /* tabel Belum di DIBI tetap tabel di HP (admin.css mengubah .adm-tabel jadi kartu berlabel data-label, sel tabel ini tidak berlabel; QA 25 Nov 2026) */
   .bd-tabel-wadah{overflow-x:auto}
   .bd-tabel{display:table;min-width:760px}
   .bd-tabel thead{display:table-header-group}

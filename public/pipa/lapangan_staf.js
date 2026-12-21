@@ -94,14 +94,14 @@ export function serieSuhu(probe) {
 }
 export function suhuHtml(probe, per = null) {
   const hasil = serieSuhu(probe);
-  if (!hasil.length) return `<p class="ad-kosong">Belum ada pengukuran suhu tanah untuk tugas ini.</p>`;
+  if (!hasil.length) return `<p class="adm-kosong">Belum ada pengukuran suhu tanah untuk tugas ini.</p>`;
   return hasil.map(h => {
     const ymaks = Math.max(60, Math.ceil((h.maks ?? 0) / 20) * 20);
     const g = grafikGaris({label: `Suhu tanah ${h.petak ? "petak " + h.petak : "tanpa kode petak"} sebelum, sesudah, dan besok, dalam derajat Celsius`, xLabel: TAHAP_SUHU.map(t => t[1]), ymaks, ambang: [{y: SUHU_PANAS_C, label: `${SUHU_PANAS_C} °C`}],
       seri: h.seri.map(s => ({nama: `${fmt(s.cm)} cm`, titik: s.nilai.map(v => v && {y: v.rata, panas: v.panas, judul: `rata-rata ${fmt(v.rata)} °C dari ${fmt(v.n)} titik, tertinggi ${fmt(v.maks)} °C`})}))});
     return `<article class="sp-lap-grafik"><h4>${h.petak ? `Petak ${esc(h.petak)}` : "Tanpa kode petak"}</h4>
       <p>${h.nPanas ? pil(`${fmt(h.nPanas)} pengukuran di atas ${fmt(SUHU_PANAS_C)} °C`, "asumsi-kebijakan", "Penanda panas pada grafik; ambang asumsi kebijakan") : pil("tidak ada yang di atas 40 °C", "terverifikasi")}</p>${g}</article>`;
-  }).join("") + `<p class="ad-catat sp-sumber">Sumber: probe form lapangan, rata-rata tiap kedalaman${per == null ? "" : `, per ${esc(jamWIB(per))}`}. Lingkaran besar = ada titik di atas ${esc(fmt(SUHU_PANAS_C))} °C.</p>`;
+  }).join("") + `<p class="adm-catat sp-sumber">Sumber: probe form lapangan, rata-rata tiap kedalaman${per == null ? "" : `, per ${esc(jamWIB(per))}`}. Lingkaran besar = ada titik di atas ${esc(fmt(SUHU_PANAS_C))} °C.</p>`;
 }
 
 /* ---------- tekanan per sesi ---------- */
@@ -119,7 +119,7 @@ export function sesiTekanan(butir, jeda = JEDA_SESI_MS) {
 }
 export function tekananHtml(butir, per = null) {
   const sesi = sesiTekanan(butir);
-  if (!sesi.length) return `<p class="ad-kosong">Belum ada catatan tekanan untuk tugas ini.</p>`;
+  if (!sesi.length) return `<p class="adm-kosong">Belum ada catatan tekanan untuk tugas ini.</p>`;
   const TITIK = [["pompa", "Pompa"], ["manifold", "Manifold"], ["lance", "Lance"]];
   return sesi.map(s => {
     const ymaks = Math.max(10, Math.ceil(Math.max(...s.titik.map(b => b.data.bar)) / 5) * 5), t0 = s.mulai, rentang = Math.max(s.sampai - s.mulai, 1);
@@ -135,7 +135,7 @@ export function tekananHtml(butir, per = null) {
     });
     g += `</svg><ul class="sp-seri-legenda">${TITIK.map(([, n], k) => `<li><i class="sp-seri-pj sp-seri-${k}"></i>${esc(n)}</li>`).join("")}</ul>`;
     return `<article class="sp-lap-grafik"><h4>Sesi ${esc(tanggal(s.mulai))}, ${hl(s.titik.length)} catatan</h4>${s.lanceRendah ? `<p>${pil(`${fmt(s.lanceRendah)} catatan lance di bawah ${fmt(BAR_MIN_LANCE)} bar`, "asumsi-kebijakan", "Batas dari aturan renlap")}</p>` : ""}${g}</article>`;
-  }).join("") + `<p class="ad-catat sp-sumber">Sumber: catatan tekanan form lapangan${per == null ? "" : `, per ${esc(jamWIB(per))}`}.</p>`;
+  }).join("") + `<p class="adm-catat sp-sumber">Sumber: catatan tekanan form lapangan${per == null ? "" : `, per ${esc(jamWIB(per))}`}.</p>`;
 }
 
 /* ---------- Peta: jejak GPS, titik bor, SOS per kompleks terpilih ---------- */
@@ -176,7 +176,7 @@ export function debitHtml(butir) {
   if (!d.length) return "";
   const baris = d.slice(0, 5).map(x => { const b = bandingDebit(x.lps); return `<li><b>${esc(fmt(x.lps))} liter per detik</b>, ${x.metode === "ember" ? "ember" : "pelampung"}, ${waktuTag(x.waktu)} ${b.cukup ? pil("cukup untuk satu kit", "terverifikasi") : pil(`kurang dari ${fmt(KEBUTUHAN_DEBIT_LPS)} liter per detik`, "asumsi-kebijakan", "Kebutuhan satu kit 5 liter per detik (asumsi kebijakan renlap)")}</li>`; }).join("");
   return `<div class="sp-rincian sp-lap-debit"><h3 class="sp-rincian-judul">Debit air terukur regu</h3><ul class="sp-daftar">${baris}</ul>
-    <p class="ad-catat">Sumber: ukur lapangan dengan pelampung atau ember; kebutuhan satu kit ${esc(fmt(KEBUTUHAN_DEBIT_LPS))} liter per detik. ${d.length > 5 ? `${esc(fmt(d.length - 5))} ukuran lebih lama tidak ditampilkan.` : ""}</p></div>`;
+    <p class="adm-catat">Sumber: ukur lapangan dengan pelampung atau ember; kebutuhan satu kit ${esc(fmt(KEBUTUHAN_DEBIT_LPS))} liter per detik. ${d.length > 5 ? `${esc(fmt(d.length - 5))} ukuran lebih lama tidak ditampilkan.` : ""}</p></div>`;
 }
 
 /* ---------- Ringkas: kartu "Lapangan hari ini" ---------- */
@@ -210,8 +210,8 @@ export function kehilanganDepotHtml(baris, per = null) {
   if (!baris.length) return "";
   const sel = m => m ? `${hl(m.kurang)} komponen kurang${m.rata != null ? `, rata-rata ${esc(fmt(m.rata))}% per kit` : ""} <small>dari ${esc(fmt(m.kit))} kit</small>` : "–";
   const isi = baris.map(b => `<tr>${td("Depot", esc(b.depot))}${td("Musim karhutla", sel(b.musim.karhutla))}${td("Musim banjir", sel(b.musim.banjir))}</tr>`).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Kehilangan komponen per depot per musim</caption><thead><tr><th scope="col">Depot</th><th scope="col">Musim karhutla</th><th scope="col">Musim banjir</th></tr></thead><tbody>${isi}</tbody></table></div>
-    <p class="ad-catat sp-sumber">Sumber: inventaris komponen kit SIPPA${per == null ? "" : `, per ${esc(jamWIB(per))}`}. Awal musim diatur server; persen adalah rata-rata per kit, bukan gabungan seluruh depot.</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Kehilangan komponen per depot per musim</caption><thead><tr><th scope="col">Depot</th><th scope="col">Musim karhutla</th><th scope="col">Musim banjir</th></tr></thead><tbody>${isi}</tbody></table></div>
+    <p class="adm-catat sp-sumber">Sumber: inventaris komponen kit SIPPA${per == null ? "" : `, per ${esc(jamWIB(per))}`}. Awal musim diatur server; persen adalah rata-rata per kit, bukan gabungan seluruh depot.</p>`;
 }
 
 /* ---------- SP-130 pinjam-pakai ---------- */
@@ -247,16 +247,16 @@ export function badanKembali(f, kini = Date.now()) {
 export const statusPinjam = (p, kini = Date.now()) => p.kembali != null ? "kembali" : kini > p.selesai_rencana ? "lewat" : "berjalan";
 const TEKS_PINJAM = {kembali: "Sudah kembali", lewat: "Lewat jadwal", berjalan: "Dipinjam"};
 export function tabelPinjamHtml(rows, {peran, kini = Date.now(), namaKit = {}, per = null} = {}) {
-  if (!rows.length) return `<p class="ad-kosong">Belum ada pinjam-pakai tercatat.</p>`;
+  if (!rows.length) return `<p class="adm-kosong">Belum ada pinjam-pakai tercatat.</p>`;
   const tulis = peran === "W" || peran === "M";
   const baris = rows.map(p => {
     const s = statusPinjam(p, kini), barang = [p.kit_id ? namaKit[p.kit_id] ?? "kit" : null, ...(p.kode_bom || [])].filter(Boolean).join(", ") || "–";
     return `<tr>${td("Nomor BA", `<b class="num">${esc(p.nomor_ba)}</b>`)}${td("Barang", esc(barang))}${td("Dari", esc(p.pemilik_asal))}${td("Penerima", esc(p.penerima))}${td("Pinjam", `${esc(tanggal(p.mulai))} sampai ${esc(tanggal(p.selesai_rencana))}`)}`
       + `${td("Status", `<span class="sp-status ${s === "lewat" ? "hilang" : s === "kembali" ? "aktif" : "gelar"}">${esc(TEKS_PINJAM[s])}</span>${p.kembali != null ? ` <small>${esc(tanggal(p.kembali))}${p.kondisi_kembali ? `, ${esc(p.kondisi_kembali)}` : ""}</small>` : ""}`)}`
-      + `${td("Aksi", `<button type="button" class="ad-tombol" data-ba="${esc(p.id)}">Berita acara</button>${tulis && p.kembali == null ? ` <button type="button" class="ad-tombol" data-kembali="${esc(p.id)}">Kembalikan</button>` : ""}`)}</tr>`;
+      + `${td("Aksi", `<button type="button" class="adm-tombol" data-ba="${esc(p.id)}">Berita acara</button>${tulis && p.kembali == null ? ` <button type="button" class="adm-tombol" data-kembali="${esc(p.id)}">Kembalikan</button>` : ""}`)}</tr>`;
   }).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Pinjam-pakai kit dan alat</caption><thead><tr>${["Nomor BA", "Barang", "Dari", "Penerima", "Pinjam", "Status", "Aksi"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>
-    <p class="ad-catat sp-sumber">Sumber: pinjam-pakai SIPPA${per == null ? "" : `, per ${esc(jamWIB(per))}`}.</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Pinjam-pakai kit dan alat</caption><thead><tr>${["Nomor BA", "Barang", "Dari", "Penerima", "Pinjam", "Status", "Aksi"].map(k => `<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>
+    <p class="adm-catat sp-sumber">Sumber: pinjam-pakai SIPPA${per == null ? "" : `, per ${esc(jamWIB(per))}`}.</p>`;
 }
 export function formPinjamHtml(kits) {
   return `<form class="sp-form" novalidate>
@@ -267,7 +267,7 @@ export function formPinjamHtml(kits) {
     <label>Mulai ${tanggalHtml({nama: "mulai", label: "Mulai"})}</label>
     <label>Selesai rencana ${tanggalHtml({nama: "selesai_rencana", label: "Selesai rencana"})}</label>
     <label>Catatan<input name="catatan" maxlength="500"></label>
-    <div class="sp-galat-slot" role="alert"></div><button type="submit" class="ad-tombol">Catat pinjam</button></form>`;
+    <div class="sp-galat-slot" role="alert"></div><button type="submit" class="adm-tombol">Catat pinjam</button></form>`;
 }
 
 /* Berita acara siap cetak: teks hitam di kertas putih, kepala "Badan Nasional Penanggulangan Bencana" sebagai teks (tanpa logo selain BNPB, tanpa merek).
@@ -289,11 +289,11 @@ export function beritaAcaraHtml(p, {namaKit = {}, kini = Date.now()} = {}) {
 
 /* ---------- SP-131 alat menunggu suku cadang ---------- */
 export function sukuCadangHtml(rows, per = null) {
-  if (!rows.length) return `<p class="ad-kosong">Tidak ada alat yang menunggu suku cadang.</p>`;
+  if (!rows.length) return `<p class="adm-kosong">Tidak ada alat yang menunggu suku cadang.</p>`;
   const urut = [...rows].sort((a, b) => b.umur_hari - a.umur_hari);
   const baris = urut.map(r => `<tr>${td("Kit", esc(r.kit_kode ?? r.kit_id ?? "–"))}${td("Komponen", `<b>${esc(r.kode_bom)}</b> ${esc(r.nama ?? "")}`)}${td("Menunggu sejak", waktuTag(r.sejak))}${td("Umur", `${hl(r.umur_hari)} hari`, true)}${td("Temuan", esc(r.temuan ?? "–"))}</tr>`).join("");
-  return `<div class="ad-tabel-wadah"><table class="ad-tabel"><caption class="sr">Komponen menunggu suku cadang</caption><thead><tr>${["Kit", "Komponen", "Menunggu sejak", "Umur", "Temuan"].map(k => `<th class="${k === "Umur" ? "n" : ""}" scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>
-    <p class="ad-catat sp-sumber">Sumber: inspeksi terakhir tiap komponen dengan tindakan tunggu suku cadang${per == null ? "" : `, per ${esc(jamWIB(per))}`}. Komponen keluar dari daftar begitu ada inspeksi berikutnya.</p>`;
+  return `<div class="adm-tabel-wadah"><table class="adm-tabel"><caption class="sr">Komponen menunggu suku cadang</caption><thead><tr>${["Kit", "Komponen", "Menunggu sejak", "Umur", "Temuan"].map(k => `<th class="${k === "Umur" ? "n" : ""}" scope="col">${k}</th>`).join("")}</tr></thead><tbody>${baris}</tbody></table></div>
+    <p class="adm-catat sp-sumber">Sumber: inspeksi terakhir tiap komponen dengan tindakan tunggu suku cadang${per == null ? "" : `, per ${esc(jamWIB(per))}`}. Komponen keluar dari daftar begitu ada inspeksi berikutnya.</p>`;
 }
 
 /* gaya staf fase 2 dimuat sekali oleh layar yang memakainya (bukan pipa.css yang terkunci ?v= bersama form lapangan) */

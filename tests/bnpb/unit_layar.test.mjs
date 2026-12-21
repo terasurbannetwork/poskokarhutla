@@ -69,7 +69,7 @@ test("kosong tidak pernah 0: indikator tanpa masukan tampil belum ada data", () 
   assert.match(h, />1\.234<\/td>/); assert.match(h, />40,5<\/td>/);
   // kartu tanpa angka dan tanpa baris: keadaan kosong, bukan tabel nol
   const h2 = R.html(B.kartu[1], B, SEGAR);
-  assert.match(h2, /class="ad-kosong"[^>]*>[^]*Belum ada data\./);
+  assert.match(h2, /class="adm-kosong"[^>]*>[^]*Belum ada data\./);
   assert.doesNotMatch(h2, /<table|class="hl"/);
   const k3 = salin(k); k3.baris = [];
   assert.match(R.html(k3, B, SEGAR), /Belum ada data\./);
@@ -77,8 +77,8 @@ test("kosong tidak pernah 0: indikator tanpa masukan tampil belum ada data", () 
 
 test("pil tanggal: per tanggal saat segar, basi sejak saat lewat basi_jam, spanduk muncul", () => {
   const segar = R.html(B.kartu[0], B, SEGAR), basi = R.html(B.kartu[0], B, BASI);
-  assert.match(segar, /un-per"[^>]*>[^]*?per 26 Nov 2026</); assert.doesNotMatch(segar, /ad-spanduk/);
-  assert.match(basi, /un-per un-basi"[^>]*>[^]*?basi sejak 28 Nov 2026</); assert.match(basi, /ad-spanduk/);
+  assert.match(segar, /un-per"[^>]*>[^]*?per 26 Nov 2026</); assert.doesNotMatch(segar, /adm-spanduk/);
+  assert.match(basi, /un-per un-basi"[^>]*>[^]*?basi sejak 28 Nov 2026</); assert.match(basi, /adm-spanduk/);
   assert.doesNotMatch(R.html(B.kartu[0], {...B, basi_jam: null}, BASI), /basi sejak/, "statis tidak pernah basi");
 });
 
@@ -164,7 +164,7 @@ test("cangkang: urutan muat DS 3, tanpa skrip dan gaya inline, tanpa titik tenga
     const i = p => t.indexOf(p);
     assert.ok(i("/inti/tema.css") > 0 && i("/inti/tema.css") < i("/bnpb/bnpb.css") && i("/bnpb/bnpb.css") < i("/inti/kartu.css") && i("/inti/kartu.css") < i("/bnpb/unit/unit.css"), `${f}: urutan css`);
     assert.ok(i("/inti/format.js") < i("/bnpb/unit/rapor.js") && i("/bnpb/unit/rapor.js") < i("/bnpb/unit/katalog.js") && i("/bnpb/unit/katalog.js") < i("/bnpb/unit/unit.js"), `${f}: urutan skrip`);
-    assert.match(t, /<header class="ad-top">/); assert.match(t, /menu_pusdalops\.js/); assert.match(t, /noindex,nofollow/);
+    assert.match(t, /<header class="adm-top">/); assert.match(t, /menu_pusdalops\.js/); assert.match(t, /noindex,nofollow/);
     assert.doesNotMatch(t, /<script>(?!<)|<style|style=|\son[a-z]+=/i, `${f}: inline`);
   }
   for (const f of ["public/bnpb/unit/unit.js", "public/bnpb/unit/katalog.js", "public/bnpb/unit/unit.css", "public/bnpb/unit/index.html", "public/bnpb/unit/unit.html"]) {
@@ -200,7 +200,7 @@ test("tautan kartu dan sel hanya jalur situs sendiri; Unduh CSV dari baris menta
   k.baris = [{a: "Perka 1/2012", a_url: "/bnpb/hukum#d=perka-1-2012", n: 1234.5}, {a: "=HYPERLINK(\"x\")", a_url: "javascript:alert(1)", n: null},
     {a: "SD 1;=cmd|' /C calc'!A0;+1", n: 2}];
   const h = R.html(k, B, SEGAR), kp = kepala(h);
-  assert.match(kp, /<a class="ad-tombol kecil" href="\/bnpb\/hukum">/);
+  assert.match(kp, /<a class="adm-tombol kecil" href="\/bnpb\/hukum">/);
   assert.doesNotMatch(h, /jahat\.id|javascript:/, "jalur luar dibuang");
   assert.match(kp, /data-unduh="[^"]+"[^>]*>[^]*Unduh CSV/);
   assert.match(h, /<a href="\/bnpb\/hukum#d=perka-1-2012">Perka 1\/2012<\/a>/);

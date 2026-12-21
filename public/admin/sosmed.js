@@ -14,10 +14,10 @@
       <label>Akun (opsional)<input name="akun" maxlength="40" placeholder="@akun"></label>
       <label>Kode provinsi (opsional)<input name="prov" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="mis. 16"></label>
     </div>
-    <div><button class="ad-tombol utama" type="submit">➕ Tambahkan</button></div>
+    <div><button class="adm-tombol utama" type="submit">➕ Tambahkan</button></div>
     <p class="sm-pesan" id="smPesan" role="status"></p>
   </form>
-  <div class="sm-daftar" id="smDaftar"><p class="ad-redup">Memuat…</p></div>`;
+  <div class="sm-daftar" id="smDaftar"><p class="adm-redup">Memuat…</p></div>`;
   const form = document.getElementById("smForm"), pesan = document.getElementById("smPesan"), daftar = document.getElementById("smDaftar");
   const say = (t, k) => { pesan.textContent = t; pesan.className = "sm-pesan " + (k || ""); };
 
@@ -27,10 +27,10 @@
     const {post = []} = await r.json().catch(() => ({}));
     daftar.innerHTML = post.length ? post.map(p => `<article class="sm-k ${p.tampil ? "" : "sembunyi"}" data-id="${esc(p.id)}">
       <div class="sm-isi"><b>${esc(NAMA[p.platform] || p.platform)}${p.akun ? ", " + esc(p.akun) : ""}${p.prov ? ", prov " + esc(p.prov) : ""}</b>
-        <p>${p.teks ? esc(p.teks) : '<i class="ad-redup">tanpa teks</i>'}</p>
+        <p>${p.teks ? esc(p.teks) : '<i class="adm-redup">tanpa teks</i>'}</p>
         <p class="sm-meta"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Buka post</a>, ${esc(jam(p.dibuat))}, ${esc(p.bencana)}${p.tampil ? "" : ", disembunyikan"}</p></div>
-      <button class="ad-tombol" data-tampil="${p.tampil ? 0 : 1}">${p.tampil ? "🙈 Sembunyikan" : "👁️ Tampilkan"}</button></article>`).join("")
-      : '<p class="ad-redup">Belum ada post. Tempel URL di atas.</p>';
+      <button class="adm-tombol" data-tampil="${p.tampil ? 0 : 1}">${p.tampil ? "🙈 Sembunyikan" : "👁️ Tampilkan"}</button></article>`).join("")
+      : '<p class="adm-redup">Belum ada post. Tempel URL di atas.</p>';
   }
 
   form.addEventListener("submit", async e => {

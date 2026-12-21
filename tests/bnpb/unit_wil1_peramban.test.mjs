@@ -39,9 +39,9 @@ test("Meja Wilayah: pemilih direktorat dan tipe, tipe tanpa data beralasan, tanp
     for (const [w, hh] of [[1440, 900], [390, 844]]) {
       await t.ukuran(w, hh);
       await t.buka(asal + "/bnpb/unit/wil", {tunggu: ".un-wil-pemilih"});
-      assert.equal(await t.eval("document.querySelectorAll('.un-wil-pemilih .ad-tabs').length"), 2, "dua deretan pil");
-      assert.deepEqual(await t.eval("[...document.querySelectorAll('.un-wil-pemilih .ad-tabs')[0].children].map(b => b.textContent)"), ["Wilayah I", "Wilayah II", "Wilayah III", "Semua"]);
-      assert.equal(await t.eval("document.querySelectorAll('.un-wil-pemilih .ad-tabs')[1].children.length"), 5);
+      assert.equal(await t.eval("document.querySelectorAll('.un-wil-pemilih .adm-tabs').length"), 2, "dua deretan pil");
+      assert.deepEqual(await t.eval("[...document.querySelectorAll('.un-wil-pemilih .adm-tabs')[0].children].map(b => b.textContent)"), ["Wilayah I", "Wilayah II", "Wilayah III", "Semua"]);
+      assert.equal(await t.eval("document.querySelectorAll('.un-wil-pemilih .adm-tabs')[1].children.length"), 5);
       assert.ok(await t.eval("!!document.querySelector('#wil1-ringkas')"), "kartu ringkas");
       const t5 = berkas.data.tipe["5"].tersedia, n5 = berkas.data.direktorat.wil1.butir.concat(berkas.data.direktorat.wil2.butir, berkas.data.direktorat.wil3.butir).filter(b => b.tipe === 5).length;
       assert.equal(t5, true, "tipe 5 dihitung dari data contoh");
@@ -55,7 +55,7 @@ test("Meja Wilayah: pemilih direktorat dan tipe, tipe tanpa data beralasan, tanp
       /* tipe tanpa sumber segar: belum ada data dan alasannya, bukan angka nol */
       await t.eval("document.querySelector('[data-tipe=\"1\"]').click()");
       assert.match(await t.eval("document.querySelector('.un-wil-antre').innerText"), /belum ada data/i);
-      assert.match(await t.eval("document.querySelector('.un-wil-antre .ad-kosong').innerText"), /Belum ada data: /);
+      assert.match(await t.eval("document.querySelector('.un-wil-antre .adm-kosong').innerText"), /Belum ada data: /);
       assert.equal(await t.eval("document.querySelectorAll('#wil1-antrean tbody tr').length"), 0);
       const {sw, iw} = await t.lebihLebar(); assert.ok(sw <= iw, `gulir mendatar ${sw} > ${iw} @${w}`);
       assert.deepEqual(t.galat().filter(bukanSisi), [], `konsol @${w}`);

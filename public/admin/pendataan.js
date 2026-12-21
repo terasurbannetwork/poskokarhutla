@@ -13,7 +13,7 @@
   const KLS_AKUN = {menunggu: "kuning", aktif: "hijau", ditolak: "merah", dicabut: "abu"};
   const KLS_ISIAN = {draf: "biru", terkirim: "hijau"};
   const pil = (t, kls = "") => h("span", {class: "pd-pil " + kls, teks: t});
-  const tombol = (t, att, kls = "") => h("button", {class: "ad-tombol kecil " + kls, type: "button", ...att}, t);
+  const tombol = (t, att, kls = "") => h("button", {class: "adm-tombol kecil " + kls, type: "button", ...att}, t);
   /* kit dashboard bersama (Admin.dasbor): kartu seksi, ubin angka, tombol ikon polos */
   const DB = Admin.dasbor, ikWa = (nomor, teks, label) => h("a", {class: "db-ik pd-wa", href: `https://wa.me/${nomor || ""}?text=${encodeURIComponent(teks)}`, target: "_blank", rel: "noopener noreferrer", title: label, "aria-label": label}, DB.svg("telepon"));
   const cariKolom = (jenis, ph, lbl) => h("input", {class: "pd-cari", type: "search", placeholder: ph, "aria-label": lbl, value: F.q, "data-cari": jenis});
@@ -41,7 +41,7 @@
       rahasia ? kotakRahasia() : null,
       h("div", {class: "pd-bar"}, h("div", {class: "pd-tab", role: "tablist"}, ...[["unit", "Unit"], ["akun", `Akun (${angka(D.akun.length)})`], ["isian", `Isian (${angka(D.isian.length)})`]].map(([k, l]) => h("button", {type: "button", role: "tab", "data-tab": k, "aria-selected": String(tab === k), teks: l})))),
       h("div", {id: "pdIsi", class: "db-tumpuk"}),
-      DB.kartu({ikon: "unduh", judul: "Ekspor", ey: "CSV"}, h("div", {class: "pd-ekspor"}, ...S.JENIS.map(j => h("a", {class: "ad-tombol kecil", href: "/api/pendataan/admin/ekspor?jenis=" + j, download: `pendataan-${j}.csv`, teks: "CSV " + S.JUDUL_JENIS[j]})))));
+      DB.kartu({ikon: "unduh", judul: "Ekspor", ey: "CSV"}, h("div", {class: "pd-ekspor"}, ...S.JENIS.map(j => h("a", {class: "adm-tombol kecil", href: "/api/pendataan/admin/ekspor?jenis=" + j, download: `pendataan-${j}.csv`, teks: "CSV " + S.JUDUL_JENIS[j]})))));
     gambar();
   }
   function kotakRahasia() {
@@ -118,7 +118,7 @@
       h("div", {class: "pd-baris-pil"}, pil(S.JUDUL_JENIS[i.jenis], "biru"), pil(i.status[0].toUpperCase() + i.status.slice(1), KLS_ISIAN[i.status]), pil(namaUnit(i.unit, i.unit_lain)), i.dummy ? pil("DUMMY", "dummy") : null),
       h("p", {class: "pd-redup", teks: `${i.pengisi}, ${i.jabatan}. Diubah ${waktu(i.diubah)}${i.dikirim ? `, dikirim ${waktu(i.dikirim)}` : ""}.`}),
       h("dl", {class: "pd-dl"}, baris.flatMap(([l, v]) => [h("dt", {teks: l}), h("dd", {teks: v})])),
-      i.berkas.length ? h("div", {class: "pd-berkas"}, h("b", {teks: "Berkas"}), ...i.berkas.map(b => h("a", {class: "ad-tombol kecil", href: "/api/pendataan/berkas/" + b.id, download: b.nama, teks: `${b.nama} (${S.BERKAS.tipe[b.mime] || b.mime}, ${angka(Math.max(1, Math.round(b.ukuran / 1024)))} KB)`}))) : null);
+      i.berkas.length ? h("div", {class: "pd-berkas"}, h("b", {teks: "Berkas"}), ...i.berkas.map(b => h("a", {class: "adm-tombol kecil", href: "/api/pendataan/berkas/" + b.id, download: b.nama, teks: `${b.nama} (${S.BERKAS.tipe[b.mime] || b.mime}, ${angka(Math.max(1, Math.round(b.ukuran / 1024)))} KB)`}))) : null);
     dlg.addEventListener("close", () => dlg.remove());
     document.body.append(dlg); dlg.showModal();
   }

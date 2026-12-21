@@ -29,15 +29,15 @@ export const halamanDrone = ctx => `<!doctype html>
 <script src="/inti/dasbor_admin.js?v=3" defer></script>
 </head>
 <body data-staf="1" data-super="${ctx.super ? 1 : 0}">
-<header class="ad-top">
-  <a class="ad-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a><span class="ad-sep staf">Drone</span>
+<header class="adm-top">
+  <a class="adm-logo" href="/"><img src="/img/logo.svg?v=2" alt="" width="30" height="30">Centurisk97</a><span class="adm-sep staf">Drone</span>
   <nav aria-label="Halaman"><a href="/">🗺️ Peta</a><a href="/admin/drone" aria-current="page">🛸 Atur drone gambut</a><a href="/panduan/sop-drone-gambut.pdf" download>📄 SOP lapangan (PDF)</a></nav>
-  ${ctx.nama ? `<span class="ad-staf-nama">${esc(ctx.nama)}</span>` : ""}
+  ${ctx.nama ? `<span class="adm-staf-nama">${esc(ctx.nama)}</span>` : ""}
 </header>
 <link href="/inti/dasbor.css?v=31" rel="stylesheet"><link href="/bnpb/menu_pusdalops.css?v=17" rel="stylesheet"><script src="/bnpb/menu_pusdalops.js?v=31"></script>
-<main class="ad-wrap dr-wrap">
-  <div class="ad-judul"><span class="ad-ikon" aria-hidden="true">🛸</span><h1>Atur drone gambut</h1><div class="ad-judul-aksi" id="aksiJudul"></div></div>
-  <div class="ad-isi" id="app"><p class="ad-redup">Memuat cluster gambut membara…</p></div>
+<main class="adm-wrap dr-wrap">
+  <div class="adm-judul"><span class="adm-ikon" aria-hidden="true">🛸</span><h1>Atur drone gambut</h1><div class="adm-judul-aksi" id="aksiJudul"></div></div>
+  <div class="adm-isi" id="app"><p class="adm-redup">Memuat cluster gambut membara…</p></div>
 </main>
 <script src="/vendor/maplibre/maplibre-gl.js"></script>
 <script src="/laporan_koordalops.js?v=1"></script>

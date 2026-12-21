@@ -1,4 +1,4 @@
-/* Pantau Banjir Dalops (/bnpb/dalops). Token dan tabel standar (.ad-tabel, kepala navy bergaris emas) dari admin.css;
+/* Pantau Banjir Dalops (/bnpb/dalops). Token dan tabel standar (.adm-tabel, kepala navy bergaris emas) dari admin.css;
    di sini hanya tambahan halaman ini. Tanpa gaya inline (CSP). Kepala tabel rata tengah (gerbang-tabel-rata). */
 .dl-wrap{display:grid;gap:16px;max-width:1280px}
 /* ikon garis bawaan halaman; grafik DIBI tertanam (.dt-svg, dibi_tren.js) dikecualikan supaya tidak menciut jadi 16px (pemilik 25 Nov 2026). :where() menjaga bobot selektor tetap (0,1,1) */
@@ -35,7 +35,7 @@
 .dl-semua:hover,.dl-semua:focus-visible{border-color:var(--c5);color:var(--c5)}
 .dl-wrap .dl-semua svg{width:14px;height:14px}
 
-/* tabel standar .ad-tabel di halaman ini: tetap berbentuk tabel di HP (digeser), karena barisnya bertingkat */
+/* tabel standar .adm-tabel di halaman ini: tetap berbentuk tabel di HP (digeser), karena barisnya bertingkat */
 .dl-tabel-wadah{padding:0;box-shadow:none;border:1px solid var(--line)}
 .dl-tabel td{font-size:13px}
 .dl-tabel td.n{font-weight:600}
@@ -902,7 +902,7 @@ h1.dl-l1{margin:0;padding:12px 16px;border-radius:14px;background:var(--head-bg)
 .dl-masuk-tb:active{transform:scale(.98);background:color-mix(in oklch,var(--brand) 75%,black)}
 @media (prefers-reduced-motion:reduce){.dl-masuk-tb{transition:none}}
 
-/* ringkasan Status Lifeline (dalops_lifeline.js): kartu dilipat, tabel memakai .ad-tabel */
+/* ringkasan Status Lifeline (dalops_lifeline.js): kartu dilipat, tabel memakai .adm-tabel */
 .dl-lf>summary{cursor:pointer;font-weight:700;color:var(--ink2);padding:6px 0}
 .dl-lf[open]>summary{margin-bottom:10px}
 /* menu "Pilih angka yang tampil" terbuka ke atas: bilah dasar peta berhenti memotong selama menu terbuka (17 Nov 2026) */

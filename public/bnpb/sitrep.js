@@ -106,10 +106,10 @@
 
   /* ---- penyusun DOM ---- */
   function tabel(kolom, baris, kelas) {
-    const t = h("table", {class: "ad-tabel" + (kelas ? " " + kelas : "")});
+    const t = h("table", {class: "adm-tabel" + (kelas ? " " + kelas : "")});
     t.append(h("thead", null, h("tr", null, ...kolom.map(k => h("th", {teks: k})))));
     t.append(h("tbody", null, ...baris.map(r => h("tr", null, ...r.map((c, i) => { const n = c instanceof Node; return h("td", {"data-label": kolom[i], class: !n && c && c.n ? "n" : null}, n ? c : String(c && c.t != null ? c.t : c)); })))));
-    return h("div", {class: "ad-tabel-wadah"}, t);
+    return h("div", {class: "adm-tabel-wadah"}, t);
   }
   const kartu = (judul, ikon, isi, sumber) => h("section", {class: "bn-kartu sr-kartu"}, h("h2", sumber ? {title: "Sumber: " + sumber} : null, svg(ikon), judul), isi);   // tanpa kaki sumber (AGENTS 3.5); sumber di title kepala
   const belum = teks => h("p", {class: "sr-belum"}, svg("segitiga"), teks);

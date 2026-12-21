@@ -143,11 +143,11 @@
     const kepala = () => h("thead", null, h("tr", null, ...["Prioritas", "Lokasi", "Butir", "Tenggat", "Dipegang", "Aksi"].map(t => h("th", {scope: "col", teks: t}))));
     document.getElementById("ptDaftar")?.replaceChildren(...(adaIsi ? [...kel].filter(([, x]) => x.length).map(([j, x]) => {
       const semua = F["lebih_" + j], tampil = semua ? x : x.slice(0, POTONG), telat = x.filter(b => b.terlambat).length;
-      const t = h("table", {class: "ad-tabel pt-tabel2"}, kepala(), ...tampil.map(kartuButir));
+      const t = h("table", {class: "adm-tabel pt-tabel2"}, kepala(), ...tampil.map(kartuButir));
       return h("section", {class: "ex ex-std pt-kel", id: "pt-" + j, "aria-label": D.jenis[j]},
         h("header", {class: "ex-hd"}, h("span", {class: "ex-ey", hidden: true, teks: "Meja Pantau"}),
           h("div", {class: "ex-jd"}, h("h3", null, ik(ikJenis(j)), D.jenis[j]), h("span", {class: "pt-hitung", teks: angka(x.length)}), telat ? h("span", {class: "pt-pil p1", teks: `${angka(telat)} terlambat`}) : null)),
-        h("div", {class: "ex-bd"}, h("div", {class: "ad-tabel-wadah pt-wadah"}, t),
+        h("div", {class: "ex-bd"}, h("div", {class: "adm-tabel-wadah pt-wadah"}, t),
           x.length > tampil.length ? h("div", {class: "pt-lebih"}, tombol(`Lihat semua ${angka(x.length)}`, {"data-lebih": j})) : null));
     }) : [h("p", {class: "pt-kosong", teks: D.butir.length ? "Tidak ada butir yang cocok dengan penyaring." : "Antrean kosong. Tidak ada pekerjaan yang menunggu untuk peran dan wilayah Anda."})]));
     for (const li of document.querySelectorAll("[data-riwayat]")) muatRiwayat(li);

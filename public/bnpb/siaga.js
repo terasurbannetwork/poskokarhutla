@@ -327,8 +327,8 @@
     return;   // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus baris return ini
     const r = await fetch("/api/akademisi/saya").then(x => x.ok ? x.json() : null).catch(() => null);
     if (!r?.super) return;
-    aksi.prepend(h("button", {class: "ad-tombol ad-bulat", type: "button", "data-d": "isi", title: "Isi contoh desa terisolir dan daerah senyap untuk kabupaten/kota ini", "aria-label": "Isi data dummy"}, "🧪"),
-      h("button", {class: "ad-tombol ad-bulat", type: "button", "data-d": "hapus", title: "Hapus data dummy", "aria-label": "Hapus data dummy"}, "🧹"));
+    aksi.prepend(h("button", {class: "adm-tombol adm-bulat", type: "button", "data-d": "isi", title: "Isi contoh desa terisolir dan daerah senyap untuk kabupaten/kota ini", "aria-label": "Isi data dummy"}, "🧪"),
+      h("button", {class: "adm-tombol adm-bulat", type: "button", "data-d": "hapus", title: "Hapus data dummy", "aria-label": "Hapus data dummy"}, "🧹"));
     aksi.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (!b) return; lokal(DUMMY, b.dataset.d === "isi" ? 1 : null); location.reload(); });
   }
   mulai();

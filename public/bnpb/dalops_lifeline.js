@@ -44,7 +44,7 @@
       ...(r ? [...WARNA.map(w => h("td", null, tag(w, r[w]))), h("td", null, r.basi ? h("span", {class: "dl-tag dl-tag-garis", title: "status resmi belum diperbarui lebih dari 24 jam", teks: F(r.basi)}) : "–")]
             : [h("td", {colspan: "5", class: "dl-redup", teks: s === 404 ? "Tidak ada kab terdampak tercatat." : galatTeks(s)})]),
       h("td", null, h("a", {href: "/siklus/kejadian/" + encodeURIComponent(kj.id), teks: "Buka kisi"})))));
-    wadah.replaceChildren(h("div", {class: "ad-tabel-wadah dl-tabel-wadah"}, h("table", {class: "ad-tabel dl-tabel"}, h("thead", null, h("tr", null, ...th)), tb)),
+    wadah.replaceChildren(h("div", {class: "adm-tabel-wadah dl-tabel-wadah"}, h("table", {class: "adm-tabel dl-tabel"}, h("thead", null, h("tr", null, ...th)), tb)),
       a.lebih > 0 ? h("p", {class: "dl-redup", teks: `${F(a.lebih)} kejadian aktif lain ada di Siklus Bencana.`}) : "");
   }
   window.DalopsLifeline = {ringkas, aktif, JENIS, isi, ambil};

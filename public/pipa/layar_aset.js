@@ -54,7 +54,7 @@ export function kepalaAsetHtml(a) {
   const lokasi = [a.kab, namaProv(a.prov)].filter(x => x && x !== "–").join(", ");
   return `<header class="sp-aset-kepala"><h1 class="sp-judul"><span class="sp-kit-kode">${esc(a.kode)}</span> ${esc(a.nama)}</h1><div class="sp-pil-baris"><span class="sp-status ${esc(a.status)}">${esc(TEKS_STATUS_ASET[a.status] ?? a.status)}</span>`
     + `${pilYakin(a.keyakinan ?? "asumsi-kebijakan", a.keyakinan ?? "asumsi-kebijakan")}</div>`
-    + `<p class="ad-catat">${esc(NAMA_KELAS_ASET[a.kelas] ?? a.kelas)} (kelas ${esc(KELAS_ASET[a.kelas] ?? "–")}). ${esc(lokasi || "Lokasi belum dicatat")}. Pemilik aset: ${esc(a.pemilik_aset)}. Pemelihara: ${esc(a.pemelihara ?? KELAS[KELAS_ASET[a.kelas]]?.pemelihara_t1 ?? "–")}. Sumber: ${esc(TEKS_SUMBER[a.sumber] ?? a.sumber)}${a.rujukan ? `, rujukan ${esc(a.rujukan)}` : ""}.</p></header>`;
+    + `<p class="adm-catat">${esc(NAMA_KELAS_ASET[a.kelas] ?? a.kelas)} (kelas ${esc(KELAS_ASET[a.kelas] ?? "–")}). ${esc(lokasi || "Lokasi belum dicatat")}. Pemilik aset: ${esc(a.pemilik_aset)}. Pemelihara: ${esc(a.pemelihara ?? KELAS[KELAS_ASET[a.kelas]]?.pemelihara_t1 ?? "–")}. Sumber: ${esc(TEKS_SUMBER[a.sumber] ?? a.sumber)}${a.rujukan ? `, rujukan ${esc(a.rujukan)}` : ""}.</p></header>`;
 }
 
 /* ---------- lini masa tambah-saja (DS §3.13) ---------- */
@@ -66,15 +66,15 @@ function hasilTeks(i) {
 }
 export function liniMasaHtml(inspeksi, jenis = null) {
   const daftar = (inspeksi || []).filter(i => jenis == null || i.jenis === jenis).sort((a, b) => b.waktu - a.waktu);
-  if (!daftar.length) return `<p class="ad-kosong">${jenis === "mutu_air" ? "Belum ada uji mutu air tercatat." : jenis === "serah_terima" ? "Belum ada serah terima tercatat." : "Belum ada inspeksi tercatat."}</p>`;
+  if (!daftar.length) return `<p class="adm-kosong">${jenis === "mutu_air" ? "Belum ada uji mutu air tercatat." : jenis === "serah_terima" ? "Belum ada serah terima tercatat." : "Belum ada inspeksi tercatat."}</p>`;
   return `<ol class="sp-lini">${daftar.map(i => `<li><span class="sp-lini-titik" aria-hidden="true"></span><div><b>${esc(TEKS_INSPEKSI[i.jenis] ?? i.jenis)}</b> ${waktuTag(i.waktu)}`
     + `<span class="sp-sub">Skor ${esc(fmt(i.skor))}, ${esc(SKOR_KATA[i.skor] ?? "")}${hasilTeks(i) ? `; ${esc(hasilTeks(i))}` : ""}${i.jenis === "mutu_air" ? ` ${pilMutuHtml({e_coli_cfu: i.hasil?.e_coli_cfu ?? null})}` : ""}</span>`
     + `${i.temuan ? `<span class="sp-sub">${esc(i.temuan)}</span>` : ""}</div></li>`).join("")}</ol>`;
 }
 export function petaKecilHtml(a) {
   const ada_ = typeof a.lat === "number" && typeof a.lon === "number";
-  return ada_ ? `<p>Koordinat ${esc(koord(a.lat))}, ${esc(koord(a.lon))} (derajat desimal).</p><p class="ad-catat">Peta dasar tidak dimuat di layar ini; buka koordinat di peta luar bila perlu.</p><a class="ad-tombol" rel="noopener noreferrer" target="_blank" href="https://www.openstreetmap.org/?mlat=${esc(a.lat)}&amp;mlon=${esc(a.lon)}#map=14/${esc(a.lat)}/${esc(a.lon)}">Buka di OpenStreetMap</a>`
-    : `<p class="ad-kosong">Koordinat belum dicatat untuk aset ini.</p>`;
+  return ada_ ? `<p>Koordinat ${esc(koord(a.lat))}, ${esc(koord(a.lon))} (derajat desimal).</p><p class="adm-catat">Peta dasar tidak dimuat di layar ini; buka koordinat di peta luar bila perlu.</p><a class="adm-tombol" rel="noopener noreferrer" target="_blank" href="https://www.openstreetmap.org/?mlat=${esc(a.lat)}&amp;mlon=${esc(a.lon)}#map=14/${esc(a.lat)}/${esc(a.lon)}">Buka di OpenStreetMap</a>`
+    : `<p class="adm-kosong">Koordinat belum dicatat untuk aset ini.</p>`;
 }
 export const TAB_ASET = [["inspeksi", "Inspeksi"], ["mutu", "Mutu air"], ["serah", "Serah terima"], ["peta", "Peta"]];
 export const tabUntuk = a => TAB_ASET.filter(([k]) => k !== "mutu" || a.kelas === "sumur_bor");
@@ -98,25 +98,25 @@ export function formSumurHtml() {
     + lab("Kode CAT", masuk("cat_kode", 'maxlength="120"'), "cat_kode") + lab("Zona konservasi", `<select name="zona_konservasi" aria-describedby="g-zona_konservasi">${opsi(ZONA_KONSERVASI.map(([k, n]) => [k, n]), "belum")}</select>`, "zona_konservasi")
     + `<label data-g="rekomendasi_bg" hidden>Nomor rekomendasi teknis Badan Geologi <span class="sp-wajib">wajib di zona kritis atau rusak</span>${masuk("rekomendasi_bg", 'maxlength="120"')}<span class="sp-galat-medan" id="g-rekomendasi_bg" role="alert"></span></label>`
     + lab("Pengelola", masuk("pengelola", 'maxlength="120"'), "pengelola") + lab("Latitude", masuk("lat", 'inputmode="decimal"'), "lat") + lab("Longitude", masuk("lon", 'inputmode="decimal"'), "lon")
-    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama sp-besar">Simpan sumur</button></div></form>`;
+    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama sp-besar">Simpan sumur</button></div></form>`;
 }
 export function formJembatanHtml() {
   return `<form class="sp-form sp-form-aset" novalidate>${lab("Kelas", `<select name="kelas">${opsi([["jembatan_darurat", "Jembatan darurat"], ["jembatan_permanen", "Jembatan permanen dipantau"]], "jembatan_darurat")}</select>`, "kelas")}${bagianDasar()}`
     + `<label data-g="darurat">Jenis darurat<select name="jenis_darurat">${opsi(JENIS_DARURAT)}</select></label><label data-g="permanen" hidden>Jenis konstruksi${masuk("jenis_permanen", 'maxlength="120"')}<span class="sp-galat-medan" id="g-jenis_permanen" role="alert"></span></label>`
     + lab("Bentang, m", masuk("bentang_m", 'inputmode="decimal"'), "bentang_m") + `<label data-g="darurat">Beban rencana, ton${masuk("beban_ton", 'inputmode="decimal"')}<span class="sp-galat-medan" id="g-beban_ton" role="alert"></span></label>`
     + lab("Program", masuk("program", 'maxlength="120"'), "program") + `<label data-g="darurat">Rencana ganti permanen${tanggalHtml({nama: "rencana_ganti", label: "Rencana ganti permanen", atribut: 'aria-describedby="g-rencana_ganti"'})}<span class="sp-galat-medan" id="g-rencana_ganti" role="alert"></span></label>`
-    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama sp-besar">Simpan jembatan</button></div></form>`;
+    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama sp-besar">Simpan jembatan</button></div></form>`;
 }
 export function formMutuHtml(sumur) {
   const skor = SKOR_KATA.map((k, i) => `<label class="sp-skor-pil"><input type="radio" name="skor" value="${i}"><span>${esc(k)}</span></label>`).join("");
   return `<form class="sp-form sp-form-aset" novalidate><label>Sumur <select name="sasaran_id">${sumur.map(s => `<option value="${esc(s.id)}">${esc(s.kode)} ${esc(s.nama)}</option>`).join("")}</select></label>`
     + `<fieldset class="sp-skor"><legend>Kondisi sumur saat diuji</legend><div class="sp-skor-baris" role="radiogroup" aria-label="Kondisi">${skor}</div></fieldset>`
     + `<label>E. coli, CFU per 100 ml <input name="e_coli_cfu" inputmode="decimal" autocomplete="off"></label><label>Temuan <textarea name="temuan" rows="3" maxlength="1000"></textarea></label>`
-    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama sp-besar">Simpan uji mutu</button></div></form>`;
+    + `<div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama sp-besar">Simpan uji mutu</button></div></form>`;
 }
 export function formStatusHtml(a) {
   return `<form class="sp-form sp-form-aset" novalidate><label>Status <select name="status">${opsi(STATUS_ASET, a.status)}</select></label><label>Pemelihara <input name="pemelihara" maxlength="120" autocomplete="off" value="${esc(a.pemelihara ?? "")}"></label>`
-    + `<label>Rujukan sumber <input name="rujukan" maxlength="300" autocomplete="off" value="${esc(a.rujukan ?? "")}"></label><div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="ad-tombol utama sp-besar">Simpan perubahan</button></div></form>`;
+    + `<label>Rujukan sumber <input name="rujukan" maxlength="300" autocomplete="off" value="${esc(a.rujukan ?? "")}"></label><div class="sp-galat-slot"></div><div class="sp-aksi"><button type="submit" class="adm-tombol utama sp-besar">Simpan perubahan</button></div></form>`;
 }
 
 const tolak = (g, medan, alasan) => g.push({medan, alasan});
@@ -179,7 +179,7 @@ export function cekFormStatus(f) {
 /* ---------- DOM bersama (dipakai tiga layar) ---------- */
 export const el = (tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; };
 export const pergi = jalur => { history.pushState(null, "", jalur + location.search); dispatchEvent(new PopStateEvent("popstate")); };
-const kotakGalat = daftar => { const e = el("div", "ad-galat"); e.setAttribute("role", "alert"); const ul = el("ul"); daftar.forEach(g => ul.append(el("li", "", g))); e.append(ul); return e; };
+const kotakGalat = daftar => { const e = el("div", "adm-galat"); e.setAttribute("role", "alert"); const ul = el("ul"); daftar.forEach(g => ul.append(el("li", "", g))); e.append(ul); return e; };
 /* galat per medan menempel di isian (aria-describedby), ringkasan di slot, fokus ke isian pertama yang salah */
 export function tampilGalatForm(f, slot, galat_) {
   f.querySelectorAll("[aria-invalid]").forEach(x => x.removeAttribute("aria-invalid")); f.querySelectorAll(".sp-galat-medan").forEach(x => { x.textContent = ""; });
@@ -241,10 +241,10 @@ export async function pasang(akar, konteks) {
     konteks.setPer?.(st.kini);
     document.title = `${aset.kode} | SIPPA | Centurisk97`;
     isi.innerHTML = `<p class="sp-kembali"><a class="sp-kit-kode" data-kembali href="${esc(href)}">Kembali ke ${esc(nama)}</a></p>${kepalaAsetHtml(aset)}${kartuAngkaHtml(j)}`
-      + `<div class="ad-tabs" role="tablist" aria-label="Rincian aset">${tab.map(([k, n]) => `<button type="button" role="tab" id="sp-tab-${k}" data-tab="${k}" aria-selected="${k === st.tab}" aria-controls="sp-aset-panel" tabindex="${k === st.tab ? 0 : -1}">${esc(n)}</button>`).join("")}</div>`
+      + `<div class="adm-tabs" role="tablist" aria-label="Rincian aset">${tab.map(([k, n]) => `<button type="button" role="tab" id="sp-tab-${k}" data-tab="${k}" aria-selected="${k === st.tab}" aria-controls="sp-aset-panel" tabindex="${k === st.tab ? 0 : -1}">${esc(n)}</button>`).join("")}</div>`
       + `<section id="sp-aset-panel" class="sp-aset-panel" role="tabpanel" aria-labelledby="sp-tab-${st.tab}" tabindex="0">${isiTab(st.tab, aset, inspeksi)}</section>`
-      + `<p class="ad-catat sp-sumber">Sumber: SIPPA D1 (sippa_aset, sippa_inspeksi), per ${esc(jamWIB(st.kini))}</p>`
-      + (tulis ? `<div class="sp-aksi"><button type="button" class="ad-tombol" data-catat>Catat inspeksi</button><button type="button" class="ad-tombol" data-status>Ubah status</button></div>` : "");
+      + `<p class="adm-catat sp-sumber">Sumber: SIPPA D1 (sippa_aset, sippa_inspeksi), per ${esc(jamWIB(st.kini))}</p>`
+      + (tulis ? `<div class="sp-aksi"><button type="button" class="adm-tombol" data-catat>Catat inspeksi</button><button type="button" class="adm-tombol" data-status>Ubah status</button></div>` : "");
   };
   let acMuat = null;
   const muat = async (senyap = false) => {

@@ -41,7 +41,7 @@ test("public/data/bnpb/siaga.json: musim, stok, SOP, desa", () => {
 for (const hal of ["logbook", "siaga"]) test(`${hal}.html/js: CSP bersih dan kepala situs bersama`, () => {
   const html = readFileSync(`${PUB}/bnpb/${hal}.html`, "utf8"), js = readFileSync(`${PUB}/bnpb/${hal}.js`, "utf8") + (hal === "logbook" ? readFileSync(`${PUB}/bnpb/logbook_turunan.js`, "utf8") : "");
   assert.ok(!/<script(?![^>]*\bsrc=)/i.test(html), "skrip inline"); assert.ok(!/<style|\sstyle=|\son[a-z]+=/i.test(html), "gaya/atribut inline");
-  assert.match(html, /class="ad-top"/); assert.match(html, /bnpb\.css/);
+  assert.match(html, /class="adm-top"/); assert.match(html, /bnpb\.css/);
   assert.ok(!/innerHTML|insertAdjacentHTML|eval\(/.test(js), "innerHTML pada data");
   assert.ok(!/ · |—/.test(js + html), "titik tengah/em dash sebagai pemisah teks");
 });

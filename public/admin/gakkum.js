@@ -151,7 +151,7 @@
       <table class="gk-kv"><tbody>${baris2("Hash manifest (SHA-256)", hash ? `<code class="gk-hash" id="gkHashMan">${esc(hash)}</code>` : `<span class="gk-hash-nihil">peramban ini tidak bisa menghitung hash (butuh https)</span>`)}
         ${baris2("Dibuat", esc(wib(ctx.dibuat)))}${baris2("Dicetak oleh", esc(oleh))}${baris2("Isi hash", `${fmt(man.item.length)} butir, JSON kanonik (kunci terurut, tanpa spasi), UTF-8`)}
         ${baris2("Cara memeriksa", `unduh berkas .json di bawah, lalu jalankan <code>shasum -a 256 manifest.json</code>; hasilnya harus sama dengan hash di atas`)}</tbody></table>
-      <p class="gk-sub gk-tombolman"><button type="button" class="ad-tombol kecil" id="gkUnduhMan">${ikon("berkas")}Unduh manifest (.json)</button></p>
+      <p class="gk-sub gk-tombolman"><button type="button" class="adm-tombol kecil" id="gkUnduhMan">${ikon("berkas")}Unduh manifest (.json)</button></p>
       <p class="gk-sub"><b>Hash membuktikan berkas tidak berubah sejak diunggah, bukan bahwa isinya benar.</b></p>`;
     w.querySelector("#gkUnduhMan").addEventListener("click", () => {
       const u = URL.createObjectURL(new Blob([teks], {type: "application/json"})), a = document.createElement("a");
@@ -218,7 +218,7 @@
   function berkas(r) {
     if (!r) return;
     const m = document.createElement("div"); m.id = "gkPratinjau"; m.className = "gk-pratinjau"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "Berkas " + r.nama);
-    m.innerHTML = `<div class="gk-bar"><button type="button" class="ad-tombol utama" id="gkCetak">${ikon("cetak")}Cetak atau simpan PDF</button><button type="button" class="ad-tombol" id="gkTutup">${ikon("tutup")}Tutup</button></div>${lembar(r)}`;
+    m.innerHTML = `<div class="gk-bar"><button type="button" class="adm-tombol utama" id="gkCetak">${ikon("cetak")}Cetak atau simpan PDF</button><button type="button" class="adm-tombol" id="gkTutup">${ikon("tutup")}Tutup</button></div>${lembar(r)}`;
     document.body.appendChild(m); document.body.classList.add("gk-buka");
     const tutup = () => { m.remove(); document.body.classList.remove("gk-buka"); document.removeEventListener("keydown", esk); };
     const esk = e => { if (e.key === "Escape") tutup(); };
@@ -231,7 +231,7 @@
   }
 
   async function mulai() {
-    app.innerHTML = `<p class="ad-redup">Memuat…</p>`;
+    app.innerHTML = `<p class="adm-redup">Memuat…</p>`;
     try {
       [IDX, RIW, CITJ] = await Promise.all([ambil(D + "index.json"),
         ambil(D + "sawit_riwayat.json").then(d => { IDX_RIW = d.sumber?.[0] || ""; RIW_DIBUAT = d.dibuat || null; return Object.fromEntries((d.perusahaan || []).map(e => [e.id, e])); }).catch(() => ({})),

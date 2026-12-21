@@ -16,7 +16,7 @@
 .in-urut{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0}
 .in-urut:focus-visible{outline:2px solid var(--emas);outline-offset:2px}
 .in-hal{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px;font-size:12.5px;color:var(--ink2)}
-.in-tab .ad-tabel td{vertical-align:top}
+.in-tab .adm-tabel td{vertical-align:top}
 .in-pil{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--pil);background:color-mix(in srgb,var(--pil) 14%,transparent)}
 .in-pil svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .in-biru{--pil:var(--c5)}.in-hijau{--pil:var(--c4)}.in-merah{--pil:var(--c1)}.in-kuning{--pil:var(--c3)}.in-abu{--pil:var(--ink3)}.in-ungu{--pil:var(--c7)}.in-oranye{--pil:var(--c2)}

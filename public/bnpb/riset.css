@@ -15,23 +15,23 @@
 .rs-kosong{margin:0;padding:22px;text-align:center;color:var(--ink2);background:var(--card);border-radius:16px;box-shadow:var(--bayang);grid-column:1/-1}
 .rs-redup{display:block;color:var(--ink2);font-size:12px;font-weight:500}
 .rs-judul b{display:block;font-weight:700}
-.ad-tabel td{vertical-align:top}
+.adm-tabel td{vertical-align:top}
 .rs-luaran{display:flex;flex-wrap:wrap;gap:6px}
-.ad-tabel td.rs-luaran{display:table-cell}
+.adm-tabel td.rs-luaran{display:table-cell}
 .rs-chip{display:inline-flex;align-items:center;gap:5px;margin:0 6px 6px 0;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none;max-width:320px}
 .rs-chip svg{width:13px;height:13px;flex:none}
 a.rs-chip:hover{background:color-mix(in srgb,var(--c5) 16%,var(--soft))}
 .rs-urut{all:unset;cursor:pointer;color:#fff;font-weight:800;letter-spacing:inherit;text-transform:inherit}
 .rs-urut:focus-visible{outline:2px solid var(--emas);outline-offset:3px;border-radius:4px}
 .rs-hal{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--ink2);font-weight:600}
-.bn-pil svg,.rs-chip svg,.ad-tombol svg,.bn-tombol svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bn-pil svg,.rs-chip svg,.adm-tombol svg,.bn-tombol svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bn-pil.rs-biru{--pil:var(--c5)}.bn-pil.rs-ungu{--pil:var(--c6)}.bn-pil.rs-hijau{--pil:var(--c4)}.bn-pil.rs-merah{--pil:var(--c1)}.bn-pil.rs-kuning{--pil:#b8860b}.bn-pil.rs-abu{--pil:var(--ink3)}
 .rs-sitasi{display:grid;gap:10px;justify-items:start;margin-top:4px}
 .rs-kutip{margin:0;padding:10px 12px;border-radius:10px;background:var(--soft);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;width:100%}
 .rs-ajak{margin-top:26px;display:grid;gap:8px}
 .rs-ajak h2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rs-ajak p{margin:0}
-@media (max-width:760px){.rs-saring{margin-left:0;width:100%}.rs-saring .bn-isian{flex:1;min-width:140px}.rs-chip{max-width:100%}.ad-tabel td.rs-luaran{display:flex}}
+@media (max-width:760px){.rs-saring{margin-left:0;width:100%}.rs-saring .bn-isian{flex:1;min-width:140px}.rs-chip{max-width:100%}.adm-tabel td.rs-luaran{display:flex}}
 
 /* ---- halaman mitra ---- */
 .mt-masuk{max-width:520px;margin:40px auto;display:grid;gap:12px}
@@ -54,6 +54,6 @@ a.rs-chip:hover{background:color-mix(in srgb,var(--c5) 16%,var(--soft))}
 .mt-catatan{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--c3) 18%,var(--card));font-weight:600}
 .mt-kepala svg,.mt-dlg svg,.bn-tombol svg,.mt-masuk svg,.mt-aksi svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mt-kepala h2{display:flex;align-items:center;gap:8px}
-.ad-bulat svg{width:18px;height:18px}
+.adm-bulat svg{width:18px;height:18px}
 .bn-tombol{display:inline-flex;align-items:center;gap:6px}
 .mt-kepala .bn-aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}

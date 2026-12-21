@@ -25,9 +25,9 @@
   const pesan = (t, ok) => { const p = document.getElementById("axPesan"); if (p) { p.textContent = t || ""; p.className = "ax-pesan " + (ok ? "ok" : "galat"); } };
   const pil = (kls, t, ik) => h("span", {class: "ax-pil " + kls}, ik ? svg(ik) : null, t);
   const pilJenis = j => pil(j, JENIS[j], j);
-  const tabel = (kepala, baris, kosong) => h("div", {class: "ad-tabel-wadah"}, h("table", {class: "ad-tabel"}, h("thead", null, h("tr", null, kepala.map(k => h("th", {teks: k})))),
+  const tabel = (kepala, baris, kosong) => h("div", {class: "adm-tabel-wadah"}, h("table", {class: "adm-tabel"}, h("thead", null, h("tr", null, kepala.map(k => h("th", {teks: k})))),
     h("tbody", null, baris.length ? baris : h("tr", null, h("td", {colspan: String(kepala.length), class: "ax-kosong", teks: kosong})))));
-  const tombol = (t, data, kls = "") => h("button", {class: "ad-tombol kecil " + kls, type: "button", ...data}, t);
+  const tombol = (t, data, kls = "") => h("button", {class: "adm-tombol kecil " + kls, type: "button", ...data}, t);
   const cuplik = (a, b) => h("div", {class: "ax-cuplik"}, h("b", {teks: a}), b ? h("small", {teks: b.length > 160 ? b.slice(0, 160) + "..." : b}) : null);
 
   /* ---------- tampilan ---------- */
@@ -64,12 +64,12 @@
     const r = teruskan.jenis === "relawan", hari = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
     const f = (label, el) => h("label", null, label, el), inp = (name, att = {}) => h("input", {name, required: true, ...att});
     const sel = (name, opsi) => h("select", {name, required: true}, ...opsi.map(([k, v]) => h("option", {value: k, teks: v})));
-    return h("form", {id: "axFormTeruskan", class: "ad-kartu ax-form"}, h("h3", {teks: `Teruskan ke ${r ? "relawan" : "logistik"}: ${u.judul}`}),
+    return h("form", {id: "axFormTeruskan", class: "adm-kartu ax-form"}, h("h3", {teks: `Teruskan ke ${r ? "relawan" : "logistik"}: ${u.judul}`}),
       h("p", {class: "ax-meta", teks: `Wilayah: ${[u.kab, D.prov[u.prov]].filter(Boolean).join(", ") || "tidak ada"}`}),
       r ? h("div", {class: "ax-baris"}, f("Keahlian", sel("keahlian", Object.entries(D.keahlian))), f("Jumlah orang", inp("jumlah", {type: "number", min: "1", max: "1000", value: "5"})), f("Mulai", inp("mulai", {type: "date", value: hari})), f("Selesai (opsional)", inp("selesai", {type: "date", required: false})))
         : h("div", {class: "ax-baris"}, f("Barang", sel("barang", D.barang.map(b => [b, b.replace(/_/g, " ")]))), f("Jumlah", inp("jumlah", {type: "number", min: "1", value: "100"})), f("Satuan", inp("satuan", {maxlength: "20", placeholder: "kg"})),
           f("Posko atau lokasi", inp("posko", {maxlength: "80"})), f("Kebutuhan untuk (jiwa)", inp("kebutuhan_untuk", {type: "number", min: "0", value: "0"}))),
-      h("div", {class: "ax-aksi"}, h("button", {class: "ad-tombol utama", type: "submit"}, "Buat dan tautkan"), tombol("Batal", {"data-aksi": "batal_teruskan"})));
+      h("div", {class: "ax-aksi"}, h("button", {class: "adm-tombol utama", type: "submit"}, "Buat dan tautkan"), tombol("Batal", {"data-aksi": "batal_teruskan"})));
   }
   function tBantuan() {
     return h("div", {class: "ax-isi"}, tabelBantuan(), teruskan ? formTeruskan() : null);
@@ -89,10 +89,10 @@
   function tUmum() {
     const prov = h("select", {name: "prov", required: true}, ...Object.entries(D.prov).map(([k, v]) => h("option", {value: k, teks: v, selected: k === "62"})));
     const ben = h("select", {name: "bencana", required: true}, ...D.bencana.map(b => h("option", {value: b, teks: b})));
-    const form = h("form", {id: "axFormUmum", class: "ad-kartu ax-form"}, h("h3", {teks: "Pengumuman resmi"}),
+    const form = h("form", {id: "axFormUmum", class: "adm-kartu ax-form"}, h("h3", {teks: "Pengumuman resmi"}),
       h("label", null, "Judul", h("input", {name: "judul", maxlength: "120", required: true, minlength: "3"})), h("label", null, "Isi", h("textarea", {name: "teks", maxlength: "1000", required: true})),
       h("div", {class: "ax-baris"}, h("label", null, "Bencana", ben), h("label", null, "Provinsi", prov), h("label", null, "Kabupaten atau kota (opsional)", h("input", {name: "kab", maxlength: "60"}))),
-      h("label", {class: "ax-cek"}, h("input", {type: "checkbox", name: "sematan", checked: true}), "Sematkan di atas daftar"), h("div", null, h("button", {class: "ad-tombol utama", type: "submit"}, "Terbitkan")));
+      h("label", {class: "ax-cek"}, h("input", {type: "checkbox", name: "sematan", checked: true}), "Sematkan di atas daftar"), h("div", null, h("button", {class: "adm-tombol utama", type: "submit"}, "Terbitkan")));
     const us = D.utas.filter(u => u.jenis === "pengumuman");
     return h("div", {class: "ax-isi"}, form, tabel(["Pengumuman", "Status", "Balasan", "Waktu", ""], us.map(u => h("tr", {"data-id": u.id}, h("td", null, cuplik(u.judul, D.prov[u.prov])),
       h("td", null, pil(u.sematan ? "pengumuman" : "tampil", u.sematan ? "Tersemat" : "Biasa")), h("td", {class: "n", teks: angka(u.balasan)}), h("td", {class: "w", teks: jam(u.dibuat)}),
@@ -101,7 +101,7 @@
   const TAMPIL = {antrean: tAntrean, utas: tUtas, bantuan: tBantuan, umum: tUmum};
 
   function kerangka() {
-    app.replaceChildren(h("nav", {class: "ad-tabs", "aria-label": "Alun-alun"}, TABS.map(([k, l]) => h("button", {type: "button", "data-tab": k, "aria-pressed": String(k === tab), teks: l}))),
+    app.replaceChildren(h("nav", {class: "adm-tabs", "aria-label": "Alun-alun"}, TABS.map(([k, l]) => h("button", {type: "button", "data-tab": k, "aria-pressed": String(k === tab), teks: l}))),
       h("p", {id: "axPesan", class: "ax-pesan", role: "status"}), h("div", {id: "axIsi", class: "ax-isi"}));
   }
   function gambar() {
@@ -117,11 +117,11 @@
   async function tampilRincian(id) {
     const p = document.getElementById("axPanel"); if (!p) return;
     const u = await ambil(`${API}/${id}`);
-    p.replaceChildren(h("div", {class: "ad-kartu ax-panel"}, h("h3", {teks: u.judul}), h("p", {class: "ax-meta"}, pilJenis(u.jenis), u.nama || "Warga", ` ${[u.kab, u.prov_nama].filter(Boolean).join(", ")}`), h("div", {teks: u.teks, class: "ax-cuplik"}),
+    p.replaceChildren(h("div", {class: "adm-kartu ax-panel"}, h("h3", {teks: u.judul}), h("p", {class: "ax-meta"}, pilJenis(u.jenis), u.nama || "Warga", ` ${[u.kab, u.prov_nama].filter(Boolean).join(", ")}`), h("div", {teks: u.teks, class: "ax-cuplik"}),
       ...u.balasan_daftar.map(b => h("div", {class: "ax-balas", "data-id": b.id}, h("div", {class: "ax-meta"}, b.petugas ? pil("petugas", "Petugas") : h("b", {teks: b.nama || "Warga"}), pil(b.moderasi, MOD[b.moderasi]), b.id === u.terjawab_id ? pil("selesai", "Jawaban", "centang") : null, h("span", {teks: jam(b.dibuat)})),
         h("p", {teks: b.teks}), h("div", {class: "ax-aksi"}, u.jenis !== "pengumuman" ? tombol(b.id === u.terjawab_id ? "Cabut terjawab" : "Tandai terjawab", {"data-aksi": "terjawab", "data-bid": b.id === u.terjawab_id ? "" : b.id}) : null,
           b.moderasi !== "tersembunyi" ? tombol("Sembunyikan", {"data-aksi": "sembunyikan"}) : tombol("Tampilkan", {"data-aksi": "tampilkan"}), tombol("Hapus", {"data-aksi": "hapus"}, "bahaya")))),
-      h("form", {id: "axFormBalas", class: "ax-form"}, h("label", null, "Balas sebagai Petugas", h("textarea", {name: "teks", maxlength: "280", required: true})), h("div", null, h("button", {class: "ad-tombol utama", type: "submit"}, "Kirim balasan petugas")))));
+      h("form", {id: "axFormBalas", class: "ax-form"}, h("label", null, "Balas sebagai Petugas", h("textarea", {name: "teks", maxlength: "280", required: true})), h("div", null, h("button", {class: "adm-tombol utama", type: "submit"}, "Kirim balasan petugas")))));
   }
 
   /* ---------- aksi ---------- */

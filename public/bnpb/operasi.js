@@ -325,8 +325,8 @@
   async function tombolDummy() {
     return; // tombol dummy 🧪/🧹 disembunyikan atas permintaan pemilik 11 Nov 2026 (semua proyek); pulihkan: hapus baris return ini
     const r = await api("GET", "/api/akademisi/saya"); if (!r.ok || !r.j.super) return; st.super = true;
-    el.dummy.append(h("button", {class: "ad-tombol ad-bulat", type: "button", "data-dummy": "isi", title: "Isi data dummy untuk tab yang sedang dibuka", "aria-label": "Isi data dummy"}, "🧪"),
-      h("button", {class: "ad-tombol ad-bulat", type: "button", "data-dummy": "hapus", title: "Hapus semua data dummy", "aria-label": "Hapus data dummy"}, "🧹"));
+    el.dummy.append(h("button", {class: "adm-tombol adm-bulat", type: "button", "data-dummy": "isi", title: "Isi data dummy untuk tab yang sedang dibuka", "aria-label": "Isi data dummy"}, "🧪"),
+      h("button", {class: "adm-tombol adm-bulat", type: "button", "data-dummy": "hapus", title: "Hapus semua data dummy", "aria-label": "Hapus data dummy"}, "🧹"));
     el.dummy.addEventListener("click", e => { const b = e.target.closest("[data-dummy]"); if (b && !b.disabled) dummy(b.dataset.dummy, b); });
   }
 

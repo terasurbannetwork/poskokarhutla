@@ -1,4 +1,4 @@
-/* Admin Alun-alun: kartu statistik, pil, formulir. Token, tabel (.ad-tabel), tab (.ad-tabs), tombol (.ad-tombol) dari admin.css. */
+/* Admin Alun-alun: kartu statistik, pil, formulir. Token, tabel (.adm-tabel), tab (.adm-tabs), tombol (.adm-tombol) dari admin.css. */
 .ax-isi{display:grid;gap:14px;margin-top:14px}
 .ax-pesan{margin:10px 2px 0;font-weight:700;font-size:13px;min-height:1.2em}
 .ax-pesan.ok{color:var(--c4)}.ax-pesan.galat{color:var(--c1)}
@@ -12,7 +12,7 @@
 .ax-pil.tanya{--pil:var(--c5)}.ax-pil.butuh_bantuan{--pil:var(--c1)}.ax-pil.info_lapangan{--pil:var(--c7)}.ax-pil.pengumuman{--pil:var(--navy2)}
 .ax-pil.tampil,.ax-pil.selesai{--pil:var(--c4)}.ax-pil.dilaporkan,.ax-pil.terbuka{--pil:var(--c2)}.ax-pil.tersembunyi{--pil:var(--c1)}.ax-pil.ditangani{--pil:var(--c6)}.ax-pil.dummy{--pil:var(--c6);font-size:10px;letter-spacing:.06em}
 .ax-pil.petugas{background:var(--gradien);color:#fff}
-.ax-isi .ad-tabel td{vertical-align:top}
+.ax-isi .adm-tabel td{vertical-align:top}
 .ax-cuplik{max-width:420px;overflow-wrap:anywhere}
 .ax-cuplik small{display:block;color:var(--ink2);margin-top:2px}
 .ax-aksi{display:flex;gap:6px;flex-wrap:wrap}
@@ -29,4 +29,4 @@
 .ax-balas p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .ax-meta{color:var(--ink2);font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ax-kosong{text-align:center;color:var(--ink2);font-weight:600;padding:24px 10px}
-@media (max-width:640px){.ax-cuplik{max-width:220px}.ad-tabs button{padding:0 10px}}
+@media (max-width:640px){.ax-cuplik{max-width:220px}.adm-tabs button{padding:0 10px}}
