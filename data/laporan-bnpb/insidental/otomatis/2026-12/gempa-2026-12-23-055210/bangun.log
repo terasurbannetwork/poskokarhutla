@@ -1,0 +1,13 @@
+gempa: 2026-12-23 05:52 WIB M3.0 Pusat gempa berada di darat 5 km Barat Daya Kab. Cianjur
+laphar: 0 berkas, 0 kab dengan laporan gempa
+PERINGATAN tabel meluap 4 pt
+laporan QA deck: /home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-23-055210/qa/deck-Laporan Khusus Gempa M3,0 Cianjur 231226.md (LOLOS)
+MMI maks: {'Cianjur': 3.09, 'Sukabumi': 2.4, 'Kota Sukabumi': 1.83, 'Bogor': 1.75, 'Bandung Barat': 1.59, 'Purwakarta': 1.42, 'Kota Bogor': 1.13, 'Karawang': 1.08, 'Pangandaran': 1.0, 'Garut': 1.0}
+label otomatis: {'Cianjur': (142, 329), 'Sukabumi': (97, 290), 'Kota Sukabumi': (97, 247), 'Bogor': (219, 194), 'Bandung Barat': (309, 240)}
+titik label: {'Cianjur': (258, 281), 'Sukabumi': (195, 274), 'Kota Sukabumi': (225, 255), 'Bogor': (203, 202), 'Bandung Barat': (293, 248)} pusat: (248, 240)
+Laporan dibuat 23 Des 2026, pukul 06.18 WIB
+strip: nilai 8 pt, jeda 10.0
+tabel kondisi: 1 baris, berakhir 244 ; jiwa MMI VI+ 0 ; kotak MMI 434
+blok susulan halaman 1: 254 sampai 426
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-23-055210/Laporan Khusus Gempa M3,0 Cianjur 231226.pptx
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-23-055210/Laporan Khusus Gempa M3,0 Cianjur 231226.pptx
