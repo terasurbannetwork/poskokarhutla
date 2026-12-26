@@ -912,6 +912,11 @@ jobs:
             [ "$kode" = 200 ] && exit 0
             sleep 30
           done
+          # sama dengan titik.yml: Himawari dijaga jaga.yml. Merah palsu membuat jaga_jadwal.mjs memicu ulang job 90 menit ini terus-menerus (Des 2026)
+          if [ "$kode" = 503 ] && python3 -c 'import json,sys; sys.exit(0 if json.load(open("status.json")).get("basi") == ["himawari"] else 1)'; then
+            echo "::warning title=Himawari basi::data sudah terbit; himawari.yml dijaga jaga.yml"
+            exit 0
+          fi
           echo "::error title=Data basi::/api/status HTTP $kode $(cat status.json 2>/dev/null)"
           exit 1
 
