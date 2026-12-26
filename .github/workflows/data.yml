@@ -65,6 +65,23 @@ jobs:
             public/data/kontak.json public/data/mitra.json public/data/tim.json public/data/pabrik_sawit.json public/data/cari.json public/data/kawasan_cari.json public/data/kawasan_cari.geojson public/data/desa_cari.json public/data/sekolah.json public/data/lahan public/data/osm public/data/titik_palsu.json public/data/iklim_stasiun.json public/data/harga_komoditas.json public/data/ps.json public/data/tambang.json public/data/hgu_api.json public/data/menara.json public/data/foto_dasar.json public/data/bnpb/kerentanan.json public/data/bnpb/ikd.json public/data/bnpb/terpapar.json public/data/bnpb/risiko_hvc.json public/data/bnpb/puso.json public/data/logbook_riwayat.json public/data/laphar_riwayat.json)
           git ls-files -z -- $f | xargs -0 -r git checkout HEAD --
 
+      # hasil panen.yml (26 Des 2026); daftar jalur HARUS sama persis dengan simpanannya. Cache kosong = berkas lama di cache data- tetap dipakai
+      - name: Pulihkan hasil panen lambat
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            public/data/sinyal_sosial.json
+            public/data/gdelt.json
+            public/data/internet_padam.json
+            public/data/harga_pangan.json
+            public/data/harga_pangan_arsip.json
+            public/data/harga_pangan_wfp.json
+            public/data/hoaks_bencana.json
+            public/data/nisar_katalog.json
+            public/data/inaportnet.json
+          key: panen-hasil-${{ github.run_id }}
+          restore-keys: panen-hasil-
+
       # arsip cluster hari LAMPAU yang di-commit (dibangun ulang, mis. definisi kolom berubah) menang atas cache: cache hanya
       # menyimpan apa yang ditulis jalan sebelumnya. Arsip hari ini tetap dari cache/harian.py (25 Okt 2026: FS jadi titik).
       - name: Arsip cluster hari lampau dari repo
@@ -295,23 +312,7 @@ jobs:
 
       # Panen harian #34 #35 #36 #37 #38 (30 Okt 2026, docs/panen/RENCANA-PANEN-DATA.md): keluaran berkas bergulir tetap di public/data (cache data-).
       # Tanpa kunci wajib: reliefweb jatuh ke RSS publik bila RELIEFWEB_APPNAME kosong; rs_kapasitas mencatat MENUNGGU AKSES. Semua boleh gagal.
-      # 11 Nov 2026: satu langkah 20 menit dulu habis oleh ulang 429 Google Trends, sehingga internet_padam dan rs_kapasitas
-      # terpotong. Sekarang satu langkah per sumber, cache mentah (seri IODA, GDELT, Trends) dipulihkan antar run, dan
-      # sinyal_sosial dibatasi --waktu 300 detik per sumber (sisanya lanjut di run berikutnya lewat cache).
-      - name: Pulihkan cache mentah sinyal dan IODA
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            data/raw/sinyal
-            data/raw/ioda
-          key: panen-sinyal-${{ github.run_id }}
-          restore-keys: panen-sinyal-
-
-      - name: Panen sinyal sosial, GDELT, Trends (boleh gagal)
-        continue-on-error: true
-        timeout-minutes: 15
-        run: python3 scripts/umum/sinyal_sosial.py uji && python3 scripts/umum/sinyal_sosial.py semua --waktu 300
-
+      # Sinyal sosial, IODA, harga pangan, hoaks, NISAR, dan Inaportnet dipanen panen.yml di luar antrean `data` (26 Des 2026).
       - name: Panen ReliefWeb (boleh gagal)
         continue-on-error: true
         timeout-minutes: 5
@@ -319,40 +320,16 @@ jobs:
           RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
         run: python3 scripts/umum/reliefweb.py uji && python3 scripts/umum/reliefweb.py
 
-      - name: Panen internet padam IODA (boleh gagal)
-        continue-on-error: true
-        timeout-minutes: 25
-        run: python3 scripts/umum/internet_padam.py uji && python3 scripts/umum/internet_padam.py
-
       # PB-61.2, PB-61.10: USGS ground-failure dan moment-tensor per gempa M5+ (tanpa kunci, ~10 permintaan); bergulir di public/data (cache data-)
       - name: Panen produk USGS per gempa (boleh gagal)
         continue-on-error: true
         timeout-minutes: 5
         run: python3 -I scripts/umum/usgs_produk.py uji && python3 -I scripts/umum/usgs_produk.py
 
-      - name: Simpan cache mentah sinyal dan IODA
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            data/raw/sinyal
-            data/raw/ioda
-          key: panen-sinyal-${{ github.run_id }}
-
       - name: Panen kapasitas RS (boleh gagal)
         continue-on-error: true
         timeout-minutes: 5
         run: python3 scripts/bnpb/rs_kapasitas.py --cek && python3 scripts/bnpb/rs_kapasitas.py
-
-      # Panen harian lanjutan: harga pangan, hoaks bencana, katalog NISAR (ASF kadang 502, ±5 menit). harga_pangan_arsip.json dan hoaks_bencana.json
-      # bergulir dan hanya bertahan antar run lewat cache data- (path public/data utuh, tidak masuk daftar git checkout HEAD di atas). Semua boleh gagal.
-      - name: Panen harga pangan, hoaks bencana, katalog NISAR, Inaportnet (boleh gagal)
-        continue-on-error: true
-        timeout-minutes: 15
-        run: |
-          for p in umum/harga_pangan umum/hoaks umum/nisar_katalog umum/inaportnet; do
-            python3 scripts/$p.py uji && { python3 scripts/$p.py || echo "::warning title=panen $p::$p gagal; berkas lamanya dibiarkan"; } || echo "::warning title=panen $p::uji $p gagal"
-          done
 
       - name: Pulihkan arsip berita
         uses: actions/cache/restore@v4
