@@ -12,6 +12,7 @@ Semua jadwal `cron` dalam UTC. Jadwal adalah nominal: lihat [penjaga jadwal](/do
 | `data.yml` | `20 14 * * *` | Pembaruan harian: titik, kompleks, posko, BNPB, feed Atom, lalu terbit |
 | `banjir.yml` | `20 0 * * *` | Data banjir harian |
 | `gempa.yml` | `10 1 * * *` | Data gempa |
+| `panen.yml` | `40 10 * * *` | Panen sumber lambat (sinyal sosial, IODA, harga pangan, hoaks, NISAR, Inaportnet) ke cache; diterbitkan `data.yml` |
 | `lintas.yml` | `10 2 * * *` | Data lintas bencana |
 | `prediksi.yml` | `50 1 * * *` | Prediksi harian |
 | `statis.yml` | `0 19 2 * *` | Lapisan statis (OSM, WorldPop) |

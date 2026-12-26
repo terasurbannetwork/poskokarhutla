@@ -208,14 +208,14 @@
   "pengembang/arsitektur/02-api-data.md": "f8c5f275ecf7e1f995a07421cbc7aa2fb5f4a5d14338fd7f5d8c2a36b87dfdec",
   "pengembang/arsitektur/03-api-lain.md": "529cc23192b0f68428fd3e75c8ee2ea3801005bb08378a9cc70f67466253439c",
   "pengembang/arsitektur/04-alur-data.md": "7ade5ecaa928a052a77f957f9d0b8e05c007c294c76f05503e49d78f7e72b94c",
-  "pengembang/arsitektur/05-penjadwalan.md": "c59860cca8576ff5836f5b25c5a45ec360e1d0ceaf1504a4a371d517321bc989",
+  "pengembang/arsitektur/05-penjadwalan.md": "80b155a1726f8888a83510a17989b8455e1f887c56343d527bbec792c7e6735a",
   "pengembang/arsitektur/06-akses-privasi.md": "89e0799b1fcabfe119d924aa3f27d9c8f7dbb8acd2768ad23aa3f735225ccbb5",
   "pengembang/arsitektur/07-bot-wa.md": "9607e96c6161c6550e429ddcb9ddcdfbcbf1a49e5be7677018a5534f64612a60",
   "pengembang/arsitektur/08-bot-wa-pipeline.md": "3b4ef42986e3ff675e764cb66df616b3a84aeeca02f749977e84defa57131a76",
   "pengembang/arsitektur/09-kontribusi.md": "d527ef6b2914e924a4880204a3a2a812251807d0e649da127eeb8a6f41e6a385",
   "pengembang/arsitektur/10-ref-kode.md": "f776314f160415aeffdc84d367bb8c6318edc162eb16d22303087df0f99558ea",
-  "pengembang/arsitektur/11-ref-workflow.md": "b02181e97e5292fe40c8542e44687ce7b80610912b79472fde5592ae5db69af6",
-  "pengembang/arsitektur/12-batasan.md": "5d35ffcb3c43e1736d3292577f0c6a28de81ca2eb23d4a80da0030e440cdd0c8",
+  "pengembang/arsitektur/11-ref-workflow.md": "c2b2f174621f1e32fc81c589e44fd24ad010d2c11d67f2144cb37712720635ad",
+  "pengembang/arsitektur/12-batasan.md": "f0f5ad75c62025c471060c3878a67c9e39661c5229157bd2571686ca21b06c2b",
   "pengembang/banjir/01-ikhtisar.md": "aa6374fe258a66d63f4b62dafef8efa66818da01df84534ec55ec81749b46ad5",
   "pengembang/banjir/02-layar-lain.md": "6926160ff34f7ec454fcde8ec22346615f6aebe4d7d77eeafcf48da41491becd",
   "pengembang/banjir/03-layar-kejadian.md": "fff2dd410b184f260180e30e26edbc7704e2b469117741490985f965a3b5e243",
@@ -386,5 +386,5 @@
   "pengembang/siklus/13-batasan.md": "12db860f0102a10037a61b737644db4b9860b200ebac1ff7c62575b7cbeaa931",
   "peta.json": "bbf44a30d4b9065e9d0376a654f1e5579eb27824b7e001da766ce8c2c384e948"
  },
- "tanggal": "2026-11-27"
+ "tanggal": "2026-12-26"
 }
