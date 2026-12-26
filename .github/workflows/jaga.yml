@@ -43,7 +43,10 @@ jobs:
           antre=$(menunggu)
           [ -z "$antre" ] || { echo "slot antre grup data terisi ($(echo "$antre" | tr '\n' ';')): tidak memicu ulang"; exit 0; }
           for w in titik.yml data.yml banjir.yml gempa.yml udara.yml lintas.yml prediksi.yml; do
-            [ "$(gh run list --workflow "$w" -L 1 --json conclusion --jq '.[0].conclusion')" = cancelled ] || continue
+            id=$(gh run list --workflow "$w" -L 1 --json conclusion,databaseId --jq '.[0] | select(.conclusion == "cancelled") | .databaseId')
+            [ -n "$id" ] || continue
+            # habis waktu juga berstatus cancelled, tetapi langkahnya sempat jalan: bukan terusir, jadi urusan jaga_jadwal.mjs dan `jeda`-nya (26 Des 2026)
+            [ "$(gh api "repos/$GH_REPO/actions/runs/$id/jobs" --jq '[.jobs[].steps | length] | add // 0')" = 0 ] || continue
             [ -z "$(gh run list --workflow "$w" --json status --jq '.[] | select(.status != "completed") | .status')" ] || continue
             gh workflow run "$w" && { echo "$w terusir antrean, dipicu ulang"; echo "PIPA_SUDAH=1" >> "$GITHUB_ENV"; break; } || true
           done

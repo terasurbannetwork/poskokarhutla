@@ -75,6 +75,30 @@ test("titik.yml: hanya Himawari basi jadi peringatan, sumber lain tetap merah", 
   assert.match(langkah, /::error title=Data basi::[^\n]*\n\s*exit 1/);
 });
 
+test("insiden 26 Des: data.yml yang habis waktu (cancelled) tidak dipicu lagi sebelum 6 jam", () => {
+  const dat = JADWAL.find(j => j.wf === "data.yml"), batal = [run(J("04:00"), "cancelled"), run(J("02:00"), "cancelled")];
+  assert.equal(putuskan(dat, batal, J("09:59")).alasan, "run terakhir baru dibuat");
+  assert.equal(putuskan(dat, batal, J("10:01")).aksi, "picu");
+});
+
+test("jaga.yml hanya memicu ulang run cancelled yang belum sempat jalan, bukan yang habis waktu", () => {
+  const jaga = readFileSync(new URL("../../.github/workflows/jaga.yml", import.meta.url), "utf8");
+  const langkah = jaga.slice(jaga.indexOf("terusir antrean (boleh gagal)"), jaga.indexOf("name: Picu jadwal yang terlewat"));
+  const cek = langkah.indexOf(".jobs[].steps | length"), picu = langkah.indexOf('gh workflow run "$w"');
+  assert.ok(cek > 0 && cek < picu, "jumlah langkah run cancelled harus diperiksa sebelum dipicu ulang");
+});
+
+test("panen.yml di luar antrean data, tidak menerbitkan, dan jalur cache hasilnya sama dengan data.yml", () => {
+  const baca = f => readFileSync(new URL(`../../.github/workflows/${f}`, import.meta.url), "utf8");
+  const panen = baca("panen.yml"), data = baca("data.yml");
+  assert.doesNotMatch(panen, /group:\s*data\b|wrangler|git push/);
+  const jalur = s => [...s.matchAll(/path: \|\n((?: {12}\S+\n)+) {10}key: panen-hasil-/g)].map(m => m[1]);
+  const semua = [...jalur(panen), ...jalur(data)];
+  assert.equal(semua.length, 3); assert.equal(new Set(semua).size, 1);
+  assert.doesNotMatch(data, /umum\/(internet_padam|sinyal_sosial|harga_pangan)/);
+  assert.match(data, /\.get\("basi"\) == \["himawari"\]/);
+});
+
 test("irama pengganti saat jadwal mati: pemeriksaan tiap 60 menit memberi selang yang dimaksud", () => {
   const periksa = (j, jamMaju) => putuskan(j, [run(J("12:00") + 5000)], J("12:00") + jamMaju * 3600000).aksi;
   const him = JADWAL.find(j => j.wf === "himawari.yml"), dat = JADWAL.find(j => j.wf === "data.yml");
