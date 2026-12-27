@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-12-26",
+ "dibuat": "2026-12-12",
  "versi": 1,
  "keluaran": {
   "mos_pm25_arsip_openaq": {
@@ -32,25 +32,25 @@
    "metrik": "MAE uji MOS PM2,5 (µg/m³), stasiun BMKG sebagai pengganti",
    "arah": "rendah",
    "pembanding": "klimatologi_stasiun (pembanding sederhana terkuat di berkas)",
-   "n": 2116,
-   "skor_model": 7.73,
-   "skor_pembanding": 7.19,
-   "selisih": -0.54,
+   "n": 2359,
+   "skor_model": 9.39,
+   "skor_pembanding": 7.6,
+   "selisih": -1.79,
    "selang95": [
-    -1.068,
-    -0.087
+    -2.108,
+    -1.544
    ],
    "boleh_tampil": false,
-   "alasan": "selisih -0.54 <= 0: pembanding sederhana menang atau seri",
+   "alasan": "selisih -1.79 <= 0: pembanding sederhana menang atau seri",
    "vonis_prospektif": null,
    "sumber_berkas": [
     "public/udara/data/openaq_mos.json"
    ],
    "rincian": {
     "mae_uji": {
-     "cams_mentah": 9.93,
-     "mos": 7.73,
-     "klimatologi_stasiun": 7.19
+     "cams_mentah": 14.06,
+     "mos": 9.39,
+     "klimatologi_stasiun": 7.6
     },
     "selang_dihitung_untuk": "klimatologi_stasiun"
    }
@@ -171,47 +171,47 @@
   "prakiraan_metar_analisis": {
    "metrik": "CSI kejadian asap METAR (analisis CAMS hari lampau) vs pembanding",
    "arah": "tinggi",
-   "pembanding": "klimatologi (pembanding sederhana terkuat)",
+   "pembanding": "persistensi (pembanding sederhana terkuat)",
    "n": 810,
-   "skor_model": 0.21,
-   "skor_pembanding": 0.296,
-   "selisih": -0.086,
+   "skor_model": 0.298,
+   "skor_pembanding": 0.314,
+   "selisih": -0.016,
    "selang95": [
-    -0.209,
-    0.168
+    -0.16,
+    0.118
    ],
    "boleh_tampil": false,
-   "alasan": "selisih -0.086 <= 0: pembanding sederhana menang atau seri",
+   "alasan": "selisih -0.016 <= 0: pembanding sederhana menang atau seri",
    "vonis_prospektif": null,
    "sumber_berkas": [
     "public/udara/data/prakiraan.json"
    ],
    "rincian": {
-    "persistensi": 0.241,
-    "klimatologi": 0.296
+    "persistensi": 0.314,
+    "klimatologi": 0.258
    }
   },
   "prakiraan_metar_h1": {
    "metrik": "CSI kejadian asap METAR (prakiraan hari+1) vs pembanding",
    "arah": "tinggi",
-   "pembanding": "klimatologi (pembanding sederhana terkuat)",
+   "pembanding": "persistensi (pembanding sederhana terkuat)",
    "n": 810,
-   "skor_model": 0.167,
-   "skor_pembanding": 0.28,
-   "selisih": -0.113,
+   "skor_model": 0.292,
+   "skor_pembanding": 0.314,
+   "selisih": -0.022,
    "selang95": [
-    -0.211,
-    0.132
+    -0.142,
+    0.09
    ],
    "boleh_tampil": false,
-   "alasan": "selisih -0.113 <= 0: pembanding sederhana menang atau seri",
+   "alasan": "selisih -0.022 <= 0: pembanding sederhana menang atau seri",
    "vonis_prospektif": null,
    "sumber_berkas": [
     "public/udara/data/prakiraan.json"
    ],
    "rincian": {
-    "persistensi": 0.241,
-    "klimatologi": 0.28
+    "persistensi": 0.314,
+    "klimatologi": 0.22
    }
   }
  }
