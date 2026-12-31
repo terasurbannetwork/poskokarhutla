@@ -1,0 +1,12 @@
+gempa: 2026-12-31 08:56 WIB M3.3 Pusat gempa berada di darat 14 km barat laut Gunungkidul
+laphar: 0 berkas, 0 kab dengan laporan gempa
+laporan QA deck: /home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-31-085640/qa/deck-Laporan Khusus Gempa M3,3 Gunungkidul 311226.md (LOLOS)
+MMI maks: {'Gunungkidul': 3.48, 'Bantul': 3.28, 'Sleman': 2.44, 'Kota Yogyakarta': 2.32, 'Klaten': 2.23, 'Kulon Progo': 1.74, 'Sukoharjo': 1.64, 'Wonogiri': 1.54, 'Boyolali': 1.45, 'Magelang': 1.45}
+label otomatis: {'Bantul': (95, 250), 'Gunungkidul': (290, 319), 'Sleman': (135, 224), 'Kota Yogyakarta': (246, 199), 'Klaten': (311, 220), 'Kulon Progo': (79, 201), 'Sukoharjo': (321, 163), 'Wonogiri': (331, 253)}
+titik label: {'Bantul': (226, 258), 'Gunungkidul': (262, 271), 'Sleman': (230, 232), 'Kota Yogyakarta': (228, 244), 'Klaten': (263, 228), 'Kulon Progo': (200, 246), 'Sukoharjo': (293, 227), 'Wonogiri': (315, 260)} pusat: (246, 262)
+Laporan dibuat 31 Des 2026, pukul 09.20 WIB
+strip: nilai 8 pt, jeda 9.3
+tabel kondisi: 1 baris, berakhir 240 ; jiwa MMI VI+ 0 ; kotak MMI 434
+blok susulan halaman 1: 250 sampai 426
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-31-085640/Laporan Khusus Gempa M3,3 Gunungkidul 311226.pptx
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-31-085640/Laporan Khusus Gempa M3,3 Gunungkidul 311226.pptx
