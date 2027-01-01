@@ -129,7 +129,7 @@ async function bacaJsonByte(req, maks) {
   try { const o = JSON.parse(new TextDecoder().decode(r.b) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? {o} : {galat: "body harus objek JSON"}; } catch (e) { return {galat: "body bukan JSON"}; }
 }
 const tdk = pesan => gagal(404, pesan);
-const awalMusim = (musim, kini) => { const d = new Date(kini), t = d.getUTCFullYear(); return musim === "banjir" ? Date.UTC(d.getUTCMonth() >= 10 ? t : t - 1, 10, 1) : Date.UTC(t, 4, 1); };   // 1 Mei karhutla, 1 November banjir (DT §6.2)
+const awalMusim = (musim, kini) => { const d = new Date(kini), t = d.getUTCFullYear(); return musim === "banjir" ? Date.UTC(d.getUTCMonth() >= 10 ? t : t - 1, 10, 1) : Date.UTC(d.getUTCMonth() >= 4 ? t : t - 1, 4, 1); };   // 1 Mei karhutla, 1 November banjir (DT §6.2)
 const persen = (h, n) => n > 0 ? Math.round(1000 * h / n) / 10 : null;
 
 async function kitDaftar(env, req, url, kini) {
