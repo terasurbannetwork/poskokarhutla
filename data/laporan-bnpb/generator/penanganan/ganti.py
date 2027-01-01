@@ -334,6 +334,14 @@ def judul_satu_baris(s, lebar=10454335):
     return s
 
 
+def judul_tahun(s, tahun):
+    """1 Jan 2027: tahun judul templat terkunci 2026; diganti tahun cut-off. Hanya blok judul (x 548640, y 274320)."""
+    for b in re.findall(r'<p:sp>.*?</p:sp>', s, flags=re.S):
+        if '<a:off x="548640" y="274320"/>' in b: s = s.replace(b, re.sub(r'(<a:t>[^<]*)\b2026\b', rf'\g<1>{tahun}', b), 1)
+    return s
+
+
+if not BANJIR: s1 = judul_tahun(s1, re.search(r'\b20\d\d\b', PAR['cutoff'])[0])
 s1 = judul_satu_baris(s1)
 zi = zipfile.ZipFile(SRC); zo = zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED)
 for it in zi.infolist():

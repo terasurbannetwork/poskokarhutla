@@ -118,6 +118,7 @@ def lebar_teks(runs):
     Dipakai untuk menengahkan ikon + tulisan di kotak kepala (ganti.py, tambah_peta.py)."""
     from PIL import ImageFont
     jalur = lambda b: next(p for p in (f'/System/Library/Fonts/Supplemental/Arial{" Bold" if b else ""}.ttf',
-                                       rf'C:\Windows\Fonts\arial{"bd" if b else ""}.ttf') if os.path.exists(p))   # Mac, Windows (30 Okt)
+                                       rf'C:\Windows\Fonts\arial{"bd" if b else ""}.ttf',
+                                       f'/usr/share/fonts/truetype/liberation/LiberationSans-{"Bold" if b else "Regular"}.ttf') if os.path.exists(p))   # Mac, Windows (30 Okt), Linux: metrik sama dengan Arial (1 Jan)
     f = {b: ImageFont.truetype(jalur(b), 1000) for b in (False, True)}
     return round(sum(f[b].getlength(t) * sz / 100 / 1000 * 12700 for t, sz, b in runs))

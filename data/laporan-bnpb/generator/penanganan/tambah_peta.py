@@ -10,7 +10,7 @@ AJ = json.load(open(AN)); A = AJ['prov']
 NASJ = AJ.get('nasional') or {}   # PB-58: angka nasional laporan sumber (sama dengan layar), bila generator menulisnya
 NAMA = {k: v['nama'] for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'public', 'data', 'laporan.json')))['prov'].items()}
 I, IP = 3, 2
-PAR = json.load(open('param.json'))
+PAR = json.load(open('param.json')); TAHUN = re.search(r'\b20\d\d\b', PAR['cutoff'])[0]   # 1 Jan 2027: judul peta karhutla ikut tahun cut-off
 LBL_HA, LBL_LUAS = PAR.get('ha_lbl'), PAR.get('luas_lbl')   # luas (& belum padam) = hari utuh terakhir (penanganan.py ha_utuh, belum_kini)
 def bul(v): return int(math.floor(v + 0.5))
 def f0(v): return f"{bul(v):,}".replace(',', '.')
@@ -37,7 +37,7 @@ for b in keep:
     t = ''.join(re.findall(r'<a:t>([^<]*)</a:t>', b))
     if t.startswith('Penanganan dan Pengendalian'):
         b = settexts(b, [('Peta Status Banjir, Longsor dan Rob 2026' if JENIS == 'banjir' else esc(PRF['judul_peta'])) if BANJIR
-                         else 'Peta Hotspot untuk Pengendalian dan Penanganan Karhutla 2026'])
+                         else f'Peta Hotspot untuk Pengendalian dan Penanganan Karhutla {TAHUN}'])
     elif t.startswith(('5 provinsi', '6 provinsi')):
         runs = re.findall(r'<a:r>.*?</a:r>', b, re.S)
         oranye = re.search(r'<a:rPr.*?</a:rPr>', runs[0], re.S).group(0); biasa = re.search(r'<a:rPr.*?</a:rPr>', runs[1], re.S).group(0)
