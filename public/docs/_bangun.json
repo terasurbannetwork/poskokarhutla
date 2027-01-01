@@ -94,7 +94,7 @@
   "panduan/data-karhutla/01-sekilas.md": "9f602f70c6f5f4a624b0f88cd4f448bcbbbb59cd0372cdfbd23509fdf5704f5f",
   "panduan/data-karhutla/02-membaca-layar.md": "d326b5c1b3f417ceb3976ac584c5d99cb78e0fea34f6e45987195ce25971bb99",
   "panduan/data-karhutla/03-layar-prioritas.md": "46456964787d1f395d7f20dca2ea15d53e74839046f61a07853533fbbce98304",
-  "panduan/data-karhutla/04-titik-kelompok.md": "81c3c48db081f37775cb37b89a9ebe52c642d87e344c71d10cd113c5a327a475",
+  "panduan/data-karhutla/04-titik-kelompok.md": "890687bf1debc87e96bdd017fbca3b2a343afb06ef0378b6225ddb906b1e49af",
   "panduan/data-karhutla/05-keparahan-firespot.md": "1ab6a6aaabd4b4413f594a7364ad2f911289c18ed8471c6140cc913098f88b59",
   "panduan/data-karhutla/06-insiden-luas.md": "331cf6b0d6096a3cc1b0b539aa145049f0a335c7c0a3b74e62369c60e70d4d34",
   "panduan/data-karhutla/07-gambut-konsesi.md": "b2e8fed742a5563e333667b42b1ddda5b306aca388cd1b1503b63f490bb7dc72",
@@ -334,7 +334,7 @@
   "pengembang/peta-karhutla/02-layar-peta.md": "2cc8bb0fc9d96d3e70f4b7f1922a4f84435acd3ae45c7456d0982b10e9ac43a9",
   "pengembang/peta-karhutla/03-layar-tab.md": "56a3ddff9a37d1009eea7c74a141974e5a60664f4cc8a91486fb51fa298c8761",
   "pengembang/peta-karhutla/04-layar-rencana.md": "133ae82c7131fab5dc591376c33ce17e2dd8682228883ea63014e4c3e2d21b80",
-  "pengembang/peta-karhutla/05-titik-panas.md": "3914292f599fbbbd56c33ea912bbd614c026c5dda571d9a567b6fe9b9115ab76",
+  "pengembang/peta-karhutla/05-titik-panas.md": "9517ddd20d5db43b4081c8785cac7b6ab7658cfad2c6358c9ab56c907b81ed78",
   "pengembang/peta-karhutla/06-cluster.md": "aa072af3ad31cd5f0a92352c047f884c5842639bf5d868ab15ccedc1b8f96d79",
   "pengembang/peta-karhutla/07-luas-prioritas.md": "fd9d86959cbe801bbe5b6f7ecc475cd367d44b8793050157d5455364be6fa95c",
   "pengembang/peta-karhutla/08-insiden.md": "eee05a2fa7ab31e18fa3214b7bb86254208c08bae588815b6cf773568788201b",
@@ -386,5 +386,5 @@
   "pengembang/siklus/13-batasan.md": "12db860f0102a10037a61b737644db4b9860b200ebac1ff7c62575b7cbeaa931",
   "peta.json": "bbf44a30d4b9065e9d0376a654f1e5579eb27824b7e001da766ce8c2c384e948"
  },
- "tanggal": "2026-12-26"
+ "tanggal": "2027-01-01"
 }

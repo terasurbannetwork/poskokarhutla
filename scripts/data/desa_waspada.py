@@ -318,7 +318,7 @@ def batasan(statik, st_pel):
          "Batas desa disederhanakan, bukan batas resmi dari SK. Porsi gambut perkiraan dari peta skala 1:250.000; kosong berarti tidak ada data.",
          "Laju di kartu Laju dihitung dari musim kering 2023 dengan satu satelit saja; daftar desa minggu ini memakai tiga satelit sekaligus, jadi angkanya tidak bisa disamakan. Selang kepastiannya lebih sempit dari yang sebenarnya karena desa yang sama diamati minggu demi minggu.",
          "Sebagian kabupaten/kota belum punya peta batas desa (misalnya Fakfak): titik di sana dihitung terpisah sebagai tanpa desa dan tidak masuk daftar.",
-         "Desa di lereng gunung api aktif bisa masuk daftar karena titik panas gunung, bukan kebakaran lahan."]
+         "Titik panas dalam 3 km dari puncak gunung api aktif tidak dihitung; panas gunung di luar radius itu masih bisa membuat desa di lereng masuk daftar."]
     if not statik:
         b.append("Berkas riwayat desa (statik) belum ada: daftar B kosong.")
     if st_pel != "ok":

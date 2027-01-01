@@ -83,3 +83,10 @@ uji("himawari: tandaiBaru: di luar Indonesia (saringan wilayah) tidak pernah bar
   assert.deepEqual(baru(hw([H]), null, kini), [1]);
   assert.deepEqual(tandaiBaru(hw([H]), null, kini, () => false).map(r => r[9]), [0]);
 });
+
+uji("himawari: panas kawah gunung api (5 km) tidak pernah jadi api baru walau titik FIRMS-nya tidak tersimpan; 8 km tetap bisa baru", async () => {
+  const {saringIndonesia} = await import("../../src/himawari.js"), {readFileSync} = await import("node:fs");
+  const akar = new URL("../../public", import.meta.url), ASSETS = {fetch: async r => { try { return new Response(readFileSync(akar.pathname + new URL(r.url ?? r).pathname)); } catch { return new Response("", {status: 404}); } }};
+  const sah = await saringIndonesia({ASSETS});
+  assert.equal(sah(-8.108, 112.922), false, "puncak Semeru"); assert.equal(sah(-8.108, 112.962), false, "4,4 km"); assert.equal(sah(-8.108, 112.995), true, "8 km tetap diperiksa");
+});

@@ -18,6 +18,7 @@ import csv, datetime as dt, json, os, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from firms_sumber import kelas_yakin
+import aturan
 import titik_palsu
 from wilayah import AKAR, Wilayah
 import titik_unik as TU
@@ -39,7 +40,7 @@ def baca(berkas_sensor, tahun, sd, cari, industri):
             if str(t.year) != tahun or d > sd:
                 continue
             c = r["confidence"].strip(); k = kelas_yakin(c, c.isdigit())
-            if k < TU.KEYAKINAN_MIN or (industri and titik_palsu.palsu(r["latitude"], r["longitude"], industri)):
+            if k < TU.KEYAKINAN_MIN or (industri and titik_palsu.disaring(r["latitude"], r["longitude"], industri)):
                 continue
             lat, lon = round(float(r["latitude"]), 4), round(float(r["longitude"]), 4)
             adm = cari(lon, lat)
@@ -98,6 +99,23 @@ def main(tahun, sd, *berkas):
     print(len(arsip), "hari berarsip dari", len(jumlah), file=sys.stderr)
 
 
+def bersihkan_kawah(ix, folder):
+    """Arsip lama dibuat sebelum kawah dibuang (1 Jan 2027): buang barisnya, samakan jumlah indeks. Idempoten; hari tanpa berkas (di bawah AMBANG) tak bisa dikoreksi."""
+    n = 0
+    for f in sorted(os.listdir(folder)):
+        if f == "indeks.json" or not f.endswith(".json"):
+            continue
+        p = os.path.join(folder, f); d = json.load(open(p))
+        b = [r for r in d["baris"] if not aturan.gunung_api(r[0], r[1])]
+        if len(b) != len(d["baris"]):
+            n += len(d["baris"]) - len(b); d["baris"] = b
+            with open(p, "w") as o:
+                json.dump(d, o, ensure_ascii=False, separators=(",", ":"))
+        if f[:-5] in ix.get("jumlah", {}):
+            ix["jumlah"][f[:-5]] = len(b)
+    return n
+
+
 def dari_hotspot():
     """hari utuh di public/data/hotspot.json (7 hari) -> berkas hari >= AMBANG yang belum ada + jumlah di indeks; hari ini dilewati (belum utuh)"""
     hs = json.load(open(os.path.join(AKAR, "public/data/hotspot.json")))
@@ -118,7 +136,7 @@ def dari_hotspot():
     ix = json.load(open(fi)) if os.path.exists(fi) else {"tahun": tahun, "ambang": AMBANG, "jumlah": {}, "arsip": []}
     if ix.get("tahun") != tahun:
         ix = {"tahun": tahun, "ambang": AMBANG, "jumlah": {}, "arsip": []}
-    baru = 0
+    buang = bersihkan_kawah(ix, KELUAR); baru = 0
     for d, titik in sorted(per.items()):
         n = sum(p["hitung"] for p in titik)
         ix["jumlah"][d] = n
@@ -133,7 +151,7 @@ def dari_hotspot():
     ix["jumlah"] = dict(sorted(ix["jumlah"].items()))
     with open(fi, "w") as o:
         json.dump(ix, o, separators=(",", ":"))
-    print(f"titik_hari: {baru} hari baru diarsip, {len(per)} hari di hotspot.json", file=sys.stderr)
+    print(f"titik_hari: {baru} hari baru diarsip, {len(per)} hari di hotspot.json, {buang} titik kawah lama dibuang", file=sys.stderr)
 
 
 def uji():
@@ -148,6 +166,12 @@ def uji():
     b = berkas_hari("2026-08-05", t)
     assert b["kolom"] == KOLOM_PADAT and b["wilayah"] == ["62|A|B", "62|A|C"]
     assert b["baris"] == [[-2.0, 113.0, 1.5, 1, 3, 2, 0], [-2.5, 113.0, 13.5, 0, 9, 1, 1]], b["baris"]
+    import tempfile
+    with tempfile.TemporaryDirectory() as m:
+        j = os.path.join(m, "2026-08-05.json")
+        json.dump({"baris": [[-8.108, 112.922, 1, 1, 3, 2, 0], [-2.0, 113.0, 1, 1, 3, 2, 0]]}, open(j, "w"))
+        ix = {"jumlah": {"2026-08-05": 2, "2026-08-06": 7}}
+        assert (bersihkan_kawah(ix, m), bersihkan_kawah(ix, m)) == (1, 0) and ix["jumlah"] == {"2026-08-05": 1, "2026-08-06": 7}
     print("titik_hari: uji lulus")
 
 

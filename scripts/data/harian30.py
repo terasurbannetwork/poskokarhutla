@@ -23,7 +23,7 @@ SIMPAN = 100
 FAM4 = FAMILI + ("VIIRS_NOAA21",)   # isi mundur ikut NOAA-21 (titik_unik.SENSOR)
 SENSOR4 = {**SENSOR, "VIIRS_NOAA21": "N21"}
 # sumber unduhan (SP atau NRT) dipilih per sensor per hari oleh firms_sumber.py dari /api/data_availability, BUKAN dari umur hari
-VERSI = 5   # v5 (28 Okt 2026): keyakinan rendah ikut, SEMUA hari diisi ulang. v4 (25 Okt 2026): lokasi unik 4 satelit (titik_unik.py), SEMUA hari diisi ulang. v3: hanya keyakinan sedang/tinggi. v1 memilih sumber dari umur hari (SP kosong dianggap nol, VIIRS hilang Jul-Agu 2026); berkas v1 diisi ulang dari MIGRASI_DARI
+VERSI = 6   # v6 (1 Jan 2027): titik kawah gunung api dibuang (titik_palsu.disaring), SEMUA hari diisi ulang; generator deck membaca versi ini. v5 (28 Okt 2026): keyakinan rendah ikut, SEMUA hari diisi ulang. v4 (25 Okt 2026): lokasi unik 4 satelit (titik_unik.py), SEMUA hari diisi ulang. v3: hanya keyakinan sedang/tinggi. v1 memilih sumber dari umur hari (SP kosong dianggap nol, VIIRS hilang Jul-Agu 2026); berkas v1 diisi ulang dari MIGRASI_DARI
 MIGRASI_DARI = "2000-01-01"   # hari >= ini dibuang saat versi berkas lama < VERSI (kini semua hari)
 CURIGA_NAS = 300   # hari kosong padahal titik nasional (musim_harian.json) >= ini = unduhan gagal, diunduh ulang
 WIB = dt.timezone(dt.timedelta(hours=7))
@@ -60,7 +60,7 @@ def tulis(jalur, data, hari_ini):
     hari = sorted(t for t in data if t <= hari_ini)[-SIMPAN:]
     kunci = lambda kel: sorted({k for t in hari for k in data[t][kel]})
     isi = {"versi": VERSI, "dibuat": dt.datetime.now(WIB).isoformat(timespec="minutes"), "hari_ini": hari_ini,
-           "catatan": "Titik panas = lokasi unik ~375 m per hari WIB dari MODIS + VIIRS S-NPP (sampai 1 Nov 2026) + NOAA-20 + NOAA-21, semua keyakinan. Hari ini belum lengkap.",
+           "catatan": "Titik panas = lokasi unik ~375 m per hari WIB dari MODIS + VIIRS S-NPP (sampai 1 Nov 2026) + NOAA-20 + NOAA-21, semua keyakinan, tanpa sumber panas tetap dan kawah gunung api. Hari ini belum lengkap.",
            "hari": hari,
            "prov": {k: [data[t]["p"].get(k, 0) for t in hari] for k in kunci("p")},
            "kab": {k: [data[t]["k"].get(k, 0) for t in hari] for k in kunci("k")}}

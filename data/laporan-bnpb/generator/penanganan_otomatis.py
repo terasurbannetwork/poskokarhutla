@@ -201,7 +201,7 @@ def utama():
         if kurang: print(f"PERINGATAN isian: lintasan siang belum terbit di FIRMS saat deck dibuat ({', '.join(kurang)}); hotspot dan firespot hari ini bisa kurang",
                          file=sys.stderr)
         else: print('lintasan siang FIRMS lengkap s.d.', JAM)
-    if not FIRMS_SAJA:   # 19 Des 2026 pemilik: semua kawah keluar; website masih menghitungnya, jadi kolom hari lampau dikoreksi sesudah lintasan siang ditunggu (5 hari: luas kolom pertama = D-4)
+    if not FIRMS_SAJA:   # 19 Des 2026 pemilik: semua kawah keluar; hari website yang masih memuat kawah dikoreksi (bersih_dari; website bersih sejak 1 Jan 2027) sesudah lintasan siang ditunggu (5 hari: luas kolom pertama = D-4)
         kw = satelit.selisih_kawah(D, JAM, 5)
         H, P = satelit.kurangi_kawah(H, kw), satelit.kurangi_kawah(P, kw)
         print('kawah dikeluarkan dari angka website:', {d: {k: {m: round(v, 1) for m, v in s.items()} for k, s in x.items()} for d, x in sorted(kw.items())})

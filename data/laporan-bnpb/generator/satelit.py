@@ -20,8 +20,8 @@ CLI:
 Butuh FIRMS_MAP_KEY (env atau .env repo). CSV mentah di cache/raw/ (di-ignore git).
 
 Kawah gunung api KELUAR dari semua angka deck (pemilik 19 Des 2026: "keluarin semua kawah"; 18 Des baru Semeru): deteksi dalam
-aturan.RADIUS_GUNUNG_API (3 km) dari puncak aturan.GUNUNG_API dibuang sebelum dihitung (hot, luas, belum, padam). Website masih menghitungnya
-(paritas SiPongi), jadi angka website hari lampau dikoreksi dengan selisih_kawah() + kurangi_kawah(). hitung(..., kawah=True) = perilaku lama
+aturan.RADIUS_GUNUNG_API (3 km) dari puncak aturan.GUNUNG_API dibuang sebelum dihitung (hot, luas, belum, padam). Website ikut membuangnya sejak
+1 Jan 2027; hanya hari website yang masih memuat kawah (bersih_dari) dikoreksi dengan selisih_kawah() + kurangi_kawah(). hitung(..., kawah=True) = perilaku lama
 (dipakai uji() terhadap berkas website)."""
 import csv, datetime as dt, io, json, os, re, sys, urllib.request
 from collections import defaultdict
@@ -97,7 +97,7 @@ def hitung(tanggal, jam='17:00', hari_n=4, kunci=None, kawah=False):
                     continue
                 semua.append((src, r))
     w = Wilayah()
-    rek = PK.rekam(semua, w, '', sel_ind)
+    rek = PK.rekam(semua, w, '', sel_ind, kawah=True)   # kawah sudah disaring di atas menurut argumen kawah
     for u in utc:
         rek.setdefault(u.isoformat(), PK.baru_rekaman(''))
     hd = {d: PK.hari_data(rek, d) for d in utc if d >= hari[0] - 2 * PK.HARI}
@@ -152,12 +152,18 @@ def selisih_kawah(tanggal, jam='18:00', hari_n=5, kunci=None):
     return out
 
 
+def bersih_dari(js):
+    """Hari pertama berkas website yang sudah bebas kawah: harian30.json versi >= 6 = semua hari; peta_karhutla.json = kunci tanpa_kawah_dari. None = belum ada."""
+    return js.get('tanpa_kawah_dari') or ('' if 'faktor' not in js and js.get('versi', 1) >= 6 else None)
+
+
 def kurangi_kawah(js, sel):
     """Salinan berkas website provinsi (harian30.json: prov {kode: [hot per hari]}; peta_karhutla.json: prov {kode: {luas, belum, padam: [..]}})
-    dikurangi sel = selisih_kawah(); tak pernah di bawah 0, None tetap None. Hari di luar sel tidak berubah."""
+    dikurangi sel = selisih_kawah(); tak pernah di bawah 0, None tetap None. Hari di luar sel, dan hari yang websitenya sudah bebas kawah (bersih_dari), tidak berubah."""
     import copy
-    x = copy.deepcopy(js)
+    x, bersih = copy.deepcopy(js), bersih_dari(js)
     for i, d in enumerate(x['hari']):
+        if bersih is not None and d >= bersih: continue
         for k, s in sel.get(d, {}).items():
             o = x['prov'].get(k)
             if o is None: continue

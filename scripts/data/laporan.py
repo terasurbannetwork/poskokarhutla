@@ -536,7 +536,7 @@ def unduh_4satelit():
     fam, k, w = FAMILI + ("VIIRS_NOAA21",), kunci(), Wilayah()
     ket = muat_ketersediaan(k, ambil, fam)
     sel = TP.sel_industri()[0]
-    return (lambda u0, u1: unduh(u0, u1, k, ambil, BBOX, ket, famili=fam)), w.cari, (lambda la, lo: TP.palsu(la, lo, sel)) if sel else None
+    return (lambda u0, u1: unduh(u0, u1, k, ambil, BBOX, ket, famili=fam)), w.cari, (lambda la, lo: TP.disaring(la, lo, sel)) if sel else None
 
 
 def main():

@@ -58,22 +58,7 @@ for (src, u) in [(s, D - dt.timedelta(days=i)) for s in BERKAS for i in range(2)
     open(os.path.join(satelit.CACHE, f'{src}-{u}.csv'), 'w').write(csv_hari(src, u))
 satelit.csv_hari, satelit.kunci_firms = csv_hari, lambda kunci=None: 'publik'
 _tunggu = segar_situs.tunggu_lintasan
-KURANG = []
-
-
-def tunggu(D_, jam, tarik, **_):   # berkas publik ditarik ulang lewat SEGAR=1, bukan ditunggu di sini
-    KURANG[:] = _tunggu(D_, jam, tarik, maks=0); return list(KURANG)
-
-
-def bingkai(nama, *a, susun=(), **k):
-    """Lintasan siang yang belum terbit di FIRMS disebut di baris Sumber kedua halaman: hotspot hari ini belum lengkap."""
-    sat = list(dict.fromkeys(next(n for n in ('NOAA-20', 'NOAA-21', 'Aqua') if n in x) for x in KURANG))
-    if sat:
-        for b, pola in zip(susun, ('; lintasan siang {} belum terbit', '; siang {} belum terbit')): b['sumber'] += pola.format(' dan '.join(sat))
-    return bingkai_salin.bingkai(nama, *a, susun=susun, **k)
-
-
-segar_situs.tunggu_lintasan = tunggu
+segar_situs.tunggu_lintasan = lambda D_, jam, tarik, **k: _tunggu(D_, jam, tarik, maks=0)   # berkas publik ditarik ulang lewat SEGAR=1, bukan ditunggu di sini
 F = json.loads(ambil('https://centurisk97.id/data/fwi.json', os.path.join(MENTAH, 'fwi.json'), bool(os.environ.get('SEGAR')))); assert F['hari_ini'] == D.isoformat()
 
 
@@ -87,6 +72,6 @@ def cuaca(awal, akhir, bn=None):
 
 
 if __name__ == '__main__':
-    cuaca_riwayat.hitung = cuaca; lewat_deck.bingkai = bingkai
+    cuaca_riwayat.hitung = cuaca; lewat_deck.bingkai = bingkai_salin.bingkai
     sys.argv = ['penanganan_otomatis.py', '--tanggal', D.isoformat(), '--jam', '18:00', '--out', OUT]
     po.utama()

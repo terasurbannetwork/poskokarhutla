@@ -40,7 +40,7 @@ def main(tahun, sd, *berkas):
             c = r["confidence"].strip()
             if kelas_yakin(c, c.isdigit()) < TU.KEYAKINAN_MIN:
                 continue   # di bawah ambang titik_unik.py (sejak 28 Okt 2026 = 0: semua keyakinan dihitung)
-            if industri and titik_palsu.palsu(r["latitude"], r["longitude"], industri):
+            if industri and titik_palsu.disaring(r["latitude"], r["longitude"], industri):
                 continue   # sumber panas tetap tidak dihitung
             k = (t.date(), TU.sel(float(r["latitude"]), float(r["longitude"])))
             if k in lihat:
@@ -92,7 +92,7 @@ def petak_tahun(csv_berjalan, tahun=None, keluar=None, riwayat=True, sd_maks=Non
         t = r.get("type")
         if t and t != "0":
             continue
-        if not t and industri and titik_palsu.palsu(r["latitude"], r["longitude"], industri):
+        if not t and industri and titik_palsu.disaring(r["latitude"], r["longitude"], industri):
             continue   # NRT tanpa kolom type: saring sumber panas tetap
         if sd_maks and r["acq_date"] > sd_maks:
             continue
