@@ -92,7 +92,9 @@ jobs:
             python3 -c "import json,sys; sys.exit(0 if 'semua keyakinan' in json.load(open(sys.argv[1])).get('sumber', '') else 1)" "$f" 2>/dev/null || git checkout HEAD -- "$f"
           done
 
+      # biasanya < 1 menit. Runner yang tak menjangkau FIRMS dulu mencoba 24 menit sambil menahan antrean (26 Des 2026); gagal cepat, slot antre bebas untuk run berikutnya
       - name: Titik panas, kompleks (FWI dipakai ulang)
+        timeout-minutes: 8
         env:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
           FWI: "0"

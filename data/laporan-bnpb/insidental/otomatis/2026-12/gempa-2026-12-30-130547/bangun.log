@@ -1,0 +1,14 @@
+gempa: 2026-12-30 13:05 WIB M4.6 Pusat gempa berada di laut 15 km timur laut Situbondo
+laphar: 0 berkas, 0 kab dengan laporan gempa
+laporan QA deck: /home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-30-130547/qa/deck-Laporan Khusus Gempa M4,6 Situbondo 301226.md (LOLOS)
+MMI maks: {'Situbondo': 5.01, 'Bondowoso': 3.65, 'Banyuwangi': 2.99, 'Sumenep': 2.89, 'Jember': 2.88, 'Probolinggo': 2.71, 'Pamekasan': 2.43, 'Jembrana': 2.36, 'Buleleng': 2.31, 'Sampang': 2.18}
+label otomatis: {'Situbondo': (259, 322), 'Sumenep': (219, 227), 'Kota Probolinggo': (92, 296), 'Bondowoso': (249, 279), 'Banyuwangi': (69, 372), 'Probolinggo': (49, 352)}
+titik label: {'Situbondo': (229, 330), 'Sumenep': (209, 259), 'Kota Probolinggo': (155, 328), 'Bondowoso': (220, 343), 'Banyuwangi': (243, 380), 'Probolinggo': (165, 336)} pusat: (234, 315)
+Laporan dibuat 30 Des 2026, pukul 13.33 WIB
+strip: nilai 8 pt, jeda 11.4
+tabel kondisi terlalu panjang untuk blok susulan di halaman 1: kembali ke dua halaman
+tabel kondisi: 4 baris, berakhir 384 ; jiwa MMI VI+ 0 ; kotak MMI 434
+susulan sejak gempa utama: 24 jam 0.0136 3 hari 0.0194 7 hari 0.024 ; umur laporan 0.02 hari
+riwayat: baris tampil 3 dari 3
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-30-130547/Laporan Khusus Gempa M4,6 Situbondo 301226.pptx
+/home/runner/work/poskokarhutla/poskokarhutla/data/laporan-bnpb/insidental/otomatis/2026-12/gempa-2026-12-30-130547/Laporan Khusus Gempa M4,6 Situbondo 301226.pptx

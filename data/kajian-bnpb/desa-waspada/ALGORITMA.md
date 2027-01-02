@@ -49,7 +49,7 @@ Urut `titik_7h` turun, lalu `tahun_terbakar` turun, lalu `kd`. Potong `MAKS_A`; 
 
 Untuk tiap petak di `riwayat_petak.bin` dengan `popcount(mask) >= MIN_TAHUN` (131 ribu petak, jauh lebih sedikit dari 1,5 juta): pusat petak `((ix + 0,5) * PETAK, (iy + 0,5) * PETAK)` → kab (poligon kab) → desa (`Desa.cari`). `tahun_terbakar[kd] = max(popcount)` atas petak desa itu; `tahun_terakhir[kd] = max(bit tertinggi) + TH0`. Petak tanpa desa dibuang dan dihitung di `petak_tanpa_desa`. Desa yang tidak punya petak ≥ 3 tahun tidak masuk `desa_statik.json` (artinya `tahun_terbakar < 3`, bukan 0).
 
-Penyaring riwayat tidak sama dengan penyaring titik hari ini: riwayat memakai `type = 0` (membuang gunung api dan sumber tetap), `hotspot.json` membuang sumber tetap tetapi menyimpan kawah (RISET §4 butir 7).
+Penyaring riwayat tidak sama dengan penyaring titik hari ini: riwayat memakai `type = 0` (membuang gunung api dan sumber tetap), `hotspot.json` membuang sumber tetap dan, sejak 1 Jan 2027, titik dalam 3 km dari puncak gunung api aktif (`titik_palsu.disaring`; sebelumnya kawah disimpan, RISET §4 butir 7).
 
 Catatan: petak 2012 sampai 2025 VIIRS S-NPP dengan geser geolokasi antartahun membuat "petak sama" ukuran ketat; tahun terbakar adalah batas bawah (`riwayat_petak.py` kepala).
 

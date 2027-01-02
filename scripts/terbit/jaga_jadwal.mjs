@@ -15,6 +15,8 @@ export const PIPA = ["titik", "data", "banjir", "gempa", "lintas", "prediksi", "
    titik tiap 3 jam, himawari tiap jam, jarak_pandang tiap 2 jam, udara 13 jam, harian 25 jam (dengan 24 jam run pengganti mendahului cron yang sedang telat).
    jam = [mulai, akhir] UTC workflow yang hanya aktif pada jam itu.
    jendela = [jam, menit mulai, jam, menit batas] UTC: putaran cut-off laporan, harus ada run sukses sesudah "mulai" begitu "batas" lewat.
+   jeda = menit paling cepat sebelum dipicu lagi (bawaan JEDA_MS) untuk job panjang: 21-26 Des 2026 data.yml habis waktu 90 menit, dipicu ulang tiap ± 2 jam,
+   dan menahan titik.yml. Batas gagal tiga kali tidak menolong karena habis waktu berstatus cancelled.
    masukan = input workflow_dispatch. Urutan = prioritas, karena paling banyak satu workflow grup `data` dipicu per putaran. */
 export const JADWAL = [
   {wf: "titik.yml", maks: 170, masukan: {jaga: "ya"}, jendela: [[9, 10, 9, 50], [22, 55, 23, 40]]},
@@ -22,9 +24,10 @@ export const JADWAL = [
   {wf: "jarak_pandang.yml", maks: 70, jam: [23, 10]},
   {wf: "udara.yml", maks: 770},
   {wf: "semai.yml", maks: 770},
-  {wf: "data.yml", maks: 1490, masukan: {jaga: "ya"}},
+  {wf: "data.yml", maks: 1490, jeda: 360, masukan: {jaga: "ya"}},
   {wf: "banjir.yml", maks: 1490},
   {wf: "gempa.yml", maks: 1490},
+  {wf: "panen.yml", maks: 1490, jeda: 360},
 ];
 
 const ms = t => Date.parse(t);
@@ -35,7 +38,7 @@ const diPipa = nama => PIPA.includes(nama.split("/").pop().replace(/\.yml(@.*)?$
 export function putuskan(j, runs, kini) {
   if (!runs.length) return {aksi: "tunggu", alasan: "tanpa riwayat"};
   if (runs.some(r => r.status !== "completed")) return {aksi: "tunggu", alasan: "sedang jalan atau antre"};
-  if (kini - ms(runs[0].created_at) < JEDA_MS) return {aksi: "tunggu", alasan: "run terakhir baru dibuat"};
+  if (kini - ms(runs[0].created_at) < (j.jeda ? j.jeda * 60000 : JEDA_MS)) return {aksi: "tunggu", alasan: "run terakhir baru dibuat"};
   const w = new Date(kini);
   const sukses = runs.find(r => r.conclusion === "success"), tSukses = sukses ? ms(sukses.created_at) : 0;
   const cutoff = cutoffTerlewat(j, w, tSukses);

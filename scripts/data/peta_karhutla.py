@@ -10,7 +10,7 @@ Metode "deck" (sama dengan deck BNPB 21 Okt 2026; rujukan data/laporan-bnpb/pena
 - luas  = (n_N20 x F20 + n_N21 x F21) / 2, n_* = titik NOAA-20 / NOAA-21 berkeyakinan n/h; F20 = 4,12 ha, F21 = 4,16 ha per titik (kalibrasi langsung per satelit,
   keputusan pemilik 25 Okt 2026; sumber angka: data/laporan-bnpb/kajian/metode-2026-10-25/kalibrasi_noaa.py + kalibrasi_noaa.json = luas resmi BNPB 2019-2025 dibagi
   titik N20 n/h per tahun, median 4,12; N21 2024-2025 median 4,16; uji Jan-Jul 2026 vs SiPongi 202.011 ha: lihat UJI_SIPONGI, cara lama (PORSI x 4,3) +20%).
-  SARINGAN: titik di sel sumber panas tetap (titik_palsu.sel_industri(): smelter, tambang, kilang, pembangkit, lepas pantai; kawah tidak) dibuang dari hot
+  SARINGAN: titik di sel sumber panas tetap (titik_palsu.sel_industri(): smelter, tambang, kilang, pembangkit, lepas pantai) dan titik kawah gunung api (titik_palsu.disaring, sejak 1 Jan 2027) dibuang dari hot
   DAN dari det (luas, belum, padam, dan pengecekan "bertahan"; keputusan pemilik 25 Okt 2026), SAMA dengan yang dipakai kalibrasi_noaa.py untuk faktor, karena faktor dibagi titik tersaring. Tanpa saringan
   10,5% titik N20/N21 n/h Jan-Jul 2026 (12.506 dari 118.545 di dalam batas wilayah, hitungan validasi-model 25 Okt dari viirs_noaa20/21.csv) tercampur panas bukan api lahan dan luas Jan-Jul melonjak ke +26% vs SiPongi. Hanya bd (hitungan celah dan bobot() per pita bujur) tidak disaring.
   Dua satelit dirata-rata (/2). PER PITA BUJUR 5 derajat (bd): di pita tempat satu satelit HILANG (anjlok(): 0 titik n/h sementara satelit lain >= CELAH_MIN titik; lintasan benar-benar
@@ -43,7 +43,7 @@ Metode "deck" (sama dengan deck BNPB 21 Okt 2026; rujukan data/laporan-bnpb/pena
 
 Sumber: FIRMS area API lewat firms_sumber.py (SP bila ada, selain itu NRT; maks 5 hari/panggilan; ~240 panggilan untuk setahun, batas 5000/10 menit
 aman). Antara-kompak per hari UTC di data/raw/peta_karhutla/utc/*.json.gz (di-ignore git): hot per provinsi, hitungan S-NPP/N20/N21 per pita bujur
-5 derajat, dan (sel, menit, provinsi, kabupaten, kecamatan, satelit) tiap deteksi N20/N21 n/h, dan titik cluster firespot S-NPP/N20/N21 n/h (f*, lokasi dan keyakinan; VREK 12; rekaman versi lain diunduh ulang). Tarikan harian hanya mengunduh hari yang belum ada + menghitung ulang JENDELA hari
+5 derajat, dan (sel, menit, provinsi, kabupaten, kecamatan, satelit) tiap deteksi N20/N21 n/h, dan titik cluster firespot S-NPP/N20/N21 n/h (f*, lokasi dan keyakinan; VREK 13; rekaman versi lain diunduh ulang). Tarikan harian hanya mengunduh hari yang belum ada + menghitung ulang JENDELA hari
 terakhir; hari lebih tua dibawa dari JSON lama (bilangan bulat), jadi cache kosong di CI tidak apa-apa. Berkas provinsi dan kabupaten dibawa sebagai pasangan:
 kab lama yang tak ada atau tak cocok dengan provinsi lama (periksa_kab) membuat bangun ulang penuh (tanpa cache = ~35 menit), jadi keduanya harus dipulihkan bersama.
 
@@ -107,7 +107,8 @@ WARM = HRN.JENDELA_HARI - 1                # hari UTC sebelum hari hitung yang d
 LATENSI = dt.timedelta(hours=4)            # NRT terlambat; hari WIB d dianggap lengkap bila sudah (now - 4 jam) > d
 TRUST = dt.timedelta(hours=12)             # rekaman cache sah bila ditarik >= 12 jam sesudah hari UTC-nya berakhir
 VERSI = 1
-VREK = 12                                   # 2: + tn (S-NPP semua keyakinan), h21t (N21 sesudah SNPP_AKHIR); 3: + kn/k (kabupaten tiap deteksi N20/N21 n/h);
+TANPA_KAWAH = "1 Jan 2027"   # keputusan pemilik; hari yang sudah bersih ditandai kunci tanpa_kawah_dari di berkas
+VREK = 13                                   # 2: + tn (S-NPP semua keyakinan), h21t (N21 sesudah SNPP_AKHIR); 3: + kn/k (kabupaten tiap deteksi N20/N21 n/h);
                                            # 4: + hk/h21k/h21tk (hot per kecamatan), kw/q (kecamatan tiap deteksi N20/N21 n/h); 5: + s (satelit tiap deteksi N20/N21 n/h: 0 = N20, 1 = N21); 6: deteksi di sel sumber panas tetap (titik_palsu) tidak masuk c/m/p/k/q/kw/s; 7: hot/hk/h21*/tn hanya keyakinan sedang/tinggi (VIIRS n/h, MODIS >= 30); 8: hot/hk/h21*/tn juga membuang sel sumber panas tetap; 9: (dibatalkan); 10: hot = lokasi unik titik_unik (z*), hk/h21k/h21t* dihapus; 11 (28 Okt 2026): z* ikut keyakinan rendah (titik_unik.KEYAKINAN_MIN = 0), tn/h21/luas tetap n/h; 12 (9 Nov 2026): + f* (titik cluster firespot: VIIRS S-NPP/N20/N21 n/h, tanpa sel industri dan gunung api, di provinsi: lintang, bujur, menit UTC, keyakinan 1/2, ukuran piksel, satelit 0/1/2, sel); rekaman versi lain diunduh ulang
 VERSI_WIL = 1                              # peta_karhutla_wil.json (kabupaten/kota + kecamatan, jarang)
 PITA = 5                                   # derajat bujur per pita deteksi celah
@@ -168,7 +169,7 @@ def dihitung_hot(r):
     return FS.kelas_yakin(r["confidence"].strip(), r["satellite"] in ("Terra", "Aqua")) >= titik_unik.KEYAKINAN_MIN
 
 
-def rekam(baris, wil, tarik, industri=None):
+def rekam(baris, wil, tarik, industri=None, kawah=False):
     """[(sumber, baris_csv)] -> {tgl_utc: rekaman}. Rekaman:
     z* = TITIK PANAS (lokasi unik, titik_unik.py): per bagian hari UTC (b = menit >= 17:00 UTC = hari WIB berikutnya) deteksi PERTAMA tiap sel kisi titik_unik.sel dari M, N, N20, N21
          lolos dihitung_hot() (titik_unik.KEYAKINAN_MIN; sejak 28 Okt 2026 semua keyakinan) tanpa sel industri, berurut menit: zla/zlo lintang/bujur, zm menit UTC, zp provinsi ("" = laut/luar), zk/zq indeks ke zkn (nama kabupaten)
@@ -177,6 +178,7 @@ def rekam(baris, wil, tarik, industri=None):
     bd {pita bujur: [N, N20, N21 masing-masing (a, b)]} (n/h, di provinsi, tanpa saringan industri; dasar celah dan bobot()), c/m/p = sel, menit UTC, provinsi (0 = laut/luar) tiap N20/N21 n/h
     tersaring industri, s = satelitnya (0 = N20, 1 = N21), k = indeks ke kn (nama kabupaten terurut; "" = laut/luar atau fitur tanpa nama), q/kw = kecamatan, untuk luas/belum/padam.
     industri = set titik_palsu.sel_industri() (None = tanpa saringan): titik di sel itu tidak masuk z*/h21/tn maupun c/m/p/k/q/kw/s; hanya bd tetap lengkap.
+    kawah = True: titik kawah gunung api tetap dihitung (perilaku sebelum 1 Jan 2027; paritas fikstur deck 21 Okt dan satelit.selisih_kawah); False = dibuang bersama industri.
     a/b = bagian hari UTC yang jatuh di hari WIB yang sama / berikutnya (batas 17:00 UTC = 00:00 WIB)."""
     out, memo, tab, kandidat = {}, {}, {}, {}
     for _, r in baris:
@@ -188,7 +190,7 @@ def rekam(baris, wil, tarik, industri=None):
         rec = out.setdefault(r["acq_date"], baru_rekaman(tarik))
         b = int(m >= 1020)
         lon, lat = float(r["longitude"]), float(r["latitude"])
-        ind = bool(industri) and titik_palsu.palsu(lat, lon, industri)   # sel sumber panas tetap: tidak dihitung di mana pun (bd tetap lengkap untuk celah)
+        ind = bool(industri) and (titik_palsu.palsu if kawah else titik_palsu.disaring)(lat, lon, industri)   # sel sumber panas tetap: tidak dihitung di mana pun (bd tetap lengkap untuk celah)
         ok = sedang(r) and not ind
         ok_hot = dihitung_hot(r) and not ind
         idn = memo.get((lon, lat))
@@ -583,7 +585,7 @@ def ribu(x):
 def metode():
     """Teks metode untuk kaki kartu. Angka kalimat berasal dari konstanta (F20, F21, UJI_SIPONGI, UKUR, CELAH_*), tidak diketik di sini."""
     h = tgl(STATIS["hari"])
-    statis = (f"Panas industri (smelter, tambang, kilang, pembangkit) dibuang dari titik panas, luas, belum padam, dan padam; gunung api (kawah) tidak disaring. "
+    statis = (f"Panas industri (smelter, tambang, kilang, pembangkit) dibuang dari titik panas, luas, belum padam, dan padam; begitu juga titik dalam 3 km dari puncak gunung api aktif (kawah) sejak {TANPA_KAWAH}. "
               f"Pada {h.day} {BULAN[h.month - 1]} {h.year}, {koma(100 * STATIS['statis'] / STATIS['titik'], 1)}% titik NOAA-20/21 nasional "
               f"({koma(100 * STATIS['bertahan_statis'] / STATIS['bertahan'], 1)}% dari yang bertahan) berada di sel sumber panas industri; "
               f"daftar selnya diperbarui berkala, jadi hari lama tidak dihitung ulang sampai bangun ulang penuh.")
@@ -591,7 +593,7 @@ def metode():
         "hot": "Titik panas = lokasi unik per hari kalender WIB: sel kisi sekitar 375 m yang terdeteksi MODIS, VIIRS S-NPP, NOAA-20, atau NOAA-21 pada semua tingkat keyakinan "
                "(rendah, sedang, tinggi), tiap sel dihitung sekali per hari berapa pun satelit dan lintasannya. Keyakinan rendah ikut dihitung karena api gambut yang membara bersuhu rendah "
                "dan sering tertutup asap, sehingga sinyalnya jatuh di kelas rendah (Tansey dkk. 2008). Titik di sel sumber panas tetap "
-               "(smelter, tambang, kilang, pembangkit) tidak dihitung. Angka ini tidak sama dengan SiPongi dan GIS BNPB, yang menghitung titik mentah tanpa menggabungkan lokasi yang sama.",
+               "(smelter, tambang, kilang, pembangkit) dan di kawah gunung api tidak dihitung. Angka ini tidak sama dengan SiPongi dan GIS BNPB, yang menghitung titik mentah tanpa menggabungkan lokasi yang sama.",
         "luas": f"(titik NOAA-20 x {koma(F20, 2)} ha + titik NOAA-21 x {koma(F21, 2)} ha) / 2, titik berkeyakinan nominal/tinggi. Faktor tiap satelit = luas resmi BNPB "
                 f"2019–2025 dibagi titik NOAA-20 (median {koma(F20, 2)} ha per titik; NOAA-21 2024–2025: {koma(F21, 2)} ha). Titik di sel sumber panas tetap (smelter, tambang, kilang, pembangkit) dibuang karena faktor dihitung dari titik tersaring (tanpa saringan 10,5% titik Jan–Jul 2026 bukan api lahan). Uji Jan–Jul 2026: jumlah luas nasional "
                 f"{ribu(UJI_SIPONGI['kita'])} ha vs SiPongi {ribu(UJI_SIPONGI['sipongi'])} ha (+{UJI_SIPONGI['selisih']}%); cara lama (titik x porsi x 4,3 ha) +{UJI_SIPONGI['lama']}%. Saringan dipilih sesudah uji ini dilihat, jadi angka ini bukan uji luar contoh murni; uji tinggalkan satu tahun 2019–2025 meleset rata-rata 13,5%. "
@@ -654,10 +656,11 @@ def susun(lama, mulai, awal_hitung, akhir, baru, celah_baru, turunan_baru, cutof
                 for j, m in enumerate(seri):
                     seri[m].append(bul(baru[t][k][j]))
         prov[k] = {"nama": nama, **seri}
+    dari = (lama or {}).get("tanpa_kawah_dari") or awal_hitung.isoformat()   # hari >= ini bebas titik kawah; generator deck (satelit.kurangi_kawah) hanya mengoreksi hari sebelumnya
     nas = {m: [sum(prov[k][m][i] for k in prov) for i in range(len(hari))] for m in ("hot", "luas", "belum", "padam")}
     celah = sorted({c for c in (lama or {}).get("celah", []) if c < awal_hitung.isoformat()} | set(celah_baru))
     turunan = sorted(({c for c in (lama or {}).get("celah_turunan", []) if c < awal_hitung.isoformat()} | set(turunan_baru)) & set(hari))
-    return {"versi": VERSI, "dibuat": dibuat, "cutoff": cutoff, "hari": hari, "faktor": dict(FAKTOR), "metode": metode(),
+    return {"versi": VERSI, "dibuat": dibuat, "cutoff": cutoff, "hari": hari, "faktor": dict(FAKTOR), "tanpa_kawah_dari": dari, "metode": metode(),
             "celah": celah, "celah_turunan": turunan, "patah": [],   # S-NPP pensiun tidak lagi mematahkan seri hot (lokasi unik 4 satelit); kunci dipertahankan untuk pembaca lama
             "nasional": nas, "prov": prov}
 
@@ -1333,7 +1336,7 @@ def uji_kini(baris, wil, rek, hd, baru):
         assert jalan(dt.time(9, 0)) is None and jalan(dt.time(12, 0), d - 2 * HARI) is None, "belum hari ini sebelum lintasan siang lengkap"
         k = jalan(dt.time(12, 0))
         # belum hari ini = rumus hitung() atas hari ini yang HANYA berisi NOAA-20/21 (S-NPP tak diunduh; sesudah 1 Nov 2026 memang tak ada), hari-hari sebelumnya utuh
-        recN = rekam(noaa, wil, "t", titik_palsu.sel_industri()[0])[d.isoformat()]
+        recN = rekam(noaa, wil, "t", titik_palsu.sel_industri()[0])[d.isoformat()]   # belum_kini juga tanpa kawah
         recN["src"] = {}
         rekN = {**rek, d.isoformat(): recN}
         hN = {x: hd[x] for x in (d - 2 * HARI, d - HARI)}
@@ -1355,7 +1358,7 @@ def uji_deck():
     assert os.path.exists(tar) and os.path.exists(ref), f"fikstur deck tidak ada di {FIKSTUR} (harus di-commit bersama skrip ini)"
     A = json.load(open(ref))
     baris, wil = baris_deck(tar), Wilayah()
-    rek = rekam(baris, wil, "2026-10-21T14:41:00+00:00", titik_palsu.sel_industri()[0])
+    rek = rekam(baris, wil, "2026-10-21T14:41:00+00:00", titik_palsu.sel_industri()[0], kawah=True)
     st = ukur_statis(baris, wil, tgl(STATIS["hari"]))   # angka di teks metode (STATIS) = hitungan atas fikstur
     assert st == STATIS, f"STATIS usang: fikstur memberi {st}, konstanta {STATIS}; jalankan --statis dan salin hasilnya (titik_palsu.json berubah?)"
     assert 0 < st["statis"] < 0.05 * st["titik"], f"sel sumber panas tetap harus ada tetapi kecil: {st}"

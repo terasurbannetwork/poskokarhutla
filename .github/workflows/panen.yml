@@ -1,0 +1,107 @@
+name: Panen sumber lambat
+
+# Sumber luar yang lambat dan tidak mendesak, dipisah dari data.yml (26 Des 2026): ± 47 menit di sana membuat job harian lewat batas 90 menit
+# dan menahan titik.yml. Di LUAR grup `data` karena tidak menerbitkan dan tidak commit: hasilnya hanya disimpan ke cache panen-hasil-,
+# lalu data.yml memulihkannya dan menerbitkannya.
+on:
+  schedule:
+    - cron: "40 10 * * *"   # 17.40 WIB, selesai sebelum data.yml 21.20 WIB
+  workflow_dispatch:
+
+concurrency:
+  group: panen
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  panen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # masukan (dibi_kejadian.json) dan arsip bergulir awal; hanya dibaca, cache data- tidak pernah disimpan dari sini
+      - name: Pulihkan data terakhir
+        uses: actions/cache/restore@v4
+        with:
+          path: public/data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      # cache data- hilang: tarik dari situs live supaya arsip bergulir tidak mundur ke versi git (sama dengan data.yml)
+      - name: Data tidak lebih tua dari yang tayang
+        run: python3 scripts/terbit/isi_data.py perlu
+
+      - name: Pulihkan hasil panen sebelumnya
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            public/data/sinyal_sosial.json
+            public/data/gdelt.json
+            public/data/internet_padam.json
+            public/data/harga_pangan.json
+            public/data/harga_pangan_arsip.json
+            public/data/harga_pangan_wfp.json
+            public/data/hoaks_bencana.json
+            public/data/nisar_katalog.json
+            public/data/inaportnet.json
+          key: panen-hasil-${{ github.run_id }}
+          restore-keys: panen-hasil-
+
+      - name: Pulihkan cache mentah sinyal dan IODA
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw/sinyal
+            data/raw/ioda
+          key: panen-sinyal-${{ github.run_id }}
+          restore-keys: panen-sinyal-
+
+      - name: Panen sinyal sosial, GDELT, Trends (boleh gagal)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 scripts/umum/sinyal_sosial.py uji && python3 scripts/umum/sinyal_sosial.py semua --waktu 300
+
+      - name: Panen internet padam IODA (boleh gagal)
+        continue-on-error: true
+        timeout-minutes: 45
+        run: python3 scripts/umum/internet_padam.py uji && python3 scripts/umum/internet_padam.py
+
+      - name: Simpan cache mentah sinyal dan IODA
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/raw/sinyal
+            data/raw/ioda
+          key: panen-sinyal-${{ github.run_id }}
+
+      - name: Panen harga pangan, hoaks bencana, katalog NISAR, Inaportnet (boleh gagal)
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          for p in umum/harga_pangan umum/hoaks umum/nisar_katalog umum/inaportnet; do
+            python3 scripts/$p.py uji && { python3 scripts/$p.py || echo "::warning title=panen $p::$p gagal; berkas lamanya dibiarkan"; } || echo "::warning title=panen $p::uji $p gagal"
+          done
+
+      - name: Simpan hasil panen
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            public/data/sinyal_sosial.json
+            public/data/gdelt.json
+            public/data/internet_padam.json
+            public/data/harga_pangan.json
+            public/data/harga_pangan_arsip.json
+            public/data/harga_pangan_wfp.json
+            public/data/hoaks_bencana.json
+            public/data/nisar_katalog.json
+            public/data/inaportnet.json
+          key: panen-hasil-${{ github.run_id }}

@@ -201,7 +201,7 @@ def utama():
         if kurang: print(f"PERINGATAN isian: lintasan siang belum terbit di FIRMS saat deck dibuat ({', '.join(kurang)}); hotspot dan firespot hari ini bisa kurang",
                          file=sys.stderr)
         else: print('lintasan siang FIRMS lengkap s.d.', JAM)
-    if not FIRMS_SAJA:   # 19 Des 2026 pemilik: semua kawah keluar; website masih menghitungnya, jadi kolom hari lampau dikoreksi sesudah lintasan siang ditunggu (5 hari: luas kolom pertama = D-4)
+    if not FIRMS_SAJA:   # 19 Des 2026 pemilik: semua kawah keluar; hari website yang masih memuat kawah dikoreksi (bersih_dari; website bersih sejak 1 Jan 2027) sesudah lintasan siang ditunggu (5 hari: luas kolom pertama = D-4)
         # 20 Des 2026: jalan.py salinan pola 191226 menyaring CSV sendiri, jadi selisih_kawah() nol dan kolom hari lampau tetap berisi kawah.
         if getattr(satelit.csv_hari, '__module__', None) != 'satelit':
             sys.exit('satelit.csv_hari ditambal pemanggil: saringan kawah sudah di generator, jangan saring CSV di jalan.py (koreksi kawah website jadi nol)')

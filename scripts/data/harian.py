@@ -645,7 +645,7 @@ def main():
     titik = titik_7hari(lebar, unduh)
     titik_mentah = titik   # sebelum buang sumber panas tetap: pembanding definisi BMKG memakai titik mentah (titik_unik.BMKG_DEFINISI)
     # Titik di sel sumber panas statis (smelter, tambang, kilang, PLTU; titik_palsu.json) bukan kebakaran: tidak dihitung untuk
-    # jumlah titik, kompleks, status, dan harian30. Gunung api (kawah) tetap dihitung. Matikan: TITIK_PALSU=0.
+    # jumlah titik, kompleks, status, dan harian30. Titik kawah gunung api (3 km dari puncak) juga dibuang sejak 1 Jan 2027. Matikan: TITIK_PALSU=0.
     industri = {"aktif": False, "titik": 0, "jenis": {}}
     if os.environ.get("TITIK_PALSU", "1") != "0":
         import titik_palsu as TP, harian30
@@ -654,12 +654,12 @@ def main():
             print("::warning title=Filter titik palsu mati::public/data/titik_palsu.json tidak ada; titik industri ikut dihitung", file=sys.stderr)
         if sel_ind:
             sebelum = titik
-            titik = [p for p in titik if not TP.palsu(p["lat"], p["lon"], sel_ind)]
-            lebar = [p for p in lebar if not TP.palsu(p["lat"], p["lon"], sel_ind)]
+            titik = [p for p in titik if not TP.disaring(p["lat"], p["lon"], sel_ind)]
+            lebar = [p for p in lebar if not TP.disaring(p["lat"], p["lon"], sel_ind)]
             from collections import Counter as _C
             industri = {"aktif": True, "titik": len(sebelum) - len(titik),
-                        "jenis": dict(_C(jenis_ind[TP.sel(p["lat"], p["lon"])] for p in sebelum if TP.palsu(p["lat"], p["lon"], sel_ind)))}
-            harian30.SARING = lambda la, lo: TP.palsu(la, lo, sel_ind)
+                        "jenis": dict(_C(jenis_ind.get(TP.sel(p["lat"], p["lon"]), "kawah") for p in sebelum if TP.disaring(p["lat"], p["lon"], sel_ind)))}
+            harian30.SARING = lambda la, lo: TP.disaring(la, lo, sel_ind)
             print(f"titik palsu: {industri['titik']} dari {len(sebelum)} titik dibuang", file=sys.stderr)
     try:  # riwayat harian 35 hari per provinsi & kab/kota (tren 7/30 hari); gagal di sini tidak menghentikan pembaruan
         import harian30

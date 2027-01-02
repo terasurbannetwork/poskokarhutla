@@ -18,7 +18,7 @@ Karena itu angka utama dihitung begini:
 
 1. Peta dibagi menjadi kotak kecil sekitar 375 meter.
 2. Semua titik dari MODIS (Terra dan Aqua), S-NPP (untuk hari sebelum berhenti), NOAA-20, dan NOAA-21 pada satu hari WIB dikumpulkan, termasuk yang berkeyakinan rendah.
-3. Titik yang berada di sumber panas industri (lihat nomor 3) dibuang. Titik di kawah gunung api tetap dihitung.
+3. Titik yang berada di sumber panas industri (lihat nomor 3) dibuang. Titik di kawah gunung api juga dibuang.
 4. Angka hari itu adalah jumlah kotak berbeda yang tersisa.
 
 Contoh: jika hari itu satelit melaporkan 100 titik tetapi 40 di antaranya jatuh di kotak yang sama dengan titik satelit lain, angka yang tampil adalah 60.
@@ -31,7 +31,7 @@ Seberapa bisa dipercaya: ini sebuah definisi, bukan prediksi, sehingga tidak ada
 
 Tidak semua panas adalah kebakaran lahan. Pembangkit listrik, suar gas, tambang, dan kilang menyala berbulan-bulan di tempat yang sama. Sebuah kotak sekitar 1 km masuk daftar "sumber panas tetap" bila menyala sedikitnya 30 hari dalam setahun, di sedikitnya 8 bulan berbeda, pada sedikitnya 2 tahun berbeda. Kebakaran gambut besar menyala berminggu-minggu tetapi tidak di kotak yang sama tiap tahun, jadi tidak ikut tersaring. Daftar disegarkan tiap bulan. Titik di kotak daftar ini dibuang dari angka utama.
 
-Kawah gunung api diperlakukan lain. Titik dalam radius 3 km dari puncak 40 gunung api yang pernah meletus sejak tahun 2000 tetap ikut dihitung dalam angka utama, tetapi tidak dijadikan kelompok karhutla.
+Kawah gunung api diperlakukan sama sejak 1 Januari 2027. Titik dalam radius 3 km dari puncak 40 gunung api yang pernah meletus sejak tahun 2000 tidak dihitung dalam angka utama dan tidak dijadikan kelompok karhutla.
 
 ## 4. Pengelompokan titik menjadi satu api
 

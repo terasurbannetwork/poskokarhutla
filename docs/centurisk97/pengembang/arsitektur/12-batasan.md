@@ -18,7 +18,7 @@ Kode yang menang.
 
 ## Keterbatasan
 
-- Penjadwalan GitHub tidak dapat diandalkan. Cadangan hanya mencakup delapan workflow di daftar `JADWAL` dan titik panas lewat cron Worker; workflow lain bisa terlewat tanpa dipulihkan otomatis.
+- Penjadwalan GitHub tidak dapat diandalkan. Cadangan hanya mencakup sembilan workflow di daftar `JADWAL` dan titik panas lewat cron Worker; workflow lain bisa terlewat tanpa dipulihkan otomatis.
 - Satu cron Worker per menit berarti semua tugas berbagi anggaran waktu satu invokasi; tugas berat harus dipisah ke menit sendiri, dan batas D1 Free (sekitar 5 juta baca per hari) pernah menjatuhkan situs akibat pemindaian tabel.
 - Server MCP tanpa sesi dan tanpa OAuth: tool berkunci hanya bisa dipakai klien yang dapat mengirim header.
 - Kunci API kedaluwarsa tetap 365 hari tanpa perpanjangan otomatis. Menurut catatan di `src/api_v1.js:14`, masa ini adalah bawaan sementara.

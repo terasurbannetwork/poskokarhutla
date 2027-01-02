@@ -314,7 +314,7 @@ else {
     S.log.length = 0; await tab.buka(base + "/bnpb/operasi.html", {tunggu: ".op-tabel"}); await pilihTab("berantai");
     assert.deepEqual(await tab.eval("[...document.querySelectorAll('.op-kartu[data-kab]')].map(k => k.dataset.kab)"), ["Cilacap", "Banjarnegara", "Agam"], "urut sisa jam: 5, 20, 40; urut lift akan terbalik");
     const t = await tab.teks(); assert.match(t, /jendela 3 hari/); assert.match(t, /Pola deskriptif, bukan ramalan\./); assert.match(t, /lift 1,4 kali, ci95 1,3 sampai 1,5, n 9\.831/); assert.match(t, /lift 2,1 kali, ci95 2 sampai 2,3/);
-    assert.match(t, /5 jam lagi/); assert.match(t, /Longsor susulan/); assert.match(t, /bukan menurut besar lift/); assert.match(t, /DATA DUMMY/); assert.match(t, /Sumber: pola susulan.*per \d+ \w+ 2026/); assert.match(t, /Selang tanpa koreksi perbandingan berganda/); assert.equal(await tab.eval("document.querySelector('.op-kaki[title]').title.length > 0"), true);
+    assert.match(t, /5 jam lagi/); assert.match(t, /Longsor susulan/); assert.match(t, /bukan menurut besar lift/); assert.match(t, /DATA DUMMY/); assert.match(t, /Sumber: pola susulan.*per \d+ \w+ 20\d\d/); assert.match(t, /Selang tanpa koreksi perbandingan berganda/); assert.equal(await tab.eval("document.querySelector('.op-kaki[title]').title.length > 0"), true);
     assert.ok(S.log.some(x => x.p === "/api/pusdalops/berantai" && x.q === "?aktif=1"));
     assert.equal(await tab.eval("(() => { const e = document.querySelector('.op-pola'); const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })()"), true, "teks bukan ramalan terlihat");
     await isi_filter("13"); await tab.tungguFungsi("!document.querySelector('.op-isi').hasAttribute('aria-busy')");

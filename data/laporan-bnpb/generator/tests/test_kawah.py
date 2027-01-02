@@ -1,5 +1,5 @@
 """Pemilik 19 Des 2026 ("keluarin semua kawah"): deteksi dalam 3 km dari kawah gunung api aktif (aturan.GUNUNG_API) tidak masuk angka deck.
-- satelit.hitung bawaan membuang kawah; kawah=True = perilaku website (paritas SiPongi), dipakai uji() dan selisih_kawah();
+- satelit.hitung bawaan membuang kawah; kawah=True = perilaku website sebelum 1 Jan 2027, dipakai uji() dan selisih_kawah();
 - kurangi_kawah mengoreksi berkas website hari lampau tanpa pernah di bawah 0 dan tanpa mengubah None atau hari lain.
 
 Tanpa jaringan: CSV FIRMS sintetis lewat satelit.csv_hari tiruan.
@@ -66,6 +66,15 @@ class Kawah(unittest.TestCase):
         self.assertEqual(p['prov']['82']['belum'][0], 0)
         self.assertEqual(p['prov']['82']['padam'][0], 1.0)         # metrik tanpa selisih tetap
         self.assertEqual(H['prov']['82'], [5, 1])                  # masukan tidak diubah
+
+    def test_website_bersih_tidak_dikurangi_lagi(self):
+        sel = {'2026-12-18': {'82': {'hot': 4, 'luas': 8.2}}, '2026-12-19': {'82': {'hot': 1, 'luas': 2.0}}}
+        H = {'versi': 6, 'hari': ['2026-12-18', '2026-12-19'], 'prov': {'82': [5, 1]}}
+        self.assertEqual(satelit.kurangi_kawah(H, sel)['prov']['82'], [5, 1])
+        self.assertEqual(satelit.kurangi_kawah({**H, 'versi': 5}, sel)['prov']['82'], [1, 0])
+        P = {'versi': 1, 'faktor': {}, 'tanpa_kawah_dari': '2026-12-19', 'hari': H['hari'], 'prov': {'82': {'luas': [10.0, 5.0], 'belum': [0, 0], 'padam': [0, 0]}}}
+        luas = satelit.kurangi_kawah(P, sel)['prov']['82']['luas']
+        self.assertAlmostEqual(luas[0], 1.8); self.assertEqual(luas[1], 5.0)   # hari bersih tidak dikoreksi dua kali
 
 
 if __name__ == '__main__':

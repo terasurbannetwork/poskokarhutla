@@ -216,7 +216,7 @@ def main():
                 raise RuntimeError("FIRMS_MAP_KEY kosong")
             perlu = curiga(hari, awal, hari_ini, nas, parsial)
             n = isi_mundur(hari, perlu, kunci, harian.ambil, harian.BBOX, cari,
-                           (lambda la, lo: TP.palsu(la, lo, sel)) if sel else None, parsial=parsial)
+                           (lambda la, lo: TP.disaring(la, lo, sel)) if sel else None, parsial=parsial)
             print(f"khg_prioritas: isi mundur {n} hari", file=sys.stderr)
         except (Exception, SystemExit) as e:   # kunci hilang / FIRMS mati: jalan terus dengan hari yang ada
             print("khg_prioritas: isi mundur dilewati:", e, file=sys.stderr)

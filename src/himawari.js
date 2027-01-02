@@ -1,6 +1,6 @@
 /* Hotspot Himawari-9 (JAXA) dari R2 data/himawari.json + penanda "api baru": api yang Himawari lihat sebelum NASA FIRMS.
    Dipakai peta (/api/himawari) dan peringatan dini email (src/ews.js). Satu sumber kebenaran: tandaiBaru. */
-import {km, wilayah, cariWilayah} from "./titik.js";
+import {km, wilayah, cariWilayah, diKawah, muatKawah} from "./titik.js";
 
 const MENIT = 60e3, JAM = 60 * MENIT;
 export const BARU_N_MIN = 2;          // terdeteksi >= 2 pindaian 10 menit pada jendela 3 jam = bertahan >= 10 menit (bukan kilatan/derau satu pindaian)
@@ -75,9 +75,11 @@ export function tandaiBaru(hw, firms, kini, diIndonesia = () => true) {
   });
 }
 
+/* Titik FIRMS di kawah tidak lagi ada di titik_terbaru (1 Jan 2027), jadi panas kawah harus disaring di sini supaya tidak jadi "api baru". 5 km = R_KAWAH_KM scripts/data/api_himawari.py (piksel 2 km). */
+const KAWAH_KM = 5;
 /* wilayah gagal dimuat = jangan tandai apa pun (lebih baik diam daripada alarm di negara tetangga) */
 export async function saringIndonesia(env) {
-  try { const W = await wilayah(env); return (lat, lon) => !!cariWilayah(W, lat, lon); } catch (e) { return () => false; }
+  try { const W = await wilayah(env), K = await muatKawah(env); return (lat, lon) => !diKawah(K, lat, lon, KAWAH_KM) && !!cariWilayah(W, lat, lon); } catch (e) { return () => false; }
 }
 
 /* isi /api/himawari: objek R2 + kolom `baru` dan `w` + n_baru, hanya titik di wilayah Indonesia (layar menggambar semuanya sebagai "Api baru"; pemilik, 22 Okt 2026).
@@ -90,9 +92,9 @@ export async function himawariRespons(env, kini = Date.now()) {
   let firms = null;
   try { const r = await env.DB?.prepare("SELECT isi FROM titik_terbaru ORDER BY id DESC LIMIT 1").first(); firms = r && JSON.parse(r.isi); } catch (e) {}
   /* kolom w = indeks ke `wilayah` (kunci "prov|kab|kec"), untuk indikator Api baru per wilayah di panel layar; wilayah gagal dimuat = kosong */
-  let W = null; try { W = await wilayah(env); } catch (e) {}
+  let W = null; try { W = await wilayah(env); } catch (e) {} const K = await muatKawah(env);
   const kunci = (lat, lon) => W ? cariWilayah(W, lat, lon) : null, daftar = [], idx = new Map();
-  const baris = tandaiBaru(hw, firms, kini, (lat, lon) => !!kunci(lat, lon)).flatMap(r => { const k = kunci(r[0], r[1]); if (!k) return [];
+  const baris = tandaiBaru(hw, firms, kini, (lat, lon) => !diKawah(K, lat, lon, KAWAH_KM) && !!kunci(lat, lon)).flatMap(r => { const k = kunci(r[0], r[1]); if (!k) return [];
     if (!idx.has(k)) { idx.set(k, daftar.length); daftar.push(k); } return [[...r, idx.get(k)]]; });
   return {...hw, kolom: [...(hw.kolom || ["lat", "lon", "u", "frp_mw", "level", "rel", "qf"]).slice(0, 7), "n", "u0", "baru", "w"], wilayah: daftar, baris, status_sumber: ss, n_baru: baris.reduce((s, r) => s + r[9], 0)};
 }

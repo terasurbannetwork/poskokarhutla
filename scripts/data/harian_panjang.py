@@ -63,7 +63,7 @@ def bangun(dari, sd, *berkas):
             c = r["confidence"].strip()
             if kelas_yakin(c, c.isdigit()) < TU.KEYAKINAN_MIN:
                 continue
-            if industri and titik_palsu.palsu(r["latitude"], r["longitude"], industri):
+            if industri and titik_palsu.disaring(r["latitude"], r["longitude"], industri):
                 continue
             k = (d, TU.sel(float(r["latitude"]), float(r["longitude"])))
             if k in lihat:

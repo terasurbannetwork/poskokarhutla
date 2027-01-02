@@ -274,14 +274,20 @@ def palsu(lat, lon, daftar_sel):
     return sel(lat, lon) in daftar_sel
 
 
+def disaring(lat, lon, sel_ind):
+    """Saringan ANGKA UTAMA karhutla (web dan deck sama): sel sumber panas tetap ATAU dalam aturan.RADIUS_GUNUNG_API dari puncak gunung api aktif.
+    Pemilik 19 Des 2026 ("keluarin semua kawah") untuk deck, 1 Jan 2027 untuk web. sel_ind = sel_industri()[0]. Lab dan kalibrasi lama tetap memakai palsu()."""
+    return palsu(lat, lon, sel_ind) or bool(aturan.gunung_api(float(lat), float(lon)))
+
+
 def muat():
     d = json.load(open(JALUR))
     return {sel(s["lat"], s["lon"]) for s in d["sumber_statis"]}, d
 
 
 def sel_industri(bergulir=False):
-    """Set sel untuk disaring pipeline: semua sumber statis KECUALI kawah (titik gunung api tetap dihitung setara SiPongi dan
-    sudah ditangani aturan.gunung_api untuk kompleks). Kosong bila berkas daftar belum ada. -> (set, {sel: jenis})"""
+    """Set sel untuk disaring pipeline: semua sumber statis KECUALI kawah (kawah dibuang lewat radius puncak di disaring(),
+    bukan per sel). Kosong bila berkas daftar belum ada. -> (set, {sel: jenis})"""
     if not os.path.exists(JALUR):
         return set(), {}
     d = json.load(open(JALUR))
@@ -314,6 +320,8 @@ def uji():
          (2, 2): {"2025": hari("2025", 200, 12)}}
     assert set(statis(c)) == {(0, 0)}, statis(c)
     assert palsu(0.001, 0.001, {(0, 0)}) and not palsu(0.02, 0.0, {(0, 0)})
+    assert disaring(-8.11192, 112.92466, set()) and disaring("-8.27487", "123.50628", set()) and not disaring(-8.108, 112.972, set()), "Semeru dan Lewotolok 1 Jan 2027 dibuang, 5,5 km tidak"
+    assert disaring(-3.0, 120.0, {sel(-3.0, 120.0)}) and not palsu(-8.11192, 112.92466, set())
     assert jenis(-7.54, 110.446, None, [])[0] == "kawah" and jenis(-3.0, 120.0, collections.Counter({"2": 5}), [])[0] == "sumber panas tetap"
     assert jenis(-6.446, 110.742, None, json.load(open(PLTU)))[0] == "PLTU"
     assert jenis(-3.0, 120.0, None, [])[0] == "persisten"

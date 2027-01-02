@@ -91,14 +91,21 @@ export function cariWilayah(W, lat, lon) {
 }
 
 /* ---------------- masker sumber panas tetap (smelter, tambang, kilang, PLTU): public/data/titik_palsu.json ----------------
-   Sama dengan scripts/data/titik_palsu.py::sel_industri: sel = (round(lat*100), round(lon*100)) dengan pembulatan genap Python, kawah TIDAK disaring (gunung api tetap dihitung
-   setara SiPongi). Berkas tak terbaca = tanpa masker (lebih baik titik lebih daripada titik hilang). */
+   Sama dengan scripts/data/titik_palsu.py::sel_industri: sel = (round(lat*100), round(lon*100)) dengan pembulatan genap Python, dan titik dalam r_km (3 km) dari puncak
+   gunung api aktif (kunci `kawah`) ikut dibuang seperti titik_palsu.disaring (pemilik 1 Jan 2027). Berkas tak terbaca = tanpa masker (lebih baik titik lebih daripada titik hilang). */
 const bulatGenap = x => { const f = Math.floor(x), d = x - f; return d < .5 ? f : d > .5 ? f + 1 : f % 2 === 0 ? f : f + 1; };
 export const selTitik = (lat, lon) => bulatGenap(lat * 100) + "," + bulatGenap(lon * 100);
+/* sama dengan scripts/data/aturan.py::gunung_api (kotak 0,1 derajat, 111,2 km per derajat) */
+export const diKawah = (kawah, lat, lon, r_km = null) => kawah.some(k => Math.abs(k.lat - lat) < .1 && Math.abs(k.lon - lon) < .1
+  && Math.hypot(k.lat - lat, (k.lon - lon) * Math.cos(lat * Math.PI / 180)) * 111.2 <= (r_km ?? k.r_km));
+export async function muatKawah(env) {   // tak terbaca = [] (tanpa saringan)
+  try { const r = await env.ASSETS.fetch(new Request("https://aset.lokal/data/titik_palsu.json")); if (!r.ok) { r.body?.cancel(); return []; } return (await r.json()).kawah || []; } catch (e) { return []; }
+}
 export async function muatMasker(env) {
   try {
     const r = await env.ASSETS.fetch(new Request("https://aset.lokal/data/titik_palsu.json")); if (!r.ok) { r.body?.cancel(); return null; }
-    const d = await r.json(); return new Set((d.sumber_statis || []).filter(x => x.jenis !== "kawah").map(x => selTitik(x.lat, x.lon)));
+    const d = await r.json(), sel = new Set((d.sumber_statis || []).filter(x => x.jenis !== "kawah").map(x => selTitik(x.lat, x.lon)));
+    return {has: (lat, lon) => sel.has(selTitik(lat, lon)) || diKawah(d.kawah || [], lat, lon)};
   } catch (e) { return null; }   // pemanggil mencatat masker: "tak terbaca" (perbaruiTitik)
 }
 
@@ -117,7 +124,7 @@ export async function perbaruiTitik(env, kini = Date.now()) {
   const W = await wilayah(env), masker = await muatMasker(env), lihat = new Set(), tabel = new Map(), titik = []; let palsu = 0;
   for (const p of hasil.flatMap(h => h.titik).sort((a, b) => a.t - b.t)) {
     const k = `${p.lat}|${p.lon}|${p.t}|${p.s}`; if (lihat.has(k)) continue; lihat.add(k);
-    if (masker?.has(selTitik(p.lat, p.lon))) { palsu++; continue; }   // sumber panas industri tetap, bukan kebakaran
+    if (masker?.has(p.lat, p.lon)) { palsu++; continue; }   // sumber panas industri tetap atau kawah gunung api, bukan kebakaran
     const w = cariWilayah(W, p.lat, p.lon); if (!w) continue;      // laut atau negara tetangga
     if (!tabel.has(w)) tabel.set(w, tabel.size);
     titik.push({...p, w: tabel.get(w)});

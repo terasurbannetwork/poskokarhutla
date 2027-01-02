@@ -14,7 +14,7 @@ Berkas KUMULATIF: dibaca, dilengkapi, ditulis lagi tiap jalan (harus bertahan an
 Sumber. FIRMS area API lewat firms_sumber.unduh (SP bila hari di jangkauan arsip standar, selain itu NRT; dipilih dari /api/data_availability, bukan dari umur hari)
 untuk VIIRS NOAA-20, NOAA-21, S-NPP dan MODIS (Terra/Aqua dipisah dari kolom `satellite`: "Terra"/"T", "Aqua"/"A"). Semua tingkat keyakinan. Deteksi yang dihitung = SAMA
 dengan data titik aplikasi (harian.py, harian30.py, khg_prioritas.py): jatuh di darat Indonesia (wilayah.Wilayah.cari; laut dan negara tetangga dibuang) dan bukan sel
-sumber panas tetap industri (titik_palsu.sel_industri; kawah tetap dihitung; matikan dengan env TITIK_PALSU=0 seperti di harian.py). Tidak ada saringan baru. Beda dengan
+sumber panas tetap industri (titik_palsu.sel_industri; kawah gunung api juga dibuang sejak 1 Jan 2027, titik_palsu.disaring; matikan dengan env TITIK_PALSU=0 seperti di harian.py). Tidak ada saringan baru. Beda dengan
 "lokasi unik" titik_unik.py: jumlah di sini = baris FIRMS, hanya baris identik (lat, lon, waktu, satelit) yang dibuang.
 Waktu FIRMS (acq_date/acq_time) = UTC; hari dan menit `l` = WIB (+7). Hari WIB D = UTC D-1 17:00 .. D 17:00, jadi hari UTC D-1 dan D diunduh dan hari D ditulis hanya bila
 SEMUA famili wajib sukses untuk keduanya (firms_sumber.penuh); berhentinya S-NPP (FS.SNPP_AKHIR, 1 Nov 2026) ditangani firms_sumber. Hari tanpa satu deteksi pun (total
@@ -469,7 +469,7 @@ def main(argv=None, ambil_kunci=kunci_firms):
     sel_ind = TP.sel_industri()[0] if pakai_palsu else set()
     if pakai_palsu and not sel_ind:
         print("::warning title=Filter titik palsu mati::public/data/titik_palsu.json tidak ada; titik industri ikut dihitung", file=sys.stderr)
-    return perbarui(a.keluar, kunci, lambda u: harian.ambil(u, coba=3), Wilayah().cari, (lambda la, lo: TP.palsu(la, lo, sel_ind)) if sel_ind else None, tarik_tiba,
+    return perbarui(a.keluar, kunci, lambda u: harian.ambil(u, coba=3), Wilayah().cari, (lambda la, lo: TP.disaring(la, lo, sel_ind)) if sel_ind else None, tarik_tiba,
                     dt.datetime.now(UTC), anggaran=a.anggaran, mulai=a.mulai, segarkan=a.segarkan)
 
 

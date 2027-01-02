@@ -23,7 +23,7 @@ SIMPAN = 100
 FAM4 = FAMILI + ("VIIRS_NOAA21",)   # isi mundur ikut NOAA-21 (titik_unik.SENSOR)
 SENSOR4 = {**SENSOR, "VIIRS_NOAA21": "N21"}
 # sumber unduhan (SP atau NRT) dipilih per sensor per hari oleh firms_sumber.py dari /api/data_availability, BUKAN dari umur hari
-VERSI = 5   # v5 (28 Okt 2026): keyakinan rendah ikut, SEMUA hari diisi ulang. v4 (25 Okt 2026): lokasi unik 4 satelit (titik_unik.py), SEMUA hari diisi ulang. v3: hanya keyakinan sedang/tinggi. v1 memilih sumber dari umur hari (SP kosong dianggap nol, VIIRS hilang Jul-Agu 2026); berkas v1 diisi ulang dari MIGRASI_DARI
+VERSI = 6   # v6 (1 Jan 2027): titik kawah gunung api dibuang (titik_palsu.disaring), SEMUA hari diisi ulang; generator deck membaca versi ini. v5 (28 Okt 2026): keyakinan rendah ikut, SEMUA hari diisi ulang. v4 (25 Okt 2026): lokasi unik 4 satelit (titik_unik.py), SEMUA hari diisi ulang. v3: hanya keyakinan sedang/tinggi. v1 memilih sumber dari umur hari (SP kosong dianggap nol, VIIRS hilang Jul-Agu 2026); berkas v1 diisi ulang dari MIGRASI_DARI
 MIGRASI_DARI = "2000-01-01"   # hari >= ini dibuang saat versi berkas lama < VERSI (kini semua hari)
 CURIGA_NAS = 300   # hari kosong padahal titik nasional (musim_harian.json) >= ini = unduhan gagal, diunduh ulang
 WIB = dt.timezone(dt.timedelta(hours=7))
@@ -60,7 +60,7 @@ def tulis(jalur, data, hari_ini):
     hari = sorted(t for t in data if t <= hari_ini)[-SIMPAN:]
     kunci = lambda kel: sorted({k for t in hari for k in data[t][kel]})
     isi = {"versi": VERSI, "dibuat": dt.datetime.now(WIB).isoformat(timespec="minutes"), "hari_ini": hari_ini,
-           "catatan": "Titik panas = lokasi unik ~375 m per hari WIB dari MODIS + VIIRS S-NPP (sampai 1 Nov 2026) + NOAA-20 + NOAA-21, semua keyakinan. Hari ini belum lengkap.",
+           "catatan": "Titik panas = lokasi unik ~375 m per hari WIB dari MODIS + VIIRS S-NPP (sampai 1 Nov 2026) + NOAA-20 + NOAA-21, semua keyakinan, tanpa sumber panas tetap dan kawah gunung api. Hari ini belum lengkap.",
            "hari": hari,
            "prov": {k: [data[t]["p"].get(k, 0) for t in hari] for k in kunci("p")},
            "kab": {k: [data[t]["k"].get(k, 0) for t in hari] for k in kunci("k")}}
@@ -117,9 +117,9 @@ def perbarui(keluar, titik, k, w, ambil, bbox, hari_ini, batas):
     """batas = awal jendela 7 x 24 jam (datetime); hari WIB sesudah tanggal batas tertutup penuh oleh unduhan."""
     jalur = os.path.join(keluar, "harian30.json")
     batas_lengkap = (batas.astimezone(WIB).date() + dt.timedelta(days=1)).isoformat()
-    lama = baca(jalur)
+    lama, cadangan = baca(jalur), {}
     if lama and json.load(open(jalur)).get("versi", 1) < VERSI:
-        lama = {t: v for t, v in lama.items() if t < MIGRASI_DARI}
+        cadangan, lama = lama, {t: v for t, v in lama.items() if t < MIGRASI_DARI}   # 1 Jan 2027: FIRMS menolak S-NPP NRT lama (HTTP 400), hari itu tak bisa diisi ulang
         print(f"harian30: migrasi v1 -> v{VERSI}: hari >= {MIGRASI_DARI} diisi ulang")
     data = gabung(lama, per_hari(titik), batas_lengkap)
     kosong = curiga(data, hari_ini, nasional_harian(os.path.join(keluar, "musim_harian.json")))
@@ -129,6 +129,10 @@ def perbarui(keluar, titik, k, w, ambil, bbox, hari_ini, batas):
             data.update(isi_mundur(kosong, k, w, ambil, bbox))
         except Exception as e:
             print(f"::warning title=harian30 isi mundur::{type(e).__name__}: {FS.sensor_url(e)}; {len(kosong)} hari dicoba lagi jalan berikutnya", file=sys.stderr)
+    sisa = [t for t in kosong if t not in data and t in cadangan]
+    data.update({t: cadangan[t] for t in sisa})   # hitungan lama lebih baik daripada hari bolong
+    if sisa:
+        print(f"harian30: {len(sisa)} hari tak bisa diisi ulang, memakai hitungan versi lama ({sisa[0]} s.d. {sisa[-1]})")
     isi = tulis(jalur, data, hari_ini)
     print(f"harian30: {len(isi['hari'])} hari, {len(isi['prov'])} provinsi, {len(isi['kab'])} kab/kota")
 
@@ -218,6 +222,13 @@ def uji():
         tulis(j, g, "2026-10-13")
         assert baca(j)["2026-10-01"]["p"]["62"] == 9
         assert json.load(open(j))["hari"][-1] == "2026-10-13"
+    with tempfile.TemporaryDirectory() as d:   # migrasi versi dengan FIRMS mati: hari lama tidak hilang
+        j = os.path.join(d, "harian30.json")
+        tulis(j, {"2026-10-08": {"p": {"62": 7}, "k": {}}}, "2026-10-13")
+        x = json.load(open(j)); x["versi"] = VERSI - 1; json.dump(x, open(j, "w"))
+        def mati(u): raise RuntimeError("HTTP 400")
+        perbarui(d, [], "K", None, mati, "b", "2026-10-13", dt.datetime(2026, 10, 9, tzinfo=dt.timezone.utc))
+        assert baca(j)["2026-10-08"]["p"] == {"62": 7} and json.load(open(j))["versi"] == VERSI
     # hari kosong padahal nasional besar = curiga; kosong dengan nasional kecil = nol sungguhan; tak ada = curiga
     ds = {"2026-10-10": {"p": {}, "k": {}}, "2026-10-11": {"p": {}, "k": {}}, "2026-10-12": {"p": {"62": 1}, "k": {}}}
     c = curiga(ds, "2026-10-13", {"2026-10-10": 5000, "2026-10-11": 40})
