@@ -142,17 +142,21 @@ def satu(st, hari_ini):
             "puncak": puncak, "deret": deret, "tertinggi_4h_cm": max(ting) if ting else None, "p90_harian_cm": p90, "hari_di_atas": hari_di, "di_atas_biasa": di_atas}
 
 
+def periksa_stasiun(s):
+    assert s["id"] and -12 < s["lat"] < 8 and 94 < s["lon"] < 142, s["id"]
+    assert s["puncak"] and all(p["jenis"] in ("tinggi", "rendah") and isinstance(p["cm"], int) for p in s["puncak"]), s["id"]
+    d = s["deret"]
+    assert d and d["langkah_menit"] == 60 and len(d["cm"]) >= 24, f"{s['id']}: deret per jam kurang dari 24 jam"
+    assert all(-1000 < c < 1000 for c in d["cm"]), s["id"]
+    assert s["di_atas_biasa"] in (True, False, None)
+    assert not s["di_atas_biasa"] or s["p90_harian_cm"] is not None, s["id"]
+
+
 def periksa(o):
     """Kontrak keluaran; AssertionError bila rusak."""
     assert o["sumber"] and o["dibuat"] and o["stasiun"], "kosong"
     for s in o["stasiun"]:
-        assert s["id"] and -12 < s["lat"] < 8 and 94 < s["lon"] < 142, s["id"]
-        assert s["puncak"] and all(p["jenis"] in ("tinggi", "rendah") and isinstance(p["cm"], int) for p in s["puncak"]), s["id"]
-        d = s["deret"]
-        assert d and d["langkah_menit"] == 60 and len(d["cm"]) >= 24, s["id"]
-        assert all(-1000 < c < 1000 for c in d["cm"]), s["id"]
-        assert s["di_atas_biasa"] in (True, False, None)
-        assert not s["di_atas_biasa"] or s["p90_harian_cm"] is not None, s["id"]
+        periksa_stasiun(s)
 
 
 def main():
@@ -161,7 +165,9 @@ def main():
     hasil, gagal = [], 0
     for st in meta:
         try:
-            hasil.append(satu(st, hari_ini))
+            s = satu(st, hari_ini)
+            periksa_stasiun(s)   # satu stasiun tanpa data tahun baru (1 Jan 2027: Probolinggo) dilewati, bukan membatalkan 73 lainnya
+            hasil.append(s)
         except Exception as e:
             gagal += 1
             print(f"  lewati {st.get('Lokasi')}: {e}", file=sys.stderr)
