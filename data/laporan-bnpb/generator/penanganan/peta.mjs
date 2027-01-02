@@ -25,7 +25,9 @@ for (const f of g.features) {
   }
   d[f.properties.kode] = s;
 }
-const rows = Object.entries(A).map(([k, o]) => ({k, t: o.hot[I] || 0})).filter(r => r.t > 0).sort((a, b) => b.t - a.t);
+// param urut (penanganan.py): kunci angka JSON selalu terurut kode di JS, jadi urutan provinsi berhotspot seri diambil dari param supaya sama dengan tabel
+const URUT = (fs.existsSync('param.json') && JSON.parse(fs.readFileSync('param.json')).urut) || [], ke = k => URUT.indexOf(k);
+const rows = Object.entries(A).map(([k, o]) => ({k, t: o.hot[I] || 0})).filter(r => r.t > 0).sort((a, b) => b.t - a.t || ke(a.k) - ke(b.k));
 // PETA_CHOROPLETH=1 (pemilik 10 Nov 2026: "pakai chloropleth, jangan bubble, fontnya agak gedein"): provinsi diwarnai kelas jumlah hotspot, tanpa lingkaran.
 // Ambang tetap supaya warna antarhari sebanding; kelas dan warnanya sama dengan legenda di tambah_peta.py.
 const CHORO = process.env.PETA_CHOROPLETH === '1';

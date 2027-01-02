@@ -64,6 +64,9 @@ def bangun(D, jam, bmkg, out, operasi=None, ha_utuh=False, belum_kini=False, lua
     # kalau ini jebol, satuan salah satu kolom berubah tanpa yang lain ikut (mis. firespot kembali dihitung per cluster)
     langgar = [(k, i, o['fs'][i], o['hot'][i]) for k, o in prov.items() for i in range(4) if o['fs'][i] > o['hot'][i]]
     assert not langgar, f'firespot melebihi hotspot di (prov, kolom, fs, hot): {langgar[:8]}'
+    # 1 Jan 2027: hotspot seri (empat provinsi 2 titik) dulu diurutkan menurut kode provinsi. Urutan dict ini dipakai semua peringkat (tabel, slide peta;
+    # peta.mjs lewat param urut): hotspot, firespot, belum padam, luas terbakar, baru kode provinsi.
+    prov = dict(sorted(prov.items(), key=lambda x: (*(-x[1][m][3] for m in ('hot', 'fs', 'belum', 'luas')), x[0])))
     for f in ('angka.json', 'angka_nasional.json'):
         json.dump({'hari': a['hari'], 'prov': prov, 'faktor': a['faktor'], 'metode': 'generator/satelit.py ' + a['cutoff']}, open(os.path.join(kerja, f), 'w'))
     top6 = sorted(prov, key=lambda k: -prov[k]['hot'][3])[:6]
@@ -72,7 +75,7 @@ def bangun(D, jam, bmkg, out, operasi=None, ha_utuh=False, belum_kini=False, lua
         sys.exit(f'6 provinsi teratas {top6} memuat provinsi tanpa baris/logo di templat: {tanpa}. Taruh lambang provinsinya di penanganan/logo/<kode>.png (PNG transparan, contoh logo/53.png); barisnya disalin dari baris Kaltim.')
     hb = lambda d: f'{d.day} {bnpb.BULAN[d.month - 1][:3]}'
     json.dump({'cutoff': f'{hb(D)} {D.year}, {jam.replace(":", ".")} WIB', 'kolom': [hb(D - dt.timedelta(days=i)) for i in (2, 1, 0)], 'hari': str(D.day),
-               'padam_dari': hb(D - dt.timedelta(days=3 if ha_utuh and not luas_00 else 2)), 'bulan': bnpb.BULAN[D.month - 1], 'bln': bnpb.BULAN[D.month - 1][:3],
+               'padam_dari': hb(D - dt.timedelta(days=3 if ha_utuh and not luas_00 else 2)), 'bulan': bnpb.BULAN[D.month - 1], 'bln': bnpb.BULAN[D.month - 1][:3], 'tahun': str(D.year), 'urut': list(prov),
                **(param_ha(D, hb, belum_kini, luas_00) if ha_utuh else {})},
               open(os.path.join(kerja, 'param.json'), 'w'))
     P = os.path.join(SINI, 'penanganan')

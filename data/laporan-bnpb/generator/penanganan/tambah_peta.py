@@ -11,6 +11,7 @@ NASJ = AJ.get('nasional') or {}   # PB-58: angka nasional laporan sumber (sama d
 NAMA = {k: v['nama'] for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'public', 'data', 'laporan.json')))['prov'].items()}
 I, IP = 3, 2
 PAR = json.load(open('param.json'))
+TAHUN = PAR.get('tahun', '2026')   # judul dulu tertulis tetap 2026 (ketahuan 1 Jan 2027)
 LBL_HA, LBL_LUAS = PAR.get('ha_lbl'), PAR.get('luas_lbl')   # luas (& belum padam) = hari utuh terakhir (penanganan.py ha_utuh, belum_kini)
 def bul(v): return int(math.floor(v + 0.5))
 def f0(v): return f"{bul(v):,}".replace(',', '.')
@@ -36,13 +37,16 @@ out = []
 for b in keep:
     t = ''.join(re.findall(r'<a:t>([^<]*)</a:t>', b))
     if t.startswith('Penanganan dan Pengendalian'):
-        b = settexts(b, [('Peta Status Banjir, Longsor dan Rob 2026' if JENIS == 'banjir' else esc(PRF['judul_peta'])) if BANJIR
-                         else 'Peta Hotspot untuk Pengendalian dan Penanganan Karhutla 2026'])
+        b = settexts(b, [(f'Peta Status Banjir, Longsor dan Rob {TAHUN}' if JENIS == 'banjir' else esc(PRF['judul_peta'].replace('2026', TAHUN))) if BANJIR
+                         else f'Peta Hotspot untuk Pengendalian dan Penanganan Karhutla {TAHUN}'])
     elif t.startswith(('5 provinsi', '6 provinsi')):
         runs = re.findall(r'<a:r>.*?</a:r>', b, re.S)
         oranye = re.search(r'<a:rPr.*?</a:rPr>', runs[0], re.S).group(0); biasa = re.search(r'<a:rPr.*?</a:rPr>', runs[1], re.S).group(0)
         SUB = [('Terbanyak di ', 0), (NAMA[top], 1), (' (', 0), (f'{f0(A[top]["hot"][I])} titik', 1), ('). Total: ', 0), (f'{f0(HOT)} titik', 1),
                (', ', 0), (f'{f0(LUAS)} ha', 1), (' terbakar' + (f' ({LBL_LUAS})' if LBL_LUAS else '') + ', ', 0), (f'{f0(BEL)} ha', 1), (' belum padam' + (f' ({LBL_HA})' if LBL_HA else ''), 0)]
+        seri = [k for k in ada if A[k]['hot'][I] == A[top]['hot'][I]] if not BANJIR else []
+        if len(seri) > 1:   # 1 Jan 2027: empat provinsi sama-sama 2 titik, tidak ada satu provinsi yang "terbanyak"
+            SUB[1:5] = [(f'{len(seri)} provinsi', 1), (' (masing-masing ', 0), SUB[3], SUB[4]]
         if JENIS == 'banjir':   # terpapar dalam ribu jiwa (penanganan_banjir.py); rob: titik pantau BMKG; satu provinsi tanpa titik pantau tidak ikut jumlah (nol)
             SUB = [('Terbanyak di ', 0), (NAMA[top], 1), (' (', 0), (f'{f0(nol(A[top]["hot"][I]))} kecamatan', 1), ('); total ', 0),
                    (f'{f0(HOT)} kecamatan', 1), (' banjir, ', 0), (f'{f0(FS)}', 1), (' longsor, ', 0), (f'{f0(BEL)} ribu jiwa', 1), (' terpapar', 0)]   # rob di kotak; kalimat penuh menabrak pil CUT OFF

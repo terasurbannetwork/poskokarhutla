@@ -19,7 +19,7 @@ for i, k in enumerate(P6):
             v, p = tampil(g, nol(A[k][g][j + 1])), tampil(g, nol(A[k][g][j]))
             lab = [t for (gx, gy, cx, cy), t in sh if gx == x and cy == 164592 and T0 + i * PB <= gy < T0 + (i + 1) * PB]
             arr = [t for (gx, gy, cx, cy), t in sh if gx == x and cy == 128016 and T0 + i * PB <= gy < T0 + (i + 1) * PB]
-            q = None if not p else bul((v - p) / p * 100)
+            q = None if not p else (1 if v > p else -1) * bul(abs(v - p) / p * 100)
             ea = '' if kos or g in TANPA_PANAH or q is None and v else '0%' if not q else (f'▲{f0(q)}%' if q > 0 else f'▼{f0(-q)}%')
             if lab == ['–' if kos else teks(g, v)] and arr == [ea]: ok += 1
             else: bad += 1; print('BEDA', k, g, j, lab, arr, teks(g, v), ea)

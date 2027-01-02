@@ -116,6 +116,7 @@ PITA = 5                                   # derajat bujur per pita deteksi cela
 CELAH_NAS = 0.6                            # S-NPP nasional < 0,6 x (porsi x titik N20+N21)
 CELAH_HILANG = 0.1                         # satu satelit di satu pita bujur <= 0,1 x yang diharapkan (S-NPP: porsi x N20+N21; N20/N21: satelit lainnya)
 CELAH_MIN = 100                            # titik harapan minimal supaya dinilai (hari api sedikit tak berisik)
+NAS_MIN = 10                               # bobot(): satelit lain minimal sekian titik n/h nasional supaya 0 titik satu satelit dibaca hilang satu Indonesia
 JEDA = 0.4                                 # detik antar panggilan FIRMS
 
 
@@ -328,7 +329,14 @@ def anjlok(a, b):
 
 def bobot(h):
     """{pita: [bobot N20, bobot N21]} ha per titik untuk hari WIB h. Pita normal: (F20 / 2, F21 / 2). Pita tempat satu satelit hilang (anjlok(): 0 titik n/h): satelit yang ada
-    dipakai SAJA dengan bobot penuh ([F20, 0] atau [0, F21]); satelit yang hilang dibobot 0. Pita tanpa catatan (laut/luar) dan pita lain: NORMAL (.get(pita, NORMAL))."""
+    dipakai SAJA dengan bobot penuh ([F20, 0] atau [0, F21]); satelit yang hilang dibobot 0. Pita tanpa catatan (laut/luar) dan pita lain: NORMAL (.get(pita, NORMAL)).
+    Satelit hilang SATU INDONESIA (0 titik n/h nasional, satelit lain >= NAS_MIN): semua pita satelit yang ada saja, bobot penuh, kunci "*" = bawaan pita tanpa catatan.
+    21 Des 2026: NOAA-20 NRT tak ada di FIRMS sejak 20 Des (data_availability berhenti 19 Des); musim sepi, tiap pita < CELAH_MIN, jadi anjlok() per pita diam dan
+    NOAA-21 dibobot F21/2: luas dan padam terpotong separuh. Aturan satu satelit bobot penuh sama dengan keputusan pemilik 31 Okt 2026 (belum_kini)."""
+    a, b = sum(v[1] for v in h["bd"].values()), sum(v[2] for v in h["bd"].values())
+    nas = "N20" if a == 0 and b >= NAS_MIN else "N21" if b == 0 and a >= NAS_MIN else None
+    if nas:
+        return {"*": [0.0, F21] if nas == "N20" else [F20, 0.0]}
     out = {}
     for pita, v in h["bd"].items():
         x = anjlok(v[1], v[2])
@@ -338,7 +346,7 @@ def bobot(h):
 
 def bw(w, c, s):
     """Bobot ha titik di sel c dari satelit s (0 = N20, 1 = N21) menurut bobot() hari itu."""
-    return w.get(pita_sel(c), NORMAL)[s]
+    return w.get(pita_sel(c), w.get("*", NORMAL))[s]
 
 
 def _ha(titik, w):
@@ -1132,8 +1140,14 @@ def uji_sintetis():
     # satelit anjlok PER PITA BUJUR (bd per pita 5 derajat): pita yang satu satelitnya 0 titik (dan yang lain >= CELAH_MIN) memakai satelit yang ada
     # saja, bobot penuh (F20 / F21, tanpa dibagi 2), satelit yang hilang dibobot 0; pita normal (termasuk rasio rendah tetapi bukan nol = tepi sapuan) tetap /2; pita lain tak terpengaruh. c3, c4 jatuh di pita "0".
     ada = lambda n20, n21, pita="0": {pita: [0, n20, n21]}
-    assert bobot(H({}, [], [], ada(CELAH_MIN, 0)))["0"] == [F20, 0.0] and bobot(H({}, [], [], ada(0, CELAH_MIN)))["0"] == [0.0, F21]
-    assert bobot(H({}, [], [], ada(CELAH_MIN, 1)))["0"] == NORMAL and bobot(H({}, [], [], ada(CELAH_MIN - 1, 0)))["0"] == NORMAL and bobot(H({}, [], [])) == {}
+    lain = lambda n20, n21: {"0": [0, n20, n21], "100": [0, 500, 500]}   # pita lain berisi kedua satelit: bukan hilang satu Indonesia
+    assert bobot(H({}, [], [], lain(CELAH_MIN, 0)))["0"] == [F20, 0.0] and bobot(H({}, [], [], lain(0, CELAH_MIN)))["0"] == [0.0, F21]
+    assert bobot(H({}, [], [], lain(CELAH_MIN, 0)))["100"] == NORMAL
+    assert bobot(H({}, [], [], ada(CELAH_MIN, 1)))["0"] == NORMAL and bobot(H({}, [], [], {"0": [0, 50, 0], "5": [0, 40, 1]}))["0"] == NORMAL and bobot(H({}, [], [])) == {}
+    # satelit hilang satu Indonesia (21 Des 2026, NOAA-20): pita sepi pun memakai satelit yang ada saja, bobot penuh; di bawah NAS_MIN tetap normal
+    w = bobot(H({}, [], [], {"0": [0, 0, 40], "5": [0, 0, 30]}))
+    assert bw(w, sel(113.0, -2.0), 1) == F21 and bw(w, sel(113.0, -2.0), 0) == 0.0 and bw(w, sel(1.0, -2.0), 1) == F21, w
+    assert bobot(H({}, [], [], {"0": [0, 60, 0]}))["*"] == [F20, 0.0] and bobot(H({}, [], [], {"0": [0, 0, NAS_MIN - 1]})) == {"0": NORMAL}
     assert bobot(H({}, [], [], ada(6498, 864, "110")))["110"] == NORMAL, "24 Okt 2026 pita 110: N21 864 vs N20 6.498 (rasio 0,13) = tepi sapuan, bukan hilang: tetap /2"
     assert bobot(H({}, [], [], ada(7543, 6079, "110")))["110"] == NORMAL and bobot(H({}, [], [], ada(6039, 8513, "110")))["110"] == NORMAL, "22 dan 23 Okt pita 110 normal"
     assert anjlok(1000, 0) == "N21" and anjlok(1000, 1) is None and anjlok(0, 1000) == "N20" and anjlok(50, 0) is None and anjlok(100, 0) == "N21", "hanya 0 titik; pita sepi (< CELAH_MIN) tak dinilai"
@@ -1141,7 +1155,7 @@ def uji_sintetis():
     hn = lambda bd: H({"62": 2}, [(c3, t0 + 600, "62"), (c4, t0 + 600, "62")], [0, 0], bd)
     assert abs(hitung({d - 2 * HARI: h0, d - HARI: h1, d: hn(ada(CELAH_MIN, 0))}, d)["62"][1] - 2 * F20) < 1e-9, "N21 hilang di pita: dua titik N20 x F20 penuh"
     assert abs(hitung({d - 2 * HARI: h0, d - HARI: h1, d: hn(ada(CELAH_MIN, 5 * CELAH_MIN))}, d)["62"][1] - 2 * F20 / 2) < 1e-9, "dua satelit ada: dibagi 2"
-    assert abs(hitung({d - 2 * HARI: h0, d - HARI: h1, d: hn(ada(CELAH_MIN, 0, "110"))}, d)["62"][1] - 2 * F20 / 2) < 1e-9, "hilang di pita lain: pita ini tetap dibagi 2"
+    assert abs(hitung({d - 2 * HARI: h0, d - HARI: h1, d: hn({"110": [0, CELAH_MIN, 0], "0": [0, 3, 3]})}, d)["62"][1] - 2 * F20 / 2) < 1e-9, "hilang di pita lain: pita ini tetap dibagi 2"
     hs = hn(ada(0, CELAH_MIN)); hs["sat"] = [1, 0]   # N20 hilang di pita ini: titik N20 bobot 0, titik N21 bobot F21 penuh
     assert abs(hitung({d - 2 * HARI: h0, d - HARI: h1, d: hs}, d)["62"][1] - F21) < 1e-9
     # jendela belum tepat 12-36 jam
@@ -1420,10 +1434,10 @@ def uji_deck():
             if hasil > mentah[(t, k)]:
                 salah.append(f"{t} {k} lokasi unik {hasil} > deteksi mentah {mentah[(t, k)]}")
             selisih += ref_v - hasil   # selisih terhadap deck (informasi saja: deck titik mentah 3 satelit semua keyakinan)
-        assert all((v == NORMAL) == (anjlok(hd[x]["bd"][k][1], hd[x]["bd"][k][2]) is None) for x in (d, d - 2 * HARI) for k, v in bobot(hd[x]).items()), f"{t}: bobot per pita menyimpang dari anjlok()"
+        assert all((v == NORMAL) == (anjlok(hd[x]["bd"][k][1], hd[x]["bd"][k][2]) is None) for x in (d, d - 2 * HARI) for k, v in bobot(hd[x]).items() if k != "*"), f"{t}: bobot per pita menyimpang dari anjlok()"
         mandiri, W = defaultdict(float), bobot(hd[d])   # luas mandiri dari det/sat dengan bobot per pita (pita anjlok: satelit yang ada saja)
         for (c, m, p), sa in zip(hd[d]["det"], hd[d]["sat"]):
-            mandiri[p] += W.get(pita_sel(c), NORMAL)[sa]
+            mandiri[p] += bw(W, c, sa)
         for k, v in mandiri.items():
             if k:
                 assert abs(baru[t][k][1] - v) < 1e-6, (t, k, baru[t][k][1], v)

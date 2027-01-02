@@ -202,6 +202,9 @@ def utama():
                          file=sys.stderr)
         else: print('lintasan siang FIRMS lengkap s.d.', JAM)
     if not FIRMS_SAJA:   # 19 Des 2026 pemilik: semua kawah keluar; website masih menghitungnya, jadi kolom hari lampau dikoreksi sesudah lintasan siang ditunggu (5 hari: luas kolom pertama = D-4)
+        # 20 Des 2026: jalan.py salinan pola 191226 menyaring CSV sendiri, jadi selisih_kawah() nol dan kolom hari lampau tetap berisi kawah.
+        if getattr(satelit.csv_hari, '__module__', None) != 'satelit':
+            sys.exit('satelit.csv_hari ditambal pemanggil: saringan kawah sudah di generator, jangan saring CSV di jalan.py (koreksi kawah website jadi nol)')
         kw = satelit.selisih_kawah(D, JAM, 5)
         H, P = satelit.kurangi_kawah(H, kw), satelit.kurangi_kawah(P, kw)
         print('kawah dikeluarkan dari angka website:', {d: {k: {m: round(v, 1) for m, v in s.items()} for k, s in x.items()} for d, x in sorted(kw.items())})
@@ -244,7 +247,8 @@ def utama():
                 for m in ('luas', 'padam'): o[m][i] = pk[m][j] or 0
         return a
 
-    TOP6 = set(sorted(SEGAR['prov'], key=lambda k: -SEGAR['prov'][k]['hot'][iS])[:6])
+    hot_d = {k: o['hot'][iS] for k, o in SEGAR['prov'].items()}   # semua yang seri dengan peringkat 6 ikut: urutan akhirnya di penanganan.bangun (1 Jan 2027)
+    TOP6 = {k for k, v in hot_d.items() if v >= sorted(hot_d.values(), reverse=True)[:6][-1]}
     asli_grid = cuaca_riwayat.H.grid_darat
     cuaca_riwayat.H.grid_darat = lambda w: [x for x in asli_grid(w) if x[2] in TOP6]   # cuaca cukup sel 6 provinsi tabel (31 Okt pemilik: "ambil secukupnya")
     # situs: cuaca hanya untuk pil hari laporan (1 hari). firms (bot: `hitung`): firespot_hari.seri menghitung 3 hari ke belakang dan

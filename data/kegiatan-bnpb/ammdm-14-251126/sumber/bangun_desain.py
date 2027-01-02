@@ -297,7 +297,7 @@ def sampul(N):
         size=11.5, sesudah=14, color=TEKS2)
     q = N.p(sesudah=14); p_border(q, "bottom", GARIS, 8, 1)
     N.p("Disampaikan oleh", size=9.5, sesudah=2, color=TEKS2)
-    N.p("Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han)", size=12, sesudah=0, bold=True, color=NAVY)
+    N.p("Letnan Jenderal TNI Dr. Kristomei Sianturi, S.Sos., M.Si. (Han)", size=12, sesudah=0, bold=True, color=NAVY)
     N.p("Kepala Badan Nasional Penanggulangan Bencana", size=10.5, sesudah=16, color=TEKS2)
     # lencana tanggal: sel navy berjarak dalam rata, aksen oranye di kiri
     t = N.d.add_table(rows=1, cols=1); tbl_borders(t, sisi=()); margin_sel(t, atas=90, kiri=200)

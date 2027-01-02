@@ -47,10 +47,13 @@ Rincian lama ada di `bnpb/references/keputusan-pemilik.md` dan `selera-pemilik.m
 - Tinggi kotak daftar mengikuti isinya dengan jarak antarentri seragam. Dasar kartu terakhir di kolom kiri dan kanan sejajar.
 - Teks lebih dari dua baris rata kanan-kiri; satu atau dua baris rata kiri.
 - Legenda peta dan legenda warna rata tengah.
+- Peta multipanel: ruang panel ikut kepadatan. Zona dengan kejadian terbanyak di atas dan paling besar, bukan zona yang wilayahnya paling luas (pemilik 20 Des 2026: "itu space gede buat yang lebih padet"). Laporan harian: otomatis di `rincian.py` sejak folder 2026-12-20.
 - Ringkasan tidak berupa tiga kotak seragam. Slide yang berpasangan ditaruh berurutan dengan baris yang sama.
 - Kolom usulan atau status di tabel paling kanan.
 - Logo KRIS di tiap slide, logo BerAKHLAK tidak dipakai. Pengecualian: deck sidang disertasi tanpa KRIS.
 - Ikon pesawat kertas tidak dipakai karena terbaca sebagai pedang.
+- Slide OMC di laporan harian, semua provinsi dengan susunan sama (pemilik 22 Des 2026): kiri penyemaian (armada, bahan semai, tabel sorti), kanan peta dan cuaca (peta wilayah atau jalur semai, evaluasi atau observasi, prediksi dan hujan). Angka utama cuaca di kotak oranye, butirnya pil berikon, bukan kalimat polos. Bagian cuaca tidak boleh menyisakan ruang kosong.
+- Pembaruan 1 Jan 2027: evaluasi OMC pindah ke kiri (satu pita pola laporan 18 sampai 21 Des: ikon hujan, baris pil dan kalimat, kartu persen oranye di kanan; tinggi pita sama di semua slide OMC. Asal persen wajib tertulis (pil "Alat lapangan" atau "Satelit GSMaP"); Prediksi dan Aktual dalam mm tampil di samping kartu persen bila laporannya memuat angkanya, wajib untuk evaluasi satelit.), tabel hujan per daerah sasaran tetap ada di bawah peta, bahan semai ringkas. Isi dan komponennya sama di semua daerah; contoh kode `data/laporan-bnpb/harian/2027-01/2027-01-01/omc_buat.py`.
 
 **Kalimat**
 - Kalimat lengkap dan aktif dengan pelaku jelas. Bukan "diusulkan" atau "terpusat", bukan frasa menggantung.
@@ -59,11 +62,12 @@ Rincian lama ada di `bnpb/references/keputusan-pemilik.md` dan `selera-pemilik.m
 - Peringkat memakai ambang yang bisa dijelaskan ("10 kejadian atau lebih"), bukan potongan N teratas.
 - Satuan ditulis `Judul (Satuan)`. Pembandingnya setara. Tanpa kata "lawan".
 - Baris Sumber hanya sumber dan tanggal.
-- Nama dan gelar Kepala BNPB: Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han).
+- Nama dan gelar Kepala BNPB: Letnan Jenderal TNI Dr. Kristomei Sianturi, S.Sos., M.Si. (Han).
 
 **Paparan per provinsi**
 - Tanpa subjudul di bawah judul slide dan tanpa pil "Jakarta, tanggal" di sampul.
 - Tulis "prakiraan banjir Siaga", bukan "Siaga" saja.
+- Isi paparan adalah data yang benar, langsung dipaparkan. Jangan memuat catatan kerja: perbandingan angka antarsumber, "perlu dipastikan", "menunggu data", hitungan kurang atau cukup buatan sendiri. Hal yang belum pasti dilapor di chat (pemilik 1 Jan 2027). Judul bagian "Riwayat Bencana", bukan "Perulangan Bencana".
 - Bagian daerah dibuka slide kejadian di kabupaten mana (lokasi dan dampak), baru pengungsi dan kebutuhan, bantuan, lalu langkah. Jangan langsung tabel pengungsi.
 - Semua pil satu tabel berikon dan seragam, termasuk "Normal". Labelnya jelas artinya ("Belum tercatat tiba", bukan "Perlu dipastikan").
 - Tabel permohonan dan barang tiba: kolom Permohonan dulu, baru Tiba. Informasi kunci di sel tabel yang panjang ditebalkan.
@@ -76,6 +80,7 @@ Rincian lama ada di `bnpb/references/keputusan-pemilik.md` dan `selera-pemilik.m
 - Kartu yang sejajar memakai ukuran huruf dan tinggi yang sama.
 - Perbaiki kotak sesak dengan memendekkan kalimat atau mengubah ukuran kotak, bukan dengan mengecilkan huruf di bawah 10 pt.
 - "Desainnya udah bagus, isinya dilengkapi" berarti tata letak tetap dan isi ditambah. "Fusion" berarti isi dua versi digabung dan diperiksa ke bahan sumber, sedangkan desain yang sekarang dipertahankan.
+- Slide padat teks: tebalkan satu frasa kunci per butir (navy), hasil atau keputusan diberi oranye; jangan menebalkan sekalimat penuh (pemilik 29 Des 2026).
 - Kit portabel untuk membuat deck di luar repo ini ada di `D:\Project\Work\BNPB\kit-deck` (zip `kit-deck.zip`). Koreksi selera baru ditulis juga ke `references/selera.md` di kit itu.
 
 **Berkas**

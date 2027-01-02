@@ -47,7 +47,7 @@ def setcol_fill(b, c): return re.sub(r'(<p:spPr>.*?<a:solidFill><a:srgbClr val="
 NAIK, TURUN, ABU = 'D9600B', '2F86D1', 'A9B4C2'
 def banding(cur, prev):
     if not prev: return ('', ABU, ABU) if cur else ('0%', '6B7280', ABU)
-    p = bul((cur - prev) / prev * 100)
+    x = (cur - prev) / prev * 100; p = bul(x) if x > 0 else -bul(-x)   # setengah menjauhi nol: 8 ke 5 = turun 38%, bukan 37% (1 Jan 2027)
     if p > 0: return (f'▲{f0(p)}%', NAIK, NAIK)
     if p < 0: return (f'▼{f0(-p)}%', TURUN, TURUN)
     return ('0%', '6B7280', ABU)
@@ -316,6 +316,7 @@ else:
         j = s.index(a, s.index(jangkar)); return s[:j] + b + s[j + len(a):]
     s1 = rep_sesudah(s1, 'per Tanggal ', '<a:t>21</a:t>', '<a:t>@hari@</a:t>'); s1 = rep_sesudah(s1, 'padam pada </a:t>', '<a:t>20</a:t>', '<a:t>@harisub@</a:t>')
     s1 = s1.replace('<a:t>@hari@</a:t>', f'<a:t>{PAR["hari"]}</a:t>').replace('<a:t>@harisub@</a:t>', f'<a:t>{PAR.get("hari_ha", PAR["hari"])}</a:t>')
+    if PAR.get('tahun'): s1 = rep(s1, '<a:t>2026</a:t>', f'<a:t>{PAR["tahun"]}</a:t>')   # tahun judul; dulu ikut templat (ketahuan 1 Jan 2027)
     s1 = rep(s1, '<a:t> Oktober </a:t>', f'<a:t> {PAR["bulan"]} </a:t>')   # bulan judul   # subjudul: '... telah padam pada 21 Okt'
     for a in (' teratas; ±', ') dari ±', ' Okt, belum padam ±'):   # ± templat (hitam) dibuang; ± ikut angka oranye di atas
         s1 = rep(s1, f'<a:t>{a}</a:t>', f'<a:t>{a[:-1]}</a:t>')

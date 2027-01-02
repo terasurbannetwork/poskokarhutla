@@ -29,11 +29,11 @@ Berlaku untuk Claude, Codex, Antigravity (agy), dan alat lain, di komputer siapa
 
 - Kalimat lengkap dan aktif dengan pelaku jelas, sesuai EYD V. Label pendek boleh berupa frasa benda.
 - Pembaca datang dari banyak bidang: pimpinan, BPBD, akademisi, IT. Tiap angka disertai asalnya. Jangan menyederhanakan sampai kehilangan ketepatan.
-- Tanpa singkatan atau istilah ciptaan sendiri. Istilah Inggris dipakai bila lebih jelas (hotspot, rapid assessment, confidence, run-up). Frasa dinas yang lazim (dalam rangka, adapun, oleh karena itu) boleh.
+- Tanpa singkatan atau istilah ciptaan sendiri. Istilah Inggris dipakai bila lebih jelas (hotspot, rapid assessment, confidence, run-up, end to end). Istilah Inggris yang lazim jangan dipaksa jadi Indonesia: "end to end", bukan "ujung ke ujung" (22 Des 2026). Frasa dinas yang lazim (dalam rangka, adapun, oleh karena itu) boleh.
 - Dokumen untuk pimpinan tidak memuat nama berkas kode, jalur folder, atau rute halaman. Istilah teknis bidang seperti AUC dan FWI boleh.
 - Judul tidak bernada menyalahkan. Peringkat memakai ambang yang bisa dijelaskan, bukan N teratas.
 - Slide pembanding: sebut "Centurisk" dan "Dalops", tanpa kata "lawan", satuan `Judul (Satuan)`, dan bandingkan hal yang setara.
-- Nama Kepala BNPB: Letnan Jenderal TNI Kristomei Sianturi, S.Sos., M.Si. (Han).
+- Nama Kepala BNPB: Letnan Jenderal TNI Dr. Kristomei Sianturi, S.Sos., M.Si. (Han).
 - Draf pesan WhatsApp memakai format WA (`*tebal*`) di dalam blok kode. Revisi berlaku untuk semua penerima.
 
 ## 4. Tampilan

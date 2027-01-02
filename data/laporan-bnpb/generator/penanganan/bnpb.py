@@ -117,7 +117,7 @@ def ganti_tabel(s, lib, top6, bm):
             # 2 Nov 2026 (klarifikasi pemilik "HUJAN SEDANG"): kelas resmi BMKG dari hujan model 24 jam, angka mm ikut tampil supaya
             # gerimis model 1-3 mm tidak terbaca sebagai hujan berarti
             import pil_sendiri
-            v = bm['mm'].get(k, 0.0); kl = pil_sendiri.kelas_hujan(v)
+            v = bm['mm'].get(k, 0.0); kl = pil_sendiri.kelas_hujan(round(v) if v >= 10 else v)   # kelas dari angka yang tampil: 19,6 dan 20,1 sama-sama 20 MM (1 Jan 2027)
             mm = f'{v:.1f}'.replace('.', ',') if v < 10 else f'{round(v)}'
             s = pasang(s, lib, X_CU, y, 'hujan' if kl else 'angin' if a else 'cerah',
                        # pil selebar "HUJAN SEDANG": ikon awan hujan sudah berkata "hujan", jadi teks = kelas + mm ("RINGAN 2,1 MM")
@@ -202,6 +202,7 @@ def ganti_operasi(s, op):
     # Pemilik 20 Nov 2026 ("Buang panelnya"): armada kosong = panel ARMADA UDARA dibuang (tanpa_panel_armada, sesudah tanpa_kartu_personel);
     # dulu jatuh ke "max() iterable argument is empty" di armada(). Armada DAN OMC kosong = slide ini tidak dibangun (penanganan_otomatis).
     if not any(p + w for _, p, w in ARMADA): ARMADA = []
+    s = s.replace('<a:t>2026</a:t>', f'<a:t>{D.year}</a:t>', 1)   # tahun judul (1 Jan 2027)
     s = teks(s, '21', 'TGL#'); s = teks(s, ' Oktober ', f' {BULAN[D.month - 1]} ')   # penanda: hari 15 atau 36 bentrok dengan angka patroli/WB templat (15 Nov 2026)   # judul templat 211026: data per tanggal D
     # personel (per provinsi dan per instansi) tidak diganti: templat sudah memuat angka WA 21 s.d. 26 Okt; WA tak memuat rincian instansi
     pendek = {'Kalimantan Tengah': 'Kalteng', 'Riau': 'Riau', 'Kalimantan Barat': 'Kalbar', 'Sumatera Selatan': 'Sumsel', 'Kalimantan Selatan': 'Kalsel', 'Jambi': 'Jambi'}
