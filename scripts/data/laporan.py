@@ -155,11 +155,12 @@ def gabung(arsip, hari, out, konteks, tertua):
         ctx[d] = max(konteks.get(d, -1) if d in baru_h else -1, lama_ctx.get(d, -1))
     hasil = {}
     for k in set(out) | set(lama):
-        n, o = out.get(k), lama.get(k)
+        # wilayah di arsip tanpa titik di jendela baru = 0 di hari jendela, bukan nilai arsip (nasional sudah memakai hitungan baru; 1 Jan 2027: titik kawah Merapi dibuang, DIY bertahan 2 titik)
+        n, o = out.get(k) or {f: [0] * len(baru_h) for f in ("titik", "luas", "baru", "dampak")}, lama.get(k)
         r = {"titik": [], "luas": [], "baru": [], "dampak": []}
         for d in semua:
             ada_l = o is not None and d in lama_h
-            ada_b = n is not None and d in baru_h
+            ada_b = d in baru_h
             pakai_lama = ada_l and (not ada_b or d == tertua or d not in baru_h)
             for f in ("titik", "luas"):
                 r[f].append(o[f][lama_h.index(d)] if pakai_lama else (n[f][baru_h.index(d)] if ada_b else 0))
@@ -735,6 +736,11 @@ def uji():
     assert mg[KUNCI_MIGRASI] == ["2026-10-02"] and mg["nasional"]["luas"] == [9, 9, 9] and ar["nasional"]["titik"] == [100, 100, 7]
     assert migrasi_titik(mg, lambda u0, u1: (csv_m, {D: set(fam) for D in (dt.date(2026, 9, 30), dt.date(2026, 10, 1))}), cari_m)[KUNCI_MIGRASI] == ["2026-10-01", "2026-10-02"]
     assert migrasi_titik({**mg, KUNCI_MIGRASI: ["2026-10-01", "2026-10-02", "2026-10-25"]}, None, None)[KUNCI_MIGRASI] == ["2026-10-01", "2026-10-02", "2026-10-25"]   # selesai: tak mengunduh
+    # gabung: wilayah yang titiknya hilang dari hitungan baru jadi 0 di hari jendela; nilai arsip hanya untuk hari di luar jendela dan hari tertua
+    sr = lambda *v: {f: list(v) for f in ("titik", "luas", "baru", "dampak")}
+    _, gb, _ = gabung({"hari": ["2026-12-31", "2027-01-01", "2027-01-02"], "nasional": sr(5, 5, 5), "prov": {"34": sr(5, 5, 5)}},
+                      [dt.date(2027, 1, d) for d in (1, 2, 3)], {(): sr(0, 0, 2), ("14",): sr(0, 0, 2)}, {"2027-01-01": 0, "2027-01-02": 1, "2027-01-03": 2}, "2027-01-01")
+    assert gb[()]["titik"] == [5, 5, 0, 2] and gb[("34",)]["titik"] == [5, 5, 0, 0] and gb[("14",)]["titik"] == [0, 0, 0, 2], gb
     # luas_banding: sumber tanpa data suatu tahun = None (bukan 0); GWIS digabung di kode pertama grup
     sj2 = {"tahun": ["2025", "2026"], "dibuat": "2026-01-02", "prov": {"14": {"2025": [100] + [0] * 11, "2026": [10] + [0] * 11}}}
     tb2 = tahun_berjalan(sj2, ["2026-01-02"], [7], "2026")
