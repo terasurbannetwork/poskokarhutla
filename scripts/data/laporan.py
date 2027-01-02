@@ -760,11 +760,11 @@ def uji():
     assert lb2["prov"]["93"]["sipongi"]["2023"] == 150.0 and lb2["prov"]["91"]["sipongi"]["2022"] == 0.0   # 0 asli provinsi lama tetap 0
     r = baca("laporan.json")
     if r and r.get("luas_banding"):
+        lsat, lres = baca("luas_satelit.json"), baca("luas_resmi.json")
         for k in SIPONGI_MULAI:
             for y, v in r["luas_banding"]["prov"].get(k, {}).get("sipongi", {}).items():
-                assert (v is None) == (y < SIPONGI_MULAI[k]), f"sipongi {k} {y}: {v}"   # berkas nyata: tahun di luar cakupan sumber tidak boleh 0
+                assert (v is None) == (y < SIPONGI_MULAI[k] or y not in lres["tahun"]), f"sipongi {k} {y}: {v}"   # berkas nyata: tahun di luar cakupan sumber (awal Januari: tahun baru belum ada di SiPongi) tidak boleh 0
         rb = {x["kode"]: x for x in r["luas_banding"]["sumber"]}
-        lsat, lres = baca("luas_satelit.json"), baca("luas_resmi.json")
         for y, v in rb["gwis"]["ha"].items():
             assert (v is None) == (y not in lsat["tahun"]), f"gwis {y}: {v}, tahun GWIS {lsat['tahun'][-1]}"
         for y, v in rb["sipongi"]["ha"].items():
