@@ -1,0 +1,70 @@
+*Catatan penguatan dan validasi data*
+*Paparan Kepala BNPB, KabineTalks 21 Des 2026*
+Data BNPB terbaru: DIBI s.d. 18 Des, laporan harian 20 Des, laporan OMC Aceh 19 Des. Prakiraan tetap mengutip BMKG.
+
+*Hal 2, Situasi terkini*
+- *2.397 kejadian (Jan–Nov)*: DIBI sekarang mencatat 2.650 kejadian Jan–Nov, karena entri BPBD terus masuk. Usul pakai angka s.d. 18 Des: *2.811 kejadian, 694 meninggal, 39 hilang, 272.904 jiwa mengungsi*. Separuh lebih (51%) dipicu hujan dan angin.
+- *8–12 provinsi siaga (23–25 Nov)*: BMKG 18–21 Des memberi peringatan *Siaga hujan lebat di 23 provinsi* dan hujan sedang di 14 provinsi. Angin kencang di Jatim, Sulsel, dan NTT.
+- *Wilayah terdampak (Sumbar, Aceh, Sumut, Kalbar)*: sejak 1 Nov ada *352 kejadian akibat hujan dan angin di 27 provinsi*. Provinsi dengan 25 kejadian atau lebih: Jabar 54, Sumut 49, Jatim 48, Jateng 37, Aceh 29. Sumbar 19 dan Kalbar 17 kejadian.
+- *Kalbar siaga darurat s.d. 31 Jan 2027*: laporan harian tidak memuat status untuk Kalbar (Kubu Raya 20 Des tanpa penetapan status). Status siaga darurat s.d. 31 Jan 2027 dimiliki *Aceh dan Riau*, jadi kemungkinan tertukar. Status tingkat provinsi menurut laporan harian 19–20 Des:
+  • Aceh: siaga darurat s.d. 31 Jan 2027
+  • Riau: siaga darurat s.d. 31 Jan 2027
+  • Sumbar: siaga darurat s.d. 18 Jan 2027
+  • Sumut: transisi darurat ke pemulihan s.d. 31 Des 2026
+  • Jabar: siaga darurat s.d. 30 Apr 2027
+  • DIY: siaga darurat s.d. 28 Feb 2027
+  • Jatim: siaga darurat s.d. 2 Mei 2027
+- *Momen Nataru*, penguat: pada 23 Des–3 Jan dua Nataru terakhir terjadi *8–11 kejadian per hari* (100 kejadian pada 2024/2025, 131 kejadian pada 2025/2026 dengan 7.165 jiwa mengungsi).
+- Kejadian 19 Des 07.00 s.d. 20 Des 07.00 WIB: *34 kejadian* (16 baru, 18 pengkinian).
+- Sumber "s.d. 25 November" perlu diganti menjadi s.d. 20 Desember 2026.
+
+*Hal 4, Kesiapan lintas lembaga*
+- *[jumlah & lokasi logistik]*: BNPB mengirim bantuan ke *38 provinsi dan 504 kab/kota* pada 10–16 Des, antara lain:
+  • 66 mobil rescue
+  • 100 truk tangki air
+  • 34 mobil dapur umum
+  • 73 perahu dan mesin
+  • 50.600 paket makanan siap saji
+  • 54.840 lembar selimut
+  Stok cadangan Gudang Jatiasih per 29 Nov: 53.100 matras, 34.620 selimut, 202 tenda pengungsi, 22.500 makanan siap saji.
+- *Posko*: BNPB membuka posko siaga 24 jam pada 23 Des 2026–3 Jan 2027 yang terhubung ke Posko Operasi Lilin Polri. Call Center BNPB 117 melayani 24 jam.
+- *[+ daerah terbaru]*: usul isi dengan 7 provinsi berstatus darurat di atas.
+- Belum ada di data kami, jadi tidak bisa divalidasi: 21.000 Tagana dan 800 lumbung sosial (sumber Kemensos), rakor Medan 16 Nov dan Padang 23 Nov, sirine lima kabupaten Aceh.
+
+*Hal 7, OMC*
+- *"Disemai garam di atas laut"*: laporan 19 Des menyebut bahan semai NaCl (garam) *dan CaO (kapur tohor)*. Sebagian sorti juga menyemai di atas darat (Subulussalam, Aceh Tenggara, Aceh Selatan, Gayo Lues). Usul diubah menjadi "garam dan kapur tohor, di laut dan di atas daerah hulu".
+- *Aceh sejak 19 Nov*: menurut data kami, posko Bandara Sultan Iskandar Muda mulai *18 Nov*. Mohon dicek.
+- *Pesawat TNI ditambah 21 Nov*: cocok. Lanud Soewondo (TNI AU) menerbangkan 25 sorti pada 21 Nov–9 Des.
+- Operasi yang belum tertulis:
+  • Sumut, Bandara Silangit: 12 sorti pada 28 Nov–2 Des (sudah selesai)
+  • Bandara Kualanamu: mulai 17 Des untuk Aceh bagian tengah dan selatan, 8 sorti s.d. 19 Des
+- *Total s.d. 19 Des*: *129 sorti, 119.200 kg bahan semai*, dari empat posko.
+- *Hasil*: tim OMC menghitung pengurangan intensitas hujan di Aceh sebesar *14,88%* (data ARG dan AWS, evaluasi s.d. 18 Des). Angka ini terus turun: 23,08% per 16 Des, lalu 17,39%. Kalau dipakai, sebut "sekitar 15 persen" beserta tanggalnya.
+- *Pesawat*: operasi memakai pesawat sewaan BNPB (Cessna Caravan) dan pesawat TNI AU, jadi tidak seluruhnya TNI.
+- Belum ada di data kami: rencana OMC Sumbar dan OMC Lampung (Bendungan Batutegi).
+
+*Hal 8, Pemulihan*
+- *2.189 jiwa terdampak Sumbar 9–23 Nov*: DIBI mencatat 7 kejadian banjir di Sumbar pada periode itu, dengan *9.544 jiwa menderita* dan 59 jiwa mengungsi. Angka di slide perlu dicek sumbernya. Kondisi terbaru Sumbar (laporan 20 Des):
+  • Padang Pariaman: 19.006 jiwa terdampak, ±211 jiwa mengungsi
+  • Lima Puluh Kota: 2 jiwa meninggal, ±1.000 jiwa terdampak, 217 jiwa terisolir, ±250 KK mengungsi; tanggap darurat 18–31 Des
+  • Kota Payakumbuh: ±150 KK terdampak
+- *[Aceh & Sumut dampak terbaru]*, sejak 1 Nov (DIBI):
+  • Aceh: 29 kejadian, 148.639 jiwa menderita, 2.494 jiwa mengungsi
+  • Sumut: 49 kejadian, 71.690 jiwa menderita, 1.947 jiwa mengungsi
+  Laporan 20 Des:
+  • Aceh Singkil: 19.514 jiwa terdampak, 5.053 rumah terdampak, 15 desa sudah surut
+  • Pidie dan Pidie Jaya: banjir belum surut
+  • Deli Serdang: banjir baru, 5.395 jiwa terdampak, jalan tergenang 30–70 cm
+- *[Warga mengungsi]*: sejak 1 Nov tercatat *8.170 jiwa mengungsi* akibat hujan dan angin (DIBI). Riau juga perlu disebut: Rokan Hilir 36.291 jiwa terdampak, dan Siak 329 jiwa mengungsi di tenda.
+- *Huntap [__ dari __ unit]*: progres unit belum ada di data kami. Yang ada: nilai bantuan hunian tetap mandiri naik dari Rp60 juta menjadi *Rp70 juta per unit* rumah rusak berat (Raker Komisi VIII, 3 Des).
+
+*Hal 9, Dana Siap Pakai*
+- Penguat: DSP bencana alam 2026 *tersalur Rp5,34 triliun dari pagu Rp8,74 triliun* per 30 Nov (Raker Komisi VIII, 3 Des). Langkah konkret pembenahan belum ada di data kami.
+
+Sumber:
+- DIBI BNPB, ditarik 19–20 Des 2026
+- Laporan Kejadian Bencana Harian Dit. Koordalops, 19 dan 20 Des 2026
+- Laporan BMKG kepada Kepala BNPB, 20 Des 2026
+- Laporan Tim OMC Aceh, 19 Des 2026
+- Logistik BNPB, 29 Nov dan 10–16 Des 2026
+- Paparan Raker Komisi VIII DPR RI, 3 Des 2026

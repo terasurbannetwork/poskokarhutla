@@ -1,0 +1,68 @@
+{
+ "format": "harian",
+ "pesan_kunci": "Laporan Kejadian Bencana Harian, 02-01-2027.",
+ "judul_dokumen": "Laporan Kejadian Bencana Harian",
+ "kajian": "rehab",
+ "tanggal": "2027-01-02",
+ "slide": [
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\harian\\2027-01\\2027-01-02\\Laporan Kejadian Bencana Harian 020127 (isi).pptx",
+   "sumber": "Dit. Koordalops BNPB; BPBD, TNI, dan Polri melalui media, 1 Jan 2027 07.00 s.d. 2 Jan 2027 07.00 WIB; BMKG, 2 Jan 2027 06.00 WIB; PVMBG, 2 Jan 2027 06.00 WIB",
+   "halaman": 2,
+   "bagian": 1
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\harian\\2027-01\\2027-01-02\\Laporan Kejadian Bencana Harian 020127 (isi).pptx",
+   "sumber": "Dit. Koordalops BNPB; BPBD, TNI, dan Polri melalui media, 1 Jan 2027 07.00 s.d. 2 Jan 2027 07.00 WIB",
+   "halaman": 5,
+   "bagian": 2
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\harian\\2027-01\\2027-01-02\\Laporan Kejadian Bencana Harian 020127 (isi).pptx",
+   "sumber": "Tim Pendampingan OMC Aceh, 1 Jan 2027; hujan model ECMWF IFS (Open-Meteo)",
+   "halaman": 6,
+   "bagian": 3
+  },
+  {
+   "jenis": "impor",
+   "pptx": "data\\laporan-bnpb\\harian\\2027-01\\2027-01-02\\Laporan Kejadian Bencana Harian 020127 (isi).pptx",
+   "sumber": "PVMBG Badan Geologi, 2 Jan 2027 06.00 WIB; definisi status Permen ESDM 15/2011",
+   "halaman": 4,
+   "bagian": 4
+  }
+ ],
+ "bagian": [
+  {
+   "judul": "Ringkasan Situasi",
+   "label": "Ringkasan",
+   "halaman_tetap": [
+    1
+   ]
+  },
+  {
+   "judul": "Rincian Lokasi",
+   "label": "Rincian lokasi",
+   "halaman_tetap": [
+    2
+   ]
+  },
+  {
+   "judul": "OMC",
+   "label": "OMC",
+   "halaman_tetap": [
+    3
+   ]
+  },
+  {
+   "judul": "Status Siaga Bencana",
+   "label": "Status siaga",
+   "halaman_tetap": [
+    4
+   ]
+  }
+ ],
+ "panel_sisi": "gelap"
+}

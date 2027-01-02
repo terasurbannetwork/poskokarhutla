@@ -1,0 +1,293 @@
+{
+ "hari": "2026-12-22",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Kota Padangsidimpuan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 65.0,
+    "rumah_dampak": 65.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 65 KK terdampak",
+    "status_darurat": "Transisi Darurat ke Pemulihan Provinsi TMT 01/10/2026 s.d. 31/12/2026",
+    "kondisi": "Lokasi terdampak telah ditangani oleh pemerintah setempat bersama masyarakat. TRC BPBD melakukan pembersihan material lumpur dan mendirikan 1 unit tenda pengungsi.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Kota Padang Sidempuan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Kepulauan Meranti",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 26/11/2026 s.d. 31/01/2027",
+    "kondisi": "Banjir berangsur surut dengan TMA ± 50–60 cm.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Kepulauan Meranti"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "15",
+   "lokasi": "Merangin",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 90.0,
+    "rumah_dampak": 90.0
+   },
+   "teks": {
+    "dampak": "± 90 KK terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Dalam pendataan dan penanganan oleh BPBD Kab. Merangin. Kondisi genangan terkini masih memerlukan konfirmasi. Kebutuhan mendesak berupa sembako dan air bersih.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Merangin"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "36",
+   "lokasi": "Pandeglang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir dan Cuaca Ekstrem (Angin Kencang)",
+   "angka": {
+    "kk": 2.0,
+    "rumah": 2.0
+   },
+   "teks": {
+    "dampak": "2 KK terdampak angin kencang, dampak banjir masih dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "Masih dalam penanganan dan pendataan. TMA tercatat ± 40–60 cm dan akses jalan penghubung antardesa terputus akibat genangan.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Pandeglang"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "31",
+   "lokasi": "DKI Jakarta",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1585.0,
+    "rumah_dampak": 1585.0
+   },
+   "teks": {
+    "dampak": "1.585 KK / 4.769 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Sebagian wilayah sudah surut. Banjir di Kel. Pejaten Timur belum surut dengan TMA ± 30–100 cm, sedangkan di Kel. Bidara Cina dan Kel. Kampung Melayu banjir belum surut dengan TMA ± 95–130 cm.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "lokasi_asli": "DKI Jakarta",
+   "lok_teks": "DKI Jakarta",
+   "mulai": "2026-12-21"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Cianjur",
+   "status": "belum",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 6.0,
+    "rumah": 5.0
+   },
+   "teks": {
+    "dampak": "6 KK terdampak",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d. 30/04/2027",
+    "kondisi": "Masih dilakukan pembersihan material longsor.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Cianjur"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bekasi",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 2894.0,
+    "rumah_dampak": 2894.0
+   },
+   "teks": {
+    "dampak": "± 2.894 KK / 8.549 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d. 30/04/2027",
+    "kondisi": "Banjir sudah surut.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Bekasi"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bekasi",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 113.0,
+    "rumah_dampak": 113.0
+   },
+   "teks": {
+    "dampak": "113 KK / 335 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d. 30/04/2027",
+    "kondisi": "Situasi kondusif dan telah dilakukan pembersihan pohon tumbang.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Bekasi"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 94.0,
+    "rumah": 91.0
+   },
+   "teks": {
+    "dampak": "± 94 KK / 296 jiwa terdampak (pendataan)",
+    "status_darurat": "Tanggap Darurat TMT 14/12/2026 s.d. 27/12/2026 (mencakup Kec. Cigudeg); Siaga Darurat Provinsi TMT 01/11/2026 s.d. 30/04/2027 untuk wilayah terdampak di luar cakupan SK kabupaten",
+    "kondisi": "Sebagian rumah terdampak telah diperbaiki secara mandiri oleh warga, sementara sebagian rumah rusak masih dihuni dan belum diperbaiki. Pohon tumbang yang menghalangi akses jalan provinsi telah dievakuasi dan akses jalan sudah dapat dilalui kendaraan R2 maupun R4.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "33",
+   "lokasi": "Wonosobo",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 10.0,
+    "rumah_dampak": 10.0
+   },
+   "teks": {
+    "dampak": "10 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 07/12/2026 s.d. 31/05/2027",
+    "kondisi": "Dalam penanganan dan asesmen oleh BPBD bersama unsur terkait. Dibutuhkan rekomendasi teknis geologi/geoteknik serta perbaikan jalan.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Wonosobo"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Sidoarjo",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 983.0,
+    "mengungsi": 7.0,
+    "rumah_dampak": 983.0
+   },
+   "teks": {
+    "dampak": "± 983 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d. 02/05/2027",
+    "kondisi": "Banjir belum surut dengan kondisi genangan cenderung stabil dan TMA ± 10–60 cm. Pembersihan eceng gondok dilakukan menggunakan 2 unit excavator untuk memperlancar aliran sungai. Tim TRC BPBD Prov. Jawa Timur melakukan evakuasi warga menggunakan perahu karet. Kondisi pasang air laut masih menghambat pembuangan air dari sungai ke laut.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Sidoarjo"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Sumbawa",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir dan Tanah Longsor",
+   "angka": {
+    "kk": 30.0,
+    "rumah_dampak": 30.0
+   },
+   "teks": {
+    "dampak": "30 KK terdampak",
+    "status_darurat": "Siaga Darurat TMT 01/12/2026 s.d. 31/05/2027",
+    "kondisi": "Banjir telah surut. Pemantauan dan pendataan lanjutan masih dilakukan oleh BPBD bersama unsur terkait.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Sumbawa"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "53",
+   "lokasi": "Sumba Barat",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 30.0,
+    "rumah_dampak": 30.0
+   },
+   "teks": {
+    "dampak": "± 30 KK / 150 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Genangan berangsur surut di wilayah Waikabubak, namun debit air sungai masih tinggi dan cuaca masih berpotensi hujan. Kewaspadaan tetap diberlakukan bagi masyarakat yang tinggal di wilayah bantaran sungai.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Sumba Barat"
+  }
+ ],
+ "prioritas_baru": []
+}

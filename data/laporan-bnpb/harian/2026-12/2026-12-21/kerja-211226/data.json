@@ -1,0 +1,394 @@
+{
+ "hari": "2026-12-21",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Kota Subulussalam",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 11/11/2026 s.d. 31/01/2027",
+    "kondisi": "Air masih menggenangi wilayah pondok pesantren di Kec. Penanggalan dengan TMA 10–30 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Kota Subulussalam"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "11",
+   "lokasi": "Aceh Selatan",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 144.0
+   },
+   "teks": {
+    "dampak": "±144 KK/589 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 11/11/2026 s.d 31/01/2027",
+    "kondisi": "Kecamatan Kota Bahagia: Air masih berangsur naik dengan ketinggian sekitar 10–50 cm. Kecamatan Labuhan Haji: Air telah surut total. Kondisi di kecamatan lainnya masih dalam pemantauan.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Aceh Selatan"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "12",
+   "lokasi": "Kota Sibolga",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "1 KK terdampak",
+    "status_darurat": "Transisi Darurat ke Pemulihan Provinsi TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Kota Sibolga"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Tapanuli Tengah",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "dalam pendataan",
+    "status_darurat": "Transisi Darurat Provinsi TMT 01/10/2026 s.d 31/12/2026.",
+    "kondisi": "(Minggu, 20 Desember 2026): Banjir belum surut, TMA ± 30 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Tapanuli Tengah"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Solok",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir dan Tanah Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d 18/01/2027",
+    "kondisi": "Banjir di jorong balai pinang Nagari muara panas kecamatan Bukit sundi, kondisi terakhir air telah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Solok"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Dharmasraya",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 451.0,
+    "rumah_dampak": 338.0
+   },
+   "teks": {
+    "dampak": "±451 KK/3.416 jiwa terdampak",
+    "status_darurat": "Tanggap Darurat TMT 20/12/2026 s.d 02/01/2027",
+    "kondisi": "Banjir masih menggenang di beberapa wilayah dengan TMA 50–100 cm, sedangkan banjir di Nagari Sinamar telah surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Dharmasraya"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Sijunjung",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "± 198 jiwa terdampak, 1 luka-luka setelah hanyut",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16 /11/2026 s.d 18/01/2027",
+    "kondisi": "Rumah warga di bantaran sungai batang kumuih dan batang palangki yang berada di wilayah muaro terendam banjir, dan dibutuhkan evakuasi bagi masyarakat yang menetap di sana, 1 (satu) jiwa hanyut yang ditemukan dalam keadaan selamat telah dirawat di Puskesmas Muaro Bodi",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Sijunjung"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "31",
+   "lokasi": "DKI Jakarta",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kejadian Alam Cuaca Ekstrem",
+   "angka": {
+    "kk": 8.0,
+    "rumah": 5.0,
+    "rumah_dampak": 3.0
+   },
+   "teks": {
+    "dampak": "8 KK/ 29 Jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "lokasi_asli": "DKI Jakarta",
+   "lok_teks": "DKI Jakarta",
+   "mulai": "2026-12-20"
+  },
+  {
+   "jenis": "kebakaran_permukiman",
+   "prov": "31",
+   "lokasi": "Kota Jakarta Barat",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kebakaran Permukiman",
+   "angka": {
+    "kk": 1
+   },
+   "teks": {
+    "dampak": "1 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "(Minggu, 20 Desember 2026) Kebakaran sudah ditangani",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Kota Administrasi Jakarta Barat"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 120.0,
+    "rumah_dampak": 120.0
+   },
+   "teks": {
+    "dampak": "120 KK/375 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d. 30/04/2027",
+    "kondisi": "Banjir telah surut. Tim gabungan melakukan penyedotan air dan pembersihan rumah warga terdampak.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "33",
+   "lokasi": "Blora",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir Bandang",
+   "angka": {
+    "kk": 6.0,
+    "rumah": 6.0
+   },
+   "teks": {
+    "dampak": "6 KK terdampak, 1 jiwa luka-luka",
+    "status_darurat": "Siaga Darurat TMT 23/11/2026 s.d. 22/05/2027",
+    "kondisi": "Air sudah surut, BPBD dan masyarakat melakukan gotong royong untuk membersihkan rumah dan saluran air yang terdampak",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Blora"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Semarang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 4.0,
+    "rumah": 4.0
+   },
+   "teks": {
+    "dampak": "4 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 07/12/2026 s.d. 31/05/2027",
+    "kondisi": "Atap rumah warga yang terbawa angin butuh perbaikan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Semarang"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "33",
+   "lokasi": "Rembang",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir dan Tanah Longsor",
+   "angka": {
+    "kk": 170.0,
+    "rumah": 10.0
+   },
+   "teks": {
+    "dampak": "± 170 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 07/12/2026 s.d. 31/05/2027",
+    "kondisi": "Minggu, 20 Desember 2026 : Air sudah surut dan masyarakat terdampak bersama oleh BPBD dan tim lintas sektor melakukan kerja bakti untuk penanganan dan pembersihan lumpur",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Rembang"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "33",
+   "lokasi": "Pati",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 36.0,
+    "rumah_dampak": 36.0
+   },
+   "teks": {
+    "dampak": "36 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi 07/12/2026 s.d 31/05/2027",
+    "kondisi": "Banjir di Desa Glonggong mulai surut, TMA ± 10 - 20 cm, Penanganan tanggul jebol di Desa Ngening.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Pati"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Demak",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 100.0,
+    "rumah": 100.0
+   },
+   "teks": {
+    "dampak": "± 100 KK terdampak, 1 (satu) jiwa luka-luka",
+    "status_darurat": "Siaga Darurat Provinsi TMT 07/12/2026 s.d 31/05/2027",
+    "kondisi": "Korban kejatuhan genteng An. Bapak Suyoto RT 04 RW 01 Korban sudah dibawa ke Puskesmas Gajah 2 untuk pengobatan dan sudah kembali ke rumah",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Demak"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Gresik",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 13.0,
+    "rumah_dampak": 13.0
+   },
+   "teks": {
+    "dampak": "13 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d. 02/05/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Gresik"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "72",
+   "lokasi": "Parigi Moutong",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 208.0,
+    "rumah_dampak": 147.0
+   },
+   "teks": {
+    "dampak": "± 208 KK/655 jiwa terdampak",
+    "status_darurat": "–",
+    "kondisi": "Banjir masih menggenangi permukiman warga dengan TMA 10–30 cm. Hujan telah reda.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Parigi Moutong"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "91",
+   "lokasi": "Sarmi",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 120.0,
+    "rumah_dampak": 120.0
+   },
+   "teks": {
+    "dampak": "± 120 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Sarmi"
+  }
+ ],
+ "prioritas_baru": []
+}

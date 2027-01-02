@@ -1,0 +1,10 @@
+import {luncur} from 'file:///D:/Project/Work/BNPB/poskokarhutla/data/laporan-bnpb/generator/pw.mjs';
+const S=process.argv[2],b=await luncur(),u='file:///'+S+'/web/index.html';
+async function hal(o){const c=await b.newContext(o),p=await c.newPage();p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.type(),m.text().slice(0,300))});p.on('pageerror',e=>console.log('GALAT',e.message));return p}
+const desk=async()=>{const p=await hal({viewport:{width:1440,height:860}});await p.goto(u);await p.waitForFunction('window.siap',null,{timeout:60000});
+ for(let i=0;i<4;i++){if(i)await p.click('#maju');await p.waitForTimeout(2600);await p.screenshot({path:S+`/web/s${i}.png`})}
+ await p.click('#balik');await p.waitForTimeout(2300);const kv=await p.locator('#peta').boundingBox();let ok=0;for(let i=0;i<60&&!ok;i++){await p.mouse.click(kv.x+kv.width*(.35+.3*((i*7)%10)/10),kv.y+kv.height*(.35+.3*i/60));ok=await p.locator('#kartu').isVisible()}console.log('klik bangunan',ok,ok&&await p.innerText('#kartu'));await p.screenshot({path:S+'/web/s4.png'});
+ const j0=await p.innerText('#jam');await p.click('#putar');await p.waitForTimeout(1500);console.log('putar',j0,await p.innerText('#jam'))};
+const hp=async()=>{const p=await hal({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});await p.goto(u);await p.waitForFunction('window.siap',null,{timeout:60000});await p.click('#maju');await p.waitForTimeout(2500);await p.screenshot({path:S+'/web/hp.png'});console.log('lebar hp',await p.evaluate('document.documentElement.scrollWidth'))};
+const vid=async()=>{const p=await hal({viewport:{width:540,height:675},deviceScaleFactor:2});await p.goto(u+'#reel');await p.waitForFunction('window.siap',null,{timeout:60000});const t=Date.now();for(const [i,s] of [3,10,19,29,35,42,49].entries()){await p.evaluate(`reel(${s})`);await p.screenshot({path:S+`/web/r${i}.png`})}console.log('ms per frame',(Date.now()-t)/7)};
+await Promise.all([desk(),hp(),vid()]);await b.close();

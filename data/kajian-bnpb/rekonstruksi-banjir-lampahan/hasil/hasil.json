@@ -1,0 +1,403 @@
+{
+ "bangunan_di_area": 562,
+ "bangunan_kelas": {
+  "H1": 36,
+  "H2": 41,
+  "H3": 1,
+  "H4": 27,
+  "H5": 49,
+  "H6": 12
+ },
+ "bangunan_15cm": 166,
+ "bangunan_h_maks": 1.18,
+ "luas_genangan_puncak_serentak_ha": 85.8,
+ "luas_genangan_maks_ha": 87.3,
+ "jam_luas_puncak": "02.35",
+ "jalan_tergenang_m": 168,
+ "jalan_h_maks": 0.8,
+ "jalan_v_maks": 2.89,
+ "jalan_tiba": "01.45",
+ "jl": [
+  794,
+  303
+ ],
+ "tutupan": {
+  "10": 89.2,
+  "30": 9.8,
+  "40": 0.0,
+  "50": 1.0,
+  "60": 0.0
+ },
+ "elev": [
+  988,
+  2858
+ ],
+ "lereng_rata": 0.473,
+ "sken": {
+  "s2": {
+   "csi": 0.53,
+   "bangunan": 102,
+   "h56": 18
+  },
+  "s2h": {
+   "csi": 0.64,
+   "bangunan": 133,
+   "h56": 28
+  },
+  "s3": {
+   "csi": 0.69,
+   "bangunan": 166,
+   "h56": 38
+  },
+  "s4": {
+   "csi": 0.7,
+   "bangunan": 206,
+   "h56": 59
+  },
+  "s5": {
+   "csi": 0.67,
+   "bangunan": 236,
+   "h56": 93
+  },
+  "s6": {
+   "csi": 0.62,
+   "bangunan": 258,
+   "h56": 122
+  },
+  "cnm": {
+   "csi": 0.71,
+   "bangunan": 189,
+   "h56": 44
+  },
+  "cnp": {
+   "csi": 0.69,
+   "bangunan": 221,
+   "h56": 75
+  },
+  "nm": {
+   "csi": 0.7,
+   "bangunan": 199,
+   "h56": 101
+  },
+  "np": {
+   "csi": 0.7,
+   "bangunan": 209,
+   "h56": 45
+  },
+  "ged": {
+   "csi": 0.55,
+   "bangunan": 157,
+   "h56": 55
+  },
+  "glo": {
+   "csi": 0.64,
+   "bangunan": 193,
+   "h56": 65
+  },
+  "alur": {
+   "csi": 0.68,
+   "bangunan": 149,
+   "h56": 59
+  }
+ },
+ "radar": [
+  {
+   "orbit": "135",
+   "pol": "vv",
+   "tgl": "2026-10-18",
+   "sesudah": false,
+   "auc": 0.495,
+   "beda_db": 0.22,
+   "kuat_dalam": 6.5,
+   "kuat_100m": 7.9
+  },
+  {
+   "orbit": "135",
+   "pol": "vv",
+   "tgl": "2026-11-11",
+   "sesudah": false,
+   "auc": 0.512,
+   "beda_db": 0.02,
+   "kuat_dalam": 4.9,
+   "kuat_100m": 1.3
+  },
+  {
+   "orbit": "135",
+   "pol": "vv",
+   "tgl": "2026-11-23",
+   "sesudah": false,
+   "auc": 0.496,
+   "beda_db": -0.24,
+   "kuat_dalam": 6.5,
+   "kuat_100m": 5.9
+  },
+  {
+   "orbit": "135",
+   "pol": "vv",
+   "tgl": "2026-12-05",
+   "sesudah": true,
+   "auc": 0.553,
+   "beda_db": 0.28,
+   "kuat_dalam": 10.3,
+   "kuat_100m": 15.1
+  },
+  {
+   "orbit": "135",
+   "pol": "vv",
+   "tgl": "2026-12-17",
+   "sesudah": true,
+   "auc": 0.525,
+   "beda_db": -0.05,
+   "kuat_dalam": 6.3,
+   "kuat_100m": 4.3
+  },
+  {
+   "orbit": "135",
+   "pol": "vh",
+   "tgl": "2026-10-18",
+   "sesudah": false,
+   "auc": 0.49,
+   "beda_db": 0.11,
+   "kuat_dalam": 4.7,
+   "kuat_100m": 1.6
+  },
+  {
+   "orbit": "135",
+   "pol": "vh",
+   "tgl": "2026-11-11",
+   "sesudah": false,
+   "auc": 0.51,
+   "beda_db": 0.16,
+   "kuat_dalam": 5.6,
+   "kuat_100m": 1.0
+  },
+  {
+   "orbit": "135",
+   "pol": "vh",
+   "tgl": "2026-11-23",
+   "sesudah": false,
+   "auc": 0.484,
+   "beda_db": -0.27,
+   "kuat_dalam": 4.0,
+   "kuat_100m": 2.0
+  },
+  {
+   "orbit": "135",
+   "pol": "vh",
+   "tgl": "2026-12-05",
+   "sesudah": true,
+   "auc": 0.514,
+   "beda_db": -0.2,
+   "kuat_dalam": 6.8,
+   "kuat_100m": 8.2
+  },
+  {
+   "orbit": "135",
+   "pol": "vh",
+   "tgl": "2026-12-17",
+   "sesudah": true,
+   "auc": 0.546,
+   "beda_db": -0.53,
+   "kuat_dalam": 10.2,
+   "kuat_100m": 1.3
+  },
+  {
+   "orbit": "41",
+   "pol": "vv",
+   "tgl": "2026-10-12",
+   "sesudah": false,
+   "auc": 0.484,
+   "beda_db": -0.1,
+   "kuat_dalam": 3.3,
+   "kuat_100m": 3.6
+  },
+  {
+   "orbit": "41",
+   "pol": "vv",
+   "tgl": "2026-10-24",
+   "sesudah": false,
+   "auc": 0.473,
+   "beda_db": 0.12,
+   "kuat_dalam": 4.1,
+   "kuat_100m": 8.2
+  },
+  {
+   "orbit": "41",
+   "pol": "vv",
+   "tgl": "2026-11-05",
+   "sesudah": false,
+   "auc": 0.503,
+   "beda_db": 0.1,
+   "kuat_dalam": 6.2,
+   "kuat_100m": 5.2
+  },
+  {
+   "orbit": "41",
+   "pol": "vv",
+   "tgl": "2026-11-17",
+   "sesudah": false,
+   "auc": 0.5,
+   "beda_db": -0.01,
+   "kuat_dalam": 4.3,
+   "kuat_100m": 2.6
+  },
+  {
+   "orbit": "41",
+   "pol": "vv",
+   "tgl": "2026-11-29",
+   "sesudah": false,
+   "auc": 0.488,
+   "beda_db": -0.12,
+   "kuat_dalam": 3.6,
+   "kuat_100m": 3.3
+  },
+  {
+   "orbit": "41",
+   "pol": "vv",
+   "tgl": "2026-12-11",
+   "sesudah": true,
+   "auc": 0.484,
+   "beda_db": -0.32,
+   "kuat_dalam": 4.8,
+   "kuat_100m": 6.2
+  },
+  {
+   "orbit": "41",
+   "pol": "vv",
+   "tgl": "2026-12-23",
+   "sesudah": true,
+   "auc": 0.515,
+   "beda_db": -0.14,
+   "kuat_dalam": 5.1,
+   "kuat_100m": 7.2
+  },
+  {
+   "orbit": "41",
+   "pol": "vh",
+   "tgl": "2026-10-12",
+   "sesudah": false,
+   "auc": 0.475,
+   "beda_db": 0.06,
+   "kuat_dalam": 4.2,
+   "kuat_100m": 7.2
+  },
+  {
+   "orbit": "41",
+   "pol": "vh",
+   "tgl": "2026-10-24",
+   "sesudah": false,
+   "auc": 0.514,
+   "beda_db": 0.14,
+   "kuat_dalam": 7.0,
+   "kuat_100m": 2.0
+  },
+  {
+   "orbit": "41",
+   "pol": "vh",
+   "tgl": "2026-11-05",
+   "sesudah": false,
+   "auc": 0.459,
+   "beda_db": 0.09,
+   "kuat_dalam": 2.6,
+   "kuat_100m": 4.6
+  },
+  {
+   "orbit": "41",
+   "pol": "vh",
+   "tgl": "2026-11-17",
+   "sesudah": false,
+   "auc": 0.491,
+   "beda_db": -0.03,
+   "kuat_dalam": 4.7,
+   "kuat_100m": 1.3
+  },
+  {
+   "orbit": "41",
+   "pol": "vh",
+   "tgl": "2026-11-29",
+   "sesudah": false,
+   "auc": 0.517,
+   "beda_db": -0.27,
+   "kuat_dalam": 6.1,
+   "kuat_100m": 0.3
+  },
+  {
+   "orbit": "41",
+   "pol": "vh",
+   "tgl": "2026-12-11",
+   "sesudah": true,
+   "auc": 0.47,
+   "beda_db": -0.13,
+   "kuat_dalam": 3.7,
+   "kuat_100m": 0.3
+  },
+  {
+   "orbit": "41",
+   "pol": "vh",
+   "tgl": "2026-12-23",
+   "sesudah": true,
+   "auc": 0.511,
+   "beda_db": -0.23,
+   "kuat_dalam": 6.3,
+   "kuat_100m": 4.3
+  }
+ ],
+ "radar_n": [
+  2728,
+  18942
+ ],
+ "optik": {
+  "jernih_dalam": 110,
+  "jernih_luar": 2160,
+  "dndvi_dalam": -0.017,
+  "dndvi_luar": 0.001
+ },
+ "uji": {
+  "air_tenang_kec_maks": 2.1316282072801218e-13,
+  "air_tenang_galat_massa": 0.0,
+  "ritter_L1_relatif": 0.00409120179493725,
+  "stoker_L1_relatif": 0.0033453846104909567,
+  "lereng_tipis_S0.02_q0.0044": {
+   "kedalaman_per_normal": 0.697,
+   "debit_sel_per_teori": 0.538,
+   "h": 0.021,
+   "galat_massa": -7.081503359763846e-15
+  },
+  "lereng_tipis_S0.1_q0.0044": {
+   "kedalaman_per_normal": 0.99,
+   "debit_sel_per_teori": 0.981,
+   "h": 0.013,
+   "galat_massa": -1.244047887526081e-15
+  },
+  "lereng_tipis_S0.3_q0.0044": {
+   "kedalaman_per_normal": 1.001,
+   "debit_sel_per_teori": 1.0,
+   "h": 0.009,
+   "galat_massa": -1.4258702710875852e-14
+  },
+  "sungai_S0.02_q5.0": {
+   "kedalaman_per_normal": 1.08,
+   "debit_sel_per_teori": 0.995,
+   "h": 1.321,
+   "galat_massa": 4.6824829445944506e-14
+  },
+  "sungai_S0.04_q5.0": {
+   "kedalaman_per_normal": 1.1,
+   "debit_sel_per_teori": 1.0,
+   "h": 1.073,
+   "galat_massa": 4.527262515491821e-15
+  },
+  "sungai_S0.08_q5.0": {
+   "kedalaman_per_normal": 1.195,
+   "debit_sel_per_teori": 1.0,
+   "h": 0.872,
+   "galat_massa": 9.843562212256824e-14
+  },
+  "sungai_S0.04_q1.0": {
+   "kedalaman_per_normal": 1.172,
+   "debit_sel_per_teori": 0.967,
+   "h": 0.409,
+   "galat_massa": 4.688950462473786e-15
+  }
+ }
+}

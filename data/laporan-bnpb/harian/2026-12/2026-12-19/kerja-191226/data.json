@@ -1,0 +1,547 @@
+{
+ "hari": "2026-12-19",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Kampar",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 172.0,
+    "rumah_dampak": 172.0
+   },
+   "teks": {
+    "dampak": "± 172 KK / 560 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 26/11/2026 s.d 31/01/2027",
+    "kondisi": "Banjir sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Kampar"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Dharmasraya",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 100.0,
+    "rumah_dampak": 100.0
+   },
+   "teks": {
+    "dampak": "100 KK / 400 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d 18/01/2027",
+    "kondisi": "Banjir sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Dharmasraya"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "13",
+   "lokasi": "Kota Padang",
+   "status": "selesai",
+   "baru": true,
+   "label": "Cuaca Ekstrem (Banjir, Longsor dan Pohon Tumbang)",
+   "angka": {
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "± 477 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 15/10/2026 s.d 12/01/2027",
+    "kondisi": "Banjir sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Kota Padang"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Kota Padang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 2.0,
+    "rumah_dampak": 2.0
+   },
+   "teks": {
+    "dampak": "±2 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d 18/01/2027",
+    "kondisi": "Dalam Penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Kota Padang"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "13",
+   "lokasi": "Kota Padang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kejadian Alam Tanah Longsor",
+   "angka": {
+    "kk": 3.0,
+    "rumah_dampak": 3.0
+   },
+   "teks": {
+    "dampak": "±3 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d 18/01/2027",
+    "kondisi": "Dalam penanganan BPBD Kota Padang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Kota Padang"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Pasaman",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 100.0,
+    "rumah_dampak": 100.0
+   },
+   "teks": {
+    "dampak": "±100 KK terdampak (dalam pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d 18/01/2027",
+    "kondisi": "Banjir sudah surut, rumah dibersihkan secara mandiri, Tanah Longsor di jalan lintas sudah dibersihkan",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Pasaman"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Lima Puluh Kota",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir dan Tanah Longsor",
+   "angka": {
+    "kk": 150.0,
+    "rumah": 2.0,
+    "rumah_dampak": 150.0
+   },
+   "teks": {
+    "dampak": "2 orang MD (masih dalam pendataan), ± 150 KK / 1.000 terdampak (masih dalam pendataan), ± 30 KK / 217 Jiwa terisolir (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d 18/01/2027",
+    "kondisi": "Banjir belum surut dan jalur transportasi di Nagari Sialang Kec. Situjuah Limo Nagari Baru masih tertutup Material Longsor",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Lima Puluh Kota"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "15",
+   "lokasi": "Sarolangun",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1590.0,
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "1.590 KK / 3.070 jiwa terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Banjir sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Sarolangun"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "17",
+   "lokasi": "Seluma",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 168.0,
+    "rumah_dampak": 168.0
+   },
+   "teks": {
+    "dampak": "168 KK terdampak (pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Banjir sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Seluma"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "16",
+   "lokasi": "Ogan Komering Ulu",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 905.0,
+    "rumah_dampak": 860.0
+   },
+   "teks": {
+    "dampak": "± 905 KK / 3.618 jiwa (dalam pendataan)",
+    "status_darurat": "-",
+    "kondisi": "di sebagian wilayah banjir sudah surut dan sebagian wilayah lainnya masih tergenang",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Ogan Komering Ulu"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kejadian Alam Cuaca Ekstrem",
+   "angka": {
+    "kk": 3.0,
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "3 KK / 8 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Rumah rusak belum diperbaiki dan masih di huni pemilik",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Kota Bekasi",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam Pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 1/11/2026 s.d 30/04/2027",
+    "kondisi": "Dalam Penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Kota Bekasi"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Grobogan",
+   "status": "belum",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "Genangan banjir di wilayah perkotaan Purwodadi berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Grobogan"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Klaten",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kejadian Alam Cuaca Ekstrem",
+   "angka": {
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "Kerusakan tanggul Sungai Padangan di Kec. Cawas masih menjadi perhatian",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Klaten"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Purbalingga",
+   "status": "selesai",
+   "baru": true,
+   "label": "Kejadian Alam Cuaca Ekstrem",
+   "angka": {
+    "rumah": 2.0,
+    "rumah_dampak": 3.0
+   },
+   "teks": {
+    "dampak": "Dalam Pendataan",
+    "status_darurat": "-",
+    "kondisi": "Banjir sudah mulai surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Purbalingga"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Wonogiri",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kejadian Alam Cuaca Ekstrem (Banjir dan Longsor)",
+   "angka": {
+    "kk": 8.0,
+    "rumah_dampak": 6.0
+   },
+   "teks": {
+    "dampak": "8 KK / 16 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Wonogiri"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "34",
+   "lokasi": "Sleman",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "Masih dalam pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 4/12/2026 s.d 28/02/2027",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Sleman"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "34",
+   "lokasi": "Gunungkidul",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kejadian Alam Cuaca Ekstrem (Angin kencang dan tanah longsor)",
+   "angka": {
+    "kk": 7.0,
+    "rumah_dampak": 7.0
+   },
+   "teks": {
+    "dampak": "± 7 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 4/12/2026 s.d 28/02/2027",
+    "kondisi": "Dalam Penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Gunungkidul"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "34",
+   "lokasi": "Kulon Progo",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "meninggal": 1.0,
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "1 (satu) jiwa MD, 3 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 04/12/2026 s.d 28/02/2027",
+    "kondisi": "BPBD melakukan pendataan dan penanganan lanjutan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Kulon Progo"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Bondowoso",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 15.0,
+    "rumah": 15.0
+   },
+   "teks": {
+    "dampak": "± 15 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 2/12/2026 s.d 2/05/2027",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Bondowoso"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Mojokerto",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 5.0,
+    "rumah": 5.0
+   },
+   "teks": {
+    "dampak": "±5 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 2/12/2026 s.d 2/05/2027",
+    "kondisi": "Kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Mojokerto"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Jember",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 10.0,
+    "rumah_dampak": 10.0
+   },
+   "teks": {
+    "dampak": "10 KK terdampak",
+    "status_darurat": "Siaga Darurat TMT 09/12/2026 s.d 07/05/2027",
+    "kondisi": "Banjir sudah surut, masyarakat melakukan pembersihan secara mandiri",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Jember"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Nganjuk",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 20.0,
+    "rumah_dampak": 20.0
+   },
+   "teks": {
+    "dampak": "± 20 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Banjir telah surut total",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Nganjuk"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Magetan",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 5.0,
+    "rumah_dampak": 5.0
+   },
+   "teks": {
+    "dampak": "5 KK terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 2/12/2026 s.d 2/05/2027",
+    "kondisi": "Banjir belum surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Magetan"
+  },
+  {
+   "jenis": "gempabumi",
+   "prov": "53",
+   "lokasi": "Sabu Raijua",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Kejadian Alam Gempa Bumi",
+   "angka": {
+    "kk": 3.0,
+    "rumah_dampak": 3.0
+   },
+   "teks": {
+    "dampak": "± 3 KK terdampak (masih dalam pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Dalam pendataan dan pemantauan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-18",
+   "lokasi_asli": "Sabu Raijua"
+  }
+ ],
+ "prioritas_baru": []
+}

@@ -1,0 +1,339 @@
+{
+ "hari": "2027-01-02",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "longsor",
+   "prov": "12",
+   "lokasi": "Samosir",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "-",
+    "status_darurat": "-",
+    "kondisi": "Di lokasi terdampak masih dalam penanganan oleh Pemerintah setempat",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Samosir"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Pesisir Selatan",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 200.0,
+    "rumah_dampak": 200.0
+   },
+   "teks": {
+    "dampak": "±200 KK terdampak (pendataan)",
+    "status_darurat": "Darurat Bencana TMT 21/12/2026 s.d. 3/01/2027",
+    "kondisi": "Banjir di Kecamatan Basa Ampek Balai Tapan dan Kecamatan Ranah Ampek Hulu Tapan sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Pesisir Selatan"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "13",
+   "lokasi": "Agam",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "meninggal": 1.0,
+    "rumah_dampak": 1.0
+   },
+   "teks": {
+    "dampak": "1 (satu) jiwa MD",
+    "status_darurat": "Siaga Darurat TMT 16/11/2026 s.d. 18/01/2027",
+    "kondisi": "Pembersihan material pohon tumbang dijadwalkan keesokan pagi, sementara korban (30 tahun) yang sebelumnya mengalami luka berat dinyatakan meninggal dunia di RSUD Lubuk Basung pada pukul 22.20 WIB",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Agam"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Agam",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 19.0,
+    "rumah_dampak": 19.0
+   },
+   "teks": {
+    "dampak": "± 19 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat TMT 16/11/2026 s.d. 18/01/2027",
+    "kondisi": "Banjir berangsur surut dan masyarakat bergotong royong membersihkan material penyumbat di Jembatan Sungai Batang Kasiak",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Agam"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Kota Padang Panjang",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir dan Longsor",
+   "angka": {
+    "kk": 20.0,
+    "rumah_dampak": 17.0
+   },
+   "teks": {
+    "dampak": "20 KK/ 89 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 16/11/2026 s.d. 18/01/2027",
+    "kondisi": "Banjir telah surut, namun akses Jalan Lubuk Mato Kucing masih ditutup akibat longsor dan pembersihan material dijadwalkan pada 2 Januari 2027",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Kota Padang Panjang"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "33",
+   "lokasi": "Purbalingga",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 2.0,
+    "rumah_dampak": 2.0
+   },
+   "teks": {
+    "dampak": "2 KK / 7 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 07/12/2026 s.d. 31/05/2027",
+    "kondisi": "Dalam penanganan BPBD Kab. Purbalingga",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Purbalingga"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "33",
+   "lokasi": "Kota Salatiga",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "3 jiwa LR",
+    "status_darurat": "Siaga Darurat TMT 05/11/2026 s.d. 30/04/2027",
+    "kondisi": "Pohon tumbang selesai ditangani dan akses jalan sudah dapat dilalui dengan aman",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Kota Salatiga"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Pamekasan",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 4.0,
+    "rumah_dampak": 4.0
+   },
+   "teks": {
+    "dampak": "4 KK terdampak (dalam pendataan)",
+    "status_darurat": "Siaga Darurat TMT 02/12/2026 s.d. 02/05/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Pamekasan"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "19",
+   "lokasi": "Bangka Barat",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "BPBD dan Polri selesai menyingkirkan pohon",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Bangka Barat"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Subang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "-",
+    "kondisi": "Tinggi air mencapai 90 cm, tiga pompa disiapkan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Subang"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Cirebon",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "-",
+    "kondisi": "Petugas mendata rumah rusak dan menyingkirkan pohon tumbang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Cirebon"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Tasikmalaya",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "-",
+    "kondisi": "Warga sementara mengungsi ke rumah kerabat",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Tasikmalaya"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Lamongan",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "-",
+    "kondisi": "Banjir mulai surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Lamongan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Gresik",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "-",
+    "kondisi": "Tinggi air 50 cm pada 1 Jan pukul 19.24 WIB",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Gresik"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "35",
+   "lokasi": "Pasuruan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "2 jiwa luka",
+    "status_darurat": "-",
+    "kondisi": "BPBD menyelesaikan asesmen",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Pasuruan"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "35",
+   "lokasi": "Blitar",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Warga dan BPBD membersihkan material longsor",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2027-01-01",
+   "lokasi_asli": "Blitar"
+  }
+ ],
+ "prioritas_baru": []
+}

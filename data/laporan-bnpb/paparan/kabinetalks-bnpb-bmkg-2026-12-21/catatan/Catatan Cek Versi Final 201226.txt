@@ -1,0 +1,14 @@
+*Cek ulang paparan versi final (Peta Infografis), 20 Des 2026*
+Semua angka sudah cocok dengan data BNPB terbaru. Masih ada tiga hal kecil:
+
+*Hal 2, peta sejak 1 November*
+- Peta memuat Kalbar 17 tapi tidak memuat *Riau 18 kejadian*. Riau juga berstatus siaga darurat s.d. 31 Jan 2027 (hal 4) dan masuk fokus penanganan (hal 8). Usul ganti Kalbar dengan Riau, atau tambahkan Riau.
+
+*Hal 7, posko Sultan Iskandar Muda*
+- Kartu posko ini belum memuat angka, padahal posko inilah penyumbang terbesar: *84 sorti, 40.200 kg NaCl dan 39.200 kg CaO* (s.d. 19 Des). Usul isi: "84 sorti · sejak 18 Nov".
+- Cek total: 84 + 25 + 12 + 8 = 129 sorti; 79.400 + 20.000 + 11.800 + 8.000 = 119.200 kg. Cocok.
+
+*Hal 2, sumber*
+- "Prakiraan BMKG terbit 17 Des" tidak ada di data kami. Laporan BMKG kepada Kepala BNPB 20 Des memuat masa berlaku 18-21 Des. Mohon dicek tanggal terbitnya.
+
+Sudah cocok: 2.811 kejadian, 694 meninggal, 39 hilang, 272.904 mengungsi; 352 kejadian di 27 provinsi; 23 provinsi Siaga; Nataru 100 dan 131 kejadian; 34 catatan laphar; logistik 10-16 Des dan stok Jatiasih; status 7 provinsi (Kalbar sudah dikeluarkan); OMC 129 sorti, 119.200 kg, 14,88%, mulai 18 Nov; 8.170 mengungsi; Aceh dan Sumut; kondisi lokasi 20 Des; huntap Rp70 juta; DSP Rp5,34 T dari Rp8,74 T (61,1%).

@@ -1,0 +1,115 @@
+{
+ "hari": "2026-12-25",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "cuaca",
+   "prov": "12",
+   "lokasi": "Tapanuli Utara",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 2.0
+   },
+   "teks": {
+    "dampak": "1 KK terdampak (masih dalam pendataan)",
+    "status_darurat": "Transisi Darurat Provinsi TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "telah dilakukan pembersihan material pada area terdampak",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-24",
+   "lokasi_asli": "Tapanuli Utara"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Kota Padangsidimpuan",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 80.0,
+    "rumah_dampak": 80.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 80 KK terdampak (masih dalam pendataan)",
+    "status_darurat": "Transisi Darurat Provinsi TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Banjir telah surut dan dalam proses pembersihan material pasca banjir",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Kota Padang Sidempuan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "15",
+   "lokasi": "Batanghari",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "dalam pendataan",
+    "status_darurat": "-",
+    "kondisi": "TMA Sungai Batang Hari mencapai 268cm dan berpotensi memperluas genangan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-24",
+   "lokasi_asli": "Batanghari"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Kuningan",
+   "status": "belum",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 22.0,
+    "mengungsi": 21.0,
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "22 KK/ 52 jiwa terdampak",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Longsor di Desa Bungurberes Kec. Cilebak masih dilakukan penanganan oleh BPBD dan tim",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Kuningan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "33",
+   "lokasi": "Tegal",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 23.0
+   },
+   "teks": {
+    "dampak": "± 23 KK terdampak",
+    "status_darurat": "Siaga Darurat TMT 07/12/2026 s.d 31/05/2027",
+    "kondisi": "Air sudah surut dan aktivitas masyarakat normal",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-24",
+   "lokasi_asli": "Tegal"
+  }
+ ],
+ "prioritas_baru": []
+}

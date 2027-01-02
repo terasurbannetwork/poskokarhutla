@@ -5,7 +5,7 @@ D = ["meninggal","hilang","luka_sakit","menderita","mengungsi","rumah_rusak_bera
 met = [("kejadian","SUM(jumlah_kejadian)")] + [(c, f"SUM({c})") for c in D]
 h = {}
 try:
-    h["musim"] = K.superset(["provinsi","jenis_bencana"], met, [{"col":"dt","op":"TEMPORAL_RANGE","val":"2026-11-01 : 2026-12-18"},{"col":"is_bencana","op":"==","val":True}], 5000)
+    h["musim"] = K.superset(["provinsi","jenis_bencana"], met, [{"col":"dt","op":"TEMPORAL_RANGE","val":"2026-11-01 : 2026-12-20"},{"col":"is_bencana","op":"==","val":True}], 5000)
 except Exception as e:
     h["galat"] = str(e)[:500]
     h["musim"] = K.superset(["provinsi","jenis_bencana"], met, [{"col":"tahun","op":"==","val":2026},{"col":"bulan","op":"IN","val":[11,12]},{"col":"is_bencana","op":"==","val":True}], 5000)

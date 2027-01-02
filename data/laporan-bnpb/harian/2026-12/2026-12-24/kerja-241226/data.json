@@ -1,0 +1,247 @@
+{
+ "hari": "2026-12-24",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Mandailing Natal",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 787.0,
+    "rumah_dampak": 787.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 787 KK terdampak (pendataan)",
+    "status_darurat": "Transisi Darurat ke Pemulihan TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Banjir masih tergenang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Mandailing Natal"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "36",
+   "lokasi": "Serang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 3.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "3 KK / 12 jiwa terdampak, 2 Jiwa LR",
+    "status_darurat": "-",
+    "kondisi": "Pemilik rumah tedampak masih menempati rumahnya",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Serang"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 20.0,
+    "rumah": 17.0
+   },
+   "teks": {
+    "dampak": "± 20 KK / 53 jiwa terdampak (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "Beberapa rumah yang mengalami kerusakan belum diperbaiki",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Bandung Barat",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "rumah": 4.0
+   },
+   "teks": {
+    "dampak": "Dalam Pendataan",
+    "status_darurat": "-",
+    "kondisi": "masih dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Bandung Barat"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "35",
+   "lokasi": "Blitar",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 25.0,
+    "rumah_dampak": 25.0
+   },
+   "teks": {
+    "dampak": "± 25 KK terdampak (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Akses jalan Sumbermas masih tertutup material longsoran sehingga masyarakat menggunakan jalur alternatif yang hanya dapat dilalui kendaraan roda dua.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Blitar"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "35",
+   "lokasi": "Jember",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 23.0,
+    "mengungsi": 72.0,
+    "rumah": 4.0
+   },
+   "teks": {
+    "dampak": "± 23 KK / 73 jiwa terdampak (masih dalam pendataan)",
+    "status_darurat": "Siaga Darurat TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Pergerakan/penurunan tanah akibat kondisi tanah yang labil & aliran air yang terus mengalir dari area perbukitan masih terjadi sehingga berpotensi terjadi longsor susulan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Jember"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Bima",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir dan Tanah Longsor",
+   "angka": {
+    "kk": 75.0,
+    "rumah_dampak": 75.0
+   },
+   "teks": {
+    "dampak": "75 KK / 257 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 09/12/2026 s.d 28/02/2027",
+    "kondisi": "Banjir telah surut dan kondusif. Longsor masih dalam penanganan Pemda setempat",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Bima"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Dompu",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 25.0,
+    "rumah_dampak": 25.0
+   },
+   "teks": {
+    "dampak": "25 KK terdampak",
+    "status_darurat": "Tanggap Darurat TMT 18/12/2026 - 01/01/2027",
+    "kondisi": "Banjir sudah surut dan masih memerlukan pemantauan dan pendataan lebih lanjut oleh petugas BPBD bersama pemerintah setempat",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Dompu"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "73",
+   "lokasi": "Gowa",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem (Angin Kencang)",
+   "angka": {
+    "kk": 8.0,
+    "rumah": 8.0
+   },
+   "teks": {
+    "dampak": "8 KK terdampak",
+    "status_darurat": "-",
+    "kondisi": "Rumah masih belum diperbaiki",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Gowa"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "73",
+   "lokasi": "Pangkajene Kepulauan",
+   "status": "belum",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 23.0,
+    "rumah": 23.0
+   },
+   "teks": {
+    "dampak": "23 KK terdampak (dalam pendataan)",
+    "status_darurat": "-",
+    "kondisi": "Kondisi di lokasi kejadian dilaporkan aman dan terkendali, Pendataan dan assessment masih dilakukan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Pangkajene Kepulauan"
+  },
+  {
+   "jenis": "gelombang_pasang",
+   "prov": "82",
+   "lokasi": "Halmahera Timur",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Abrasi Pantai",
+   "angka": {},
+   "teks": {
+    "dampak": "± 10 KK terdampak (masih dalam pendataan)",
+    "status_darurat": "-",
+    "kondisi": "gelombang di pesisir Desa Patlean mulai mereda, namun air laut masih pasang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-23",
+   "lokasi_asli": "Halmahera Timur"
+  }
+ ],
+ "prioritas_baru": []
+}

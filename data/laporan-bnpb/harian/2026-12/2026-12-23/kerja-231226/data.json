@@ -1,0 +1,223 @@
+{
+ "hari": "2026-12-23",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "longsor",
+   "prov": "13",
+   "lokasi": "Pesisir Selatan",
+   "status": "belum",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 3.0,
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "3 KK / 15 jiwa terdampak (pendataan)",
+    "status_darurat": "Tanggap Darurat TMT 17/12/2026 s.d. 30/12/2026",
+    "kondisi": "Tanah Longsor berdampak pada 2 kecamatan dan 3 nagari. Material tanah yang menutup akses jalan kawasan wisata Mandeh di Nagari Sungai Nyalo, Kec. Koto XI Tarusan, telah dibersihkan. Namun, akses jalan belum dapat dilalui kendaraan roda 2 maupun roda 4 karena masih terdapat batu berukuran besar yang menimbun badan jalan. BPBD melakukan asesmen dan penanganan lanjutan.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Pesisir Selatan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "13",
+   "lokasi": "Solok Selatan",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 469.0,
+    "rumah_dampak": 423.0
+   },
+   "teks": {
+    "dampak": "469 KK / 1.599 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 16/11/2026 s.d. 18/01/2027",
+    "kondisi": "Banjir berdampak pada 2 kecamatan dan 7 nagari. Banjir telah surut total dan masyarakat melakukan pembersihan rumah terdampak.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-19",
+   "lokasi_asli": "Solok Selatan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "14",
+   "lokasi": "Rokan Hulu",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 150.0,
+    "rumah_dampak": 150.0
+   },
+   "teks": {
+    "dampak": "± 150 KK / 600 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Provinsi TMT 26/11/2026 s.d. 31/01/2027",
+    "kondisi": "Selasa, 22 Desember 2026, banjir belum surut dengan kondisi relatif stabil dan TMA berkisar 40–60 cm.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Rokan Hulu"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "15",
+   "lokasi": "Bungo",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 2843.0,
+    "rumah_dampak": 2171.0
+   },
+   "teks": {
+    "dampak": "± 2.843 KK / 8.322 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir berdampak pada 2 kecamatan dan 15 desa. Banjir belum surut dengan TMA ± 100 cm. BPBD bersama tim gabungan melakukan evakuasi warga terdampak, pembersihan material dan pemantauan ketinggian air sungai.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-20",
+   "lokasi_asli": "Bungo"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "15",
+   "lokasi": "Kerinci",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Nihil korban jiwa",
+    "status_darurat": "-",
+    "kondisi": "Banjir akibat limpasan saluran irigasi di Ds. Tanjung Pauh Mudik dan Ds. Punai Merindu, Kec. Danau Kerinci Barat, telah surut. BPBD bersama instansi terkait melakukan pemantauan dan pembersihan lingkungan pascabanjir.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-21",
+   "lokasi_asli": "Kerinci"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "16",
+   "lokasi": "Kota Lubuklinggau",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 34.0,
+    "rumah_dampak": 34.0
+   },
+   "teks": {
+    "dampak": "34 KK / 69 jiwa terdampak",
+    "status_darurat": "-",
+    "kondisi": "Banjir di Kel. Marga Bakti masih dalam penanganan dan pendataan oleh Dinas Pemadam Kebakaran, Penyelamatan dan Penanggulangan Bencana Kota Lubuklinggau bersama unsur terkait.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Kota Lubuk Linggau"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 3.0,
+    "mengungsi": 8.0,
+    "rumah": 3.0
+   },
+   "teks": {
+    "dampak": "± 3 KK / 8 jiwa terdampak",
+    "status_darurat": "Tanggap Darurat TMT 14/12/2026 s.d. 27/12/2026",
+    "kondisi": "Longsoran di Ds. Jugalajaya, Kec. Jasinga, belum diperbaiki. Material reruntuhan bagian dapur rumah yang ambruk telah dibersihkan oleh pemilik rumah dan masih memerlukan peninjauan lebih lanjut oleh tim ahli. Warga terdampak sementara mengungsi di rumah saudara.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-19",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bandung",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 131.0,
+    "mengungsi": 207.0,
+    "rumah_dampak": 131.0
+   },
+   "teks": {
+    "dampak": "± 131 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 01/11/2026 s.d. 30/04/2027",
+    "kondisi": "Banjir berdampak pada 4 kecamatan dan 7 desa. Banjir berangsur surut dengan TMA ± 10–130 cm. BPBD Kab. Bandung melakukan asesmen, pendataan, pemantauan ketinggian genangan serta pendistribusian bantuan kepada warga terdampak.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Bandung"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "33",
+   "lokasi": "Boyolali",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 142.0,
+    "rumah_dampak": 142.0
+   },
+   "teks": {
+    "dampak": "± 142 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Provinsi TMT 07/12/2026 s.d. 31/05/2027",
+    "kondisi": "Banjir di Ds. Juwangi dan Ds. Pilangrejo, Kec. Juwangi, telah surut. BPBD bersama unsur terkait melakukan asesmen dan pendataan warga terdampak.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Boyolali"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Pamekasan",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Dalam pendataan",
+    "status_darurat": "Siaga Darurat Provinsi TMT 02/12/2026 s.d. 02/05/2027",
+    "kondisi": "Genangan banjir di Kec. Pelengaan dan Kec. Pamekasan telah surut total. Cuaca terpantau cerah berawan.",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-22",
+   "lokasi_asli": "Pamekasan"
+  }
+ ],
+ "prioritas_baru": []
+}

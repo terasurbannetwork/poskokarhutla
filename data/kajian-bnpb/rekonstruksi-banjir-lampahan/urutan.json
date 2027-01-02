@@ -1,0 +1,27 @@
+{
+ "folder": "../../rekonstruksi-banjir-lampahan/naskah",
+ "gbr": "../../rekonstruksi-banjir-lampahan/gbr",
+ "keluaran": "../../rekonstruksi-banjir-lampahan/keluaran/Revisi 1",
+ "judul": "Rekonstruksi Banjir Bandang Sungai Lampahan",
+ "anak_judul": "Simulasi aliran dua dimensi dari data terbuka untuk kejadian 6 Desember 2026 di Kabupaten Bener Meriah, Aceh",
+ "label": "KAJIAN ILMIAH BNPB",
+ "nama_keluaran": "Rekonstruksi Banjir Bandang Lampahan",
+ "berkas": [
+  "00-abstrak.md",
+  "00-ringkasan.md",
+  "01-pendahuluan.md",
+  "02-metode.md",
+  "03-hasil.md",
+  "04-pembahasan.md",
+  "05-kesimpulan.md",
+  "pustaka.md",
+  "lampiran-a.md",
+  "lampiran-b.md"
+ ],
+ "tata": {
+  "toc_tingkat": 2,
+  "tinggi_gambar_cm": 11.5
+ },
+ "foto": "../../rekonstruksi-banjir-lampahan/gbr/sampul.jpg",
+ "foto_kredit": "Gambar: hasil simulasi genangan Lampahan, BNPB 2026"
+}

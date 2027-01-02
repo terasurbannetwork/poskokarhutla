@@ -1,0 +1,238 @@
+[Kompilasi sumber terbuka, BUKAN teks WA Dit. Koordalops. Daftar sumber per kejadian: masukan/sumber.md]
+
+Dilaporkan rekapitulasi kejadian bencana di wilayah Indonesia yang dihimpun dari sumber terbuka tanggal 01/01/2027 pkl 07.00 WIB s.d 02/01/2027 pkl 07.00 WIB adalah sejumlah 28 (dua puluh delapan) kejadian. Rincian sebagai berikut:
+
+*A. Prov. Sumatera Barat*
+1. Bencana Alam Banjir di Kab. Agam *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: 19 unit rumah terendam; jalan dan jembatan terdampak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Air berangsur surut di Kec. Sungai Pua dan Ampek Angkek, akses jalan sudah bisa dilalui
+
+2. Bencana Alam Banjir di Kota Padang Panjang *(Kejadian Baru)*
+* Dampak: 98 jiwa terdampak
+* Pengungsi: 98 jiwa mengungsi
+* Kerusakan: Permukiman dan ruas jalan terdampak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Pemkot menyalurkan kebutuhan mendesak warga
+
+3. Bencana Alam Banjir di Kab. Pasaman *(Kejadian Baru)*
+* Dampak: 65 KK terdampak
+* Pengungsi: -
+* Kerusakan: 25 unit rumah terendam; 4 unit rumah rusak; 1 jembatan putus
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Banjir mulai surut 1 Jan dini hari
+
+4. Bencana Alam Banjir di Kab. Pesisir Selatan *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: 35 unit rumah terdampak; jalan nasional terendam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Jalan nasional kembali normal
+
+5. Bencana Alam Tanah Longsor di Kab. Tanah Datar *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: 5 unit rumah rusak; 10 kendaraan tertimbun; ruas Batusangkar-Setangkai terdampak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Akses jalan dibuka terbatas, tiga alat berat dikerahkan
+
+6. Bencana Alam Tanah Longsor di Kota Padang Panjang *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: Akses jalan Lubuk Mata Kucing dan Pasar Usang terdampak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Petugas gabungan menangani material longsor
+
+7. Bencana Alam Tanah Longsor di Kota Sawahlunto *(Kejadian Baru)*
+* Dampak: Nihil
+* Pengungsi: -
+* Kerusakan: Badan jalan Desa Tumpuk Tangah tertutup sebagian; 2 unit rumah terancam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Pembersihan bertahap karena tanah belum stabil
+
+8. Bencana Alam Cuaca Ekstrem di Kab. Agam *(Kejadian Baru)*
+* Dampak: 1 jiwa MD
+* Pengungsi: -
+* Kerusakan: Pohon tumbang menimpa kedai dan 1 unit rumah
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Petugas menangani pohon tumbang
+
+*B. Prov. Jambi*
+1. Bencana Alam Banjir di Kota Sungai Penuh *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: Ratusan rumah di 3 kecamatan terendam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Tinggi air 30-100 cm
+
+2. Bencana Alam Banjir di Kab. Kerinci *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: Ratusan rumah di Kec. Danau Kerinci, Batang Merangin, dan Bukit Kerman terendam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Warga, TNI, dan Polri memasang tanggul darurat di Desa Koto Lanang
+
+3. Bencana Alam Tanah Longsor di Kota Sungai Penuh *(Kejadian Baru)*
+* Dampak: 241 jiwa terdampak
+* Pengungsi: -
+* Kerusakan: 5 titik jalan nasional Sungai Penuh-Tapan tertimbun
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Jalan dibuka dengan sistem buka tutup
+
+*C. Prov. Kepulauan Bangka Belitung*
+1. Bencana Alam Cuaca Ekstrem di Kab. Bangka Barat *(Kejadian Baru)*
+* Dampak: 1 KK terdampak
+* Pengungsi: -
+* Kerusakan: 1 unit rumah rusak tertimpa pohon
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: BPBD dan Polri selesai menyingkirkan pohon
+
+*D. Prov. Jawa Barat*
+1. Bencana Alam Banjir di Kab. Subang *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: 75 unit rumah terendam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Tinggi air mencapai 90 cm, tiga pompa disiapkan
+
+2. Bencana Alam Cuaca Ekstrem di Kab. Cirebon *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: Atap rumah warga rusak; 1 tempat usaha ambruk; 1 truk tertimpa pohon
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Petugas mendata rumah rusak dan menyingkirkan pohon tumbang
+
+3. Bencana Alam Tanah Longsor di Kab. Tasikmalaya *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: 3 unit rumah rusak; 3 unit rumah terancam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Warga sementara mengungsi ke rumah kerabat
+
+*E. Prov. Jawa Timur*
+1. Bencana Alam Banjir di Kab. Lamongan *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: Perumahan Graha Paciran terendam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Banjir mulai surut
+
+2. Bencana Alam Banjir di Kab. Gresik *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: Jalan desa dan permukiman di Kec. Driyorejo tergenang
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Tinggi air 50 cm pada 1 Jan pukul 19.24 WIB
+
+3. Bencana Alam Banjir di Kab. Pamekasan *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: 70 unit rumah terendam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Tinggi air 40-60 cm
+
+4. Bencana Alam Cuaca Ekstrem di Kab. Pasuruan *(Kejadian Baru)*
+* Dampak: 2 jiwa luka
+* Pengungsi: -
+* Kerusakan: 3 unit rumah rusak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: BPBD menyelesaikan asesmen
+
+5. Bencana Alam Tanah Longsor di Kab. Blitar *(Kejadian Baru)*
+* Dampak: 1 KK terdampak
+* Pengungsi: -
+* Kerusakan: 1 unit rumah rusak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Warga dan BPBD membersihkan material longsor
+
+6. Bencana Alam Tanah Longsor di Kab. Malang *(Kejadian Baru)*
+* Dampak: Nihil
+* Pengungsi: -
+* Kerusakan: Jalan di Kec. Karangploso terdampak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Kendaraan sudah bisa melintas bergantian
+
+7. Bencana Alam Tanah Longsor di Kab. Tulungagung *(Kejadian Baru)*
+* Dampak: 1 KK terdampak
+* Pengungsi: -
+* Kerusakan: 1 unit rumah terdampak; talud dan sawah rusak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Petugas menangani tiga titik longsor di Kec. Sendang
+
+8. Bencana Alam Tanah Longsor di Kab. Probolinggo *(Kejadian Baru)*
+* Dampak: Nihil
+* Pengungsi: -
+* Kerusakan: Jalan menuju Gunung Bromo di Kec. Sukapura sempat tertutup
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Jalan sudah dibuka kembali
+
+*F. Prov. Bali*
+1. Bencana Alam Cuaca Ekstrem di Kab. Buleleng *(Kejadian Baru)*
+* Dampak: 1 KK terdampak
+* Pengungsi: -
+* Kerusakan: 1 unit rumah ambruk; senderan jalan Gesing-Umajero ambrol
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: BPBD menyelesaikan asesmen
+
+*G. Prov. Kalimantan Barat*
+1. Bencana Alam Banjir di Kab. Sanggau *(Kejadian Baru)*
+* Dampak: 82 KK / 232 jiwa terdampak
+* Pengungsi: 6 KK / 23 jiwa mengungsi
+* Kerusakan: Rumah dan fasilitas umum terendam
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Air Sungai Sekayam dan Kapuas masih naik
+
+*H. Prov. Sulawesi Selatan*
+1. Bencana Alam Banjir di Kab. Luwu *(Kejadian Baru)*
+* Dampak: 100 KK terdampak
+* Pengungsi: -
+* Kerusakan: 100 unit rumah terdampak; 280 ha sawah terdampak; 2 tembok penahan tanah rusak
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Air berangsur surut, genangan tersisa sekitar 30 cm
+
+*I. Prov. Sulawesi Tenggara*
+1. Bencana Alam Banjir di Kab. Kolaka *(Kejadian Baru)*
+* Dampak: 1 jiwa MD
+* Pengungsi: -
+* Kerusakan: -
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: Operasi SAR selesai, korban ditemukan 1 Jan
+
+*J. Prov. Maluku Utara*
+1. Bencana Alam Tanah Longsor di Kota Ternate *(Kejadian Baru)*
+* Dampak: Pendataan
+* Pengungsi: -
+* Kerusakan: 20 meter jalan penghubung di Pulau Hiri terputus
+* Penetapan Status: -
+* Pendampingan BNPB: -
+* Kondisi Mutakhir: TRC BPBD melakukan kaji cepat
+

@@ -1,0 +1,496 @@
+{
+ "hari": "2027-01-01",
+ "cutoff": "07:00",
+ "kejadian": [
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Mandailing Natal",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 20.0,
+    "rumah_dampak": 20.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "20 KK terdampak",
+    "status_darurat": "Transisi Darurat ke Pemulihan Prov. TMT 01/10/2026 s.d 31/12/2026",
+    "kondisi": "Masih turun hujan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Mandailing Natal"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "12",
+   "lokasi": "Tapanuli Utara",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 20.0,
+    "rumah_dampak": 20.0,
+    "transisi_sd": "2026-12-31"
+   },
+   "teks": {
+    "dampak": "± 20 KK terdampak",
+    "status_darurat": "Transisi Darurat ke Pemulihan Prov. TMT 1/10/2026 s.d 31/12/2026",
+    "kondisi": "Dalam penanganan oleh pihak berwenang",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Tapanuli Utara"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "13",
+   "lokasi": "Agam",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {},
+   "teks": {
+    "dampak": "Nihil",
+    "status_darurat": "Siaga Darurat Kab. TMT18/11/2026 s.d 16/01/2027",
+    "kondisi": "Alat berat standby di lokasi Akses jalan Panta - Sungai Landia sudah bisa dilalui secara terbatas",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Agam"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Sukabumi",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "kk": 2.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "2 KK / 5 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Kab. TMT 02/11/2026 s.d 30/04/2027",
+    "kondisi": "Situasi telah kondusif",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Sukabumi"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "32",
+   "lokasi": "Kota Bekasi",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {},
+   "teks": {
+    "dampak": "Masih dalam pendataan",
+    "status_darurat": "Siaga Darurat Kota, TMT 24/11/2026 s.d 30/04/2027",
+    "kondisi": "Material pohon tumbang yang menutup akses jalan telah ditangani; Sebagian titik pohon tumbang sisanya masih dalam proses penanganan dan pendataan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Kota Bekasi"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Kota Bekasi",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Masih dalam pendataan",
+    "status_darurat": "Siaga Darurat Kota TMT 24/11/2026 s.d 30/04/2027",
+    "kondisi": "Banjir sudah surut di Perumahan Taman Narogong dan Perumahan Bekasi Baru. Untuk wilayah terdampak lainnya banjir belum surut dengan ketinggian muka air bervariasi ±40 - 100 cm.",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Kota Bekasi"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "32",
+   "lokasi": "Bogor",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 2.0,
+    "rumah_dampak": 2.0
+   },
+   "teks": {
+    "dampak": "±2 KK / 9 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Prov. TMT 01/11/2026 s.d 30/04/2027",
+    "kondisi": "genangan air sudah surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Bogor"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "32",
+   "lokasi": "Ciamis",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 3.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "±3 KK terdampak",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/11/2026 s.d 30/04/2027",
+    "kondisi": "Kondisi sudah kondusif, sudah selesai dilakukan penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Ciamis"
+  },
+  {
+   "jenis": "gempabumi",
+   "prov": "35",
+   "lokasi": "Trenggalek",
+   "status": "belum",
+   "baru": true,
+   "label": "Gempa Bumi",
+   "angka": {
+    "rumah": 97.0
+   },
+   "teks": {
+    "dampak": "1 (satu) jiwa luka berat a.n. Umi Kulsum /P/70 thn",
+    "status_darurat": "-",
+    "kondisi": "Masih dilakukan pemantauan oleh BPBD Prov. Jatim dan BPBD Prov. Jateng",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Trenggalek"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Kota Malang",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 11.0,
+    "rumah_dampak": 11.0
+   },
+   "teks": {
+    "dampak": "11 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/12/2026 s.d 2/05/2027",
+    "kondisi": "Banjir berangsur surut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Kota Malang"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Mojokerto",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 7.0,
+    "rumah_dampak": 7.0
+   },
+   "teks": {
+    "dampak": "7 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/12/2026 s.d 2/05/2027",
+    "kondisi": "Banjir berangsur surut, ketinggian air di dalam rumah ± 5 cm, ketinggian air di jalan ± 20 - 30 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Mojokerto"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Kota Pasuruan",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "Pendataan",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/12/2026 s.d 2/05/2027",
+    "kondisi": "Banjir berangsur surut, ketinggian genangan 5 - 40 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Kota Pasuruan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Sidoarjo",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "pendataan",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/12/2026 s.d 2/05/2027",
+    "kondisi": "Genangan air di wilayah Desa Kalipecabean, Kecamatan Candi dilaporkan telah surut total",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Sidoarjo"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "35",
+   "lokasi": "Kota Batu",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 4.0,
+    "mengungsi": 1.0,
+    "rumah_dampak": 4.0
+   },
+   "teks": {
+    "dampak": "±4 KK terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/12/2026 s.d 2/05/2027",
+    "kondisi": "BPBD Kota Batu bersama unsur terkait masih melakukan penanganan pembersihan material longsor",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Kota Batu"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Kota Batu",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 18.0,
+    "rumah_dampak": 18.0
+   },
+   "teks": {
+    "dampak": "±18 KK / 53 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/12/2026 s.d 2/05/2027",
+    "kondisi": "BPBD Prov. Jatim dan BPBD Kota Batu",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Kota Batu"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Pasuruan",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "pendataan",
+    "status_darurat": "Status Siaga Prov. TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Dalam penanganan",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Pasuruan"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Tulungagung",
+   "status": "belum",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {},
+   "teks": {
+    "dampak": "pendataan",
+    "status_darurat": "Status Siaga Prov. TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Banjir berangsur surut TMA ± 20-30 cm",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Tulungagung"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "35",
+   "lokasi": "Malang",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 8.0,
+    "rumah_dampak": 6.0
+   },
+   "teks": {
+    "dampak": "± 8 KK / 25 jiwa terdampak",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Masih dalam proses pembersihan material bekas banjir",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Malang"
+  },
+  {
+   "jenis": "longsor",
+   "prov": "35",
+   "lokasi": "Bondowoso",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Tanah Longsor",
+   "angka": {
+    "kk": 1.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "-",
+    "status_darurat": "Siaga Darurat Prov. TMT 02/12/2026 s.d 02/05/2027",
+    "kondisi": "Kondisi cuaca gerimis dan situasi telah aman terkendali",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Bondowoso"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "52",
+   "lokasi": "Bima",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 43.0,
+    "rumah_dampak": 43.0
+   },
+   "teks": {
+    "dampak": "43 KK / 147 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Kab. TMT 11/12/2026 s.d 31/03/2027",
+    "kondisi": "Banjir sudah mulai surut",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Bima"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "61",
+   "lokasi": "Sekadau",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "kk": 1041.0,
+    "rumah_dampak": 1041.0
+   },
+   "teks": {
+    "dampak": "± 1.041 KK / 3.795 jiwa terdampak",
+    "status_darurat": "Status Siaga Kab. TMT 9/01/2026 s.d 31/12/2026",
+    "kondisi": "Di beberapa desa sudah surut, TMA ± 50 s.d 200 cm",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Sekadau"
+  },
+  {
+   "jenis": "banjir",
+   "prov": "72",
+   "lokasi": "Parigi Moutong",
+   "status": "selesai",
+   "baru": true,
+   "label": "Banjir",
+   "angka": {
+    "meninggal": 1.0,
+    "kk": 30.0,
+    "hilang": 16.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 (satu) jiwa MD; 16 (enam belas) jiwa hilang; ± 30 KK / 110 jiwa terdampak (pendataan)",
+    "status_darurat": "Siaga Darurat Kab. TMT 17/12/2026 s.d 15/12/2027",
+    "kondisi": "Banjir sudah surut dan Desa Pebounang terisolir",
+    "pengungsi": ""
+   },
+   "tangani": false,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Parigi Moutong"
+  },
+  {
+   "jenis": "cuaca",
+   "prov": "73",
+   "lokasi": "Tana Toraja",
+   "status": "berjalan",
+   "baru": true,
+   "label": "Cuaca Ekstrem",
+   "angka": {
+    "meninggal": 1.0,
+    "rumah": 1.0
+   },
+   "teks": {
+    "dampak": "1 (satu) jiwa MD a.n. Lia Nita (P, 27 tahun)",
+    "status_darurat": "-",
+    "kondisi": "Jenazah telah dibawa ke RSUD LAKIPADADA untuk pemeriksaan lebih lanjut",
+    "pengungsi": ""
+   },
+   "tangani": true,
+   "perhatian": false,
+   "mulai": "2026-12-31",
+   "lokasi_asli": "Tana Toraja"
+  }
+ ],
+ "prioritas_baru": []
+}
